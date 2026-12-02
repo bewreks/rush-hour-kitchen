@@ -1,0 +1,10 @@
+{
+  "name": "RHK.Application",
+  "rootNamespace": "RHK.Application",
+  "references": [
+    "RHK.Core",
+    "RHK.Application.Contracts"
+  ],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

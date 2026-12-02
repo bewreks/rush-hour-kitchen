@@ -1,0 +1,8 @@
+{
+  "name": "RHK.Tests.PlayMode",
+  "rootNamespace": "RHK.Tests.PlayMode",
+  "references": ["RHK.Core", "RHK.Application.Contracts", "RHK.Application", "RHK.Input", "RHK.UI", "RHK.Bootstrap", "RHK.Presentation", "Unity.Cinemachine", "VContainer", "Unity.InputSystem", "Unity.InputSystem.TestFramework"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false,
+  "noEngineReferences": false
+}

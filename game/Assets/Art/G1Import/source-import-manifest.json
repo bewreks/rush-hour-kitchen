@@ -1,0 +1,460 @@
+{
+  "stage": "G1 import spike, not Unity acceptance",
+  "unity_editor": "6000.3.24f1",
+  "exporter": "Blender FBX, -Z forward/Y up, metre scale; Unity transforms must be verified",
+  "assets": [
+    {
+      "id": "fridge",
+      "file": "fridge.fbx",
+      "source_bounds_blender_m": {
+        "min": [
+          -0.4999999403953552,
+          -0.4999999701976776,
+          0.0
+        ],
+        "max": [
+          0.5,
+          0.5,
+          1.7999024391174316
+        ]
+      },
+      "source_objects": [
+        "fridge"
+      ],
+      "materials": [
+        {
+          "name": "Painted vertex colors",
+          "color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "images": [
+            {
+              "file": "Textures/fridge/basecolor.png",
+              "source_image": "basecolor",
+              "color_space": "sRGB"
+            },
+            {
+              "file": "Textures/fridge/normal.png",
+              "source_image": "normal",
+              "color_space": "Non-Color"
+            }
+          ]
+        }
+      ],
+      "animated": false,
+      "armature_bones": 0
+    },
+    {
+      "id": "prep-counter",
+      "file": "prep-counter.fbx",
+      "source_bounds_blender_m": {
+        "min": [
+          -0.49999985098838806,
+          -0.49999991059303284,
+          0.0
+        ],
+        "max": [
+          0.5000001192092896,
+          0.5000000596046448,
+          0.9005140662193298
+        ]
+      },
+      "source_objects": [
+        "prep-counter"
+      ],
+      "materials": [
+        {
+          "name": "Painted vertex colors.001",
+          "color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "images": [
+            {
+              "file": "Textures/prep-counter/basecolor.001.png",
+              "source_image": "basecolor.001",
+              "color_space": "sRGB"
+            },
+            {
+              "file": "Textures/prep-counter/normal.001.png",
+              "source_image": "normal.001",
+              "color_space": "Non-Color"
+            }
+          ]
+        }
+      ],
+      "animated": false,
+      "armature_bones": 0
+    },
+    {
+      "id": "single-stove",
+      "file": "single-stove.fbx",
+      "source_bounds_blender_m": {
+        "min": [
+          -0.5,
+          -0.49999988079071045,
+          0.0
+        ],
+        "max": [
+          0.5,
+          0.5000001192092896,
+          1.0500715970993042
+        ]
+      },
+      "source_objects": [
+        "single-stove"
+      ],
+      "materials": [
+        {
+          "name": "Painted vertex colors.002",
+          "color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "images": [
+            {
+              "file": "Textures/single-stove/basecolor.002.png",
+              "source_image": "basecolor.002",
+              "color_space": "sRGB"
+            },
+            {
+              "file": "Textures/single-stove/normal.002.png",
+              "source_image": "normal.002",
+              "color_space": "Non-Color"
+            }
+          ]
+        }
+      ],
+      "animated": false,
+      "armature_bones": 0
+    },
+    {
+      "id": "assembly-counter",
+      "file": "assembly-counter.fbx",
+      "source_bounds_blender_m": {
+        "min": [
+          -0.75,
+          -0.4999999403953552,
+          0.0
+        ],
+        "max": [
+          0.7499998807907104,
+          0.5,
+          0.8997330069541931
+        ]
+      },
+      "source_objects": [
+        "assembly-counter"
+      ],
+      "materials": [
+        {
+          "name": "Painted vertex colors.003",
+          "color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "images": [
+            {
+              "file": "Textures/assembly-counter/basecolor.003.png",
+              "source_image": "basecolor.003",
+              "color_space": "sRGB"
+            },
+            {
+              "file": "Textures/assembly-counter/normal.003.png",
+              "source_image": "normal.003",
+              "color_space": "Non-Color"
+            }
+          ]
+        }
+      ],
+      "animated": false,
+      "armature_bones": 0
+    },
+    {
+      "id": "serving-hatch",
+      "file": "serving-hatch.fbx",
+      "source_bounds_blender_m": {
+        "min": [
+          -1.0000001192092896,
+          -0.0750001072883606,
+          0.0
+        ],
+        "max": [
+          0.9999998807907104,
+          0.07500005513429642,
+          1.5199998617172241
+        ]
+      },
+      "source_objects": [
+        "serving-hatch"
+      ],
+      "materials": [
+        {
+          "name": "Painted vertex colors.004",
+          "color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "images": [
+            {
+              "file": "Textures/serving-hatch/basecolor.004.png",
+              "source_image": "basecolor.004",
+              "color_space": "sRGB"
+            },
+            {
+              "file": "Textures/serving-hatch/normal.004.png",
+              "source_image": "normal.004",
+              "color_space": "Non-Color"
+            }
+          ]
+        },
+        {
+          "name": "Warm oak",
+          "color": [
+            0.47999998927116394,
+            0.2199999988079071,
+            0.07500000298023224,
+            1.0
+          ],
+          "images": []
+        },
+        {
+          "name": "Cream plaster",
+          "color": [
+            0.7799999713897705,
+            0.6399999856948853,
+            0.4399999976158142,
+            1.0
+          ],
+          "images": []
+        }
+      ],
+      "animated": false,
+      "armature_bones": 0
+    },
+    {
+      "id": "room",
+      "file": "room.fbx",
+      "source_bounds_blender_m": {
+        "min": [
+          -2.694999933242798,
+          -2.134999990463257,
+          -0.21000000834465027
+        ],
+        "max": [
+          2.6600000858306885,
+          2.194999933242798,
+          2.679999828338623
+        ]
+      },
+      "source_objects": [
+        "RoomArchitecture"
+      ],
+      "materials": [
+        {
+          "name": "Muted teal trim",
+          "color": [
+            0.17000000178813934,
+            0.33000001311302185,
+            0.28999999165534973,
+            1.0
+          ],
+          "images": []
+        },
+        {
+          "name": "Tile grout",
+          "color": [
+            0.5400000214576721,
+            0.36000001430511475,
+            0.23000000417232513,
+            1.0
+          ],
+          "images": []
+        },
+        {
+          "name": "Terracotta 0",
+          "color": [
+            0.5299999713897705,
+            0.23499999940395355,
+            0.11999999731779099,
+            1.0
+          ],
+          "images": []
+        },
+        {
+          "name": "Terracotta 1",
+          "color": [
+            0.5899999737739563,
+            0.2800000011920929,
+            0.15000000596046448,
+            1.0
+          ],
+          "images": []
+        },
+        {
+          "name": "Terracotta 2",
+          "color": [
+            0.6399999856948853,
+            0.3100000023841858,
+            0.1599999964237213,
+            1.0
+          ],
+          "images": []
+        },
+        {
+          "name": "Terracotta 3",
+          "color": [
+            0.5699999928474426,
+            0.25,
+            0.12999999523162842,
+            1.0
+          ],
+          "images": []
+        },
+        {
+          "name": "Cream plaster",
+          "color": [
+            0.7799999713897705,
+            0.6399999856948853,
+            0.4399999976158142,
+            1.0
+          ],
+          "images": []
+        },
+        {
+          "name": "Window blue",
+          "color": [
+            0.38999998569488525,
+            0.6600000262260437,
+            0.6800000071525574,
+            1.0
+          ],
+          "images": []
+        },
+        {
+          "name": "Warm oak",
+          "color": [
+            0.47999998927116394,
+            0.2199999988079071,
+            0.07500000298023224,
+            1.0
+          ],
+          "images": []
+        },
+        {
+          "name": "Warm brass",
+          "color": [
+            0.5699999928474426,
+            0.3199999928474426,
+            0.08500000089406967,
+            1.0
+          ],
+          "images": []
+        }
+      ],
+      "animated": false,
+      "armature_bones": 0
+    },
+    {
+      "id": "chef-prep",
+      "file": "chef-prep.fbx",
+      "source_bounds_blender_m": {
+        "min": [
+          -0.2281722128391266,
+          -0.22505579888820648,
+          0.00027867715107277036
+        ],
+        "max": [
+          0.22794707119464874,
+          0.22529028356075287,
+          1.6491366624832153
+        ]
+      },
+      "source_objects": [
+        "chef-prep",
+        "chef-prep_rig"
+      ],
+      "materials": [
+        {
+          "name": "Painted character",
+          "color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "images": [
+            {
+              "file": "Textures/chef-prep/basecolor.png",
+              "source_image": "basecolor",
+              "color_space": "sRGB"
+            },
+            {
+              "file": "Textures/chef-prep/normal.png",
+              "source_image": "normal",
+              "color_space": "Non-Color"
+            }
+          ]
+        }
+      ],
+      "animated": true,
+      "armature_bones": 20
+    },
+    {
+      "id": "chef-cook",
+      "file": "chef-cook.fbx",
+      "source_bounds_blender_m": {
+        "min": [
+          -0.25491082668304443,
+          -0.2631138265132904,
+          0.0004895279416814446
+        ],
+        "max": [
+          0.2531279921531677,
+          0.26329901814460754,
+          1.8000316619873047
+        ]
+      },
+      "source_objects": [
+        "chef-cook",
+        "chef-cook_rig"
+      ],
+      "materials": [
+        {
+          "name": "Painted character",
+          "color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "images": [
+            {
+              "file": "Textures/chef-cook/basecolor.png",
+              "source_image": "basecolor",
+              "color_space": "sRGB"
+            },
+            {
+              "file": "Textures/chef-cook/normal.png",
+              "source_image": "normal",
+              "color_space": "Non-Color"
+            }
+          ]
+        }
+      ],
+      "animated": true,
+      "armature_bones": 20
+    }
+  ]
+}

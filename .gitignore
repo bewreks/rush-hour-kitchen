@@ -1,0 +1,44 @@
+# Local generation/runtime data and prepared deliverable archives.
+/.cache/
+/work/
+/outputs/*
+!/outputs/CONTROLS.md
+!/outputs/G1-QA/
+/outputs/G1-QA/*
+!/outputs/G1-QA/*.md
+!/outputs/G1-QA/*.json
+!/outputs/G1-QA/*.xml
+
+# Unity caches, machine-specific files, generated builds.
+/game/[Ll]ibrary/
+/game/[Tt]emp/
+/game/[Oo]bj/
+/game/[Bb]uild/
+/game/[Bb]uilds/
+/game/[Ll]ogs/
+/game/[Uu]ser[Ss]ettings/
+/game/MemoryCaptures/
+/game/Recordings/
+/game/.vs/
+/game/.idea/
+/game/*.csproj
+/game/*.sln
+/game/*.slnx
+/game/*.user
+*.pidb
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.blend1
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Credentials and local configuration are never source assets.
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key

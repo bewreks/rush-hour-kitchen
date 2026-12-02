@@ -1,0 +1,7 @@
+{
+  "name": "RHK.Core",
+  "rootNamespace": "RHK.Core",
+  "references": [],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

@@ -1,0 +1,8 @@
+.harness-root { flex-grow: 1; }
+.diagnostic-panel { position: absolute; left: 18px; top: 18px; width: 300px; padding: 18px; background-color: rgb(249, 238, 214); border-radius: 12px; color: rgb(57, 43, 33); }
+.title { font-size: 19px; -unity-font-style: bold; white-space: normal; }
+.caption { white-space: normal; margin-top: 8px; margin-bottom: 8px; font-size: 13px; }
+.status { white-space: normal; margin-top: 10px; margin-bottom: 10px; font-size: 16px; }
+Button { min-height: 34px; margin-top: 4px; background-color: rgb(79, 119, 105); color: rgb(255, 250, 239); border-radius: 6px; }
+.settings-overlay { position: absolute; left: 0; top: 0; right: 0; bottom: 0; justify-content: center; align-items: center; background-color: rgba(30, 25, 20, .5); display: none; }
+.settings-card { width: 430px; max-width: 90%; padding: 24px; background-color: rgb(249, 238, 214); border-radius: 12px; }

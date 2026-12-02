@@ -1,0 +1,6 @@
+{
+  "name": "RHK.G1Import.Editor",
+  "references": ["RHK.Editor", "Unity.Cinemachine"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

@@ -1,0 +1,9 @@
+{
+  "name": "RHK.Persistence",
+  "rootNamespace": "RHK.Persistence",
+  "references": [
+    "RHK.Application.Contracts"
+  ],
+  "autoReferenced": true,
+  "noEngineReferences": false
+}

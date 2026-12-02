@@ -1,0 +1,18 @@
+{
+  "name": "RHK.Editor",
+  "rootNamespace": "RHK.Editor",
+  "references": [
+    "RHK.Core",
+    "RHK.Application.Contracts",
+    "RHK.Bootstrap",
+    "RHK.Presentation",
+    "Unity.InputSystem",
+    "Unity.Cinemachine",
+    "VContainer"
+  ],
+  "autoReferenced": true,
+  "noEngineReferences": false,
+  "includePlatforms": [
+    "Editor"
+  ]
+}

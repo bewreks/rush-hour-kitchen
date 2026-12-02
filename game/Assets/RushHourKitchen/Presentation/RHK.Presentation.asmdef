@@ -1,0 +1,10 @@
+{
+  "name": "RHK.Presentation",
+  "rootNamespace": "RHK.Presentation",
+  "references": [
+    "RHK.Application.Contracts",
+    "Unity.Cinemachine"
+  ],
+  "autoReferenced": true,
+  "noEngineReferences": false
+}

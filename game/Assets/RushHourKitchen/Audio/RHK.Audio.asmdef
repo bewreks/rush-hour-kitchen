@@ -1,0 +1,9 @@
+{
+  "name": "RHK.Audio",
+  "rootNamespace": "RHK.Audio",
+  "references": [
+    "RHK.Application.Contracts"
+  ],
+  "autoReferenced": true,
+  "noEngineReferences": false
+}

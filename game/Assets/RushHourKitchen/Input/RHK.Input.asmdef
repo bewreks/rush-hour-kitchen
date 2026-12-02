@@ -1,0 +1,11 @@
+{
+  "name": "RHK.Input",
+  "rootNamespace": "RHK.Input",
+  "references": [
+    "RHK.Core",
+    "RHK.Application.Contracts",
+    "Unity.InputSystem"
+  ],
+  "autoReferenced": true,
+  "noEngineReferences": false
+}

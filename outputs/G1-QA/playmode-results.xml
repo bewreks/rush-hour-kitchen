@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="20" result="Skipped:Ignored" total="20" passed="18" failed="0" inconclusive="0" skipped="2" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.5947489">
+  <test-suite type="TestSuite" id="1033" name="Rush Hour Kitchen" fullname="Rush Hour Kitchen" runstate="Runnable" testcasecount="20" result="Skipped" label="Ignored" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.594749" total="20" passed="18" failed="0" inconclusive="0" skipped="2" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <reason>
+      <message><![CDATA[One or more child tests were ignored]]></message>
+    </reason>
+    <test-suite type="Assembly" id="1021" name="RHK.Tests.PlayMode.dll" fullname="E:/Work/rush-hour-kitchen/game/Library/ScriptAssemblies/RHK.Tests.PlayMode.dll" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.583081" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24984" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1022" name="RHK" fullname="RHK" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.582777" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1023" name="Tests" fullname="RHK.Tests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.582586" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1024" name="PlayMode" fullname="RHK.Tests.PlayMode" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.582340" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="CameraNavigationTests" fullname="RHK.Tests.PlayMode.CameraNavigationTests" classname="RHK.Tests.PlayMode.CameraNavigationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.020768" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1002" name="PM_CAMERA_001_NormalizedWheelDetentGivesVisibleReversibleZoomWithoutMovingCamera" fullname="RHK.Tests.PlayMode.CameraNavigationTests.PM_CAMERA_001_NormalizedWheelDetentGivesVisibleReversibleZoomWithoutMovingCamera" methodname="PM_CAMERA_001_NormalizedWheelDetentGivesVisibleReversibleZoomWithoutMovingCamera" classname="RHK.Tests.PlayMode.CameraNavigationTests" runstate="Runnable" seed="697528592" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.013605" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1003" name="PM_CAMERA_002_WheelCannotEscapeInjectedZoomLimitsOrRotateView" fullname="RHK.Tests.PlayMode.CameraNavigationTests.PM_CAMERA_002_WheelCannotEscapeInjectedZoomLimitsOrRotateView" methodname="PM_CAMERA_002_WheelCannotEscapeInjectedZoomLimitsOrRotateView" classname="RHK.Tests.PlayMode.CameraNavigationTests" runstate="Runnable" seed="1090940758" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.000440" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1004" name="HarnessPanelTests" fullname="RHK.Tests.PlayMode.HarnessPanelTests" classname="RHK.Tests.PlayMode.HarnessPanelTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.222147" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1005" name="PM_UI_001_TenShowHideCyclesDoNotMultiplyCommandsOrSubscriptions" fullname="RHK.Tests.PlayMode.HarnessPanelTests.PM_UI_001_TenShowHideCyclesDoNotMultiplyCommandsOrSubscriptions" methodname="PM_UI_001_TenShowHideCyclesDoNotMultiplyCommandsOrSubscriptions" classname="RHK.Tests.PlayMode.HarnessPanelTests" runstate="Runnable" seed="1519565533" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.199096" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[No Theme Style Sheet set to PanelSettings , UI will not render properly
+InputAction with path 'UI/Navigate' in asset "Assets/RushHourKitchen/Input/G1InputActions.inputactions" has 'type' set to 'InputActionType.Value', but 'InputActionType.PassThrough' was expected. The Input System's runtime UI integration relies on certain required input action definitions, some of which are missing. This means some runtime UI input may not work correctly. See <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/UISupport.html#required-actions-for-ui">Input System Manual - UI Support</a> for guidance on required actions for UI integration or see <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/ProjectWideActions.html#the-default-actions">how to revert to defaults</a>.
+]]></output>
+              </test-case>
+              <test-case id="1006" name="PM_UI_002_ReplacedSourceCannotOverwriteNewScreen" fullname="RHK.Tests.PlayMode.HarnessPanelTests.PM_UI_002_ReplacedSourceCannotOverwriteNewScreen" methodname="PM_UI_002_ReplacedSourceCannotOverwriteNewScreen" classname="RHK.Tests.PlayMode.HarnessPanelTests" runstate="Runnable" seed="1939173582" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.005151" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[No Theme Style Sheet set to PanelSettings , UI will not render properly
+InputAction with path 'UI/Navigate' in asset "Assets/RushHourKitchen/Input/G1InputActions.inputactions" has 'type' set to 'InputActionType.Value', but 'InputActionType.PassThrough' was expected. The Input System's runtime UI integration relies on certain required input action definitions, some of which are missing. This means some runtime UI input may not work correctly. See <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/UISupport.html#required-actions-for-ui">Input System Manual - UI Support</a> for guidance on required actions for UI integration or see <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/ProjectWideActions.html#the-default-actions">how to revert to defaults</a>.
+]]></output>
+              </test-case>
+              <test-case id="1007" name="PM_UI_003_ViewSendsTypedCommandsAndRendersReadOnlySnapshot" fullname="RHK.Tests.PlayMode.HarnessPanelTests.PM_UI_003_ViewSendsTypedCommandsAndRendersReadOnlySnapshot" methodname="PM_UI_003_ViewSendsTypedCommandsAndRendersReadOnlySnapshot" classname="RHK.Tests.PlayMode.HarnessPanelTests" runstate="Runnable" seed="1975267424" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.010974" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[No Theme Style Sheet set to PanelSettings , UI will not render properly
+InputAction with path 'UI/Navigate' in asset "Assets/RushHourKitchen/Input/G1InputActions.inputactions" has 'type' set to 'InputActionType.Value', but 'InputActionType.PassThrough' was expected. The Input System's runtime UI integration relies on certain required input action definitions, some of which are missing. This means some runtime UI input may not work correctly. See <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/UISupport.html#required-actions-for-ui">Input System Manual - UI Support</a> for guidance on required actions for UI integration or see <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/ProjectWideActions.html#the-default-actions">how to revert to defaults</a>.
+]]></output>
+              </test-case>
+              <test-case id="1008" name="PM_UI_004_SettingsOwnInputAndBackgroundCommandsStayInactive" fullname="RHK.Tests.PlayMode.HarnessPanelTests.PM_UI_004_SettingsOwnInputAndBackgroundCommandsStayInactive" methodname="PM_UI_004_SettingsOwnInputAndBackgroundCommandsStayInactive" classname="RHK.Tests.PlayMode.HarnessPanelTests" runstate="Runnable" seed="81150609" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.005557" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[No Theme Style Sheet set to PanelSettings , UI will not render properly
+InputAction with path 'UI/Navigate' in asset "Assets/RushHourKitchen/Input/G1InputActions.inputactions" has 'type' set to 'InputActionType.Value', but 'InputActionType.PassThrough' was expected. The Input System's runtime UI integration relies on certain required input action definitions, some of which are missing. This means some runtime UI input may not work correctly. See <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/UISupport.html#required-actions-for-ui">Input System Manual - UI Support</a> for guidance on required actions for UI integration or see <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/manual/ProjectWideActions.html#the-default-actions">how to revert to defaults</a>.
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1009" name="InputRoutingTests" fullname="RHK.Tests.PlayMode.InputRoutingTests" classname="RHK.Tests.PlayMode.InputRoutingTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.089884" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1010" name="PM_INPUT_001_CameraRequiresKitchenAndNoHigherPriorityOwner" fullname="RHK.Tests.PlayMode.InputRoutingTests.PM_INPUT_001_CameraRequiresKitchenAndNoHigherPriorityOwner" methodname="PM_INPUT_001_CameraRequiresKitchenAndNoHigherPriorityOwner" classname="RHK.Tests.PlayMode.InputRoutingTests" runstate="Runnable" seed="1589317629" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.039376" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1011" name="PM_INPUT_002_FirstRightClickPansWithoutPriorHover" fullname="RHK.Tests.PlayMode.InputRoutingTests.PM_INPUT_002_FirstRightClickPansWithoutPriorHover" methodname="PM_INPUT_002_FirstRightClickPansWithoutPriorHover" classname="RHK.Tests.PlayMode.InputRoutingTests" runstate="Runnable" seed="1008493851" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.026970" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1012" name="PM_INPUT_003_UIOrModalOrStationDragBlocksCameraAndScroll" fullname="RHK.Tests.PlayMode.InputRoutingTests.PM_INPUT_003_UIOrModalOrStationDragBlocksCameraAndScroll" methodname="PM_INPUT_003_UIOrModalOrStationDragBlocksCameraAndScroll" classname="RHK.Tests.PlayMode.InputRoutingTests" runstate="Runnable" seed="2131039038" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.007280" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1013" name="PM_INPUT_004_EnteringUIReleasesPanUntilANewPress" fullname="RHK.Tests.PlayMode.InputRoutingTests.PM_INPUT_004_EnteringUIReleasesPanUntilANewPress" methodname="PM_INPUT_004_EnteringUIReleasesPanUntilANewPress" classname="RHK.Tests.PlayMode.InputRoutingTests" runstate="Runnable" seed="153351721" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.003532" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1014" name="PM_INPUT_005_CancelGestureDoesNotResumeAnAlreadyHeldPan" fullname="RHK.Tests.PlayMode.InputRoutingTests.PM_INPUT_005_CancelGestureDoesNotResumeAnAlreadyHeldPan" methodname="PM_INPUT_005_CancelGestureDoesNotResumeAnAlreadyHeldPan" classname="RHK.Tests.PlayMode.InputRoutingTests" runstate="Runnable" seed="587089409" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.003246" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1015" name="PM_INPUT_006_UICapturedSpaceIsNotASecondGameplayCommand" fullname="RHK.Tests.PlayMode.InputRoutingTests.PM_INPUT_006_UICapturedSpaceIsNotASecondGameplayCommand" methodname="PM_INPUT_006_UICapturedSpaceIsNotASecondGameplayCommand" classname="RHK.Tests.PlayMode.InputRoutingTests" runstate="Runnable" seed="782000130" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.004802" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1016" name="PM_INPUT_007_DisposedReaderDoesNotReceiveNewDeviceInput" fullname="RHK.Tests.PlayMode.InputRoutingTests.PM_INPUT_007_DisposedReaderDoesNotReceiveNewDeviceInput" methodname="PM_INPUT_007_DisposedReaderDoesNotReceiveNewDeviceInput" classname="RHK.Tests.PlayMode.InputRoutingTests" runstate="Runnable" seed="1786856780" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.003183" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1017" name="LifetimeScopeTests" fullname="RHK.Tests.PlayMode.LifetimeScopeTests" classname="RHK.Tests.PlayMode.LifetimeScopeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.248615" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1018" name="PM_SCOPE_001_RecreateDisposesOldStateAndPreservesAppAdapters" fullname="RHK.Tests.PlayMode.LifetimeScopeTests.PM_SCOPE_001_RecreateDisposesOldStateAndPreservesAppAdapters" methodname="PM_SCOPE_001_RecreateDisposesOldStateAndPreservesAppAdapters" classname="RHK.Tests.PlayMode.LifetimeScopeTests" runstate="Runnable" seed="1517376303" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.210220" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+              </test-case>
+              <test-case id="1019" name="PM_SCOPE_002_DisposeCampaignReleasesShiftAndCanStartFresh" fullname="RHK.Tests.PlayMode.LifetimeScopeTests.PM_SCOPE_002_DisposeCampaignReleasesShiftAndCanStartFresh" methodname="PM_SCOPE_002_DisposeCampaignReleasesShiftAndCanStartFresh" classname="RHK.Tests.PlayMode.LifetimeScopeTests" runstate="Runnable" seed="485233408" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.009514" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+              </test-case>
+              <test-case id="1020" name="PM_SCOPE_003_TenShiftReplacementsDoNotLeaveOldSessionsAlive" fullname="RHK.Tests.PlayMode.LifetimeScopeTests.PM_SCOPE_003_TenShiftReplacementsDoNotLeaveOldSessionsAlive" methodname="PM_SCOPE_003_TenShiftReplacementsDoNotLeaveOldSessionsAlive" classname="RHK.Tests.PlayMode.LifetimeScopeTests" runstate="Runnable" seed="1706276400" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.027595" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1030" name="Unity.InputSystem.IntegrationTests.dll" fullname="E:/Work/rush-hour-kitchen/game/Library/ScriptAssemblies/Unity.InputSystem.IntegrationTests.dll" runstate="Runnable" testcasecount="4" result="Skipped" label="Ignored" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.006362" total="4" passed="2" failed="0" inconclusive="0" skipped="2" asserts="0">
+      <properties>
+        <property name="_PID" value="24984" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <reason>
+        <message><![CDATA[One or more child tests were ignored]]></message>
+      </reason>
+      <test-suite type="TestFixture" id="1025" name="IntegrationTests" fullname="IntegrationTests" classname="IntegrationTests" runstate="Runnable" testcasecount="4" result="Skipped" label="Ignored" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.006083" total="4" passed="2" failed="0" inconclusive="0" skipped="2" asserts="0">
+        <properties />
+        <reason>
+          <message><![CDATA[One or more child tests were ignored]]></message>
+        </reason>
+        <test-case id="1027" name="Integration_CanChangeInputBackendPlayerSettingInEditor" fullname="IntegrationTests.Integration_CanChangeInputBackendPlayerSettingInEditor" methodname="Integration_CanChangeInputBackendPlayerSettingInEditor" classname="IntegrationTests" runstate="Runnable" seed="1107648970" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.002810" asserts="0">
+          <properties>
+            <property name="Category" value="Integration" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1026" name="Integration_CanSendAndReceiveEvents" fullname="IntegrationTests.Integration_CanSendAndReceiveEvents" methodname="Integration_CanSendAndReceiveEvents" classname="IntegrationTests" runstate="Runnable" seed="2099843291" result="Passed" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.002123" asserts="0">
+          <properties>
+            <property name="Category" value="Integration" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1029" name="WindowsInput_MouseMovements_AreDetected" fullname="IntegrationTests.WindowsInput_MouseMovements_AreDetected" methodname="WindowsInput_MouseMovements_AreDetected" classname="IntegrationTests" runstate="Ignored" seed="717545029" result="Skipped" label="Ignored" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.000151" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Category" value="Integration" />
+            <property name="_SKIPREASON" value="Unstable due to 1252825" />
+          </properties>
+          <reason>
+            <message><![CDATA[Unstable due to 1252825]]></message>
+          </reason>
+        </test-case>
+        <test-case id="1028" name="WindowsInput_RemoteDesktopMouseMovements_AreDetected" fullname="IntegrationTests.WindowsInput_RemoteDesktopMouseMovements_AreDetected" methodname="WindowsInput_RemoteDesktopMouseMovements_AreDetected" classname="IntegrationTests" runstate="Ignored" seed="1665835107" result="Skipped" label="Ignored" start-time="2026-12-02 13:37:52Z" end-time="2026-12-02 13:37:52Z" duration="0.000002" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Category" value="Integration" />
+            <property name="_SKIPREASON" value="Unstable due to 1252825" />
+          </properties>
+          <reason>
+            <message><![CDATA[Unstable due to 1252825]]></message>
+          </reason>
+          <output><![CDATA[Saving results to: E:/Work/rush-hour-kitchen/outputs/G1-QA/playmode-results.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

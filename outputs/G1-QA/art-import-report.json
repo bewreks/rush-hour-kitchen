@@ -1,0 +1,155 @@
+{
+    "editor": "6000.3.24f1",
+    "blenderX": {
+        "x": -1.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "blenderY": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -1.0
+    },
+    "blenderZ": {
+        "x": 0.0,
+        "y": 1.0,
+        "z": 0.0
+    },
+    "passed": true,
+    "assets": [
+        {
+            "id": "fridge",
+            "dimensions": {
+                "x": 0.9999999403953552,
+                "y": 1.799902319908142,
+                "z": 1.0
+            },
+            "renderers": 1,
+            "bones": 0,
+            "clips": 0,
+            "dimensionsMatch": true,
+            "rigPresent": true,
+            "materialsAssigned": true,
+            "clipNames": []
+        },
+        {
+            "id": "prep-counter",
+            "dimensions": {
+                "x": 0.9999999403953552,
+                "y": 0.9005141258239746,
+                "z": 1.0
+            },
+            "renderers": 1,
+            "bones": 0,
+            "clips": 0,
+            "dimensionsMatch": true,
+            "rigPresent": true,
+            "materialsAssigned": true,
+            "clipNames": []
+        },
+        {
+            "id": "single-stove",
+            "dimensions": {
+                "x": 0.9999998211860657,
+                "y": 1.0500715970993043,
+                "z": 0.9999998211860657
+            },
+            "renderers": 1,
+            "bones": 0,
+            "clips": 0,
+            "dimensionsMatch": true,
+            "rigPresent": true,
+            "materialsAssigned": true,
+            "clipNames": []
+        },
+        {
+            "id": "assembly-counter",
+            "dimensions": {
+                "x": 1.499999761581421,
+                "y": 0.8997330069541931,
+                "z": 0.9999999403953552
+            },
+            "renderers": 1,
+            "bones": 0,
+            "clips": 0,
+            "dimensionsMatch": true,
+            "rigPresent": true,
+            "materialsAssigned": true,
+            "clipNames": []
+        },
+        {
+            "id": "serving-hatch",
+            "dimensions": {
+                "x": 2.0,
+                "y": 1.5199997425079346,
+                "z": 0.15000031888484956
+            },
+            "renderers": 1,
+            "bones": 0,
+            "clips": 0,
+            "dimensionsMatch": true,
+            "rigPresent": true,
+            "materialsAssigned": true,
+            "clipNames": []
+        },
+        {
+            "id": "room",
+            "dimensions": {
+                "x": 5.354999542236328,
+                "y": 2.890000104904175,
+                "z": 4.329999923706055
+            },
+            "renderers": 1,
+            "bones": 0,
+            "clips": 0,
+            "dimensionsMatch": true,
+            "rigPresent": true,
+            "materialsAssigned": true,
+            "clipNames": []
+        },
+        {
+            "id": "chef-prep",
+            "dimensions": {
+                "x": 0.45611852407455447,
+                "y": 1.6488573551177979,
+                "z": 0.45034605264663699
+            },
+            "renderers": 1,
+            "bones": 20,
+            "clips": 6,
+            "dimensionsMatch": true,
+            "rigPresent": true,
+            "materialsAssigned": true,
+            "clipNames": [
+                "assembly",
+                "carry",
+                "cook",
+                "idle",
+                "prep",
+                "walk"
+            ]
+        },
+        {
+            "id": "chef-cook",
+            "dimensions": {
+                "x": 0.5080389976501465,
+                "y": 1.7995413541793824,
+                "z": 0.5264126658439636
+            },
+            "renderers": 1,
+            "bones": 20,
+            "clips": 6,
+            "dimensionsMatch": true,
+            "rigPresent": true,
+            "materialsAssigned": true,
+            "clipNames": [
+                "assembly",
+                "carry",
+                "cook",
+                "idle",
+                "prep",
+                "walk"
+            ]
+        }
+    ]
+}

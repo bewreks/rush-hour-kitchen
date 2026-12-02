@@ -1,0 +1,19 @@
+{
+  "name": "RHK.Bootstrap",
+  "rootNamespace": "RHK.Bootstrap",
+  "references": [
+    "RHK.Core",
+    "RHK.Application.Contracts",
+    "RHK.Application",
+    "RHK.UI",
+    "RHK.Input",
+    "RHK.Presentation",
+    "RHK.Audio",
+    "RHK.Persistence",
+    "VContainer",
+    "Unity.InputSystem",
+    "Unity.Cinemachine"
+  ],
+  "autoReferenced": true,
+  "noEngineReferences": false
+}
