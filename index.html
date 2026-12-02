@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rush Hour Kitchen · G1</title>
+  <title>Rush Hour Kitchen · Шеф смены</title>
   <style>
     html,body{margin:0;width:100%;height:100%;background:#ddd5bf;color:#3d3026;font:16px system-ui}
     body{height:100dvh}
@@ -14,25 +14,25 @@
   </style>
 </head>
 <body>
-  <canvas id="unity-canvas" tabindex="-1" aria-label="Диагностический Unity-стенд Rush Hour Kitchen"></canvas>
-  <section id="load-status" aria-live="polite"><h1>Rush Hour Kitchen · G1</h1><p id="load-message">Загрузка диагностического стенда…</p></section>
+  <canvas id="unity-canvas" tabindex="-1" aria-label="Rush Hour Kitchen — управление кухней"></canvas>
+  <section id="load-status" aria-live="polite"><h1>Шеф смены</h1><p id="load-message">Загрузка кухни…</p></section>
   <script>
     const canvas = document.querySelector('#unity-canvas');
     const status = document.querySelector('#load-status');
     const message = document.querySelector('#load-message');
     const build = 'Build/';
     const script = document.createElement('script');
-    script.src = build + 'dbbbf52068905b8440ed84b6175ff6ae.loader.js';
+    script.src = build + '5f0a3362e25a9a19e8a7a520796ee603.loader.js';
     const fail = error => {
       status.hidden = false;
-      message.textContent = 'Не удалось запустить Unity-стенд.\n' + String(error);
+      message.textContent = 'Не удалось запустить игру.\n' + String(error);
       console.error(error);
     };
     script.onerror = () => fail('Не загружен Unity loader. Проверьте адрес и файлы сборки.');
     script.onload = () => createUnityInstance(canvas, {
-      dataUrl: build + '143e5309ce556b3c67b9ef33be607c2d.data',
-      frameworkUrl: build + '9f4f1d3161adb1637d47fc9c9ec5f50c.framework.js',
-      codeUrl: build + '0248b7c15601e89927de39cf34057f22.wasm',
+      dataUrl: build + '04456402ba8183e4f1abfd346061b285.data',
+      frameworkUrl: build + 'c8e5c2ea65e0c1c9890315f59895ac13.framework.js',
+      codeUrl: build + '6e56e469ce59c860b710c3f37d1cbe44.wasm',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: "RushHourKitchen",
       productName: "Rush Hour Kitchen",
@@ -40,7 +40,7 @@
       matchWebGLToCanvasSize: true,
       devicePixelRatio: 1
     }, progress => {
-      message.textContent = 'Загрузка диагностического стенда: ' + Math.round(progress * 100) + '%';
+      message.textContent = 'Загрузка кухни: ' + Math.round(progress * 100) + '%';
     }).then(instance => {
       window.unityInstance = instance;
       status.hidden = true;
