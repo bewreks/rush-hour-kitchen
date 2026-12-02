@@ -1,0 +1,68 @@
+{
+  "url": "https://bewreks.github.io/rush-hour-kitchen/",
+  "checkedUtc": "2026-12-02T13:43:52.804828+00:00",
+  "scope": "Unauthenticated HTTP artifact integrity, not FPS or browser interaction.",
+  "status": "PASS",
+  "files": [
+    {
+      "path": "Build/0c5d2e769859bf1ad443a9d46c33a1a0.loader.js",
+      "http": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "contentEncoding": null,
+      "bytes": 58343,
+      "sha256": "797674db18701d51affe566532a9367fd2289280cf644660ddb90de28c82d05d",
+      "matchesLocalBytes": true,
+      "isLfsPointer": false,
+      "downloadSeconds": 0.332,
+      "passed": true
+    },
+    {
+      "path": "Build/6c01a2b4e931de3c4b42baf7f4700186.data",
+      "http": 200,
+      "contentType": "application/octet-stream",
+      "contentEncoding": null,
+      "bytes": 25279733,
+      "sha256": "c8c2335cbfbc1fab1310e169d73b58edd3c420990a3a26a6be71d5e26c868070",
+      "matchesLocalBytes": true,
+      "isLfsPointer": false,
+      "downloadSeconds": 2.103,
+      "passed": true
+    },
+    {
+      "path": "Build/793c387b2edd8c884768bf027425ca01.wasm",
+      "http": 200,
+      "contentType": "application/wasm",
+      "contentEncoding": null,
+      "bytes": 73050987,
+      "sha256": "a814bf777273e3382aff9ef2425d340f587e00716a3c338df3af9ae795beda27",
+      "matchesLocalBytes": true,
+      "isLfsPointer": false,
+      "downloadSeconds": 40.283,
+      "passed": true
+    },
+    {
+      "path": "Build/cf46f6c68b368fa37f75bd2b3c667da3.framework.js",
+      "http": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "contentEncoding": null,
+      "bytes": 798410,
+      "sha256": "cc6f59045e1c2d4b95f84212d4623248714187ce24aad563a6630d5940eb8e1b",
+      "matchesLocalBytes": true,
+      "isLfsPointer": false,
+      "downloadSeconds": 0.407,
+      "passed": true
+    },
+    {
+      "path": "index.html",
+      "http": 200,
+      "contentType": "text/html; charset=utf-8",
+      "contentEncoding": null,
+      "bytes": 2409,
+      "sha256": "ba21d7a5c43bea087f41f7acd0f40e2a0b4748e0b44e960b4cf8d88ebbb29dcb",
+      "matchesLocalBytes": true,
+      "isLfsPointer": false,
+      "downloadSeconds": 0.454,
+      "passed": true
+    }
+  ]
+}
