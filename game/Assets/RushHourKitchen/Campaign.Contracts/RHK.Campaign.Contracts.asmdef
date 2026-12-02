@@ -1,0 +1,11 @@
+{
+  "name": "RHK.Campaign.Contracts",
+  "rootNamespace": "RHK.Campaign.Contracts",
+  "references": [
+    "RHK.Core",
+    "RHK.Kitchen.Contracts",
+    "RHK.Economy.Contracts"
+  ],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

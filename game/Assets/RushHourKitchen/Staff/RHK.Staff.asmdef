@@ -1,0 +1,10 @@
+{
+  "name": "RHK.Staff",
+  "rootNamespace": "RHK.Staff",
+  "references": [
+    "RHK.Core",
+    "RHK.Staff.Contracts"
+  ],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

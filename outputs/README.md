@@ -7,6 +7,6 @@
 - [ТЗ](TECHNICAL-SPEC.md), [аудит изменений UI/Addressables](UI-SYSTEM-QA/CHANGE-IMPACT.md) и [фактические проверки](UI-SYSTEM-QA/REPORT.md).
 - [Запросы изображений](visual-kit-v1/PROMPTS.md) и [проверки UI](ui-prototype/QA.md).
 
-HTML-интерфейс готов как референс. В Unity реализуется архитектурный диагностический стенд: общая система экранов, окон, попапов, загрузок и основа событийного контента через Addressables. Симуляция смены ещё не реализована. [Unity-стенд опубликован на GitHub Pages](https://bewreks.github.io/rush-hour-kitchen/), [исходники — на GitHub](https://github.com/bewreks/rush-hour-kitchen). Локальные исходники генераций и HTML-референс не считаются Web-сборкой; перенос в Figma не выполнялся. Результаты новой доработки уточняются в UI-SYSTEM-QA, наличие файлов не означает приёмку.
+HTML-интерфейс готов как референс. В Unity реализованы архитектурное основание, общая UI-система и адаптер Addressables. В G2 добавлена чистая симуляция кухни; [отчёт QA](G2-QA/REPORT.md) содержит результаты 178 тестов и независимого headless-сценария. Связка симуляции с игровой сценой/UI и полная кампания ещё впереди. [Опубликованный Unity-стенд](https://bewreks.github.io/rush-hour-kitchen/) пока показывает G1/UI/Content, [исходники G2 — на GitHub](https://github.com/bewreks/rush-hour-kitchen). Локальные исходники генераций и HTML-референс не считаются Web-сборкой; перенос в Figma не выполнялся.
 
 [Станции под целые плитки — игровые GLB](3d-assets-v1/modular-stations/README.md).

@@ -1,0 +1,26 @@
+{
+  "name": "RHK.Tests.G2",
+  "rootNamespace": "RHK.Tests.G2",
+  "references": [
+    "RHK.Core",
+    "RHK.Kitchen.Contracts",
+    "RHK.Kitchen",
+    "RHK.Staff.Contracts",
+    "RHK.Staff",
+    "RHK.Orders.Contracts",
+    "RHK.Orders",
+    "RHK.Economy.Contracts",
+    "RHK.Economy",
+    "RHK.Campaign.Contracts",
+    "RHK.Application.Contracts",
+    "RHK.Application"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

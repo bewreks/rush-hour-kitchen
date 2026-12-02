@@ -1,0 +1,26 @@
+{
+  "baseline": "86216aa",
+  "requirementsBefore": 87,
+  "requirementsAfter": 88,
+  "removedRequirements": [],
+  "addedRequirements": [
+    "REQ-START-001"
+  ],
+  "decisionsBefore": 41,
+  "decisionsAfter": 43,
+  "removedDecisions": [],
+  "baselineNumericGddTableRows": 27,
+  "removedOrChangedNumericRows": [],
+  "copies": {
+    "GDD.md": {
+      "identical": true,
+      "sha256": "4c17720764ee32c9aeb0b0f6c26812adead82815f94165ed85811f5290b8c8e3"
+    },
+    "TECHNICAL-SPEC.md": {
+      "identical": true,
+      "sha256": "b50b24a60a21853ef13533a37426e44dc02fc2d21f0016797a2358881ecacaaf"
+    }
+  },
+  "scope": "Document integrity only. New decisions DEC-027/028 clarify buffer pickup and Start stock guard; no gameplay table balance changes.",
+  "status": "PASS"
+}

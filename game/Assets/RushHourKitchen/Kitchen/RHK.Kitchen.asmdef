@@ -1,0 +1,10 @@
+{
+  "name": "RHK.Kitchen",
+  "rootNamespace": "RHK.Kitchen",
+  "references": [
+    "RHK.Core",
+    "RHK.Kitchen.Contracts"
+  ],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

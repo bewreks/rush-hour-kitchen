@@ -1,0 +1,1 @@
+{"name":"RHK.G2.Editor","rootNamespace":"RHK.G2.Editor","references":["RHK.Core","RHK.Application","RHK.Application.Contracts","RHK.Kitchen.Contracts","RHK.Staff.Contracts","RHK.Orders.Contracts","RHK.Campaign.Contracts","RHK.Economy.Contracts"],"includePlatforms":["Editor"],"autoReferenced":true}

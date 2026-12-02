@@ -1,0 +1,236 @@
+{
+    "result": "PASS",
+    "fixture": "one-burger-procurement-replay-v1",
+    "editor": "6000.3.24f1",
+    "note": "Technical one-guest fixture with goal=1; not a campaign-balance or renderer/FPS/4GB-VM acceptance. Stopwatch measures the headless Step loop only.",
+    "stateSha256": "ae3f00e5e6d30390546b12ab72a8fbc6fadb1798d565a02cb8a10865831cca9c",
+    "ticks": 2400,
+    "deliveryTick": 370,
+    "money": 172,
+    "revenue": 24,
+    "procurement": 22,
+    "fixedCosts": 50,
+    "fines": 0,
+    "consumedCost": 10,
+    "stars": 3,
+    "orderTransportTicks": 180,
+    "orderWorkingTicks": 190,
+    "orderWaitingTicks": 0,
+    "orderTotalTicks": 370,
+    "replayMatches": true,
+    "elapsedPartitionsMatch": true,
+    "stepLoopMilliseconds": 32.4187,
+    "stationUsage": [
+        {
+            "station": "assembly",
+            "reservedTicks": 105,
+            "workTicks": 40
+        },
+        {
+            "station": "fridge",
+            "reservedTicks": 10,
+            "workTicks": 10
+        },
+        {
+            "station": "hatch",
+            "reservedTicks": 55,
+            "workTicks": 10
+        },
+        {
+            "station": "prep",
+            "reservedTicks": 50,
+            "workTicks": 30
+        },
+        {
+            "station": "stove",
+            "reservedTicks": 150,
+            "workTicks": 100
+        }
+    ],
+    "events": [
+        {
+            "tick": 0,
+            "amount": 22,
+            "order": 0,
+            "task": 0,
+            "kind": "Purchase",
+            "entity": ""
+        },
+        {
+            "tick": 0,
+            "amount": 0,
+            "order": 0,
+            "task": 0,
+            "kind": "Started",
+            "entity": ""
+        },
+        {
+            "tick": 0,
+            "amount": 0,
+            "order": 1,
+            "task": 0,
+            "kind": "Accepted",
+            "entity": "zone"
+        },
+        {
+            "tick": 0,
+            "amount": 0,
+            "order": 1,
+            "task": 1,
+            "kind": "TaskAssigned",
+            "entity": "fridge"
+        },
+        {
+            "tick": 0,
+            "amount": 10,
+            "order": 1,
+            "task": 1,
+            "kind": "OperationStarted",
+            "entity": "fridge"
+        },
+        {
+            "tick": 10,
+            "amount": 0,
+            "order": 1,
+            "task": 1,
+            "kind": "OperationFinished",
+            "entity": "fridge"
+        },
+        {
+            "tick": 10,
+            "amount": 0,
+            "order": 1,
+            "task": 2,
+            "kind": "TaskAssigned",
+            "entity": "prep"
+        },
+        {
+            "tick": 10,
+            "amount": 0,
+            "order": 1,
+            "task": 2,
+            "kind": "ProductPickedUp",
+            "entity": "anya"
+        },
+        {
+            "tick": 30,
+            "amount": 30,
+            "order": 1,
+            "task": 2,
+            "kind": "OperationStarted",
+            "entity": "prep"
+        },
+        {
+            "tick": 60,
+            "amount": 0,
+            "order": 1,
+            "task": 2,
+            "kind": "OperationFinished",
+            "entity": "prep"
+        },
+        {
+            "tick": 60,
+            "amount": 0,
+            "order": 1,
+            "task": 3,
+            "kind": "TaskAssigned",
+            "entity": "stove"
+        },
+        {
+            "tick": 85,
+            "amount": 0,
+            "order": 1,
+            "task": 3,
+            "kind": "ProductPickedUp",
+            "entity": "timur"
+        },
+        {
+            "tick": 110,
+            "amount": 100,
+            "order": 1,
+            "task": 3,
+            "kind": "OperationStarted",
+            "entity": "stove"
+        },
+        {
+            "tick": 210,
+            "amount": 0,
+            "order": 1,
+            "task": 3,
+            "kind": "OperationFinished",
+            "entity": "stove"
+        },
+        {
+            "tick": 210,
+            "amount": 0,
+            "order": 1,
+            "task": 4,
+            "kind": "TaskAssigned",
+            "entity": "assembly"
+        },
+        {
+            "tick": 235,
+            "amount": 0,
+            "order": 1,
+            "task": 4,
+            "kind": "ProductPickedUp",
+            "entity": "anya"
+        },
+        {
+            "tick": 275,
+            "amount": 40,
+            "order": 1,
+            "task": 4,
+            "kind": "OperationStarted",
+            "entity": "assembly"
+        },
+        {
+            "tick": 315,
+            "amount": 0,
+            "order": 1,
+            "task": 4,
+            "kind": "OperationFinished",
+            "entity": "assembly"
+        },
+        {
+            "tick": 315,
+            "amount": 0,
+            "order": 1,
+            "task": 5,
+            "kind": "TaskAssigned",
+            "entity": "hatch"
+        },
+        {
+            "tick": 315,
+            "amount": 0,
+            "order": 1,
+            "task": 5,
+            "kind": "ProductPickedUp",
+            "entity": "anya"
+        },
+        {
+            "tick": 360,
+            "amount": 10,
+            "order": 1,
+            "task": 5,
+            "kind": "OperationStarted",
+            "entity": "hatch"
+        },
+        {
+            "tick": 370,
+            "amount": 24,
+            "order": 1,
+            "task": 5,
+            "kind": "Delivered",
+            "entity": ""
+        },
+        {
+            "tick": 2400,
+            "amount": 50,
+            "order": 0,
+            "task": 0,
+            "kind": "Closed",
+            "entity": ""
+        }
+    ]
+}

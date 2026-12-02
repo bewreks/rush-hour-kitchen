@@ -2,7 +2,12 @@
   "name": "RHK.Application.Contracts",
   "rootNamespace": "RHK.Application.Contracts",
   "references": [
-    "RHK.Core"
+    "RHK.Core",
+    "RHK.Kitchen.Contracts",
+    "RHK.Staff.Contracts",
+    "RHK.Orders.Contracts",
+    "RHK.Economy.Contracts",
+    "RHK.Campaign.Contracts"
   ],
   "autoReferenced": true,
   "noEngineReferences": true
