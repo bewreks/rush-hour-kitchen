@@ -1,0 +1,350 @@
+{
+  "version": 1,
+  "origin": "outputs/audio-v1 existing local ACE-Step music and procedural SFX; unapproved candidates",
+  "entries": [
+    {
+      "id": "01-warm-preparation",
+      "music": true,
+      "loop": true,
+      "cooldown": 0.1,
+      "priority": "low",
+      "source_sha256": "55f33bef382fdaec8e0b04e77a78e6d615437b87b70dc1cdce342de61adf2968"
+    },
+    {
+      "id": "02-easy-evening",
+      "music": true,
+      "loop": true,
+      "cooldown": 0.1,
+      "priority": "low",
+      "source_sha256": "0aa0c485547c18703ee71f9491e4ff3498b1907e4bd3cbba9513bd52e403c0a7"
+    },
+    {
+      "id": "03-after-hours",
+      "music": true,
+      "loop": true,
+      "cooldown": 0.1,
+      "priority": "low",
+      "source_sha256": "f8b2ae61786f1eed767a46df214e23c4d1bd1f861a4ba8c2805c4bc136426d71"
+    },
+    {
+      "id": "ui-click-1",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.08,
+      "priority": "low",
+      "source_sha256": "4f55fe4430adb4e9978f4ab4d399e72edafee15cf16ad0baec2a997fcf323c75"
+    },
+    {
+      "id": "ui-click-2",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.08,
+      "priority": "low",
+      "source_sha256": "426037ccc9bf1f1cb3ff717b55a398dd56d02ac9fa9043f679d295401a7ac554"
+    },
+    {
+      "id": "ui-click-3",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.08,
+      "priority": "low",
+      "source_sha256": "e3807f3d50e81eb6aabf79758f39adb5bbd02fe175e674c9eb704e8c62bb2cf6"
+    },
+    {
+      "id": "ui-confirm-1",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.08,
+      "priority": "low",
+      "source_sha256": "446fc5c744642757fcf6d14af616da46b4f8ffb8b240ade7123316cfc18689fc"
+    },
+    {
+      "id": "ui-confirm-2",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.08,
+      "priority": "low",
+      "source_sha256": "eb9049a178cdfb2cab549960b78f221c8025db606d7d7abb25d241b6db41d62f"
+    },
+    {
+      "id": "ui-back",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.08,
+      "priority": "low",
+      "source_sha256": "949c09dbeb5abaa8f49c310c6489c6a1b3d2706394c294b825afc9c749ef16dc"
+    },
+    {
+      "id": "ui-denied",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.25,
+      "priority": "normal",
+      "source_sha256": "d21e887c14ed5899822d54910479ab9bbb5fbe108bf899af0de6b00d9adb8413"
+    },
+    {
+      "id": "station-place-1",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.08,
+      "priority": "low",
+      "source_sha256": "3f3c29424e9124c188a18c35c6cdbbf72fa3a68ceebd27f8d93760fe0ee6348a"
+    },
+    {
+      "id": "station-place-2",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.08,
+      "priority": "low",
+      "source_sha256": "b7c4c600f0dced45ee15f640bc122361a82f409f714fab636e26d1c84f12dcd7"
+    },
+    {
+      "id": "station-place-3",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.08,
+      "priority": "low",
+      "source_sha256": "98b96512644a8be0f8f7abc99d6e18f22d1bb7e325cc5c5f961c4af945a9dcfe"
+    },
+    {
+      "id": "station-pick",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.08,
+      "priority": "low",
+      "source_sha256": "5865485bb7e8b613c9f2374be8e79dad4b81934001098ddeb18480a42d4be720"
+    },
+    {
+      "id": "station-rotate",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.08,
+      "priority": "low",
+      "source_sha256": "ced9de5b66cd6f5a8094c130608d9d8f853d927f43b222da2d0654407cb3bf03"
+    },
+    {
+      "id": "order-new-1",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.7,
+      "priority": "normal",
+      "source_sha256": "79f2eba0c0a010f70fab487e2d1eb081514ce75d922d9d813ce1f82855e72a82"
+    },
+    {
+      "id": "order-new-2",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.7,
+      "priority": "normal",
+      "source_sha256": "259e98698c8b32106b738ce7fc32213be17b3c310d5910d977e9cbfa20084ee6"
+    },
+    {
+      "id": "dish-ready-1",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.5,
+      "priority": "normal",
+      "source_sha256": "408b2677916d6d657ccba15094167d8fbf7d8f9cc49a0187e724c2b093105914"
+    },
+    {
+      "id": "dish-ready-2",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.5,
+      "priority": "normal",
+      "source_sha256": "da6d9c612d1da5401aac075d1d2561de6f127214fb04f02a580e925fd4a5db1c"
+    },
+    {
+      "id": "order-served-1",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.35,
+      "priority": "normal",
+      "source_sha256": "d729ca7327897469d670d00078a43f8c70adde2043ad161a7c53051706b0dced"
+    },
+    {
+      "id": "order-served-2",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.35,
+      "priority": "normal",
+      "source_sha256": "e68f89fe1239bf0ed7164b803d96b95211ac1630dd7fc058d96d74986093e92c"
+    },
+    {
+      "id": "order-served-3",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.35,
+      "priority": "normal",
+      "source_sha256": "21bc0ba94c5954942c143b9ebf487ff6a79b99732e7381149ec591b331a5ca8a"
+    },
+    {
+      "id": "order-urgent",
+      "music": false,
+      "loop": false,
+      "cooldown": 4.0,
+      "priority": "high",
+      "source_sha256": "e0b3006f7cb8d06c86ef1062df5a49c408919463d8e88b512ce3470224a5661d"
+    },
+    {
+      "id": "order-lost",
+      "music": false,
+      "loop": false,
+      "cooldown": 1.0,
+      "priority": "normal",
+      "source_sha256": "981423edcf58b767d159883736b53a36a81ec41759a69e43c510721c1ff18c77"
+    },
+    {
+      "id": "shift-start",
+      "music": false,
+      "loop": false,
+      "cooldown": 1.5,
+      "priority": "high",
+      "source_sha256": "1540a0cab563ce7b4c3ed35050412513223d4347e0e1b4344ae41c2efba6159f"
+    },
+    {
+      "id": "shift-complete",
+      "music": false,
+      "loop": false,
+      "cooldown": 1.5,
+      "priority": "high",
+      "source_sha256": "daf1c2d3ed3ff5b675cdf122eabf44dacc43c4b88e4b63405e83f7c5c8c5eb52"
+    },
+    {
+      "id": "upgrade-confirm",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.5,
+      "priority": "normal",
+      "source_sha256": "d00b3af6e5552a7febb4188af2b8924a6c02aace2137039999668daddace8b82"
+    },
+    {
+      "id": "cash",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.08,
+      "priority": "low",
+      "source_sha256": "d0bf16b50adb4445095b7487ef0069c43eb6a59ce80079781a1d6d8304597cee"
+    },
+    {
+      "id": "prep-chop-1",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.09,
+      "priority": "low",
+      "source_sha256": "30025b537eda59a1a5dfe4d9f5aff62afda9979c2c5ee1fea0444a982c73915e"
+    },
+    {
+      "id": "prep-chop-2",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.09,
+      "priority": "low",
+      "source_sha256": "130b14655d1a4204adbf946ee88821f082f3e1cc5d3d1300b22f0b7da9eebf03"
+    },
+    {
+      "id": "prep-chop-3",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.09,
+      "priority": "low",
+      "source_sha256": "839f4756f8eabca72aeea96e487ac9b5994fdf842a6adf28543817b7ea454fa0"
+    },
+    {
+      "id": "prep-chop-4",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.09,
+      "priority": "low",
+      "source_sha256": "69559bcd1ec81fe4a4957d83d5bfa705ff3327161d4bcdc13ca584d9a22a13b2"
+    },
+    {
+      "id": "plate-set-1",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.08,
+      "priority": "low",
+      "source_sha256": "e286c3346fce6d1debcfd51b3a0ef41bc62e02e39cb0d3aea879d167ee5f4eb9"
+    },
+    {
+      "id": "plate-set-2",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.08,
+      "priority": "low",
+      "source_sha256": "f9f6bf751a81e27c1578a206858f5c1ea69a42d4792847d4bff458a9a14b4a24"
+    },
+    {
+      "id": "plate-set-3",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.08,
+      "priority": "low",
+      "source_sha256": "f83bb903b29dbc426e6629b186d6057d7f7672a49205de5d52724ec99e4ba922"
+    },
+    {
+      "id": "fridge-open",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.08,
+      "priority": "low",
+      "source_sha256": "ab6d2359dba0464da9e1908aaabfc91d0b608719caf58a033a77d88c9570d13a"
+    },
+    {
+      "id": "fridge-close",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.08,
+      "priority": "low",
+      "source_sha256": "f66b63e92247937057862ffcc9fb6bd18805e51e4a78379676f637e0c8986871"
+    },
+    {
+      "id": "footstep-1",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.13,
+      "priority": "low",
+      "source_sha256": "3664b790662077f620815033201a7c929822fe792e50b91cc43eaa161f7921e7"
+    },
+    {
+      "id": "footstep-2",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.13,
+      "priority": "low",
+      "source_sha256": "b63af68fa6e5605790889dbab5b7b838a9fea16e342a8a1947d839512624e4aa"
+    },
+    {
+      "id": "footstep-3",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.13,
+      "priority": "low",
+      "source_sha256": "028a7739502afbb715f71864ddd3a4d11e9c93a6378784c2bb93c3ee6aa304b7"
+    },
+    {
+      "id": "footstep-4",
+      "music": false,
+      "loop": false,
+      "cooldown": 0.13,
+      "priority": "low",
+      "source_sha256": "bf3bf254e129cb7307c0fe0fca040f13da3309213ce0b3c70da1f43ad63a75d5"
+    },
+    {
+      "id": "stove-sizzle-loop",
+      "music": false,
+      "loop": true,
+      "cooldown": 0.0,
+      "priority": "low",
+      "source_sha256": "1545680ac3a1d737f86ffb819583497f5aaaef0d001f0a22c0fc61b5c6caf09f"
+    },
+    {
+      "id": "kitchen-room-loop",
+      "music": false,
+      "loop": true,
+      "cooldown": 0.0,
+      "priority": "low",
+      "source_sha256": "d51bb921eaf176370fa64ad2da3be29e72a26f8acc8ef141f691a14826119321"
+    }
+  ]
+}

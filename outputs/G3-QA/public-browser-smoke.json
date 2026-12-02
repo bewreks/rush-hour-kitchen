@@ -1,0 +1,24 @@
+{
+  "url": "https://bewreks.github.io/rush-hour-kitchen/",
+  "browser": "Codex in-app Chromium; not full native Chrome/Edge acceptance",
+  "publication": "5b687a500da63dfd74aa87331b66e792e8cfa0d3",
+  "fullShift": {
+    "delivered": 7,
+    "lost": 3,
+    "missed": 0,
+    "money": 205,
+    "stars": 2
+  },
+  "retryObserved": "Menu restored, budget220, same forecast; revenue not accumulated",
+  "settingsObserved": "Opened and closed separate Toolkit modal on preparation, returned to same menu",
+  "homeObserved": "Main menu, Continue available before reload",
+  "warmReloadAtUtc": "2026-12-02T22:01:13.977Z",
+  "warmReloadObserved": "Menu loaded; Continue disabled because G3 campaign progress is memory-only, as stated on screen",
+  "warningErrorLogs": [],
+  "limits": [
+    "No subjective audio approval",
+    "No user bottleneck comprehension acceptance",
+    "No complete native Chrome/Edge/RMB/held-input matrix",
+    "No formal 4GB VM acceptance"
+  ]
+}

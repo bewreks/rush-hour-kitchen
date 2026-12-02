@@ -1,0 +1,4 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="GameScreen.uss" />
+    <ui:VisualElement name="game-root" class="game-root" picking-mode="Ignore" />
+</ui:UXML>

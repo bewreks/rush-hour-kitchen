@@ -1,0 +1,257 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using RHK.Application.Contracts;
+using RHK.Core;
+using RHK.Kitchen.Contracts;
+using RHK.Orders.Contracts;
+using RHK.UI.Navigation;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace RHK.UI
+{
+    public sealed class GamePanel : IPlayableInputGate,IDisposable
+    {
+        private readonly VisualElement root;
+        private readonly IPlayableSession session;
+        private readonly IGameAudio audio;
+        private readonly ISettingsRepository preferences;
+        private readonly Action newCampaign,retry;
+        private readonly Action<float> applyScale;
+        private readonly IAccessibilitySettingsRepository accessibility;
+        private readonly ToolkitUiHost host;
+        private readonly ToolkitLoadingView loadingView;
+        private readonly Dictionary<string,Label> stationTags=new Dictionary<string,Label>();
+        private readonly Dictionary<long,VisualElement> orderRows=new Dictionary<long,VisualElement>();
+        private readonly Dictionary<long,Bindings> orderBindings=new Dictionary<long,Bindings>();
+        private readonly Dictionary<string,VisualElement> recipeCards=new Dictionary<string,VisualElement>();
+        private readonly Dictionary<string,Button> crewButtons=new Dictionary<string,Button>();
+        private readonly Dictionary<string,IntegerField> quantities=new Dictionary<string,IntegerField>();
+        private VisualElement screen,content,worldArea,inspector,crewBar,actions,tagLayer;
+        private Label hud,feedback,stationInfo,serviceStatus;
+        private ProgressBar operationProgress;
+        private Bindings bindings;
+        private GameSnapshot current;
+        private GamePage? renderedPage;
+        private int pointerFrame=-1,keyboardFrame=-1;
+        private bool disposed,dragging,pendingNew;
+        private float scale=1;
+        public UiNavigationManager Navigation { get; }
+        public UiLoadingManager Loading { get; }
+        public bool IsModalOpen=>!disposed&&Navigation.IsWorldInputBlocked;
+        public bool IsStationDragging=>dragging;
+        public bool IsKeyboardCaptured=>!disposed&&(keyboardFrame==Time.frameCount||(root.focusController?.focusedElement!=null&&root.focusController.focusedElement!=worldArea));
+
+        public GamePanel(VisualElement root,IPlayableSession session,IGameAudio audio,Action requestNewCampaign,Action requestRetry,ISettingsRepository preferences=null,Action<float> applyScale=null,IAccessibilitySettingsRepository accessibility=null,bool deferAudioInitialization=false)
+        {
+            this.root=root;this.session=session;this.audio=audio;newCampaign=requestNewCampaign;retry=requestRetry;this.preferences=preferences;this.applyScale=applyScale;this.accessibility=accessibility;
+            scale=accessibility?.LoadAccessibility().UiScale??1;applyScale?.Invoke(scale);
+            host=new ToolkitUiHost(root.Q("game-root")??root);
+            loadingView=new ToolkitLoadingView(host.Loading,()=>Loading.Cancel(),RetryLoading,()=>Loading.DismissError());
+            Loading=new UiLoadingManager(loadingView,SynchronizationContext.Current,()=>Navigation?.IsMutating??false);Navigation=new UiNavigationManager(()=>Loading.IsVisible);
+            Loading.Changed+=LoadingChanged;
+            if(!deferAudioInitialization)ApplyAudioPreferences();
+            root.RegisterCallback<NavigationSubmitEvent>(NavigationSubmit,TrickleDown.TrickleDown);root.RegisterCallback<KeyDownEvent>(KeyDown);root.RegisterCallback<PointerDownEvent>(PointerDown,TrickleDown.TrickleDown);root.RegisterCallback<WheelEvent>(Wheel,TrickleDown.TrickleDown);
+            session.Changed+=Render;Render(session.Snapshot);
+        }
+        private bool Background=>!disposed&&!Navigation.IsWorldInputBlocked;
+        public void ApplyAudioPreferences()
+        {if(preferences!=null){var levels=preferences.Load();audio.SetLevels(levels.MusicPercent/100f,levels.EffectsPercent/100f);}}
+        private void Send(GameAction action)
+        {
+            if(!Background)return;var result=session.Execute(action);
+            audio.Play(result.Succeeded?(action.Kind==GameActionKind.PlaceStation?"station-place":action.Kind==GameActionKind.RotateStation?"station-rotate":"ui-confirm"):"ui-denied");
+        }
+        private void Build(GameSnapshot state)
+        {
+            var candidate=UiTemplates.Clone("GameScreen","game-screen");var owned=new Bindings();
+            if(!Navigation.ShowScreen("game."+state.Page,()=>new ToolkitUiView("game."+state.Page,candidate,host.Screens,owned.Dispose))){owned.Dispose();return;}
+            screen=candidate;bindings=owned;renderedPage=state.Page;orderRows.Clear();orderBindings.Clear();recipeCards.Clear();crewButtons.Clear();quantities.Clear();stationTags.Clear();
+            content=screen.Q("content");worldArea=screen.Q("world-area");inspector=screen.Q("inspector");crewBar=screen.Q("crew-bar");actions=screen.Q("actions");tagLayer=screen.Q("station-tags");hud=screen.Q<Label>("hud");feedback=screen.Q<Label>("feedback");
+            owned.Click(screen.Q<Button>("home"),()=>Send(new GameAction(GameActionKind.Navigate,page:GamePage.MainMenu)));
+            owned.Click(screen.Q<Button>("settings"),OpenSettings);
+            bool world=state.Page==GamePage.Kitchen||state.Page==GamePage.Service;
+            content.style.display=world?DisplayStyle.None:DisplayStyle.Flex;worldArea.style.display=world?DisplayStyle.Flex:DisplayStyle.None;inspector.style.display=world?DisplayStyle.Flex:DisplayStyle.None;
+            screen.Q<Label>("eyebrow").text=state.Page==GamePage.Service?"СМЕНА 1 · ПЕРВЫЙ ВЕЧЕР":"ШЕФ СМЕНЫ · ТВОЯ КОМАНДА. ТВОЯ КУХНЯ.";
+            screen.Q<Label>("page-title").text=Title(state.Page);
+            if(state.Page==GamePage.MainMenu)
+            {
+                var center=new VisualElement();center.AddToClassList("center-card");content.Add(center);
+                Text(center,"Выбери меню. Организуй кухню. Справься с вечерним потоком.","page-title");
+                Text(center,"Одна смена · 4 минуты · цель: "+state.Shift.Goal+" заказов и деньги ≥ 0. Прогресс этого среза хранится только до перезагрузки страницы.","card-detail");
+                AddButton(center,"new-game","Новая игра",()=>{if(!Background)return;if(current.HasCampaign)ConfirmNewGame();else PrepareAudio(true);});
+                AddButton(center,"continue-game","Продолжить",()=>PrepareAudio(false),state.HasCampaign);
+            }
+            else if(state.Page==GamePage.Menu)
+            {
+                foreach(var recipe in state.Recipes)
+                {
+                    var card=Card(recipe.Name,$"Цена {recipe.Price} · продукты {recipe.Cost}\n{recipe.Steps}"+(recipe.Unlocked?"":"\nОткроется в кампании"));content.Add(card);recipeCards.Add(recipe.Id,card);if(!recipe.Unlocked)card.AddToClassList("locked");
+                    AddButton(card.Q("card-content"),"recipe-"+recipe.Id,"Выбрать",()=>Send(new GameAction(GameActionKind.ToggleRecipe,recipe.Id)),recipe.Unlocked);
+                }
+                AddButton(actions,"next-menu","К закупке",()=>Send(new GameAction(GameActionKind.Navigate,page:GamePage.Shopping)));
+            }
+            else if(state.Page==GamePage.Shopping)
+            {
+                foreach(var line in state.Cart)
+                {
+                    var row=new VisualElement();row.AddToClassList("shopping-row");content.Add(row);var label=Text(row,line.Name+" · цена "+line.Price+"\nНа складе: "+line.Available,"shopping-label");label.name="stock-"+line.IngredientId;
+                    AddButton(row,"minus-"+line.IngredientId,"−",()=>Send(new GameAction(GameActionKind.SetCartQuantity,line.IngredientId,value:Math.Max(0,current.Cart.First(i=>i.IngredientId==line.IngredientId).Quantity-1))));
+                    var quantity=new IntegerField {name="qty-"+line.IngredientId};quantity.AddToClassList("quantity");row.Add(quantity);quantities.Add(line.IngredientId,quantity);owned.Change(quantity,(ChangeEvent<int> evt)=>Send(new GameAction(GameActionKind.SetCartQuantity,line.IngredientId,value:evt.newValue)));
+                    AddButton(row,"plus-"+line.IngredientId,"+",()=>Send(new GameAction(GameActionKind.SetCartQuantity,line.IngredientId,value:current.Cart.First(i=>i.IngredientId==line.IngredientId).Quantity+1)));
+                }
+                AddButton(actions,"forecast-cart","Закупить по прогнозу",()=>Send(new GameAction(GameActionKind.ForecastCart)));
+                AddButton(actions,"buy-cart","Оплатить закупку",()=>Send(new GameAction(GameActionKind.BuyCart)));
+                AddButton(actions,"to-menu","Меню",()=>Send(new GameAction(GameActionKind.Navigate,page:GamePage.Menu)));
+                AddButton(actions,"to-kitchen","Кухня",()=>Send(new GameAction(GameActionKind.Navigate,page:GamePage.Kitchen)));
+            }
+            else if(state.Page==GamePage.Kitchen)
+            {
+                Text(inspector,"Рабочая станция","card-title");
+                var ids=state.Shift.Stations.Select(s=>s.Id).ToArray();var labels=state.Shift.Stations.Select(s=>StationName(s.Kind)).ToList();var choice=new DropdownField(labels,0) {name="station-choice"};inspector.Add(choice);owned.Change(choice,(ChangeEvent<string> evt)=>{int index=labels.IndexOf(evt.newValue);if(index>=0)Send(new GameAction(GameActionKind.SelectStation,ids[index]));});
+                stationInfo=Text(inspector,"","card-detail");
+                AddButton(inspector,"rotate-station","Повернуть 90° · R",()=>Send(new GameAction(GameActionKind.RotateStation,value:1)));
+                AddButton(inspector,"reset-layout","Сбросить план",()=>Send(new GameAction(GameActionKind.ResetLayout)));
+                Text(inspector,"Зелёный/красный — варианты опорной клетки. Контур — корпус. Синий квадрат и стрелка — подход; не занимать.","card-detail");
+                serviceStatus=Text(inspector,"","card-detail");
+                foreach(var chef in state.Crew)
+                {var button=AddButton(crewBar,"chef-"+chef.Id,chef.Name+"\n"+chef.Skills,()=>Send(new GameAction(GameActionKind.ToggleChef,chef.Id)));button.AddToClassList("crew-card");crewButtons.Add(chef.Id,button);}
+                AddButton(actions,"prep-menu","Меню",()=>Send(new GameAction(GameActionKind.Navigate,page:GamePage.Menu)));
+                AddButton(actions,"prep-shopping","Закупка",()=>Send(new GameAction(GameActionKind.Navigate,page:GamePage.Shopping)));
+                AddButton(actions,"start-shift","Начать смену",()=>Send(new GameAction(GameActionKind.Start)));
+                screen.Q<Label>("world-hint").text="ЛКМ — выбор/перенос; стрелки — шаг 0,5 м; R/Shift+R — поворот. ПКМ — камера; колесо — масштаб.";
+            }
+            else if(state.Page==GamePage.Service)
+            {
+                Text(inspector,"Заказы · терпение","card-title");var queue=new VisualElement {name="order-list"};inspector.Add(queue);
+                stationInfo=Text(inspector,"","card-detail");operationProgress=new ProgressBar {name="station-progress",lowValue=0,highValue=100};inspector.Add(operationProgress);
+                foreach(var id in state.DraftCrew){var button=AddButton(crewBar,"select-"+id,"",()=>Send(new GameAction(GameActionKind.SelectChef,id)));button.AddToClassList("crew-card");crewButtons.Add(id,button);}
+                foreach(var id in state.DraftMenu)AddButton(actions,"close-recipe-"+id,"",()=>Send(new GameAction(GameActionKind.SetRecipeClosed,id,flag:!current.Shift.ClosedRecipes.Contains(id))));
+                AddButton(actions,"pause-shift","Пауза · Пробел",()=>Send(new GameAction(GameActionKind.TogglePause)));
+                screen.Q<Label>("world-hint").text="Space — активная пауза; срочно — приоритет заказа; 1/2 — выбор повара. ПКМ/колесо — камера. Расстановка в смене недоступна.";
+                // Starting/continuing service hands default keyboard ownership to
+                // the kitchen; otherwise the framework's first Home button would
+                // consume the first Space as a menu click instead of active pause.
+                FocusWorld();
+            }
+            else if(state.Page==GamePage.Results)
+            {
+                var finances=new VisualElement();finances.AddToClassList("report-column");content.Add(finances);Text(finances,state.Shift.GoalReached?"Смена пройдена":"Попробуем другой план","page-title");
+                Text(finances,$"Выдано {state.Shift.Delivered} / цель {state.Shift.Goal} · потеряно {state.Shift.Lost}\nУпущенный спрос: {state.Shift.Missed}\nЗвёзды: {new string('★',state.Shift.Stars)}\n\nВыручка: +{state.Shift.Revenue}\nЗакупка: −{state.Shift.PurchaseCost}\nЗарплата и накладные: −{state.Shift.FixedCosts}\nШтрафы: −{state.Shift.Fines}\nОстаток: {state.Shift.Money}\nСтоимость расхода продуктов: {state.Report?.ConsumedIngredientCost??0} (уже в закупке)","card-detail");
+                var delays=new VisualElement();delays.AddToClassList("report-column");content.Add(delays);Text(delays,"Что задерживало заказы","card-title");
+                if(state.Report!=null)Text(delays,$"Ожидание станций: {state.Report.OrderDelays.Sum(d=>d.WaitingStationTicks)/10f:0.0} заказо-с\nОжидание поваров: {state.Report.OrderDelays.Sum(d=>d.WaitingChefTicks)/10f:0.0} заказо-с\nПеренос: {state.Report.OrderDelays.Sum(d=>d.TransportTicks)/10f:0.0} заказо-с\nРабота: {state.Report.OrderDelays.Sum(d=>d.WorkingTicks)/10f:0.0} заказо-с\nПричины не пересекаются внутри одного заказа.","card-detail");
+                if(state.PreviousAttempt!=null)Text(delays,$"Прошлая попытка: {state.PreviousAttempt.Delivered} выдано, остаток {state.PreviousAttempt.Money}. Повтор заменяет результат; выручка не суммируется.","card-detail");
+                Text(delays,"Сейчас доступен первый вечер. Измените план и попробуйте обслужить больше гостей.","card-detail");
+                AddButton(actions,"retry-shift","Изменить план и повторить",RetryShift);AddButton(actions,"results-home","Главное меню",()=>Send(new GameAction(GameActionKind.Navigate,page:GamePage.MainMenu)));
+            }
+        }
+        private void Render(GameSnapshot state)
+        {
+            if(disposed)return;current=state;if(renderedPage!=state.Page)Build(state);if(renderedPage!=state.Page)return;
+            hud.text=state.Page==GamePage.Service?$"{Math.Max(0,2400-state.Shift.Tick)/10f:0} с · {state.Shift.Money} ◉ · ✓{state.Shift.Delivered}/{state.Shift.Goal} · ×{state.Shift.Lost}":state.Shift.Money+" ◉";
+            feedback.text=state.Error??(state.Page==GamePage.Shopping?"К оплате: "+state.CartCost+(state.CartPaid?" · закупка оплачена. Изменение корзины отменит эту оплату.":" · оставьте продукты на все три блюда."):state.Page==GamePage.Menu?"Выбрано "+state.DraftMenu.Count+" из 3 · ожидается "+state.Shift.PotentialDemand+" заказов.":state.Page==GamePage.Service?(state.Shift.PauseReasons==PauseReason.None?"Активная смена. Приоритет доступен и на паузе.":PauseText(state.Shift.PauseReasons)):"Изменяйте план между сменами. Каждый свободный проход сокращает путь повара.");
+            if(state.Error==null&&state.Page==GamePage.Menu&&state.DraftMenu.Count==3)feedback.text+=$" Общая плита: {state.ForecastStoveTicks/10f:0.#} с базовой работы по прогнозу. Бургер и суп делят одно место.";
+            if(state.Error==null&&state.Page==GamePage.Service&&state.Shift.Tick>=2100)feedback.text="Закрытие через "+Math.Max(0,2400-state.Shift.Tick)/10f+" с: новых заявок больше нет, заканчиваем принятые. "+(state.Shift.PauseReasons==PauseReason.None?"":PauseText(state.Shift.PauseReasons));
+            foreach(var pair in recipeCards){pair.Value.EnableInClassList("selected",state.DraftMenu.Contains(pair.Key));pair.Value.Q<Button>().text=state.DraftMenu.Contains(pair.Key)?"✓ Выбрано":"Выбрать";var option=state.Recipes.First(r=>r.Id==pair.Key);pair.Value.Q<Label>("card-detail").text=$"Цена {option.Price} · продукты {option.Cost}\n{option.Steps}\n"+(option.Unlocked?(option.ForecastCount<0?"Прогноз: выберите три блюда":"Ожидается заказов: "+option.ForecastCount):"Откроется в кампании");}
+            var forecastButton=screen.Q<Button>("forecast-cart");if(forecastButton!=null)forecastButton.SetEnabled(state.DraftMenu.Count==3);
+            var next=screen.Q<Button>("next-menu");if(next!=null)next.SetEnabled(state.DraftMenu.Count==3);
+            foreach(var line in state.Cart){if(quantities.TryGetValue(line.IngredientId,out var field))field.SetValueWithoutNotify(line.Quantity);var label=screen.Q<Label>("stock-"+line.IngredientId);if(label!=null)label.text=line.Name+" · цена "+line.Price+"\nНа складе: "+line.Available;}
+            var buy=screen.Q<Button>("buy-cart");if(buy!=null)buy.SetEnabled(!state.CartPaid&&state.CartCost<=state.Shift.Money);
+            if(state.Page==GamePage.Kitchen)
+            {
+                foreach(var pair in crewButtons)pair.Value.EnableInClassList("selected",state.DraftCrew.Contains(pair.Key));
+                var selected=state.Shift.Stations.FirstOrDefault(s=>s.Id==state.SelectedStationId);if(selected!=null){stationInfo.text=StationName(selected.Kind)+$"\n{selected.Width}×{selected.Height} клеток · {selected.Rotation*90}°\n"+(selected.IsFixed?"Выдача встроена в стену. Не переносится.":"Перенос мышью или стрелками. Рабочая сторона поворачивается вместе с корпусом.");screen.Q<DropdownField>("station-choice").SetValueWithoutNotify(StationName(selected.Kind));screen.Q<Button>("rotate-station").SetEnabled(!selected.IsFixed);}
+                serviceStatus.text=state.DraftCrew.Count+" из 2 поваров\n"+string.Join("\n",state.Issues.Take(4).Select(i=>(i.BlocksStart?"! ":"△ ")+IssueText(i,state)));screen.Q<Button>("start-shift").SetEnabled(state.CanStart);
+            }
+            if(state.Page==GamePage.Service)
+            {
+                RenderOrders(state);
+                foreach(var pair in crewButtons){var chef=state.Shift.Chefs.FirstOrDefault(c=>c.Id==pair.Key);var option=state.Crew.FirstOrDefault(c=>c.Id==pair.Key);pair.Value.text=(option?.Name??"Повар")+" · "+(chef?.TaskId>0?"Работает":IdleText(chef?.IdleReason??IdleReason.NoAcceptedOrder))+"\n"+option?.Skills;pair.Value.EnableInClassList("selected",state.SelectedChefId==pair.Key);}
+                foreach(var id in state.DraftMenu){var recipe=state.Recipes.FirstOrDefault(r=>r.Id==id);screen.Q<Button>("close-recipe-"+id).text=(recipe?.Name??id)+(state.Shift.ClosedRecipes.Contains(id)?" · закрыто":" · закрыть");}
+                screen.Q<Button>("pause-shift").text=state.Shift.PauseReasons==PauseReason.None?"Пауза · Пробел":"Продолжить · Пробел";
+                var selected=state.Shift.Stations.FirstOrDefault(s=>s.Id==state.SelectedStationId);if(selected!=null){var task=state.Shift.Tasks.FirstOrDefault(t=>t.StationId==selected.Id);stationInfo.text=StationName(selected.Kind)+"\n"+(task==null?"Свободна":task.Phase==TaskPhase.Working?"Работает "+(state.Crew.FirstOrDefault(c=>c.Id==task.ChefId)?.Name??"повар"):"Повар идёт к станции")+" · ждут этап: "+QueueFor(state,selected.Kind);operationProgress.value=task?.Phase==TaskPhase.Working?100f*(state.Shift.Tick-task.StartTick)/Math.Max(1,task.EndTick-task.StartTick):0;}
+            }
+            if(state.Page==GamePage.Kitchen||state.Page==GamePage.Service)
+                foreach(var station in state.Shift.Stations)
+                {if(!stationTags.TryGetValue(station.Id,out var tag)){tag=new Label {pickingMode=PickingMode.Ignore};tag.AddToClassList("station-tag");tagLayer.Add(tag);stationTags.Add(station.Id,tag);}var task=state.Shift.Tasks.FirstOrDefault(t=>t.StationId==station.Id);tag.text=StationName(station.Kind)+"\n"+(task==null?"Свободно":task.Phase==TaskPhase.Working?Mathf.RoundToInt(100f*(state.Shift.Tick-task.StartTick)/Math.Max(1,task.EndTick-task.StartTick))+"%":"В пути")+" · ждут "+QueueFor(state,station.Kind);}
+        }
+        private static int QueueFor(GameSnapshot state,StationKind kind)=>state.Shift.Orders.Count(o=>o.Status==OrderStatus.Active&&!state.Shift.Tasks.Any(t=>t.OrderId==o.Id)&&ExpectedStation(state,o)==kind);
+        private static StationKind ExpectedStation(GameSnapshot state,OrderSnapshot order)
+        {if(order.Stage<0)return StationKind.Fridge;var recipe=state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId);return recipe!=null&&order.Stage<recipe.Stations.Count?recipe.Stations[order.Stage]:StationKind.Hatch;}
+        private void RenderOrders(GameSnapshot state)
+        {
+            var active=state.Shift.Orders.Where(o=>o.Status==OrderStatus.Active).OrderBy(o=>o.DeadlineTick).ThenBy(o=>o.Id).ToArray();var list=screen.Q("order-list");
+            foreach(var id in orderRows.Keys.Where(id=>!active.Any(o=>o.Id==id)).ToArray()){orderBindings[id].Dispose();orderBindings.Remove(id);orderRows[id].RemoveFromHierarchy();orderRows.Remove(id);}
+            foreach(var order in active)
+            {
+                if(!orderRows.TryGetValue(order.Id,out var row)){row=new VisualElement();row.AddToClassList("order-row");Text(row,"","order-label");var rowOwned=new Bindings();bindings.Own(rowOwned.Dispose);var button=new Button {name="priority-"+order.Id,text="Срочно"};row.Add(button);rowOwned.Click(button,()=>Send(new GameAction(GameActionKind.TogglePriority,order.Id.ToString())));list.Add(row);orderRows.Add(order.Id,row);orderBindings.Add(order.Id,rowOwned);}
+                int remaining=Math.Max(0,order.DeadlineTick-state.Shift.Tick);row.Q<Label>().text="#"+order.Id+" "+(state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId)+"\n"+(remaining<100?"! ":"")+remaining/10f+" с";row.Q<Button>().text=state.Shift.PriorityOrderId==order.Id?"★":"Срочно";row.EnableInClassList("urgent",remaining<100);row.EnableInClassList("warning",remaining>=100&&remaining<200);row.style.minHeight=active.Length>7?30:42;
+            }
+        }
+        private async void PrepareAudio(bool newGame)
+        {if(!Background)return;pendingNew=newGame;var result=await Loading.RunAsync("Готовим кухню",async(ct,p)=>{await audio.PrepareAsync(ct,new AudioProgress(p));ct.ThrowIfCancellationRequested();if(newGame)newCampaign();});if(!disposed&&result.Outcome==LoadOutcome.Success)EnterPrepared();}
+        private async void RetryLoading(){if(disposed)return;var result=await Loading.RetryAsync();if(!disposed&&result.Outcome==LoadOutcome.Success)EnterPrepared();}
+        private void EnterPrepared(){if(!pendingNew)session.Execute(new GameAction(GameActionKind.Navigate,page:current.ContinuePage));}
+        private async void RetryShift()
+        {if(!Background)return;pendingNew=true;await Loading.RunAsync("Готовим повтор смены",(ct,p)=>{ct.ThrowIfCancellationRequested();retry();return System.Threading.Tasks.Task.CompletedTask;});}
+        private void ConfirmNewGame()
+        {
+            var overlay=UiTemplates.Clone("WindowShell","shell-overlay");overlay.style.display=DisplayStyle.Flex;overlay.Q<Label>("shell-title").text="Начать новую кампанию?";overlay.Q<Label>("shell-caption").text="Текущий игровой прогресс будет сброшен. Настройки сохранятся.";var owned=new Bindings();
+            var cancel=new Button {text="Отмена",name="new-game-cancel"};overlay.Q("shell-content").Add(cancel);owned.Click(cancel,()=>Navigation.CloseTopWindow());var confirm=new Button {text="Начать заново",name="new-game-confirm"};overlay.Q("shell-content").Add(confirm);owned.Click(confirm,()=>{Navigation.CloseTopWindow();PrepareAudio(true);});
+            if(!Navigation.PushWindow("confirm-new-game",()=>new ToolkitUiView("confirm-new-game",overlay,host.Windows,owned.Dispose)))owned.Dispose();
+        }
+        private void OpenSettings()
+        {
+            if(!Background)return;session.Execute(new GameAction(GameActionKind.OpenSettings));var overlay=UiTemplates.Clone("GameSettings","game-settings");var owned=new Bindings();
+            Slider music=overlay.Q<Slider>("music-level"),sfx=overlay.Q<Slider>("sfx-level"),uiScale=overlay.Q<Slider>("ui-scale");music.SetValueWithoutNotify(audio.MusicLevel);sfx.SetValueWithoutNotify(audio.SfxLevel);uiScale.SetValueWithoutNotify(scale);
+            void Levels(){audio.SetLevels(music.value,sfx.value);preferences?.Save(new AudioPreferences(Mathf.RoundToInt(music.value*100),Mathf.RoundToInt(sfx.value*100)));}
+            owned.Change(music,(ChangeEvent<float> evt)=>Levels());owned.Change(sfx,(ChangeEvent<float> evt)=>Levels());owned.Change(uiScale,(ChangeEvent<float> evt)=>{scale=evt.newValue;applyScale?.Invoke(scale);accessibility?.SaveAccessibility(new AccessibilityPreferences(scale));});owned.Click(overlay.Q<Button>("settings-close"),()=>Navigation.CloseTopWindow());
+            if(!Navigation.PushWindow("settings",()=>new ToolkitUiView("settings",overlay,host.Windows,()=>{owned.Dispose();if(!disposed)session.Execute(new GameAction(GameActionKind.CloseSettings));}))) {owned.Dispose();session.Execute(new GameAction(GameActionKind.CloseSettings));}
+        }
+        private void LoadingChanged(){if(!disposed){Navigation.RefreshInputState();loadingView.RestoreFocus();if(!Loading.IsVisible&&renderedPage!=current.Page)Render(current);}}
+        private void KeyDown(KeyDownEvent evt){if(!disposed&&evt.keyCode==KeyCode.Escape&&(Loading.HandleEscape()||Navigation.HandleEscape()))evt.StopImmediatePropagation();}
+        private void NavigationSubmit(NavigationSubmitEvent evt)
+        {
+            // Preserve UI ownership even when the submitted action replaces the page
+            // and transfers focus to the kitchen during this same input update.
+            for(var element=evt.target as VisualElement;element!=null;element=element.parent)
+                if(element.ClassListContains("input-blocker")){keyboardFrame=Time.frameCount;return;}
+        }
+        private void PointerDown(PointerDownEvent evt)=>Record(evt.target as VisualElement);
+        private void Wheel(WheelEvent evt)=>Record(evt.target as VisualElement);
+        private void Record(VisualElement element){for(;element!=null;element=element.parent)if(element.ClassListContains("input-blocker")){pointerFrame=Time.frameCount;return;}}
+        public bool IsPointerOverUI(float x,float y){if(disposed||root.panel==null)return false;if(pointerFrame==Time.frameCount)return true;var point=RuntimePanelUtils.ScreenToPanel(root.panel,new Vector2(x,Screen.height-y));for(var e=root.panel.Pick(point);e!=null;e=e.parent)if(e.ClassListContains("input-blocker"))return true;return false;}
+        public void FocusWorld(){if(worldArea!=null&&worldArea.resolvedStyle.display!=DisplayStyle.None)worldArea.Focus();else root.focusController?.focusedElement?.Blur();}
+        public void SetDragState(bool value){dragging=value;}
+        public Rect WorldViewport
+        {get{if(worldArea==null||worldArea.resolvedStyle.display==DisplayStyle.None||root.worldBound.width<=0||root.worldBound.height<=0)return new Rect(0,0,1,1);var rect=worldArea.worldBound;var all=root.worldBound;return new Rect((rect.x-all.x)/all.width,1-(rect.y+rect.height-all.y)/all.height,rect.width/all.width,rect.height/all.height);}}
+        public void PositionStationLabels(IReadOnlyDictionary<string,Vector2> positions)
+        {if(disposed||root.panel==null||tagLayer==null)return;foreach(var pair in positions)if(stationTags.TryGetValue(pair.Key,out var tag)){var point=RuntimePanelUtils.ScreenToPanel(root.panel,new Vector2(pair.Value.x,Screen.height-pair.Value.y));var local=tagLayer.WorldToLocal(point);tag.style.left=local.x-45;tag.style.top=local.y-28;}}
+        public void Dispose(){if(disposed)return;disposed=true;session.Changed-=Render;root.UnregisterCallback<NavigationSubmitEvent>(NavigationSubmit,TrickleDown.TrickleDown);root.UnregisterCallback<KeyDownEvent>(KeyDown);root.UnregisterCallback<PointerDownEvent>(PointerDown,TrickleDown.TrickleDown);root.UnregisterCallback<WheelEvent>(Wheel,TrickleDown.TrickleDown);Loading.Changed-=LoadingChanged;Loading.Dispose();Navigation.Dispose();host.Dispose();}
+        private VisualElement Card(string title,string detail){var card=UiTemplates.Clone("GameCard","card-root");card.Q<Label>("card-title").text=title;card.Q<Label>("card-detail").text=detail;return card;}
+        private Button AddButton(VisualElement parent,string name,string text,Action action,bool enabled=true){var button=new Button {name=name,text=text};parent.Add(button);button.SetEnabled(enabled);bindings.Click(button,action);return button;}
+        private static Label Text(VisualElement parent,string text,string style){var label=new Label(text);label.AddToClassList(style);parent.Add(label);return label;}
+        private static string Title(GamePage page)=>page==GamePage.MainMenu?"Шеф смены":page==GamePage.Menu?"Меню на вечер":page==GamePage.Shopping?"Закупка продуктов":page==GamePage.Kitchen?"Расстановка кухни":page==GamePage.Service?"Вечерняя смена":"Итоги вечера";
+        private static string StationName(StationKind kind)=>kind==StationKind.Fridge?"Холодильник":kind==StationKind.Prep?"Разделка":kind==StationKind.Stove?"Плита":kind==StationKind.Assembly?"Сборка":"Выдача";
+        private static string IdleText(IdleReason reason)
+        {switch(reason){case IdleReason.WaitingForProduct:return "Нужен продукт";case IdleReason.StationBusy:return "Станция занята";case IdleReason.Unreachable:return "Нет пути";case IdleReason.NoCompatibleSkill:return "Нет нужного навыка";default:return "Нет задач";}}
+        private static string PauseText(PauseReason reason)
+        {if((reason&PauseReason.Settings)!=0)return "Открыты настройки. Закройте их, чтобы продолжить.";if((reason&PauseReason.Focus)!=0)return "Пауза после ухода из вкладки. Нажмите «Продолжить».";return "Ручная пауза. Приоритеты доступны; нажмите «Продолжить».";}
+        private static string IssueText(PreparationIssue issue,GameSnapshot state)
+        {
+            var id=(issue.EntityId??"").Split(':')[0];var station=state.Shift.Stations.FirstOrDefault(s=>s.Id==id);var recipe=state.Recipes.FirstOrDefault(r=>r.Id==id);string name=station!=null?StationName(station.Kind):recipe?.Name??"Станция";
+            switch(issue.Failure){case FailureCode.InvalidCrew:return "Выберите двух поваров";case FailureCode.InvalidMenu:return "Выберите три блюда";case FailureCode.InsufficientStock:return "Нужны продукты на одну порцию каждого блюда";case FailureCode.MissingSkill:return "Не хватает навыка: "+name;case FailureCode.Unreachable:return "Нет доступного пути: "+name;case FailureCode.InvalidPlacement:return "Проверьте корпус и подход: "+name;default:return "Проверьте выбранный план";}
+        }
+        private sealed class AudioProgress:IProgress<float?> {private readonly IProgress<LoadProgress> target;public AudioProgress(IProgress<LoadProgress> target){this.target=target;}public void Report(float? value)=>target.Report(new LoadProgress(value));}
+        private sealed class Bindings:IDisposable
+        {
+            private readonly List<Action> release=new List<Action>();private bool disposed;
+            public void Own(Action cleanup)=>release.Add(cleanup);
+            public void Click(Button button,Action callback){Action guarded=()=>{if(!disposed)callback();};button.clicked+=guarded;release.Add(()=>button.clicked-=guarded);}
+            public void Change<T>(INotifyValueChanged<T> field,EventCallback<ChangeEvent<T>> callback){var element=(VisualElement)field;EventCallback<ChangeEvent<T>> guarded=evt=>{if(!disposed)callback(evt);};element.RegisterCallback(guarded);release.Add(()=>element.UnregisterCallback(guarded));}
+            public void Dispose(){if(disposed)return;disposed=true;foreach(var unbind in release)unbind();release.Clear();}
+        }
+    }
+}

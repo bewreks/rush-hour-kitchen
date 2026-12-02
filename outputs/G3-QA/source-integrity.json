@@ -1,0 +1,25 @@
+{
+  "scope": "Unity asset metadata presence/unique GUIDs and actual test XML summary; no replacement for Unity runtime tests",
+  "metaGuidCount": 364,
+  "missingMeta": [],
+  "duplicateGuids": [],
+  "tests": {
+    "editmode-results.xml": {
+      "total": "184",
+      "passed": "184",
+      "failed": "0",
+      "skipped": "0",
+      "duration": "7.8268907",
+      "result": "Passed"
+    },
+    "playmode-results.xml": {
+      "total": "59",
+      "passed": "59",
+      "failed": "0",
+      "skipped": "0",
+      "duration": "6.7610386",
+      "result": "Passed"
+    }
+  },
+  "result": "PASS"
+}

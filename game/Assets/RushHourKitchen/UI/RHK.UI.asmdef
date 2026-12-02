@@ -4,7 +4,10 @@
   "references": [
     "RHK.Core",
     "RHK.UI.Navigation",
-    "RHK.Application.Contracts"
+    "RHK.Application.Contracts",
+    "RHK.Kitchen.Contracts",
+    "RHK.Orders.Contracts",
+    "RHK.Staff.Contracts"
   ],
   "autoReferenced": true,
   "noEngineReferences": false

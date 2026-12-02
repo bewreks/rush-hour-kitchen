@@ -1,0 +1,20 @@
+{
+  "purpose": "G3 local host context; not formal 4GB VM acceptance",
+  "os": "Майкрософт Windows 11 Pro",
+  "osVersion": "10.0.22631",
+  "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor           ",
+  "ramBytes": 33443168256,
+  "graphics": [
+    {
+      "Name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+      "DriverVersion": "32.0.15.5599"
+    },
+    {
+      "Name": "Microsoft Basic Display Adapter",
+      "DriverVersion": "10.0.22621.1"
+    }
+  ],
+  "unity": "6000.3.24f1",
+  "vmStatus": "Not prepared; user deferred until after implementation and local measurement",
+  "workload": "Background applications are not controlled; no claim of isolated benchmark conditions"
+}

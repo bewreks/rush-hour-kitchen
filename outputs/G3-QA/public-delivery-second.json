@@ -1,0 +1,131 @@
+{
+  "atUtc": "2026-12-02T21:42:50.297425+00:00",
+  "url": "https://bewreks.github.io/rush-hour-kitchen",
+  "count": 11,
+  "bytes": 113671078,
+  "result": "PASS",
+  "files": [
+    {
+      "file": "Build/04456402ba8183e4f1abfd346061b285.data",
+      "url": "https://bewreks.github.io/rush-hour-kitchen/Build/04456402ba8183e4f1abfd346061b285.data",
+      "bytes": 25747950,
+      "sha256": "b9e20eb8fee4a908008ac9a1745d1540bbad07c0987b2ea89279bcec4e3355ff",
+      "status": 200,
+      "contentType": "application/octet-stream",
+      "contentEncoding": null,
+      "identical": true,
+      "pass": true
+    },
+    {
+      "file": "Build/5f0a3362e25a9a19e8a7a520796ee603.loader.js",
+      "url": "https://bewreks.github.io/rush-hour-kitchen/Build/5f0a3362e25a9a19e8a7a520796ee603.loader.js",
+      "bytes": 58343,
+      "sha256": "5b6fb14b7934d7f1e7d1105a70ae1146e396170bd2328810953616f3cd2dfcba",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "contentEncoding": null,
+      "identical": true,
+      "pass": true
+    },
+    {
+      "file": "Build/6e56e469ce59c860b710c3f37d1cbe44.wasm",
+      "url": "https://bewreks.github.io/rush-hour-kitchen/Build/6e56e469ce59c860b710c3f37d1cbe44.wasm",
+      "bytes": 80196001,
+      "sha256": "30675699e47bf31e8a95bf96234a861ce343e3448ada1b02714d59360bcfae0e",
+      "status": 200,
+      "contentType": "application/wasm",
+      "contentEncoding": null,
+      "identical": true,
+      "pass": true
+    },
+    {
+      "file": "Build/c8e5c2ea65e0c1c9890315f59895ac13.framework.js",
+      "url": "https://bewreks.github.io/rush-hour-kitchen/Build/c8e5c2ea65e0c1c9890315f59895ac13.framework.js",
+      "bytes": 812604,
+      "sha256": "24bfce65038ce896e23a17f86df4d9948f36319e684f3e79efb3578460c7c57b",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "contentEncoding": null,
+      "identical": true,
+      "pass": true
+    },
+    {
+      "file": "index.html",
+      "url": "https://bewreks.github.io/rush-hour-kitchen/index.html",
+      "bytes": 2330,
+      "sha256": "1c558cca5f4d1bb1cfc027e7ac877373504b2e87135845dafbfaee238ac106e8",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "contentEncoding": null,
+      "identical": true,
+      "pass": true
+    },
+    {
+      "file": "StreamingAssets/aa/AddressablesLink/link.xml",
+      "url": "https://bewreks.github.io/rush-hour-kitchen/StreamingAssets/aa/AddressablesLink/link.xml",
+      "bytes": 1152,
+      "sha256": "26128e6b7edcc0a06bdd2286b1d97f1222439ff9539266d428918836408f1c57",
+      "status": 200,
+      "contentType": "application/xml",
+      "contentEncoding": null,
+      "identical": true,
+      "pass": true
+    },
+    {
+      "file": "StreamingAssets/aa/catalog.bin",
+      "url": "https://bewreks.github.io/rush-hour-kitchen/StreamingAssets/aa/catalog.bin",
+      "bytes": 10248,
+      "sha256": "69fac6f3bdc080248fe87ee8fdb408b3ba3a23ec27b00552a471458363282397",
+      "status": 200,
+      "contentType": "application/octet-stream",
+      "contentEncoding": null,
+      "identical": true,
+      "pass": true
+    },
+    {
+      "file": "StreamingAssets/aa/catalog.hash",
+      "url": "https://bewreks.github.io/rush-hour-kitchen/StreamingAssets/aa/catalog.hash",
+      "bytes": 32,
+      "sha256": "73334ce14421ec23aa898f56cefa13051eeaa86a4c5132e60dfc9136d01e1aac",
+      "status": 200,
+      "contentType": "application/octet-stream",
+      "contentEncoding": null,
+      "identical": true,
+      "pass": true
+    },
+    {
+      "file": "StreamingAssets/aa/settings.json",
+      "url": "https://bewreks.github.io/rush-hour-kitchen/StreamingAssets/aa/settings.json",
+      "bytes": 851,
+      "sha256": "06a59a596064ccad845cbfe54debd3a62c4892a91dd410682dcad11e3354520f",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "contentEncoding": null,
+      "identical": true,
+      "pass": true
+    },
+    {
+      "file": "StreamingAssets/aa/WebGL/rhkgameaudio_assets_all_7d17748caef6f34e451aadca004bd510.bundle",
+      "url": "https://bewreks.github.io/rush-hour-kitchen/StreamingAssets/aa/WebGL/rhkgameaudio_assets_all_7d17748caef6f34e451aadca004bd510.bundle",
+      "bytes": 6840120,
+      "sha256": "4e20067b200970c9d3066a8ec5c9fe59d54f16919bd91f5e0f234416ea8cd181",
+      "status": 200,
+      "contentType": "application/octet-stream",
+      "contentEncoding": null,
+      "identical": true,
+      "pass": true
+    },
+    {
+      "file": "StreamingAssets/aa/WebGL/rhklocaleventdiagnostics_assets_all_8b524aff9888563d3d0eb43452b2cd3b.bundle",
+      "url": "https://bewreks.github.io/rush-hour-kitchen/StreamingAssets/aa/WebGL/rhklocaleventdiagnostics_assets_all_8b524aff9888563d3d0eb43452b2cd3b.bundle",
+      "bytes": 1447,
+      "sha256": "adf3f787776c089567a8ea37063346653f07375e70417916799b4f890e8665d0",
+      "status": 200,
+      "contentType": "application/octet-stream",
+      "contentEncoding": null,
+      "identical": true,
+      "pass": true
+    }
+  ],
+  "scope": "HTTP byte/MIME delivery only; not UI, audio artistic, browser matrix or VM/FPS acceptance"
+}

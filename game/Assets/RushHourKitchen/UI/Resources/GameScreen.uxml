@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="GameScreen.uss" />
+    <ui:VisualElement name="game-screen" class="game-screen" picking-mode="Ignore">
+        <ui:VisualElement class="game-header input-blocker">
+            <ui:Button name="home" text="Главное меню" />
+            <ui:VisualElement class="header-titles"><ui:Label name="eyebrow" class="eyebrow"/><ui:Label name="page-title" class="page-title"/></ui:VisualElement>
+            <ui:Label name="hud" class="hud"/>
+            <ui:Button name="settings" text="Настройки" />
+        </ui:VisualElement>
+        <ui:VisualElement class="game-body" picking-mode="Ignore">
+            <ui:VisualElement name="content" class="game-content input-blocker" />
+            <ui:VisualElement name="world-area" class="world-area" picking-mode="Ignore" focusable="true" tabindex="-1">
+                <ui:Label name="world-hint" class="world-hint" picking-mode="Ignore"/>
+                <ui:VisualElement name="station-tags" class="station-tags" picking-mode="Ignore"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="inspector" class="game-inspector input-blocker" />
+        </ui:VisualElement>
+        <ui:VisualElement name="crew-bar" class="crew-bar input-blocker" />
+        <ui:VisualElement class="game-footer input-blocker">
+            <ui:Label name="feedback" class="feedback"/>
+            <ui:VisualElement name="actions" class="game-actions"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

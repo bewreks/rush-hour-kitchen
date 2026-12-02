@@ -4,7 +4,9 @@
   "references": [
     "RHK.Core",
     "RHK.Application.Contracts",
-    "Unity.InputSystem"
+    "Unity.InputSystem",
+    "RHK.Kitchen.Contracts",
+    "RHK.Staff.Contracts"
   ],
   "autoReferenced": true,
   "noEngineReferences": false

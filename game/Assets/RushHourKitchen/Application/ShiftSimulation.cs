@@ -140,6 +140,18 @@ namespace RHK.Application
                     var placement=PlacementRules.Validate(layout,command.Station);
                     if(!placement.Allowed)return new CommandResult(FailureCode.InvalidPlacement,placement.Failure+":"+placement.StationId);
                     layout=layout.Replace(command.Station);return Ok();
+                case ShiftCommandKind.ReplaceLayout:
+                    if(!prep)return new CommandResult(FailureCode.InvalidPhase);
+                    if(command.Layout.Count!=layout.Stations.Count||command.Layout.Any(s=>s==null)||command.Layout.Select(s=>s.Id).Distinct().Count()!=command.Layout.Count)return new CommandResult(FailureCode.InvalidPlacement);
+                    foreach(var proposed in command.Layout)
+                    {
+                        var known=layout.Stations.FirstOrDefault(s=>s.Id==proposed.Id);
+                        if(known==null||known.Kind!=proposed.Kind||known.ZoneId!=proposed.ZoneId||known.IsFixed&&(known.Anchor!=proposed.Anchor||known.Rotation!=proposed.Rotation))return new CommandResult(FailureCode.InvalidPlacement);
+                    }
+                    var replacement=new KitchenLayout(layout.Width,layout.Height,layout.Zones,command.Layout,layout.Blocked);
+                    foreach(var proposed in replacement.Stations)
+                        if(!PlacementRules.Validate(replacement,proposed).Allowed)return new CommandResult(FailureCode.InvalidPlacement);
+                    layout=replacement;return Ok();
                 case ShiftCommandKind.EditCart:
                     if(!prep)return new CommandResult(FailureCode.InvalidPhase);
                     if(!ValidCart(command.Cart))return new CommandResult(FailureCode.InvalidData);

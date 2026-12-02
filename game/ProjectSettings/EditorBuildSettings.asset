@@ -6,8 +6,8 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/RushHourKitchen/Scenes/G1Foundation.unity
-    guid: e9c5c5f82f5f9d440a29635c9ee78024
+    path: Assets/RushHourKitchen/Scenes/G3Kitchen.unity
+    guid: 73d348d2a69dcc745b5267acfd3cd343
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 956a3318e6aa4af419d996117d15eb6a, type: 2}
     com.unity.input.settings: {fileID: 11400000, guid: ee9137732f805334382c5332e4debc8b, type: 2}

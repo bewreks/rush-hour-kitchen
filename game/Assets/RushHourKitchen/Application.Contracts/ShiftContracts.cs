@@ -55,7 +55,7 @@ namespace RHK.Application.Contracts
         }
     }
     public enum ShiftPhase { Preparation, Running, Closed }
-    public enum ShiftCommandKind { SetMenu,SetCrew,PlaceStation,ConfirmPurchase,EditCart,Start,TogglePriority,SetRecipeClosed,SetPause,Resume }
+    public enum ShiftCommandKind { SetMenu,SetCrew,PlaceStation,ConfirmPurchase,EditCart,Start,TogglePriority,SetRecipeClosed,SetPause,Resume,ReplaceLayout }
     public enum FailureCode { None,InvalidPhase,InvalidMenu,LockedRecipe,InvalidCrew,MissingSkill,InvalidPlacement,Unreachable,WrongZone,InsufficientStock,InsufficientMoney,UnknownId,TerminalOrder,StaleContext,SequenceConflict,InvalidData,Disposed }
     public sealed class ShiftCommand
     {
@@ -69,13 +69,15 @@ namespace RHK.Application.Contracts
         public IReadOnlyList<ChefAssignment> Crew { get; }
         public StationPlacement Station { get; }
         public IReadOnlyList<StockItem> Cart { get; }
+        public IReadOnlyList<StationPlacement> Layout { get; }
         public ShiftCommand(long attemptId,long sequence,ShiftCommandKind kind,string targetId=null,bool flag=false,PauseReason pause=PauseReason.None,
-            IEnumerable<string> menu=null,IEnumerable<ChefAssignment> crew=null,StationPlacement station=null,IEnumerable<StockItem> cart=null)
+            IEnumerable<string> menu=null,IEnumerable<ChefAssignment> crew=null,StationPlacement station=null,IEnumerable<StockItem> cart=null,IEnumerable<StationPlacement> layout=null)
         {
             AttemptId=attemptId;Sequence=sequence;Kind=kind;TargetId=targetId;Flag=flag;Pause=pause;Station=station;
             Menu=Array.AsReadOnly((menu??Array.Empty<string>()).ToArray());Crew=Array.AsReadOnly((crew??Array.Empty<ChefAssignment>()).ToArray());Cart=Array.AsReadOnly((cart??Array.Empty<StockItem>()).ToArray());
+            Layout=Array.AsReadOnly((layout??Array.Empty<StationPlacement>()).ToArray());
         }
-        public string Signature => Kind+"|"+TargetId+"|"+Flag+"|"+Pause+"|"+string.Join(",",Menu)+"|"+string.Join(";",Crew.Select(c=>c==null?"<null>":c.ChefId+":"+c.ZoneId+":"+c.Spawn))+"|"+(Station==null?"":Station.Id+":"+Station.ZoneId+":"+Station.Kind+":"+Station.Anchor+":"+Station.Rotation)+"|"+string.Join(";",Cart.Select(i=>i.ZoneId+":"+i.IngredientId+":"+i.Quantity));
+        public string Signature => Kind+"|"+TargetId+"|"+Flag+"|"+Pause+"|"+string.Join(",",Menu)+"|"+string.Join(";",Crew.Select(c=>c==null?"<null>":c.ChefId+":"+c.ZoneId+":"+c.Spawn))+"|"+(Station==null?"":Station.Id+":"+Station.ZoneId+":"+Station.Kind+":"+Station.Anchor+":"+Station.Rotation)+"|"+string.Join(";",Cart.Select(i=>i.ZoneId+":"+i.IngredientId+":"+i.Quantity))+"|"+string.Join(";",Layout.Select(s=>s==null?"<null>":s.Id+":"+s.ZoneId+":"+s.Kind+":"+s.Anchor+":"+s.Rotation));
     }
     public sealed class CommandResult
     {
@@ -187,6 +189,7 @@ namespace RHK.Application.Contracts
         public int Lost => Orders.Count(o=>o.Status==OrderStatus.Lost);
         public bool GoalReached { get; }
         public int Stars { get; }
+        public int Goal { get; }
         public IReadOnlyList<string> Menu { get; }
         public IReadOnlyList<string> ClosedRecipes { get; }
         public IReadOnlyList<ChefAssignment> CrewAssignments { get; }
@@ -205,7 +208,7 @@ namespace RHK.Application.Contracts
             Orders=Array.AsReadOnly(orders.OrderBy(o=>o.Id).ToArray());Products=Array.AsReadOnly(products.OrderBy(p=>p.OrderId).ToArray());Chefs=Array.AsReadOnly(chefs.OrderBy(c=>c.Id,StringComparer.Ordinal).ToArray());Tasks=Array.AsReadOnly(tasks.OrderBy(t=>t.Id).ToArray());Stock=Array.AsReadOnly(stock.ToArray());Stations=Array.AsReadOnly(stations.ToArray());Events=Array.AsReadOnly(events.ToArray());
             Menu=Array.AsReadOnly((menu??Array.Empty<string>()).OrderBy(s=>s,StringComparer.Ordinal).ToArray());ClosedRecipes=Array.AsReadOnly((closedRecipes??Array.Empty<string>()).OrderBy(s=>s,StringComparer.Ordinal).ToArray());CrewAssignments=Array.AsReadOnly((crew??Array.Empty<ChefAssignment>()).OrderBy(c=>c.ChefId,StringComparer.Ordinal).ToArray());Upgrades=upgrades;Seed=seed;
             OrderDelays=Array.AsReadOnly((orderDelays??Array.Empty<OrderDelaySnapshot>()).OrderBy(o=>o.OrderId).ToArray());StationUsage=Array.AsReadOnly((stationUsage??Array.Empty<StationUsageSnapshot>()).OrderBy(s=>s.StationId,StringComparer.Ordinal).ToArray());MovementPersonTicks=movementPersonTicks;WorkingPersonTicks=workingPersonTicks;
-            GoalReached=phase==ShiftPhase.Closed&&Delivered>=goal&&money>=0;
+            Goal=goal;GoalReached=phase==ShiftPhase.Closed&&Delivered>=goal&&money>=0;
             Stars=phase!=ShiftPhase.Closed?0:(GoalReached?1:0)+(potential>0&&(long)Delivered*5>=(long)potential*4?1:0)+(Delivered>0&&Orders.Where(o=>o.Status==OrderStatus.Delivered).Sum(o=>(long)o.CompletedTick-o.ArrivalTick)<=Delivered*400L?1:0);
         }
         public string ToCanonicalString()

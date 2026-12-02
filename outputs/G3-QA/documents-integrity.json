@@ -1,0 +1,24 @@
+{
+  "baseline": "14b8d2b",
+  "requirementsBefore": 88,
+  "requirementsAfter": 88,
+  "removedRequirements": [],
+  "addedRequirements": [],
+  "decisionsBefore": 43,
+  "decisionsAfter": 43,
+  "removedDecisions": [],
+  "baselineNumericGddTableRows": 27,
+  "removedOrChangedNumericRows": [],
+  "copies": {
+    "GDD.md": {
+      "identical": true,
+      "sha256": "eca181b942199d9ac59b47053a66701de5ce43ffe23b7eeb409a1b61260796f6"
+    },
+    "TECHNICAL-SPEC.md": {
+      "identical": true,
+      "sha256": "abaa1f56793e7ff0d0768f68af64f2bd6b815227496a39157a44bc85f1f51a50"
+    }
+  },
+  "scope": "Document integrity only. G3 records verified implementation and remaining acceptance gates; requirements, decisions and numerical gameplay tables stay unchanged.",
+  "status": "PASS"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "RHK.G3.Editor",
+  "rootNamespace": "RHK.G3.Editor",
+  "references": [
+    "RHK.Application",
+    "RHK.Application.Contracts",
+    "RHK.Core"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}

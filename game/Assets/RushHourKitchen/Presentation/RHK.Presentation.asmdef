@@ -3,7 +3,11 @@
   "rootNamespace": "RHK.Presentation",
   "references": [
     "RHK.Application.Contracts",
-    "Unity.Cinemachine"
+    "Unity.Cinemachine",
+    "RHK.Core",
+    "RHK.Kitchen.Contracts",
+    "RHK.Orders.Contracts",
+    "RHK.Staff.Contracts"
   ],
   "autoReferenced": true,
   "noEngineReferences": false

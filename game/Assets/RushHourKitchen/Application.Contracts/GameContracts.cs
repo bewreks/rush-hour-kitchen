@@ -1,0 +1,114 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using RHK.Core;
+using RHK.Kitchen.Contracts;
+
+namespace RHK.Application.Contracts
+{
+    public enum GamePage { MainMenu, Menu, Shopping, Kitchen, Service, Results }
+    public enum GameActionKind { Navigate, ToggleRecipe, ToggleChef, SetCartQuantity, BuyCart, ForecastCart, Start, TogglePriority, SetRecipeClosed, TogglePause, OpenSettings, CloseSettings, LoseFocus, Resume, SelectStation, PlaceStation, RotateStation, ResetLayout, SelectChef }
+    public sealed class GameAction
+    {
+        public GameActionKind Kind { get; }
+        public string TargetId { get; }
+        public int Value { get; }
+        public bool Flag { get; }
+        public GamePage Page { get; }
+        public Cell Anchor { get; }
+        public GameAction(GameActionKind kind,string targetId=null,int value=0,bool flag=false,GamePage page=GamePage.MainMenu,Cell anchor=default)
+        { Kind=kind;TargetId=targetId;Value=value;Flag=flag;Page=page;Anchor=anchor; }
+    }
+    public sealed class RecipeOption
+    {
+        public string Id { get; }
+        public string Name { get; }
+        public int Price { get; }
+        public int Cost { get; }
+        public bool Unlocked { get; }
+        public string Steps { get; }
+        public IReadOnlyList<StationKind> Stations { get; }
+        public int ForecastCount { get; }
+        public RecipeOption(string id,string name,int price,int cost,bool unlocked,string steps,IEnumerable<StationKind> stations=null,int forecastCount=0) {Id=id;Name=name;Price=price;Cost=cost;Unlocked=unlocked;Steps=steps;Stations=Array.AsReadOnly((stations??Array.Empty<StationKind>()).ToArray());ForecastCount=forecastCount;}
+    }
+    public sealed class CrewOption
+    {
+        public string Id { get; }
+        public string Name { get; }
+        public string Skills { get; }
+        public string ModelId { get; }
+        public CrewOption(string id,string name,string skills,string modelId) {Id=id;Name=name;Skills=skills;ModelId=modelId;}
+    }
+    public sealed class CartLine
+    {
+        public string IngredientId { get; }
+        public string Name { get; }
+        public int Price { get; }
+        public int Quantity { get; }
+        public int Available { get; }
+        public CartLine(string id,string name,int price,int quantity,int available) {IngredientId=id;Name=name;Price=price;Quantity=quantity;Available=available;}
+    }
+    public sealed class PlacementPreview
+    {
+        public StationPlacement Station { get; }
+        public bool Allowed { get; }
+        public string Reason { get; }
+        public PlacementPreview(StationPlacement station,bool allowed,string reason=null) {Station=station;Allowed=allowed;Reason=reason;}
+    }
+    public sealed class GameSnapshot
+    {
+        public GamePage Page { get; }
+        public ShiftSnapshot Shift { get; }
+        public IReadOnlyList<RecipeOption> Recipes { get; }
+        public IReadOnlyList<CrewOption> Crew { get; }
+        public IReadOnlyList<CartLine> Cart { get; }
+        public IReadOnlyList<string> DraftMenu { get; }
+        public IReadOnlyList<string> DraftCrew { get; }
+        public IReadOnlyList<PreparationIssue> Issues { get; }
+        public KitchenLayout Layout { get; }
+        public string SelectedStationId { get; }
+        public string SelectedChefId { get; }
+        public string Error { get; }
+        public bool HasCampaign { get; }
+        public GamePage ContinuePage { get; }
+        public bool CanStart { get; }
+        public bool CartPaid { get; }
+        public ShiftSnapshot PreviousAttempt { get; }
+        public ShiftReport Report { get; }
+        public int ForecastStoveTicks { get; }
+        public int CartCost=>Cart.Sum(i=>i.Price*i.Quantity);
+        public GameSnapshot(GamePage page,ShiftSnapshot shift,KitchenLayout layout=null,IEnumerable<RecipeOption> recipes=null,IEnumerable<CrewOption> crew=null,IEnumerable<CartLine> cart=null,
+            IEnumerable<string> draftMenu=null,IEnumerable<string> draftCrew=null,IEnumerable<PreparationIssue> issues=null,string selectedStationId=null,string selectedChefId=null,string error=null,
+            bool hasCampaign=false,GamePage continuePage=GamePage.Menu,bool canStart=false,bool cartPaid=false,ShiftSnapshot previousAttempt=null,ShiftReport report=null,int forecastStoveTicks=0)
+        {
+            Page=page;Shift=shift;Layout=layout;Recipes=Array.AsReadOnly((recipes??Array.Empty<RecipeOption>()).ToArray());Crew=Array.AsReadOnly((crew??Array.Empty<CrewOption>()).ToArray());Cart=Array.AsReadOnly((cart??Array.Empty<CartLine>()).ToArray());
+            DraftMenu=Array.AsReadOnly((draftMenu??Array.Empty<string>()).ToArray());DraftCrew=Array.AsReadOnly((draftCrew??Array.Empty<string>()).ToArray());Issues=Array.AsReadOnly((issues??Array.Empty<PreparationIssue>()).ToArray());SelectedStationId=selectedStationId;SelectedChefId=selectedChefId;Error=error;HasCampaign=hasCampaign;ContinuePage=continuePage;CanStart=canStart;CartPaid=cartPaid;PreviousAttempt=previousAttempt;Report=report;ForecastStoveTicks=forecastStoveTicks;
+        }
+    }
+    public interface IPlayableSession : IDisposable
+    {
+        GameSnapshot Snapshot { get; }
+        event Action<GameSnapshot> Changed;
+        CommandResult Execute(GameAction action);
+        int AdvanceElapsedMilliseconds(long milliseconds);
+        PlacementPreview PreviewPlacement(string stationId,Cell anchor,int rotation);
+        IPlayableSession CreateRetry();
+    }
+    /// <summary>A replacement factory that leaves the current owner alive until composition commits.</summary>
+    public interface IRetryCandidateSource
+    {
+        IPlayableSession CreateRetryCandidate();
+    }
+    public interface IPlayfieldInteraction
+    {
+        bool TryGetCell(float screenX,float screenY,out Cell cell);
+        string PickStation(float screenX,float screenY);
+        void ShowPreview(PlacementPreview preview);
+        void ClearPreview();
+    }
+    public interface IPlayableInputGate : IInputGate
+    {
+        void FocusWorld();
+        void SetDragState(bool dragging);
+    }
+}

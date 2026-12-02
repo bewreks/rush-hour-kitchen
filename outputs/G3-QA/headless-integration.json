@@ -1,0 +1,16 @@
+{
+    "kind": "actual PlayableSession first shift and retry; not rendered Web/user/audio/performance acceptance",
+    "ticks": 2400,
+    "potential": 10,
+    "delivered": 7,
+    "lost": 3,
+    "missed": 0,
+    "money": 205,
+    "revenue": 108,
+    "procurement": 67,
+    "fixedCosts": 50,
+    "fines": 6,
+    "retryMatches": true,
+    "firstStateSha256": "f73a56b810e8fa2a98e76604b732e9d2ae7076d19c0c9f2d241942792ec021cb",
+    "retryStateSha256": "f73a56b810e8fa2a98e76604b732e9d2ae7076d19c0c9f2d241942792ec021cb"
+}

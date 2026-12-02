@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="GameScreen.uss" />
+    <ui:VisualElement name="game-settings" class="game-modal input-blocker">
+        <ui:VisualElement class="settings-card">
+            <ui:Label text="Настройки" class="page-title"/>
+            <ui:Label text="Музыка и эффекты независимы. Ручная пауза и пауза после ухода из вкладки сохраняются." class="card-detail"/>
+            <ui:Slider name="music-level" label="Музыка" low-value="0" high-value="1"/>
+            <ui:Slider name="sfx-level" label="Эффекты" low-value="0" high-value="1"/>
+            <ui:Slider name="ui-scale" label="Масштаб UI" low-value="0.9" high-value="1.05"/>
+            <ui:Label text="Тряска камеры и вспышки в этом срезе отсутствуют. Все предупреждения видны без звука." class="card-detail"/>
+            <ui:Button name="settings-close" text="Закрыть настройки"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

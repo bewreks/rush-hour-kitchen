@@ -1,0 +1,281 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: RHK Game Audio
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: RHK Game Audio
+  m_GUID: e8eb3a3de226c854e87e18641b11ccdc
+  m_SerializeEntries:
+  - m_GUID: 09f2b851b074c5d47b483edaadb9f06f
+    m_Address: audio/default/kitchen-room-loop
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0bc3da357578d5a4997cbd31ac8b56f7
+    m_Address: audio/default/order-new-1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0e15dc31a4145d54fae32e0462a526ba
+    m_Address: audio/default/station-place-1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 135cc77e21f492d4d9266852276a1858
+    m_Address: audio/default/footstep-4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1ba739ad16ff6f34a8e7a1218981c2a5
+    m_Address: audio/default/plate-set-2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 237f0f858fee2e948953db1f9505db93
+    m_Address: audio/default/dish-ready-1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2d3318eb0090464448c3dc13d34a953c
+    m_Address: audio/default/station-rotate
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2d9719d27dabe2b4b8b1f31ae4092d40
+    m_Address: audio/default/02-easy-evening
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 33670610fc2075544aea46f4a42e93b3
+    m_Address: audio/default/ui-click-3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3b66c5118456cf541ac48968a5a1b6ea
+    m_Address: audio/default/fridge-close
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 40ca81d94c9eaa748bd8f7427355defe
+    m_Address: audio/default/shift-start
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 422c89e0171c7f145b29566d1f07e6de
+    m_Address: audio/default/ui-confirm-2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4295c71d163003645aa174d1808acb43
+    m_Address: audio/default/03-after-hours
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4930a09da38c3b0498750efc2fea2b6a
+    m_Address: audio/default/order-urgent
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4b35c981d77b28547a020b7dd9f2b21a
+    m_Address: audio/default/plate-set-1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4c7f1c921e6b9e84f9101c75525ad920
+    m_Address: audio/default/ui-back
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 50b34d8652a0f0148a5166ae1f65f093
+    m_Address: audio/default/01-warm-preparation
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 62318ad7fa08e394d8161befee37d84b
+    m_Address: audio/default/ui-click-1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6ea926148f021a5468afe0328252a691
+    m_Address: audio/default/dish-ready-2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6faad7425a9b4434e8b3913291b2686a
+    m_Address: audio/default/order-served-2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 78fa92f2e0243a54090c5cc1e9c36e0f
+    m_Address: audio/default/ui-denied
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7ce2586d0e375ca46b3ffeca1bac438a
+    m_Address: audio/default/cash
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8a2f92a535cb1bd47a62e9cd0eae2290
+    m_Address: audio/default/station-place-2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8c935dfcafd2b5544adb48d665329c50
+    m_Address: audio/default/ui-click-2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8e90a99303852b94887452fa9118042a
+    m_Address: audio/default/ui-confirm-1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 92a7e1636c2616b49b1e1b04653da406
+    m_Address: audio/default/footstep-1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 941484dacb2c138449c4566caacd7d09
+    m_Address: audio/default/fridge-open
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 96e7f6ba52ab1e94cbdd3560d3d41654
+    m_Address: audio/default/prep-chop-4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a09d26712c0f6534a97da5840a90b734
+    m_Address: audio/default/station-place-3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a105f822eb1412149830f430cd97e7d2
+    m_Address: audio/default/plate-set-3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a2f141b7f3baab54cb28ded629d51587
+    m_Address: audio/default/footstep-3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a9d99b278aa949c40b992f0f47014ef3
+    m_Address: audio/default/order-served-1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: af50620804e59574dac35e06c775d9d5
+    m_Address: audio/default/footstep-2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b32a4ec5de072654f8c1508f41e3a453
+    m_Address: audio/default/stove-sizzle-loop
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b758a7285a7f76b4db0db32acf3c92e7
+    m_Address: audio/default/prep-chop-1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bb0697020d7c6ad4fa82d5e4d593ebb6
+    m_Address: audio/default/order-served-3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bcd23e56217b7f24a822b6645958373b
+    m_Address: audio/default/prep-chop-3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bee346871b63b0442bf0fa6943d1f826
+    m_Address: audio/default/station-pick
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c36f1fbd0f704d64fa73df7e7841d1d2
+    m_Address: audio/default/shift-complete
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ccb16249aef6ae543b00b645f3e407a8
+    m_Address: audio/default/order-new-2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d616599d37746d843920f769e81e5114
+    m_Address: audio/default/prep-chop-2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f06661d4582dcfd44a0aa870d978519c
+    m_Address: audio/default/order-lost
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f0d62d1879db0e243ab74600fb661ce0
+    m_Address: audio/default/upgrade-confirm
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 1ea5165efb62c83418c97f29118a4680, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 42642bf788e9ead4faac280b48ac059c, type: 2}
+    - {fileID: 11400000, guid: 1b5cf13607a52c74eab6725a90619974, type: 2}

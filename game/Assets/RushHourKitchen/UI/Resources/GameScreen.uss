@@ -1,0 +1,41 @@
+.game-root { flex-grow: 1; }
+.ui-layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.game-screen { position: absolute; left: 0; top: 0; right: 0; bottom: 0; color: rgb(57,42,29); }
+.game-header { height: 72px; flex-direction: row; align-items: center; padding-left: 18px; padding-right: 18px; background-color: rgb(248,235,204); border-bottom-width: 2px; border-bottom-color: rgb(198,166,116); }
+.header-titles { margin-left: 18px; flex-grow: 1; }
+.eyebrow { font-size: 11px; color: rgb(163,81,45); }
+.page-title { font-size: 23px; -unity-font-style: bold; white-space: normal; }
+.hud { font-size: 14px; margin-right: 14px; }
+.game-body { flex-grow: 1; flex-direction: row; min-height: 0; }
+.game-content { flex-grow: 1; padding: 18px; flex-direction: row; flex-wrap: wrap; align-content: flex-start; background-color: rgb(246,228,190); }
+.world-area { flex-grow: 1; min-width: 0; }
+.world-hint { position: absolute; left: 14px; top: 10px; max-width: 95%; padding: 6px 8px; border-radius: 6px; background-color: rgba(255,244,218,.94); font-size: 12px; color: rgb(74,54,34); white-space: normal; }
+.game-inspector { width: 270px; padding: 12px; background-color: rgb(250,237,209); border-left-width: 2px; border-left-color: rgb(198,166,116); }
+.crew-bar { flex-direction: row; min-height: 0; background-color: rgb(247,232,198); padding-left: 12px; padding-right: 12px; }
+.crew-card { flex-grow: 1; flex-basis: 0; margin: 4px; padding: 8px; min-height: 76px; }
+.crew-card.selected, .game-card.selected { border-color: rgb(62,133,100); border-width: 2px; background-color: rgb(230,239,195); }
+.game-card { width: 30%; margin: 8px; padding: 14px; background-color: rgb(255,244,218); border-width: 1px; border-color: rgb(198,166,116); border-radius: 12px; }
+.game-card.locked { opacity: 0.55; }
+.card-title { font-size: 17px; -unity-font-style: bold; white-space: normal; }
+.card-detail { font-size: 12px; white-space: normal; margin-top: 5px; margin-bottom: 5px; }
+.card-content { flex-direction: row; flex-wrap: wrap; }
+.game-footer { min-height: 70px; padding: 8px 18px; background-color: rgb(246,231,197); border-top-width: 1px; border-top-color: rgb(198,166,116); }
+.feedback { white-space: normal; font-size: 12px; min-height: 18px; color: rgb(142,58,33); }
+.game-actions { flex-direction: row; justify-content: flex-end; }
+.game-screen Button { min-height: 33px; margin: 3px; padding-left: 12px; padding-right: 12px; background-color: rgb(67,117,101); color: rgb(255,248,227); border-radius: 8px; }
+.game-screen Button:disabled { opacity: 0.55; }
+.game-screen Button.selected { color: rgb(42,65,41); }
+.game-modal { position: absolute; left: 0; top: 0; right: 0; bottom: 0; align-items: center; justify-content: center; background-color: rgba(30,22,17,.6); }
+.settings-card { width: 420px; padding: 24px; background-color: rgb(255,242,214); border-radius: 12px; }
+.shopping-row { flex-direction: row; width: 46%; min-height: 62px; align-items: center; margin: 7px; padding: 10px; background-color: rgb(255,243,216); border-radius: 8px; }
+.shopping-label { flex-grow: 1; white-space: normal; font-size: 14px; }
+.quantity { width: 60px; }
+.order-row { flex-direction: row; align-items: center; padding: 4px; margin-bottom: 3px; border-radius: 6px; background-color: rgb(239,221,183); }
+.order-row.urgent { background-color: rgb(240,175,147); }
+.order-row.warning { background-color: rgb(246,207,127); }
+.order-label { flex-grow: 1; font-size: 12px; white-space: normal; }
+.order-row Button { font-size: 11px; padding-left: 4px; padding-right: 4px; min-height: 28px; }
+.station-tags { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.station-tag { position: absolute; font-size: 10px; padding: 3px 6px; color: rgb(255,248,226); background-color: rgba(39,70,62,.85); border-radius: 4px; white-space: normal; }
+.report-column { flex-grow: 1; flex-basis: 0; margin: 12px; padding: 18px; background-color: rgb(255,244,219); border-radius: 12px; }
+.center-card { width: 540px; margin-left: 28%; margin-top: 6%; padding: 28px; background-color: rgb(255,242,213); border-radius: 12px; }

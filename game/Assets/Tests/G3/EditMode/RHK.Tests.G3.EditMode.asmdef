@@ -1,0 +1,24 @@
+{
+  "name": "RHK.Tests.G3.EditMode",
+  "rootNamespace": "RHK.Tests.G3",
+  "references": [
+    "RHK.Core",
+    "RHK.Application.Contracts",
+    "RHK.Application",
+    "RHK.Kitchen.Contracts",
+    "RHK.Orders.Contracts",
+    "RHK.Staff.Contracts",
+    "RHK.Economy.Contracts",
+    "RHK.Campaign.Contracts",
+    "RHK.Presentation",
+    "RHK.Audio",
+    "RHK.Content.Contracts"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

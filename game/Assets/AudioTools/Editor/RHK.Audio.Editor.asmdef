@@ -1,0 +1,1 @@
+{"name":"RHK.Audio.Editor","rootNamespace":"RHK.Audio.Editor","references":["RHK.Audio","RHK.Content","RHK.Content.Contracts","Unity.Addressables.Editor"],"includePlatforms":["Editor"],"autoReferenced":true}

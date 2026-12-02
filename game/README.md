@@ -1,6 +1,20 @@
-# Rush Hour Kitchen · Unity foundation G1
+# Rush Hour Kitchen · Unity playable slice G3
+
+Current automated evidence: **184 EditMode + 59 PlayMode = 243 passed**, including the previous 178 cases. Web build, browser evidence and explicitly pending user/VM gates are recorded in `../outputs/G3-QA/REPORT.md`.
 
 Open this directory with Unity **6000.3.24f1**. The parent `docs/TECHNICAL-SPEC.md` and `docs/GDD.md` are the approved product requirements. The HTML reference in `../outputs/ui-prototype` is not embedded in this project.
+
+## Playable scene
+
+Open `Assets/RushHourKitchen/Scenes/G3Kitchen.unity` and enter Play Mode. This is the one-shift playable slice; the G1 scene below remains a separate diagnostic harness. The in-game path is Main Menu → Menu → Shopping → Kitchen → Service → Results. Choose three unlocked dishes and two cooks, forecast or edit the ingredient cart, pay, arrange the kitchen, then start. Forecast quantities use the same seeded schedule as the simulation. The initial forecast costs67 and covers10 requests; the baseline layout has completed7 orders in the headless integration probe, exceeding the goal6. This is evidence for one first-shift scenario, not six-shift campaign balance.
+
+Select/drag stations with LMB, move by arrow keys in0.5m cells and rotate with R/Shift+R; the hatch is fixed. Green/red cells show allowed/rejected anchors, blue whole cells show the working approach. Invalid drops show a reason and preserve confirmed placement. RMB drag pans and wheel zooms only over the visible kitchen. Space controls active pause;1/2 selects the two cooks. UI keyboard focus, windows and drag gestures take priority. Settings is separate from active pause; leaving the browser tab requires explicit resume during service. Main Menu retains the current attempt paused in memory; Continue does not replay elapsed time. Reloading the page currently loses this slice's campaign progress. Retry restores the same post-upgrade checkpoint without accumulating previous revenue.
+
+UI scale and independent music/SFX preferences persist separately from campaign progress. Motion/flashing effects are currently absent. Audio is loaded through the common runtime loading manager and Addressables, with error/retry/cancellation ownership. The soundtrack still requires the user's listening approval.
+
+For full authoring regeneration use `RHK.Editor.G3ProjectSetup.Configure` after the existing content/audio setup. It recreates the playable scene, so opening the checked-in scene is the normal workflow. `RHK.Editor.G3ProjectSetup.ApplyLighting` only opens that scene, applies the authored flat ambient fill and saves it without rebuilding assets or composition. Native imported FBX transforms are preserved under neutral station/chef wrappers; the two existing rigged chef models supply the six logical roster entries.
+
+The playable composition has its own App → Campaign → Shift scopes and leaves G1 diagnostics intact. Campaign/retry replacement prepares a hidden candidate before releasing the old UI/input/world/session; invalid scene assets leave the prior attempt usable. The world interpolates cached read-model poses for display and never completes tasks or changes money. Pure G2 ticks remain authoritative. No six-shift progression, campaign save recovery, final browser/performance acceptance or completed G3 user gate is claimed. Actual results and open checks are in `../outputs/G3-QA`.
 
 ## Diagnostic scene
 
@@ -32,7 +46,7 @@ For the manual browser camera smoke check, first press RMB over the kitchen with
 | RHK.Bootstrap | VContainer registrations and App → Campaign → Shift lifecycle |
 | RHK.Editor | Reproducible scene/configuration setup |
 
-Core, Application.Contracts and Application use `noEngineReferences`; they do not depend on Unity, VContainer, UI or concrete adapters. Feature-domain modules such as Kitchen/Orders/Economy will be introduced with their actual G2 implementations, not empty assemblies. Container resolution is restricted to composition roots. Child scope destruction disposes the old session/input/presenter before replacement; scene objects are parented to their scope.
+Core, Application.Contracts and Application use `noEngineReferences`; they do not depend on Unity, VContainer, UI or concrete adapters. Kitchen/Orders/Staff/Economy and their value-contract assemblies contain the pure G2 implementation. PlayableSession coordinates them for G3 without importing concrete adapters. Container resolution is restricted to composition roots. Child scope destruction disposes the old session/input/presenter before replacement; scene objects are parented to their scope.
 
 ## Runtime UI lifecycle
 
@@ -50,7 +64,7 @@ Before Unity itself initializes, UI Toolkit cannot draw. The generated Web host'
 
 ## G2 headless simulation
 
-`RHK.Application.ShiftSimulation` runs the new pure C# kernel. It is intentionally not connected to the G1 diagnostic UI or scene; that integration belongs to G3. Kitchen/Staff/Orders/Economy own geometry, movement/skills, product/order state and money respectively. Their public value contracts live in separate `*.Contracts` assemblies. Core gains the integer `Cell` value, while the existing clock API remains intact. Every simulation/domain assembly has `noEngineReferences`; UI, VContainer and Addressables are excluded.
+`RHK.Application.ShiftSimulation` runs the new pure C# kernel. It is intentionally not connected to the G1 diagnostic UI or scene. G3 uses its own playable composition and read-model adapters. Kitchen/Staff/Orders/Economy own geometry, movement/skills, product/order state and money respectively. Their public value contracts live in separate `*.Contracts` assemblies. Core gains the integer `Cell` value, while the existing clock API remains intact. Every simulation/domain assembly has `noEngineReferences`; UI, VContainer and Addressables are excluded.
 
 Create an immutable `ShiftSetup`, then issue `ShiftCommand` values carrying the attempt ID and monotonic sequence. `Execute` returns a typed result; duplicate identical commands return their original result, and conflicts/stale contexts do not mutate business state. `Start` validates the complete plan and eligible local stock for one serving of every selected recipe (DEC-028), then processes tick-zero demand and dispatch. `Step()` advances exactly one unpaused100ms tick. Read-only snapshots include owned tasks/products, deadlines, stock categories, ledger totals and confirmed events. `ReplayTrace` plus the original setup can be replayed through `ShiftReplay.Run` without a scene.
 
@@ -66,7 +80,7 @@ Explicit `DemandRequest[]` represents a final fixture schedule. Start rejects an
 
 G2 test results must be taken from actual root-run QA reports. A source implementation does not close its gate, and G2 does not close outstanding G1 full-browser/native-gesture/cold-performance checks or the formal VM/audio acceptance.
 
-Current root-run evidence: EditMode148/148 and existing PlayMode30/30 passed (178 tests). The independent Editor-only one-burger procurement/replay probe also passed: serving at tick370, final money172, revenue24, procurement22, fixed costs50, consumed-ingredient cost10; order intervals were180transport+190work with no overlapping delay categories. Replay and elapsed-time partitions produced the same canonical hash. A metamorphic fixture additionally verifies that free stations in an inaccessible component of the same ZoneId cannot hide a real station wait. These are headless/kernel results, not campaign-balance, renderer/FPS, complete browser or4GB-VM acceptance.
+Historical G2 baseline evidence: EditMode148/148 and existing PlayMode30/30 passed (178 tests, retained in G3). The independent Editor-only one-burger procurement/replay probe also passed: serving at tick370, final money172, revenue24, procurement22, fixed costs50, consumed-ingredient cost10; order intervals were180transport+190work with no overlapping delay categories. Replay and elapsed-time partitions produced the same canonical hash. A metamorphic fixture additionally verifies that free stations in an inaccessible component of the same ZoneId cannot hide a real station wait. These are headless/kernel results, not campaign-balance, renderer/FPS, complete browser or4GB-VM acceptance.
 
 Pinned packages are VContainer 1.19.0, Cinemachine 3.1.8, Input System 1.20.1, Addressables 2.10.3, and the Editor-bundled Test Framework 1.6.0. `packages-lock.json`, actual Editor resolution, test reports and Web build results determine verification, not this list alone. Only the New input backend is selected.
 

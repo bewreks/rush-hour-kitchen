@@ -1,0 +1,175 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using RHK.Application.Contracts;
+using RHK.Core;
+using RHK.Kitchen.Contracts;
+using RHK.Orders.Contracts;
+using UnityEngine;
+
+namespace RHK.Presentation
+{
+    /// <summary>Owned visual adapter. Reads snapshots; input commands go through the application port.</summary>
+    public sealed class PlayableKitchenView : IPlayfieldInteraction,IDisposable
+    {
+        private readonly GameObject root;
+        private readonly Camera camera;
+        private readonly IPlayableSession session;
+        private readonly PlayableSceneAssets assets;
+        private readonly Dictionary<string,GameObject> stations=new Dictionary<string,GameObject>(StringComparer.Ordinal);
+        private readonly Dictionary<string,GameObject> chefs=new Dictionary<string,GameObject>(StringComparer.Ordinal);
+        private readonly Dictionary<string,string> chefModels=new Dictionary<string,string>(StringComparer.Ordinal);
+        private readonly Dictionary<string,string> animations=new Dictionary<string,string>(StringComparer.Ordinal);
+        private readonly Dictionary<string,Vector3> previousPositions=new Dictionary<string,Vector3>(StringComparer.Ordinal);
+        private readonly Dictionary<string,GameObject> accessMarkers=new Dictionary<string,GameObject>(StringComparer.Ordinal);
+        private readonly Dictionary<long,GameObject> products=new Dictionary<long,GameObject>();
+        private readonly GameObject[,] cells=new GameObject[10,8];
+        private readonly List<Material> materials=new List<Material>();
+        private readonly Material green,red,blue,selected;
+        private readonly LineRenderer pathLine;
+        private readonly GameObject previewObject;
+        private readonly LineRenderer selectionOutline;
+        private int renderedTick=-1;
+        private long renderedAttempt;
+        private float interpolationClock;
+        private GameSnapshot current;
+        private string gridKey;
+        private bool disposed;
+        public Transform Root=>root.transform;
+        public PlayableKitchenView(Transform owner,Camera camera,IPlayableSession session,PlayableSceneAssets assets)
+        {
+            this.camera=camera;this.session=session;this.assets=assets;
+            root=new GameObject("Playable kitchen");root.transform.SetParent(owner,false);
+            UnityEngine.Object.Instantiate(assets.room,root.transform);
+            green=ColorMaterial(new Color(.12f,.62f,.32f,.42f));red=ColorMaterial(new Color(.9f,.19f,.15f,.38f));blue=ColorMaterial(new Color(.1f,.5f,.85f,.7f));selected=ColorMaterial(new Color(1f,.76f,.2f,.7f));
+            foreach(var station in session.Snapshot.Shift.Stations)
+            {
+                var instance=WrapModel(Model(station.Kind),station.Id);stations.Add(station.Id,instance);
+                var marker=Tile("Access "+station.Id,blue);accessMarkers.Add(station.Id,marker);
+                var arrow=marker.AddComponent<LineRenderer>();arrow.sharedMaterial=blue;arrow.widthMultiplier=.025f;arrow.positionCount=5;arrow.useWorldSpace=true;
+            }
+            // The authored floor tiles top out at .0175m (.005 centre + .025/2).
+            // Keep the visual grid above that surface; this is not a logical offset.
+            for(int y=0;y<8;y++)for(int x=0;x<10;x++){cells[x,y]=Tile("Placement "+x+","+y,green);cells[x,y].transform.position=KitchenCoordinateMapper.CellCenter(new Cell(x,y))+Vector3.up*.0275f;}
+            var pathObject=new GameObject("Selected chef path");pathObject.transform.SetParent(root.transform,false);pathLine=pathObject.AddComponent<LineRenderer>();pathLine.sharedMaterial=blue;pathLine.widthMultiplier=.035f;pathLine.useWorldSpace=true;
+            previewObject=new GameObject("Placement outline");previewObject.transform.SetParent(root.transform,false);var outline=previewObject.AddComponent<LineRenderer>();outline.sharedMaterial=selected;outline.widthMultiplier=.035f;outline.loop=true;outline.positionCount=4;previewObject.SetActive(false);
+            var selection=new GameObject("Selected station outline");selection.transform.SetParent(root.transform,false);selectionOutline=selection.AddComponent<LineRenderer>();selectionOutline.sharedMaterial=selected;selectionOutline.widthMultiplier=.035f;selectionOutline.loop=true;selectionOutline.positionCount=4;
+        }
+        private Material ColorMaterial(Color color)
+        {
+            var material=new Material(Shader.Find("Sprites/Default"));material.color=color;materials.Add(material);return material;
+        }
+        private GameObject Tile(string name,Material material)
+        {
+            var tile=GameObject.CreatePrimitive(PrimitiveType.Quad);tile.name=name;tile.transform.SetParent(root.transform,false);tile.transform.rotation=Quaternion.Euler(90,0,0);tile.transform.localScale=new Vector3(.475f,.475f,1);tile.GetComponent<Renderer>().sharedMaterial=material;UnityEngine.Object.Destroy(tile.GetComponent<Collider>());return tile;
+        }
+        private GameObject Model(StationKind kind)=>kind==StationKind.Fridge?assets.fridge:kind==StationKind.Prep?assets.prep:kind==StationKind.Stove?assets.stove:kind==StationKind.Assembly?assets.assembly:assets.hatch;
+        private GameObject WrapModel(GameObject prefab,string name)
+        {
+            // FBX root transforms contain the calibrated import basis. Logical
+            // placement/yaw belongs to a neutral parent, never to that root.
+            var wrapper=new GameObject(name);wrapper.transform.SetParent(root.transform,false);
+            UnityEngine.Object.Instantiate(prefab,wrapper.transform,false);return wrapper;
+        }
+        public void Render(GameSnapshot snapshot,float deltaSeconds=0)
+        {
+            if(disposed)return;current=snapshot;
+            bool visible=snapshot.Page==GamePage.Kitchen||snapshot.Page==GamePage.Service;root.SetActive(visible);if(!visible)return;
+            bool newTick=renderedTick!=snapshot.Shift.Tick||renderedAttempt!=snapshot.Shift.AttemptId;
+            if(newTick){foreach(var pair in chefs)previousPositions[pair.Key]=pair.Value.transform.position;renderedTick=snapshot.Shift.Tick;renderedAttempt=snapshot.Shift.AttemptId;interpolationClock=0;}
+            if(snapshot.Shift.PauseReasons==PauseReason.None)interpolationClock+=Math.Max(0,deltaSeconds);
+            float alpha=deltaSeconds<=0?1:Mathf.Clamp01(interpolationClock/.1f);
+            foreach(var station in snapshot.Shift.Stations)
+            {
+                var instance=stations[station.Id];instance.transform.SetPositionAndRotation(KitchenCoordinateMapper.StationPosition(station),KitchenCoordinateMapper.StationRotation(station.Rotation));
+                var marker=accessMarkers[station.Id];marker.transform.position=KitchenCoordinateMapper.CellCenter(station.Access)+Vector3.up*.035f;marker.SetActive(snapshot.Page==GamePage.Kitchen);
+                var center=KitchenCoordinateMapper.CellCenter(station.Access)+Vector3.up*.045f;
+                // Point into the working face, not diagonally towards the mesh centre.
+                // Wide faces deliberately choose the lower-index adjacent cell.
+                var direction=station.Access.X<station.Anchor.X?Vector3.left:station.Access.X>=station.Anchor.X+station.Width?Vector3.right:
+                    station.Access.Y<station.Anchor.Y?Vector3.back:Vector3.forward;
+                var side=Vector3.Cross(direction,Vector3.up);var tip=center+direction*.15f;
+                marker.GetComponent<LineRenderer>().SetPositions(new[]{center-direction*.15f,tip,tip-direction*.10f+side*.07f,tip,tip-direction*.10f-side*.07f});
+            }
+            var selectedStation=snapshot.Shift.Stations.FirstOrDefault(s=>s.Id==snapshot.SelectedStationId);selectionOutline.gameObject.SetActive(selectedStation!=null);if(selectedStation!=null)selectionOutline.SetPositions(Outline(selectedStation));
+            string key=snapshot.Page+"/"+snapshot.SelectedStationId+"/"+string.Join(";",snapshot.Shift.Stations.Select(s=>s.Id+s.Anchor+s.Rotation));
+            if(key!=gridKey)
+            {
+                gridKey=key;var chosen=snapshot.Shift.Stations.FirstOrDefault(s=>s.Id==snapshot.SelectedStationId);
+                for(int y=0;y<8;y++)for(int x=0;x<10;x++)
+                {
+                    var cell=new Cell(x,y);var tile=cells[x,y];bool enabled=snapshot.Page==GamePage.Kitchen&&chosen!=null&&!chosen.IsFixed&&!chosen.Contains(cell);
+                    tile.SetActive(enabled);if(enabled)tile.GetComponent<Renderer>().sharedMaterial=session.PreviewPlacement(chosen.Id,cell,chosen.Rotation).Allowed?green:red;
+                }
+            }
+            foreach(var assignment in snapshot.Shift.CrewAssignments)
+            {
+                var option=snapshot.Crew.First(c=>c.Id==assignment.ChefId);string modelId=option.ModelId;
+                if(option.Skills.StartsWith("Универсал")&&assignment.ChefId==snapshot.Shift.CrewAssignments.Last().ChefId)modelId="chef-cook";
+                if(!chefs.TryGetValue(assignment.ChefId,out var instance)||chefModels[assignment.ChefId]!=modelId)
+                {
+                    if(instance!=null)UnityEngine.Object.Destroy(instance);
+                    instance=WrapModel(modelId=="chef-cook"?assets.chefCook:assets.chefPrep,assignment.ChefId);chefs[assignment.ChefId]=instance;chefModels[assignment.ChefId]=modelId;
+                    var animator=instance.GetComponentInChildren<Animator>();if(animator==null)animator=instance.transform.GetChild(0).gameObject.AddComponent<Animator>();animator.runtimeAnimatorController=modelId=="chef-cook"?assets.cookAnimator:assets.prepAnimator;animator.applyRootMotion=false;
+                }
+                var chef=snapshot.Shift.Chefs.FirstOrDefault(c=>c.Id==assignment.ChefId);var position=chef==null?assignment.Spawn:chef.Position;
+                var task=snapshot.Shift.Tasks.FirstOrDefault(t=>t.ChefId==assignment.ChefId);
+                Vector3 world=KitchenCoordinateMapper.CellCenter(position);string animation="idle";
+                if(task!=null)
+                {
+                    if(task.Phase!=TaskPhase.Working)
+                    {
+                        int index=Math.Min(task.Path.Count-1,task.ProgressUnits/100);world=KitchenCoordinateMapper.CellCenter(task.Path[index]);
+                        if(index+1<task.Path.Count){var next=KitchenCoordinateMapper.CellCenter(task.Path[index+1]);world=Vector3.Lerp(world,next,(task.ProgressUnits%100)/100f);var direction=next-KitchenCoordinateMapper.CellCenter(task.Path[index]);if(direction.sqrMagnitude>0)instance.transform.rotation=Quaternion.LookRotation(direction);}
+                        animation=task.Phase==TaskPhase.ToSource||task.Kind==TaskKind.Pickup?"walk":"carry";
+                    }
+                    else
+                    {
+                        var station=snapshot.Shift.Stations.First(s=>s.Id==task.StationId);var direction=KitchenCoordinateMapper.StationPosition(station)-world;direction.y=0;if(direction.sqrMagnitude>0)instance.transform.rotation=Quaternion.LookRotation(direction);
+                        animation=task.Kind!=TaskKind.Work?"assembly":station.Kind==StationKind.Prep?"prep":station.Kind==StationKind.Stove?"cook":"assembly";
+                    }
+                }
+                instance.transform.position=previousPositions.TryGetValue(assignment.ChefId,out var previous)?Vector3.Lerp(previous,world,alpha):world;
+                var controller=instance.GetComponentInChildren<Animator>();controller.speed=snapshot.Shift.PauseReasons==PauseReason.None?1:0;
+                if(!animations.TryGetValue(assignment.ChefId,out var old)||old!=animation){controller.Play(animation,0,0);animations[assignment.ChefId]=animation;}
+            }
+            foreach(var id in chefs.Keys.Where(id=>!snapshot.Shift.CrewAssignments.Any(c=>c.ChefId==id)).ToArray()) {UnityEngine.Object.Destroy(chefs[id]);chefs.Remove(id);chefModels.Remove(id);animations.Remove(id);}
+            foreach(var product in snapshot.Shift.Products)
+            {
+                bool show=product.Location==ProductLocation.Buffer||product.Location==ProductLocation.Carried;
+                if(!products.TryGetValue(product.OrderId,out var visual)&&show){visual=GameObject.CreatePrimitive(PrimitiveType.Sphere);visual.name="Order product "+product.OrderId;visual.transform.SetParent(root.transform,false);visual.transform.localScale=new Vector3(.16f,.08f,.16f);visual.GetComponent<Renderer>().sharedMaterial=selected;UnityEngine.Object.Destroy(visual.GetComponent<Collider>());products.Add(product.OrderId,visual);}
+                if(visual==null)continue;visual.SetActive(show);
+                if(product.Location==ProductLocation.Buffer){var station=snapshot.Shift.Stations.First(s=>s.Id==product.StationId);visual.transform.position=KitchenCoordinateMapper.CellCenter(station.Access)+Vector3.up*.15f;}
+                else if(show&&product.ChefId!=null&&chefs.TryGetValue(product.ChefId,out var carrier))visual.transform.position=carrier.transform.position+Vector3.up*.75f;
+            }
+            var selectedTask=snapshot.Shift.Tasks.FirstOrDefault(t=>t.ChefId==snapshot.SelectedChefId&&t.Phase!=TaskPhase.Working);pathLine.positionCount=selectedTask?.Path.Count??0;
+            if(selectedTask!=null)pathLine.SetPositions(selectedTask.Path.Select(c=>KitchenCoordinateMapper.CellCenter(c)+Vector3.up*.045f).ToArray());
+        }
+        public bool TryGetCell(float screenX,float screenY,out Cell cell)
+        {
+            cell=default;if(disposed||current==null||current.Page!=GamePage.Kitchen&&current.Page!=GamePage.Service||!camera.pixelRect.Contains(new Vector2(screenX,screenY)))return false;
+            var plane=new Plane(Vector3.up,Vector3.zero);var ray=camera.ScreenPointToRay(new Vector3(screenX,screenY));if(!plane.Raycast(ray,out var distance))return false;
+            cell=KitchenCoordinateMapper.WorldToCell(ray.GetPoint(distance));return current.Layout.Inside(cell);
+        }
+        public string PickStation(float screenX,float screenY)
+        {
+            if(disposed||current==null||current.Page!=GamePage.Kitchen&&current.Page!=GamePage.Service||!camera.pixelRect.Contains(new Vector2(screenX,screenY)))return null;
+            var ray=camera.ScreenPointToRay(new Vector3(screenX,screenY));string found=null;float nearest=float.MaxValue;
+            foreach(var pair in stations)
+                foreach(var renderer in pair.Value.GetComponentsInChildren<Renderer>())
+                    if(renderer.bounds.IntersectRay(ray,out var distance)&&distance<nearest){nearest=distance;found=pair.Key;}
+            return found;
+        }
+        public IReadOnlyDictionary<string,Vector2> StationScreenPositions()
+        {var result=new Dictionary<string,Vector2>();if(current!=null)foreach(var station in current.Shift.Stations){var p=camera.WorldToScreenPoint(KitchenCoordinateMapper.StationPosition(station)+Vector3.up*1.1f);if(p.z>0)result[station.Id]=new Vector2(p.x,p.y);}return result;}
+        public void ShowPreview(PlacementPreview preview)
+        {
+            if(disposed||preview?.Station==null)return;var s=preview.Station;var line=previewObject.GetComponent<LineRenderer>();line.sharedMaterial=preview.Allowed?green:red;
+            line.SetPositions(Outline(s));previewObject.SetActive(true);
+        }
+        private static Vector3[] Outline(StationPlacement s)
+        {Vector3 Corner(float x,float y)=>new Vector3(2.5f-x*.5f,.06f,2-y*.5f);return new[]{Corner(s.Anchor.X,s.Anchor.Y),Corner(s.Anchor.X+s.Width,s.Anchor.Y),Corner(s.Anchor.X+s.Width,s.Anchor.Y+s.Height),Corner(s.Anchor.X,s.Anchor.Y+s.Height)};}
+        public void ClearPreview(){if(!disposed)previewObject.SetActive(false);}
+        public void Dispose(){if(disposed)return;disposed=true;root.SetActive(false);UnityEngine.Object.Destroy(root);foreach(var material in materials)UnityEngine.Object.Destroy(material);}
+    }
+}

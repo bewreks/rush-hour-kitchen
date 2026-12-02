@@ -20,6 +20,92 @@ MonoBehaviour:
       address: diagnostic/default
     - slot: diagnostic.shared
       address: diagnostic/default
+    - slot: audio.01-warm-preparation
+      address: audio/default/01-warm-preparation
+    - slot: audio.02-easy-evening
+      address: audio/default/02-easy-evening
+    - slot: audio.03-after-hours
+      address: audio/default/03-after-hours
+    - slot: audio.ui-click-1
+      address: audio/default/ui-click-1
+    - slot: audio.ui-click-2
+      address: audio/default/ui-click-2
+    - slot: audio.ui-click-3
+      address: audio/default/ui-click-3
+    - slot: audio.ui-confirm-1
+      address: audio/default/ui-confirm-1
+    - slot: audio.ui-confirm-2
+      address: audio/default/ui-confirm-2
+    - slot: audio.ui-back
+      address: audio/default/ui-back
+    - slot: audio.ui-denied
+      address: audio/default/ui-denied
+    - slot: audio.station-place-1
+      address: audio/default/station-place-1
+    - slot: audio.station-place-2
+      address: audio/default/station-place-2
+    - slot: audio.station-place-3
+      address: audio/default/station-place-3
+    - slot: audio.station-pick
+      address: audio/default/station-pick
+    - slot: audio.station-rotate
+      address: audio/default/station-rotate
+    - slot: audio.order-new-1
+      address: audio/default/order-new-1
+    - slot: audio.order-new-2
+      address: audio/default/order-new-2
+    - slot: audio.dish-ready-1
+      address: audio/default/dish-ready-1
+    - slot: audio.dish-ready-2
+      address: audio/default/dish-ready-2
+    - slot: audio.order-served-1
+      address: audio/default/order-served-1
+    - slot: audio.order-served-2
+      address: audio/default/order-served-2
+    - slot: audio.order-served-3
+      address: audio/default/order-served-3
+    - slot: audio.order-urgent
+      address: audio/default/order-urgent
+    - slot: audio.order-lost
+      address: audio/default/order-lost
+    - slot: audio.shift-start
+      address: audio/default/shift-start
+    - slot: audio.shift-complete
+      address: audio/default/shift-complete
+    - slot: audio.upgrade-confirm
+      address: audio/default/upgrade-confirm
+    - slot: audio.cash
+      address: audio/default/cash
+    - slot: audio.prep-chop-1
+      address: audio/default/prep-chop-1
+    - slot: audio.prep-chop-2
+      address: audio/default/prep-chop-2
+    - slot: audio.prep-chop-3
+      address: audio/default/prep-chop-3
+    - slot: audio.prep-chop-4
+      address: audio/default/prep-chop-4
+    - slot: audio.plate-set-1
+      address: audio/default/plate-set-1
+    - slot: audio.plate-set-2
+      address: audio/default/plate-set-2
+    - slot: audio.plate-set-3
+      address: audio/default/plate-set-3
+    - slot: audio.fridge-open
+      address: audio/default/fridge-open
+    - slot: audio.fridge-close
+      address: audio/default/fridge-close
+    - slot: audio.footstep-1
+      address: audio/default/footstep-1
+    - slot: audio.footstep-2
+      address: audio/default/footstep-2
+    - slot: audio.footstep-3
+      address: audio/default/footstep-3
+    - slot: audio.footstep-4
+      address: audio/default/footstep-4
+    - slot: audio.stove-sizzle-loop
+      address: audio/default/stove-sizzle-loop
+    - slot: audio.kitchen-room-loop
+      address: audio/default/kitchen-room-loop
   - id: new-year
     entries:
     - slot: diagnostic.message

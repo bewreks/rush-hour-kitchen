@@ -116,9 +116,7 @@ namespace RHK.Tests.EditMode
             {
                 var projectReferences = (modules[name].references ?? Array.Empty<string>()).Where(r => r.StartsWith("RHK."));
                 foreach (string reference in projectReferences)
-                    CollectionAssert.Contains(name == "RHK.UI"
-                        ? new[] { "RHK.Core", "RHK.Application.Contracts", "RHK.UI.Navigation" }
-                        : new[] { "RHK.Core", "RHK.Application.Contracts" }, reference,
+                    CollectionAssert.Contains(AdapterContracts(name), reference,
                         name + " bypasses application contracts.");
             }
         }
@@ -134,6 +132,17 @@ namespace RHK.Tests.EditMode
             foreach (Definition module in modules.Values.Where(d => IsPure(d.name)))
                 foreach (string reference in module.references)
                     Assert.That(reference, Does.Not.Contain("Addressables"), module.name);
+        }
+
+        // Snapshot value types remain pure ports; implementations and concrete adapters stay forbidden.
+        private static string[] AdapterContracts(string name)
+        {
+            var common = new[] { "RHK.Core", "RHK.Application.Contracts" };
+            if (name == "RHK.UI") return common.Concat(new[] { "RHK.UI.Navigation", "RHK.Kitchen.Contracts", "RHK.Orders.Contracts", "RHK.Staff.Contracts" }).ToArray();
+            if (name == "RHK.Input") return common.Concat(new[] { "RHK.Kitchen.Contracts", "RHK.Staff.Contracts" }).ToArray();
+            if (name == "RHK.Presentation") return common.Concat(new[] { "RHK.Kitchen.Contracts", "RHK.Orders.Contracts", "RHK.Staff.Contracts" }).ToArray();
+            if (name == "RHK.Audio") return common.Concat(new[] { "RHK.Content.Contracts", "RHK.Kitchen.Contracts", "RHK.Orders.Contracts" }).ToArray();
+            return common;
         }
 
         private static bool IsPure(string name)
