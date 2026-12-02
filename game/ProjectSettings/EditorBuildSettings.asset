@@ -9,6 +9,7 @@ EditorBuildSettings:
     path: Assets/RushHourKitchen/Scenes/G1Foundation.unity
     guid: e9c5c5f82f5f9d440a29635c9ee78024
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 956a3318e6aa4af419d996117d15eb6a, type: 2}
     com.unity.input.settings: {fileID: 11400000, guid: ee9137732f805334382c5332e4debc8b, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 585dfbbde6bcdea47ad45aa585ac0f45, type: 3}
   m_UseUCBPForAssetBundles: 0

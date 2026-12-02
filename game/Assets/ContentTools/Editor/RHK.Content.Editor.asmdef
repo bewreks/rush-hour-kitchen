@@ -1,0 +1,1 @@
+{"name":"RHK.Content.Editor","rootNamespace":"RHK.Content.Editor","references":["RHK.Content","RHK.Content.Contracts","Unity.Addressables.Editor"],"includePlatforms":["Editor"],"autoReferenced":true}

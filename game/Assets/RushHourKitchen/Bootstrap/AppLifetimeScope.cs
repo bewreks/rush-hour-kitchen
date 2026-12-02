@@ -1,5 +1,7 @@
 using RHK.Application.Contracts;
 using RHK.Audio;
+using RHK.Content;
+using RHK.Content.Contracts;
 using RHK.Persistence;
 using RHK.Presentation;
 using Unity.Cinemachine;
@@ -23,6 +25,13 @@ namespace RHK.Bootstrap
             ICameraNavigation navigation = sceneCamera != null ? new CinemachineNavigation(sceneCamera) : new NoCamera();
             builder.RegisterInstance(navigation);
             builder.Register<ISettingsRepository, PlayerPrefsSettingsRepository>(Lifetime.Singleton);
+            builder.Register<AddressableContentProvider>(Lifetime.Singleton).As<IContentProvider>().AsSelf();
+            builder.Register<EventContentCatalog>(_ =>
+            {
+                var settings = Resources.Load<EventContentSettings>("EventContentSettings");
+                if (settings == null) throw new System.InvalidOperationException("Run EventContentSetup.Configure to create the content profiles.");
+                return settings.CreateCatalog();
+            }, Lifetime.Singleton);
             var source = gameObject.AddComponent<AudioSource>();
             source.playOnAwake = false;
             var confirm = Resources.Load<AudioClip>("G1Confirm");

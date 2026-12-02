@@ -1,7 +1,9 @@
 using System;
 using RHK.Application.Contracts;
+using RHK.Content;
 using RHK.Input;
 using RHK.UI;
+using RHK.UI.Navigation;
 using UnityEngine;
 using UnityEngine.UIElements;
 using VContainer.Unity;
@@ -15,15 +17,18 @@ namespace RHK.Bootstrap
         private readonly ShiftLifetimeScope owner;
         private readonly CampaignLifetimeScope campaign;
         private readonly ICameraNavigation navigation;
+        private readonly EventContentDemonstration content;
         private HarnessPanel panel;
         private HarnessInputRouter input;
         private ContextMenuBridge contextMenu;
         private GameObject uiObject;
         private double previousTime, accumulator;
         private bool disposed;
+        public HarnessPanel Ui => panel;
 
-        public ShiftLoop(IHarnessSession session, ShiftLifetimeScope owner, CampaignLifetimeScope campaign, ICameraNavigation navigation)
-        { this.session = session; this.owner = owner; this.campaign = campaign; this.navigation = navigation; }
+        public ShiftLoop(IHarnessSession session, ShiftLifetimeScope owner, CampaignLifetimeScope campaign, ICameraNavigation navigation,
+            EventContentDemonstration content)
+        { this.session = session; this.owner = owner; this.campaign = campaign; this.navigation = navigation; this.content = content; }
 
         public void Start()
         {
@@ -33,7 +38,8 @@ namespace RHK.Bootstrap
             uiObject = new GameObject("Shift UI " + Guid.NewGuid().ToString("N")); uiObject.transform.SetParent(owner.transform, false);
             var document = uiObject.AddComponent<UIDocument>();
             document.panelSettings = settings; document.visualTreeAsset = tree;
-            panel = new HarnessPanel(document.rootVisualElement, session, () => campaign.RecreateShift());
+            panel = new HarnessPanel(document.rootVisualElement, session, () => campaign.RecreateShift(),
+                (token, reports) => content.RunAsync(token, new ContentProgress(reports)));
             input = new HarnessInputRouter(panel, session, navigation);
             uiObject.AddComponent<FocusPauseAdapter>().Initialize(session, input);
             contextMenu = uiObject.AddComponent<ContextMenuBridge>(); contextMenu.Initialize(panel);
@@ -61,6 +67,13 @@ namespace RHK.Bootstrap
                 uiObject.SetActive(false);
                 UnityEngine.Object.Destroy(uiObject);
             }
+        }
+
+        private sealed class ContentProgress : IProgress<float?>
+        {
+            private readonly IProgress<LoadProgress> target;
+            public ContentProgress(IProgress<LoadProgress> target) { this.target = target; }
+            public void Report(float? fraction) => target.Report(new LoadProgress(fraction));
         }
 
     }

@@ -1,0 +1,34 @@
+{
+  "baseline": "afc3125",
+  "requirementsBefore": 78,
+  "requirementsAfter": 87,
+  "removedRequirements": [],
+  "addedRequirements": [
+    "REQ-CONTENT-002",
+    "REQ-CONTENT-003",
+    "REQ-CONTENT-004",
+    "REQ-UI-LOAD-001",
+    "REQ-UI-LOAD-002",
+    "REQ-UI-LOAD-003",
+    "REQ-UI-NAV-001",
+    "REQ-UI-NAV-002",
+    "REQ-UI-NAV-003"
+  ],
+  "decisionsBefore": 39,
+  "decisionsAfter": 41,
+  "removedDecisions": [],
+  "baselineNumericGddTableRows": 27,
+  "removedOrChangedNumericRows": [],
+  "copies": {
+    "GDD.md": {
+      "identical": true,
+      "sha256": "3ddc8df64bd859f8d386816abe26d4287300adc8c138662345231af44dae3841"
+    },
+    "TECHNICAL-SPEC.md": {
+      "identical": true,
+      "sha256": "a15353caf4591a7f09808b6af4862123f8426826927970019fc9c1c5edb3a69f"
+    }
+  },
+  "scope": "Document integrity only; runtime regressions are in separate XML/browser reports.",
+  "status": "PASS"
+}

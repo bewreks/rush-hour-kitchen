@@ -1,9 +1,11 @@
 using System;
 using System.Collections;
+using System.Threading.Tasks;
 using NUnit.Framework;
 using RHK.Application.Contracts;
 using RHK.Core;
 using RHK.UI;
+using RHK.UI.Navigation;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
@@ -134,6 +136,108 @@ namespace RHK.Tests.PlayMode
             yield return null;
             Assert.That(source.ExecuteCount, Is.EqualTo(2), "After closing, one close command plus one interact command are accepted.");
         }
+
+        [UnityTest]
+        public IEnumerator PM_UI_SYSTEM_005_EscapeCancelsOnlyLoaderThenPopupThenSettingsAndPreservesOtherPauseReasons()
+        {
+            using (var session = new RHK.Application.HarnessSession(1, new SilentAudio()))
+            {
+                presenter = new HarnessPanel(document.rootVisualElement, session, () => { });
+                session.Execute(HarnessCommand.ToggleManualPause);
+                session.Execute(HarnessCommand.LoseFocus);
+                session.Execute(HarnessCommand.OpenSettings);
+                presenter.Navigation.ShowPopup("owned", () => new ToolkitUiView("owned",
+                    new VisualElement(), document.rootVisualElement.Q("popups-layer")));
+                var operation = new TaskCompletionSource<bool>();
+                var run = presenter.Loading.RunAsync("test operation", (token, progress) => operation.Task);
+                PauseReason before = session.Snapshot.PauseReasons;
+                Escape(document.rootVisualElement);
+                Assert.That(presenter.Loading.IsRunning, Is.True);
+                Assert.That(presenter.Navigation.PopupId, Is.EqualTo("owned"));
+                Assert.That(presenter.Navigation.WindowCount, Is.EqualTo(1));
+                Assert.That(session.Snapshot.PauseReasons, Is.EqualTo(before));
+                operation.SetResult(true);
+                for (int i = 0; i < 180 && !run.IsCompleted; i++) yield return null;
+                Assert.That(run.IsCompleted, Is.True);
+                Assert.That(run.GetAwaiter().GetResult().Outcome, Is.EqualTo(LoadOutcome.Cancelled));
+                Escape(document.rootVisualElement);
+                Assert.That(presenter.Navigation.PopupId, Is.Null);
+                Assert.That(presenter.Navigation.WindowCount, Is.EqualTo(1));
+                Assert.That(session.Snapshot.PauseReasons, Is.EqualTo(before));
+                Escape(document.rootVisualElement);
+                Assert.That(presenter.Navigation.WindowCount, Is.Zero);
+                Assert.That(session.Snapshot.PauseReasons, Is.EqualTo(PauseReason.Manual | PauseReason.Focus));
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator PM_UI_SYSTEM_006_DisposedPopupButtonCannotCloseAReplacementPopup()
+        {
+            presenter = new HarnessPanel(document.rootVisualElement, new FakeSession(1), () => { });
+            Submit(document.rootVisualElement.Q<Button>("show-popup"));
+            yield return null;
+            var oldClose = document.rootVisualElement.Q<Button>("popup-close");
+            Assert.That(oldClose, Is.Not.Null);
+            Assert.That(presenter.Navigation.ClosePopup(), Is.True);
+            Submit(document.rootVisualElement.Q<Button>("show-popup"));
+            yield return null;
+            var replacementClose = document.rootVisualElement.Q<Button>("popup-close");
+            Assert.That(replacementClose, Is.Not.Null);
+            Assert.That(replacementClose, Is.Not.SameAs(oldClose));
+            Submit(oldClose);
+            yield return null;
+            Assert.That(presenter.Navigation.PopupId, Is.EqualTo("context"));
+            Assert.That(document.rootVisualElement.Q<Button>("popup-close"), Is.SameAs(replacementClose));
+            Submit(replacementClose);
+            yield return null;
+            Assert.That(presenter.Navigation.PopupId, Is.Null);
+        }
+
+        [UnityTest]
+        public IEnumerator PM_UI_WEB_007_DiagnosticButtonsFinishRetryAndTransitionWhileScaledTimeIsStopped()
+        {
+            var source = new FakeSession(1);
+            source.Publish(new HarnessSnapshot(1, 0, PauseReason.Manual, 0));
+            presenter = new HarnessPanel(document.rootVisualElement, source, () => { });
+            float previousScale = Time.timeScale;
+            Time.timeScale = 0;
+            try
+            {
+                Submit(document.rootVisualElement.Q<Button>("load-failure"));
+                float deadline = Time.realtimeSinceStartup + 10;
+                while (presenter.Loading.IsRunning && Time.realtimeSinceStartup < deadline) yield return null;
+                yield return null; // Let the caller's awaited result update its view.
+                Assert.That(presenter.Loading.IsRunning, Is.False);
+                Assert.That(presenter.Loading.IsVisible, Is.True);
+                Assert.That(presenter.Loading.Snapshot.Error, Is.Not.Null.And.Not.Empty);
+                Assert.That(presenter.Navigation.ScreenId, Is.EqualTo("main"));
+                Submit(document.rootVisualElement.Q<Button>("loading-retry"));
+                deadline = Time.realtimeSinceStartup + 10;
+                while (presenter.Loading.IsRunning && Time.realtimeSinceStartup < deadline) yield return null;
+                yield return null;
+                Assert.That(presenter.Loading.IsRunning, Is.False);
+                Assert.That(presenter.Loading.IsVisible, Is.False);
+                Assert.That(document.rootVisualElement.Q<Label>("diagnostic-result").text, Does.Contain("завершено"));
+                Submit(document.rootVisualElement.Q<Button>("load-success"));
+                deadline = Time.realtimeSinceStartup + 10;
+                while (presenter.Loading.IsRunning && Time.realtimeSinceStartup < deadline) yield return null;
+                yield return null;
+                Assert.That(presenter.Loading.IsRunning, Is.False);
+                Assert.That(presenter.Loading.IsVisible, Is.False);
+                Assert.That(presenter.Navigation.ScreenId, Is.EqualTo("second"));
+                Assert.That(source.ExecuteCount, Is.Zero, "Diagnostic loading must not issue pause or other game commands.");
+                Assert.That(source.Snapshot.PauseReasons, Is.EqualTo(PauseReason.Manual));
+            }
+            finally { Time.timeScale = previousScale; }
+        }
+
+        private static void Escape(VisualElement root)
+        {
+            using (var key = KeyDownEvent.GetPooled(new Event { type = EventType.KeyDown, keyCode = KeyCode.Escape }))
+            { key.target = root; root.SendEvent(key); }
+        }
+
+        private sealed class SilentAudio : IAudioCueSink { public void Play(AudioCue cue) { } }
 
         private sealed class FakeSession : IHarnessSession
         {

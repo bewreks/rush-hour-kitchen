@@ -20,7 +20,17 @@ namespace RHK.G1Import.Editor
 
         public static void Build()
         {
-            var destination = Path.GetFullPath("../work/g1-web-pages");
+            BuildTo("../work/g1-web-pages", "../outputs/G1-QA/web-build-report.json");
+        }
+
+        public static void BuildUiSystem()
+        {
+            BuildTo("../work/ui-system-web", "../outputs/UI-SYSTEM-QA/web-build-report.json");
+        }
+
+        private static void BuildTo(string destinationPath, string reportPath)
+        {
+            var destination = Path.GetFullPath(destinationPath);
             var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
             if (scenes.Length != 1 || !File.Exists(scenes[0])) throw new InvalidOperationException("G1 diagnostic scene must exist before building.");
             PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
@@ -40,7 +50,7 @@ namespace RHK.G1Import.Editor
             });
             var summary = report.summary;
             var result = new Result { editor = UnityEngine.Application.unityVersion, result = summary.result.ToString(), path = destination, bytes = (long)summary.totalSize, seconds = summary.totalTime.TotalSeconds, errors = (int)summary.totalErrors, warnings = (int)summary.totalWarnings };
-            var path = Path.GetFullPath("../outputs/G1-QA/web-build-report.json");
+            var path = Path.GetFullPath(reportPath);
             Directory.CreateDirectory(Path.GetDirectoryName(path)); File.WriteAllText(path, JsonUtility.ToJson(result, true));
             if (summary.result != BuildResult.Succeeded) throw new InvalidOperationException("Web build failed: " + summary.result);
             File.WriteAllText(Path.Combine(destination, ".nojekyll"), "");

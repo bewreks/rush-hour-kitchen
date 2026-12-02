@@ -1,0 +1,1 @@
+{"name":"RHK.Content","rootNamespace":"RHK.Content","references":["RHK.Content.Contracts","Unity.Addressables","Unity.ResourceManager"],"autoReferenced":true}

@@ -99,19 +99,46 @@ namespace RHK.Tests.EditMode
         public void AT_ARCH_003_UIAndPresentationUseOnlyApplicationContracts()
         {
             var modules = ReadRuntimeDefinitions();
+            // Preserve the actual DI boundary independently of method-name heuristics:
+            // only composition roots may compile against the container.
+            foreach (Definition module in modules.Values.Where(d => d.name != "RHK.Bootstrap"))
+            {
+                foreach (string reference in module.references)
+                    Assert.That(reference.StartsWith("VContainer", StringComparison.Ordinal), Is.False,
+                        module.name + " cannot resolve services outside composition roots.");
+                var compiled = AppDomain.CurrentDomain.GetAssemblies().SingleOrDefault(a => a.GetName().Name == module.name);
+                Assert.That(compiled, Is.Not.Null, module.name);
+                foreach (var reference in compiled.GetReferencedAssemblies())
+                    Assert.That(reference.Name.StartsWith("VContainer", StringComparison.Ordinal), Is.False, module.name);
+            }
             string[] adapters = { "RHK.UI", "RHK.Input", "RHK.Presentation", "RHK.Audio", "RHK.Persistence" };
             foreach (string name in adapters.Where(modules.ContainsKey))
             {
                 var projectReferences = (modules[name].references ?? Array.Empty<string>()).Where(r => r.StartsWith("RHK."));
                 foreach (string reference in projectReferences)
-                    CollectionAssert.Contains(new[] { "RHK.Core", "RHK.Application.Contracts" }, reference,
+                    CollectionAssert.Contains(name == "RHK.UI"
+                        ? new[] { "RHK.Core", "RHK.Application.Contracts", "RHK.UI.Navigation" }
+                        : new[] { "RHK.Core", "RHK.Application.Contracts" }, reference,
                         name + " bypasses application contracts.");
             }
         }
 
+        [Test]
+        public void AT_ARCH_004_AddressablesAdapterCannotReachBusinessOrUiImplementations()
+        {
+            var modules = ReadRuntimeDefinitions();
+            Assert.That(modules.ContainsKey("RHK.Content.Contracts"), Is.True);
+            Assert.That(modules.ContainsKey("RHK.Content"), Is.True);
+            foreach (string reference in modules["RHK.Content"].references)
+                CollectionAssert.Contains(new[] { "RHK.Content.Contracts", "Unity.Addressables", "Unity.ResourceManager" }, reference);
+            foreach (Definition module in modules.Values.Where(d => IsPure(d.name)))
+                foreach (string reference in module.references)
+                    Assert.That(reference, Does.Not.Contain("Addressables"), module.name);
+        }
+
         private static bool IsPure(string name)
         {
-            return name == "RHK.Core" || name == "RHK.Application" || name == "RHK.Application.Contracts"
+            return name == "RHK.Core" || name == "RHK.Application" || name == "RHK.Application.Contracts" || name == "RHK.UI.Navigation"
                 || name.EndsWith(".Contracts", StringComparison.Ordinal)
                 || new[] { "RHK.Kitchen", "RHK.Staff", "RHK.Orders", "RHK.Economy", "RHK.Campaign" }.Contains(name);
         }

@@ -5,18 +5,43 @@
             <ui:Label text="Rush Hour Kitchen · G1" class="title" />
             <ui:Label text="Архитектурный стенд, не игровая смена" class="caption" />
             <ui:Label name="status" class="status" />
-            <ui:Button name="interact" text="Проверить команду" />
-            <ui:Button name="pause" text="Пауза" />
-            <ui:Button name="resume" text="Продолжить" />
-            <ui:Button name="open-settings" text="Открыть настройки" />
-            <ui:Button name="new-shift" text="Пересоздать Shift scope" />
-            <ui:Label text="Над сценой: ПКМ — панорамирование; колесо — масштаб. Пробел — ручная пауза без фокуса UI." class="caption" />
+            <ui:VisualElement class="button-row">
+                <ui:Button name="interact" text="Команда" />
+                <ui:Button name="pause" text="Пауза" />
+                <ui:Button name="resume" text="Продолжить" />
+            </ui:VisualElement>
+            <ui:VisualElement class="button-row">
+                <ui:Button name="open-settings" text="Настройки" />
+                <ui:Button name="new-shift" text="Новый scope" />
+            </ui:VisualElement>
+            <ui:Label text="Общая UI-система · демонстрация" class="caption" />
+            <ui:VisualElement class="button-row">
+                <ui:Button name="second-screen" text="Другой экран" />
+                <ui:Button name="show-popup" text="Попап" />
+            </ui:VisualElement>
+            <ui:VisualElement class="button-row">
+                <ui:Button name="show-notification" text="Уведомление" />
+                <ui:Button name="show-tooltip" text="Подсказка" />
+            </ui:VisualElement>
+            <ui:Label text="Async-задания: доля = выполненные шаги, не загрузка ассетов" class="caption" />
+            <ui:VisualElement class="button-row">
+                <ui:Button name="load-success" text="Успех → экран" />
+                <ui:Button name="load-failure" text="Сбой / повтор" />
+            </ui:VisualElement>
+            <ui:VisualElement class="button-row">
+                <ui:Button name="load-unknown" text="Без доли / отмена" />
+                <ui:Button name="load-content" text="Контент" />
+            </ui:VisualElement>
+            <ui:Label name="diagnostic-result" text="" class="caption" />
+            <ui:Label text="ПКМ — камера; колесо — масштаб. Пробел — пауза без фокуса UI. Esc — верхний слой." class="caption" />
         </ui:VisualElement>
         <ui:VisualElement name="settings-panel" class="settings-overlay input-blocker">
             <ui:VisualElement class="settings-card input-blocker">
                 <ui:Label text="Проверка отдельной причины паузы Settings" class="title" />
                 <ui:Label text="Закрытие не снимает Manual или Focus. В G1 здесь проверяется жизненный цикл UI, а не готовые настройки игры." class="caption" />
                 <ui:Button name="close-settings" text="Закрыть настройки" />
+                <ui:Button name="nested-window" text="Вложенное окно" />
+                <ui:Button name="window-popup" text="Попап настроек" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

@@ -1,5 +1,6 @@
 using RHK.Application;
 using RHK.Application.Contracts;
+using RHK.Content;
 using VContainer;
 using VContainer.Unity;
 
@@ -13,7 +14,8 @@ namespace RHK.Bootstrap
             // LifetimeScope.InstallTo registers this scope as its concrete type.
             builder.Register<IHarnessSession>(resolver => new HarnessSession(
                 resolver.Resolve<ShiftGeneration>().Value, resolver.Resolve<IAudioCueSink>()), Lifetime.Scoped);
-            builder.RegisterEntryPoint<ShiftLoop>(Lifetime.Scoped);
+            builder.Register<EventContentDemonstration>(Lifetime.Scoped);
+            builder.RegisterEntryPoint<ShiftLoop>(Lifetime.Scoped).AsSelf();
         }
     }
 }

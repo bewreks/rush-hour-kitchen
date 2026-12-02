@@ -1,4 +1,9 @@
 .harness-root { flex-grow: 1; }
+.ui-layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.button-row { flex-direction: row; }
+.button-row > Button { flex-grow: 1; flex-basis: 0; margin-right: 3px; font-size: 11px; }
+.notification { position: absolute; right: 18px; top: 18px; padding: 14px; background-color: rgb(249, 238, 214); color: rgb(57, 43, 33); }
+.tooltip { position: absolute; right: 18px; bottom: 18px; max-width: 340px; white-space: normal; padding: 12px; background-color: rgb(57, 43, 33); color: rgb(249, 238, 214); }
 .diagnostic-panel { position: absolute; left: 18px; top: 18px; width: 300px; padding: 18px; background-color: rgb(249, 238, 214); border-radius: 12px; color: rgb(57, 43, 33); }
 .title { font-size: 19px; -unity-font-style: bold; white-space: normal; }
 .caption { white-space: normal; margin-top: 8px; margin-bottom: 8px; font-size: 13px; }

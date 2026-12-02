@@ -3,6 +3,7 @@
   "rootNamespace": "RHK.UI",
   "references": [
     "RHK.Core",
+    "RHK.UI.Navigation",
     "RHK.Application.Contracts"
   ],
   "autoReferenced": true,

@@ -107,7 +107,14 @@ namespace RHK.Tests.EditMode
                 Assert.That(code, Does.Not.Match(@"\b(?:FindObjectOfType|FindAnyObjectByType|FindFirstObjectByType)\s*[<(]"), file);
                 Assert.That(code, Does.Not.Match(@"\bLifetimeScope\s*\.\s*Find\s*\("), file);
                 bool composition = file.Split(Path.DirectorySeparatorChar).Contains("Bootstrap");
-                if (!composition) Assert.That(code, Does.Not.Match(@"\.\s*Resolve\s*(?:<|\()"), file);
+                if (!composition)
+                {
+                    // A catalog can legitimately Resolve(profile, slot). DI resolution asks
+                    // for a service type or goes through a container/resolver receiver.
+                    Assert.That(code, Does.Not.Match(@"\.\s*Resolve\s*<"), file);
+                    Assert.That(code, Does.Not.Match(@"\.\s*Resolve\s*\(\s*typeof\s*\("), file);
+                    Assert.That(code, Does.Not.Match(@"\b(?:\w*[Cc]ontainer|\w*[Rr]esolver|\w*[Ss]erviceProvider)\s*\.\s*Resolve\s*\("), file);
+                }
             }
         }
 

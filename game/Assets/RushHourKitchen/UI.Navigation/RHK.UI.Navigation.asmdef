@@ -1,0 +1,7 @@
+{
+  "name": "RHK.UI.Navigation",
+  "rootNamespace": "RHK.UI.Navigation",
+  "references": [],
+  "noEngineReferences": true,
+  "autoReferenced": true
+}

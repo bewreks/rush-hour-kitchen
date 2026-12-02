@@ -1,7 +1,7 @@
 {
   "name": "RHK.Tests.EditMode",
   "rootNamespace": "RHK.Tests.EditMode",
-  "references": ["RHK.Core", "RHK.Application.Contracts", "RHK.Application", "Unity.InputSystem"],
+  "references": ["RHK.Core", "RHK.Application.Contracts", "RHK.Application", "RHK.UI.Navigation", "RHK.Content.Contracts", "Unity.InputSystem"],
   "includePlatforms": ["Editor"],
   "optionalUnityReferences": ["TestAssemblies"],
   "autoReferenced": false,

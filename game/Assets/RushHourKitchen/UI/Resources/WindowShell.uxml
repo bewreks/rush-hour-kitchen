@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="HarnessScreen.uss" />
+    <ui:VisualElement name="shell-overlay" class="settings-overlay input-blocker">
+        <ui:VisualElement name="shell-card" class="settings-card">
+            <ui:Label name="shell-title" class="title" />
+            <ui:Label name="shell-caption" class="caption" />
+            <ui:VisualElement name="shell-content" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

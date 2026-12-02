@@ -9,6 +9,12 @@
 !/outputs/G1-QA/*.json
 !/outputs/G1-QA/*.xml
 !/outputs/G1-QA/*.png
+!/outputs/UI-SYSTEM-QA/
+/outputs/UI-SYSTEM-QA/*
+!/outputs/UI-SYSTEM-QA/*.md
+!/outputs/UI-SYSTEM-QA/*.json
+!/outputs/UI-SYSTEM-QA/*.xml
+!/outputs/UI-SYSTEM-QA/*.png
 
 # Unity caches, machine-specific files, generated builds.
 /game/[Ll]ibrary/

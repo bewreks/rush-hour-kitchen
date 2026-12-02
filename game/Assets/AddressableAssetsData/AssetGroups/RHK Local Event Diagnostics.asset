@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: RHK Local Event Diagnostics
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: RHK Local Event Diagnostics
+  m_GUID: b92caeb972ef8904bacad35c1c9800b0
+  m_SerializeEntries:
+  - m_GUID: 5f22c8ffb63d40f48961ccc225b60d0b
+    m_Address: diagnostic/default
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c2eb63c32be83034ab0086191d96e71b
+    m_Address: diagnostic/new-year
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:new-year
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e892aab29ba5b4842889ed1245bfad32
+    m_Address: diagnostic/halloween
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:halloween
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 1ea5165efb62c83418c97f29118a4680, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 8dc55db6631a7c742a7a17bfa06fdf7d, type: 2}
+    - {fileID: 11400000, guid: 8a846bf2308c668428bc1cbc0a0bfadf, type: 2}

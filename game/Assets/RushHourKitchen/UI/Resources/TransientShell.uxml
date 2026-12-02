@@ -1,0 +1,4 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="HarnessScreen.uss" />
+    <ui:Label name="transient-text" picking-mode="Ignore" />
+</ui:UXML>
