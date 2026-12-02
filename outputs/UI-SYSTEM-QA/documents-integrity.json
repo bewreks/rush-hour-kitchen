@@ -22,11 +22,11 @@
   "copies": {
     "GDD.md": {
       "identical": true,
-      "sha256": "3ddc8df64bd859f8d386816abe26d4287300adc8c138662345231af44dae3841"
+      "sha256": "6b19138b6c4a7735e236cb19d4836cb605c6c3f528e04636068bd633c7d4fbb7"
     },
     "TECHNICAL-SPEC.md": {
       "identical": true,
-      "sha256": "a15353caf4591a7f09808b6af4862123f8426826927970019fc9c1c5edb3a69f"
+      "sha256": "e8275898a935b612a91720b2d004080c6411ffaeed4893a065afbf951408f520"
     }
   },
   "scope": "Document integrity only; runtime regressions are in separate XML/browser reports.",

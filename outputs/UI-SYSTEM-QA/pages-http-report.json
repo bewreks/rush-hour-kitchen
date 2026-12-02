@@ -1,0 +1,128 @@
+{
+  "url": "https://bewreks.github.io/rush-hour-kitchen/",
+  "checkedUtc": "2026-12-02T16:17:10.491850+00:00",
+  "scope": "UI-system publication: unauthenticated artifact integrity, not FPS or browser interaction.",
+  "status": "PASS",
+  "files": [
+    {
+      "path": "index.html",
+      "http": 200,
+      "contentType": "text/html; charset=utf-8",
+      "contentEncoding": null,
+      "bytes": 2409,
+      "sha256": "005bf9eebafa0cf734f689aa5949fe1d2c65b093d15b49f884832333a84e1cc3",
+      "matchesLocalBytes": true,
+      "isLfsPointer": false,
+      "downloadSeconds": 0.305,
+      "passed": true
+    },
+    {
+      "path": "Build/dbbbf52068905b8440ed84b6175ff6ae.loader.js",
+      "http": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "contentEncoding": null,
+      "bytes": 58343,
+      "sha256": "6826b3890de0af7dfaba369d65d205bd8df65f3ff65c6946747d61b21aebc637",
+      "matchesLocalBytes": true,
+      "isLfsPointer": false,
+      "downloadSeconds": 0.337,
+      "passed": true
+    },
+    {
+      "path": "Build/143e5309ce556b3c67b9ef33be607c2d.data",
+      "http": 200,
+      "contentType": "application/octet-stream",
+      "contentEncoding": null,
+      "bytes": 25551430,
+      "sha256": "f0ff984f1f0cec3af98dadfd7cc383d66898e4da71040ea897ed85c79782c303",
+      "matchesLocalBytes": true,
+      "isLfsPointer": false,
+      "downloadSeconds": 1.504,
+      "passed": true
+    },
+    {
+      "path": "Build/9f4f1d3161adb1637d47fc9c9ec5f50c.framework.js",
+      "http": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "contentEncoding": null,
+      "bytes": 809266,
+      "sha256": "74866ff9b6940ad2c44e1f4c18a30db050b332df49be13ee67c181ba2d5cdda6",
+      "matchesLocalBytes": true,
+      "isLfsPointer": false,
+      "downloadSeconds": 0.417,
+      "passed": true
+    },
+    {
+      "path": "Build/0248b7c15601e89927de39cf34057f22.wasm",
+      "http": 200,
+      "contentType": "application/wasm",
+      "contentEncoding": null,
+      "bytes": 76217387,
+      "sha256": "94e4e136fab423a15e014b93134b1d3fcc757515449cc791a7c51cda91b73837",
+      "matchesLocalBytes": true,
+      "isLfsPointer": false,
+      "downloadSeconds": 60.178,
+      "passed": true
+    },
+    {
+      "path": "StreamingAssets/aa/AddressablesLink/link.xml",
+      "http": 200,
+      "contentType": "application/xml",
+      "contentEncoding": null,
+      "bytes": 971,
+      "sha256": "4adb2ae2a2e29b1bd9d32d6c04298457d512abdfd39a69fc8124e8766ea69876",
+      "matchesLocalBytes": true,
+      "isLfsPointer": false,
+      "downloadSeconds": 0.267,
+      "passed": true
+    },
+    {
+      "path": "StreamingAssets/aa/catalog.bin",
+      "http": 200,
+      "contentType": "application/octet-stream",
+      "contentEncoding": null,
+      "bytes": 2217,
+      "sha256": "8e947ffd20acbe0c600b0767f2b39ba0c4799f74d002f436739ad80322551c11",
+      "matchesLocalBytes": true,
+      "isLfsPointer": false,
+      "downloadSeconds": 0.219,
+      "passed": true
+    },
+    {
+      "path": "StreamingAssets/aa/catalog.hash",
+      "http": 200,
+      "contentType": "application/octet-stream",
+      "contentEncoding": null,
+      "bytes": 32,
+      "sha256": "6fb0961349bcf21959caecd9364b446b9400ba7ada683ddbdf67b0816bab9f50",
+      "matchesLocalBytes": true,
+      "isLfsPointer": false,
+      "downloadSeconds": 0.267,
+      "passed": true
+    },
+    {
+      "path": "StreamingAssets/aa/settings.json",
+      "http": 200,
+      "contentType": "application/json; charset=utf-8",
+      "contentEncoding": null,
+      "bytes": 851,
+      "sha256": "a7eceec1994a7e587ff576be9df43dfd23434c743f1e5015e8a11728fa25f8f4",
+      "matchesLocalBytes": true,
+      "isLfsPointer": false,
+      "downloadSeconds": 0.261,
+      "passed": true
+    },
+    {
+      "path": "StreamingAssets/aa/WebGL/rhklocaleventdiagnostics_assets_all_8b524aff9888563d3d0eb43452b2cd3b.bundle",
+      "http": 200,
+      "contentType": "application/octet-stream",
+      "contentEncoding": null,
+      "bytes": 1447,
+      "sha256": "adf3f787776c089567a8ea37063346653f07375e70417916799b4f890e8665d0",
+      "matchesLocalBytes": true,
+      "isLfsPointer": false,
+      "downloadSeconds": 0.233,
+      "passed": true
+    }
+  ]
+}

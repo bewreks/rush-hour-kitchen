@@ -2,6 +2,10 @@
 /.cache/
 /work/
 /outputs/*
+!/outputs/README.md
+!/outputs/GDD.md
+!/outputs/TECHNICAL-SPEC.md
+!/outputs/TECHNICAL-SPEC-QA.md
 !/outputs/CONTROLS.md
 !/outputs/G1-QA/
 /outputs/G1-QA/*
