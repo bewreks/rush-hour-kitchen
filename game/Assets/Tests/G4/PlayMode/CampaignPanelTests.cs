@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using NUnit.Framework;
@@ -73,16 +74,17 @@ namespace RHK.Tests.G4
         }
         [UnityTest] public IEnumerator G4_UI_003_NoSaveWarningRemainsVisibleAcrossEveryPageAndWhileASeparateSaveJobIsPending()
         {
-            source.Publish(Data(GamePage.Menu,status:CampaignSaveStatus.Volatile));Create();
+            headerTarget=new RenderTexture(1366,768,24);headerTarget.Create();settings.targetTexture=headerTarget;
+            source.Publish(Data(GamePage.Menu,status:CampaignSaveStatus.Volatile));Create();yield return null;yield return null;
             foreach(var page in new[]{GamePage.MainMenu,GamePage.Menu,GamePage.Shopping,GamePage.Kitchen,GamePage.Service,GamePage.Results,GamePage.Upgrades,GamePage.Campaign,GamePage.Recovery})
             {
-                source.Publish(Data(page,status:CampaignSaveStatus.Volatile));yield return null;
-                Assert.That(Root.Q<Label>("save-status").text,Does.Contain("БЕЗ СОХРАНЕНИЯ"),page.ToString());
+                source.Publish(Data(page,status:CampaignSaveStatus.Volatile));yield return null;yield return null;
+                Assert.That(Root.Q<Label>("save-status").text,Does.Contain("БЕЗ СОХРАНЕНИЯ"),page.ToString());AssertVisibleNoSaveWarning(page.ToString());
             }
-            source.Publish(Data(GamePage.Kitchen,status:CampaignSaveStatus.Busy,volatileMode:true));yield return null;
-            Assert.That(panel.Loading.IsRunning,Is.True);Assert.That(Root.Q<Label>("save-status").text,Does.Contain("БЕЗ СОХРАНЕНИЯ"));
+            source.Publish(Data(GamePage.Kitchen,status:CampaignSaveStatus.Busy,volatileMode:true));yield return null;yield return null;
+            Assert.That(panel.Loading.IsRunning,Is.True);Assert.That(Root.Q<Label>("save-status").text,Does.Contain("БЕЗ СОХРАНЕНИЯ"));AssertVisibleNoSaveWarning("Busy no-save loader");
             source.Publish(Data(GamePage.Kitchen,status:CampaignSaveStatus.Volatile));flow.Pending.SetResult(new CommandResult(FailureCode.None));yield return null;yield return null;
-            Assert.That(panel.Loading.IsVisible,Is.False);Assert.That(Root.Q<Label>("save-status").text,Does.Contain("БЕЗ СОХРАНЕНИЯ"));
+            Assert.That(panel.Loading.IsVisible,Is.False);Assert.That(Root.Q<Label>("save-status").text,Does.Contain("БЕЗ СОХРАНЕНИЯ"));AssertVisibleNoSaveWarning("After no-save operation");
         }
         [UnityTest] public IEnumerator G4_UI_004_TutorialDismissEscapeAndSkipHaveOneOwnedCommandAndNeverClearOtherPauseReasonsInThePresenter()
         {
@@ -206,6 +208,7 @@ namespace RHK.Tests.G4
         {
                     string context=size+" scale="+uiScale+" page="+page;var screen=Root.Q("game-screen");
                     Assert.That(screen.worldBound.height,Is.GreaterThan(0),context);Contained(screen.worldBound,Root.worldBound,context+" screen");
+                    AssertPlanningInformation(screen,page,context);
                     if(page==GamePage.Results)
                     {
                         var previousNotice=screen.Query<Label>(className:"notice").ToList().SingleOrDefault(label=>label.text!=null&&label.text.StartsWith("Прошлая попытка:",StringComparison.Ordinal));
@@ -381,6 +384,7 @@ namespace RHK.Tests.G4
                 {
                     source.Publish(Data(page,richFixture:true));yield return null;yield return null;yield return null;
                     string context=size+" "+page;var screen=Root.Q("game-screen");var shell=Root.Q("game-shell");Assert.That(shell,Is.Not.Null);
+                    AssertPlanningInformation(screen,page,context);
                     Assert.That(Root.worldBound.width,Is.EqualTo(size.x).Within(1),context+" actual pixel canvas");Assert.That(Root.worldBound.height,Is.EqualTo(size.y).Within(1));
                     float expectedWidth=Mathf.Min(size.x-60,1510);
                     Assert.That(shell.worldBound.width,Is.EqualTo(expectedWidth).Within(1),context+" HTML shell max1510 and30px outer horizontal padding");
@@ -427,6 +431,32 @@ namespace RHK.Tests.G4
                     }
                 }
             }
+        }
+
+        private void AssertPlanningInformation(VisualElement screen,GamePage page,string context)
+        {
+            if(page!=GamePage.Menu&&page!=GamePage.Shopping)return;
+            var condition=source.Snapshot.Campaign.Condition;
+            var notices=screen.Query<Label>().ToList().Where(label=>Displayed(label)&&label.text==condition).ToArray();
+            Assert.That(notices.Length,Is.GreaterThan(0),context+" preparation must visibly explain the actual scenario condition");
+            foreach(var notice in notices){Contained(notice.worldBound,screen.worldBound,context+" condition");for(var owner=notice.parent;owner!=null&&owner!=screen;owner=owner.parent)Contained(notice.worldBound,owner.worldBound,context+" condition owner "+owner.name);}
+            if(page!=GamePage.Menu)return;
+            foreach(var recipe in source.Snapshot.Recipes)
+            {
+                var economics=screen.Q<Label>("recipe-price-"+recipe.Id);Assert.That(economics,Is.Not.Null,context+" price and raw cost "+recipe.Id);
+                Assert.That(Displayed(economics),Is.True,context+" cannot hide price/cost to fit the reference");
+                CollectionAssert.AreEqual(new[]{recipe.Price,recipe.Cost},Regex.Matches(economics.text,@"\d+").Cast<Match>().Select(match=>int.Parse(match.Value)).ToArray(),context+" actual sale price and ingredient cost, in that order "+recipe.Id);
+                Contained(economics.worldBound,screen.worldBound,context+" recipe economics "+recipe.Id);
+            }
+            var forecast=screen.Q<Label>("forecast-total");Assert.That(forecast,Is.Not.Null);Assert.That(Displayed(forecast),Is.True,context+" demand/goal forecast");
+            CollectionAssert.AreEqual(new[]{source.Snapshot.Shift.PotentialDemand,source.Snapshot.Campaign.Goal},Regex.Matches(forecast.text,@"\d+").Cast<Match>().Select(match=>int.Parse(match.Value)).ToArray(),context+" forecast counts use the actual readmodel");
+        }
+        private void AssertVisibleNoSaveWarning(string context)
+        {
+            var warnings=Root.Query<Label>().ToList().Where(label=>Displayed(label)&&label.text!=null&&label.text.IndexOf("без сохранения",StringComparison.OrdinalIgnoreCase)>=0).ToArray();
+            Assert.That(warnings.Length,Is.GreaterThan(0),context+" warning must be actually visible; text on the hidden Home header is insufficient");
+            foreach(var warning in warnings){Assert.That(warning.worldBound.height,Is.GreaterThan(0),context);Contained(warning.worldBound,Root.worldBound,context+" no-save warning "+warning.name);}
+            if(panel.Loading.IsVisible){var title=Root.Q<Label>("loading-title");Assert.That(Displayed(title),Is.True);Assert.That(title.text.IndexOf("без сохранения",StringComparison.OrdinalIgnoreCase),Is.GreaterThanOrEqualTo(0),context+" foreground loader must preserve no-save status");}
         }
 
         private void AssertAcceptedWallet(int money,string context)

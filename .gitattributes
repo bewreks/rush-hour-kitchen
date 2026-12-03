@@ -25,3 +25,5 @@
 # QA JSON contains checksums of delivered evidence; preserve exact artifact bytes.
 outputs/G4-QA/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 outputs/G4-QA/history/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+outputs/UI-FIDELITY-QA/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+outputs/UI-FIDELITY-QA/final/**/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
