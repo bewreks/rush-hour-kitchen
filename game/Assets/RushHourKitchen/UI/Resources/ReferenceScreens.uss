@@ -19,6 +19,7 @@
 .page-menu .recipe-card.has-focus { border-color: #416e64; }
 .page-menu .recipe-art-row { flex-direction: row; align-items: center; justify-content: space-between; min-height: 106px; }
 .page-menu .recipe-price { font-size: 16.8px; -unity-font: url("Fonts/Carlito-Bold.ttf"); }
+.narrow.page-menu .recipe-price { font-size: 14px; }
 .page-menu .recipe-card .card-title { font-size: 16.48px; min-height: 39.55px; margin: 8px 0 0; -unity-text-align: middle-left; }
 .page-menu .recipe-stats { width: 100%; margin-top: 12px; padding-top: 11px; border-top-width: 1px; border-top-color: #d5b68b; flex-direction: row; justify-content: space-between; }
 .page-menu .recipe-stat { flex-direction: row; align-items: center; margin: 0; }
