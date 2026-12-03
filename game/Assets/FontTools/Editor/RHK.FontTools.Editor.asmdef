@@ -1,0 +1,7 @@
+{
+  "name": "RHK.FontTools.Editor",
+  "rootNamespace": "RHK.FontTools.Editor",
+  "references": [],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

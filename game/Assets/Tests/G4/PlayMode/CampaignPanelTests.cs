@@ -445,6 +445,8 @@ namespace RHK.Tests.G4
             {
                 var economics=screen.Q<Label>("recipe-price-"+recipe.Id);Assert.That(economics,Is.Not.Null,context+" price and raw cost "+recipe.Id);
                 Assert.That(Displayed(economics),Is.True,context+" cannot hide price/cost to fit the reference");
+                var actualFont=economics.resolvedStyle.unityFontDefinition.fontAsset;
+                Assert.That(actualFont,Is.SameAs(Resources.Load<UnityEngine.TextCore.Text.FontAsset>("Fonts/Carlito-Bold-SDF")),context+" price/currency text must actually bind the portable SDF, not a transient Font/OS fallback");
                 CollectionAssert.AreEqual(new[]{recipe.Price,recipe.Cost},Regex.Matches(economics.text,@"\d+").Cast<Match>().Select(match=>int.Parse(match.Value)).ToArray(),context+" actual sale price and ingredient cost, in that order "+recipe.Id);
                 Contained(economics.worldBound,screen.worldBound,context+" recipe economics "+recipe.Id);
             }

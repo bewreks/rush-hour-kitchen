@@ -56,7 +56,7 @@ namespace RHK.UI
             scale=accessibility?.LoadAccessibility().UiScale??1;applyScale?.Invoke(scale);
             host=new ToolkitUiHost(root.Q("game-root")??root);
             loadingView=new ToolkitLoadingView(host.Loading,()=>Loading.Cancel(),RetryLoading,()=>Loading.DismissError());
-            var bodyFont=Resources.Load<Font>("Fonts/Carlito-Regular");if(bodyFont!=null)root.style.unityFontDefinition=FontDefinition.FromFont(bodyFont);ApplyReferenceTypography(root);
+            var bodyFont=Resources.Load<UnityEngine.TextCore.Text.FontAsset>("Fonts/Carlito-Regular-SDF");if(bodyFont!=null)root.style.unityFontDefinition=FontDefinition.FromSDFFont(bodyFont);ApplyReferenceTypography(root);
             Loading=new UiLoadingManager(loadingView,SynchronizationContext.Current,()=>Navigation?.IsMutating??false);Navigation=new UiNavigationManager(()=>Loading.IsVisible);
             Loading.Changed+=LoadingChanged;
             if(!deferAudioInitialization)ApplyAudioPreferences();

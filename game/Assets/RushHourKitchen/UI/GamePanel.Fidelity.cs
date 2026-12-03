@@ -6,6 +6,7 @@ using RHK.Kitchen.Contracts;
 using RHK.Orders.Contracts;
 using UnityEngine;
 using UnityEngine.UIElements;
+using FontAsset = UnityEngine.TextCore.Text.FontAsset;
 
 namespace RHK.UI
 {
@@ -105,12 +106,13 @@ namespace RHK.UI
         }
         private void ApplyReferenceTypography(VisualElement scope)
         {
-            var regular=Resources.Load<Font>("Fonts/Carlito-Regular");var bold=Resources.Load<Font>("Fonts/Carlito-Bold");
+            var regular=Resources.Load<FontAsset>("Fonts/Carlito-Regular-SDF");var bold=Resources.Load<FontAsset>("Fonts/Carlito-Bold-SDF");
+            if(regular==null||bold==null)throw new InvalidOperationException("Portable UI font assets are missing. Run PortableFontSetup.ConfigureFonts before building.");
             foreach(var element in scope.Query<TextElement>().ToList())
             {
                 if(element.ClassListContains("reference-font-applied"))continue;
                 bool strong=element is Button||element.ClassListContains("page-title")||element.ClassListContains("card-title")||element.ClassListContains("crew-person-name")||element.ClassListContains("eyebrow")||element.ClassListContains("title")||element.ClassListContains("hud")||element.ClassListContains("finance-value")||element.ClassListContains("recipe-price")||element.ClassListContains("crew-heading-title");
-                element.style.unityFontDefinition=FontDefinition.FromFont(strong?bold:regular);element.style.unityFontStyleAndWeight=FontStyle.Normal;element.AddToClassList("reference-font-applied");
+                element.style.unityFontDefinition=FontDefinition.FromSDFFont(strong?bold:regular);element.style.unityFontStyleAndWeight=FontStyle.Normal;element.AddToClassList("reference-font-applied");
             }
         }
         private sealed class ReferencePaperSurface:VisualElement,IDisposable

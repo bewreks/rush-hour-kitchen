@@ -39,7 +39,7 @@ namespace RHK.UIFidelity.Captures
         }
         [Serializable] public sealed class ElementGeometry
         {
-            public string path,name,type,text,classes,parent; public Rect pixels,contentPixels;
+            public string path,name,type,text,classes,parent,fontAsset; public Rect pixels,contentPixels;
             public float fontSize,requiredTextWidth,requiredTextHeight;public bool enabled,visible;
         }
         [Serializable] public sealed class CaptureManifest
@@ -179,7 +179,7 @@ namespace RHK.UIFidelity.Captures
             var text=element as TextElement;bool meaningful=element.GetClasses().Any(c=>!c.StartsWith("unity-",StringComparison.Ordinal))||!string.IsNullOrEmpty(element.name)||text!=null||element is Image||element is Toggle||element is RadioButton||element is ProgressBar;
             if(meaningful)
             {
-                var g=new ElementGeometry{path=PathOf(element),parent=PathOf(element.parent),name=element.name,type=element.GetType().Name,text=text?.text,classes=string.Join(" ",element.GetClasses()),pixels=Pixel(element.worldBound),contentPixels=Pixel(element.LocalToWorld(element.contentRect)),fontSize=element.resolvedStyle.fontSize*height/root.height,enabled=element.enabledInHierarchy,visible=element.visible};
+                var g=new ElementGeometry{path=PathOf(element),parent=PathOf(element.parent),name=element.name,type=element.GetType().Name,text=text?.text,classes=string.Join(" ",element.GetClasses()),pixels=Pixel(element.worldBound),contentPixels=Pixel(element.LocalToWorld(element.contentRect)),fontSize=element.resolvedStyle.fontSize*height/root.height,fontAsset=element.resolvedStyle.unityFontDefinition.fontAsset?.name,enabled=element.enabledInHierarchy,visible=element.visible};
                 if(text!=null){var measured=text.MeasureTextSize(text.text,element.contentRect.width,VisualElement.MeasureMode.Exactly,0,VisualElement.MeasureMode.Undefined);g.requiredTextWidth=measured.x*width/root.width;g.requiredTextHeight=measured.y*height/root.height;}output.Add(g);
             }
             foreach(var child in element.Children())Walk(child,root,width,height,output);

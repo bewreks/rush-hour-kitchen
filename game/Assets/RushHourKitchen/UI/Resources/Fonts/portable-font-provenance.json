@@ -1,0 +1,19 @@
+{
+  "source": "https://github.com/google/fonts/tree/main/ofl/notosanssymbols2",
+  "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssymbols2/NotoSansSymbols2-Regular.ttf",
+  "license": "OFL-NotoSansSymbols2.txt",
+  "files": {
+    "NotoSansSymbols2-Regular.ttf": "7d5fb73b7ca67a6798101741f5d280a3d016a56a197afcd4199dbb57b4b82a21",
+    "OFL-NotoSansSymbols2.txt": "b118dd41337806a5d4797052c77caf3bd096aed783e5eb21b4d11154351e1ac0",
+    "Carlito-Regular.ttf": "f6418f708baede9789daef5d458c0f53d2a888af9820e8062934e504fedc6595",
+    "Carlito-Bold.ttf": "bb5d20f79b82599ec72983597437373a80f2d2085fa91fc144fd74e876a594db",
+    "OFL.txt": "58402f82a7c332a700294988fe7554fbb0a63a8d27ccc1ee3bbc640311990a00"
+  },
+  "osFontsCopied": false,
+  "requiredSymbolCoverageRawTtf": {
+    "U+2713": true,
+    "U+25C9": true,
+    "U+2605": true,
+    "U+25B3": true
+  }
+}
