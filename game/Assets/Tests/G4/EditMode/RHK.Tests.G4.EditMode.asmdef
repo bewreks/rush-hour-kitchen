@@ -1,8 +1,28 @@
 {
   "name": "RHK.Tests.G4.EditMode",
   "rootNamespace": "RHK.Tests.G4",
-  "references": ["RHK.Core", "RHK.Application.Contracts", "RHK.Application", "RHK.Campaign.Contracts", "RHK.Campaign", "RHK.Kitchen.Contracts", "RHK.Orders.Contracts", "RHK.Staff.Contracts", "RHK.Economy.Contracts", "RHK.Persistence", "RHK.Orders", "RHK.Economy", "RHK.Kitchen"],
-  "includePlatforms": ["Editor"],
-  "optionalUnityReferences": ["TestAssemblies"],
+  "references": [
+    "RHK.Core",
+    "RHK.Application.Contracts",
+    "RHK.Application",
+    "RHK.Campaign.Contracts",
+    "RHK.Campaign",
+    "RHK.Kitchen.Contracts",
+    "RHK.Orders.Contracts",
+    "RHK.Staff.Contracts",
+    "RHK.Economy.Contracts",
+    "RHK.Persistence",
+    "RHK.Orders",
+    "RHK.Economy",
+    "RHK.Kitchen",
+    "RHK.Presentation",
+    "RHK.G1Import.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
   "autoReferenced": false
 }

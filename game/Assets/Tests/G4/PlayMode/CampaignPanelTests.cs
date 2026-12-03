@@ -113,9 +113,9 @@ namespace RHK.Tests.G4
             Assert.That(Root.Q<Button>("retry-shift"),Is.Not.Null);
             source.Publish(Data(GamePage.MainMenu,complete:true,shiftMoney:220));yield return null;
             Assert.That(source.Snapshot.Shift.Money,Is.EqualTo(220),"The preparation checkpoint intentionally differs from the accepted result.");
-            Assert.That(Root.Q<Label>("hud").text,Is.EqualTo("74 ◉"),"Main menu must show the accepted result wallet, not the preparation checkpoint.");
+            AssertAcceptedWallet(74,"Main menu must use the accepted result wallet, not the preparation checkpoint.");
             source.Publish(Data(GamePage.Results,complete:true,shiftMoney:220));yield return null;
-            Assert.That(Root.Q<Label>("hud").text,Is.EqualTo("74 ◉"));AssertDeliveredResult(14,14);
+            AssertAcceptedWallet(74,"Results wallet and semantic coin");AssertDeliveredResult(14,14);
         }
         [UnityTest] public IEnumerator G4_UI_007_AResultThatFinishesSavingOnTheSamePageRebuildsItsReportAndBindingsOnce()
         {
@@ -156,18 +156,31 @@ namespace RHK.Tests.G4
                         if(uiScale==1f)basePanelSize=canvas.size;
                         else {Assert.That(canvas.width,Is.EqualTo(basePanelSize.x/uiScale).Within(2),context+" actual UI scale width");Assert.That(canvas.height,Is.EqualTo(basePanelSize.y/uiScale).Within(2),context+" actual UI scale height");}
                         var screen=Root.Q("game-screen");var header=Root.Q(className:"game-header");var body=Root.Q(className:"game-body");
-                        var labels=new[]{Root.Q<Label>("eyebrow"),Root.Q<Label>("page-title"),Root.Q<Label>("shift-condition")};
+                        if(page==GamePage.MainMenu)
+                        {
+                            Assert.That(Displayed(header),Is.False,context+" approved Home has no universal header");
+                            var homeActions=new[]{"new-game","continue-game","campaign-progress","home-settings"}.Select(id=>Root.Q<Button>(id)).ToArray();
+                            foreach(var button in homeActions){Assert.That(button,Is.Not.Null,context);Assert.That(Displayed(button),Is.True,context+" Home action "+button.name);Contained(button.worldBound,screen.worldBound,context+" Home action "+button.name);}
+                            for(int i=0;i<homeActions.Length;i++)for(int j=i+1;j<homeActions.Length;j++)
+                                Assert.That(homeActions[i].worldBound.Overlaps(homeActions[j].worldBound),Is.False,context+" distinct Home actions");
+                            continue;
+                        }
+                        Assert.That(Displayed(header),Is.True,context+" kitchen/service header");
+                        var labels=new[]{Root.Q<Label>("eyebrow"),Root.Q<Label>("page-title")}.Where(Displayed).ToArray();
+                        Assert.That(labels.Length,Is.GreaterThan(0),context+" visible header information");
                         foreach(var label in labels)
                         {
-                            Assert.That(label,Is.Not.Null,context);Assert.That(label.worldBound.height,Is.GreaterThan(0),context+" "+label.name);
-                            Contained(label.worldBound,header.worldBound,context+" "+label.name+"/header");
-                            Contained(label.worldBound,screen.worldBound,context+" "+label.name+"/screen");
+                            Assert.That(label.worldBound.height,Is.GreaterThan(0),context+" "+label.name);
+                            Contained(label.worldBound,header.worldBound,context+" "+label.name+"/header");Contained(label.worldBound,screen.worldBound,context+" "+label.name+"/screen");
                         }
-                        Assert.That(labels[0].worldBound.yMax,Is.LessThanOrEqualTo(labels[1].worldBound.yMin+.5f),context+" eyebrow/title overlap");
-                        Assert.That(labels[1].worldBound.yMax,Is.LessThanOrEqualTo(labels[2].worldBound.yMin+.5f),context+" title/condition overlap");
+                        if(labels.Length==2)Assert.That(labels[0].worldBound.yMax,Is.LessThanOrEqualTo(labels[1].worldBound.yMin+.5f),context+" eyebrow/title overlap");
+                        var conditions=screen.Query<Label>().ToList().Where(label=>Displayed(label)&&label.text==source.Snapshot.Campaign.Condition).ToArray();
+                        Assert.That(conditions.Length,Is.GreaterThan(0),context+" actual scenario condition must remain visibly available, not erased to match a header");
+                        foreach(var condition in conditions){Contained(condition.worldBound,screen.worldBound,context+" scenario condition");for(var ancestor=condition.parent;ancestor!=null&&ancestor!=screen;ancestor=ancestor.parent)Contained(condition.worldBound,ancestor.worldBound,context+" condition owner "+ancestor.name);}
                         Assert.That(header.worldBound.yMax,Is.LessThanOrEqualTo(body.worldBound.yMin+.5f),context+" header/body overlap");
-                        Assert.That(labels.Min(label=>label.worldBound.xMin),Is.GreaterThanOrEqualTo(Root.Q<Button>("home").worldBound.xMax-.5f),context+" labels/Home overlap");
-                        Assert.That(labels.Max(label=>label.worldBound.xMax),Is.LessThanOrEqualTo(Root.Q<Button>("settings").worldBound.xMin+.5f),context+" labels/Settings overlap");
+                        var home=Root.Q<Button>("home");var settingsButton=Root.Q<Button>("settings");
+                        if(Displayed(home))Assert.That(labels.Min(label=>label.worldBound.xMin),Is.GreaterThanOrEqualTo(home.worldBound.xMax-.5f),context+" labels/Home overlap");
+                        if(Displayed(settingsButton))Assert.That(labels.Max(label=>label.worldBound.xMax),Is.LessThanOrEqualTo(settingsButton.worldBound.xMin+.5f),context+" labels/Settings overlap");
                     }
                 }
             }
@@ -206,8 +219,8 @@ namespace RHK.Tests.G4
                             var operations=screen.Q("recipe-operations-"+id);Assert.That(operations,Is.Not.Null,context+" typed operation row "+id);
                             Assert.That(operations.Query<Image>().ToList().Count,Is.EqualTo(3),context+" three station columns "+id);
                         }
-                        CollectionAssert.AreEqual(new[]{"7с","—","3с"},screen.Q("recipe-operations-salad").Query<Label>().ToList().Select(label=>label.text),context+" salad timings");
-                        CollectionAssert.AreEqual(new[]{"3с","10с","4с"},screen.Q("recipe-operations-burger").Query<Label>().ToList().Select(label=>label.text),context+" burger timings");
+                        CollectionAssert.AreEqual(new[]{"7с","—","3с"},screen.Q("recipe-operations-salad").Query<Label>().ToList().Select(label=>label.text.Replace(" ","").Replace("\u00a0","")),context+" salad timings");
+                        CollectionAssert.AreEqual(new[]{"3с","10с","4с"},screen.Q("recipe-operations-burger").Query<Label>().ToList().Select(label=>label.text.Replace(" ","").Replace("\u00a0","")),context+" burger timings");
                     }
                     var controls=screen.Query<VisualElement>().ToList().Where(e=>(e is Button||e is IntegerField||e is RadioButton||e is DropdownField)&&Displayed(e)).ToArray();
                     Assert.That(controls.Length,Is.GreaterThan(0),context+" real interactive controls");
@@ -354,6 +367,75 @@ namespace RHK.Tests.G4
             Assert.That(item.xMax,Is.LessThanOrEqualTo(container.xMax+.5f),context+" right");
             Assert.That(item.yMax,Is.LessThanOrEqualTo(container.yMax+.5f),context+" bottom");
         }
+        [UnityTest] public IEnumerator G4_UI_013_PrototypeCompositionUsesPixelScaleAndReferenceRegionProportions()
+        {
+            // Numerical targets are independent original HTML/CSS values, not the current USS.
+            // Compact-height adaptations stay under existing full no-clip assertions.
+            source.Publish(Data(GamePage.MainMenu,richFixture:true));Create();
+            foreach(var size in new[]{new Vector2Int(1280,720),new Vector2Int(1920,1080)})
+            {
+                settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}
+                headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;settings.scale=1;
+                Assert.That(settings.scaleMode,Is.EqualTo(PanelScaleMode.ConstantPixelSize),"HTML has a fixed16px base font; FHD must not magnify the entire1366 canvas.");
+                foreach(var page in new[]{GamePage.MainMenu,GamePage.Menu,GamePage.Shopping,GamePage.Results})
+                {
+                    source.Publish(Data(page,richFixture:true));yield return null;yield return null;yield return null;
+                    string context=size+" "+page;var screen=Root.Q("game-screen");var shell=Root.Q("game-shell");Assert.That(shell,Is.Not.Null);
+                    Assert.That(Root.worldBound.width,Is.EqualTo(size.x).Within(1),context+" actual pixel canvas");Assert.That(Root.worldBound.height,Is.EqualTo(size.y).Within(1));
+                    float expectedWidth=Mathf.Min(size.x-60,1510);
+                    Assert.That(shell.worldBound.width,Is.EqualTo(expectedWidth).Within(1),context+" HTML shell max1510 and30px outer horizontal padding");
+                    Assert.That(shell.worldBound.xMin,Is.EqualTo((size.x-expectedWidth)/2).Within(1),context+" centered shell");
+                    Assert.That(shell.worldBound.yMin,Is.EqualTo(22).Within(1),context+" HTML outer top padding");
+                    if(page==GamePage.MainMenu)
+                    {
+                        Assert.That(Displayed(screen.Q(className:"game-header")),Is.False,context+" no generic Home header");
+                        var logo=screen.Q<Image>("home-logo");float copyWidth=size.x>=1600?370:340;
+                        // HTML img max-width100% clamps nominal330/360 to copy inner326/356 (padding10+4).
+                        Assert.That(logo.worldBound.width,Is.EqualTo(copyWidth-14).Within(1));Assert.That(logo.worldBound.height,Is.EqualTo(size.x>=1600?180:165).Within(1));
+                        var actions=screen.Q(className:"home-actions");Assert.That(actions.worldBound.width,Is.EqualTo(285).Within(1),context+" Home action column is not scaled with viewport");
+                        foreach(var button in actions.Children().OfType<Button>().Where(Displayed)){Assert.That(button.worldBound.width,Is.EqualTo(285).Within(1));Assert.That(button.worldBound.height,Is.GreaterThanOrEqualTo(53.5f));}
+                    }
+                    else if(page==GamePage.Menu||page==GamePage.Shopping)
+                    {
+                        var side=screen.Q(className:"reference-side-column");var paper=screen.Q(page==GamePage.Menu?"menu-paper":"shopping-table");
+                        Assert.That(side.worldBound.width,Is.EqualTo(300).Within(1),context+" reference planning sidebar");
+                        Assert.That(side.worldBound.xMin-paper.worldBound.xMax,Is.EqualTo(22).Within(1),context+" reference two-column gap");
+                        if(page==GamePage.Menu)
+                        {
+                            var cards=screen.Query<VisualElement>(className:"recipe-card").ToList().Where(Displayed).ToArray();Assert.That(cards.Length,Is.EqualTo(6));
+                            var grid=cards[0].parent;
+                            for(int i=0;i<6;i++)
+                            {
+                                // HTML fractional tracks versus native pixel-snapped cards: <=2px per card
+                                // includes <1px flooring plus a shared <=2px wrap guard divided among3 columns.
+                                // Column count/alignment,15px gaps,106px artwork and all no-clip checks stay strict.
+                                Assert.That(cards[i].worldBound.width,Is.EqualTo((grid.contentRect.width-30)/3).Within(2),context+" three recipe columns (native rounding budget only)");
+                                Assert.That(cards[i].worldBound.xMin,Is.EqualTo(cards[i%3].worldBound.xMin).Within(1),context+" row column alignment");
+                                Assert.That(cards[i].worldBound.yMin,Is.EqualTo(cards[i/3*3].worldBound.yMin).Within(1),context+" row baseline");
+                                if(i%3>0)Assert.That(cards[i].worldBound.xMin-cards[i-1].worldBound.xMax,Is.EqualTo(15).Within(1),context+" recipe card gap");
+                                var art=cards[i].Q<Image>();Assert.That(art.worldBound.width,Is.EqualTo(106).Within(1));Assert.That(art.worldBound.height,Is.EqualTo(106).Within(1));
+                            }
+                        }
+                    }
+                    else
+                    {
+                        var paper=screen.Q(className:"result-reference-layout");Assert.That(paper,Is.Not.Null);
+                        Assert.That(paper.worldBound.width,Is.EqualTo(1000).Within(1),context+" one centered1000px result paper");
+                        Assert.That(paper.worldBound.center.x,Is.EqualTo(size.x/2f).Within(1),context+" result paper centering");
+                        foreach(var column in paper.Query<VisualElement>(className:"report-column").ToList())
+                            Assert.That(column.resolvedStyle.backgroundColor.a,Is.LessThan(.01f),context+" finance/analysis are columns inside one paper, not two independent cards");
+                    }
+                }
+            }
+        }
+
+        private void AssertAcceptedWallet(int money,string context)
+        {
+            var wallet=Root.Q<Label>("hud");Assert.That(wallet.text,Is.EqualTo(money.ToString()),context);
+            var coin=wallet.style.backgroundImage.value.sprite;Assert.That(coin,Is.Not.Null,context+" semantic currency artwork");
+            Assert.That(coin.texture,Is.SameAs(Resources.Load<Texture2D>("UIReference/LineIcons/coin")),context+" source coin icon instead of a duplicate text glyph");
+        }
+
         private string Text()=>string.Join("\n",Root.Query<Label>().ToList().Select(label=>label.text));
         private static void Submit(VisualElement element)
         {Assert.That(element,Is.Not.Null);using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=element;element.SendEvent(submit);}}

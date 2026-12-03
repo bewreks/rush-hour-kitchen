@@ -87,7 +87,7 @@ namespace RHK.Editor
                 ui.AddAction("RightClick", InputActionType.PassThrough, "<Mouse>/rightButton", expectedControlLayout: "Button");
                 ui.AddAction("MiddleClick", InputActionType.PassThrough, "<Mouse>/middleButton", expectedControlLayout: "Button");
                 ui.AddAction("ScrollWheel", InputActionType.PassThrough, "<Mouse>/scroll", expectedControlLayout: "Vector2");
-                var navigate = ui.AddAction("Navigate", InputActionType.Value, expectedControlLayout: "Vector2");
+                var navigate = ui.AddAction("Navigate", InputActionType.PassThrough, expectedControlLayout: "Vector2");
                 navigate.AddCompositeBinding("2DVector").With("Up", "<Keyboard>/upArrow").With("Down", "<Keyboard>/downArrow").With("Left", "<Keyboard>/leftArrow").With("Right", "<Keyboard>/rightArrow");
                 var submit = ui.AddAction("Submit", InputActionType.Button, "<Keyboard>/enter"); submit.AddBinding("<Keyboard>/space");
                 ui.AddAction("Cancel", InputActionType.Button, "<Keyboard>/escape");

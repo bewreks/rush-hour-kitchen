@@ -52,7 +52,7 @@ namespace RHK.Presentation
                 var room=UnityEngine.Object.Instantiate(assets.room,root.transform);
                 room.transform.localPosition+=new Vector3(-x*.5f,0,-y*.5f);
             }
-            green=ColorMaterial(new Color(.12f,.62f,.32f,.42f));red=ColorMaterial(new Color(.9f,.19f,.15f,.38f));blue=ColorMaterial(new Color(.1f,.5f,.85f,.7f));selected=ColorMaterial(new Color(1f,.76f,.2f,.7f));
+            green=ColorMaterial(new Color(.12f,.62f,.32f,.28f));red=ColorMaterial(new Color(.9f,.19f,.15f,.25f));blue=ColorMaterial(new Color(.1f,.5f,.85f,.7f));selected=ColorMaterial(new Color(1f,.76f,.2f,.7f));
             foreach(var station in session.Snapshot.Shift.Stations)
             {
                 var instance=WrapModel(Model(station.Kind),station.Id);stations.Add(station.Id,instance);
@@ -68,7 +68,7 @@ namespace RHK.Presentation
         }
         private Material ColorMaterial(Color color)
         {
-            var material=new Material(Shader.Find("Sprites/Default"));material.color=color;materials.Add(material);return material;
+            var shader=Resources.Load<Shader>("KitchenOverlay")??throw new InvalidOperationException("Kitchen overlay shader missing.");var material=new Material(shader);material.color=color;materials.Add(material);return material;
         }
         private GameObject Tile(string name,Material material)
         {

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -37,6 +37,12 @@ namespace RHK.UI
         {
             if(disposed)throw new ObjectDisposedException(nameof(ReferenceArtwork));
             if(string.IsNullOrEmpty(key))return null;if(sprites.TryGetValue(key,out var existing))return existing;
+            if(key.StartsWith("icon.",StringComparison.Ordinal))
+            {
+                string path="UIReference/LineIcons/"+key.Substring(5);
+                if(!textures.TryGetValue(path,out var line)){line=Resources.Load<Texture2D>(path);textures.Add(path,line);}
+                if(line!=null){var glyph=Sprite.Create(line,new Rect(0,0,line.width,line.height),new Vector2(.5f,.5f),100,0,SpriteMeshType.FullRect);glyph.name="RHK.UI.Reference."+key;sprites.Add(key,glyph);return glyph;}
+            }
             string texture;int columns=1,rows=1,index=0;
             if(key.StartsWith("dish.",StringComparison.Ordinal)){texture="Dishes";columns=3;rows=2;index=Array.IndexOf(Dishes,key.Substring(5));}
             else if(key.StartsWith("ingredient.",StringComparison.Ordinal)){texture="Ingredients";columns=3;rows=2;index=Array.IndexOf(Ingredients,key.Substring(11));}

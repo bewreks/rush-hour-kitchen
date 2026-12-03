@@ -64,6 +64,18 @@ namespace RHK.Tests.EditMode
                 "The camera consumes normalized wheel steps; platform-native 120-unit deltas change its sensitivity.");
         }
 
+        [Test]
+        public void AT_INPUT_004_ProjectWideUiNavigationUsesTheRequiredPassthroughVectorAction()
+        {
+            var asset=AssetDatabase.LoadAssetAtPath<InputActionAsset>("Assets/RushHourKitchen/Input/G1InputActions.inputactions");
+            Assert.That(asset,Is.Not.Null);Assert.That(InputSystem.actions,Is.SameAs(asset),"Validate the real project-wide UI asset used by Toolkit.");
+            var navigate=asset.FindAction("UI/Navigate",true);
+            Assert.That(navigate.type,Is.EqualTo(InputActionType.PassThrough),"InputForUI requires PassThrough, not legacy Value action semantics.");
+            Assert.That(navigate.expectedControlType,Is.EqualTo("Vector2"));
+            var parts=navigate.bindings.Where(binding=>binding.isPartOfComposite).Select(binding=>binding.effectivePath).ToArray();
+            CollectionAssert.AreEquivalent(new[]{"<Keyboard>/upArrow","<Keyboard>/downArrow","<Keyboard>/leftArrow","<Keyboard>/rightArrow"},parts,"Preserve all four existing navigation controls while correcting action type.");
+        }
+
         [TestCase("com.unity.inputsystem")]
         [TestCase("com.unity.cinemachine")]
         [TestCase("com.unity.test-framework")]

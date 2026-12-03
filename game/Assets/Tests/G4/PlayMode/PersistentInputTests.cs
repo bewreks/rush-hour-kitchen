@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using NUnit.Framework;
@@ -26,6 +27,27 @@ namespace RHK.Tests.G4
             router=new PlayableInputRouter(source,gate,world,camera,audio,flow);
         }
         public override void TearDown(){router?.Dispose();flow?.Pending?.TrySetResult(new CommandResult(FailureCode.None));base.TearDown();}
+        [UnityTest] public IEnumerator G4_INPUT_003_ActualProjectUiNavigationReadsFourDirectionsAndReturnsToZeroAfterRelease()
+        {
+            // Official isolated InputTestFixture + actual persisted asset data.
+            // This proves the reader contract, not native UI provider dispatch in a hidden Editor.
+            var asset=InputActionAsset.FromJson(File.ReadAllText(Path.Combine(UnityEngine.Application.dataPath,"RushHourKitchen/Input/G1InputActions.inputactions")));
+            try
+            {
+                var navigate=asset.FindAction("UI/Navigate",true);Assert.That(navigate.type,Is.EqualTo(InputActionType.PassThrough));asset.Enable();
+                var keys=new[]{Key.UpArrow,Key.DownArrow,Key.LeftArrow,Key.RightArrow};var vectors=new[]{Vector2.up,Vector2.down,Vector2.left,Vector2.right};
+                for(int index=0;index<keys.Length;index++)
+                {
+                    InputSystem.QueueStateEvent(keyboard,new KeyboardState(keys[index]));yield return null;
+                    Assert.That(navigate.ReadValue<Vector2>(),Is.EqualTo(vectors[index]),keys[index]+" UI reader vector");
+                    Assert.That(navigate.WasPressedThisFrame(),Is.True,keys[index]+" repeat helper initial edge");
+                    InputSystem.QueueStateEvent(keyboard,new KeyboardState());yield return null;
+                    Assert.That(navigate.ReadValue<Vector2>(),Is.EqualTo(Vector2.zero),keys[index]+" release must stop repeats");
+                }
+            }
+            finally {asset.Disable();UnityEngine.Object.DestroyImmediate(asset);}
+        }
+
         [UnityTest] public IEnumerator G4_INPUT_001_PersistentDragUsesTheAsyncPortAndBlocksNewGesturesUntilDurableAcknowledgement()
         {
             MouseFrame(true,false,new Vector2(100,100));world.Cell=new Cell(5,4);MouseFrame(false,false,new Vector2(120,100));

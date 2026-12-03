@@ -113,6 +113,32 @@ namespace RHK.G1Import.Editor
             if (Mathf.Abs(bx.magnitude - 1) > .001f || Mathf.Abs(by.magnitude - 1) > .001f || Vector3.Distance(bz, Vector3.up) > .001f) throw new InvalidOperationException("FBX metre/Y-up calibration failed");
         }
 
+        static string MaterialPath(string id,string name)
+        {
+            var safeName=string.Concat((id+"_"+name).Select(c=>char.IsLetterOrDigit(c)||c=='-'||c=='_'?c:'_'));
+            return Root+"Materials/"+safeName+".mat";
+        }
+        static Color SourceLinearColor(float[] rgba)
+        {
+            if(rgba==null||rgba.Length!=4)throw new InvalidOperationException("Missing source-linear material color.");
+            // Blender Principled Base Color floats are scene-linear. Unity Color shader
+            // properties accept Gamma/sRGB values (and convert on Linear projects).
+            return new Color(rgba[0],rgba[1],rgba[2],rgba[3]).gamma;
+        }
+        public static void ApplySourceMaterialColors()
+        {
+            var manifest=JsonUtility.FromJson<Manifest>(File.ReadAllText(Root+"source-import-manifest.json"));int changed=0;
+            foreach(var asset in manifest.assets)foreach(var source in asset.materials)
+            {
+                if(source.images!=null&&source.images.Length>0)continue;
+                var material=AssetDatabase.LoadAssetAtPath<Material>(MaterialPath(asset.id,source.name));
+                if(material==null)throw new InvalidOperationException("Missing imported material "+asset.id+"/"+source.name);
+                // Always derive from the immutable manifest, never convert a prior material twice.
+                material.color=SourceLinearColor(source.color);EditorUtility.SetDirty(material);changed++;
+            }
+            AssetDatabase.SaveAssets();Debug.Log("G1_SOURCE_LINEAR_MATERIAL_COLORS_APPLIED "+changed);
+        }
+
         static void Prepare(Asset asset)
         {
             var importer = (ModelImporter)AssetImporter.GetAtPath(Root + asset.file);
@@ -122,11 +148,10 @@ namespace RHK.G1Import.Editor
             importer.materialLocation = ModelImporterMaterialLocation.InPrefab;
             foreach (var source in asset.materials)
             {
-                var safeName = string.Concat((asset.id + "_" + source.name).Select(c => char.IsLetterOrDigit(c) || c == '-' || c == '_' ? c : '_'));
-                var path = Root + "Materials/" + safeName + ".mat";
+                var path = MaterialPath(asset.id,source.name);
                 var material = AssetDatabase.LoadAssetAtPath<Material>(path);
                 if (material == null) { material = new Material(Shader.Find("Standard")); AssetDatabase.CreateAsset(material, path); }
-                material.color = source.images.Length > 0 ? Color.white : new Color(source.color[0], source.color[1], source.color[2], source.color[3]);
+                material.color = source.images.Length > 0 ? Color.white : SourceLinearColor(source.color);
                 material.SetFloat("_Glossiness", .13f); material.SetFloat("_Metallic", 0);
                 foreach (var image in source.images)
                 {

@@ -58,7 +58,7 @@
                 },
                 {
                     "name": "Navigate",
-                    "type": "Value",
+                    "type": "PassThrough",
                     "id": "6ee558ca-abd2-4ef3-89f7-c46e4aa889fc",
                     "expectedControlType": "Vector2",
                     "processors": "",

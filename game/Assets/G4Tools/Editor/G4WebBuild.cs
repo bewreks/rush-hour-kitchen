@@ -18,6 +18,8 @@ namespace RHK.G4.Editor
         }
         public static void Build()
             =>BuildTo("../work/g4-web","../outputs/G4-QA/web-build-report.json",false);
+        public static void BuildUiFidelity()
+            =>BuildTo("../work/ui-fidelity-web","../outputs/UI-FIDELITY-QA/web-build-report.json",false);
         public static void BuildStorageFaultHarness()
             =>BuildTo("../work/g4-storage-fault-web","../outputs/G4-QA/storage-fault-web-build.json",true);
         private static void BuildTo(string destinationPath,string reportPath,bool storageFaultHarness)

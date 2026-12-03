@@ -1,0 +1,41 @@
+{
+  "source": "outputs/ui-prototype/app.js: paths",
+  "method": "Deterministic SVG path rasterization, no image generation",
+  "viewBox": [
+    0,
+    0,
+    24,
+    24
+  ],
+  "pixels": [
+    96,
+    96
+  ],
+  "strokeWidth": 1.8,
+  "tint": "white; runtime semantic tint",
+  "icons": [
+    "back",
+    "play",
+    "pause",
+    "coin",
+    "clock",
+    "check",
+    "close",
+    "knife",
+    "pot",
+    "plate",
+    "bell",
+    "warning",
+    "pin",
+    "lock",
+    "star",
+    "reset",
+    "gear",
+    "chart",
+    "box",
+    "chef",
+    "arrow",
+    "leaf",
+    "bag"
+  ]
+}

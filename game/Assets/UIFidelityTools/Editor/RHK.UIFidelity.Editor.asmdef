@@ -1,0 +1,12 @@
+{
+  "name": "RHK.UIFidelity.Editor",
+  "rootNamespace": "RHK.UIFidelity.Editor",
+  "references": [
+    "UnityEditor.TestRunner",
+    "UnityEngine.TestRunner"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}

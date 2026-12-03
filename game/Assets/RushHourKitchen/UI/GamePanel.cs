@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -56,6 +56,7 @@ namespace RHK.UI
             scale=accessibility?.LoadAccessibility().UiScale??1;applyScale?.Invoke(scale);
             host=new ToolkitUiHost(root.Q("game-root")??root);
             loadingView=new ToolkitLoadingView(host.Loading,()=>Loading.Cancel(),RetryLoading,()=>Loading.DismissError());
+            var bodyFont=Resources.Load<Font>("Fonts/Carlito-Regular");if(bodyFont!=null)root.style.unityFontDefinition=FontDefinition.FromFont(bodyFont);ApplyReferenceTypography(root);
             Loading=new UiLoadingManager(loadingView,SynchronizationContext.Current,()=>Navigation?.IsMutating??false);Navigation=new UiNavigationManager(()=>Loading.IsVisible);
             Loading.Changed+=LoadingChanged;
             if(!deferAudioInitialization)ApplyAudioPreferences();
@@ -87,6 +88,7 @@ namespace RHK.UI
             if(!Navigation.ShowScreen(screenId,()=>new ToolkitUiView(screenId,candidate,host.Screens,owned.Dispose))){owned.Dispose();return;}
             builtCampaignResult=state.Campaign?.CurrentResult!=null;screen=candidate;bindings=owned;renderedPage=state.Page;orderRows.Clear();orderBindings.Clear();recipeCards.Clear();crewButtons.Clear();quantities.Clear();stationTags.Clear();
             content=screen.Q("content");worldArea=screen.Q("world-area");inspector=screen.Q("inspector");crewBar=screen.Q("crew-bar");actions=screen.Q("actions");tagLayer=screen.Q("station-tags");hud=screen.Q<Label>("hud");feedback=screen.Q<Label>("feedback");
+            ConfigureReferenceShell(state);
             owned.Click(screen.Q<Button>("home"),()=>Send(new GameAction(GameActionKind.Navigate,page:GamePage.MainMenu)));
             owned.Click(screen.Q<Button>("settings"),OpenSettings);
             bool world=state.Page==GamePage.Kitchen||state.Page==GamePage.Service;
@@ -199,7 +201,7 @@ namespace RHK.UI
             if(state.Page==GamePage.Kitchen||state.Page==GamePage.Service)
                 foreach(var station in state.Shift.Stations)
                 {if(!stationTags.TryGetValue(station.Id,out var tag)){tag=new Label {pickingMode=PickingMode.Ignore};tag.AddToClassList("station-tag");tagLayer.Add(tag);stationTags.Add(station.Id,tag);}var task=state.Shift.Tasks.FirstOrDefault(t=>t.StationId==station.Id);tag.text=StationName(station.Kind)+"\n"+(task==null?"Свободно":task.Phase==TaskPhase.Working?Mathf.RoundToInt(100f*(state.Shift.Tick-task.StartTick)/Math.Max(1,task.EndTick-task.StartTick))+"%":"В пути")+" · ждут "+QueueFor(state,station.Kind);}
-            if(state.Campaign!=null)RenderCampaign(state);UpdateReferencePresentation(state);
+            if(state.Campaign!=null)RenderCampaign(state);UpdateReferencePresentation(state);UpdateFidelityPresentation(state);
         }
         private static int QueueFor(GameSnapshot state,StationKind kind)=>state.Shift.Orders.Count(o=>o.Status==OrderStatus.Active&&!state.Shift.Tasks.Any(t=>t.OrderId==o.Id)&&ExpectedStation(state,o)==kind);
         private static StationKind ExpectedStation(GameSnapshot state,OrderSnapshot order)
@@ -207,7 +209,7 @@ namespace RHK.UI
         private void RenderOrders(GameSnapshot state)
         {
             var active=state.Shift.Orders.Where(o=>o.Status==OrderStatus.Active).OrderBy(o=>o.DeadlineTick).ThenBy(o=>o.Id).ToArray();var list=screen.Q("order-list");
-            bool dense=active.Length>4;list.EnableInClassList("dense-orders",dense);inspector.style.width=dense?500:300;
+            bool dense=active.Length>4;list.EnableInClassList("dense-orders",dense);inspector.style.width=dense?500:280;
             foreach(var id in orderRows.Keys.Where(id=>!active.Any(o=>o.Id==id)).ToArray()){orderBindings[id].Dispose();orderBindings.Remove(id);orderRows[id].RemoveFromHierarchy();orderRows.Remove(id);}
             foreach(var order in active)
             {
@@ -219,7 +221,7 @@ namespace RHK.UI
                 }
                 int remaining=Math.Max(0,order.DeadlineTick-state.Shift.Tick);row.Q<Label>().text="#"+order.Id+" "+(state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId)+"\n"+(remaining<100?"! ":"")+remaining/10f+" с · "+StationName(ExpectedStation(state,order));
                 row.Q<Button>().text=state.Shift.PriorityOrderId==order.Id?"★":"Срочно";row.Q<ProgressBar>().value=100f*remaining/Math.Max(1,order.DeadlineTick-order.ArrivalTick);
-                row.EnableInClassList("urgent",remaining<100);row.EnableInClassList("warning",remaining>=100&&remaining<200);row.style.minHeight=62;row.style.width=dense?Length.Percent(48):Length.Percent(100);
+                row.EnableInClassList("urgent",remaining<100);row.EnableInClassList("warning",remaining>=100&&remaining<200);row.style.minHeight=dense?62:root.worldBound.height<800?104:144;row.style.width=dense?Length.Percent(48):Length.Percent(100);
             }
         }
         private async void PrepareAudio(bool newGame)
@@ -232,17 +234,21 @@ namespace RHK.UI
         {
             var overlay=UiTemplates.Clone("WindowShell","shell-overlay");overlay.style.display=DisplayStyle.Flex;overlay.Q<Label>("shell-title").text="Начать новую кампанию?";overlay.Q<Label>("shell-caption").text="Текущий игровой прогресс будет сброшен. Настройки сохранятся.";var owned=new Bindings();
             var cancel=new Button {text="Отмена",name="new-game-cancel"};overlay.Q("shell-content").Add(cancel);owned.Click(cancel,()=>Navigation.CloseTopWindow());var confirm=new Button {text="Начать заново",name="new-game-confirm"};overlay.Q("shell-content").Add(confirm);owned.Click(confirm,()=>{Navigation.CloseTopWindow();PrepareAudio(true);});
+            ApplyReferenceTypography(overlay);
             if(!Navigation.PushWindow("confirm-new-game",()=>new ToolkitUiView("confirm-new-game",overlay,host.Windows,owned.Dispose)))owned.Dispose();
         }
         private void OpenSettings()
         {
             if(!Background)return;session.Execute(new GameAction(GameActionKind.OpenSettings));var overlay=UiTemplates.Clone("GameSettings","game-settings");var owned=new Bindings();
             Slider music=overlay.Q<Slider>("music-level"),sfx=overlay.Q<Slider>("sfx-level"),uiScale=overlay.Q<Slider>("ui-scale");music.SetValueWithoutNotify(audio.MusicLevel);sfx.SetValueWithoutNotify(audio.SfxLevel);uiScale.SetValueWithoutNotify(scale);
-            void Levels(){audio.SetLevels(music.value,sfx.value);preferences?.Save(new AudioPreferences(Mathf.RoundToInt(music.value*100),Mathf.RoundToInt(sfx.value*100)));}
-            owned.Change(music,(ChangeEvent<float> evt)=>Levels());owned.Change(sfx,(ChangeEvent<float> evt)=>Levels());owned.Change(uiScale,(ChangeEvent<float> evt)=>{scale=evt.newValue;applyScale?.Invoke(scale);accessibility?.SaveAccessibility(new AccessibilityPreferences(scale));});owned.Click(overlay.Q<Button>("settings-close"),()=>Navigation.CloseTopWindow());
+            void Percentages(){overlay.Q<Label>("music-value").text=Mathf.RoundToInt(music.value*100)+"%";overlay.Q<Label>("sfx-value").text=Mathf.RoundToInt(sfx.value*100)+"%";overlay.Q<Label>("scale-value").text=Mathf.RoundToInt(uiScale.value*100)+"%";}
+            Percentages();
+            ApplyReferenceTypography(overlay);
+            void Levels(){audio.SetLevels(music.value,sfx.value);preferences?.Save(new AudioPreferences(Mathf.RoundToInt(music.value*100),Mathf.RoundToInt(sfx.value*100)));Percentages();}
+            owned.Change(music,(ChangeEvent<float> evt)=>Levels());owned.Change(sfx,(ChangeEvent<float> evt)=>Levels());owned.Change(uiScale,(ChangeEvent<float> evt)=>{scale=evt.newValue;applyScale?.Invoke(scale);accessibility?.SaveAccessibility(new AccessibilityPreferences(scale));Percentages();});owned.Click(overlay.Q<Button>("settings-close"),()=>Navigation.CloseTopWindow());
             if(!Navigation.PushWindow("settings",()=>new ToolkitUiView("settings",overlay,host.Windows,()=>{owned.Dispose();if(!disposed)session.Execute(new GameAction(GameActionKind.CloseSettings));}))) {owned.Dispose();session.Execute(new GameAction(GameActionKind.CloseSettings));}
         }
-        private void LoadingChanged(){if(!disposed){Navigation.RefreshInputState();loadingView.RestoreFocus();if(!Loading.IsVisible)Render(session.Snapshot);}}
+        private void LoadingChanged(){if(!disposed){Navigation.RefreshInputState();ApplyReferenceTypography(root);loadingView.RestoreFocus();if(!Loading.IsVisible)Render(session.Snapshot);}}
         private void KeyDown(KeyDownEvent evt){if(!disposed&&evt.keyCode==KeyCode.Escape&&(Loading.HandleEscape()||Navigation.HandleEscape()))evt.StopImmediatePropagation();}
         private void ConfigurePanelInput(bool register)
         {

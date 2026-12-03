@@ -2,13 +2,17 @@
     <Style src="GameScreen.uss" />
     <ui:VisualElement name="game-settings" class="game-modal input-blocker">
         <ui:VisualElement class="settings-card">
+            <ui:Label text="ЗВУК И ИНТЕРФЕЙС" class="eyebrow"/>
             <ui:Label text="Настройки" class="page-title"/>
-            <ui:Label text="Музыка и эффекты независимы. Ручная пауза и пауза после ухода из вкладки сохраняются." class="card-detail"/>
-            <ui:Slider name="music-level" label="Музыка" low-value="0" high-value="1"/>
-            <ui:Slider name="sfx-level" label="Эффекты" low-value="0" high-value="1"/>
-            <ui:Slider name="ui-scale" label="Масштаб UI" low-value="0.9" high-value="1.05"/>
+            <ui:VisualElement class="range-heading"><ui:Label text="Музыка"/><ui:Label name="music-value"/></ui:VisualElement>
+            <ui:Slider name="music-level" low-value="0" high-value="1"/>
+            <ui:VisualElement class="range-heading"><ui:Label text="Эффекты"/><ui:Label name="sfx-value"/></ui:VisualElement>
+            <ui:Slider name="sfx-level" low-value="0" high-value="1"/>
+            <ui:VisualElement class="range-heading"><ui:Label text="Масштаб интерфейса"/><ui:Label name="scale-value"/></ui:VisualElement>
+            <ui:Slider name="ui-scale" low-value="0.9" high-value="1.05"/>
             <ui:Label text="Тряска камеры и вспышки в этом срезе отсутствуют. Все предупреждения видны без звука." class="card-detail"/>
-            <ui:Button name="settings-close" text="Закрыть настройки"/>
+            <ui:Label text="После закрытия вернётся прежнее состояние паузы." class="card-detail"/>
+            <ui:Button name="settings-close" text="Готово" class="primary"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

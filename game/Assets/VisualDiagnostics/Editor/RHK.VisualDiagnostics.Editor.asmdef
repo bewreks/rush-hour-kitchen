@@ -1,0 +1,7 @@
+{
+  "name": "RHK.VisualDiagnostics.Editor",
+  "rootNamespace": "RHK.VisualDiagnostics.Editor",
+  "references": ["RHK.Application", "RHK.Application.Contracts", "RHK.Core", "RHK.Kitchen.Contracts", "RHK.Kitchen", "RHK.Presentation", "RHK.G1Import.Editor"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

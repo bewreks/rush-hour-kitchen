@@ -1,0 +1,152 @@
+/* Composition measured from outputs/ui-prototype/styles.css. Runtime preserves real game data. */
+.page-mainmenu .game-content, .page-menu .game-content, .page-shopping .game-content, .page-upgrades .game-content, .page-campaign .game-content, .page-results .game-content { flex-direction: column; flex-wrap: nowrap; }
+.reference-paper { padding: 24px; border-width: 1px; border-color: #d5b68b; border-radius: 21px; background-color: #fff3da; min-width: 0; }
+.reference-planning { flex-direction: row; width: 100%; min-width: 0; flex-grow: 0; }
+.menu-paper, .shopping-table { flex-grow: 1; flex-basis: 0; min-width: 0; }
+.reference-side-column { width: 300px; min-width: 300px; margin-left: 22px; }
+.reference-side-column .reference-sidebar { width: 100%; margin: 0; padding: 24px; border-bottom-width: 1px; }
+.reference-side-column > .notice { margin-top: 16px; font-size: 13px; padding: 16px; }
+.reference-footer { margin-top: 22px; flex-direction: column; flex-shrink: 0; min-width: 0; }
+.reference-footer .game-actions { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; width: 100%; }
+.reference-footer .feedback { margin-bottom: 8px; margin-right: 0; }
+.reference-footer .game-actions > Button { margin-left: 8px; margin-bottom: 4px; }
+.section-heading { flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.section-heading .card-title { font-size: 19.2px; margin: 0; }
+.selection-pill { font-size: 12.8px; color: #806852; padding: 6px 12px; border-radius: 20px; background-color: #eddfc5; }
+.page-menu .reference-grid { width: 100%; flex-direction: row; flex-wrap: wrap; min-width: 0; flex-grow: 0; flex-basis: auto; height: auto; flex-shrink: 0; }
+.page-menu .recipe-card { margin: 0; padding: 16px; min-height: 200px; border-width: 2px; border-color: #d5b68b; border-radius: 16px; background-color: #fff4de; flex-shrink: 0; }
+.page-menu .recipe-card.selected { border-color: #628e80; background-color: #f5efd7; }
+.page-menu .recipe-card.has-focus { border-color: #416e64; }
+.page-menu .recipe-art-row { flex-direction: row; align-items: center; justify-content: space-between; min-height: 106px; }
+.page-menu .recipe-price { font-size: 16.8px; -unity-font: url("Fonts/Carlito-Bold.ttf"); }
+.page-menu .recipe-card .card-title { font-size: 16.48px; min-height: 39.55px; margin: 8px 0 0; -unity-text-align: middle-left; }
+.page-menu .recipe-stats { width: 100%; margin-top: 12px; padding-top: 11px; border-top-width: 1px; border-top-color: #d5b68b; flex-direction: row; justify-content: space-between; }
+.page-menu .recipe-stat { flex-direction: row; align-items: center; margin: 0; }
+.page-menu .stat-value { font-size: 14px; margin-left: 7px; }
+.page-menu .selection-mark { position: absolute; top: 11px; right: 12px; width: 25px; height: 25px; border-radius: 13px; background-color: #416e64; color: #fff4de; -unity-text-align: middle-center; font-size: 16px; }
+.game-root .recipe-hit { position: absolute; top: 0; left: 0; right: 0; bottom: 0; margin: 0; padding: 0; min-height: 0; font-size: 0; color: rgba(0,0,0,0); background-color: rgba(0,0,0,0); border-width: 0; border-radius: 14px; }
+.game-root .recipe-hit:hover, .game-root .recipe-hit:active, .game-root .recipe-hit:focus { background-color: rgba(0,0,0,0); border-width: 0; }
+.game-root .recipe-hit:disabled { opacity: 1; }
+.forecast-row { margin: 0 0 16px; }
+.forecast-row .card-detail { font-size: 13.28px; margin: 0 0 7px; }
+.forecast-bar { height: 8px; min-height: 8px; margin: 0; }
+.page-shopping .shopping-table { padding: 12px 22px; }
+.table-caption { font-size: 13.28px; color: #806852; padding: 12px 0 18px; }
+.shopping-table-head { flex-direction: row; align-items: center; padding: 10px 8px; border-bottom-width: 1px; border-bottom-color: #d5b68b; font-size: 14px; }
+.ingredient-heading, .ingredient-cell { flex-grow: 1; flex-basis: 0; min-width: 0; }
+.page-shopping .shopping-table-row { width: 100%; min-height: 64px; margin: 0; padding: 8px; background-color: transparent; border-bottom-width: 1px; border-bottom-color: #e4d1ae; border-radius: 0; flex-shrink: 0; }
+.ingredient-cell { flex-direction: row; align-items: center; }
+.ingredient-cell .reference-art { margin-right: 10px; flex-shrink: 0; }
+.ingredient-cell Label { font-size: 14px; white-space: normal; flex-shrink: 1; }
+.unit-price { width: 76px; min-width: 76px; font-size: 14px; }
+.quantity-heading, .quantity-stepper { width: 160px; min-width: 160px; }
+.quantity-stepper { flex-direction: row; align-items: center; justify-content: space-between; }
+.game-root .quantity-stepper Button { min-height: 44px; width: 44px; height: 44px; padding: 0; font-size: 21px; margin: 0; }
+.quantity-stepper IntegerField { width: 48px; min-width: 48px; margin: 0; padding: 0; }
+.quantity-stepper .unity-base-field__input { background-color: transparent; border-width: 0; -unity-text-align: middle-center; font-size: 14px; padding: 0; }
+.page-shopping .line-total { width: 74px; min-width: 74px; margin-left: 12px; -unity-text-align: middle-right; font-size: 14px; }
+.shopping-total { font-size: 26px; margin: 18px 0; -unity-font: url("Fonts/Carlito-Bold.ttf"); }
+.page-shopping .reference-sidebar Button { width: 100%; margin-top: 16px; font-size: 13.6px; }
+.page-mainmenu .game-header { display: none; }
+.page-mainmenu .home-layout { height: 100%; width: 100%; padding: 0; align-items: center; flex-direction: row; background-color: transparent; border-width: 0; }
+.page-mainmenu .home-copy { flex-shrink: 0; padding: 22px 4px 22px 10px; width: 340px; }
+.page-mainmenu .home-copy > .eyebrow { font-size: 12.32px; margin: 8px 0 18px; white-space: normal; }
+.page-mainmenu .home-logo { flex-shrink: 0; }
+.page-mainmenu .home-intro { max-width: 290px; font-size: 15.2px; white-space: normal; margin: 14px 0 28px; }
+.page-mainmenu .home-actions { max-width: 285px; width: 100%; }
+.page-mainmenu .home-actions > Button { min-height: 54px; margin: 0 0 12px; padding: 15px 20px 15px 44px; width: 100%; -unity-text-align: middle-left; }
+.page-mainmenu .home-meta { font-size: 11.68px; color: #806852; margin-top: 24px; }
+.page-mainmenu .home-scene { flex-grow: 1; flex-basis: 0; height: 100%; max-height: none; margin-left: -40px; min-width: 0; position: relative; }
+.page-mainmenu .home-diorama { width: 100%; height: 100%; }
+.page-mainmenu .home-seal { width: 115px; height: 115px; top: 9%; right: 5%; border-radius: 60px; font-size: 15px; border-width: 2px; background-color: #f7e4ba; border-color: #b98f54; -unity-text-align: middle-center; rotate: 9deg; }
+.page-mainmenu .reference-footer { margin-top: 0; }
+.page-campaign .campaign-content { width: 100%; flex-grow: 0; flex-basis: auto; height: auto; flex-shrink: 0; }
+.page-campaign #campaign-summary { font-size: 13px; color: #806852; margin-bottom: 16px; }
+.page-campaign .campaign-cards { margin: 0; flex-wrap: wrap; width: 100%; flex-grow: 0; flex-basis: auto; height: auto; flex-shrink: 0; }
+.page-campaign .illustrated-campaign { padding: 0; margin: 0; min-height: 0; border-width: 1px; border-radius: 18px; overflow: hidden; flex-shrink: 0; }
+.page-campaign .campaign-card-body { padding: 17px; }
+.page-campaign .campaign-card-body .card-title { font-size: 16px; margin: 0 0 7px; }
+.page-campaign .campaign-card-body .card-detail { font-size: 12.48px; margin: 0; }
+.page-campaign .campaign-number { position: absolute; top: 12px; left: 12px; right: auto; width: 30px; height: 30px; border-radius: 15px; font-size: 14px; -unity-text-align: middle-center; background-color: #fff4de; color: #493326; }
+.page-upgrades .campaign-content { width: 100%; flex-grow: 0; flex-basis: auto; height: auto; flex-shrink: 0; }
+.page-upgrades #campaign-summary { padding: 17px 22px; margin: 0 0 20px; font-size: 14px; border-radius: 17px; background-color: #fff3da; border-width: 1px; border-color: #d5b68b; }
+.page-upgrades .campaign-cards { margin: 0; width: 100%; flex-direction: row; flex-wrap: wrap; flex-grow: 0; flex-basis: auto; height: auto; flex-shrink: 0; }
+.page-upgrades .campaign-cards .illustrated-upgrade { margin: 0; padding: 22px; min-height: 164px; flex-shrink: 0; flex-direction: row; align-items: center; }
+.page-upgrades .illustrated-upgrade > .reference-art { margin-right: 18px; flex-shrink: 0; }
+.page-upgrades .upgrade-info { flex-grow: 1; flex-basis: 0; min-width: 0; margin-left: 0; }
+.page-upgrades .upgrade-info .card-title { font-size: 17.6px; margin-bottom: 8px; }
+.page-upgrades .upgrade-info .card-detail { font-size: 13.6px; margin-bottom: 10px; }
+.page-upgrades .upgrade-info RadioButton { margin: 0; font-size: 14.4px; }
+.page-upgrades .skip-upgrade-card { width: 100%; min-height: 44px; margin: 20px 0; padding: 10px 16px; flex-direction: row; align-items: center; }
+.page-upgrades .skip-upgrade-card > .card-title, .page-upgrades .skip-upgrade-card > .card-detail { display: none; }
+.page-upgrades .upgrade-checkout { padding: 18px 22px; margin: 0; font-size: 13.6px; white-space: normal; border-width: 1px; border-color: #d5b68b; background-color: #fff3da; border-radius: 17px; }
+.page-results .game-content { align-items: center; }
+.page-results .result-reference-layout { max-width: 1000px; width: 100%; align-self: center; margin-top: 12px; padding: 24px; border-width: 1px; border-color: #d5b68b; border-radius: 21px; background-color: #fff3da; flex-shrink: 0; }
+.page-results .result-hero { margin: 0 0 26px; padding: 0; align-items: center; }
+.page-results #result-headline { font-size: 28px; margin-top: 8px; margin-bottom: 0; }
+.page-results .result-stars { margin-top: 16px; flex-direction: row; }
+.page-results .result-stars > Image { margin-right: 10px; }
+.page-results .result-summary { margin-top: 9px; font-size: 12.8px; color: #806852; }
+.page-results .result-columns { flex-direction: row; width: 100%; flex-wrap: nowrap; }
+.page-results .report-column { flex-grow: 1; flex-basis: 0; width: 0; min-width: 0; margin: 0; padding: 0; border-width: 0; background-color: transparent; }
+.page-results .finance-column { margin-right: 42px; }
+.page-results .finance-row { padding: 10px 0; min-height: 0; border-bottom-width: 1px; border-bottom-color: #e0cba6; }
+.page-results .finance-name { font-size: 14.4px; }
+.page-results .finance-value { font-size: 19.2px; }
+.page-results .finance-row Label { margin: 0; padding: 0; }
+.page-results .result-hero Label { padding: 0; }
+.page-results .finance-total { background-color: #efe0bc; padding: 10px; margin-top: 6px; border-radius: 9px; }
+.page-results .finance-total .finance-value { font-size: 27.2px; }
+.page-results .report-column > .card-title { margin-bottom: 14px; font-size: 19.2px; }
+.page-results .report-column > .card-detail { font-size: 12.8px; margin: 7px 0; }
+.page-results .report-column .forecast-bar { height: 10px; min-height: 10px; margin-bottom: 12px; }
+.page-results .reference-footer { margin-top: 22px; }
+/* No-scroll adaptation to the reference's measured 50/23/101 px overflow at 720p. */
+.compact.page-menu .reference-paper { padding: 18px; }
+.compact.page-menu .section-heading { margin-bottom: 12px; }
+.compact.page-menu .recipe-card { padding: 12px; min-height: 188px; }
+.compact.page-menu .recipe-art-row { min-height: 88px; }
+.compact.page-menu .recipe-art-row Image { width: 88px; height: 88px; }
+.compact.page-menu .recipe-card .card-title { min-height: 32px; font-size: 15.5px; }
+.compact.page-menu .recipe-stats { margin-top: 7px; padding-top: 8px; }
+.compact.page-menu .reference-footer { margin-top: 14px; }
+.compact.page-results .result-reference-layout { padding: 18px 24px; margin-top: 0; }
+.compact.page-results .result-hero { margin-bottom: 12px; }
+.compact.page-results .result-stars { margin-top: 8px; }
+.compact.page-results .finance-row { padding: 5px 0; }
+.compact.page-results .result-summary { margin-top: 4px; }
+.compact.page-results .report-column .forecast-bar { margin-bottom: 7px; }
+.compact.page-results .reference-footer { margin-top: 12px; }
+.compact.page-results .notice { font-size: 11.5px; padding: 5px; }
+.compact.page-upgrades #campaign-summary { padding: 10px 16px; margin-bottom: 12px; font-size: 12.8px; }
+.compact.page-upgrades .campaign-cards .illustrated-upgrade { padding: 14px; min-height: 133px; }
+.compact.page-upgrades .illustrated-upgrade > .reference-art { width: 100px; height: 100px; margin-right: 14px; }
+.compact.page-upgrades .skip-upgrade-card { margin: 12px 0; min-height: 40px; padding: 6px 12px; }
+.compact.page-upgrades .upgrade-checkout { padding: 12px 16px; font-size: 12.8px; }
+.compact.page-upgrades .reference-footer { margin-top: 12px; }
+/* Fractional panel scales must not turn a 3-column/2-column grid into an extra row. */
+.page-menu .recipe-card, .page-campaign .illustrated-campaign, .page-upgrades .illustrated-upgrade { min-width: 0; }
+.page-menu .recipe-art-row { min-width: 0; }
+.page-menu .recipe-art-row Image { flex-shrink: 1; min-width: 0; }
+.page-upgrades .skip-upgrade-card RadioButton { min-height: 28px; height: auto; padding: 2px 0; }
+.page-upgrades .skip-upgrade-card .card-content { min-height: 28px; align-items: center; }
+.compact.page-mainmenu .home-copy { padding-top: 12px; padding-bottom: 12px; }
+.compact.page-mainmenu .home-actions > Button { min-height: 54px; padding-top: 12px; padding-bottom: 12px; }
+.compact.page-mainmenu .home-intro { margin-bottom: 20px; }
+.compact.page-shopping .reference-footer { margin-top: 12px; }
+.compact.page-shopping .shopping-table-row { min-height: 60px; padding-top: 6px; padding-bottom: 6px; }
+.compact.page-results .result-hero { margin-bottom: 8px; }
+.compact.page-results .finance-row { padding-top: 4px; padding-bottom: 4px; }
+.compact.page-results .reference-footer { margin-top: 8px; }
+.compact.page-upgrades .upgrade-checkout { padding-top: 9px; padding-bottom: 9px; }
+.compact.page-upgrades .reference-footer { margin-top: 8px; }
+.narrow.page-results .result-hero { margin-bottom: 8px; }
+.narrow.page-results .finance-row { padding-top: 4px; padding-bottom: 4px; }
+.narrow.page-results .reference-footer { margin-top: 8px; }
+.narrow.page-results .report-column .forecast-bar { margin-bottom: 6px; }
+.narrow.page-results .result-reference-layout { padding-top: 16px; padding-bottom: 16px; margin-top: 0; }
+.narrow.page-results .notice { padding: 5px; font-size: 11.5px; }
+.tight.page-mainmenu .home-actions > Button { min-height: 50px; }
+.tight.page-upgrades .reference-footer { margin-top: 4px; }
+.tight.page-campaign .campaign-card-body { padding-top: 10px; padding-bottom: 10px; }
+.tight.page-campaign .reference-footer { margin-top: 12px; }

@@ -46,6 +46,26 @@
 !/outputs/G4-QA/history/*.xml
 
 # Unity caches, machine-specific files, generated builds.
+!/outputs/UI-FIDELITY-QA/
+/outputs/UI-FIDELITY-QA/*
+!/outputs/UI-FIDELITY-QA/*.md
+!/outputs/UI-FIDELITY-QA/*.json
+!/outputs/UI-FIDELITY-QA/*.xml
+!/outputs/UI-FIDELITY-QA/*.pdf
+!/outputs/UI-FIDELITY-QA/*.py
+!/outputs/UI-FIDELITY-QA/final/
+/outputs/UI-FIDELITY-QA/final/*
+!/outputs/UI-FIDELITY-QA/final/reference-1280x720/
+!/outputs/UI-FIDELITY-QA/final/reference-1920x1080/
+!/outputs/UI-FIDELITY-QA/final/before/
+!/outputs/UI-FIDELITY-QA/final/render/
+!/outputs/UI-FIDELITY-QA/final/runtime-webprofile/
+/outputs/UI-FIDELITY-QA/final/runtime-webprofile/*
+!/outputs/UI-FIDELITY-QA/final/runtime-webprofile/*.png
+/outputs/UI-FIDELITY-QA/final/runtime-webprofile/*-ui.png
+/outputs/UI-FIDELITY-QA/final/runtime-webprofile/*-world.png
+!/outputs/UI-FIDELITY-QA/final/runtime-webprofile/*.json
+
 /game/[Ll]ibrary/
 /game/[Tt]emp/
 /game/[Oo]bj/

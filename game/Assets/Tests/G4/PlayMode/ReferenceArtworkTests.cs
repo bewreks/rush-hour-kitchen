@@ -20,8 +20,7 @@ namespace RHK.Tests.G4
                 CheckAtlas(first,"Dishes",3,2,new[]{"dish.salad","dish.burger","dish.soup","dish.sandwich","dish.stew","dish.cheese-salad"},owned);
                 CheckAtlas(first,"Ingredients",3,2,new[]{"ingredient.vegetables","ingredient.greens","ingredient.bun","ingredient.meat","ingredient.broth","ingredient.cheese"},owned);
                 CheckIsolatedSubjects(first,owned,"Upgrades","upgrade.",new[]{"knife","burner","assembly","training"},new[]{new Vector2(300,350),new Vector2(800,350),new Vector2(1350,350),new Vector2(1900,350)});
-                var statusCenters=new List<Vector2>();foreach(int y in new[]{195,500,790,1080})foreach(int x in new[]{190,480,770,1070})statusCenters.Add(new Vector2(x,y));
-                CheckIsolatedSubjects(first,owned,"Status","icon.",new[]{"coin","clock","pause","play","knife","pot","plate","bell","warning","pin","lock","star","reset","check","close","gear"},statusCenters.ToArray());
+                CheckLineIcons(first,owned);
                 var other=second.GetSprite("dish.salad");Assert.That(other,Is.Not.SameAs(first.GetSprite("dish.salad")),"Separate owners must not share a disposable sprite cache.");
                 Assert.That(other.texture,Is.SameAs(Resources.Load<Texture2D>("UIReference/Dishes")));
                 Assert.That(first.GetSprite("dish.unknown"),Is.Null);Assert.That(first.GetSprite("unknown"),Is.Null);
@@ -33,6 +32,36 @@ namespace RHK.Tests.G4
             }
             finally { first.Dispose();second.Dispose(); }
             yield return null;
+        }
+
+        private static void CheckLineIcons(ReferenceArtwork artwork,List<Sprite> owned)
+        {
+            // Actual runtime icons now reproduce the approved HTML SVG paths, not
+            // painted Status atlas cells. Keep full coverage and ownership checks.
+            var keys=new[]{"back","play","pause","coin","clock","check","close","knife","pot","plate","bell","warning","pin","lock","star","reset","gear","chart","box","chef","arrow","leaf","bag"};
+            foreach(var key in keys)
+            {
+                var texture=Resources.Load<Texture2D>("UIReference/LineIcons/"+key);Assert.That(texture,Is.Not.Null,key+" actual line icon");
+                var sprite=artwork.GetSprite("icon."+key);Assert.That(sprite,Is.Not.Null);owned.Add(sprite);
+                Assert.That(sprite.texture,Is.SameAs(texture),"Runtime must use the exact HTML line icon, not its painted fallback.");
+                Assert.That(sprite.rect,Is.EqualTo(new Rect(0,0,texture.width,texture.height)),key+" must retain the whole standalone glyph, without adjacent subjects.");
+                Assert.That(artwork.GetSprite("icon."+key),Is.SameAs(sprite),"Owner cache must retain identity.");
+            }
+            var source=new Texture2D(2,2);
+            try
+            {
+                string folder=Path.Combine(UnityEngine.Application.dataPath,"RushHourKitchen/UI/Resources/UIReference/LineIcons");
+                Assert.That(ImageConversion.LoadImage(source,File.ReadAllBytes(Path.Combine(folder,"pause.png"))),Is.True);
+                var pixels=source.GetPixels32();int y=source.height/2;
+                Assert.That(pixels[y*source.width+source.width/3].a,Is.GreaterThan(200),"Pause must include its left vertical stroke.");
+                Assert.That(pixels[y*source.width+source.width*2/3].a,Is.GreaterThan(200),"Pause must include its right vertical stroke.");
+                Assert.That(pixels[y*source.width+source.width/2].a,Is.LessThan(10),"Pause strokes must have a transparent gap, not a solid block or another icon.");
+                Assert.That(ImageConversion.LoadImage(source,File.ReadAllBytes(Path.Combine(folder,"play.png"))),Is.True);
+                pixels=source.GetPixels32();y=source.height/2;
+                Assert.That(pixels[y*source.width+(int)(source.width*9f/24)].a,Is.GreaterThan(200),"Play retains its left outline.");
+                Assert.That(pixels[y*source.width+source.width/2].a,Is.LessThan(10),"HTML play is an outlined triangle with a transparent interior.");
+            }
+            finally { UnityEngine.Object.DestroyImmediate(source); }
         }
 
         private static void CheckAtlas(ReferenceArtwork artwork,string resource,int columns,int rows,string[] keys,List<Sprite> owned)

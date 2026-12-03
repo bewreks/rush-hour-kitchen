@@ -1,0 +1,22 @@
+{
+  "name": "RHK.UIFidelity.Captures",
+  "rootNamespace": "RHK.UIFidelity.Captures",
+  "references": [
+    "RHK.Core",
+    "RHK.Application.Contracts",
+    "RHK.Application",
+    "RHK.Campaign.Contracts",
+    "RHK.Kitchen.Contracts",
+    "RHK.Kitchen",
+    "RHK.Orders.Contracts",
+    "RHK.Staff.Contracts",
+    "RHK.Economy.Contracts",
+    "RHK.UI",
+    "RHK.UI.Navigation",
+    "RHK.Presentation"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}
