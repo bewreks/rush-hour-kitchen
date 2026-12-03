@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="GameScreen.uss" />
+    <ui:VisualElement name="reference-planning" class="reference-planning">
+        <ui:VisualElement name="reference-grid" class="reference-grid" />
+        <ui:VisualElement name="reference-sidebar" class="reference-sidebar" />
+    </ui:VisualElement>
+</ui:UXML>

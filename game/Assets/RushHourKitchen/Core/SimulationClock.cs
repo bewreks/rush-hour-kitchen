@@ -3,7 +3,7 @@ using System;
 namespace RHK.Core
 {
     [Flags]
-    public enum PauseReason { None = 0, Manual = 1, Settings = 2, Focus = 4 }
+    public enum PauseReason { None = 0, Manual = 1, Settings = 2, Focus = 4, Tutorial = 8 }
 
     /// <summary>A tick source owned by the application, independent of engine and frame rate.</summary>
     public sealed class SimulationClock
@@ -22,7 +22,7 @@ namespace RHK.Core
 
         public void SetPause(PauseReason reason, bool active)
         {
-            const PauseReason known = PauseReason.Manual | PauseReason.Settings | PauseReason.Focus;
+            const PauseReason known = PauseReason.Manual | PauseReason.Settings | PauseReason.Focus | PauseReason.Tutorial;
             if ((reason & ~known) != 0) throw new ArgumentOutOfRangeException(nameof(reason));
             PauseReasons = active ? PauseReasons | reason : PauseReasons & ~reason;
         }

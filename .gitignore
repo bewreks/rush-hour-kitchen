@@ -32,6 +32,18 @@
 !/outputs/G3-QA/*.png
 !/outputs/G3-QA/*.jpg
 !/outputs/G3-QA/validate-performance.ps1
+!/outputs/G4-QA/
+/outputs/G4-QA/*
+!/outputs/G4-QA/*.md
+!/outputs/G4-QA/*.json
+!/outputs/G4-QA/*.xml
+!/outputs/G4-QA/*.png
+!/outputs/G4-QA/*.jpg
+!/outputs/G4-QA/*.ps1
+!/outputs/G4-QA/history/
+/outputs/G4-QA/history/*
+!/outputs/G4-QA/history/*.json
+!/outputs/G4-QA/history/*.xml
 
 # Unity caches, machine-specific files, generated builds.
 /game/[Ll]ibrary/

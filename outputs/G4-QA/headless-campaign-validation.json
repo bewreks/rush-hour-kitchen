@@ -1,0 +1,195 @@
+{
+  "kind": "Independent arithmetic plus raw-arrival 650-tick sweep/exhaustive audit of actual campaign report; no rendered Web/human acceptance",
+  "sourceSha256": "465e1320eb75753f8a4fc48afd2cc562f26d5cdb25de4a61254cb5fa39628a12",
+  "result": "PASS",
+  "rows": [
+    {
+      "shift": 1,
+      "beforeUpgradeMoney": 220,
+      "newUpgradeCost": 0,
+      "recomputedEndMoney": 279,
+      "reportedEndMoney": 279,
+      "pass": true
+    },
+    {
+      "shift": 2,
+      "beforeUpgradeMoney": 279,
+      "newUpgradeCost": 60,
+      "recomputedEndMoney": 220,
+      "reportedEndMoney": 220,
+      "pass": true
+    },
+    {
+      "shift": 3,
+      "beforeUpgradeMoney": 220,
+      "newUpgradeCost": 75,
+      "recomputedEndMoney": 243,
+      "reportedEndMoney": 243,
+      "pass": true
+    },
+    {
+      "shift": 4,
+      "beforeUpgradeMoney": 243,
+      "newUpgradeCost": 60,
+      "recomputedEndMoney": 296,
+      "reportedEndMoney": 296,
+      "pass": true
+    },
+    {
+      "shift": 5,
+      "beforeUpgradeMoney": 296,
+      "newUpgradeCost": 80,
+      "recomputedEndMoney": 340,
+      "reportedEndMoney": 340,
+      "pass": true
+    },
+    {
+      "shift": 6,
+      "beforeUpgradeMoney": 340,
+      "newUpgradeCost": 0,
+      "recomputedEndMoney": 481,
+      "reportedEndMoney": 481,
+      "pass": true
+    }
+  ],
+  "windowConvention": "(T-650,T] == integer arrivals [T-649,T]; expiry boundary excluded",
+  "scheduleWindows": [
+    {
+      "shift": 1,
+      "actualPeak": 3,
+      "recomputedScheduleBound": 4,
+      "bruteForceBound": 4,
+      "reportedScheduleBound": 4,
+      "witness": {
+        "endTick": 756,
+        "startExclusive": 106,
+        "arrivals": [
+          138,
+          338,
+          562,
+          756
+        ]
+      },
+      "pass": true
+    },
+    {
+      "shift": 2,
+      "actualPeak": 7,
+      "recomputedScheduleBound": 9,
+      "bruteForceBound": 9,
+      "reportedScheduleBound": 9,
+      "witness": {
+        "endTick": 1243,
+        "startExclusive": 593,
+        "arrivals": [
+          645,
+          747,
+          769,
+          833,
+          853,
+          907,
+          953,
+          1045,
+          1243
+        ]
+      },
+      "pass": true
+    },
+    {
+      "shift": 3,
+      "actualPeak": 4,
+      "recomputedScheduleBound": 6,
+      "bruteForceBound": 6,
+      "reportedScheduleBound": 6,
+      "witness": {
+        "endTick": 824,
+        "startExclusive": 174,
+        "arrivals": [
+          229,
+          348,
+          421,
+          563,
+          774,
+          824
+        ]
+      },
+      "pass": true
+    },
+    {
+      "shift": 4,
+      "actualPeak": 5,
+      "recomputedScheduleBound": 6,
+      "bruteForceBound": 6,
+      "reportedScheduleBound": 6,
+      "witness": {
+        "endTick": 730,
+        "startExclusive": 80,
+        "arrivals": [
+          81,
+          164,
+          300,
+          427,
+          496,
+          730
+        ]
+      },
+      "pass": true
+    },
+    {
+      "shift": 5,
+      "actualPeak": 3,
+      "recomputedScheduleBound": 7,
+      "bruteForceBound": 7,
+      "reportedScheduleBound": 7,
+      "witness": {
+        "endTick": 1207,
+        "startExclusive": 557,
+        "arrivals": [
+          559,
+          611,
+          800,
+          858,
+          947,
+          1100,
+          1207
+        ]
+      },
+      "pass": true
+    },
+    {
+      "shift": 6,
+      "actualPeak": 6,
+      "recomputedScheduleBound": 9,
+      "bruteForceBound": 9,
+      "reportedScheduleBound": 9,
+      "witness": {
+        "endTick": 685,
+        "startExclusive": 35,
+        "arrivals": [
+          50,
+          167,
+          379,
+          429,
+          471,
+          525,
+          595,
+          645,
+          685
+        ]
+      },
+      "pass": true
+    }
+  ],
+  "finalMoney": 481,
+  "reloadMatches": true,
+  "recipeMenuUnion": [
+    "burger",
+    "cheese-salad",
+    "salad",
+    "sandwich",
+    "soup",
+    "stew"
+  ],
+  "maximumScheduleBound": 9,
+  "limits": "Bounds apply to the exported campaign schedules. Actual strategy peaks are different; no claim that nine orders were observed simultaneously, nor UI/browser/human/VM acceptance."
+}

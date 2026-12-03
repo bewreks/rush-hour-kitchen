@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "scope": "Observed normal UI replay of shift 6 in Web7; historical build before the generic menu-caption correction.",
+  "originalResultMoney": 481,
+  "replayCheckpointMoney": 340,
+  "purchase": 123,
+  "paidMoney": 217,
+  "delivered": 20,
+  "goal": 14,
+  "lost": 0,
+  "missed": 0,
+  "revenue": 314,
+  "fixedCosts": 50,
+  "finalMoney": 481,
+  "previousAttemptVisible": true,
+  "revenueNotAccumulated": true,
+  "screenshot": "web7-replay-results.jpg",
+  "startedAtUtc": "2026-12-03T01:22:08.048Z"
+}

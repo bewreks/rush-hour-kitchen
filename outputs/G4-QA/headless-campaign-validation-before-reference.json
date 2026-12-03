@@ -1,0 +1,69 @@
+{
+  "kind": "Independent arithmetic/content audit of actual headless campaign report; no rendered Web/human acceptance",
+  "sourceSha256": "664423b9cb89e5f43b22e1d361e3740da0cfd438233ff0a94bff3e923af4bfe7",
+  "result": "PASS",
+  "rows": [
+    {
+      "shift": 1,
+      "beforeUpgradeMoney": 220,
+      "newUpgradeCost": 0,
+      "recomputedEndMoney": 279,
+      "reportedEndMoney": 279,
+      "pass": true
+    },
+    {
+      "shift": 2,
+      "beforeUpgradeMoney": 279,
+      "newUpgradeCost": 60,
+      "recomputedEndMoney": 220,
+      "reportedEndMoney": 220,
+      "pass": true
+    },
+    {
+      "shift": 3,
+      "beforeUpgradeMoney": 220,
+      "newUpgradeCost": 75,
+      "recomputedEndMoney": 243,
+      "reportedEndMoney": 243,
+      "pass": true
+    },
+    {
+      "shift": 4,
+      "beforeUpgradeMoney": 243,
+      "newUpgradeCost": 60,
+      "recomputedEndMoney": 296,
+      "reportedEndMoney": 296,
+      "pass": true
+    },
+    {
+      "shift": 5,
+      "beforeUpgradeMoney": 296,
+      "newUpgradeCost": 80,
+      "recomputedEndMoney": 340,
+      "reportedEndMoney": 340,
+      "pass": true
+    },
+    {
+      "shift": 6,
+      "beforeUpgradeMoney": 340,
+      "newUpgradeCost": 0,
+      "recomputedEndMoney": 481,
+      "reportedEndMoney": 481,
+      "pass": true
+    }
+  ],
+  "complete": true,
+  "reloadMatches": true,
+  "recipeMenuUnion": [
+    "burger",
+    "cheese-salad",
+    "salad",
+    "sandwich",
+    "soup",
+    "stew"
+  ],
+  "stewDemandShift4": 6,
+  "lostShift4": 2,
+  "stewServedLowerBound": 4,
+  "limits": "Pure/kernel+file/codec proof only; not browser/player time or subjective balance"
+}

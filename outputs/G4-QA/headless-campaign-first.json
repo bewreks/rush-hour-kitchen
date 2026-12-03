@@ -1,0 +1,95 @@
+{
+    "kind": "actual CampaignController/PlayableSession plus file storage and Unity codec; not rendered Web/user/audio acceptance",
+    "scenarioVersion": "campaign-technical-v1",
+    "shifts": [
+        {
+            "shift": 1,
+            "delivered": 10,
+            "lost": 0,
+            "missed": 0,
+            "money": 279,
+            "goal": 6,
+            "stars": 3,
+            "purchase": 67,
+            "revenue": 176,
+            "menu": [
+                "salad",
+                "burger",
+                "soup"
+            ],
+            "passed": true
+        },
+        {
+            "shift": 2,
+            "delivered": 9,
+            "lost": 5,
+            "missed": 0,
+            "money": 220,
+            "goal": 9,
+            "stars": 1,
+            "purchase": 113,
+            "revenue": 174,
+            "menu": [
+                "salad",
+                "burger",
+                "soup"
+            ],
+            "passed": true
+        },
+        {
+            "shift": 3,
+            "delivered": 15,
+            "lost": 1,
+            "missed": 0,
+            "money": 243,
+            "goal": 10,
+            "stars": 2,
+            "purchase": 110,
+            "revenue": 260,
+            "menu": [
+                "salad",
+                "burger",
+                "sandwich"
+            ],
+            "passed": true
+        },
+        {
+            "shift": 4,
+            "delivered": 15,
+            "lost": 2,
+            "missed": 0,
+            "money": 296,
+            "goal": 11,
+            "stars": 2,
+            "purchase": 105,
+            "revenue": 272,
+            "menu": [
+                "salad",
+                "sandwich",
+                "stew"
+            ],
+            "passed": true
+        },
+        {
+            "shift": 5,
+            "delivered": 10,
+            "lost": 8,
+            "missed": 0,
+            "money": 190,
+            "goal": 12,
+            "stars": 0,
+            "purchase": 132,
+            "revenue": 172,
+            "menu": [
+                "salad",
+                "sandwich",
+                "cheese-salad"
+            ],
+            "passed": false
+        }
+    ],
+    "complete": false,
+    "reloadMatches": false,
+    "unlockedRecipes": 0,
+    "error": "System.InvalidOperationException: Authored campaign plan failed at shift 5: 10/12\r\n  at RHK.G4.Editor.G4HeadlessProbe.Require (System.Boolean condition, System.String message) [0x00009] in E:\\Work\\rush-hour-kitchen\\game\\Assets\\G4Tools\\Editor\\G4HeadlessProbe.cs:118 \r\n  at RHK.G4.Editor.G4HeadlessProbe.Run () [0x00398] in E:\\Work\\rush-hour-kitchen\\game\\Assets\\G4Tools\\Editor\\G4HeadlessProbe.cs:75 "
+}

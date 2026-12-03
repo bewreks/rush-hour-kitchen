@@ -1,0 +1,49 @@
+{
+  "result": "PASS",
+  "scope": "Independent arithmetic/artifact audit of Root actual Web8 partial tutorial and public preparation UI observations; not a new browser session or full native browser matrix.",
+  "partialTutorial": {
+    "firstWallet": 205,
+    "secondPaidWallet": 92,
+    "firstDeliveredOrderRevenue": 14,
+    "timerDecreases": [
+      240,
+      217,
+      210
+    ],
+    "individualDismissNotSkip": true,
+    "noHiddenTutorialPause": true,
+    "explicitManualPause": true
+  },
+  "public": {
+    "pagesCommit": "1a9bfd747abb5319156eb28217e80b8c137d1403",
+    "domScriptsMatchDeliveredUrls": true,
+    "fhdCanvas": true,
+    "warningErrorRecords": 0,
+    "paidPreparationReloadObserved": true
+  },
+  "sourceSha256": {
+    "partial-tutorial-browser-proof.json": "9899da5eafef0647f4a9c526a0dab46e1ead579144ccdc6f3fce59840b8287f0",
+    "public-browser-smoke.json": "69ef816d37fe5f6539ab0829a5cc5938df65a07987cfcb2eb2a385109544ffd0",
+    "public-console-warnings-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "partial-tutorial-console.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "screensPresent": [
+    "partial-tutorial-step3.jpg",
+    "partial-tutorial-first-results.jpg",
+    "partial-tutorial-second-start.jpg",
+    "partial-tutorial-second-running.jpg",
+    "partial-tutorial-second-manual-pause.jpg",
+    "final-ui-upgrades.jpg",
+    "final-ui-tutorial.jpg",
+    "public-ui-home.jpg",
+    "public-ui-menu.jpg",
+    "public-ui-shopping.jpg",
+    "public-ui-kitchen.jpg",
+    "public-ui-settings.jpg",
+    "public-preparation-reloaded.jpg"
+  ],
+  "screensIndependentlyViewed": [
+    "partial-tutorial-second-manual-pause.jpg",
+    "public-preparation-reloaded.jpg"
+  ]
+}

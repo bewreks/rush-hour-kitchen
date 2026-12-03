@@ -1,0 +1,20 @@
+{
+  "commit": "1a9bfd747abb5319156eb28217e80b8c137d1403",
+  "parent": "5b687a500da63dfd74aa87331b66e792e8cfa0d3",
+  "tree": "11d1552969a418e9eb56eb618edc8645243c2059",
+  "method": "isolated Git index; existing source and deployment worktrees preserved",
+  "files": [
+    ".nojekyll",
+    "Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js",
+    "Build/7dee62594d55edd49cef369013f0b536.wasm",
+    "Build/90988524a8e4733ddfb9571eb2338eda.loader.js",
+    "Build/fbce03ae948b97379ba0b0f14e4412ca.data",
+    "StreamingAssets/aa/AddressablesLink/link.xml",
+    "StreamingAssets/aa/WebGL/rhkgameaudio_assets_all_7d17748caef6f34e451aadca004bd510.bundle",
+    "StreamingAssets/aa/WebGL/rhklocaleventdiagnostics_assets_all_8b524aff9888563d3d0eb43452b2cd3b.bundle",
+    "StreamingAssets/aa/catalog.bin",
+    "StreamingAssets/aa/catalog.hash",
+    "StreamingAssets/aa/settings.json",
+    "index.html"
+  ]
+}

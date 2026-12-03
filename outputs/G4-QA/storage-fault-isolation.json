@@ -1,0 +1,56 @@
+{
+  "result": "PASS",
+  "scope": "Actual build bytes marker presence/absence; not a storage error simulation.",
+  "checks": [
+    {
+      "build": "g4-web",
+      "expectedDiagnostic": false,
+      "markerFiles": [],
+      "passed": true,
+      "files": [
+        {
+          "name": "2bfbcee09fec9a5dcf0405c119ab5347.framework.js",
+          "sha256": "4cc52b9aabb9305d672847b962928ff5e6f4237db071b0047a15ebe54b792da9"
+        },
+        {
+          "name": "7dee62594d55edd49cef369013f0b536.wasm",
+          "sha256": "058a904578929a6000b3884c696fe9bfebeff07b7d0d2bc72fc80563b4415b6a"
+        },
+        {
+          "name": "90988524a8e4733ddfb9571eb2338eda.loader.js",
+          "sha256": "9be7c7512b53ae4fd0269a9f4e4c9289e02b83ca0e2cd59c9a89d565e56be9c8"
+        },
+        {
+          "name": "fbce03ae948b97379ba0b0f14e4412ca.data",
+          "sha256": "8d97907c4bbd6378497a5a9e11ff4a43fed7c4ab31a5ec439f6fa8487a87c24b"
+        }
+      ]
+    },
+    {
+      "build": "g4-storage-fault-web",
+      "expectedDiagnostic": true,
+      "markerFiles": [
+        "dc71e3c222816a01c3a08bde469318eb.data"
+      ],
+      "passed": true,
+      "files": [
+        {
+          "name": "3b9bea39c8ce4560ab0e0254669e47f6.wasm",
+          "sha256": "fac9d1529db954a58dbfeb78d92e570e906bf2fbccc17c6ddc8bc141d434cba3"
+        },
+        {
+          "name": "442f417e62914c2df9efbf69e3abace5.loader.js",
+          "sha256": "978dafbd606c70bc4a9fca266a40dd17262e3809b4240c1e5c1d348c4a34b7e3"
+        },
+        {
+          "name": "c25f0f9fc6e45146efacd9c1bd4657a6.framework.js",
+          "sha256": "018e520e99c096c15b197ebde56a6afa11863c93c2377f1b6313d6bf34fee7c2"
+        },
+        {
+          "name": "dc71e3c222816a01c3a08bde469318eb.data",
+          "sha256": "6042720500a4c0140c25dbb0d07f5c5cdf222123e6f9f2e8373a7217a2b60696"
+        }
+      ]
+    }
+  ]
+}

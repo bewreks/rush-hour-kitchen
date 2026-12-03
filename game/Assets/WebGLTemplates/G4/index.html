@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{{ PRODUCT_NAME }}} · Шеф смены</title>
+  <style>
+    html,body{margin:0;width:100%;height:100%;background:#ddd5bf;color:#3d3026;font:16px system-ui}
+    body{height:100dvh}
+    canvas{display:block;width:100%;height:100%;touch-action:none}
+    #load-status{position:fixed;inset:0;display:grid;place-content:center;background:#f8eed9;text-align:center;padding:24px}
+    #load-status[hidden]{display:none}
+    #load-status p{max-width:680px;white-space:pre-wrap}
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1" aria-label="Rush Hour Kitchen — управление кухней"></canvas>
+  <section id="load-status" aria-live="polite"><h1>Шеф смены</h1><p id="load-message">Загрузка кухни…</p></section>
+  <script>
+    const canvas = document.querySelector('#unity-canvas');
+    const status = document.querySelector('#load-status');
+    const message = document.querySelector('#load-message');
+    const build = 'Build/';
+    const script = document.createElement('script');
+    script.src = build + '{{{ LOADER_FILENAME }}}';
+    const fail = error => {
+      status.hidden = false;
+      message.textContent = 'Не удалось запустить игру.\n' + String(error);
+      console.error(error);
+    };
+    script.onerror = () => fail('Не загружен Unity loader. Проверьте адрес и файлы сборки.');
+    script.onload = () => createUnityInstance(canvas, {
+      dataUrl: build + '{{{ DATA_FILENAME }}}',
+      frameworkUrl: build + '{{{ FRAMEWORK_FILENAME }}}',
+      codeUrl: build + '{{{ CODE_FILENAME }}}',
+      streamingAssetsUrl: 'StreamingAssets',
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      matchWebGLToCanvasSize: true,
+      devicePixelRatio: 1
+    }, progress => {
+      message.textContent = 'Загрузка кухни: ' + Math.round(progress * 100) + '%';
+    }).then(instance => {
+      window.unityInstance = instance;
+      status.hidden = true;
+    }).catch(fail);
+    document.body.append(script);
+  </script>
+</body>
+</html>

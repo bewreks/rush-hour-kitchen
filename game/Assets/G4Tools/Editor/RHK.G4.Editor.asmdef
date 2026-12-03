@@ -1,0 +1,7 @@
+{
+  "name": "RHK.G4.Editor",
+  "rootNamespace": "RHK.G4.Editor",
+  "references": ["RHK.Application", "RHK.Application.Contracts", "RHK.Campaign.Contracts", "RHK.Core", "RHK.Economy.Contracts", "RHK.Orders.Contracts", "RHK.Persistence"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

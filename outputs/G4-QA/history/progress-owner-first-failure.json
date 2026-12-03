@@ -1,0 +1,12 @@
+{
+  "status": "HISTORICAL_EXPECTED_FAILURE_NOT_CURRENT_SUITE",
+  "rootSource": "work\\g4-playmode-final.xml",
+  "sourceSha256": "6f626f5051928ffeb4eed4c075920d66e6ff1553738e379b24934cb9c96650e1",
+  "deliveredXmlSha256": "f9e9144f798cf79317a4a12c6e17b542cd3129455828cadad3d0581442929668",
+  "total": 79,
+  "passed": 78,
+  "failed": 1,
+  "case": "G4_UI_012_AllCampaignScheduleBoundOrdersRemainVisibleAndTheLastPriorityButtonIsReachable",
+  "message": "  (1280, 720) scale=1.05 pressure9 ::   (1280, 720) scale=1.05 page=Service progress background outside owner station-progress / inspector bottom\n  Expected: less than or equal to 553.269775f\n  But was:  556.834229f\n\n  Expected: <empty>\n  But was:  < \"(1280, 720) scale=1.05 pressure9 ::   (1280, 720) scale=1.05 page=Service progress background outside owner station-progress / inspector bottom\n  Expected: less than or equal to 553.269775f\n  But was:  556.834229f\n\" >\n",
+  "interpretation": "All inner-to-outer ProgressBar assertions passed before the owner assertion. The actual painted background is outside inspector by 4.064454 logical units, beyond the existing 0.5 tolerance by 3.564454. This is owner layout overflow, not internal theme size or rounding. Runtime dense-row margin fix awaits rerun."
+}

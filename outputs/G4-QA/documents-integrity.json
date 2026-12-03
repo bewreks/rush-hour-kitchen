@@ -1,0 +1,27 @@
+{
+  "baseline": "1d071d8",
+  "requirementsBefore": 88,
+  "requirementsAfter": 88,
+  "removedRequirements": [],
+  "addedRequirements": [],
+  "decisionsBefore": 43,
+  "decisionsAfter": 44,
+  "removedDecisions": [],
+  "addedDecisions": [
+    "DEC-029"
+  ],
+  "baselineNumericGddTableRows": 27,
+  "removedOrChangedNumericRows": [],
+  "copies": {
+    "GDD.md": {
+      "identical": true,
+      "sha256": "0d1abdd1539c6675a04d1d79ca0f31313c9f87d95fbd4ce559227816f5d64fc4"
+    },
+    "TECHNICAL-SPEC.md": {
+      "identical": true,
+      "sha256": "0514f83c9de0b2da35b826b82c40ef87e844eb141315a1d5063efa257b0cd3db"
+    }
+  },
+  "scope": "Document integrity only. G4 records verified implementation and remaining acceptance gates; existing requirements/decisions and numerical gameplay tables are preserved; DEC-029 adds the explicitly confirmed preparation reload rule.",
+  "status": "PASS"
+}

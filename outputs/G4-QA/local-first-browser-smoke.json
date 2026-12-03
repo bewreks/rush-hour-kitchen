@@ -1,0 +1,17 @@
+{
+  "build": "G4 local Web1 before reference UI restyle; not final delivery",
+  "origin": "http://127.0.0.1:4188/",
+  "viewport": [1366,768],
+  "checks": {
+    "paidPreparationReload": "PASS: paid cart67, money153; reload checkpoint220/unpaid cart67 retained",
+    "tutorialSkip": "PASS: skip overlay dismissed, scene interaction available",
+    "baselineShift": "PASS: delivered7 lost3 missed0 money205 stars2 after240s",
+    "resultsReload": "PASS: Continue restores results7/3/205 after real page reload",
+    "upgradeSelection": "PASS: Knife60 shows projected145 while HUD205; no charge before confirmation",
+    "confirmAdvance": "PASS: next shift2 goal9/demand14 money145",
+    "console": "No warnings/errors captured in this run",
+    "header": "FAILED: 72px clipped eyebrow/condition; fixed source requires final rebuild",
+    "keyboardSequence": "FAILED: native Down focus transferred to chef button; actual PlayMode repro/fix recorded separately"
+  },
+  "limitations": "Historical first build evidence, not final UI fidelity, public six-shift pass, full Chrome/Edge/native pointer matrix, audio artistic approval or formal VM acceptance."
+}

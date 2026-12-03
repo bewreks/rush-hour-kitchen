@@ -1,8 +1,9 @@
-.game-root { flex-grow: 1; }
+﻿.game-root { flex-grow: 1; }
 .ui-layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .game-screen { position: absolute; left: 0; top: 0; right: 0; bottom: 0; color: rgb(57,42,29); }
-.game-header { height: 72px; flex-direction: row; align-items: center; padding-left: 18px; padding-right: 18px; background-color: rgb(248,235,204); border-bottom-width: 2px; border-bottom-color: rgb(198,166,116); }
-.header-titles { margin-left: 18px; flex-grow: 1; }
+.game-header { height: auto; min-height: 96px; flex-shrink: 0; flex-direction: row; align-items: center; padding: 8px 18px; background-color: rgb(248,235,204); border-bottom-width: 2px; border-bottom-color: rgb(198,166,116); }
+.header-titles { margin-left: 18px; margin-right: 12px; min-width: 0; flex-grow: 1; flex-shrink: 1; justify-content: center; }
+.game-header .header-titles > Label { flex-shrink: 0; min-height: 0; margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; white-space: normal; }
 .eyebrow { font-size: 11px; color: rgb(163,81,45); }
 .page-title { font-size: 23px; -unity-font-style: bold; white-space: normal; }
 .hud { font-size: 14px; margin-right: 14px; }
@@ -22,9 +23,9 @@
 .game-footer { min-height: 70px; padding: 8px 18px; background-color: rgb(246,231,197); border-top-width: 1px; border-top-color: rgb(198,166,116); }
 .feedback { white-space: normal; font-size: 12px; min-height: 18px; color: rgb(142,58,33); }
 .game-actions { flex-direction: row; justify-content: flex-end; }
-.game-screen Button { min-height: 33px; margin: 3px; padding-left: 12px; padding-right: 12px; background-color: rgb(67,117,101); color: rgb(255,248,227); border-radius: 8px; }
-.game-screen Button:disabled { opacity: 0.55; }
-.game-screen Button.selected { color: rgb(42,65,41); }
+.game-root Button { min-height: 33px; margin: 3px; padding-left: 12px; padding-right: 12px; background-color: rgb(67,117,101); color: rgb(255,248,227); border-radius: 8px; }
+.game-root Button:disabled { opacity: 0.55; }
+.game-root Button.selected { color: rgb(42,65,41); }
 .game-modal { position: absolute; left: 0; top: 0; right: 0; bottom: 0; align-items: center; justify-content: center; background-color: rgba(30,22,17,.6); }
 .settings-card { width: 420px; padding: 24px; background-color: rgb(255,242,214); border-radius: 12px; }
 .shopping-row { flex-direction: row; width: 46%; min-height: 62px; align-items: center; margin: 7px; padding: 10px; background-color: rgb(255,243,216); border-radius: 8px; }
@@ -39,3 +40,160 @@
 .station-tag { position: absolute; font-size: 10px; padding: 3px 6px; color: rgb(255,248,226); background-color: rgba(39,70,62,.85); border-radius: 4px; white-space: normal; }
 .report-column { flex-grow: 1; flex-basis: 0; margin: 12px; padding: 18px; background-color: rgb(255,244,219); border-radius: 12px; }
 .center-card { width: 540px; margin-left: 28%; margin-top: 6%; padding: 28px; background-color: rgb(255,242,213); border-radius: 12px; }
+
+.campaign-content { flex-grow: 1; width: 100%; }
+.campaign-cards { flex-direction: row; flex-wrap: wrap; margin-top: 10px; }
+.campaign-cards .upgrade-card { width: 17%; min-height: 160px; margin: 6px; padding: 10px; }
+.game-root .unity-base-field__input { background-color: rgb(255,244,218); color: rgb(57,42,29); border-color: rgb(198,166,116); border-width: 1px; border-radius: 5px; min-height: 28px; padding-left: 6px; }
+.game-root Button:focus, .game-root .unity-base-field__input:focus { border-width: 2px; border-color: rgb(46,114,98); }
+.game-root RadioButton { color: rgb(57,42,29); white-space: normal; }
+.save-status { font-size: 11px; color: rgb(153,54,30); -unity-font-style: bold; white-space: normal; max-width: 150px; }
+
+.shift-condition { font-size: 11px; color: rgb(105,71,38); white-space: normal; margin-top: 2px; }
+
+/* Approved HTML reference: shared paper, cream secondary / teal primary hierarchy. */
+.game-screen { font-size: 14px; color: #493326; }
+.game-header { background-color: #f8e9cd; border-bottom-color: #d5b68b; }
+.game-content { background-color: #ead6b4; align-content: flex-start; }
+.paper-grain { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.card-detail { font-size: 13px; }
+.game-root Button { min-height: 44px; padding-left: 14px; padding-right: 14px; border-width: 1px; border-color: #bb9465; border-bottom-width: 3px; border-bottom-color: #c6a37a; border-radius: 12px; background-color: #fff3da; color: #493326; -unity-font-style: bold; font-size: 14px; }
+.game-root Button:hover { background-color: #fff8e9; border-color: #9c8060; }
+.game-root Button:active { background-color: #ecd5ae; border-bottom-width: 1px; }
+.game-root Button.primary, .game-root Button.step-tab.active { background-color: #416e64; color: #fff3db; border-color: #31584e; border-bottom-color: #294f47; }
+.game-root Button.primary:hover { background-color: #628e80; }
+.game-root Button.illustrated-button { padding-left: 36px; }
+.game-root .crew-card { min-height: 68px; font-size: 12px; white-space: normal; -unity-text-align: middle-left; }
+.game-root Button.crew-card { background-color: #fff1d7; border-color: #c8a679; border-bottom-width: 1px; }
+.game-root Button.crew-card.selected { background-color: #e6edcd; border-color: #4f8d7c; border-width: 2px; color: #31553c; }
+.game-card, .reference-sidebar, .game-inspector, .report-column { border-radius: 17px; border-width: 1px; border-color: #bc9668; border-bottom-width: 3px; border-bottom-color: #d5b68b; background-color: #fff4de; }
+.game-card { margin: 6px; padding: 10px; }
+.game-card.selected { border-color: #4f8d7c; border-width: 2px; background-color: #f7f2d9; }
+.recipe-card { width: 30%; }
+.recipe-art-row { flex-direction: row; align-items: center; justify-content: space-between; }
+.recipe-price { font-size: 17px; -unity-font-style: bold; color: #9c681e; }
+.recipe-stats { flex-direction: row; flex-wrap: wrap; border-top-width: 1px; border-top-color: #e6cda8; padding-top: 5px; margin-top: 4px; }
+.recipe-stat { flex-direction: row; align-items: center; margin-right: 8px; }
+.stat-value { font-size: 12px; margin-left: 3px; color: #786047; }
+.recipe-card .card-title { font-size: 16px; }
+.recipe-card .card-detail { font-size: 12px; margin-top: 3px; margin-bottom: 3px; }
+.recipe-card .card-content { width: 100%; }
+.recipe-card Button { flex-grow: 1; margin: 3px 0 0 0; min-height: 40px; font-size: 13px; }
+.reference-planning { flex-grow: 1; width: 100%; flex-direction: row; align-items: flex-start; }
+.reference-grid { flex-grow: 1; flex-basis: 0; flex-direction: row; flex-wrap: wrap; align-content: flex-start; min-width: 0; }
+.reference-sidebar { width: 246px; flex-shrink: 0; padding: 16px; margin-left: 14px; }
+.reference-sidebar > Button { width: 100%; margin-top: 10px; white-space: normal; }
+.forecast-bar { height: 8px; min-height: 8px; margin-bottom: 10px; }
+.forecast-bar .unity-progress-bar__background, .patience-bar .unity-progress-bar__background { background-color: #ddc8a9; border-width: 1px; border-color: #bba080; border-radius: 6px; }
+.forecast-bar .unity-progress-bar__progress, .patience-bar .unity-progress-bar__progress { background-color: #73a14e; border-radius: 6px; }
+.forecast-bar .unity-progress-bar__title, .patience-bar .unity-progress-bar__title { display: none; }
+/* Built-in progress parts have theme minimums; keep each inside its declared track. */
+.forecast-bar, .patience-bar, #station-progress { padding: 0; }
+.forecast-bar .unity-progress-bar__container, .patience-bar .unity-progress-bar__container, #station-progress .unity-progress-bar__container,
+.forecast-bar .unity-progress-bar__background, .patience-bar .unity-progress-bar__background, #station-progress .unity-progress-bar__background,
+.forecast-bar .unity-progress-bar__progress, .patience-bar .unity-progress-bar__progress, #station-progress .unity-progress-bar__progress {
+    height: 100%; min-height: 0; margin: 0; padding: 0;
+}
+
+.notice { white-space: normal; font-size: 13px; padding: 10px; margin-top: 10px; border-width: 1px; border-color: #ce9c54; border-radius: 10px; background-color: #f9e3b4; color: #79502e; }
+.shopping-table { flex-direction: column; padding: 10px 14px; background-color: #fff4de; border-width: 1px; border-color: #bc9668; border-radius: 17px; }
+.shopping-table-row { width: 100%; margin: 0; padding: 6px 0; border-bottom-width: 1px; border-bottom-color: #e1c8a4; min-height: 64px; background-color: transparent; }
+.shopping-table-row .shopping-label { font-size: 13px; margin-left: 8px; }
+.shopping-table-row Button { width: 36px; min-width: 36px; min-height: 40px; padding: 0; margin: 2px; }
+.line-total { min-width: 48px; font-size: 13px; -unity-text-align: middle-right; margin-left: 6px; }
+.shopping-total { font-size: 23px; color: #416e64; -unity-font-style: bold; margin-top: 12px; }
+.inspector-heading { flex-direction: row; align-items: center; margin-bottom: 4px; }
+.inspector-heading > .card-title { flex-grow: 1; margin-left: 8px; font-size: 16px; }
+.game-inspector { margin: 8px; padding: 10px; width: 280px; }
+.game-inspector .card-detail { font-size: 12px; margin: 4px 0; }
+.game-inspector Button { min-height: 40px; font-size: 12px; margin: 3px 0; }
+.service-screen .game-header { background-color: #4b3529; border-color: #77523a; color: #f9e6c5; }
+.service-screen .game-header .page-title, .service-screen .game-header .hud { color: #f9e6c5; }
+.service-screen .game-header .eyebrow, .service-screen .game-header .shift-condition { color: #ddbd91; }
+.service-screen .game-header .save-status { color: #ffd18d; }
+#order-list { flex-direction: column; }
+#order-list.dense-orders { flex-direction: row; flex-wrap: wrap; align-content: flex-start; }
+.order-row { position: relative; border-width: 1px; border-color: #c6a171; border-radius: 9px 9px 16px 7px; padding: 4px 5px 12px 5px; margin: 3px; background-color: #fff1d7; flex-shrink: 0; }
+/* Dense queues retain 62px tickets/40px controls and leave room for station inspection. */
+#order-list.dense-orders > .order-row { margin-top: 2px; margin-bottom: 2px; }
+.order-row > .reference-art { margin-right: 5px; flex-shrink: 0; }
+.order-row .order-label { font-size: 11px; }
+.order-row Button { min-height: 40px; min-width: 42px; padding: 2px 4px; font-size: 10px; margin: 0 0 0 3px; }
+.patience-bar { position: absolute; left: 6px; right: 6px; bottom: 4px; height: 5px; min-height: 5px; }
+.order-row.warning { border-color: #cb8b25; background-color: #fff0cd; }
+.order-row.urgent { border-color: #bd6245; background-color: #f7d8c8; }
+.order-row.urgent .unity-progress-bar__progress { background-color: #c45845; }
+.order-row.warning .unity-progress-bar__progress { background-color: #e4a032; }
+.preparation-tabs { flex-direction: row; margin-right: 10px; flex-shrink: 0; }
+.game-root Button.step-tab { min-height: 36px; font-size: 12px; padding: 6px 9px; margin: 2px; border-radius: 9px; border-bottom-width: 1px; }
+.hud { padding: 9px 12px; background-color: #fff2d7; border-width: 1px; border-color: #c5a274; border-radius: 12px; color: #493326; -unity-font-style: bold; }
+.service-screen .hud { background-color: transparent; border-width: 0; }
+.home-layout { width: 100%; flex-grow: 1; flex-direction: row; align-items: center; padding: 8px; min-width: 0; }
+.home-copy { width: 324px; flex-shrink: 0; }
+.home-intro { font-size: 14px; white-space: normal; color: #775c44; margin: 8px 0; }
+.home-copy .card-detail { font-size: 12px; color: #806852; }
+.home-actions { margin-top: 8px; }
+.home-actions > Button { min-height: 44px; -unity-text-align: middle-left; margin: 4px 0; }
+.home-meta { font-size: 10px; color: #80654d; margin-top: 10px; }
+.home-scene { position: relative; flex-grow: 1; flex-basis: 0; min-width: 0; height: 470px; margin-left: 12px; }
+.home-seal { position: absolute; right: 15px; top: 12px; width: 100px; height: 100px; border-radius: 50%; border-width: 2px; border-color: #bb9361; background-color: #f9e9cc; -unity-text-align: middle-center; white-space: normal; font-size: 10px; -unity-font-style: bold; }
+.result-hero { width: 100%; align-items: center; margin: 0 0 8px 0; }
+.result-stars { flex-direction: row; }
+.report-column { padding: 14px; margin: 8px; }
+.campaign-cards .upgrade-card { width: 47%; min-height: 126px; margin: 6px; padding: 10px; }
+.campaign-cards .illustrated-upgrade { flex-direction: row; align-items: center; }
+.upgrade-info { flex-grow: 1; flex-basis: 0; min-width: 0; margin-left: 8px; }
+.campaign-cards .skip-upgrade-card { width: 96%; min-height: 44px; padding: 6px 12px; }
+.skip-upgrade-card > .card-title, .skip-upgrade-card > .card-detail { display: none; }
+.illustrated-campaign { position: relative; width: 30%; padding: 10px; }
+.campaign-number { position: absolute; top: 10px; left: 10px; width: 26px; height: 26px; background-color: #a75d3e; border-radius: 50%; color: #fff0d3; -unity-text-align: middle-center; -unity-font-style: bold; }
+.game-modal .settings-card, .settings-overlay .settings-card { border-radius: 20px; border-width: 3px; border-color: #fff0d2; border-bottom-color: #bc9668; background-color: #fff4de; }
+
+.finance-row { min-height: 28px; flex-direction: row; align-items: center; border-bottom-width: 1px; border-bottom-color: #e1c8a4; padding: 3px 0; }
+.finance-name { flex-grow: 1; margin-left: 7px; font-size: 13px; }
+.finance-value { min-width: 66px; font-size: 15px; -unity-font-style: bold; -unity-text-align: middle-right; }
+.finance-total { margin-top: 5px; border-top-width: 2px; border-top-color: #c9ab7f; border-bottom-width: 0; color: #416e64; }
+
+.home-layout { height: 100%; min-height: 0; }
+.home-scene { height: 100%; max-height: 460px; min-height: 0; }
+.home-copy .eyebrow { font-size: 10px; }
+.home-actions > Button { margin-top: 3px; margin-bottom: 3px; }
+.illustrated-hud { position: relative; padding-left: 35px; }
+.campaign-cards .upgrade-card.bought { background-color: #e6edcd; border-color: #85a46d; }
+
+.result-reference-layout { width: 100%; flex-direction: column; min-width: 0; }
+.result-columns { width: 100%; flex-direction: row; flex-wrap: nowrap; align-items: flex-start; min-width: 0; }
+.result-columns > .report-column { flex-grow: 1; flex-basis: 0; flex-shrink: 1; min-width: 0; }
+.result-reference-layout .result-hero { flex-shrink: 0; }
+/* Both the prior-attempt comparison and the replay tip remain visible together. */
+.result-reference-layout .notice { padding: 6px; margin-top: 6px; font-size: 12px; flex-shrink: 0; }
+
+
+/* Explicit ownership of footer height and text widths across desktop pixel scales. */
+.game-footer { flex-shrink: 0; height: auto; min-height: 84px; }
+.game-actions, .feedback { flex-shrink: 0; }
+.game-actions { min-height: 44px; align-items: center; }
+.game-body { flex-shrink: 1; flex-basis: 0; }
+.game-content { min-height: 0; flex-shrink: 1; }
+.result-hero > Label { width: 100%; flex-shrink: 0; -unity-text-align: middle-center; }
+.world-hint { left: 14px; right: 14px; max-width: none; width: auto; height: auto; flex-shrink: 0; }
+.station-tag { width: 124px; height: auto; flex-shrink: 0; }
+.reference-sidebar > Label { width: 100%; height: auto; flex-shrink: 0; }
+
+.result-hero > Label { margin-left: 0; margin-right: 0; }
+
+.result-columns { height: auto; flex-shrink: 0; }
+.result-columns > .report-column { height: auto; }
+
+.result-reference-layout { height: auto; flex-shrink: 0; align-self: flex-start; }
+
+.reference-planning { height: auto; flex-shrink: 0; align-self: flex-start; }
+.reference-grid { align-self: flex-start; }
+.recipe-stats { padding-top: 3px; margin-top: 2px; }
+
+#order-list { height: auto; flex-shrink: 0; }
+.service-screen .game-inspector > .card-title, .service-screen .game-inspector > .card-detail { flex-shrink: 0; }
+.service-screen #station-progress { height: 16px; min-height: 16px; flex-shrink: 0; margin-top: 3px; margin-bottom: 3px; }
+
+.inspector-backdrop { flex-shrink: 0; width: auto; background-color: #ead6b4; }
+.inspector-backdrop > .game-inspector { flex-grow: 1; min-height: 0; }

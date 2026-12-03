@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="GameScreen.uss" />
+    <ui:VisualElement name="campaign-content" class="campaign-content">
+        <ui:Label name="campaign-summary" class="card-title" />
+        <ui:VisualElement name="campaign-cards" class="campaign-cards" />
+        <ui:Label name="campaign-detail" class="card-detail" />
+    </ui:VisualElement>
+</ui:UXML>

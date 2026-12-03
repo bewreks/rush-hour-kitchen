@@ -3,6 +3,7 @@
   "rootNamespace": "RHK.UI",
   "references": [
     "RHK.Core",
+    "RHK.Economy.Contracts",
     "RHK.UI.Navigation",
     "RHK.Application.Contracts",
     "RHK.Kitchen.Contracts",

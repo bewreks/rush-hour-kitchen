@@ -13,7 +13,9 @@
                 <ui:Label name="world-hint" class="world-hint" picking-mode="Ignore"/>
                 <ui:VisualElement name="station-tags" class="station-tags" picking-mode="Ignore"/>
             </ui:VisualElement>
-            <ui:VisualElement name="inspector" class="game-inspector input-blocker" />
+            <ui:VisualElement name="inspector-backdrop" class="inspector-backdrop input-blocker">
+                <ui:VisualElement name="inspector" class="game-inspector input-blocker" />
+            </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="crew-bar" class="crew-bar input-blocker" />
         <ui:VisualElement class="game-footer input-blocker">

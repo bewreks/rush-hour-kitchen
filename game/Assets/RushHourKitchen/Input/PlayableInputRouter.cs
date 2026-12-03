@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Threading;
 using RHK.Application.Contracts;
 using RHK.Core;
 using UnityEngine;
@@ -14,6 +15,9 @@ namespace RHK.Input
         private readonly IPlayfieldInteraction world;
         private readonly ICameraNavigation camera;
         private readonly IGameAudio audio;
+        private readonly ICampaignActions campaignActions;
+        private readonly CancellationTokenSource lifetime = new CancellationTokenSource();
+        private bool commitPending,committedThisPoll;
         private readonly InputActionMap map=new InputActionMap("PlayableKitchen");
         private readonly InputAction pointer,left,right,delta,zoom,pause,rotate,shift,ctrl,alt,meta,up,down,west,east,one,two;
         private bool disposed,panning,dragging,moved;
@@ -22,9 +26,10 @@ namespace RHK.Input
         private int previewRotation;
         private string dragStation;
         public bool IsDragging=>dragging;
-        public PlayableInputRouter(IPlayableSession session,IPlayableInputGate gate,IPlayfieldInteraction world,ICameraNavigation camera,IGameAudio audio=null)
+        public bool IsCommitPending=>commitPending;
+        public PlayableInputRouter(IPlayableSession session,IPlayableInputGate gate,IPlayfieldInteraction world,ICameraNavigation camera,IGameAudio audio=null,ICampaignActions campaignActions=null)
         {
-            this.session=session;this.gate=gate;this.world=world;this.camera=camera;this.audio=audio;
+            this.session=session;this.gate=gate;this.world=world;this.camera=camera;this.audio=audio;this.campaignActions=campaignActions;
             pointer=map.AddAction("Pointer",InputActionType.PassThrough,"<Pointer>/position");left=Button("Select","<Mouse>/leftButton");right=Button("Pan","<Mouse>/rightButton");
             delta=map.AddAction("Delta",InputActionType.PassThrough,"<Pointer>/delta");zoom=map.AddAction("Zoom",InputActionType.PassThrough,"<Mouse>/scroll/y");
             pause=Button("Pause","<Keyboard>/space");rotate=Button("Rotate","<Keyboard>/r");shift=Button("Shift","<Keyboard>/leftShift");shift.AddBinding("<Keyboard>/rightShift");ctrl=Button("Ctrl","<Keyboard>/leftCtrl");ctrl.AddBinding("<Keyboard>/rightCtrl");alt=Button("Alt","<Keyboard>/leftAlt");alt.AddBinding("<Keyboard>/rightAlt");meta=Button("Meta","<Keyboard>/leftMeta");meta.AddBinding("<Keyboard>/rightMeta");
@@ -34,6 +39,11 @@ namespace RHK.Input
         public void Poll()
         {
             if(disposed)return;
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+            TracePressedKey();
+#endif
+            committedThisPoll=false;
+            if(commitPending){CancelGesture();camera.Navigate(0,0,0);return;}
             var point=pointer.ReadValue<Vector2>();bool overUI=gate.IsPointerOverUI(point.x,point.y),modal=gate.IsModalOpen;
             bool dragOwnedThisFrame=dragging;
             bool inside=world.TryGetCell(point.x,point.y,out var cell);
@@ -85,9 +95,40 @@ namespace RHK.Input
             if(!right.IsPressed()||!permitted)panning=false;
             var movement=panning?delta.ReadValue<Vector2>():Vector2.zero;camera.Navigate(movement.x,movement.y,permitted?zoom.ReadValue<float>():0);
         }
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+        private void TracePressedKey()
+        {
+            string key=rotate.WasPressedThisFrame()?"R":up.WasPressedThisFrame()?"Up":down.WasPressedThisFrame()?"Down":west.WasPressedThisFrame()?"Left":east.WasPressedThisFrame()?"Right":null;
+            if(key==null)return;var state=session.Snapshot;var station=state.Shift.Stations.FirstOrDefault(x=>x.Id==state.SelectedStationId);
+            Debug.Log("RHK_INPUT_KEY frame="+Time.frameCount+" key="+key+" capture="+gate.IsKeyboardCaptured+" modal="+gate.IsModalOpen+" pending="+commitPending+" dragging="+dragging+" page="+state.Page+" station="+station?.Id+" anchor="+station?.Anchor+" rotation="+station?.Rotation);
+        }
+#endif
         public void CancelGesture(){dragging=false;panning=false;dragStation=null;world.ClearPreview();gate.SetDragState(false);}
         private void Commit(GameAction action)
-        {var result=session.Execute(action);audio?.Play(result.Succeeded?(action.Kind==GameActionKind.RotateStation?"station-rotate":"station-place"):"ui-denied");}
-        public void Dispose(){if(disposed)return;CancelGesture();disposed=true;map.Disable();map.Dispose();}
+        {
+            if(committedThisPoll)return;
+            committedThisPoll=true;
+            if(campaignActions!=null){CommitCampaignAsync(action);return;}
+            var result=session.Execute(action);PlayFeedback(action,result);
+        }
+        // Input callbacks cannot be awaited by Input System. Own the pending operation,
+        // catch its failures and ignore late completions after this adapter is disposed.
+        private async void CommitCampaignAsync(GameAction action)
+        {
+            if(disposed||commitPending)return;
+            commitPending=true;CancelGesture();
+            try
+            {
+                var result=await campaignActions.ExecuteAsync(action,lifetime.Token);
+                if(!disposed)PlayFeedback(action,result);
+            }
+            catch(OperationCanceledException) when(disposed||lifetime.IsCancellationRequested) { }
+            catch(Exception exception)
+            {if(!disposed){Debug.LogException(exception);audio?.Play("ui-denied");}}
+            finally{commitPending=false;}
+        }
+        private void PlayFeedback(GameAction action,CommandResult result)
+        {audio?.Play(result.Succeeded?(action.Kind==GameActionKind.RotateStation?"station-rotate":"station-place"):"ui-denied");}
+        public void Dispose(){if(disposed)return;CancelGesture();disposed=true;lifetime.Cancel();map.Disable();map.Dispose();lifetime.Dispose();}
     }
 }

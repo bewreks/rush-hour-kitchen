@@ -22,6 +22,7 @@ namespace RHK.Bootstrap
         private readonly ICameraNavigation navigation;
         private readonly Camera camera;
         private readonly PlayableSceneAssets assets;
+        private readonly IUiArtwork artwork;
         private readonly GameAudioObserver audioObserver;
         private readonly GamePerformanceSampler sampler=new GamePerformanceSampler();
         private GameObject uiObject;
@@ -35,8 +36,8 @@ namespace RHK.Bootstrap
         private bool disposed,prepared,active;
         public GamePanel Ui=>panel;
         public PlayableKitchenView World=>world;
-        public GameLoop(GameShiftLifetimeScope owner,GameCampaignLifetimeScope campaign,GameAppLifetimeScope app,IPlayableSession session,IGameAudio audio,ISettingsRepository preferences,ICameraNavigation navigation,Camera camera,PlayableSceneAssets assets,IAccessibilitySettingsRepository accessibility)
-        {this.owner=owner;this.campaign=campaign;this.app=app;this.session=session;this.audio=audio;this.preferences=preferences;this.navigation=navigation;this.camera=camera;this.assets=assets;this.accessibility=accessibility;audioObserver=new GameAudioObserver(audio);}
+        public GameLoop(GameShiftLifetimeScope owner,GameCampaignLifetimeScope campaign,GameAppLifetimeScope app,IPlayableSession session,IGameAudio audio,ISettingsRepository preferences,ICameraNavigation navigation,Camera camera,PlayableSceneAssets assets,IAccessibilitySettingsRepository accessibility,IUiArtwork artwork=null)
+        {this.artwork=artwork;this.owner=owner;this.campaign=campaign;this.app=app;this.session=session;this.audio=audio;this.preferences=preferences;this.navigation=navigation;this.camera=camera;this.assets=assets;this.accessibility=accessibility;audioObserver=new GameAudioObserver(audio);}
         public void Start()=>Prepare();
         public void Prepare()
         {
@@ -49,8 +50,8 @@ namespace RHK.Bootstrap
             uiObject=new GameObject("Game UI "+Guid.NewGuid().ToString("N"));uiObject.transform.SetParent(owner.transform,false);
             var document=uiObject.AddComponent<UIDocument>();settings=UnityEngine.Object.Instantiate(Resources.Load<PanelSettings>("GamePanelSettings"));document.panelSettings=settings;document.visualTreeAsset=Resources.Load<VisualTreeAsset>("GameRoot");
             document.rootVisualElement.style.display=DisplayStyle.None;
-            panel=new GamePanel(document.rootVisualElement,session,audio,()=>app.NewCampaign(),()=>campaign.Retry(),preferences,value=>settings.scale=value,accessibility,true);
-            input=new PlayableInputRouter(session,panel,world,navigation,audio);prepared=true;
+            panel=new GamePanel(document.rootVisualElement,session,audio,()=>app.NewCampaign(),()=>campaign.Retry(),preferences,value=>settings.scale=value,accessibility,true,campaign.Controller,artwork);
+            input=new PlayableInputRouter(session,panel,world,navigation,audio,campaign.Controller);prepared=true;
             // Validate the initial view before replacement is committed. It stays
             // hidden and its reader never polls until Activate.
             world.Render(state);world.Root.gameObject.SetActive(false);
@@ -62,8 +63,10 @@ namespace RHK.Bootstrap
             uiObject.GetComponent<UIDocument>().rootVisualElement.style.display=DisplayStyle.Flex;
             world.Root.gameObject.SetActive(state.Page==GamePage.Kitchen||state.Page==GamePage.Service);
             contextMenu=uiObject.AddComponent<ContextMenuBridge>();contextMenu.Initialize(panel);uiObject.AddComponent<GameFocusAdapter>().Initialize(session,input,audioObserver);
-            previousTime=Time.unscaledTimeAsDouble;fractionalMilliseconds=0;active=true;audioObserver.Render(state.Shift);
+            previousTime=Time.unscaledTimeAsDouble;fractionalMilliseconds=0;active=true;audioObserver.Render(state.Shift);ApplyAudioStage(state);panel.BeginCampaignInitialization();
         }
+        private void ApplyAudioStage(GameSnapshot snapshot)
+        {if(snapshot.Campaign!=null&&(snapshot.Page==GamePage.Results||snapshot.Page==GamePage.Upgrades||snapshot.Page==GamePage.Campaign&&snapshot.Campaign.CurrentResult!=null))audio.SetStage(GameAudioStage.Results);}
         public void ReapplyAudio(){if(active&&!disposed)audioObserver.Render(state.Shift);}
         private void ValidateAssets()
         {
@@ -78,16 +81,16 @@ namespace RHK.Bootstrap
             }
             if(assets.prepAnimator==null||assets.cookAnimator==null)throw new InvalidOperationException("Playable animation controllers missing.");
             if(Resources.Load<PanelSettings>("GamePanelSettings")==null)throw new InvalidOperationException("GamePanelSettings missing.");
-            foreach(var template in new[]{"GameRoot","GameScreen","GameCard","GameSettings","LoadingShell","WindowShell"})
+            foreach(var template in new[]{"GameRoot","GameScreen","GameCard","GameSettings","LoadingShell","WindowShell","CampaignContent"})
                 if(Resources.Load<VisualTreeAsset>(template)==null)throw new InvalidOperationException("Playable UI template missing: "+template);
         }
-        private void Changed(GameSnapshot snapshot){if(disposed)return;state=snapshot;if(active)audioObserver.Render(snapshot.Shift);}
+        private void Changed(GameSnapshot snapshot){if(disposed)return;state=snapshot;if(active){audioObserver.Render(snapshot.Shift);ApplyAudioStage(snapshot);}}
         public void Tick()
         {
             if(disposed||!active||input==null)return;input.Poll();if(disposed)return;
             double now=Time.unscaledTimeAsDouble;fractionalMilliseconds+=Math.Max(0,now-previousTime)*1000;previousTime=now;
             long whole=(long)fractionalMilliseconds;fractionalMilliseconds-=whole;session.AdvanceElapsedMilliseconds(whole);if(disposed)return;
-            camera.rect=panel.WorldViewport;world.Render(state,Time.unscaledDeltaTime);panel.PositionStationLabels(world.StationScreenPositions());sampler.Observe(state.Shift);
+            camera.rect=panel.WorldViewport;world.Render(state,Time.unscaledDeltaTime);panel.PositionStationLabels(world.StationScreenPositions());sampler.Observe(state.Shift,state.Campaign!=null?RHK.Application.CampaignScenarios.Version:null,state.Campaign?.ShiftNumber??1);
         }
         public void Dispose()
         {

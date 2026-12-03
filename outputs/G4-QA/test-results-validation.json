@@ -1,0 +1,40 @@
+{
+  "edit": {
+    "total": 294,
+    "passed": 294,
+    "failed": 0,
+    "skipped": 0,
+    "duration": 18.0935214,
+    "sha256": "a7133878f05f968088c5d6c2ced02efc95158f8c2ac967b53d60528ce24d7614",
+    "rootSource": "work/g4-editmode-final.xml",
+    "rootOriginalSha256": "adf7ac9c1579e4cd82d41af4fa0e325f256a5d80d8334f1af3da42b8ed6f0b12",
+    "semanticEquivalentToRootXml": true,
+    "normalization": "CRLF to LF for Git delivery; original work artifact unchanged"
+  },
+  "play": {
+    "total": 79,
+    "passed": 79,
+    "failed": 0,
+    "skipped": 0,
+    "duration": 12.9077436,
+    "sha256": "1d18ce43cd75af4acaadbdbc46356164623865e1c90ca74abd8a063e193e52ae",
+    "rootSource": "work/g4-playmode-delivery-2.xml",
+    "rootOriginalSha256": "15895e103a18b15e84fba78f98151d414b18d83472fc52587094bb35f012ca8d",
+    "semanticEquivalentToRootXml": true,
+    "normalization": "CRLF to LF for Git delivery; original work artifact unchanged"
+  },
+  "total": 373,
+  "baseline": 243,
+  "newG4": 130,
+  "notes": "Delivered XML is LF-normalized and semantically equivalent to actual Root Unity Test Runner XML. INPUT002 is explicitly a cached-null panel-target event replay; native Web-provider/browser/human/VM acceptance is not inferred.",
+  "historicalArtifacts": {
+    "editmode-baseline-361-results.xml": {
+      "sha256": "95dc1460a126fe3a73b878b78411eb79ac6a43b6d5f991facb51a2c367fbc617",
+      "lineEndings": "LF"
+    },
+    "playmode-baseline-361-results.xml": {
+      "sha256": "70aa440fd2036c95f2e34b49f14360cd7840e132fb556ce34251ddfc77963236",
+      "lineEndings": "LF"
+    }
+  }
+}

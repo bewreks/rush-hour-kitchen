@@ -6,8 +6,8 @@ using RHK.Kitchen.Contracts;
 
 namespace RHK.Application.Contracts
 {
-    public enum GamePage { MainMenu, Menu, Shopping, Kitchen, Service, Results }
-    public enum GameActionKind { Navigate, ToggleRecipe, ToggleChef, SetCartQuantity, BuyCart, ForecastCart, Start, TogglePriority, SetRecipeClosed, TogglePause, OpenSettings, CloseSettings, LoseFocus, Resume, SelectStation, PlaceStation, RotateStation, ResetLayout, SelectChef }
+    public enum GamePage { MainMenu, Menu, Shopping, Kitchen, Service, Results, Campaign, Upgrades, Recovery }
+    public enum GameActionKind { Navigate, ToggleRecipe, ToggleChef, SetCartQuantity, BuyCart, ForecastCart, Start, TogglePriority, SetRecipeClosed, TogglePause, OpenSettings, CloseSettings, LoseFocus, Resume, SelectStation, PlaceStation, RotateStation, ResetLayout, SelectChef, SelectUpgrade, ConfirmAdvance, InitializeCampaign, NewCampaign, RetryCampaign, RestoreBackup, AcceptNoSave, DismissTutorial, SkipTutorial, RetrySave }
     public sealed class GameAction
     {
         public GameActionKind Kind { get; }
@@ -19,6 +19,12 @@ namespace RHK.Application.Contracts
         public GameAction(GameActionKind kind,string targetId=null,int value=0,bool flag=false,GamePage page=GamePage.MainMenu,Cell anchor=default)
         { Kind=kind;TargetId=targetId;Value=value;Flag=flag;Page=page;Anchor=anchor; }
     }
+    public sealed class RecipeOperationView
+    {
+        public StationKind Station {get;}
+        public int BaseTicks {get;}
+        public RecipeOperationView(StationKind station,int baseTicks){Station=station;BaseTicks=baseTicks;}
+    }
     public sealed class RecipeOption
     {
         public string Id { get; }
@@ -29,7 +35,8 @@ namespace RHK.Application.Contracts
         public string Steps { get; }
         public IReadOnlyList<StationKind> Stations { get; }
         public int ForecastCount { get; }
-        public RecipeOption(string id,string name,int price,int cost,bool unlocked,string steps,IEnumerable<StationKind> stations=null,int forecastCount=0) {Id=id;Name=name;Price=price;Cost=cost;Unlocked=unlocked;Steps=steps;Stations=Array.AsReadOnly((stations??Array.Empty<StationKind>()).ToArray());ForecastCount=forecastCount;}
+        public IReadOnlyList<RecipeOperationView> Operations {get;}
+        public RecipeOption(string id,string name,int price,int cost,bool unlocked,string steps,IEnumerable<StationKind> stations=null,int forecastCount=0,IEnumerable<RecipeOperationView> operations=null) {Operations=Array.AsReadOnly((operations??Array.Empty<RecipeOperationView>()).ToArray());Id=id;Name=name;Price=price;Cost=cost;Unlocked=unlocked;Steps=steps;Stations=Array.AsReadOnly((stations??Array.Empty<StationKind>()).ToArray());ForecastCount=forecastCount;}
     }
     public sealed class CrewOption
     {
@@ -76,13 +83,14 @@ namespace RHK.Application.Contracts
         public ShiftSnapshot PreviousAttempt { get; }
         public ShiftReport Report { get; }
         public int ForecastStoveTicks { get; }
+        public CampaignSnapshot Campaign { get; }
         public int CartCost=>Cart.Sum(i=>i.Price*i.Quantity);
         public GameSnapshot(GamePage page,ShiftSnapshot shift,KitchenLayout layout=null,IEnumerable<RecipeOption> recipes=null,IEnumerable<CrewOption> crew=null,IEnumerable<CartLine> cart=null,
             IEnumerable<string> draftMenu=null,IEnumerable<string> draftCrew=null,IEnumerable<PreparationIssue> issues=null,string selectedStationId=null,string selectedChefId=null,string error=null,
-            bool hasCampaign=false,GamePage continuePage=GamePage.Menu,bool canStart=false,bool cartPaid=false,ShiftSnapshot previousAttempt=null,ShiftReport report=null,int forecastStoveTicks=0)
+            bool hasCampaign=false,GamePage continuePage=GamePage.Menu,bool canStart=false,bool cartPaid=false,ShiftSnapshot previousAttempt=null,ShiftReport report=null,int forecastStoveTicks=0,CampaignSnapshot campaign=null)
         {
             Page=page;Shift=shift;Layout=layout;Recipes=Array.AsReadOnly((recipes??Array.Empty<RecipeOption>()).ToArray());Crew=Array.AsReadOnly((crew??Array.Empty<CrewOption>()).ToArray());Cart=Array.AsReadOnly((cart??Array.Empty<CartLine>()).ToArray());
-            DraftMenu=Array.AsReadOnly((draftMenu??Array.Empty<string>()).ToArray());DraftCrew=Array.AsReadOnly((draftCrew??Array.Empty<string>()).ToArray());Issues=Array.AsReadOnly((issues??Array.Empty<PreparationIssue>()).ToArray());SelectedStationId=selectedStationId;SelectedChefId=selectedChefId;Error=error;HasCampaign=hasCampaign;ContinuePage=continuePage;CanStart=canStart;CartPaid=cartPaid;PreviousAttempt=previousAttempt;Report=report;ForecastStoveTicks=forecastStoveTicks;
+            DraftMenu=Array.AsReadOnly((draftMenu??Array.Empty<string>()).ToArray());DraftCrew=Array.AsReadOnly((draftCrew??Array.Empty<string>()).ToArray());Issues=Array.AsReadOnly((issues??Array.Empty<PreparationIssue>()).ToArray());SelectedStationId=selectedStationId;SelectedChefId=selectedChefId;Error=error;HasCampaign=hasCampaign;ContinuePage=continuePage;CanStart=canStart;CartPaid=cartPaid;PreviousAttempt=previousAttempt;Report=report;ForecastStoveTicks=forecastStoveTicks;Campaign=campaign;
         }
     }
     public interface IPlayableSession : IDisposable

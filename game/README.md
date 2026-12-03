@@ -1,8 +1,28 @@
-# Rush Hour Kitchen · Unity playable slice G3
+# Rush Hour Kitchen · Unity campaign G4
 
-Current automated evidence: **184 EditMode + 59 PlayMode = 243 passed**, including the previous 178 cases. Web build, browser evidence and explicitly pending user/VM gates are recorded in `../outputs/G3-QA/REPORT.md`.
+Preserved G3 baseline evidence: **184 EditMode + 59 PlayMode = 243 passed**, including the previous 178 cases. Web build, browser evidence and explicitly pending user/VM gates are recorded in `../outputs/G3-QA/REPORT.md`.
 
 Open this directory with Unity **6000.3.24f1**. The parent `docs/TECHNICAL-SPEC.md` and `docs/GDD.md` are the approved product requirements. The HTML reference in `../outputs/ui-prototype` is not embedded in this project.
+
+## Campaign scene G4
+
+Open `Assets/RushHourKitchen/Scenes/G4Kitchen.unity` for the six-shift campaign. This scene enables `GameAppLifetimeScope.EnableCampaignFlow`; the checked-in G3 scene keeps its previous one-shift mode. The normal campaign adds results → radio-button upgrade choice (including no purchase) → confirmation → next preparation. Only confirmation spends money and creates the next post-upgrade checkpoint. The next-plan editor lets the player resolve the following shift's menu/team/layout restrictions before committing. The sixth successful shift completes the campaign. All six logical recipes are available according to the existing unlock schedule; only the two existing rigged chef models are used.
+
+`CampaignController` is a pure campaign-lifetime coordinator behind `ICampaignActions`. `CampaignSession` supplies the read model and delegates to the pure one-shift adapter. `CampaignProgression` owns result/retry progression; `CampaignRules` coordinates the existing economy/reachability guard. No browser, UI Toolkit or storage implementation is imported into these rules. Asynchronous actions validate a candidate before storage acknowledgement and commit ownership only afterward. Cancellation can reject an uncommitted candidate; a successful durable acknowledgement still commits even if cancellation arrives later. Scope disposal cancels pending operations and invalidates late callbacks.
+
+Campaign DTOs use schema1/grid6/catalog `gdd-0.14-v1` and scenario `campaign-technical-v1`. Persistence supplies a checksummed Unity JSON envelope, preserving nullable DTO distinctions explicitly. The Web adapter acknowledges actual localStorage errors under keys `rhk.campaign.v1.primary` and `rhk.campaign.v1.backup`; the Editor adapter uses files under `Application.persistentDataPath/Campaign`. A damaged primary never silently becomes a new campaign or trusted backup. A valid backup is offered for explicit restoration. Failed writes leave the active business state intact and expose retry or explicit no-save consent. The no-save indicator remains visible independently of busy state and is repeated on the highest loading screen.
+
+Per confirmed DEC-029, reloading either preparation or service restores the post-upgrade budget/stock with the saved menu, crew, layout and unpaid cart. The player confirms procurement again. Results preserve the just-completed replay window until the next preparation commits; retry replaces economic results rather than adding revenue twice. Current, best and previous-attempt records are distinct. Audio/accessibility preferences are saved separately.
+
+The first-shift tutorial reacts to placement, crew choice, start, station inspection and active pause. Its own Tutorial pause reason cannot clear Manual, Focus or Settings. The campaign's versioned wave/hot-menu/restricted-cell content is technical authoring for playtesting, not a claim of approved balance. The isolated two-zone fixture validates generic kernel/view behavior with two existing room/hatch instances; it is not a selectable alternate campaign map.
+
+Current G4 automated evidence: **294 EditMode + 79 PlayMode = 373 passed**, with no failed or skipped cases. This includes the243 preserved G1–G3 cases,120 screen/size/scale layouts and15 nine-order queue layouts. Inner progress bounds, independent atlas subjects and unfinished first-shift tutorial progression are covered. Native cached-focus fallback is covered by an explicitly scoped panel-event replay regression; a separate real Web keyboard sequence confirms the browser path. Hidden Editor diagnostics that did not emit native InputForUI events are not counted as production-provider passes.
+
+The actual six-shift controller/file-save/reload probe completed10/9/15/15/18/20 orders against goals6/9/10/11/12/14, with final money481 and all six recipes. A complete rendered Web6 campaign reproduced all six ledgers and survived reload. Its chosen strategy changes crew for later cold-heavy menus; these are actual commands without balance changes. The exact published Web8 separately passed a full FHD shift6 replay without accumulating revenue, partial-tutorial Start2 and public preparation/reload smoke. All11 published files match local SHA/MIME delivery. User listening/play and formal4GB VM gates remain open. See `../outputs/G4-QA/REPORT.md` for current delivery facts.
+
+All runtime screens follow the approved HTML reference through native UI Toolkit: shared paper theme, artwork, planning cards, ingredient table, station inspector/roster, live tickets, results, upgrades and campaign overview. Ten existing PNGs and their provenance are under `UI/Resources/UIReference`; this is base presentation through the replaceable `IUiArtwork` adapter, not a claim of holiday UI content. No new chef models were generated.
+
+Preparation transactions preserve valid transient station/chef selection before executing on a candidate; they do not add selection fields to save DTOs. The UI owns its panel-root directional-navigation guard as well as document-level handlers. A native event with a cached null focus must not move keyboard ownership from gameplay to the first UI button; genuine controls, Tab and modal input retain their normal routing.
 
 ## Playable scene
 

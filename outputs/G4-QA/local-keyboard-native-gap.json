@@ -1,0 +1,20 @@
+[
+  {
+    "level": "log",
+    "message": "RHK_INPUT_KEY frame=11065 key=Up capture=False modal=False pending=False dragging=False page=Kitchen station=fridge anchor=0,4 rotation=1\n",
+    "timestamp": "2026-12-03T00:26:58.151Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_INPUT_KEY frame=11969 key=R capture=True modal=False pending=False dragging=False page=Kitchen station=fridge anchor=0,5 rotation=1\n",
+    "timestamp": "2026-12-03T00:27:01.938Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_UI_KEY frame=11969 key=R target=Button/prep-menu#374423064 focus=Button/prep-menu#374423064 world=VisualElement/world-area#-499878792 modal=False capture=True page=Kitchen\n",
+    "timestamp": "2026-12-03T00:27:01.939Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  }
+]

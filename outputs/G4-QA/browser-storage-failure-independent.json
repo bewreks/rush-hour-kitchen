@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "scope": "Independent source-hash and raw native-error audit of Root observed Aux3 protocol; not a new final-build fault run, VM or every possible browser failure.",
+  "rootProofSha256": "56939751098e42902273162f936abf2281afb3af73701cfeb13216b6321d253a",
+  "actualNativeQuotaErrors": 2,
+  "matchingConsoleFiles": [
+    "local-quota-console.json"
+  ],
+  "unchangedPersistenceSources": [
+    {
+      "source": "game/Assets/RushHourKitchen/Persistence/CampaignSaveRepository.cs",
+      "sha256": "30b7aad0e92274c6f3af082bd4bba9528aa812bd5c7bdb4291bcc476d73b8b39",
+      "unchangedSinceAux3": true
+    },
+    {
+      "source": "game/Assets/RushHourKitchen/Persistence/WebCampaignTextStorage.cs",
+      "sha256": "cd9511eec59d582b3f36138158ced3418de1068cd9f51b8b5540afdc5d0cdbfd",
+      "unchangedSinceAux3": true
+    },
+    {
+      "source": "game/Assets/RushHourKitchen/Persistence/JsonCampaignSaveCodec.cs",
+      "sha256": "0e66a56e36d078345dd44524e6770df23006b990d1f0e6e73a02ce7ebab3d97d",
+      "unchangedSinceAux3": true
+    },
+    {
+      "source": "game/Assets/RushHourKitchen/Persistence/CampaignStorage.jslib",
+      "sha256": "6e6a5e2888091326fa5d04a704dda2dbcc529540746ac9f60b4f762dc2791c67",
+      "unchangedSinceAux3": true
+    }
+  ],
+  "diagnosticHarnessIsSeparate": true,
+  "normalFinalBuildHarnessFlag": false
+}

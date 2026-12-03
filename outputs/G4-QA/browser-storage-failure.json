@@ -1,0 +1,42 @@
+{
+  "result": "PASS",
+  "scope": "Actual isolated Aux3 browser quota failure and explicit consent/reload behavior; not a normal-game injected failure, VM, audio or full browser matrix.",
+  "origin": "http://127.0.0.1:4189/",
+  "buildBytes": 127805594,
+  "actualNativeFailures": [
+    {
+      "level": "log",
+      "message": "RHK_QA_STORAGE_FAILURE_OBSERVED QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'rhk.campaign.v1.primary' exceeded the quota.\n",
+      "timestamp": "2026-12-03T00:13:40.657Z",
+      "url": "http://127.0.0.1:4189/Build/c25f0f9fc6e45146efacd9c1bd4657a6.framework.js"
+    },
+    {
+      "level": "log",
+      "message": "RHK_QA_STORAGE_FAILURE_OBSERVED QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'rhk.campaign.v1.primary' exceeded the quota.\n",
+      "timestamp": "2026-12-03T00:13:55.898Z",
+      "url": "http://127.0.0.1:4189/Build/c25f0f9fc6e45146efacd9c1bd4657a6.framework.js"
+    }
+  ],
+  "checks": [
+    "NewCampaign write reached real localStorage.setItem and raised QuotaExceededError",
+    "Cancel left Continue disabled; no implicit volatile consent",
+    "Retry produced a second native QuotaExceededError",
+    "Explicit consent enabled volatile mode; a new campaign then opened Menu",
+    "Persistent no-save warning remained visible on Home and Menu",
+    "Reload returned Home with Continue disabled, as the warning stated"
+  ],
+  "sourceHashesWithLfNormalization": {
+    "game/Assets/RushHourKitchen/Persistence/CampaignSaveRepository.cs": "30b7aad0e92274c6f3af082bd4bba9528aa812bd5c7bdb4291bcc476d73b8b39",
+    "game/Assets/RushHourKitchen/Persistence/WebCampaignTextStorage.cs": "cd9511eec59d582b3f36138158ced3418de1068cd9f51b8b5540afdc5d0cdbfd",
+    "game/Assets/RushHourKitchen/Persistence/JsonCampaignSaveCodec.cs": "0e66a56e36d078345dd44524e6770df23006b990d1f0e6e73a02ce7ebab3d97d",
+    "game/Assets/RushHourKitchen/Persistence/CampaignStorage.jslib": "6e6a5e2888091326fa5d04a704dda2dbcc529540746ac9f60b4f762dc2791c67"
+  },
+  "consoleSha256": "2ace2c89f350a0ecf2983dadb5818307421a90a4ad506da65c6e8434c740b052",
+  "screens": [
+    "local-quota-consent.jpg",
+    "local-quota-cancel.jpg",
+    "local-quota-volatile-menu.jpg",
+    "local-quota-reload.jpg"
+  ],
+  "laterChanges": "Subsequent normal builds fix UI input, transient selection and visual styles; the persistence adapter files above were unchanged. Aux3 is a separate diagnostic artifact and is never published."
+}

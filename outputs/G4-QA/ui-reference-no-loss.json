@@ -1,0 +1,18 @@
+{
+  "kind": "read-only no-loss audit against git HEAD; no claim of runtime acceptance",
+  "baselineCommit": "1d071d8d5696ca418224eb1d5d375e60b2820c5c",
+  "reqReferenceSetUnchanged": true,
+  "acSetUnchanged": true,
+  "declaredRequirementCount": 88,
+  "acceptanceCriterionCount": 88,
+  "decisionCount": 44,
+  "lostDecisions": [],
+  "addedDecisions": [
+    "DEC-029"
+  ],
+  "expectedAddedDecision": "DEC-029 only if absent at baseline; actual user-confirmed reload clarification",
+  "gddNumericRows": 27,
+  "gddNumericRowsUnchanged": true,
+  "copiesByteIdentical": true,
+  "result": "PASS"
+}

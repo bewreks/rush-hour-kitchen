@@ -23,7 +23,8 @@ namespace RHK.Presentation
         private readonly Dictionary<string,Vector3> previousPositions=new Dictionary<string,Vector3>(StringComparer.Ordinal);
         private readonly Dictionary<string,GameObject> accessMarkers=new Dictionary<string,GameObject>(StringComparer.Ordinal);
         private readonly Dictionary<long,GameObject> products=new Dictionary<long,GameObject>();
-        private readonly GameObject[,] cells=new GameObject[10,8];
+        private readonly GameObject[,] cells;
+        private readonly int width,height;
         private readonly List<Material> materials=new List<Material>();
         private readonly Material green,red,blue,selected;
         private readonly LineRenderer pathLine;
@@ -39,8 +40,18 @@ namespace RHK.Presentation
         public PlayableKitchenView(Transform owner,Camera camera,IPlayableSession session,PlayableSceneAssets assets)
         {
             this.camera=camera;this.session=session;this.assets=assets;
+            var layout=session.Snapshot.Layout??throw new ArgumentException("A rendered layout is required.",nameof(session));
+            width=layout.Width;height=layout.Height;
+            if(width%10!=0||height%8!=0)throw new ArgumentException("The authored room modules cover complete 10 by 8 tile rectangles.",nameof(session));
+            cells=new GameObject[width,height];
             root=new GameObject("Playable kitchen");root.transform.SetParent(owner,false);
-            UnityEngine.Object.Instantiate(assets.room,root.transform);
+            // Reuse authored rooms and independent hatch modules. A diagnostic
+            // multi-zone layout does not merge windows into one room mesh.
+            for(int y=0;y<height;y+=8)for(int x=0;x<width;x+=10)
+            {
+                var room=UnityEngine.Object.Instantiate(assets.room,root.transform);
+                room.transform.localPosition+=new Vector3(-x*.5f,0,-y*.5f);
+            }
             green=ColorMaterial(new Color(.12f,.62f,.32f,.42f));red=ColorMaterial(new Color(.9f,.19f,.15f,.38f));blue=ColorMaterial(new Color(.1f,.5f,.85f,.7f));selected=ColorMaterial(new Color(1f,.76f,.2f,.7f));
             foreach(var station in session.Snapshot.Shift.Stations)
             {
@@ -50,7 +61,7 @@ namespace RHK.Presentation
             }
             // The authored floor tiles top out at .0175m (.005 centre + .025/2).
             // Keep the visual grid above that surface; this is not a logical offset.
-            for(int y=0;y<8;y++)for(int x=0;x<10;x++){cells[x,y]=Tile("Placement "+x+","+y,green);cells[x,y].transform.position=KitchenCoordinateMapper.CellCenter(new Cell(x,y))+Vector3.up*.0275f;}
+            for(int y=0;y<height;y++)for(int x=0;x<width;x++){cells[x,y]=Tile("Placement "+x+","+y,green);cells[x,y].transform.position=KitchenCoordinateMapper.CellCenter(new Cell(x,y))+Vector3.up*.0275f;}
             var pathObject=new GameObject("Selected chef path");pathObject.transform.SetParent(root.transform,false);pathLine=pathObject.AddComponent<LineRenderer>();pathLine.sharedMaterial=blue;pathLine.widthMultiplier=.035f;pathLine.useWorldSpace=true;
             previewObject=new GameObject("Placement outline");previewObject.transform.SetParent(root.transform,false);var outline=previewObject.AddComponent<LineRenderer>();outline.sharedMaterial=selected;outline.widthMultiplier=.035f;outline.loop=true;outline.positionCount=4;previewObject.SetActive(false);
             var selection=new GameObject("Selected station outline");selection.transform.SetParent(root.transform,false);selectionOutline=selection.AddComponent<LineRenderer>();selectionOutline.sharedMaterial=selected;selectionOutline.widthMultiplier=.035f;selectionOutline.loop=true;selectionOutline.positionCount=4;
@@ -92,11 +103,11 @@ namespace RHK.Presentation
                 marker.GetComponent<LineRenderer>().SetPositions(new[]{center-direction*.15f,tip,tip-direction*.10f+side*.07f,tip,tip-direction*.10f-side*.07f});
             }
             var selectedStation=snapshot.Shift.Stations.FirstOrDefault(s=>s.Id==snapshot.SelectedStationId);selectionOutline.gameObject.SetActive(selectedStation!=null);if(selectedStation!=null)selectionOutline.SetPositions(Outline(selectedStation));
-            string key=snapshot.Page+"/"+snapshot.SelectedStationId+"/"+string.Join(";",snapshot.Shift.Stations.Select(s=>s.Id+s.Anchor+s.Rotation));
+            string key=snapshot.Page+"/"+snapshot.SelectedStationId+"/"+string.Join(";",snapshot.Shift.Stations.Select(s=>s.Id+s.Anchor+s.Rotation))+"/"+string.Join(";",snapshot.Layout.Blocked);
             if(key!=gridKey)
             {
                 gridKey=key;var chosen=snapshot.Shift.Stations.FirstOrDefault(s=>s.Id==snapshot.SelectedStationId);
-                for(int y=0;y<8;y++)for(int x=0;x<10;x++)
+                for(int y=0;y<height;y++)for(int x=0;x<width;x++)
                 {
                     var cell=new Cell(x,y);var tile=cells[x,y];bool enabled=snapshot.Page==GamePage.Kitchen&&chosen!=null&&!chosen.IsFixed&&!chosen.Contains(cell);
                     tile.SetActive(enabled);if(enabled)tile.GetComponent<Renderer>().sharedMaterial=session.PreviewPlacement(chosen.Id,cell,chosen.Rotation).Allowed?green:red;

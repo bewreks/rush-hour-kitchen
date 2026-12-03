@@ -1,0 +1,106 @@
+{
+  "kind": "Independent field-by-field comparison of real rendered Web6 campaign UI result ledger to actual headless Controller/kernel/file/codec probe",
+  "result": "PASS",
+  "browserResultSha256": "97914663261b665a28178b2335dfd67b7816748c07a5d266e66e12bcd3c8ad5d",
+  "headlessResultSha256": "465e1320eb75753f8a4fc48afd2cc562f26d5cdb25de4a61254cb5fa39628a12",
+  "rows": [
+    {
+      "shift": 1,
+      "matchedFields": [
+        "shift",
+        "delivered",
+        "lost",
+        "missed",
+        "money",
+        "goal",
+        "stars",
+        "revenue",
+        "purchase"
+      ],
+      "differentFields": [],
+      "result": "PASS"
+    },
+    {
+      "shift": 2,
+      "matchedFields": [
+        "shift",
+        "delivered",
+        "lost",
+        "missed",
+        "money",
+        "goal",
+        "stars",
+        "revenue",
+        "purchase"
+      ],
+      "differentFields": [],
+      "result": "PASS"
+    },
+    {
+      "shift": 3,
+      "matchedFields": [
+        "shift",
+        "delivered",
+        "lost",
+        "missed",
+        "money",
+        "goal",
+        "stars",
+        "revenue",
+        "purchase"
+      ],
+      "differentFields": [],
+      "result": "PASS"
+    },
+    {
+      "shift": 4,
+      "matchedFields": [
+        "shift",
+        "delivered",
+        "lost",
+        "missed",
+        "money",
+        "goal",
+        "stars",
+        "revenue",
+        "purchase"
+      ],
+      "differentFields": [],
+      "result": "PASS"
+    },
+    {
+      "shift": 5,
+      "matchedFields": [
+        "shift",
+        "delivered",
+        "lost",
+        "missed",
+        "money",
+        "goal",
+        "stars",
+        "revenue",
+        "purchase"
+      ],
+      "differentFields": [],
+      "result": "PASS"
+    },
+    {
+      "shift": 6,
+      "matchedFields": [
+        "shift",
+        "delivered",
+        "lost",
+        "missed",
+        "money",
+        "goal",
+        "stars",
+        "revenue",
+        "purchase"
+      ],
+      "differentFields": [],
+      "result": "PASS"
+    }
+  ],
+  "finalMoney": 481,
+  "limits": "Equality of observed result fields, not complete per-tick state equality or user comprehension; full browser run is Web6 and later targeted fixes remain separately verified."
+}

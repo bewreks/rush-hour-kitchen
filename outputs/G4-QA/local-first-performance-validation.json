@@ -1,0 +1,48 @@
+{
+  "result": "PASS",
+  "scope": "Historical pre-restyle local Web1 on powerful host; 1366x768, not FHD/VM/display-present/final Web acceptance",
+  "source": "outputs/G4-QA/local-first-performance-console.json",
+  "transport": {
+    "records": 128,
+    "key": "493cae30685a4745b72dec518393dc22:1",
+    "parts": 127,
+    "ordinalsCompleteUnique": true,
+    "endMatchesKeyCountUtf16Length": true,
+    "utf16Characters": 634459,
+    "lastChunkCharacters": 4459,
+    "joinedPayloadSha256": "6cc1b9d42e36b7b07d525a3bf44422d3de19e6cf4ae6903eaf52eeb4a166df3a"
+  },
+  "sample": {
+    "buildGuid": "493cae30685a4745b72dec518393dc22",
+    "shift": 1,
+    "width": 1366,
+    "height": 768,
+    "frames": 57583,
+    "beginFrame": 87371,
+    "endFrame": 144954,
+    "wallSeconds": 240.01300000000003,
+    "averageRenderLoopFPS": 239.9161712073929,
+    "bins": 240,
+    "binsAtLeast30": 240,
+    "monotonicTimestamps": true,
+    "indexHistogramExactMatch": true,
+    "frameIndexSpanMatches": true,
+    "sumBinsMatches": true,
+    "constrainedBoundaryConsistency": true,
+    "roundedTimestampFloorExactBinMatch": true,
+    "roundedTimestampDifferentBins": 0,
+    "boundaryTimestampCount": 0,
+    "roundingHalfQuantumSeconds": "5E-7",
+    "rootRawObjectMatches": true,
+    "rootSummaryMatches": true
+  },
+  "roundingNote": "Recorded indices preserve the original floor before timestamp rounding to 6 digits. Exact rounded-floor bin equality is not claimed when adjacent-boundary cases exist.",
+  "binDifferences": [],
+  "boundaryCases": [],
+  "limits": [
+    "Unity render-loop count, not hardware display-present",
+    "Unity allocated/reserved heap is not browser/OS/GPU memory",
+    "Pre-restyle historical build, not final UI build",
+    "No VM or user/artistic acceptance implied"
+  ]
+}

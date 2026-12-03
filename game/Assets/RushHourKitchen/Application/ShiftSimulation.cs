@@ -190,12 +190,12 @@ namespace RHK.Application
                     Emit(SimulationEventKind.RecipeClosed,entity:command.TargetId,amount:command.Flag?1:0);return Ok();
                 case ShiftCommandKind.SetPause:
                     if(Phase!=ShiftPhase.Running)return new CommandResult(FailureCode.InvalidPhase);
-                    if((command.Pause&~(PauseReason.Manual|PauseReason.Settings|PauseReason.Focus))!=0||command.Pause==PauseReason.None)return new CommandResult(FailureCode.InvalidData);
+                    if((command.Pause&~(PauseReason.Manual|PauseReason.Settings|PauseReason.Focus|PauseReason.Tutorial))!=0||command.Pause==PauseReason.None)return new CommandResult(FailureCode.InvalidData);
                     if((command.Pause&PauseReason.Focus)!=0&&!command.Flag)return new CommandResult(FailureCode.InvalidData,"Focus remains sticky until explicit Resume.");
                     var before=clock.PauseReasons;clock.SetPause(command.Pause,command.Flag);if(before!=clock.PauseReasons)TimingRevision++;Emit(SimulationEventKind.PauseChanged,amount:(int)clock.PauseReasons);return Ok();
                 case ShiftCommandKind.Resume:
                     if(Phase!=ShiftPhase.Running)return new CommandResult(FailureCode.InvalidPhase);
-                    if((clock.PauseReasons&PauseReason.Settings)!=0)return new CommandResult(FailureCode.InvalidPhase,"Settings still block resuming.");
+                    if((clock.PauseReasons&(PauseReason.Settings|PauseReason.Tutorial))!=0)return new CommandResult(FailureCode.InvalidPhase,"Settings still block resuming.");
                     var oldPause=clock.PauseReasons;clock.ResumeUserPauses();if(oldPause!=clock.PauseReasons)TimingRevision++;Emit(SimulationEventKind.PauseChanged,amount:(int)clock.PauseReasons);return Ok();
                 default:return new CommandResult(FailureCode.InvalidData);
             }

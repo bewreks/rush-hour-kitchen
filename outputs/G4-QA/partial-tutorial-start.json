@@ -1,0 +1,18 @@
+{
+  "origin": "http://127.0.0.1:4190/",
+  "firstShiftResumedAtUtc": "2026-12-03T01:40:55.454Z",
+  "observedHint": "Когда у станции появится работа, выберите её.",
+  "dismissedNotSkipped": true,
+  "layout": "default",
+  "crew": [
+    "anya",
+    "timur"
+  ],
+  "menu": [
+    "salad",
+    "burger",
+    "soup"
+  ],
+  "checkpointMoney": 220,
+  "purchase": 67
+}

@@ -1,0 +1,70 @@
+using System;
+using System.Security.Cryptography;
+using System.Text;
+using RHK.Campaign.Contracts;
+using UnityEngine;
+
+namespace RHK.Persistence
+{
+    /// <summary>Wire integrity only; the Application validator authorizes the decoded DTO.</summary>
+    public sealed class JsonCampaignSaveCodec : ICampaignSaveCodec
+    {
+        private const int MaximumCharacters = 1024 * 1024;
+        [Serializable] private sealed class Envelope
+        {
+            public int FormatVersion;
+            public string Payload;
+            public string Sha256;
+        }
+        // Unity inline class serialization replaces null references with empty objects.
+        // Presence belongs to the checksummed wire, rather than to business defaults.
+        [Serializable] private sealed class Payload
+        {
+            public bool HasData, HasCheckpoint, HasPlan, HasCurrentResult, HasNextPlan;
+            public CampaignSave Data;
+        }
+        public string Encode(CampaignSave save)
+        {
+            if (save == null) throw new ArgumentNullException(nameof(save));
+            string payload = JsonUtility.ToJson(new Payload { HasData = true, HasCheckpoint = save.Checkpoint != null,
+                HasPlan = save.Plan != null, HasCurrentResult = save.CurrentResult != null, HasNextPlan = save.NextPlan != null, Data = save });
+            string json = JsonUtility.ToJson(new Envelope { FormatVersion = 1, Payload = payload, Sha256 = Digest(payload) });
+            if (json.Length > MaximumCharacters) throw new ArgumentException("Campaign save exceeds its bounded transport size.");
+            return json;
+        }
+        public bool TryDecode(string json, out CampaignSave save)
+        {
+            save = null;
+            if (string.IsNullOrWhiteSpace(json) || json.Length > MaximumCharacters) return false;
+            try
+            {
+                var envelope = JsonUtility.FromJson<Envelope>(json);
+                if (envelope == null || envelope.FormatVersion != 1 || string.IsNullOrWhiteSpace(envelope.Payload)
+                    || !string.Equals(envelope.Sha256, Digest(envelope.Payload), StringComparison.Ordinal)) return false;
+                var payload = JsonUtility.FromJson<Payload>(envelope.Payload);
+                // This is a machine-authored format, not a general JSON import. Requiring
+                // the complete canonical DTO prevents omitted fields inheriting valid defaults.
+                if (payload == null || !payload.HasData || payload.Data == null || !string.Equals(JsonUtility.ToJson(payload), envelope.Payload, StringComparison.Ordinal))
+                { save = null; return false; }
+                save = payload.Data;
+                if (!payload.HasCheckpoint) save.Checkpoint = null;
+                if (!payload.HasPlan) save.Plan = null;
+                if (!payload.HasCurrentResult) save.CurrentResult = null;
+                if (!payload.HasNextPlan) save.NextPlan = null;
+                return true;
+            }
+            catch (Exception exception) when (exception is ArgumentException || exception is FormatException)
+            { save = null; return false; }
+        }
+        private static string Digest(string value)
+        {
+            using (var algorithm = SHA256.Create())
+            {
+                var bytes = algorithm.ComputeHash(Encoding.UTF8.GetBytes(value));
+                var text = new StringBuilder(bytes.Length * 2);
+                foreach (byte item in bytes) text.Append(item.ToString("x2"));
+                return text.ToString();
+            }
+        }
+    }
+}

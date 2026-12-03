@@ -138,10 +138,11 @@ namespace RHK.Tests.EditMode
         private static string[] AdapterContracts(string name)
         {
             var common = new[] { "RHK.Core", "RHK.Application.Contracts" };
-            if (name == "RHK.UI") return common.Concat(new[] { "RHK.UI.Navigation", "RHK.Kitchen.Contracts", "RHK.Orders.Contracts", "RHK.Staff.Contracts" }).ToArray();
+            if (name == "RHK.UI") return common.Concat(new[] { "RHK.UI.Navigation", "RHK.Kitchen.Contracts", "RHK.Orders.Contracts", "RHK.Staff.Contracts", "RHK.Economy.Contracts" }).ToArray();
             if (name == "RHK.Input") return common.Concat(new[] { "RHK.Kitchen.Contracts", "RHK.Staff.Contracts" }).ToArray();
             if (name == "RHK.Presentation") return common.Concat(new[] { "RHK.Kitchen.Contracts", "RHK.Orders.Contracts", "RHK.Staff.Contracts" }).ToArray();
             if (name == "RHK.Audio") return common.Concat(new[] { "RHK.Content.Contracts", "RHK.Kitchen.Contracts", "RHK.Orders.Contracts" }).ToArray();
+            if (name == "RHK.Persistence") return common.Concat(new[] { "RHK.Campaign.Contracts" }).ToArray();
             return common;
         }
 

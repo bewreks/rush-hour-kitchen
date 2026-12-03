@@ -1,0 +1,236 @@
+[
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_OUT frame=8331 target=Button/home#128726064 related=VisualElement/world-area#-279449480 focus=Button/home#128726064 world=VisualElement/world-area#-279449480 modal=False capture=True keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:02.432Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_IN frame=8331 target=VisualElement/world-area#-279449480 related=Button/home#128726064 focus=Button/home#128726064 world=VisualElement/world-area#-279449480 modal=False capture=True keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:02.432Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_OUT frame=8377 target=VisualElement/world-area#-279449480 related=null focus=VisualElement/world-area#-279449480 world=VisualElement/world-area#-279449480 modal=False capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:02.628Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_INPUT_KEY frame=8378 key=Up capture=False modal=False pending=False dragging=False page=Kitchen station=fridge anchor=0,4 rotation=1\n",
+    "timestamp": "2026-12-03T00:40:02.632Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_IN frame=8378 target=Button/loading-cancel#-459239424 related=null focus=null world=VisualElement/world-area#-279449480 modal=True capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:02.633Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_OUT frame=8378 target=Button/loading-cancel#-459239424 related=null focus=Button/loading-cancel#-459239424 world=VisualElement/world-area#-279449480 modal=False capture=True keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:02.651Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_KEY frame=8378 key=UpArrow target=PanelRootElement/GamePanelSettings(Clone)#-1958979424 focus=null world=VisualElement/world-area#-279449480 modal=False capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:02.653Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_WORLD_GUARD frame=8378 direction=Up target=PanelRootElement/GamePanelSettings(Clone)#-1958979424 focus=null world=VisualElement/world-area#-279449480 modal=False capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:02.654Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_IN frame=8378 target=VisualElement/world-area#-279449480 related=null focus=null world=VisualElement/world-area#-279449480 modal=False capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:02.654Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_INPUT_KEY frame=9523 key=R capture=False modal=False pending=False dragging=False page=Kitchen station=fridge anchor=0,5 rotation=1\n",
+    "timestamp": "2026-12-03T00:40:07.424Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_OUT frame=9523 target=VisualElement/world-area#-279449480 related=Button/loading-cancel#-459239424 focus=VisualElement/world-area#-279449480 world=VisualElement/world-area#-279449480 modal=True capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:07.425Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_IN frame=9523 target=Button/loading-cancel#-459239424 related=VisualElement/world-area#-279449480 focus=VisualElement/world-area#-279449480 world=VisualElement/world-area#-279449480 modal=True capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:07.426Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_OUT frame=9523 target=Button/loading-cancel#-459239424 related=VisualElement/world-area#-279449480 focus=Button/loading-cancel#-459239424 world=VisualElement/world-area#-279449480 modal=False capture=True keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:07.432Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_IN frame=9523 target=VisualElement/world-area#-279449480 related=Button/loading-cancel#-459239424 focus=Button/loading-cancel#-459239424 world=VisualElement/world-area#-279449480 modal=False capture=True keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:07.433Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_KEY frame=9523 key=R target=VisualElement/world-area#-279449480 focus=VisualElement/world-area#-279449480 world=VisualElement/world-area#-279449480 modal=False capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:07.441Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_UI_KEY frame=9523 key=R target=VisualElement/world-area#-279449480 focus=VisualElement/world-area#-279449480 world=VisualElement/world-area#-279449480 modal=False capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:07.441Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_INPUT_KEY frame=9634 key=Down capture=False modal=False pending=False dragging=False page=Kitchen station=fridge anchor=0,5 rotation=0\n",
+    "timestamp": "2026-12-03T00:40:07.899Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_OUT frame=9634 target=VisualElement/world-area#-279449480 related=Button/loading-cancel#-459239424 focus=VisualElement/world-area#-279449480 world=VisualElement/world-area#-279449480 modal=True capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:07.900Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_IN frame=9634 target=Button/loading-cancel#-459239424 related=VisualElement/world-area#-279449480 focus=VisualElement/world-area#-279449480 world=VisualElement/world-area#-279449480 modal=True capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:07.900Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_OUT frame=9634 target=Button/loading-cancel#-459239424 related=VisualElement/world-area#-279449480 focus=Button/loading-cancel#-459239424 world=VisualElement/world-area#-279449480 modal=False capture=True keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:07.906Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_IN frame=9634 target=VisualElement/world-area#-279449480 related=Button/loading-cancel#-459239424 focus=Button/loading-cancel#-459239424 world=VisualElement/world-area#-279449480 modal=False capture=True keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:07.907Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_KEY frame=9634 key=DownArrow target=VisualElement/world-area#-279449480 focus=VisualElement/world-area#-279449480 world=VisualElement/world-area#-279449480 modal=False capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:07.915Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_UI_KEY frame=9634 key=DownArrow target=VisualElement/world-area#-279449480 focus=VisualElement/world-area#-279449480 world=VisualElement/world-area#-279449480 modal=False capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:07.916Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_WORLD_GUARD frame=9634 direction=Down target=VisualElement/world-area#-279449480 focus=VisualElement/world-area#-279449480 world=VisualElement/world-area#-279449480 modal=False capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:07.916Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_INPUT_KEY frame=9746 key=Up capture=False modal=False pending=False dragging=False page=Kitchen station=fridge anchor=0,4 rotation=0\n",
+    "timestamp": "2026-12-03T00:40:08.378Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_OUT frame=9746 target=VisualElement/world-area#-279449480 related=Button/loading-cancel#-459239424 focus=VisualElement/world-area#-279449480 world=VisualElement/world-area#-279449480 modal=True capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:08.379Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_IN frame=9746 target=Button/loading-cancel#-459239424 related=VisualElement/world-area#-279449480 focus=VisualElement/world-area#-279449480 world=VisualElement/world-area#-279449480 modal=True capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:08.380Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_OUT frame=9746 target=Button/loading-cancel#-459239424 related=VisualElement/world-area#-279449480 focus=Button/loading-cancel#-459239424 world=VisualElement/world-area#-279449480 modal=False capture=True keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:08.386Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_IN frame=9746 target=VisualElement/world-area#-279449480 related=Button/loading-cancel#-459239424 focus=Button/loading-cancel#-459239424 world=VisualElement/world-area#-279449480 modal=False capture=True keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:08.387Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_KEY frame=9746 key=UpArrow target=VisualElement/world-area#-279449480 focus=VisualElement/world-area#-279449480 world=VisualElement/world-area#-279449480 modal=False capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:08.394Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_UI_KEY frame=9746 key=UpArrow target=VisualElement/world-area#-279449480 focus=VisualElement/world-area#-279449480 world=VisualElement/world-area#-279449480 modal=False capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:08.395Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_WORLD_GUARD frame=9746 direction=Up target=VisualElement/world-area#-279449480 focus=VisualElement/world-area#-279449480 world=VisualElement/world-area#-279449480 modal=False capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:08.395Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_INPUT_KEY frame=11044 key=R capture=False modal=False pending=False dragging=False page=Kitchen station=fridge anchor=0,5 rotation=0\n",
+    "timestamp": "2026-12-03T00:40:13.800Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_OUT frame=11044 target=VisualElement/world-area#-279449480 related=Button/loading-cancel#-459239424 focus=VisualElement/world-area#-279449480 world=VisualElement/world-area#-279449480 modal=True capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:13.801Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_IN frame=11044 target=Button/loading-cancel#-459239424 related=VisualElement/world-area#-279449480 focus=VisualElement/world-area#-279449480 world=VisualElement/world-area#-279449480 modal=True capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:13.802Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_OUT frame=11044 target=Button/loading-cancel#-459239424 related=VisualElement/world-area#-279449480 focus=Button/loading-cancel#-459239424 world=VisualElement/world-area#-279449480 modal=False capture=True keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:13.810Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_FOCUS_IN frame=11044 target=VisualElement/world-area#-279449480 related=Button/loading-cancel#-459239424 focus=Button/loading-cancel#-459239424 world=VisualElement/world-area#-279449480 modal=False capture=True keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:13.811Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_PANEL_KEY frame=11044 key=R target=VisualElement/world-area#-279449480 focus=VisualElement/world-area#-279449480 world=VisualElement/world-area#-279449480 modal=False capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:13.819Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_UI_KEY frame=11044 key=R target=VisualElement/world-area#-279449480 focus=VisualElement/world-area#-279449480 world=VisualElement/world-area#-279449480 modal=False capture=False keyboardFrame=-1 page=Kitchen\n",
+    "timestamp": "2026-12-03T00:40:13.820Z",
+    "url": "http://127.0.0.1:4188/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+  }
+]

@@ -1,0 +1,277 @@
+﻿using System;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using RHK.Application.Contracts;
+using RHK.Campaign;
+using RHK.Campaign.Contracts;
+using RHK.Core;
+using RHK.Economy.Contracts;
+
+namespace RHK.Application
+{
+    public sealed class CampaignController : ICampaignActions,IDisposable
+    {
+        private readonly ISaveRepository repository;
+        private readonly ICampaignSaveCodec codec;
+        private readonly CancellationTokenSource lifetime=new CancellationTokenSource();
+        private readonly object cancellationGate=new object();
+        private CancellationTokenSource operationCancellation;
+        private long operationGeneration;
+        private GameAction failedAction;
+        private CampaignSave state,backup;
+        private CampaignSession current;
+        private string validatedPrimary;
+        private bool disposed,busy,volatileMode,loaded,hasCampaign;
+        private CampaignSaveStatus status=CampaignSaveStatus.NotLoaded;
+        private string message;
+        private ICampaignTransitionHost host;
+        private Task<CommandResult> pending=Task.FromResult(new CommandResult(FailureCode.None));
+        public IPlayableSession CurrentSession=>current;
+        public Exception LastOperationError {get;private set;}
+        public event Action Changed;
+        public CampaignController(ISaveRepository repository,ICampaignSaveCodec codec)
+        {
+            this.repository=repository??throw new ArgumentNullException(nameof(repository));this.codec=codec??throw new ArgumentNullException(nameof(codec));
+            state=CampaignRules.NewCampaign(Guid.NewGuid().ToString("N"));current=new CampaignSession(this,state,GamePage.MainMenu);
+        }
+        public void SetTransitionHost(ICampaignTransitionHost host){if(disposed)throw new ObjectDisposedException(nameof(CampaignController));this.host=host;}
+        public CampaignSave Export()
+        {
+            var copy=CampaignSaveCopy.Clone(state);
+            if(current!=null&&!current.IsDisposed){copy.Plan=current.ActiveCore.ExportPlan();copy.TutorialCompleted=current.Context.TutorialCompleted;if(copy.ResultPending&&copy.CurrentResult.GoalReached&&copy.ShiftNumber<6)copy.NextPlan=current.NextPlan;if(copy.Phase!=0)copy.Plan.CartPaid=false;}
+            return copy;
+        }
+        public Task<CommandResult> InitializeAsync(CancellationToken token)=>ExecuteAsync(new GameAction(GameActionKind.InitializeCampaign),token);
+        public async Task<CommandResult> WaitForPendingAsync(CancellationToken token)
+        {
+            token.ThrowIfCancellationRequested();var task=pending;CancellationTokenSource operation;long generation;
+            lock(cancellationGate){operation=operationCancellation;generation=operationGeneration;}
+            using(token.Register(()=>{lock(cancellationGate)if(!disposed&&generation==operationGeneration&&ReferenceEquals(operationCancellation,operation))operation?.Cancel();}))return await task;
+        }
+        private void BeginOperation(CancellationTokenSource operation)
+        {lock(cancellationGate){operationCancellation=operation;operationGeneration++;}busy=true;Notify();}
+        private void EndOperation(CancellationTokenSource operation)
+        {lock(cancellationGate)if(ReferenceEquals(operationCancellation,operation))operationCancellation=null;busy=false;if(!disposed)Notify();}
+        public Task<CommandResult> ExecuteAsync(GameAction action,CancellationToken token)
+        {
+            if(disposed)return Task.FromResult(new CommandResult(FailureCode.Disposed));
+            if(action==null)return Task.FromResult(new CommandResult(FailureCode.InvalidData));
+            if(busy)return Task.FromResult(new CommandResult(FailureCode.InvalidPhase,"Another campaign operation is pending."));
+            var retrying=action.Kind==GameActionKind.RetrySave;if(retrying&&failedAction!=null)action=failedAction;
+            var completion=new TaskCompletionSource<CommandResult>();pending=completion.Task;_ = CompleteActionAsync(action,token,completion,retrying);return pending;
+        }
+        private async Task CompleteActionAsync(GameAction action,CancellationToken token,TaskCompletionSource<CommandResult> completion,bool retrying)
+        {
+            CommandResult result;
+            try{result=await RunAndPublishAsync(action,token,retrying);}
+            catch(Exception exception)
+            {
+                LastOperationError=exception;result=new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidData,exception.Message);
+                // Authoring/prepare errors do not imply a failed storage acknowledgement.
+                // Preserve the existing save mode so repairing the asset permits retry.
+                if(!disposed){current.LastError="Не удалось завершить действие. Проверьте данные и повторите.";Notify();}
+            }
+            completion.TrySetResult(result);
+        }
+        private async Task<CommandResult> RunAndPublishAsync(GameAction action,CancellationToken token,bool retrying)
+        {
+            var result=await RunAsync(action,token,retrying);
+            if(!disposed){if(!result.Succeeded&&status==CampaignSaveStatus.WriteBlocked)failedAction=action;else if(result.Succeeded)failedAction=null;current.LastError=result.Succeeded?null:FailureMessage(result);Notify();}
+            return result;
+        }
+        private static string FailureMessage(CommandResult result)
+        {
+            switch(result.Failure){case FailureCode.InsufficientMoney:return "Недостаточно денег: сохраните минимум на продукты.";case FailureCode.InvalidPlacement:return "Это место занято или перекрывает рабочий подход.";case FailureCode.InvalidMenu:return "Выберите ровно три доступных блюда.";case FailureCode.InvalidCrew:return "Выберите двух разных поваров.";case FailureCode.InsufficientStock:return "Не хватает продуктов минимум на одну порцию каждого блюда.";case FailureCode.Unreachable:return "Нет полного пути. Измените план следующей смены.";default:return result.Detail!=null&&result.Detail.Any(c=>c>='А'&&c<='я')?result.Detail:"Действие сейчас недоступно. Проверьте план и повторите.";}
+        }
+        private async Task<CommandResult> RunAsync(GameAction action,CancellationToken token,bool retrying)
+        {
+            using(var linked=CancellationTokenSource.CreateLinkedTokenSource(token,lifetime.Token))
+            try
+            {
+                BeginOperation(linked);var ct=linked.Token;ct.ThrowIfCancellationRequested();
+                if(action.Kind==GameActionKind.InitializeCampaign)return await LoadAsync(ct);
+                if(!loaded)return new CommandResult(FailureCode.InvalidPhase);
+                if(action.Kind==GameActionKind.AcceptNoSave)
+                {
+                    volatileMode=true;status=CampaignSaveStatus.Volatile;message="Без сохранения: перезагрузка страницы потеряет прогресс этого сеанса.";
+                    if(current.ActiveCore.Snapshot.Shift.Phase==ShiftPhase.Closed&&!state.ResultPending)
+                    {var closed=CampaignRules.RecordResult(Export(),current.ActiveCore.Snapshot.Shift,current.ActiveCore.CurrentReport);if(!closed.Succeeded)return closed.Result;state=closed.Candidate;current.UpdateContext(state);}
+                    if(current.OwnedPage==GamePage.Recovery&&backup==null)current.ShowOwned(GamePage.MainMenu);return Ok();
+                }
+                if(action.Kind==GameActionKind.RestoreBackup)
+                {
+                    if(backup==null)return new CommandResult(FailureCode.InvalidPhase);
+                    return await ReplaceAsync(CampaignSaveCopy.Clone(backup),GamePage.MainMenu,ct,true);
+                }
+                if(action.Kind==GameActionKind.NewCampaign)return await ReplaceAsync(CampaignRules.NewCampaign(Guid.NewGuid().ToString("N")),GamePage.Menu,ct);
+                if(status==CampaignSaveStatus.RecoveryOffered||status==CampaignSaveStatus.InvalidData||status==CampaignSaveStatus.WriteBlocked&&!retrying)return new CommandResult(FailureCode.InvalidPhase,"Нужно восстановить данные или подтвердить режим без сохранения.");
+                if(action.Kind==GameActionKind.RetrySave)
+                {
+                    var candidateSave=Export();
+                    if(current.ActiveCore.Snapshot.Shift.Phase==ShiftPhase.Closed&&!state.ResultPending)
+                    {var closed=CampaignRules.RecordResult(candidateSave,current.ActiveCore.Snapshot.Shift,current.ActiveCore.CurrentReport);if(!closed.Succeeded)return closed.Result;candidateSave=closed.Candidate;}
+                    else candidateSave.Revision=checked(state.Revision+1);
+                    if(!await PersistAsync(candidateSave,ct))return new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidData,message);
+                    if(disposed)return new CommandResult(FailureCode.Disposed);state=CampaignSaveCopy.Clone(candidateSave);current.UpdateContext(state);return Ok();
+                }
+                if(action.Kind==GameActionKind.RetryCampaign)
+                {
+                    if(!hasCampaign||current.Core.Snapshot.Shift.Phase==ShiftPhase.Running)return new CommandResult(FailureCode.InvalidPhase);
+                    var next=CampaignProgression.Retry(Export());if(!CampaignSaveValidator.TryValidate(next,out var retryReason))return new CommandResult(FailureCode.InvalidData,retryReason);return await ReplaceAsync(next,GamePage.Menu,ct);
+                }
+                if(action.Kind==GameActionKind.ConfirmAdvance)
+                {
+                    var decision=CampaignRules.ConfirmAdvance(Export(),current.NextPlan,current.SelectedUpgrade);
+                    if(!decision.Succeeded)return decision.Result;
+                    return await ReplaceAsync(decision.Candidate,GamePage.Menu,ct);
+                }
+                if(action.Kind==GameActionKind.DismissTutorial||action.Kind==GameActionKind.SkipTutorial)
+                {
+                    var candidateSave=Export();if(action.Kind==GameActionKind.SkipTutorial)candidateSave.TutorialCompleted=5;candidateSave.Revision=checked(state.Revision+1);
+                    if(!await PersistAsync(candidateSave,ct))return new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidData,message);
+                    if(disposed)return new CommandResult(FailureCode.Disposed);state=CampaignSaveCopy.Clone(candidateSave);current.UpdateContext(state);return current.ExecuteDirect(action);
+                }
+                if(current.IsEditingNextPlan&&NeedsPersistentPreparation(action.Kind))
+                {
+                    if(action.Kind==GameActionKind.BuyCart||action.Kind==GameActionKind.Start)return new CommandResult(FailureCode.InvalidPhase);
+                    var editor=current.CreateEditorCandidate();try
+                    {
+                        var result=editor.Execute(action);if(!result.Succeeded)return result;
+                        var candidateSave=Export();candidateSave.NextPlan=editor.ExportPlan();candidateSave.NextPlan.CartPaid=false;candidateSave.Revision=checked(state.Revision+1);
+                        if(!await PersistAsync(candidateSave,ct))return new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidData,message);
+                        if(disposed)return new CommandResult(FailureCode.Disposed);
+                        state=CampaignSaveCopy.Clone(candidateSave);current.ReplaceEditor(editor,state);editor=null;return Ok();
+                    }
+                    finally{editor?.Dispose();}
+                }
+                if(current.Core.Snapshot.Shift.Phase==ShiftPhase.Preparation&&current.OwnedPage==null&&NeedsPersistentPreparation(action.Kind))
+                {
+                    var candidateSave=Export();var candidate=new PlayableSession(candidateSave,current.Core.Snapshot.Page);candidate.CopyPresentationSelection(current.Core.Snapshot);
+                    try
+                    {
+                        var result=candidate.Execute(action);if(!result.Succeeded)return result;
+                        candidateSave.TutorialCompleted=current.NextTutorial(action,candidate.Snapshot);candidateSave.Plan=candidate.ExportPlan();candidateSave.Phase=(int)candidate.Snapshot.Shift.Phase;candidateSave.Plan.CartPaid=candidateSave.Phase==0&&candidateSave.Plan.CartPaid;
+                        candidateSave.Revision=checked(state.Revision+1);
+                        if(!await PersistAsync(candidateSave,ct))return new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidData,message);
+                        if(disposed)return new CommandResult(FailureCode.Disposed);
+                        state=CampaignSaveCopy.Clone(candidateSave);hasCampaign=true;current.ReplaceCore(candidate,state,action);candidate=null;
+                        return Ok();
+                    }
+                    finally{candidate?.Dispose();}
+                }
+                return current.ExecuteDirect(action);
+            }
+            catch(OperationCanceledException) when(linked.IsCancellationRequested){return new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidPhase,"Операция отменена.");}
+            finally{EndOperation(linked);}
+        }
+        private async Task<CommandResult> LoadAsync(CancellationToken ct)
+        {
+            if(loaded&&(status==CampaignSaveStatus.Ready||status==CampaignSaveStatus.Volatile))return Ok();
+            var read=await repository.ReadAsync(ct);if(disposed)return new CommandResult(FailureCode.Disposed);ct.ThrowIfCancellationRequested();loaded=true;
+            if(!read.Succeeded){status=CampaignSaveStatus.WriteBlocked;message="Хранилище недоступно. Разрешите игру без сохранения или повторите загрузку.";current.ShowOwned(GamePage.Recovery);return new CommandResult(FailureCode.InvalidData,read.Error);}
+            if(string.IsNullOrEmpty(read.Primary)&&string.IsNullOrEmpty(read.Backup)){status=CampaignSaveStatus.Ready;return Ok();}
+            if(TryRead(read.Primary,out var primary))
+            {
+                validatedPrimary=read.Primary;primary.Plan.CartPaid=false;primary.Phase=primary.ResultPending?2:0;
+                Adopt(primary,GamePage.MainMenu);status=CampaignSaveStatus.Ready;return Ok();
+            }
+            if(TryRead(read.Backup,out var validBackup)){backup=validBackup;status=CampaignSaveStatus.RecoveryOffered;message="Основное сохранение повреждено. Доступна проверенная резервная копия.";}
+            else {status=CampaignSaveStatus.InvalidData;message="Сохранение и резервная копия не прошли проверку. Исходные данные не изменены.";}
+            current.ShowOwned(GamePage.Recovery);return new CommandResult(FailureCode.InvalidData,message);
+        }
+        private bool TryRead(string wire,out CampaignSave save)
+        {
+            save=null;if(string.IsNullOrEmpty(wire)||!codec.TryDecode(wire,out var decoded))return false;
+            return CampaignSaveValidator.TryMigrate(decoded,out save,out _);
+        }
+        private async Task<bool> PersistAsync(CampaignSave candidate,CancellationToken ct,bool restoring=false)
+        {
+            if(!CampaignSaveValidator.TryValidate(candidate,out var reason))throw new InvalidOperationException(reason);
+            if(volatileMode)return true;
+            string wire=codec.Encode(CampaignSaveCopy.Clone(candidate));
+            var write=await repository.WriteAsync(wire,restoring?null:validatedPrimary,ct);
+            if(disposed)return false;
+            if(!write.Succeeded){status=CampaignSaveStatus.WriteBlocked;message="Не удалось сохранить. Продолжение возможно только после согласия на режим без сохранения.";return false;}
+            validatedPrimary=wire;status=CampaignSaveStatus.Ready;message=null;return true;
+        }
+        private async Task<CommandResult> ReplaceAsync(CampaignSave candidate,GamePage page,CancellationToken ct,bool restoring=false)
+        {
+            candidate.Plan.CartPaid=false;if(candidate.Phase==1)candidate.Phase=0;
+            var next=new CampaignSession(this,candidate,page);IPreparedCampaignTransition transition=null;
+            try
+            {
+                transition=host?.Prepare(next);
+                if(!await PersistAsync(candidate,ct,restoring))return new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidData,message);
+                if(disposed)return new CommandResult(FailureCode.Disposed);
+                var old=current;state=CampaignSaveCopy.Clone(candidate);current=next;hasCampaign=true;backup=null;
+                if(transition!=null)transition.Commit();else old?.Dispose();
+                Notify();return Ok();
+            }
+            finally{transition?.Dispose();if(current!=next)next.Dispose();}
+        }
+        private void Adopt(CampaignSave candidate,GamePage page)
+        {
+            var next=new CampaignSession(this,candidate,page);using(var transition=host?.Prepare(next))
+            {var old=current;state=CampaignSaveCopy.Clone(candidate);current=next;hasCampaign=true;if(transition!=null)transition.Commit();else old?.Dispose();}
+        }
+        internal void ObserveTutorial(CampaignSession source)
+        {
+            if(disposed||busy||source!=current)return;
+            var completion=new TaskCompletionSource<CommandResult>();pending=completion.Task;_ = SaveTutorialAsync(completion);
+        }
+        private async Task SaveTutorialAsync(TaskCompletionSource<CommandResult> completion)
+        {
+            using var operation=CancellationTokenSource.CreateLinkedTokenSource(lifetime.Token);BeginOperation(operation);CommandResult result;
+            try
+            {
+                var candidate=Export();candidate.Revision=checked(state.Revision+1);
+                if(await PersistAsync(candidate,operation.Token)){state=candidate;current.UpdateContext(state);result=Ok();}
+                else result=new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidData,message);
+            }
+            catch(OperationCanceledException) when(operation.IsCancellationRequested){result=new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidPhase);if(!disposed){status=CampaignSaveStatus.WriteBlocked;message="Сохранение отменено. Повторите запись или разрешите игру без сохранения.";}}
+            catch(Exception exception){LastOperationError=exception;result=new CommandResult(FailureCode.InvalidData,exception.Message);if(!disposed){status=CampaignSaveStatus.WriteBlocked;message="Не удалось сохранить обучение. Повторите сохранение или разрешите игру без сохранения.";}}
+            finally{EndOperation(operation);}
+            completion.TrySetResult(result);
+        }
+        internal void ObserveClosed(CampaignSession source)
+        {
+            if(disposed||busy||source!=current||state.ResultPending)return;
+            var completion=new TaskCompletionSource<CommandResult>();pending=completion.Task;_ = CompleteClosedAsync(completion);
+        }
+        private async Task CompleteClosedAsync(TaskCompletionSource<CommandResult> completion)
+        {
+            CommandResult result;
+            try{result=await SaveClosedAsync();}
+            catch(Exception exception){LastOperationError=exception;result=new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidData,exception.Message);if(!disposed){status=CampaignSaveStatus.WriteBlocked;message="Результат не удалось сохранить. Выберите повтор или режим без сохранения.";Notify();}}
+            completion.TrySetResult(result);
+        }
+        private async Task<CommandResult> SaveClosedAsync()
+        {
+            using var operation=CancellationTokenSource.CreateLinkedTokenSource(lifetime.Token);BeginOperation(operation);
+            try
+            {
+                var decision=CampaignRules.RecordResult(Export(),current.ActiveCore.Snapshot.Shift,current.ActiveCore.CurrentReport);
+                if(!decision.Succeeded)return decision.Result;
+                if(!await PersistAsync(decision.Candidate,operation.Token))return new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidData,message);
+                if(disposed)return new CommandResult(FailureCode.Disposed);
+                state=decision.Candidate;current.UpdateContext(state);return Ok();
+            }
+            catch(OperationCanceledException) when(operation.IsCancellationRequested){if(!disposed){status=CampaignSaveStatus.WriteBlocked;message="Сохранение результата отменено. Повторите запись или разрешите игру без сохранения.";}return new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidPhase);}
+            finally{EndOperation(operation);}
+        }
+        internal CampaignSnapshot View(CampaignSession owner)
+        {
+            var context=owner.Context;var quote=owner.QuoteUpgrade();var result=context.CurrentResult;int displayShift=owner.IsEditingNextPlan?context.ShiftNumber+1:context.ShiftNumber;
+            return new CampaignSnapshot(displayShift,CampaignScenarios.Title(displayShift),CampaignScenarios.Condition(displayShift),ShiftDefinition.Baseline[displayShift-1].DemandCount,ShiftDefinition.Baseline[displayShift-1].Goal,
+                context.CampaignComplete,CampaignProgression.CanReplay(context),CampaignProgression.CanAdvance(context)&&quote?.Allowed==true,owner.SelectedUpgrade,(UpgradeFlags)context.Checkpoint.Upgrades,quote,
+                busy?CampaignSaveStatus.Busy:status,message,(TutorialStep)Math.Min(5,context.TutorialCompleted),owner.TutorialVisible,context.CompletedResults.Select(r=>new CampaignResultView(r)),result==null?null:new CampaignResultView(result),owner.IsEditingNextPlan,backup!=null,context.PreviousAttempts.Length==0?null:new CampaignResultView(context.PreviousAttempts[0]),volatileMode);
+        }
+        internal bool HasCampaign=>hasCampaign;
+        internal bool NeedsAsync(GameActionKind kind)=>NeedsPersistentPreparation(kind)||kind==GameActionKind.InitializeCampaign||kind==GameActionKind.NewCampaign||kind==GameActionKind.RetryCampaign||kind==GameActionKind.ConfirmAdvance||kind==GameActionKind.RestoreBackup||kind==GameActionKind.AcceptNoSave||kind==GameActionKind.DismissTutorial||kind==GameActionKind.SkipTutorial||kind==GameActionKind.RetrySave;
+        private static bool NeedsPersistentPreparation(GameActionKind kind)=>kind==GameActionKind.BuyCart||kind==GameActionKind.ToggleRecipe||kind==GameActionKind.ToggleChef||kind==GameActionKind.SetCartQuantity||kind==GameActionKind.ForecastCart||kind==GameActionKind.Start||kind==GameActionKind.PlaceStation||kind==GameActionKind.RotateStation||kind==GameActionKind.ResetLayout;
+        private static CommandResult Ok()=>new CommandResult(FailureCode.None);
+        private void Notify(){if(disposed)return;current?.Refresh();Changed?.Invoke();}
+        public void Dispose(){if(disposed)return;disposed=true;lifetime.Cancel();current?.Dispose();Changed=null;lifetime.Dispose();}
+    }
+}

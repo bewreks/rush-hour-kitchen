@@ -1,0 +1,68 @@
+[
+  {
+    "shift": 1,
+    "delivered": 10,
+    "lost": 0,
+    "missed": 0,
+    "money": 279,
+    "goal": 6,
+    "stars": 3,
+    "revenue": 176,
+    "purchase": 67
+  },
+  {
+    "shift": 2,
+    "delivered": 9,
+    "lost": 5,
+    "missed": 0,
+    "money": 220,
+    "goal": 9,
+    "stars": 1,
+    "revenue": 174,
+    "purchase": 113
+  },
+  {
+    "shift": 3,
+    "delivered": 15,
+    "lost": 1,
+    "missed": 0,
+    "money": 243,
+    "goal": 10,
+    "stars": 2,
+    "revenue": 260,
+    "purchase": 110
+  },
+  {
+    "shift": 4,
+    "delivered": 15,
+    "lost": 2,
+    "missed": 0,
+    "money": 296,
+    "goal": 11,
+    "stars": 2,
+    "revenue": 272,
+    "purchase": 105
+  },
+  {
+    "shift": 5,
+    "delivered": 18,
+    "lost": 0,
+    "missed": 0,
+    "money": 340,
+    "goal": 12,
+    "stars": 3,
+    "revenue": 306,
+    "purchase": 132
+  },
+  {
+    "shift": 6,
+    "delivered": 20,
+    "lost": 0,
+    "missed": 0,
+    "money": 481,
+    "goal": 14,
+    "stars": 3,
+    "revenue": 314,
+    "purchase": 123
+  }
+]

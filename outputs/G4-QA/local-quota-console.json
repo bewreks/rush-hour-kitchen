@@ -1,0 +1,44 @@
+[
+  {
+    "level": "log",
+    "message": "RHK_QA_STORAGE_FAILURE_ARMED: isolated local acceptance build, not the public game\n",
+    "timestamp": "2026-12-03T00:08:45.955Z",
+    "url": "http://127.0.0.1:4189/Build/442780ac0660b832e70c82e614f37a8c.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_QA_STORAGE_FAILURE_OBSERVED QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'rhk.campaign.v1.primary' exceeded the quota.\n",
+    "timestamp": "2026-12-03T00:08:53.909Z",
+    "url": "http://127.0.0.1:4189/Build/442780ac0660b832e70c82e614f37a8c.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_QA_STORAGE_FAILURE_OBSERVED QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'rhk.campaign.v1.primary' exceeded the quota.\n",
+    "timestamp": "2026-12-03T00:09:13.741Z",
+    "url": "http://127.0.0.1:4189/Build/442780ac0660b832e70c82e614f37a8c.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_QA_STORAGE_FAILURE_ARMED: isolated local acceptance build, not the public game\n",
+    "timestamp": "2026-12-03T00:10:29.126Z",
+    "url": "http://127.0.0.1:4189/Build/442780ac0660b832e70c82e614f37a8c.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_QA_STORAGE_FAILURE_ARMED: isolated local acceptance build, not the public game\n",
+    "timestamp": "2026-12-03T00:13:25.287Z",
+    "url": "http://127.0.0.1:4189/Build/c25f0f9fc6e45146efacd9c1bd4657a6.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_QA_STORAGE_FAILURE_OBSERVED QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'rhk.campaign.v1.primary' exceeded the quota.\n",
+    "timestamp": "2026-12-03T00:13:40.657Z",
+    "url": "http://127.0.0.1:4189/Build/c25f0f9fc6e45146efacd9c1bd4657a6.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "RHK_QA_STORAGE_FAILURE_OBSERVED QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'rhk.campaign.v1.primary' exceeded the quota.\n",
+    "timestamp": "2026-12-03T00:13:55.898Z",
+    "url": "http://127.0.0.1:4189/Build/c25f0f9fc6e45146efacd9c1bd4657a6.framework.js"
+  }
+]

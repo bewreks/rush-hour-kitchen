@@ -12,7 +12,8 @@
     "RHK.Orders.Contracts",
     "RHK.Economy",
     "RHK.Economy.Contracts",
-    "RHK.Campaign.Contracts"
+    "RHK.Campaign.Contracts",
+    "RHK.Campaign"
   ],
   "autoReferenced": true,
   "noEngineReferences": true

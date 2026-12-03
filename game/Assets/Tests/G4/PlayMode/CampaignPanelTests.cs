@@ -1,0 +1,418 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using NUnit.Framework;
+using RHK.Application;
+using RHK.Application.Contracts;
+using RHK.Campaign.Contracts;
+using RHK.Core;
+using RHK.Economy.Contracts;
+using RHK.Kitchen.Contracts;
+using RHK.Orders.Contracts;
+using RHK.Staff.Contracts;
+using RHK.UI;
+using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+
+namespace RHK.Tests.G4
+{
+    public sealed class CampaignPanelTests
+    {
+        private GameObject uiObject; private PanelSettings settings; private UIDocument document; private GamePanel panel;
+        private Source source; private Flow flow;
+        private RenderTexture headerTarget;
+        private VisualElement Root=>document.rootVisualElement;
+        [UnitySetUp] public IEnumerator Setup()
+        {
+            var authored=Resources.Load<PanelSettings>("GamePanelSettings");Assert.That(authored,Is.Not.Null);
+            settings=UnityEngine.Object.Instantiate(authored);
+            uiObject=new GameObject("QA campaign UI");uiObject.SetActive(false);document=uiObject.AddComponent<UIDocument>();document.panelSettings=settings;
+            document.visualTreeAsset=Resources.Load<VisualTreeAsset>("GameRoot");Assert.That(document.visualTreeAsset,Is.Not.Null);
+            uiObject.SetActive(true);
+            Root.style.width=Length.Percent(100);Root.style.height=Length.Percent(100);Root.style.flexGrow=1;
+            yield return null;source=new Source();flow=new Flow();
+        }
+        [UnityTearDown] public IEnumerator Cleanup()
+        {
+            panel?.Dispose();flow.Pending.TrySetResult(new CommandResult(FailureCode.None));
+            if(settings!=null)settings.targetTexture=null;
+            if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}
+            if(uiObject!=null)UnityEngine.Object.Destroy(uiObject);if(settings!=null)UnityEngine.Object.Destroy(settings);yield return null;
+        }
+        private void Create()=>panel=new GamePanel(Root,source,new Audio(),()=>Assert.Fail("G4 must use its campaign command port."),()=>Assert.Fail("G4 retry must use its campaign port."),campaignActions:flow);
+        [UnityTest] public IEnumerator G4_UI_001_UpgradeSelectionIsNotPaymentAndOwnedOrUnaffordableChoicesCannotConfirm()
+        {
+            source.Publish(Data(GamePage.Upgrades,selected:UpgradeFlags.SharpKnife,owned:UpgradeFlags.PowerfulBurner));Create();yield return null;
+            Assert.That(Root.Q<Label>("campaign-summary").text,Does.Contain("одного"));
+            Assert.That(Root.Q<Label>("campaign-detail").text,Does.Contain("14"));
+            int commands=source.Actions.Count;Submit(Root.Q<RadioButton>("upgrade-2"));Assert.That(source.Actions.Count,Is.EqualTo(commands));
+            Submit(Root.Q<RadioButton>("upgrade-8"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.SelectUpgrade));Assert.That(source.Actions.Last().Value,Is.EqualTo(8));
+            Assert.That(flow.Actions,Is.Empty);Assert.That(source.Snapshot.Shift.Money,Is.EqualTo(74));
+            source.Publish(Data(GamePage.Upgrades,selected:UpgradeFlags.Training,allowed:false,owned:UpgradeFlags.PowerfulBurner));yield return null;
+            Submit(Root.Q<Button>("confirm-advance"));Assert.That(flow.Actions,Is.Empty);
+            source.Publish(Data(GamePage.Upgrades,selected:UpgradeFlags.Assembly,owned:UpgradeFlags.PowerfulBurner));yield return null;
+            var before=source.Snapshot;Submit(Root.Q<Button>("confirm-advance"));yield return null;
+            Assert.That(flow.Actions.Single().Kind,Is.EqualTo(GameActionKind.ConfirmAdvance));Assert.That(source.Snapshot,Is.SameAs(before));
+        }
+        [UnityTest] public IEnumerator G4_UI_002_NoSaveRequiresASeparateConfirmAndValidatedBackupRemainsAnExplicitAction()
+        {
+            source.Publish(Data(GamePage.Recovery,status:CampaignSaveStatus.RecoveryOffered,hasBackup:true));Create();yield return null;
+            Assert.That(Root.Q<Button>("restore-backup"),Is.Not.Null);Assert.That(flow.Actions,Is.Empty);
+            Submit(Root.Q<Button>("recovery-volatile"));yield return null;Assert.That(flow.Actions,Is.Empty);
+            Submit(Root.Q<Button>("volatile-cancel"));yield return null;Assert.That(flow.Actions,Is.Empty);
+            Submit(Root.Q<Button>("recovery-volatile"));yield return null;Submit(Root.Q<Button>("volatile-confirm"));yield return null;
+            Assert.That(flow.Actions.Count(a=>a.Kind==GameActionKind.AcceptNoSave),Is.EqualTo(1));
+            source.Publish(Data(GamePage.Campaign));yield return null;
+            source.Publish(Data(GamePage.Recovery,status:CampaignSaveStatus.Volatile,hasBackup:true));yield return null;
+            Submit(Root.Q<Button>("restore-backup"));yield return null;
+            Assert.That(flow.Actions.Count(a=>a.Kind==GameActionKind.RestoreBackup),Is.EqualTo(1));
+        }
+        [UnityTest] public IEnumerator G4_UI_003_NoSaveWarningRemainsVisibleAcrossEveryPageAndWhileASeparateSaveJobIsPending()
+        {
+            source.Publish(Data(GamePage.Menu,status:CampaignSaveStatus.Volatile));Create();
+            foreach(var page in new[]{GamePage.MainMenu,GamePage.Menu,GamePage.Shopping,GamePage.Kitchen,GamePage.Service,GamePage.Results,GamePage.Upgrades,GamePage.Campaign,GamePage.Recovery})
+            {
+                source.Publish(Data(page,status:CampaignSaveStatus.Volatile));yield return null;
+                Assert.That(Root.Q<Label>("save-status").text,Does.Contain("БЕЗ СОХРАНЕНИЯ"),page.ToString());
+            }
+            source.Publish(Data(GamePage.Kitchen,status:CampaignSaveStatus.Busy,volatileMode:true));yield return null;
+            Assert.That(panel.Loading.IsRunning,Is.True);Assert.That(Root.Q<Label>("save-status").text,Does.Contain("БЕЗ СОХРАНЕНИЯ"));
+            source.Publish(Data(GamePage.Kitchen,status:CampaignSaveStatus.Volatile));flow.Pending.SetResult(new CommandResult(FailureCode.None));yield return null;yield return null;
+            Assert.That(panel.Loading.IsVisible,Is.False);Assert.That(Root.Q<Label>("save-status").text,Does.Contain("БЕЗ СОХРАНЕНИЯ"));
+        }
+        [UnityTest] public IEnumerator G4_UI_004_TutorialDismissEscapeAndSkipHaveOneOwnedCommandAndNeverClearOtherPauseReasonsInThePresenter()
+        {
+            source.Publish(Data(GamePage.Kitchen,tutorial:TutorialStep.PlaceStation,tutorialVisible:true,pause:PauseReason.Manual|PauseReason.Focus));Create();yield return null;
+            Submit(Root.Q<Button>("tutorial-close"));yield return null;Assert.That(flow.Actions.Count(a=>a.Kind==GameActionKind.DismissTutorial),Is.EqualTo(1));
+            source.Publish(Data(GamePage.Kitchen,tutorial:TutorialStep.ChooseCrew,tutorialVisible:true,pause:PauseReason.Manual|PauseReason.Focus));yield return null;
+            using(var escape=KeyDownEvent.GetPooled(new Event{type=EventType.KeyDown,keyCode=KeyCode.Escape})){escape.target=Root;Root.SendEvent(escape);}yield return null;yield return null;
+            Assert.That(flow.Actions.Count(a=>a.Kind==GameActionKind.DismissTutorial),Is.EqualTo(2));
+            source.Publish(Data(GamePage.Kitchen,tutorial:TutorialStep.StartShift,tutorialVisible:true,pause:PauseReason.Manual|PauseReason.Focus));yield return null;
+            Submit(Root.Q<Button>("tutorial-skip"));yield return null;Assert.That(flow.Actions.Count(a=>a.Kind==GameActionKind.SkipTutorial),Is.EqualTo(1));
+            Assert.That(source.Snapshot.Shift.PauseReasons,Is.EqualTo(PauseReason.Manual|PauseReason.Focus));Assert.That(source.Actions.Any(a=>a.Kind==GameActionKind.Resume),Is.False);
+        }
+        [UnityTest] public IEnumerator G4_UI_005_RemovedRadioAndRecoveryControlsCannotSendAfterBeingReattachedToANewPage()
+        {
+            source.Publish(Data(GamePage.Upgrades));Create();var radio=Root.Q<RadioButton>("upgrade-8");
+            source.Publish(Data(GamePage.Recovery,status:CampaignSaveStatus.RecoveryOffered,hasBackup:true));yield return null;
+            radio.RemoveFromHierarchy();Root.Add(radio);radio.SetEnabled(true);Assert.That(radio.panel,Is.Not.Null);int count=source.Actions.Count;Submit(radio);Assert.That(source.Actions.Count,Is.EqualTo(count));
+            var restore=Root.Q<Button>("restore-backup");source.Publish(Data(GamePage.Campaign));yield return null;
+            restore.RemoveFromHierarchy();Root.Add(restore);restore.SetEnabled(true);Assert.That(restore.panel,Is.Not.Null);Submit(restore);yield return null;Assert.That(flow.Actions,Is.Empty);
+        }
+        [UnityTest] public IEnumerator G4_UI_006_SixCampaignCardsAndFinalResultUseTheReadModelWithoutInventingASeventhShift()
+        {
+            source.Publish(Data(GamePage.Campaign,complete:true));Create();yield return null;
+            Assert.That(Root.Query<Label>().ToList().Count(label=>label.text!=null&&label.text.StartsWith("Смена ",StringComparison.Ordinal)),Is.EqualTo(6));
+            source.Publish(Data(GamePage.Results,complete:true));yield return null;
+            Assert.That(Text(),Does.Contain("Кампания завершена"));AssertDeliveredResult(14,14);
+            Assert.That(Root.Q<Button>("open-upgrades"),Is.Null);Assert.That(Root.Q<Button>("confirm-advance"),Is.Null);
+            Assert.That(Root.Q<Button>("retry-shift"),Is.Not.Null);
+            source.Publish(Data(GamePage.MainMenu,complete:true,shiftMoney:220));yield return null;
+            Assert.That(source.Snapshot.Shift.Money,Is.EqualTo(220),"The preparation checkpoint intentionally differs from the accepted result.");
+            Assert.That(Root.Q<Label>("hud").text,Is.EqualTo("74 ◉"),"Main menu must show the accepted result wallet, not the preparation checkpoint.");
+            source.Publish(Data(GamePage.Results,complete:true,shiftMoney:220));yield return null;
+            Assert.That(Root.Q<Label>("hud").text,Is.EqualTo("74 ◉"));AssertDeliveredResult(14,14);
+        }
+        [UnityTest] public IEnumerator G4_UI_007_AResultThatFinishesSavingOnTheSamePageRebuildsItsReportAndBindingsOnce()
+        {
+            source.Publish(Data(GamePage.Results,includeResult:false));Create();yield return null;
+            Assert.That(Text(),Does.Contain("Сохраняем итог смены"));Assert.That(Root.Q<Button>("retry-shift"),Is.Null);
+            source.Publish(Data(GamePage.Results));yield return null;
+            AssertDeliveredResult(6,6);Submit(Root.Q<Button>("retry-shift"));yield return null;
+            Assert.That(flow.Actions.Count(a=>a.Kind==GameActionKind.RetryCampaign),Is.EqualTo(1));
+        }
+        [UnityTest] public IEnumerator G4_UI_008_DisposeDuringARealLoaderPreventsLatePortCompletionFromTouchingTheReplacement()
+        {
+            source.Publish(Data(GamePage.Upgrades));flow.Hold=true;Create();Submit(Root.Q<Button>("confirm-advance"));
+            Assert.That(panel.Loading.IsRunning,Is.True);Assert.That(flow.Token.CanBeCanceled,Is.True);
+            panel.Dispose();Assert.That(flow.Token.IsCancellationRequested,Is.True);flow.Pending.SetResult(new CommandResult(FailureCode.None));yield return null;yield return null;
+            Assert.That(source.Subscriptions,Is.Zero);Assert.That(flow.Actions.Count,Is.EqualTo(1));
+        }
+        [UnityTest] public IEnumerator G4_UI_009_RealHeaderLabelsStayInsideTheHeaderAndNeverOverlapAtTargetResolutionsAndUiScales()
+        {
+            source.Publish(Data(GamePage.MainMenu));Create();
+            foreach(var size in new[]{new Vector2Int(1366,768),new Vector2Int(1280,720),new Vector2Int(1920,1080)})
+            {
+                settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}
+                headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;
+                Vector2 basePanelSize=default;
+                foreach(float uiScale in new[]{1f,1.05f})
+                {
+                    settings.scale=uiScale;
+                    foreach(var page in new[]{GamePage.MainMenu,GamePage.Kitchen,GamePage.Service})
+                    {
+                        source.Publish(Data(page,campaignTitle:"Ограниченная поставка",campaignCondition:"Можно купить не более 5 единиц мяса за подготовку. Остатки прошлой смены доступны."));
+                        yield return null;yield return null;
+                        string context=size+" scale="+uiScale+" page="+page;
+                        var canvas=Root.panel.visualTree.worldBound;
+                        Assert.That(canvas.width,Is.GreaterThan(0),context+" target canvas width");Assert.That(canvas.height,Is.GreaterThan(0),context+" target canvas height");
+                        Assert.That(Root.worldBound.width,Is.EqualTo(canvas.width).Within(2),context+" document must fill its actual target canvas.");
+                        Assert.That(Root.worldBound.height,Is.EqualTo(canvas.height).Within(2),context+" document must fill its actual target canvas.");
+                        Assert.That(canvas.width/canvas.height,Is.EqualTo((float)size.x/size.y).Within(.01f),context+" target aspect");
+                        if(uiScale==1f)basePanelSize=canvas.size;
+                        else {Assert.That(canvas.width,Is.EqualTo(basePanelSize.x/uiScale).Within(2),context+" actual UI scale width");Assert.That(canvas.height,Is.EqualTo(basePanelSize.y/uiScale).Within(2),context+" actual UI scale height");}
+                        var screen=Root.Q("game-screen");var header=Root.Q(className:"game-header");var body=Root.Q(className:"game-body");
+                        var labels=new[]{Root.Q<Label>("eyebrow"),Root.Q<Label>("page-title"),Root.Q<Label>("shift-condition")};
+                        foreach(var label in labels)
+                        {
+                            Assert.That(label,Is.Not.Null,context);Assert.That(label.worldBound.height,Is.GreaterThan(0),context+" "+label.name);
+                            Contained(label.worldBound,header.worldBound,context+" "+label.name+"/header");
+                            Contained(label.worldBound,screen.worldBound,context+" "+label.name+"/screen");
+                        }
+                        Assert.That(labels[0].worldBound.yMax,Is.LessThanOrEqualTo(labels[1].worldBound.yMin+.5f),context+" eyebrow/title overlap");
+                        Assert.That(labels[1].worldBound.yMax,Is.LessThanOrEqualTo(labels[2].worldBound.yMin+.5f),context+" title/condition overlap");
+                        Assert.That(header.worldBound.yMax,Is.LessThanOrEqualTo(body.worldBound.yMin+.5f),context+" header/body overlap");
+                        Assert.That(labels.Min(label=>label.worldBound.xMin),Is.GreaterThanOrEqualTo(Root.Q<Button>("home").worldBound.xMax-.5f),context+" labels/Home overlap");
+                        Assert.That(labels.Max(label=>label.worldBound.xMax),Is.LessThanOrEqualTo(Root.Q<Button>("settings").worldBound.xMin+.5f),context+" labels/Settings overlap");
+                    }
+                }
+            }
+        }
+        [UnityTest] public IEnumerator G4_UI_010_AllEightIllustratedScreensKeepControlsVisibleWithoutScrollingAtApprovedSizesAndScales()
+        {
+            source.Publish(Data(GamePage.MainMenu));Create();var failures=new List<string>();
+            foreach(var size in new[]{new Vector2Int(1366,768),new Vector2Int(1920,1080),new Vector2Int(1280,720),new Vector2Int(1058,844),new Vector2Int(1024,768)})
+            {
+                settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}
+                headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;
+                foreach(float uiScale in new[]{.9f,1f,1.05f})
+                foreach(var page in new[]{GamePage.MainMenu,GamePage.Menu,GamePage.Shopping,GamePage.Kitchen,GamePage.Service,GamePage.Results,GamePage.Upgrades,GamePage.Campaign})
+                {
+                    settings.scale=uiScale;source.Publish(Data(page,richFixture:true));yield return null;yield return null;
+                    try { ValidateReferenceScreen(size,uiScale,page); }
+                    catch(AssertionException failure){failures.Add(size+" scale="+uiScale+" page="+page+" :: "+failure.Message);}
+                }
+            }
+            Assert.That(failures,Is.Empty,string.Join("\n\n",failures));
+        }
+        private void ValidateReferenceScreen(Vector2Int size,float uiScale,GamePage page)
+        {
+                    string context=size+" scale="+uiScale+" page="+page;var screen=Root.Q("game-screen");
+                    Assert.That(screen.worldBound.height,Is.GreaterThan(0),context);Contained(screen.worldBound,Root.worldBound,context+" screen");
+                    if(page==GamePage.Results)
+                    {
+                        var previousNotice=screen.Query<Label>(className:"notice").ToList().SingleOrDefault(label=>label.text!=null&&label.text.StartsWith("Прошлая попытка:",StringComparison.Ordinal));
+                        Assert.That(previousNotice,Is.Not.Null,context+" retry comparison notice");Assert.That(Displayed(previousNotice),Is.True,context+" retry comparison must remain visible");
+                        Assert.That(previousNotice.text,Does.Contain("6"));Assert.That(previousNotice.text,Does.Contain("224"));
+                    }
+                    if(page==GamePage.Menu)
+                    {
+                        foreach(string id in new[]{"salad","burger","soup","sandwich","stew","cheese-salad"})
+                        {
+                            var operations=screen.Q("recipe-operations-"+id);Assert.That(operations,Is.Not.Null,context+" typed operation row "+id);
+                            Assert.That(operations.Query<Image>().ToList().Count,Is.EqualTo(3),context+" three station columns "+id);
+                        }
+                        CollectionAssert.AreEqual(new[]{"7с","—","3с"},screen.Q("recipe-operations-salad").Query<Label>().ToList().Select(label=>label.text),context+" salad timings");
+                        CollectionAssert.AreEqual(new[]{"3с","10с","4с"},screen.Q("recipe-operations-burger").Query<Label>().ToList().Select(label=>label.text),context+" burger timings");
+                    }
+                    var controls=screen.Query<VisualElement>().ToList().Where(e=>(e is Button||e is IntegerField||e is RadioButton||e is DropdownField)&&Displayed(e)).ToArray();
+                    Assert.That(controls.Length,Is.GreaterThan(0),context+" real interactive controls");
+                    foreach(var control in controls)
+                    {
+                        Assert.That(control.worldBound.width,Is.GreaterThan(0),context+" "+control.name);Assert.That(control.worldBound.height,Is.GreaterThan(0),context+" "+control.name);
+                        Contained(control.worldBound,screen.worldBound,context+" control "+control.name);
+                        for(var ancestor=control.parent;ancestor!=null&&ancestor!=screen;ancestor=ancestor.parent)
+                            Contained(control.worldBound,ancestor.worldBound,context+" control outside owner "+control.name+" / "+ancestor.name);
+                    }
+                    for(int i=0;i<controls.Length;i++)for(int j=i+1;j<controls.Length;j++)
+                    {
+                        if(controls[i].Contains(controls[j])||controls[j].Contains(controls[i]))continue;
+                        var a=controls[i].worldBound;var b=controls[j].worldBound;
+                        float overlapX=Mathf.Min(a.xMax,b.xMax)-Mathf.Max(a.xMin,b.xMin),overlapY=Mathf.Min(a.yMax,b.yMax)-Mathf.Max(a.yMin,b.yMin);
+                        Assert.That(overlapX<=.5f||overlapY<=.5f,Is.True,context+" overlapping controls "+controls[i].name+" / "+controls[j].name);
+                    }
+                    var images=screen.Query<Image>().ToList().Where(Displayed).ToArray();
+                    Assert.That(images.Length,Is.GreaterThan(0),context+" illustrated screen must render real artwork");
+                    foreach(var image in images){Assert.That(image.sprite!=null||image.image!=null,Is.True,context+" empty image "+image.name);Contained(image.worldBound,screen.worldBound,context+" artwork "+image.name);}
+                    foreach(var bar in screen.Query<ProgressBar>().ToList().Where(Displayed))
+                    {
+                        Assert.That(bar.value,Is.InRange(0f,100f),context+" progress value "+bar.name);
+                        Assert.That(bar.worldBound.width,Is.GreaterThan(0),context+" outer progress width "+bar.name);Assert.That(bar.worldBound.height,Is.GreaterThan(0),context+" outer progress height "+bar.name);
+                        var background=bar.Q(className:AbstractProgressBar.backgroundUssClassName);var fill=bar.Q(className:AbstractProgressBar.progressUssClassName);var container=bar.Q(className:AbstractProgressBar.containerUssClassName);
+                        Assert.That(background,Is.Not.Null);Assert.That(fill,Is.Not.Null);Assert.That(container,Is.Not.Null);
+                        Contained(container.worldBound,bar.worldBound,context+" progress container "+bar.name);
+                        Contained(background.worldBound,bar.worldBound,context+" progress background "+bar.name);
+                        Contained(fill.worldBound,bar.worldBound,context+" progress fill "+bar.name);
+                        Assert.That(background.worldBound.width,Is.GreaterThan(0));Assert.That(background.worldBound.height,Is.GreaterThan(0));
+                        if(bar.value>0){Assert.That(fill.worldBound.width,Is.GreaterThan(0),context+" nonzero progress must be visible "+bar.name);Assert.That(fill.worldBound.height,Is.GreaterThan(0),context+" nonzero progress height "+bar.name);}
+                        for(var ancestor=bar.parent;ancestor!=null&&ancestor!=screen;ancestor=ancestor.parent)
+                        {
+                            Contained(background.worldBound,ancestor.worldBound,context+" progress background outside owner "+bar.name+" / "+ancestor.name);
+                            Contained(fill.worldBound,ancestor.worldBound,context+" progress fill outside owner "+bar.name+" / "+ancestor.name);
+                        }
+                    }
+                    foreach(var label in screen.Query<TextElement>().ToList().Where(e=>(e is Label||e is Button)&&Displayed(e)&&!string.IsNullOrEmpty(e.text)))
+                    {
+                        Contained(label.worldBound,screen.worldBound,context+" text "+label.name+" "+label.text);
+                        Assert.That(label.contentRect.width,Is.GreaterThan(0),context+" text has usable width: "+label.name+" "+label.text);
+                        float pixel=Root.panel.visualTree.worldBound.width/settings.targetTexture.width;
+                        var natural=label.MeasureTextSize(label.text,0,VisualElement.MeasureMode.Undefined,0,VisualElement.MeasureMode.Undefined);
+                        if(label.resolvedStyle.whiteSpace==WhiteSpace.Normal)
+                        {
+                            float measuredWidth=label.contentRect.width;
+                            // Unity's TextElement permits one physical pixel when measured
+                            // text and the final pixel-aligned content rectangle differ.
+                            // Only a naturally single-line string within that rounding
+                            // distance qualifies; real wrapped paragraphs/tags stay strict.
+                            if(!label.text.Contains("\n")&&natural.x<=measuredWidth+pixel)measuredWidth+=pixel;
+                            var intrinsic=label.MeasureTextSize(label.text,measuredWidth,VisualElement.MeasureMode.Exactly,0,VisualElement.MeasureMode.Undefined);
+                            Assert.That(intrinsic.y,Is.LessThanOrEqualTo(label.contentRect.height+1.5f),context+" intrinsic text is clipped inside its own box: "+label.name+" "+label.text);
+                        }
+                        else
+                        {
+                            Assert.That(natural.x,Is.LessThanOrEqualTo(label.contentRect.width+pixel),context+" NoWrap text is clipped horizontally: "+label.name+" "+label.text);
+                            Assert.That(natural.y,Is.LessThanOrEqualTo(label.contentRect.height+1.5f),context+" NoWrap text is clipped vertically: "+label.name+" "+label.text);
+                        }
+                        for(var ancestor=label.parent;ancestor!=null&&ancestor!=screen;ancestor=ancestor.parent)
+                            Contained(label.worldBound,ancestor.worldBound,context+" text outside owner "+label.name+" ["+label.text+"] / "+ancestor.name);
+                    }
+                    foreach(var scroll in screen.Query<ScrollView>().ToList().Where(Displayed))
+                    {
+                        Assert.That(scroll.contentContainer.worldBound.height,Is.LessThanOrEqualTo(scroll.contentViewport.worldBound.height+.5f),context+" must not require vertical scrolling");
+                        Assert.That(scroll.contentContainer.worldBound.width,Is.LessThanOrEqualTo(scroll.contentViewport.worldBound.width+.5f),context+" must not require horizontal scrolling");
+                    }
+        }
+        private void AssertDeliveredResult(int delivered,int goal)
+        {
+            var row=Root.Q("result-delivered");Assert.That(row,Is.Not.Null,"The report must expose the delivered count together with its goal.");
+            Assert.That(row.Q<Label>(className:"finance-name").text,Is.EqualTo("Выдано заказов"));
+            Assert.That(row.Q<Label>(className:"finance-value").text,Is.EqualTo(delivered+" / "+goal));
+        }
+        [UnityTest] public IEnumerator G4_UI_012_AllCampaignScheduleBoundOrdersRemainVisibleAndTheLastPriorityButtonIsReachable()
+        {
+            source.Publish(Data(GamePage.Service,richFixture:true,activeCount:9,shiftMoney:481));Create();var failures=new List<string>();
+            foreach(var size in new[]{new Vector2Int(1366,768),new Vector2Int(1920,1080),new Vector2Int(1280,720),new Vector2Int(1058,844),new Vector2Int(1024,768)})
+            {
+                settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}
+                headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;
+                foreach(float uiScale in new[]{.9f,1f,1.05f})
+                {
+                    settings.scale=uiScale;source.Publish(Data(GamePage.Service,richFixture:true,activeCount:9,shiftMoney:481));yield return null;yield return null;
+                    try
+                    {
+                        ValidateReferenceScreen(size,uiScale,GamePage.Service);
+                        Assert.That(Root.Query<Button>().ToList().Count(button=>button.name.StartsWith("priority-",StringComparison.Ordinal)),Is.EqualTo(9));
+                        var last=Root.Q<Button>("priority-9");Assert.That(last,Is.Not.Null);Assert.That(last.enabledInHierarchy,Is.True);
+                        var picked=Root.panel.Pick(last.worldBound.center);Assert.That(picked==last||last.Contains(picked),Is.True,"The last priority control must be physically reachable through the panel hit-test.");
+                        int before=source.Actions.Count;Submit(last);
+                        Assert.That(source.Actions.Count,Is.EqualTo(before+1));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.TogglePriority));Assert.That(source.Actions.Last().TargetId,Is.EqualTo("9"));
+                        Assert.That(flow.Actions,Is.Empty,"Live priority must not start a persistent preparation transaction.");
+                    }
+                    catch(AssertionException failure){failures.Add(size+" scale="+uiScale+" pressure9 :: "+failure.Message);}
+                }
+            }
+            Assert.That(failures,Is.Empty,string.Join("\n\n",failures));
+        }
+        private static bool Displayed(VisualElement element)
+        {
+            for(var current=element;current!=null;current=current.parent)if(current.resolvedStyle.display==DisplayStyle.None||current.resolvedStyle.visibility==Visibility.Hidden)return false;
+            return true;
+        }
+        [UnityTest] public IEnumerator G4_UI_011_IllustrationsFollowSemanticReadModelAndBorrowedArtworkDoesNotOwnGameCommandsOrDisposal()
+        {
+            var artwork=new ArtworkSpy();
+            try
+            {
+                source.Publish(Data(GamePage.Menu));
+                panel=new GamePanel(Root,source,new Audio(),()=>Assert.Fail("Unexpected new campaign"),()=>Assert.Fail("Unexpected retry"),campaignActions:flow,artwork:artwork);
+                yield return null;
+                foreach(string id in new[]{"salad","burger","soup","sandwich","stew","cheese-salad"})
+                {
+                    var image=Root.Q<Image>("recipe-art-"+id);Assert.That(image,Is.Not.Null,id);
+                    Assert.That(image.sprite,Is.SameAs(artwork.GetSprite("dish."+id)),id+" must use its semantic recipe artwork.");
+                }
+                Submit(Root.Q<Button>("recipe-soup"));yield return null;
+                Assert.That(source.Actions,Is.Empty,"Persistent commands use the campaign port, not a second direct session call.");Assert.That(flow.Actions.Count,Is.EqualTo(1));Assert.That(flow.Actions[0].Kind,Is.EqualTo(GameActionKind.ToggleRecipe));Assert.That(flow.Actions[0].TargetId,Is.EqualTo("soup"));
+                source.Publish(Data(GamePage.Menu,richFixture:true,draftMenu:new[]{"salad","sandwich","cheese-salad"}));yield return null;
+                CollectionAssert.AreEquivalent(new[]{"salad","sandwich","cheese-salad"},source.Snapshot.DraftMenu);
+                string menuAdvice=Root.Q<Label>("feedback").text.ToLowerInvariant();
+                Assert.That(menuAdvice,Does.Not.Contain("бургер"));Assert.That(menuAdvice,Does.Not.Contain("суп"));
+                Assert.That(menuAdvice,Does.Contain("горяч"));Assert.That(menuAdvice,Does.Contain("станц"),"The advice must explain the shared hot-work resource without inventing selected dishes.");
+                source.Publish(Data(GamePage.Shopping,richFixture:true,shiftMoney:220));yield return null;
+                foreach(string id in new[]{"vegetables","greens","bun","meat","broth","cheese"})Assert.That(Root.Q<Image>("ingredient-art-"+id).sprite,Is.SameAs(artwork.GetSprite("ingredient."+id)));
+                int cartCost=source.Snapshot.CartCost;Assert.That(Root.Q<Label>("shopping-total").text,Is.EqualTo("К оплате: "+cartCost+" ◉"));
+                source.Publish(Data(GamePage.Shopping,richFixture:true,cartPaid:true,shiftMoney:153));yield return null;
+                Assert.That(source.Snapshot.CartCost,Is.EqualTo(cartCost));Assert.That(source.Snapshot.Shift.Money,Is.EqualTo(153));
+                Assert.That(Root.Q<Label>("shopping-total").text,Is.EqualTo("Оплачено: "+cartCost+" ◉"),"The same read-model cart cost must not be presented as a second payable charge.");
+                Assert.That(Root.Q<Button>("buy-cart").enabledInHierarchy,Is.False);
+                source.Publish(Data(GamePage.Kitchen,selectedStation:"fridge"));yield return null;
+                Assert.That(Root.Q<Image>("station-preview").sprite,Is.SameAs(artwork.GetSprite("station.fridge")));
+                source.Publish(Data(GamePage.Kitchen,selectedStation:"single-stove"));yield return null;
+                Assert.That(Root.Q<Image>("station-preview").sprite,Is.SameAs(artwork.GetSprite("station.stove")),"Same-page selection updates the existing image binding.");
+                Assert.That(artwork.Disposals,Is.Zero);panel.Dispose();Assert.That(artwork.Disposals,Is.Zero,"An injected UI artwork adapter is borrowed.");Assert.That(source.Subscriptions,Is.Zero);
+            }
+            finally { artwork.Dispose(); }
+        }
+        private static void Contained(Rect item,Rect container,string context)
+        {
+            Assert.That(item.xMin,Is.GreaterThanOrEqualTo(container.xMin-.5f),context+" left");
+            Assert.That(item.yMin,Is.GreaterThanOrEqualTo(container.yMin-.5f),context+" top");
+            Assert.That(item.xMax,Is.LessThanOrEqualTo(container.xMax+.5f),context+" right");
+            Assert.That(item.yMax,Is.LessThanOrEqualTo(container.yMax+.5f),context+" bottom");
+        }
+        private string Text()=>string.Join("\n",Root.Query<Label>().ToList().Select(label=>label.text));
+        private static void Submit(VisualElement element)
+        {Assert.That(element,Is.Not.Null);using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=element;element.SendEvent(submit);}}
+        private static GameSnapshot Data(GamePage page,CampaignSaveStatus status=CampaignSaveStatus.Ready,UpgradeFlags selected=UpgradeFlags.None,UpgradeFlags owned=UpgradeFlags.None,bool allowed=true,bool hasBackup=false,bool complete=false,TutorialStep tutorial=TutorialStep.Complete,bool tutorialVisible=false,PauseReason pause=PauseReason.None,bool includeResult=true,bool volatileMode=false,string campaignTitle=null,string campaignCondition=null,bool richFixture=false,string selectedStation="fridge",int shiftMoney=74,int activeCount=3,bool cartPaid=false,string[] draftMenu=null)
+        {
+            var plan=CampaignPlans.Default();var stations=plan.Stations.Select(s=>new StationPlacement(s.Id,s.ZoneId,(StationKind)s.Kind,new Cell(s.X,s.Y),s.Rotation)).ToArray();
+            var cells=Enumerable.Range(0,8).SelectMany(y=>Enumerable.Range(0,10).Select(x=>new Cell(x,y)));var layout=new KitchenLayout(10,8,new[]{new ZoneDefinition("kitchen",cells,new Cell(2,0))},stations);
+            var crew=plan.Crew.Select(c=>new ChefAssignment(c.ChefId,c.ZoneId,new Cell(c.X,c.Y))).ToArray();
+            var phase=page==GamePage.Service?ShiftPhase.Running:page==GamePage.Results?ShiftPhase.Closed:ShiftPhase.Preparation;
+            var orderRecipes=draftMenu??(activeCount>3?new[]{"cheese-salad","sandwich","stew"}:new[]{"salad","burger","soup"});
+            var orderViews=richFixture&&page==GamePage.Service?Enumerable.Range(0,activeCount).Select(index=>new OrderSnapshot(index+1,orderRecipes[index%3],"kitchen",index*50,650+index*50,0,0,OrderStatus.Active)).ToArray():Array.Empty<OrderSnapshot>();
+            int sampleTick=activeCount>3?600:100;int goal=complete||activeCount>3?14:6;int potential=complete||activeCount>3?20:10;
+            var taskViews=richFixture&&page==GamePage.Service?new[]{new TaskSnapshot(1,1,"anya","fridge",TaskKind.Pickup,TaskPhase.Working,sampleTick-5,sampleTick+5,50,0,new[]{stations.Single(station=>station.Id=="fridge").Access})}:Array.Empty<TaskSnapshot>();
+            var chefViews=taskViews.Length>0?new[]{new ChefSnapshot("anya","kitchen",stations.Single(station=>station.Id=="fridge").Access,1,IdleReason.None),new ChefSnapshot("timur","kitchen",new Cell(4,5),0,IdleReason.NoCompatibleSkill)}:Array.Empty<ChefSnapshot>();
+            var shift=new ShiftSnapshot(1,"qa-independent-campaign-presenter",sampleTick,phase,pause,shiftMoney,0,0,0,0,0,richFixture?potential:0,0,orderViews,Array.Empty<ProductSnapshot>(),chefViews,taskViews,Array.Empty<StockBalance>(),stations,Array.Empty<SimulationEvent>(),goal,crew:crew);
+            var recipes=new[]{new RecipeOption("salad","Салат",14,5,true,"Разделка и сборка"),new RecipeOption("burger","Бургер",24,10,true,"Плита и сборка"),new RecipeOption("soup","Суп",20,7,true,"Плита и сборка"),new RecipeOption("sandwich","Горячий сэндвич",16,6,true,"Плита"),new RecipeOption("stew","Овощное рагу",22,7,true,"Плита"),new RecipeOption("cheese-salad","Сырный салат",19,9,true,"Сборка")};
+            if(richFixture)
+            {
+                // Independent GDD table literals, not values read from the production catalog.
+                var operations=new Dictionary<string,RecipeOperationView[]>
+                {
+                    ["salad"]=new[]{new RecipeOperationView(StationKind.Prep,70),new RecipeOperationView(StationKind.Assembly,30)},
+                    ["burger"]=new[]{new RecipeOperationView(StationKind.Prep,30),new RecipeOperationView(StationKind.Stove,100),new RecipeOperationView(StationKind.Assembly,40)},
+                    ["soup"]=new[]{new RecipeOperationView(StationKind.Prep,50),new RecipeOperationView(StationKind.Stove,120),new RecipeOperationView(StationKind.Assembly,20)},
+                    ["sandwich"]=new[]{new RecipeOperationView(StationKind.Stove,70),new RecipeOperationView(StationKind.Assembly,30)},
+                    ["stew"]=new[]{new RecipeOperationView(StationKind.Prep,80),new RecipeOperationView(StationKind.Stove,90),new RecipeOperationView(StationKind.Assembly,20)},
+                    ["cheese-salad"]=new[]{new RecipeOperationView(StationKind.Prep,50),new RecipeOperationView(StationKind.Assembly,50)}
+                };
+                recipes=recipes.Select(r=>new RecipeOption(r.Id,r.Name,r.Price,r.Cost,r.Unlocked,r.Steps,forecastCount:r.Id=="salad"?4:r.Id=="burger"?3:r.Id=="soup"?3:0,operations:operations[r.Id])).ToArray();
+            }
+            var people=new[]{new CrewOption("anya","Аня","Холодный · разделка, сборка","chef-prep"),new CrewOption("misha","Миша","Холодный · разделка, сборка","chef-prep"),new CrewOption("timur","Тимур","Горячий · плита","chef-cook"),new CrewOption("vera","Вера","Горячий · плита","chef-cook"),new CrewOption("sonya","Соня","Универсал · работа ×1,2","chef-prep"),new CrewOption("lev","Лев","Универсал · работа ×1,2","chef-cook")};
+            var result=includeResult&&activeCount<=3?new CampaignResultView(new ResultSave{ShiftNumber=complete?6:1,Delivered=complete?14:6,Missed=4,PotentialDemand=complete?20:10,Money=74,Stars=1,GoalReached=true,Revenue=84,FixedCosts=50}):null;
+            var previous=richFixture&&page==GamePage.Results?new CampaignResultView(new ResultSave{ShiftNumber=1,AttemptId=1,Seed=1,Delivered=6,Missed=4,PotentialDemand=10,Revenue=84,PurchaseCost=30,FixedCosts=50,Money=224,Stars=1,GoalReached=true,DeliveredElapsedTicks=3000,ConsumedIngredientCost=30}):null;
+            var campaign=new CampaignSnapshot(complete||activeCount>3?6:1,campaignTitle??(richFixture?"Ограниченная поставка":"QA вечер"),campaignCondition??(richFixture?"Можно купить не более 5 единиц мяса за подготовку. Остатки прошлой смены доступны.":"QA условие"),potential,goal,isComplete:complete,canReplayCompleted:true,canAdvance:allowed,selectedUpgrade:selected,ownedUpgrades:owned,upgradeQuote:new ResourceQuote(14,60,allowed?14:13,Array.Empty<StockItem>()),saveStatus:status,saveMessage:"Тестовый режим сохранения",tutorial:tutorial,tutorialVisible:tutorialVisible,currentResult:result,hasValidBackup:hasBackup,previousAttempt:previous,isVolatile:volatileMode);
+            return new GameSnapshot(page,shift,layout,recipes,people,richFixture?new[]{new CartLine("vegetables","Овощи",3,4,0),new CartLine("greens","Зелень",2,3,0),new CartLine("bun","Булочка",2,3,0),new CartLine("meat","Мясо",5,3,0),new CartLine("broth","Бульон",4,4,0),new CartLine("cheese","Сыр",4,3,0)}:new[]{new CartLine("vegetables","Овощи",3,0,0)},orderRecipes,new[]{"anya","timur"},selectedStationId:selectedStation,selectedChefId:"anya",hasCampaign:true,canStart:true,cartPaid:cartPaid,campaign:campaign);
+        }
+        private sealed class ArtworkSpy : IUiArtwork
+        {
+            private readonly ReferenceArtwork inner=new ReferenceArtwork();public int Disposals;
+            public Sprite GetSprite(string key)=>inner.GetSprite(key);
+            public void Dispose(){Disposals++;inner.Dispose();}
+        }
+        private sealed class Source : IPlayableSession
+        {
+            private Action<GameSnapshot> changed;public readonly List<GameAction>Actions=new List<GameAction>();public GameSnapshot Snapshot{get;private set;}=Data(GamePage.Upgrades);
+            public int Subscriptions=>changed?.GetInvocationList().Length??0;public event Action<GameSnapshot>Changed{add=>changed+=value;remove=>changed-=value;}
+            public void Publish(GameSnapshot snapshot){Snapshot=snapshot;changed?.Invoke(snapshot);}public CommandResult Execute(GameAction action){Actions.Add(action);return new CommandResult(FailureCode.None);}
+            public int AdvanceElapsedMilliseconds(long elapsed)=>throw new InvalidOperationException("Presenter cannot drive simulation.");public PlacementPreview PreviewPlacement(string id,Cell anchor,int rotation)=>throw new InvalidOperationException();public IPlayableSession CreateRetry()=>throw new InvalidOperationException();public void Dispose(){changed=null;}
+        }
+        private sealed class Flow : ICampaignActions
+        {
+            public readonly List<GameAction>Actions=new List<GameAction>();public TaskCompletionSource<CommandResult>Pending=new TaskCompletionSource<CommandResult>();public bool Hold;public CancellationToken Token;
+            public Task<CommandResult>ExecuteAsync(GameAction action,CancellationToken token){Actions.Add(action);Token=token;return Hold?Pending.Task:Task.FromResult(new CommandResult(FailureCode.None));}
+            public Task<CommandResult>WaitForPendingAsync(CancellationToken token){Token=token;return Pending.Task;}
+        }
+        private sealed class Audio : IGameAudio
+        {
+            public bool IsReady=>true;public float MusicLevel=>1;public float SfxLevel=>1;public Task PrepareAsync(CancellationToken token,IProgress<float?> progress=null)=>Task.CompletedTask;
+            public void SetStage(GameAudioStage stage){}public void Play(string cue){}public void SetLevels(float music,float sfx){}public void SetSuspended(bool suspended){}public void StopShiftEffects(){}public void Dispose(){}
+        }
+    }
+}

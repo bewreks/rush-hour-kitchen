@@ -1,0 +1,20 @@
+{
+  "scope": "Local Unity render-loop diagnostics only; not display-present FPS, whole-browser RAM or the formal 4 GB VM acceptance.",
+  "samples": [
+    {
+      "key": "493cae30685a4745b72dec518393dc22:1",
+      "shift": 1,
+      "width": 1366,
+      "height": 768,
+      "frames": 57583,
+      "wallSeconds": 240.01300000000003,
+      "averageFPS": 239.9161712073929,
+      "secondsAtLeast30": 240,
+      "frameBinAudit": "PASS",
+      "localNumericalThreshold": "PASS",
+      "rawFile": "outputs\\G4-QA\\local-first-performance-audit-shift-1-raw.json",
+      "peakAllocatedBytes": 87184831,
+      "peakReservedBytes": 99456177
+    }
+  ]
+}

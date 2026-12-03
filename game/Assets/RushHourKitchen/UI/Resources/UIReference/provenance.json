@@ -1,0 +1,52 @@
+[
+  {
+    "key": "TitleWordmark",
+    "source": "outputs/visual-kit-v1/ui-elements/27-title-wordmark.png",
+    "sha256": "aff9e3c2b9faf67e136ba6dc44a54425e298865bba73f653ce3b67dc780d2c88"
+  },
+  {
+    "key": "Dishes",
+    "source": "outputs/visual-kit-v1/icons/20-dishes.png",
+    "sha256": "318a61a0622ac0fe13e25ee74c65b9cebfd4ef073b286795005c975cae4ae342"
+  },
+  {
+    "key": "Ingredients",
+    "source": "outputs/visual-kit-v1/icons/21-ingredients.png",
+    "sha256": "f11536ab7a36b1b867009a535f4179c8b4f789b4cdfc315af10e0e0730d66db3"
+  },
+  {
+    "key": "Upgrades",
+    "source": "outputs/visual-kit-v1/icons/28-upgrade-icons.png",
+    "sha256": "f5a7ab015c05d7fca8ca57de924aaa71ecf0f75f552c059dfee8b7e7c8585b4c"
+  },
+  {
+    "key": "Status",
+    "source": "outputs/visual-kit-v1/icons/23-status-icons.png",
+    "sha256": "f63b719408e9aa10f89c7b69a90f17b3da5227c9c0b389a83b84e414c5805151"
+  },
+  {
+    "key": "HomePreview",
+    "source": "outputs/3d-assets-v1/kitchen-scene/preview.png",
+    "sha256": "b6ba7e0bec5af7f1fe89ce62ef0e0de03dd0d39fdc641830349f36107c9d9645"
+  },
+  {
+    "key": "Fridge",
+    "source": "outputs/visual-kit-v1/equipment/12-fridge.png",
+    "sha256": "6c4f02597a54ef26ef0c36e3afdd4e79676b20bc0a40d039de304da64f4a993b"
+  },
+  {
+    "key": "Prep",
+    "source": "outputs/visual-kit-v1/equipment/13-prep-counter.png",
+    "sha256": "617e1b1ef939b823a9f768fe16c3a144c450ddf62a6b17be0524f3c1ce7d7643"
+  },
+  {
+    "key": "Stove",
+    "source": "outputs/visual-kit-v1/equipment/14-single-stove.png",
+    "sha256": "201ccec66ca72d461055ad21b03527c64789515020beac77a018c9441961dbc6"
+  },
+  {
+    "key": "Assembly",
+    "source": "outputs/visual-kit-v1/equipment/15-assembly-counter.png",
+    "sha256": "bccc0311280df97805cf49b5d82b607cf24bed9745f6594791b302ec949c1cf5"
+  }
+]

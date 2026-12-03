@@ -2,7 +2,8 @@
   "name": "RHK.Persistence",
   "rootNamespace": "RHK.Persistence",
   "references": [
-    "RHK.Application.Contracts"
+    "RHK.Application.Contracts",
+    "RHK.Campaign.Contracts"
   ],
   "autoReferenced": true,
   "noEngineReferences": false

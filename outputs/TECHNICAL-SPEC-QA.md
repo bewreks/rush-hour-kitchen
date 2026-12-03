@@ -1,5 +1,15 @@
 # Аудит готовности ТЗ
 
+3 декабря 2026 · актуальные ТЗ 0.9 / GDD 0.29.
+
+Техническая база G4: 373/373 PASS (294 EditMode + 79 PlayMode), 0 skip/fail; 243 предыдущих + 130 G4. Все шесть реальных Web6-смен совпали с headless; exact published Web8 GUID 9d593f82a0df468d854aad76edee4245 прошёл replay6 без накопления (481 → 340 → P123 → 481), partial-tutorial Start2 и полный FHD profile: 57 196 frames / 240,012 с / 238,304751 engine-loop FPS / 240 из 240 bins ≥ 30 FPS. Pages 1a9bfd / public HTTP 11/11 bytes/SHA/MIME PASS; 373 XML и все перечисленные JSON/snapshots — [G4 REPORT](G4-QA/REPORT.md). Это не аппаратный display-present/память всего браузера или формальная ВМ.
+
+Сохранены 88 REQ / 88 AC / 44 DEC и 27 числовых строк GDD; новый DEC-029 — прямое подтверждение reload оплаченной подготовки, не изменение баланса. [No-loss audit](G4-QA/ui-reference-no-loss.json), [art provenance](G4-QA/ui-reference-provenance-audit.json), [UI-сверка](G4-QA/UI-REFERENCE-AUDIT.md). Canonical/outputs copies синхронны. SHA-256 актуального ТЗ: `0514f83c9de0b2da35b826b82c40ef87e844eb141315a1d5063efa257b0cd3db`. Исторические SHA ниже относятся только к своим редакциям.
+
+Открыты G3 human audio/comprehension/fullnative browser matrix, формальная ВМ 4 ГБ/G5 и измерение содержательности на человеке. Техническое завершение не выдаётся за пользовательскую приёмку/гарантию отсутствия неизвестных багов. Последний public UI smoke точного Web8 PASS, включая DEC-029 reload оплаченной подготовки.
+
+## Исторический срез G3 · ТЗ 0.8 / GDD 0.28
+
 3 декабря 2026 · актуальные ТЗ 0.8 / GDD 0.28.
 
 G3 реализован как первый играбельный срез: UI Toolkit, Input System, реальная кухня и движение поваров, подготовка, четырёхминутная смена, итоги и повтор. Фактически прошли 184 EditMode и 59 PlayMode — 243/243, без пропусков. Публичный полный FHD-проход воспроизвёл 7 выдач / 3 потери / 0 упущенного спроса, остаток 205, 2 звезды; повтор вернул начало подготовки с бюджетом 220 без накопления выручки.
@@ -66,3 +76,5 @@ GDD обновлён по принятым решениям в основных 
 SHA-256 копии ТЗ: `eb4ea72d91820d3975250d1e76ba70620f5d9620095f03fc6ded158758e44aae`.
 
 Изменение DEC-024: «пока не готова. Сначала проведешь реализацию, сделаешь замеры и только после этого я настрою виртуалку». Обновлены REQ/AC-PERF-001, G1/G3/G5, PERF-WEB-001 и явная отсрочка; численные пороги и остальные требования не изменены.
+
+Публичная UI-проверка точного Web8 — [public-browser-smoke.json](G4-QA/public-browser-smoke.json), PASS: HTTPS Home → NewCampaign → Menu → Forecast 67 / Pay 220 → 153 → Kitchen (все 6 поваров/grid/inspector) → Tutorial и Settings open/close. Reload оплаченной подготовки вернул Home 220; Continue → Menu → Shopping восстановил unpaid cart 67, stock 0 и сохранённые количества 1/3/0/6/3/10 по порядку строк отчёта. Это фактическая DEC-029 проверка, без второго списания. Хэшированные loader/framework на реальном URL проверены; warnings/errors пусты для этого конкретного smoke. Свидетельства: `public-ui-home/menu/shopping/kitchen/settings.jpg`, `public-preparation-reloaded.jpg`. Это не полная Chrome/Edge/focus/held matrix и не слуховое утверждение пользователя.

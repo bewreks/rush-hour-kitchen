@@ -1,0 +1,48 @@
+{
+  "result": "PASS",
+  "atUtc": "2026-12-03T01:48:50.912Z",
+  "scope": "Actual in-app browser public Web8 preparation UI and paid-preparation reload; full six-shift rendering was checked separately on Web6, exact Web8 shift6 replay locally. Not human/audio/native Chrome-Edge/VM acceptance.",
+  "pagesCommit": "1a9bfd747abb5319156eb28217e80b8c137d1403",
+  "checks": [
+    "Home loaded with reference wordmark and current hatch diorama",
+    "NewCampaign opened native Menu with actual forecast and locked recipes",
+    "Shopping forecast67 paid:220→153, Paid caption and stock updated",
+    "Kitchen rendered real scene, six-person roster, cell grid and inspector",
+    "Tutorial and separate Settings modals opened and closed",
+    "Reload of paid preparation restored220 and stock0; retained unpaid cart67 and selected menu; Continue worked"
+  ],
+  "dom": {
+    "canvas": [
+      {
+        "height": 1080,
+        "id": "unity-canvas",
+        "rect": {
+          "height": 1080,
+          "width": 1920,
+          "x": 0,
+          "y": 0
+        },
+        "width": 1920
+      }
+    ],
+    "scripts": [
+      "https://bewreks.github.io/rush-hour-kitchen/Build/90988524a8e4733ddfb9571eb2338eda.loader.js",
+      "https://bewreks.github.io/rush-hour-kitchen/Build/2bfbcee09fec9a5dcf0405c119ab5347.framework.js"
+    ],
+    "title": "Rush Hour Kitchen · Шеф смены",
+    "url": "https://bewreks.github.io/rush-hour-kitchen/",
+    "viewport": {
+      "height": 1080,
+      "width": 1920
+    },
+    "visibility": "visible"
+  },
+  "screens": [
+    "public-ui-home.jpg",
+    "public-ui-menu.jpg",
+    "public-ui-shopping.jpg",
+    "public-ui-kitchen.jpg",
+    "public-ui-settings.jpg",
+    "public-preparation-reloaded.jpg"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "result": "PASS",
+  "scope": "Actual Web8 normal UI: first campaign with tutorial hints dismissed individually, no Skip; full shift1 then Start2. Not a complete six-shift run on this origin.",
+  "origin": "http://127.0.0.1:4190/",
+  "firstShiftResumedAtUtc": "2026-12-03T01:40:55.454Z",
+  "secondShiftStartedAtUtc": "2026-12-03T01:45:31.187Z",
+  "firstResult": {
+    "delivered": 7,
+    "goal": 6,
+    "lost": 3,
+    "missed": 0,
+    "revenue": 108,
+    "purchase": 67,
+    "fixedCosts": 50,
+    "fines": 6,
+    "money": 205
+  },
+  "upgrade": "None",
+  "secondPurchase": 113,
+  "secondPaidMoney": 92,
+  "observedSecondTimer": [
+    240,
+    217,
+    210
+  ],
+  "secondHadNoTutorialPopup": true,
+  "secondDeliveredBeforeManualPause": 1,
+  "secondMoneyBeforeManualPause": 106,
+  "explicitManualPauseVisible": true,
+  "skippedTutorial": false,
+  "screens": [
+    "partial-tutorial-step3.jpg",
+    "partial-tutorial-first-results.jpg",
+    "partial-tutorial-second-start.jpg",
+    "partial-tutorial-second-running.jpg",
+    "partial-tutorial-second-manual-pause.jpg",
+    "final-ui-upgrades.jpg",
+    "final-ui-tutorial.jpg"
+  ]
+}

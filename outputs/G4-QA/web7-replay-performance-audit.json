@@ -1,0 +1,20 @@
+{
+  "scope": "Local Unity render-loop diagnostics only; not display-present FPS, whole-browser RAM or the formal 4 GB VM acceptance.",
+  "samples": [
+    {
+      "key": "93dced935ee34ae5903361d91669dd81:7",
+      "shift": 6,
+      "width": 1920,
+      "height": 1080,
+      "frames": 57223,
+      "wallSeconds": 240.011,
+      "averageFPS": 238.4182391640383,
+      "secondsAtLeast30": 240,
+      "frameBinAudit": "PASS",
+      "localNumericalThreshold": "PASS",
+      "rawFile": "outputs\\G4-QA\\web7-replay-performance-audit-shift-6-raw.json",
+      "peakAllocatedBytes": 88754995,
+      "peakReservedBytes": 101046641
+    }
+  ]
+}

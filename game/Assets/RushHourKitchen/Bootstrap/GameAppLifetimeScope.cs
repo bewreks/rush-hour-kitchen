@@ -2,9 +2,11 @@ using RHK.Application;
 using RHK.Application.Contracts;
 using RHK.Audio;
 using RHK.Content;
+using RHK.Campaign.Contracts;
 using RHK.Content.Contracts;
 using RHK.Persistence;
 using RHK.Presentation;
+using RHK.UI;
 using Unity.Cinemachine;
 using UnityEngine;
 using VContainer;
@@ -18,6 +20,10 @@ namespace RHK.Bootstrap
         [SerializeField] private Camera sceneCamera;
         [SerializeField] private CinemachineCamera rig;
         [SerializeField] private bool autoStart=true;
+        [SerializeField] private bool enableCampaignFlow;
+        public bool EnableCampaignFlow {get=>enableCampaignFlow;set=>enableCampaignFlow=value;}
+        public ISaveRepository SaveRepositoryOverride {get;set;}
+        public ICampaignSaveCodec SaveCodecOverride {get;set;}
         public bool AutoStart {get=>autoStart;set=>autoStart=value;}
         public IGameAudio AudioOverride {get;set;}
         public PlayableSceneAssets Assets {get=>assets;set=>assets=value;}
@@ -27,6 +33,8 @@ namespace RHK.Bootstrap
         protected override void Configure(IContainerBuilder builder)
         {
             builder.RegisterInstance(assets);builder.RegisterInstance(sceneCamera);
+            if(SaveRepositoryOverride!=null)builder.RegisterInstance<ISaveRepository>(SaveRepositoryOverride);else builder.Register<ISaveRepository>(_=>CampaignPersistence.CreateDefault(),Lifetime.Singleton);
+            if(SaveCodecOverride!=null)builder.RegisterInstance<ICampaignSaveCodec>(SaveCodecOverride);else builder.Register<ICampaignSaveCodec,JsonCampaignSaveCodec>(Lifetime.Singleton);
             builder.RegisterInstance<ICameraNavigation>(new CinemachineNavigation(rig,2.4f,5.5f,1.8f));
             builder.Register<PlayerPrefsSettingsRepository>(Lifetime.Singleton).As<ISettingsRepository>().As<IAccessibilitySettingsRepository>();
             builder.Register<AddressableContentProvider>(Lifetime.Singleton).As<IContentProvider>().AsSelf();
@@ -40,7 +48,7 @@ namespace RHK.Bootstrap
             GameCampaignLifetimeScope candidate=null;
             try
             {
-                candidate=CreateChild<GameCampaignLifetimeScope>(b=>b.RegisterInstance(new GameLaunch(initialPage)),"Game Campaign");
+                candidate=CreateChild<GameCampaignLifetimeScope>(b=>b.RegisterInstance(new GameLaunch(initialPage,enableCampaignFlow)),"Game Campaign");
                 candidate.Initialize(initialPage,false);
             }
             catch {candidate?.Dispose();throw;}
@@ -51,11 +59,13 @@ namespace RHK.Bootstrap
         {private readonly GameAppLifetimeScope owner;public Entry(GameAppLifetimeScope owner){this.owner=owner;}public void Start(){if(owner.AutoStart)owner.NewCampaign(GamePage.MainMenu);}public void Dispose()=>owner.EndCampaign();}
     }
     public sealed class GameLaunch
-    {public GamePage Page {get;}public GameLaunch(GamePage page){Page=page;}}
-    public sealed class GameCampaignLifetimeScope:LifetimeScope
+    {public GamePage Page {get;}public bool CampaignMode {get;}public GameLaunch(GamePage page,bool campaignMode=false){Page=page;CampaignMode=campaignMode;}}
+    public sealed class GameCampaignLifetimeScope:LifetimeScope,ICampaignTransitionHost
     {
         public GameShiftLifetimeScope CurrentShift {get;private set;}
-        protected override void Configure(IContainerBuilder builder)=>builder.RegisterEntryPoint<Entry>();
+        public CampaignController Controller {get;private set;}
+        protected override void Configure(IContainerBuilder builder)
+        {builder.Register<CampaignController>(Lifetime.Scoped).AsSelf();builder.RegisterEntryPoint<Entry>();}
         public void Replace(IPlayableSession session)
             =>Replace(session,true);
         private void Replace(IPlayableSession session,bool activate)
@@ -69,7 +79,26 @@ namespace RHK.Bootstrap
             catch {candidate?.Dispose();session.Dispose();throw;}
             var old=CurrentShift;CurrentShift=candidate;old?.Dispose();if(activate)candidate.Container.Resolve<GameLoop>().Activate();
         }
-        public void Initialize(GamePage page,bool activate=true){if(CurrentShift==null)Replace(new PlayableSession(page),activate);}
+        public void Initialize(GamePage page,bool activate=true)
+        {
+            if(CurrentShift!=null)return;
+            if(Container.Resolve<GameLaunch>().CampaignMode)
+            {Controller=Container.Resolve<CampaignController>();Controller.SetTransitionHost(this);Replace(Controller.CurrentSession,activate);}
+            else Replace(new PlayableSession(page),activate);
+        }
+        public IPreparedCampaignTransition Prepare(IPlayableSession session)
+        {
+            GameShiftLifetimeScope candidate=null;
+            try{candidate=CreateChild<GameShiftLifetimeScope>(b=>b.RegisterInstance(session),"Game Shift");candidate.Container.Resolve<GameLoop>().Prepare();return new Prepared(this,candidate);}
+            catch{candidate?.Dispose();session.Dispose();throw;}
+        }
+        private sealed class Prepared:IPreparedCampaignTransition
+        {
+            private readonly GameCampaignLifetimeScope owner;private GameShiftLifetimeScope candidate;private bool committed;
+            public Prepared(GameCampaignLifetimeScope owner,GameShiftLifetimeScope candidate){this.owner=owner;this.candidate=candidate;}
+            public void Commit(){if(committed||candidate==null)throw new System.InvalidOperationException("Transition already consumed.");var old=owner.CurrentShift;owner.CurrentShift=candidate;committed=true;old?.Dispose();candidate.Container.Resolve<GameLoop>().Activate();}
+            public void Dispose(){if(!committed)candidate?.Dispose();candidate=null;}
+        }
         public void Activate()=>CurrentShift.Container.Resolve<GameLoop>().Activate();
         public void ReapplyAudio()=>CurrentShift.Container.Resolve<GameLoop>().ReapplyAudio();
         public void Retry()
@@ -84,6 +113,10 @@ namespace RHK.Bootstrap
     public sealed class GameShiftLifetimeScope:LifetimeScope
     {
         public IPlayableSession Session=>Container.Resolve<IPlayableSession>();
-        protected override void Configure(IContainerBuilder builder)=>builder.RegisterEntryPoint<GameLoop>(Lifetime.Scoped).AsSelf();
+        protected override void Configure(IContainerBuilder builder)
+        {
+            builder.Register<ReferenceArtwork>(Lifetime.Scoped).As<IUiArtwork>();
+            builder.RegisterEntryPoint<GameLoop>(Lifetime.Scoped).AsSelf();
+        }
     }
 }

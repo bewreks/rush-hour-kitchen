@@ -1,0 +1,81 @@
+{
+  "kind": "Independent parse of actual Web6 browser input trace; not Editor replay",
+  "sourceSha256": "475c934c28efaf2715d365ef9f012c0ce3c6f2bf01d571b6b001056e453e88c0",
+  "result": "PASS",
+  "fiveUncapturedInputs": [
+    {
+      "frame": 8378,
+      "key": "Up",
+      "captured": "False",
+      "modal": "False",
+      "pending": "False",
+      "station": "fridge",
+      "beforeAnchor": [
+        0,
+        4
+      ],
+      "beforeRotation": 1
+    },
+    {
+      "frame": 9523,
+      "key": "R",
+      "captured": "False",
+      "modal": "False",
+      "pending": "False",
+      "station": "fridge",
+      "beforeAnchor": [
+        0,
+        5
+      ],
+      "beforeRotation": 1
+    },
+    {
+      "frame": 9634,
+      "key": "Down",
+      "captured": "False",
+      "modal": "False",
+      "pending": "False",
+      "station": "fridge",
+      "beforeAnchor": [
+        0,
+        5
+      ],
+      "beforeRotation": 0
+    },
+    {
+      "frame": 9746,
+      "key": "Up",
+      "captured": "False",
+      "modal": "False",
+      "pending": "False",
+      "station": "fridge",
+      "beforeAnchor": [
+        0,
+        4
+      ],
+      "beforeRotation": 0
+    },
+    {
+      "frame": 11044,
+      "key": "R",
+      "captured": "False",
+      "modal": "False",
+      "pending": "False",
+      "station": "fridge",
+      "beforeAnchor": [
+        0,
+        5
+      ],
+      "beforeRotation": 0
+    }
+  ],
+  "nullFocusPanelRootGuardObserved": true,
+  "intermediateTransitionsMatch": true,
+  "finalRotationScreenshot": "local-keyboard-native-fixed.jpg inspector shows 90 degrees",
+  "rootObservedFinalAnchor": [
+    0,
+    5
+  ],
+  "rootObservedFinalRotation": 1,
+  "limits": "First five fridge inputs only. Root observed no re-click between them; additional prep-counter sequence and whole browser matrix are separate evidence."
+}

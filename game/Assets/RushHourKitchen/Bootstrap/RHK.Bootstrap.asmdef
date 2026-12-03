@@ -3,6 +3,7 @@
   "rootNamespace": "RHK.Bootstrap",
   "references": [
     "RHK.Core",
+    "RHK.Campaign.Contracts",
     "RHK.Application.Contracts",
     "RHK.Application",
     "RHK.UI",

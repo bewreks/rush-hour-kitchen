@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "scope": "Independent arithmetic plus raw performance audit of observed Web7 shift6 replay, before final generic caption/retry-notice layout changes; not a new whole campaign or VM acceptance.",
+  "proofSha256": "65d13e744a148cd2a98212269d78688f18defdf7afc261de3f44071157b1aaf0",
+  "originalAcceptedWallet": 481,
+  "checkpointRestoredWallet": 340,
+  "purchase": 123,
+  "paidWallet": 217,
+  "revenue": 314,
+  "fixedCosts": 50,
+  "fines": 0,
+  "recomputedFinalWallet": 481,
+  "reportedFinalWallet": 481,
+  "noRevenueAccumulation": true,
+  "previousAttemptVisibleReportedByRoot": true,
+  "performanceValidation": "web7-replay-qa-validation.json",
+  "wholeShiftAverageFPS": 238.4182391640383,
+  "exact240AverageFPS": 238.42916666666667,
+  "qualifiedIntervals": 240
+}
