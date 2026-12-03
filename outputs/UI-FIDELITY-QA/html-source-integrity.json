@@ -1,0 +1,11 @@
+{
+  "result": "CSS_BASELINE_PASS",
+  "scope": "Independent exact CSS bytes SHA compared with read-only extraction recorded before runtime changes. HTML prototype files are ignored/untracked in12384d0, so no fictitious Git byte-identity claim is made for index.html/app.js. Current hashes are recorded; Root reports these source files were not edited.",
+  "cssInitialSha256": "810e151191a34b6efd9c2b37aa9959a29142c49fd1195a7e512a032f02ffd4a2",
+  "cssCurrentSha256": "810e151191a34b6efd9c2b37aa9959a29142c49fd1195a7e512a032f02ffd4a2",
+  "currentFiles": {
+    "index.html": "7dca74ef5e7d4989fe8b1cccd2afdb03f9344ed4ae3690cb386f5851dd7cd9c5",
+    "app.js": "3378b11df2ec79dd2295ece4e65175af856b9b8ebda126ee4da40d042c62e98a",
+    "styles.css": "810e151191a34b6efd9c2b37aa9959a29142c49fd1195a7e512a032f02ffd4a2"
+  }
+}

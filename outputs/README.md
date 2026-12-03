@@ -1,5 +1,9 @@
 # Rush Hour Kitchen · материалы прототипа
 
+**Текущая native-проверка коррекции UI: 381/381 PASS**, 300 EditMode + 81 PlayMode, 0 failed/skipped. Свежие XML независимо прочитаны; прежние 373 проверки сохранены, добавлены регрессии ввода, композиции, рендера и переносимых шрифтов. Встроены Carlito Regular/Bold SDF и NotoSansSymbols2 fallback без зависимости от шрифтов ОС. Сохранены 32 неизменяемых controlled-capture изображения (16 состояний × 2 размера) в `outputs/UI-FIDELITY-QA/final/runtime-portable`; это production UI/сцена на контролируемых DTO, а не заново сыгранная кампания. Исходник `0367cb042150c6f002130078faaaa4a95f02bc1b`. Фактический статус новой Web-сборки, glyph/browser smoke, публикации, PDF и доставки проверяется по [FINAL-VERIFICATION](UI-FIDELITY-QA/FINAL-VERIFICATION.json); native PASS не подменяет Web или отправку отчёта. Пользовательские audio/comprehension gates, полная native Chrome/Edge-матрица и формальная ВМ 4 ГБ/G5 остаются открыты.
+
+Актуальная коррекция UI: [сравнение HTML → UI Toolkit](UI-FIDELITY-QA/README.md), [PDF](UI-FIDELITY-QA/Rush-Hour-Kitchen-UI-Report.pdf), [данные](UI-FIDELITY-QA/SCREEN-COMPARISON.json). 381/381 локальных тестов PASS (300 Edit + 81 Play), 0 skipped; 32 native-captures сохранены, статус Web-доставки — FINAL-VERIFICATION. Графический перенос исправляет существующие требования, не меняет баланс/управление. Нижеследующие Web8/373/HTTP/FPS — исторические свидетельства своей сборки.
+
 - [HTML-интерфейс](ui-prototype/index.html): десять экранов, локальные интерактивные сценарии.
 - [Галерея](ui-prototype/references.html): 2D-референсы и реальные рендеры моделей.
 - [3D-ассеты](3d-assets-v1/README.md): семь моделей, плотные исходники, упрощённые сетки, цвет/нормали, риг поваров; точная комната и собранная сцена.

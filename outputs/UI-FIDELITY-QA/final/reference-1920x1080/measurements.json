@@ -1,0 +1,971 @@
+[
+  {
+    "route": "home",
+    "elements": [
+      {
+        "bounds": {
+          "bottom": 1068,
+          "height": 994,
+          "left": 205,
+          "right": 1715,
+          "top": 74,
+          "width": 1510,
+          "x": 205,
+          "y": 74
+        },
+        "cls": "game-shell",
+        "font": "16px",
+        "tag": "DIV",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 1068,
+          "height": 994,
+          "left": 205,
+          "right": 1715,
+          "top": 74,
+          "width": 1510,
+          "x": 205,
+          "y": 74
+        },
+        "cls": "game-shell",
+        "font": "16px",
+        "tag": "DIV",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 291.15625,
+          "height": 1,
+          "left": 214,
+          "right": 215,
+          "top": 290.15625,
+          "width": 1,
+          "x": 214,
+          "y": 290.15625
+        },
+        "cls": "sr-only",
+        "font": "36px",
+        "tag": "H1",
+        "text": "Шеф смены"
+      }
+    ],
+    "hash": "#home",
+    "scrollHeight": 1124,
+    "viewport": {
+      "height": 1124,
+      "width": 1920
+    }
+  },
+  {
+    "route": "menu",
+    "elements": [
+      {
+        "bounds": {
+          "bottom": 841.6875,
+          "height": 767.6875,
+          "left": 205,
+          "right": 1715,
+          "top": 74,
+          "width": 1510,
+          "x": 205,
+          "y": 74
+        },
+        "cls": "game-shell",
+        "font": "16px",
+        "tag": "DIV",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 133.59375,
+          "height": 59.59375,
+          "left": 205,
+          "right": 1715,
+          "top": 74,
+          "width": 1510,
+          "x": 205,
+          "y": 74
+        },
+        "cls": "view-header",
+        "font": "16px",
+        "tag": "HEADER",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 133.59375,
+          "height": 39.59375,
+          "left": 335.65625,
+          "right": 577.234375,
+          "top": 94,
+          "width": 241.578125,
+          "x": 335.65625,
+          "y": 94
+        },
+        "cls": "",
+        "font": "36px",
+        "tag": "H1",
+        "text": "Меню на вечер"
+      },
+      {
+        "bounds": {
+          "bottom": 841.6875,
+          "height": 688.09375,
+          "left": 205,
+          "right": 1393,
+          "top": 153.59375,
+          "width": 1188,
+          "x": 205,
+          "y": 153.59375
+        },
+        "cls": "paper",
+        "font": "16px",
+        "tag": "SECTION",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 484.140625,
+          "height": 249.546875,
+          "left": 230,
+          "right": 599.328125,
+          "top": 234.59375,
+          "width": 369.328125,
+          "x": 230,
+          "y": 234.59375
+        },
+        "cls": "recipe-card",
+        "font": "16px",
+        "tag": "BUTTON",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 484.140625,
+          "height": 249.546875,
+          "left": 614.328125,
+          "right": 983.65625,
+          "top": 234.59375,
+          "width": 369.328125,
+          "x": 614.328125,
+          "y": 234.59375
+        },
+        "cls": "recipe-card",
+        "font": "16px",
+        "tag": "BUTTON",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 484.140625,
+          "height": 249.546875,
+          "left": 998.65625,
+          "right": 1368,
+          "top": 234.59375,
+          "width": 369.34375,
+          "x": 998.65625,
+          "y": 234.59375
+        },
+        "cls": "recipe-card",
+        "font": "16px",
+        "tag": "BUTTON",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 748.6875,
+          "height": 249.546875,
+          "left": 230,
+          "right": 599.328125,
+          "top": 499.140625,
+          "width": 369.328125,
+          "x": 230,
+          "y": 499.140625
+        },
+        "cls": "recipe-card",
+        "font": "16px",
+        "tag": "BUTTON",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 748.6875,
+          "height": 249.546875,
+          "left": 614.328125,
+          "right": 983.65625,
+          "top": 499.140625,
+          "width": 369.328125,
+          "x": 614.328125,
+          "y": 499.140625
+        },
+        "cls": "recipe-card",
+        "font": "16px",
+        "tag": "BUTTON",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 748.6875,
+          "height": 249.546875,
+          "left": 998.65625,
+          "right": 1368,
+          "top": 499.140625,
+          "width": 369.34375,
+          "x": 998.65625,
+          "y": 499.140625
+        },
+        "cls": "recipe-card",
+        "font": "16px",
+        "tag": "BUTTON",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 447.640625,
+          "height": 294.046875,
+          "left": 1415,
+          "right": 1715,
+          "top": 153.59375,
+          "width": 300,
+          "x": 1415,
+          "y": 153.59375
+        },
+        "cls": "paper clipped",
+        "font": "16px",
+        "tag": "SECTION",
+        "text": ""
+      }
+    ],
+    "hash": "#menu",
+    "scrollHeight": 1124,
+    "viewport": {
+      "height": 1124,
+      "width": 1920
+    }
+  },
+  {
+    "route": "shopping",
+    "elements": [
+      {
+        "bounds": {
+          "bottom": 707.59375,
+          "height": 633.59375,
+          "left": 205,
+          "right": 1715,
+          "top": 74,
+          "width": 1510,
+          "x": 205,
+          "y": 74
+        },
+        "cls": "game-shell",
+        "font": "16px",
+        "tag": "DIV",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 133.59375,
+          "height": 59.59375,
+          "left": 205,
+          "right": 1715,
+          "top": 74,
+          "width": 1510,
+          "x": 205,
+          "y": 74
+        },
+        "cls": "view-header",
+        "font": "16px",
+        "tag": "HEADER",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 133.59375,
+          "height": 39.59375,
+          "left": 335.65625,
+          "right": 639.171875,
+          "top": 94,
+          "width": 303.515625,
+          "x": 335.65625,
+          "y": 94
+        },
+        "cls": "",
+        "font": "36px",
+        "tag": "H1",
+        "text": "Закупка продуктов"
+      },
+      {
+        "bounds": {
+          "bottom": 639.59375,
+          "height": 486,
+          "left": 205,
+          "right": 1393,
+          "top": 153.59375,
+          "width": 1188,
+          "x": 205,
+          "y": 153.59375
+        },
+        "cls": "paper shopping-paper",
+        "font": "16px",
+        "tag": "SECTION",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 498.96875,
+          "height": 345.375,
+          "left": 1415,
+          "right": 1715,
+          "top": 153.59375,
+          "width": 300,
+          "x": 1415,
+          "y": 153.59375
+        },
+        "cls": "paper clipped",
+        "font": "16px",
+        "tag": "SECTION",
+        "text": ""
+      }
+    ],
+    "hash": "#shopping",
+    "scrollHeight": 1124,
+    "viewport": {
+      "height": 1124,
+      "width": 1920
+    }
+  },
+  {
+    "route": "layout",
+    "elements": [
+      {
+        "bounds": {
+          "bottom": 1110,
+          "height": 1052,
+          "left": 205,
+          "right": 1715,
+          "top": 58,
+          "width": 1510,
+          "x": 205,
+          "y": 58
+        },
+        "cls": "game-shell",
+        "font": "16px",
+        "tag": "DIV",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 117.59375,
+          "height": 59.59375,
+          "left": 205,
+          "right": 1715,
+          "top": 58,
+          "width": 1510,
+          "x": 205,
+          "y": 58
+        },
+        "cls": "view-header",
+        "font": "16px",
+        "tag": "HEADER",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 117.59375,
+          "height": 39.59375,
+          "left": 335.65625,
+          "right": 635.9375,
+          "top": 78,
+          "width": 300.28125,
+          "x": 335.65625,
+          "y": 78
+        },
+        "cls": "",
+        "font": "36px",
+        "tag": "H1",
+        "text": "Расстановка кухни"
+      },
+      {
+        "bounds": {
+          "bottom": 924.984375,
+          "height": 795.390625,
+          "left": 205,
+          "right": 1715,
+          "top": 129.59375,
+          "width": 1510,
+          "x": 205,
+          "y": 129.59375
+        },
+        "cls": "layout-workspace",
+        "font": "16px",
+        "tag": "DIV",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 924.984375,
+          "height": 795.390625,
+          "left": 205,
+          "right": 1419,
+          "top": 129.59375,
+          "width": 1214,
+          "x": 205,
+          "y": 129.59375
+        },
+        "cls": "room-stage layout-room",
+        "font": "16px",
+        "tag": "SECTION",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 924.984375,
+          "height": 795.390625,
+          "left": 1435,
+          "right": 1715,
+          "top": 129.59375,
+          "width": 280,
+          "x": 1435,
+          "y": 129.59375
+        },
+        "cls": "paper layout-inspector",
+        "font": "16px",
+        "tag": "ASIDE",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 1048,
+          "height": 111.015625,
+          "left": 205,
+          "right": 1715,
+          "top": 936.984375,
+          "width": 1510,
+          "x": 205,
+          "y": 936.984375
+        },
+        "cls": "layout-crew",
+        "font": "16px",
+        "tag": "SECTION",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 1110,
+          "height": 50,
+          "left": 205,
+          "right": 1715,
+          "top": 1060,
+          "width": 1510,
+          "x": 205,
+          "y": 1060
+        },
+        "cls": "foot-actions layout-footer",
+        "font": "16px",
+        "tag": "DIV",
+        "text": ""
+      }
+    ],
+    "hash": "#layout",
+    "scrollHeight": 1124,
+    "viewport": {
+      "height": 1124,
+      "width": 1920
+    }
+  },
+  {
+    "route": "shift",
+    "elements": [
+      {
+        "bounds": {
+          "bottom": 1113.96875,
+          "height": 1039.96875,
+          "left": 197.5,
+          "right": 1707.5,
+          "top": 74,
+          "width": 1510,
+          "x": 197.5,
+          "y": 74
+        },
+        "cls": "game-shell",
+        "font": "16px",
+        "tag": "DIV",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 119.546875,
+          "height": 21.109375,
+          "left": 214.5,
+          "right": 286.5,
+          "top": 98.4375,
+          "width": 72,
+          "x": 214.5,
+          "y": 98.4375
+        },
+        "cls": "",
+        "font": "19.2px",
+        "tag": "H1",
+        "text": "Смена 3"
+      }
+    ],
+    "hash": "#shift",
+    "scrollHeight": 1138,
+    "viewport": {
+      "height": 1124,
+      "width": 1920
+    }
+  },
+  {
+    "route": "results",
+    "elements": [
+      {
+        "bounds": {
+          "bottom": 764.875,
+          "height": 690.875,
+          "left": 205,
+          "right": 1715,
+          "top": 74,
+          "width": 1510,
+          "x": 205,
+          "y": 74
+        },
+        "cls": "game-shell",
+        "font": "16px",
+        "tag": "DIV",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 133.59375,
+          "height": 59.59375,
+          "left": 205,
+          "right": 1715,
+          "top": 74,
+          "width": 1510,
+          "x": 205,
+          "y": 74
+        },
+        "cls": "view-header",
+        "font": "16px",
+        "tag": "HEADER",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 133.59375,
+          "height": 39.59375,
+          "left": 335.65625,
+          "right": 543.796875,
+          "top": 94,
+          "width": 208.140625,
+          "x": 335.65625,
+          "y": 94
+        },
+        "cls": "",
+        "font": "36px",
+        "tag": "H1",
+        "text": "Итоги смены"
+      },
+      {
+        "bounds": {
+          "bottom": 764.875,
+          "height": 611.28125,
+          "left": 460,
+          "right": 1460,
+          "top": 153.59375,
+          "width": 1000,
+          "x": 460,
+          "y": 153.59375
+        },
+        "cls": "paper",
+        "font": "16px",
+        "tag": "SECTION",
+        "text": ""
+      }
+    ],
+    "hash": "#results",
+    "scrollHeight": 1124,
+    "viewport": {
+      "height": 1124,
+      "width": 1920
+    }
+  },
+  {
+    "route": "upgrades",
+    "elements": [
+      {
+        "bounds": {
+          "bottom": 854.40625,
+          "height": 780.40625,
+          "left": 205,
+          "right": 1715,
+          "top": 74,
+          "width": 1510,
+          "x": 205,
+          "y": 74
+        },
+        "cls": "game-shell",
+        "font": "16px",
+        "tag": "DIV",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 133.59375,
+          "height": 59.59375,
+          "left": 205,
+          "right": 1715,
+          "top": 74,
+          "width": 1510,
+          "x": 205,
+          "y": 74
+        },
+        "cls": "view-header",
+        "font": "16px",
+        "tag": "HEADER",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 133.59375,
+          "height": 39.59375,
+          "left": 335.65625,
+          "right": 620.859375,
+          "top": 94,
+          "width": 285.203125,
+          "x": 335.65625,
+          "y": 94
+        },
+        "cls": "",
+        "font": "36px",
+        "tag": "H1",
+        "text": "Улучшения кухни"
+      },
+      {
+        "bounds": {
+          "bottom": 237.40625,
+          "height": 83.8125,
+          "left": 205,
+          "right": 1715,
+          "top": 153.59375,
+          "width": 1510,
+          "x": 205,
+          "y": 153.59375
+        },
+        "cls": "upgrade-summary paper",
+        "font": "16px",
+        "tag": "SECTION",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 423.40625,
+          "height": 166,
+          "left": 205,
+          "right": 950,
+          "top": 257.40625,
+          "width": 745,
+          "x": 205,
+          "y": 257.40625
+        },
+        "cls": "paper upgrade-card  ",
+        "font": "16px",
+        "tag": "LABEL",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 423.40625,
+          "height": 166,
+          "left": 970,
+          "right": 1715,
+          "top": 257.40625,
+          "width": 745,
+          "x": 970,
+          "y": 257.40625
+        },
+        "cls": "paper upgrade-card  ",
+        "font": "16px",
+        "tag": "LABEL",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 609.40625,
+          "height": 166,
+          "left": 205,
+          "right": 950,
+          "top": 443.40625,
+          "width": 745,
+          "x": 205,
+          "y": 443.40625
+        },
+        "cls": "paper upgrade-card  ",
+        "font": "16px",
+        "tag": "LABEL",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 609.40625,
+          "height": 166,
+          "left": 970,
+          "right": 1715,
+          "top": 443.40625,
+          "width": 745,
+          "x": 970,
+          "y": 443.40625
+        },
+        "cls": "paper upgrade-card  ",
+        "font": "16px",
+        "tag": "LABEL",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 786.40625,
+          "height": 93,
+          "left": 205,
+          "right": 1715,
+          "top": 693.40625,
+          "width": 1510,
+          "x": 205,
+          "y": 693.40625
+        },
+        "cls": "paper upgrade-checkout",
+        "font": "16px",
+        "tag": "SECTION",
+        "text": ""
+      }
+    ],
+    "hash": "#upgrades",
+    "scrollHeight": 1124,
+    "viewport": {
+      "height": 1124,
+      "width": 1920
+    }
+  },
+  {
+    "route": "campaign",
+    "elements": [
+      {
+        "bounds": {
+          "bottom": 783.125,
+          "height": 709.125,
+          "left": 205,
+          "right": 1715,
+          "top": 74,
+          "width": 1510,
+          "x": 205,
+          "y": 74
+        },
+        "cls": "game-shell",
+        "font": "16px",
+        "tag": "DIV",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 133.59375,
+          "height": 59.59375,
+          "left": 205,
+          "right": 1715,
+          "top": 74,
+          "width": 1510,
+          "x": 205,
+          "y": 74
+        },
+        "cls": "view-header",
+        "font": "16px",
+        "tag": "HEADER",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 133.59375,
+          "height": 39.59375,
+          "left": 335.65625,
+          "right": 605.546875,
+          "top": 94,
+          "width": 269.890625,
+          "x": 335.65625,
+          "y": 94
+        },
+        "cls": "",
+        "font": "36px",
+        "tag": "H1",
+        "text": "Неделя на кухне"
+      }
+    ],
+    "hash": "#campaign",
+    "scrollHeight": 1124,
+    "viewport": {
+      "height": 1124,
+      "width": 1920
+    }
+  },
+  {
+    "route": "pause",
+    "elements": [
+      {
+        "bounds": {
+          "bottom": 1113.96875,
+          "height": 1039.96875,
+          "left": 197.5,
+          "right": 1707.5,
+          "top": 74,
+          "width": 1510,
+          "x": 197.5,
+          "y": 74
+        },
+        "cls": "game-shell",
+        "font": "16px",
+        "tag": "DIV",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 119.546875,
+          "height": 21.109375,
+          "left": 214.5,
+          "right": 286.5,
+          "top": 98.4375,
+          "width": 72,
+          "x": 214.5,
+          "y": 98.4375
+        },
+        "cls": "",
+        "font": "19.2px",
+        "tag": "H1",
+        "text": "Смена 3"
+      }
+    ],
+    "hash": "#pause",
+    "scrollHeight": 1138,
+    "viewport": {
+      "height": 1124,
+      "width": 1920
+    }
+  },
+  {
+    "route": "settings",
+    "elements": [
+      {
+        "bounds": {
+          "bottom": 1113.96875,
+          "height": 1039.96875,
+          "left": 197.5,
+          "right": 1707.5,
+          "top": 74,
+          "width": 1510,
+          "x": 197.5,
+          "y": 74
+        },
+        "cls": "game-shell",
+        "font": "16px",
+        "tag": "DIV",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 119.546875,
+          "height": 21.109375,
+          "left": 214.5,
+          "right": 286.5,
+          "top": 98.4375,
+          "width": 72,
+          "x": 214.5,
+          "y": 98.4375
+        },
+        "cls": "",
+        "font": "19.2px",
+        "tag": "H1",
+        "text": "Смена 3"
+      },
+      {
+        "bounds": {
+          "bottom": 852.796875,
+          "height": 581.59375,
+          "left": 722.5,
+          "right": 1182.5,
+          "top": 271.203125,
+          "width": 460,
+          "x": 722.5,
+          "y": 271.203125
+        },
+        "cls": "",
+        "font": "16px",
+        "tag": "DIALOG",
+        "text": ""
+      }
+    ],
+    "hash": "#settings",
+    "scrollHeight": 1138,
+    "viewport": {
+      "height": 1124,
+      "width": 1920
+    }
+  },
+  {
+    "route": "tutorial",
+    "elements": [
+      {
+        "bounds": {
+          "bottom": 1113.96875,
+          "height": 1039.96875,
+          "left": 197.5,
+          "right": 1707.5,
+          "top": 74,
+          "width": 1510,
+          "x": 197.5,
+          "y": 74
+        },
+        "cls": "game-shell",
+        "font": "16px",
+        "tag": "DIV",
+        "text": ""
+      },
+      {
+        "bounds": {
+          "bottom": 119.546875,
+          "height": 21.109375,
+          "left": 214.5,
+          "right": 286.5,
+          "top": 98.4375,
+          "width": 72,
+          "x": 214.5,
+          "y": 98.4375
+        },
+        "cls": "",
+        "font": "19.2px",
+        "tag": "H1",
+        "text": "Смена 3"
+      },
+      {
+        "bounds": {
+          "bottom": 802.453125,
+          "height": 480.921875,
+          "left": 722.5,
+          "right": 1182.5,
+          "top": 321.53125,
+          "width": 460,
+          "x": 722.5,
+          "y": 321.53125
+        },
+        "cls": "",
+        "font": "16px",
+        "tag": "DIALOG",
+        "text": ""
+      }
+    ],
+    "hash": "#tutorial",
+    "scrollHeight": 1138,
+    "viewport": {
+      "height": 1124,
+      "width": 1920
+    }
+  }
+]

@@ -1,0 +1,1935 @@
+{
+    "id": "upgrades",
+    "scope": "Controlled readmodel, production GamePanel/UXML/USS and PlayableKitchenView; not a played campaign or visual acceptance PASS",
+    "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+    "pairedWithHtml": true,
+    "width": 1280,
+    "height": 720,
+    "actualScreenWidth": 640,
+    "actualScreenHeight": 480,
+    "stationCount": 5,
+    "chefCount": 0,
+    "orderCount": 0,
+    "uiScale": 1.0,
+    "logicalRoot": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1280.0,
+        "height": 720.0
+    },
+    "worldViewport": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0
+    },
+    "alphaComposite": "Premultiplied UI RT over camera RT; both raw layers also saved",
+    "elements": [
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container",
+            "name": "Production UI controlled capture-container",
+            "type": "UIDocumentRootElement",
+            "text": "",
+            "classes": "unity-ui-document__root",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root",
+            "name": "game-root",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-root",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer",
+            "name": "screens-layer",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "ui-layer",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen",
+            "name": "game-screen",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-screen page-upgrades compact",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 22.0,
+                "width": 1220.0,
+                "height": 674.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/ReferencePaperSurface#reference-paper-surface",
+            "name": "reference-paper-surface",
+            "type": "ReferencePaperSurface",
+            "text": "",
+            "classes": "",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell",
+            "name": "game-shell",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-shell",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 22.0,
+                "width": 1220.0,
+                "height": 674.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 22.0,
+                "width": 1220.0,
+                "height": 674.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-header input-blocker",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 22.0,
+                "width": 1220.0,
+                "height": 54.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 22.0,
+                "width": 1220.0,
+                "height": 54.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/Button#home",
+            "name": "home",
+            "type": "Button",
+            "text": "Главное меню",
+            "classes": "unity-text-element unity-button reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "Carlito-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 26.0,
+                "width": 120.0,
+                "height": 46.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 46.0,
+                "y": 36.0,
+                "width": 88.0,
+                "height": 26.0
+            },
+            "fontSize": 13.600000381469727,
+            "requiredTextWidth": 88.0,
+            "requiredTextHeight": 18.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "header-titles",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 166.0,
+                "y": 23.0,
+                "width": 929.0,
+                "height": 53.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 166.0,
+                "y": 23.0,
+                "width": 929.0,
+                "height": 53.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#/Label#eyebrow",
+            "name": "eyebrow",
+            "type": "Label",
+            "text": "СМЕНА 1 ИЗ 6 · Ограниченная поставка",
+            "classes": "unity-text-element unity-label eyebrow reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#",
+            "fontAsset": "Carlito-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 166.0,
+                "y": 23.0,
+                "width": 929.0,
+                "height": 15.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 166.0,
+                "y": 23.0,
+                "width": 929.0,
+                "height": 15.0
+            },
+            "fontSize": 12.319999694824219,
+            "requiredTextWidth": 929.0,
+            "requiredTextHeight": 15.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#/Label#page-title",
+            "name": "page-title",
+            "type": "Label",
+            "text": "Улучшения кухни",
+            "classes": "unity-text-element unity-label page-title reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#",
+            "fontAsset": "Carlito-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 166.0,
+                "y": 38.0,
+                "width": 929.0,
+                "height": 38.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 166.0,
+                "y": 38.0,
+                "width": 929.0,
+                "height": 38.0
+            },
+            "fontSize": 30.720001220703126,
+            "requiredTextWidth": 929.0,
+            "requiredTextHeight": 38.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/Label#hud",
+            "name": "hud",
+            "type": "Label",
+            "text": "74",
+            "classes": "unity-text-element unity-label hud illustrated-hud reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "Carlito-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1115.0,
+                "y": 26.0,
+                "width": 79.0,
+                "height": 46.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1156.0,
+                "y": 36.0,
+                "width": 22.0,
+                "height": 26.0
+            },
+            "fontSize": 21.0,
+            "requiredTextWidth": 22.0,
+            "requiredTextHeight": 26.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/Button#settings",
+            "name": "settings",
+            "type": "Button",
+            "text": "Настройки",
+            "classes": "unity-text-element unity-button illustrated-button reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "Carlito-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1206.0,
+                "y": 26.0,
+                "width": 44.0,
+                "height": 46.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1207.0,
+                "y": 27.0,
+                "width": 42.0,
+                "height": 42.0
+            },
+            "fontSize": 0.0,
+            "requiredTextWidth": 42.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/Label#save-status",
+            "name": "save-status",
+            "type": "Label",
+            "text": "",
+            "classes": "unity-text-element unity-label save-status reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1250.0,
+                "y": 49.0,
+                "width": 0.0,
+                "height": 0.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1250.0,
+                "y": 49.0,
+                "width": 0.0,
+                "height": 0.0
+            },
+            "fontSize": 11.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-body",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 96.0,
+                "width": 1220.0,
+                "height": 588.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 96.0,
+                "width": 1220.0,
+                "height": 588.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content",
+            "name": "content",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-content input-blocker",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 96.0,
+                "width": 1220.0,
+                "height": 588.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 96.0,
+                "width": 1220.0,
+                "height": 588.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content",
+            "name": "campaign-content",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "campaign-content upgrades-reference",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 96.0,
+                "width": 1220.0,
+                "height": 563.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 96.0,
+                "width": 1220.0,
+                "height": 563.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/Label#campaign-summary",
+            "name": "campaign-summary",
+            "type": "Label",
+            "text": "Не больше одного нового улучшения между сменами. Выберите вариант или откажитесь. Оплата — только после «Готовиться к смене».",
+            "classes": "unity-text-element unity-label card-title reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content",
+            "fontAsset": "Carlito-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 96.0,
+                "width": 1220.0,
+                "height": 30.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 47.0,
+                "y": 103.0,
+                "width": 1186.0,
+                "height": 16.0
+            },
+            "fontSize": 12.800000190734864,
+            "requiredTextWidth": 1186.0,
+            "requiredTextHeight": 16.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards",
+            "name": "campaign-cards",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "campaign-cards",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 138.0,
+                "width": 1220.0,
+                "height": 324.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 138.0,
+                "width": 1220.0,
+                "height": 324.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root",
+            "name": "card-root",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-card upgrade-card illustrated-upgrade",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 138.0,
+                "width": 599.0,
+                "height": 152.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 45.0,
+                "y": 153.0,
+                "width": 569.0,
+                "height": 120.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/Image#upgrade-art-1",
+            "name": "upgrade-art-1",
+            "type": "Image",
+            "text": "",
+            "classes": "unity-image reference-art",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 45.0,
+                "y": 153.0,
+                "width": 120.0,
+                "height": 120.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 45.0,
+                "y": 153.0,
+                "width": 120.0,
+                "height": 120.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "upgrade-info",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 168.0,
+                "width": 435.0,
+                "height": 91.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 168.0,
+                "width": 435.0,
+                "height": 91.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/Label#card-title",
+            "name": "card-title",
+            "type": "Label",
+            "text": "Острый инструмент",
+            "classes": "unity-text-element unity-label card-title reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#",
+            "fontAsset": "Carlito-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 168.0,
+                "width": 435.0,
+                "height": 22.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 168.0,
+                "width": 435.0,
+                "height": 22.0
+            },
+            "fontSize": 17.600000381469728,
+            "requiredTextWidth": 435.0,
+            "requiredTextHeight": 22.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/Label#card-detail",
+            "name": "card-detail",
+            "type": "Label",
+            "text": "Разделка быстрее на 20%",
+            "classes": "unity-text-element unity-label card-detail reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 203.0,
+                "width": 435.0,
+                "height": 18.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 203.0,
+                "width": 435.0,
+                "height": 18.0
+            },
+            "fontSize": 13.600000381469727,
+            "requiredTextWidth": 435.0,
+            "requiredTextHeight": 18.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content",
+            "name": "card-content",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "card-content",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 231.0,
+                "width": 435.0,
+                "height": 28.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 231.0,
+                "width": 435.0,
+                "height": 28.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content/RadioButton#upgrade-1",
+            "name": "upgrade-1",
+            "type": "RadioButton",
+            "text": "",
+            "classes": "unity-base-field unity-radio-button",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 231.0,
+                "width": 182.0,
+                "height": 28.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 231.0,
+                "width": 182.0,
+                "height": 28.0
+            },
+            "fontSize": 14.399999618530274,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content/RadioButton#upgrade-1/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "60 ◉",
+            "classes": "unity-text-element unity-label unity-base-field__label unity-radio-button__label reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content/RadioButton#upgrade-1",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 231.0,
+                "width": 150.0,
+                "height": 28.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 231.0,
+                "width": 150.0,
+                "height": 28.0
+            },
+            "fontSize": 14.399999618530274,
+            "requiredTextWidth": 150.0,
+            "requiredTextHeight": 24.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content/RadioButton#upgrade-1/VisualElement#/VisualElement#/VisualElement#unity-checkmark",
+            "name": "unity-checkmark",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "unity-radio-button__checkmark",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content/RadioButton#upgrade-1/VisualElement#/VisualElement#",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 342.0,
+                "y": 239.0,
+                "width": 12.0,
+                "height": 12.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 342.0,
+                "y": 239.0,
+                "width": 12.0,
+                "height": 12.0
+            },
+            "fontSize": 14.399999618530274,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root",
+            "name": "card-root",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-card upgrade-card illustrated-upgrade",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 649.0,
+                "y": 138.0,
+                "width": 599.0,
+                "height": 152.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 664.0,
+                "y": 153.0,
+                "width": 569.0,
+                "height": 120.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/Image#upgrade-art-2",
+            "name": "upgrade-art-2",
+            "type": "Image",
+            "text": "",
+            "classes": "unity-image reference-art",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 664.0,
+                "y": 153.0,
+                "width": 120.0,
+                "height": 120.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 664.0,
+                "y": 153.0,
+                "width": 120.0,
+                "height": 120.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "upgrade-info",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 168.0,
+                "width": 435.0,
+                "height": 91.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 168.0,
+                "width": 435.0,
+                "height": 91.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/Label#card-title",
+            "name": "card-title",
+            "type": "Label",
+            "text": "Мощная конфорка",
+            "classes": "unity-text-element unity-label card-title reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#",
+            "fontAsset": "Carlito-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 168.0,
+                "width": 435.0,
+                "height": 22.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 168.0,
+                "width": 435.0,
+                "height": 22.0
+            },
+            "fontSize": 17.600000381469728,
+            "requiredTextWidth": 435.0,
+            "requiredTextHeight": 22.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/Label#card-detail",
+            "name": "card-detail",
+            "type": "Label",
+            "text": "Плита быстрее на 20%",
+            "classes": "unity-text-element unity-label card-detail reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 203.0,
+                "width": 435.0,
+                "height": 18.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 203.0,
+                "width": 435.0,
+                "height": 18.0
+            },
+            "fontSize": 13.600000381469727,
+            "requiredTextWidth": 435.0,
+            "requiredTextHeight": 18.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content",
+            "name": "card-content",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "card-content",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 231.0,
+                "width": 435.0,
+                "height": 28.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 231.0,
+                "width": 435.0,
+                "height": 28.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content/RadioButton#upgrade-2",
+            "name": "upgrade-2",
+            "type": "RadioButton",
+            "text": "",
+            "classes": "unity-base-field unity-radio-button",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 231.0,
+                "width": 182.0,
+                "height": 28.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 231.0,
+                "width": 182.0,
+                "height": 28.0
+            },
+            "fontSize": 14.399999618530274,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content/RadioButton#upgrade-2/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "80 ◉",
+            "classes": "unity-text-element unity-label unity-base-field__label unity-radio-button__label reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content/RadioButton#upgrade-2",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 231.0,
+                "width": 150.0,
+                "height": 28.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 231.0,
+                "width": 150.0,
+                "height": 28.0
+            },
+            "fontSize": 14.399999618530274,
+            "requiredTextWidth": 150.0,
+            "requiredTextHeight": 24.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root",
+            "name": "card-root",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-card upgrade-card illustrated-upgrade",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 310.0,
+                "width": 599.0,
+                "height": 152.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 45.0,
+                "y": 325.0,
+                "width": 569.0,
+                "height": 120.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/Image#upgrade-art-4",
+            "name": "upgrade-art-4",
+            "type": "Image",
+            "text": "",
+            "classes": "unity-image reference-art",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 45.0,
+                "y": 325.0,
+                "width": 120.0,
+                "height": 120.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 45.0,
+                "y": 325.0,
+                "width": 120.0,
+                "height": 120.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "upgrade-info",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 340.0,
+                "width": 435.0,
+                "height": 91.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 340.0,
+                "width": 435.0,
+                "height": 91.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/Label#card-title",
+            "name": "card-title",
+            "type": "Label",
+            "text": "Удобная сборка",
+            "classes": "unity-text-element unity-label card-title reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#",
+            "fontAsset": "Carlito-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 340.0,
+                "width": 435.0,
+                "height": 22.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 340.0,
+                "width": 435.0,
+                "height": 22.0
+            },
+            "fontSize": 17.600000381469728,
+            "requiredTextWidth": 435.0,
+            "requiredTextHeight": 22.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/Label#card-detail",
+            "name": "card-detail",
+            "type": "Label",
+            "text": "Сборка быстрее на 20%",
+            "classes": "unity-text-element unity-label card-detail reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 375.0,
+                "width": 435.0,
+                "height": 18.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 375.0,
+                "width": 435.0,
+                "height": 18.0
+            },
+            "fontSize": 13.600000381469727,
+            "requiredTextWidth": 435.0,
+            "requiredTextHeight": 18.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content",
+            "name": "card-content",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "card-content",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 403.0,
+                "width": 435.0,
+                "height": 28.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 403.0,
+                "width": 435.0,
+                "height": 28.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content/RadioButton#upgrade-4",
+            "name": "upgrade-4",
+            "type": "RadioButton",
+            "text": "",
+            "classes": "unity-base-field unity-radio-button",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 403.0,
+                "width": 182.0,
+                "height": 28.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 403.0,
+                "width": 182.0,
+                "height": 28.0
+            },
+            "fontSize": 14.399999618530274,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content/RadioButton#upgrade-4/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "60 ◉",
+            "classes": "unity-text-element unity-label unity-base-field__label unity-radio-button__label reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content/RadioButton#upgrade-4",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 403.0,
+                "width": 150.0,
+                "height": 28.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 179.0,
+                "y": 403.0,
+                "width": 150.0,
+                "height": 28.0
+            },
+            "fontSize": 14.399999618530274,
+            "requiredTextWidth": 150.0,
+            "requiredTextHeight": 24.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root",
+            "name": "card-root",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-card upgrade-card illustrated-upgrade",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 649.0,
+                "y": 310.0,
+                "width": 599.0,
+                "height": 152.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 664.0,
+                "y": 325.0,
+                "width": 569.0,
+                "height": 120.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/Image#upgrade-art-8",
+            "name": "upgrade-art-8",
+            "type": "Image",
+            "text": "",
+            "classes": "unity-image reference-art",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 664.0,
+                "y": 325.0,
+                "width": 120.0,
+                "height": 120.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 664.0,
+                "y": 325.0,
+                "width": 120.0,
+                "height": 120.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "upgrade-info",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 340.0,
+                "width": 435.0,
+                "height": 91.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 340.0,
+                "width": 435.0,
+                "height": 91.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/Label#card-title",
+            "name": "card-title",
+            "type": "Label",
+            "text": "Обучение команды",
+            "classes": "unity-text-element unity-label card-title reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#",
+            "fontAsset": "Carlito-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 340.0,
+                "width": 435.0,
+                "height": 22.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 340.0,
+                "width": 435.0,
+                "height": 22.0
+            },
+            "fontSize": 17.600000381469728,
+            "requiredTextWidth": 435.0,
+            "requiredTextHeight": 22.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/Label#card-detail",
+            "name": "card-detail",
+            "type": "Label",
+            "text": "Движение быстрее на 15%",
+            "classes": "unity-text-element unity-label card-detail reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 375.0,
+                "width": 435.0,
+                "height": 18.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 375.0,
+                "width": 435.0,
+                "height": 18.0
+            },
+            "fontSize": 13.600000381469727,
+            "requiredTextWidth": 435.0,
+            "requiredTextHeight": 18.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content",
+            "name": "card-content",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "card-content",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 403.0,
+                "width": 435.0,
+                "height": 28.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 403.0,
+                "width": 435.0,
+                "height": 28.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content/RadioButton#upgrade-8",
+            "name": "upgrade-8",
+            "type": "RadioButton",
+            "text": "",
+            "classes": "unity-base-field unity-radio-button",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 403.0,
+                "width": 182.0,
+                "height": 28.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 403.0,
+                "width": 182.0,
+                "height": 28.0
+            },
+            "fontSize": 14.399999618530274,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content/RadioButton#upgrade-8/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "75 ◉",
+            "classes": "unity-text-element unity-label unity-base-field__label unity-radio-button__label reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#campaign-cards/VisualElement#card-root/VisualElement#/VisualElement#card-content/RadioButton#upgrade-8",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 403.0,
+                "width": 150.0,
+                "height": 28.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 798.0,
+                "y": 403.0,
+                "width": 150.0,
+                "height": 28.0
+            },
+            "fontSize": 14.399999618530274,
+            "requiredTextWidth": 150.0,
+            "requiredTextHeight": 24.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#card-root",
+            "name": "card-root",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-card upgrade-card skip-upgrade-card",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 474.0,
+                "width": 1220.0,
+                "height": 53.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 43.0,
+                "y": 481.0,
+                "width": 1194.0,
+                "height": 37.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#card-root/VisualElement#card-content",
+            "name": "card-content",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "card-content",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#card-root",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 43.0,
+                "y": 481.0,
+                "width": 212.0,
+                "height": 37.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 43.0,
+                "y": 481.0,
+                "width": 212.0,
+                "height": 37.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#card-root/VisualElement#card-content/RadioButton#upgrade-0",
+            "name": "upgrade-0",
+            "type": "RadioButton",
+            "text": "",
+            "classes": "unity-base-field unity-radio-button",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#card-root/VisualElement#card-content",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 47.0,
+                "y": 483.0,
+                "width": 204.0,
+                "height": 32.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 47.0,
+                "y": 485.0,
+                "width": 204.0,
+                "height": 28.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#card-root/VisualElement#card-content/RadioButton#upgrade-0/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Без нового улучшения · 0",
+            "classes": "unity-text-element unity-label unity-base-field__label unity-radio-button__label reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#card-root/VisualElement#card-content/RadioButton#upgrade-0",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 47.0,
+                "y": 485.0,
+                "width": 172.0,
+                "height": 28.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 47.0,
+                "y": 485.0,
+                "width": 172.0,
+                "height": 28.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 172.0,
+            "requiredTextHeight": 20.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/Label#campaign-detail",
+            "name": "campaign-detail",
+            "type": "Label",
+            "text": "После выбора останется 14 ◉. Минимум на недостающие продукты: 14 ◉.\nОриентир на четыре порции каждого блюда: 60 ◉. На полный ориентир не хватает. Можно продолжить, но победа не гарантирована.",
+            "classes": "unity-text-element unity-label card-detail upgrade-checkout reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 539.0,
+                "width": 1220.0,
+                "height": 63.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 47.0,
+                "y": 549.0,
+                "width": 1186.0,
+                "height": 43.0
+            },
+            "fontSize": 12.800000190734864,
+            "requiredTextWidth": 1186.0,
+            "requiredTextHeight": 43.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "reference-footer",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 610.0,
+                "width": 1220.0,
+                "height": 49.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 610.0,
+                "width": 1220.0,
+                "height": 49.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#/VisualElement#actions",
+            "name": "actions",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-actions",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 610.0,
+                "width": 1220.0,
+                "height": 49.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 610.0,
+                "width": 1220.0,
+                "height": 49.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#/VisualElement#actions/Button#edit-next-plan",
+            "name": "edit-next-plan",
+            "type": "Button",
+            "text": "Изменить план",
+            "classes": "unity-text-element unity-button reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#/VisualElement#actions",
+            "fontAsset": "Carlito-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 722.0,
+                "y": 613.0,
+                "width": 123.0,
+                "height": 44.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 737.0,
+                "y": 624.0,
+                "width": 93.0,
+                "height": 20.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 93.0,
+            "requiredTextHeight": 18.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#/VisualElement#actions/Button#replay-completed",
+            "name": "replay-completed",
+            "type": "Button",
+            "text": "Переиграть завершённую",
+            "classes": "unity-text-element unity-button illustrated-button reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#/VisualElement#actions",
+            "fontAsset": "Carlito-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 856.0,
+                "y": 613.0,
+                "width": 210.0,
+                "height": 44.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 893.0,
+                "y": 624.0,
+                "width": 158.0,
+                "height": 20.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 158.0,
+            "requiredTextHeight": 18.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#/VisualElement#actions/Button#confirm-advance",
+            "name": "confirm-advance",
+            "type": "Button",
+            "text": "Готовиться к смене",
+            "classes": "unity-text-element unity-button primary illustrated-button reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#campaign-content/VisualElement#/VisualElement#actions",
+            "fontAsset": "Carlito-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1077.0,
+                "y": 613.0,
+                "width": 170.0,
+                "height": 44.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1114.0,
+                "y": 624.0,
+                "width": 118.0,
+                "height": 20.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 118.0,
+            "requiredTextHeight": 18.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/PaperGrain#",
+            "name": "",
+            "type": "PaperGrain",
+            "text": "",
+            "classes": "paper-grain",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 96.0,
+                "width": 1220.0,
+                "height": 588.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 96.0,
+                "width": 1220.0,
+                "height": 588.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar",
+            "name": "crew-bar",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "crew-bar input-blocker",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 696.0,
+                "width": 1220.0,
+                "height": 0.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 696.0,
+                "width": 1220.0,
+                "height": 0.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#transients-layer",
+            "name": "transients-layer",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "ui-layer",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#windows-layer",
+            "name": "windows-layer",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "ui-layer",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#popups-layer",
+            "name": "popups-layer",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "ui-layer",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#loading-layer",
+            "name": "loading-layer",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "ui-layer",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root",
+            "fontAsset": "Carlito-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        }
+    ]
+}

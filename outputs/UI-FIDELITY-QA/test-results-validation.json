@@ -1,0 +1,43 @@
+{
+  "result": "PASS",
+  "scope": "Latest exact portable-SDF font rerun; strict intrinsic text/clipping, mandatory price/cost/conditions and no-save visibility retained.",
+  "total": 381,
+  "passed": 381,
+  "failed": 0,
+  "skipped": 0,
+  "baselineRetained": 373,
+  "added": {
+    "inputEdit": 1,
+    "inputPlay": 1,
+    "uiGeometryPlay": 1,
+    "renderEdit": 4,
+    "portableFontEdit": 1
+  },
+  "delivery": "UTF8/LF, root originals unchanged; semantic equality checked.",
+  "results": [
+    {
+      "source": "work/ui-fidelity/verified-editmode.xml",
+      "delivered": "editmode-results.xml",
+      "total": 300,
+      "passed": 300,
+      "failed": 0,
+      "skipped": 0,
+      "duration": 22.0522981,
+      "sourceSha256": "a8cacb1a43e5cf9733ce1f4db57e9a5b2ba8a9572e747818de3026ef1e9ea610",
+      "deliveredLfSha256": "90c8ddb1fddbcb8324767ba17cb4b1ab0f896282a3384cdc0cfb6d39d0c1e946",
+      "semanticEquivalentToRootXml": true
+    },
+    {
+      "source": "work/ui-fidelity/verified-playmode.xml",
+      "delivered": "playmode-results.xml",
+      "total": 81,
+      "passed": 81,
+      "failed": 0,
+      "skipped": 0,
+      "duration": 16.5543017,
+      "sourceSha256": "fd5e40bb0dfe6fa35345bc02ca03a2bba9a37d90a69b42f649d4abb498aa5bbf",
+      "deliveredLfSha256": "5a232f08aae6097d3339a7615a55c611f3b3eb298c0dbeaa78ea8f6279c95a22",
+      "semanticEquivalentToRootXml": true
+    }
+  ]
+}

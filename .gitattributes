@@ -27,3 +27,7 @@ outputs/G4-QA/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab
 outputs/G4-QA/history/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 outputs/UI-FIDELITY-QA/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 outputs/UI-FIDELITY-QA/final/**/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Preserve exported report bytes and original test evidence hashes.
+outputs/UI-FIDELITY-QA/*.pdf binary
+outputs/UI-FIDELITY-QA/*.xml -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

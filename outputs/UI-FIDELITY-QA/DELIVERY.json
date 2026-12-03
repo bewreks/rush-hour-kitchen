@@ -1,0 +1,18 @@
+{
+  "destination": "Telegram Desktop / Saved Messages (user own Избранное)",
+  "status": "SENT_AND_VISUALLY_CONFIRMED",
+  "observedAtUtc": "2026-12-03T07:50:29.634642+00:00",
+  "evidence": "Both file bubbles visible under Saved Messages header with filename, size, complete file icon and double checks; no upload progress/cancel/error. PDF10:47 andZIP10:50 local. Private chat screenshot deliberately not published.",
+  "files": [
+    {
+      "path": "outputs/UI-FIDELITY-QA/Rush-Hour-Kitchen-UI-Report.pdf",
+      "bytes": 25664880,
+      "sha256": "0f46bc2207a5433136e579d3c081e59e14ad07779e2c51982d25ef4a678a021a"
+    },
+    {
+      "path": "outputs/Rush-Hour-Kitchen-UI-Comparisons.zip",
+      "bytes": 44817682,
+      "sha256": "71bf687264223da237edddbd83c311002d58cfc12fa920872cf07ee1cf34b82d"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "result": "PASS",
+  "scope": "Independent on-disk hashes, exact16vertex delta arithmetic, bounds and audit-report consistency; Blender mesh/ray execution performed by architecture agent, not rerun by QA. Unity imported final render remains a separate check.",
+  "intentionalGeometryChange": {
+    "changedModel": "serving-hatch",
+    "changedNativeVertices": 16,
+    "inwardMeters": 0.001,
+    "coplanarPairsBefore": 11,
+    "coplanarPairsAfter": 0,
+    "worldBoundsUnchanged": true,
+    "moduleDimensionsMeters": [
+      2,
+      0.15,
+      1.52
+    ],
+    "unchangedOtherSourceHashes": 29
+  },
+  "evidenceSha256": {
+    "staged-fix.json": "ebd3c8cbee6d1d7feba0a9ae10468367832bf5f8a81e768ac628945158649044",
+    "coplanar-audit-before.json": "f99249bab1fbae35237aef9058c28a74eee8b7749314cbbc151623062382dd76",
+    "coplanar-audit-after.json": "db2c5f39934b8696ccebeba3f340fbe622d26cf2b398d59c3f29a8aedc12ed44"
+  },
+  "committedSourceSha256": {
+    "kitchen": "dd342fcc825489d76f6aaf6ed7adb2f340d7a44df526dbfd4b4bd0113a709e00",
+    "module_blend": "4091d30016b8a6d502f1ec4e51ecbe88438371b8afdb8998ffcd33fb99988802",
+    "module_glb": "25ea231ccefb680fe8145b6769a59370118dc5155a365bb99293af89d123233d",
+    "fbx": "b63ee27c442d3a3989f40c5c992e4f0a84b44cceeda5258c09563d87de675de5"
+  }
+}

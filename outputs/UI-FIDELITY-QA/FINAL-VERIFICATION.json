@@ -1,0 +1,286 @@
+{
+  "tests": {
+    "edit_passed": 300,
+    "play_passed": 81,
+    "passed": 381,
+    "failed": 0,
+    "skipped": 0
+  },
+  "build": {
+    "editor": "6000.3.24f1",
+    "result": "Succeeded",
+    "path": "E:\\Work\\rush-hour-kitchen\\work\\ui-fidelity-web",
+    "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+    "bytes": 129667353,
+    "seconds": 41.6389018,
+    "errors": 0,
+    "warnings": 0,
+    "isolatedStorageFailureHarness": false
+  },
+  "publication": {
+    "commit": "59d421fe7b61d7f79a069d55409c3e6d8c688018",
+    "parent": "16632989dd5089ba7c8c939177ca259b201ecb4b",
+    "tree": "947378bd5b8d19bfbef7dab42d6b7cbdae794614",
+    "sourceCommit": "0367cb042150c6f002130078faaaa4a95f02bc1b",
+    "url": "https://bewreks.github.io/rush-hour-kitchen/",
+    "method": "isolated index; source and existing deployment worktrees preserved",
+    "normalGame": true,
+    "files": [
+      ".nojekyll",
+      "Build/2ee25c79cc3936306d5eae2afaad2b9a.loader.js",
+      "Build/47f89850d7ce1f87aa0a8b9bfc8a27dd.wasm",
+      "Build/ca4a4fed5bafeded614b7f9fa90ce2a7.framework.js",
+      "Build/e91654b5eb513af556c7ea53de0745e2.data",
+      "StreamingAssets/aa/AddressablesLink/link.xml",
+      "StreamingAssets/aa/WebGL/rhkgameaudio_assets_all_7d17748caef6f34e451aadca004bd510.bundle",
+      "StreamingAssets/aa/WebGL/rhklocaleventdiagnostics_assets_all_8b524aff9888563d3d0eb43452b2cd3b.bundle",
+      "StreamingAssets/aa/catalog.bin",
+      "StreamingAssets/aa/catalog.hash",
+      "StreamingAssets/aa/settings.json",
+      "index.html"
+    ]
+  },
+  "http": {
+    "status": "PASS",
+    "files": 11
+  },
+  "captures": {
+    "states": 16,
+    "sizes": [
+      [
+        1280,
+        720
+      ],
+      [
+        1920,
+        1080
+      ]
+    ],
+    "composites": 32,
+    "pairedHtmlStates": 11,
+    "controlledFixtures": true
+  },
+  "documents": {
+    "baseline": "12384d007622a0885cbe433db7d7feaa0d364a0e",
+    "scope": "Requirement/acceptance/decision identity and original GDD numeric tables; not a declaration of visual or human acceptance",
+    "ids": {
+      "REQ": {
+        "before": 88,
+        "after": 88,
+        "removed": [],
+        "added": []
+      },
+      "AC": {
+        "before": 88,
+        "after": 88,
+        "removed": [],
+        "added": []
+      },
+      "DEC": {
+        "before": 44,
+        "after": 44,
+        "removed": [],
+        "added": []
+      }
+    },
+    "copies": {
+      "GDD.md": {
+        "identical": true,
+        "sha256": "fb253b43baea7ee6f8da4b35a6bce17bdee7a8ccda04b4d7bd01470422ff73a7"
+      },
+      "TECHNICAL-SPEC.md": {
+        "identical": true,
+        "sha256": "ab75054db6250c9ca9685082022f2848bd626673a1f129bbf75ea9baafe44cdd"
+      }
+    },
+    "numericGddRows": {
+      "before": 27,
+      "missing": []
+    },
+    "allRequirementReferences": {
+      "before": 96,
+      "after": 96,
+      "removed": [],
+      "added": []
+    },
+    "status": "PASS"
+  },
+  "browser_summary": [
+    "Реальный опубликованный WebGL: главное меню → продолжение → меню блюд → закупка → кухня → настройки → рабочая смена. Кириллица, галочки и обозначения валюты отображаются без квадратов.",
+    "Продолжено сохранение второй смены: прогноз 14 заказов / цель 9, закупка 113, деньги 193 → 80. Настройки открываются и закрываются; кухня и шесть карточек сотрудников видимы без прокрутки.",
+    "Полная смена 2: 240,021 с без пауз, 1920×1080; средний цикл рендера 239,59 FPS, все 240 из 240 секундных интервалов не ниже 30 FPS. Это рабочий ПК, не ВМ 4 ГБ и не проверка самой нагруженной шестой смены.",
+    "Смена дошла до итогов: выдано 6 при цели 9, потеряно 8, остаток 130. Прогон без вмешательства проверял работу и рендер; победа или качество баланса им не утверждаются."
+  ],
+  "openAcceptance": [
+    "Human audio approval",
+    "Human bottleneck and improved retry",
+    "Full native Chrome/Edge input-focus matrix",
+    "Formal 4GB VM performance"
+  ],
+  "files": {
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-campaign.geometry.json": "b1b1bba2260be1b28fcb077a8aa806178a105f57620bc47623a44b5b22127bb6",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-campaign.png": "cfdd6b977a5f153a64ce2e4f2b81afea6f056ba169f4435e9319587cf5b653bd",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-home.geometry.json": "14b4a53ae611e42b46f8797a868cd2f4de3c5216ee72b717268ccd2dda466b21",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-home.png": "668f3746958e4fbeac3a45cc84552eddff6a5ffd92e28297097a53419f80e94c",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-layout.geometry.json": "29ddfd66d2405b250482a2a286c38a24179d65c939a2cdbdaa4e315c591e2ec9",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-layout.png": "318bf75846d2390de6f2c769649e1b155a30e934c8020b25fcc81ad4dd60bb32",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-loading-error.geometry.json": "1d1046ea19d07edc83a2834a831e2f6670486cd909c9f514d9f120d4422d2041",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-loading-error.png": "e1a6331320a4fbab0514f1be1745a97f738af81c7df0bf745c1a6aca605c1bb0",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-loading.geometry.json": "102c504d970ef492b299086f6ce2623ededc7f8a6823c5fc14d48bd4142a9a37",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-loading.png": "ee5b3d6af21fe07a19e5dc126e0a2512fd198e94d66723ce43d4ebe87e0913ed",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-menu.geometry.json": "edef399755d034c46a2ddba798bb78838f10fc0a3524f249daeb4381111e3111",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-menu.png": "00c98d04d89b474c0c6d728ad2269f80078a58dac1d1449e521c8d5370640ab7",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-new-campaign-confirm.geometry.json": "9b22b8a52955f7ead0ad923b9654f6c7790ac65ada3cf101eb1e26e165be67e6",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-new-campaign-confirm.png": "113c13685a50e7f59ab01c49729112f47a0cb95975345b2ee35b0c833d58afaa",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-no-save-consent.geometry.json": "ebb7ff646739393d2aab19f8f577b51b297c97a0202b91ffcd8111550508a019",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-no-save-consent.png": "0321cc43571e93eaac71a46097c2910796f0cde6e6df1bb5b910035192934b97",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-pause.geometry.json": "6b8586fc44155a0c981f370fa27f2e1f2d3870ec39b0beeabe118ca69743b7d5",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-pause.png": "d7567d99e7f049401f89e77a953b4d8728a4b8fcaf94c13cbda6164ca81b2fd4",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-recovery.geometry.json": "1ff31ff7da9c5c93ed8d803164a46005912704937acd5f9c2dd440f0f080c02e",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-recovery.png": "1ae198410b636e39bac1d12609cef0feae1304081d4b1e43095bb4894df5adba",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-results.geometry.json": "9d8371d36c052501e66a2865f76ed84ff89fa5aa9a60db7b9286ba0069f333ff",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-results.png": "555223b1e986b8122d7f7fc6c24ad01f9bbb6e264113de8fa035ed30cdf5c417",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-settings.geometry.json": "9358453419c3e25bffaa4ce874e821358ef2a34e3b9bbe15b4cdbf411d556355",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-settings.png": "8b15068a2397255dca3e56432c31cfdddfa94a0ca54873dc6884c8e575de927e",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-shift.geometry.json": "5bf1ca05673cd5de4db1322b2d4fa38663987b04605c1214b395f2faae04452e",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-shift.png": "54c385e15db51db8f47fba67ba70be8e7dafd437cfd90bca6fae6a9bc099e432",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-shopping.geometry.json": "ce6019e6fd345f6fa54ced3f42717b25d38371d32dea8625b4c523be785cd6dd",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-shopping.png": "354611ce6e7755f4f60a55c834557e1c3c7ae8b64c5444ee5a3a1e3780df382f",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-tutorial.geometry.json": "da557ad1c5681eadb1f95a5fce2362e1ae4ce2a2149f07811fd7a59605ed33e6",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-tutorial.png": "cfd2e233eef824a8b0a2b56a854fcd59e12da4b539a36f7fedd89c08e5b4a720",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-upgrades.geometry.json": "3e0b8ed9e3ae0cacf3a1837b7092f6d20e6662a55da0b876e0d728cd5f525f93",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-upgrades.png": "0f47da5ebec81f7716f9dc4939ca9ecb239fd28b77fdc325cd703b85965d175c",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-campaign.geometry.json": "77ddd320a8b07488b683b6323c904ae0100957fdcc52bba4ed24c03685c8e5ef",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-campaign.png": "1b5d8a46ee1fe5310c7f849171fd1f75eaa1a00f8d0bbddd5594c8dbb6601da8",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-home.geometry.json": "6852bf74403dcc588fac38445bddbae1d65dd02d0ff2bd36600c33f4581145dd",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-home.png": "70c0929564203e3ea27bdc72f98627cf56b47e6c19a3132cc614b49983f49e46",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-layout.geometry.json": "63de8636d789479579fbf2efdb278083628dc7beccd5a492893d9bbba7b182eb",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-layout.png": "085e3e8076909cccc193b0f9f5f0d0c75081d09c21a4c127e4757d2debd36d72",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-loading-error.geometry.json": "391ebb4de2f5d43ce657553039df8577176cf86bb0c2ebed5b6a19a1784dcc55",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-loading-error.png": "e0fdbe994bfd7698c19cf1662cf9397b5f04a428ca879c1adecdbdf2795dc582",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-loading.geometry.json": "5e603a72a1a6702ea7eb308ed54a0e734029a5d975b1514fa38156904d2869be",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-loading.png": "3b9c3dd5f4822641c060645450f93d25803afffd5d865c0b0e83c94dd03d7060",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-menu.geometry.json": "614034e3dda45e39c59355e28125e4156432741ea457ea35f8ccf477b3c24712",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-menu.png": "7345d58cd704e4449981fe7702256dce338b330fe5797e98b1bf36ef7bd03dea",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-new-campaign-confirm.geometry.json": "bcaed89ab24d3deb338ebfa5477ef6aba20640540a6f3b60dc8e5df139464325",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-new-campaign-confirm.png": "687e00fad20bab8ca05f1f0cb07650bbdc99d7b6b4d7d5ad3b4e677b6f6dbca0",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-no-save-consent.geometry.json": "1309492e7301eca1504758e7ce46acfdc7f90dd4a86994a99b5201e7b89d80db",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-no-save-consent.png": "6a45fee51eea96a027c9ae16b829ea19a998b753d29621e046270c4ff25bba2d",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-pause.geometry.json": "02fad00aecd98ef6dae2e05e26971600173bdf847b1e8049e6b6eef046413d6e",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-pause.png": "4abc791d255c0ae143951a68967e7a18a67bda11359ad8f7d18d059790338357",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-recovery.geometry.json": "6885af3fc9d100e5fd910fabac11c46035a073879839fd87c899a1cde8f4ca41",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-recovery.png": "c4d6f1d4beb6fd73f3398ed343b95152e927f191b68e494f6fc6f394be30e223",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-results.geometry.json": "a929cdd58209c8e9bd4f651843592521ff93392873cdd55fd22e45794925b51e",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-results.png": "1fa3d5e388ea5244d23c4a819c2fc4348502406c6a37b0b948d0e603e0e16b30",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-settings.geometry.json": "0e6bae12b1e42ffc35911d6a7be80835df40ab99100b3e7ecbc881c701dd8f16",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-settings.png": "208be6f26f5f929f732e76ee5c3b8b30babf68b2bc22b7c1026a5a5a73524f4e",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-shift.geometry.json": "23ffdb7e6bd3dc27f8ac5006f1a6c8be674970f9e0c28b912df6505b4a34fbd2",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-shift.png": "6cee28b4cb3e392dc4f1afd4e358b59f5e49d3dba664cfe1259da4c92ec04c26",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-shopping.geometry.json": "8fe5828b4fc0e5020c801e2d16cd66a773b6d8dd978ef731c41c216d190cee98",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-shopping.png": "8f23640fa6e2010b5e438e0cc22a66f2b2a743d3748c829d6eb63e95e577b23f",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-tutorial.geometry.json": "8d76d5ab6cedbdc7d1b715aba48abdc447596dcfb1ec9e70a49a37cb17397f11",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-tutorial.png": "4b2f299b639ebdd1060a07237752a15c7aa2e9002392b30e0153e5e1bd2b8a4a",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-upgrades.geometry.json": "684684485262662b2379fceb2742076c3ec1b2c2d984293004ccbc60c241ab9d",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-upgrades.png": "4109b3f4ad55c81bc53d8b1b74e04a1082b075e2305c10b8c0b743877de4830c",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/capture-run-result.json": "a349dc10ab8cca5b30594ff2f5105ce5249d4c58871601bd8387aa3aa5d265d3",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/panel-settings-source.json": "fef053d55d2601dd241efb959d34fa188cb717e5ff53b9e2fa523af0f0ac215a",
+    "outputs/UI-FIDELITY-QA/final/runtime-portable/scene-authoring.json": "01238f91eadeefc8451c38c19b5109b38caecb28b0433ca11f3f30529781a909",
+    "outputs/UI-FIDELITY-QA/final/render/after-material-0.jpg": "34d533ef6d73d437426a1948073e2ba777a6a152a17e167287c708a9b6057aa1",
+    "outputs/UI-FIDELITY-QA/final/render/after-material-180.jpg": "796156fdcda8debc22f7b21efd4a52d065fedffe5eb6bd9d363570227bc3e7b2",
+    "outputs/UI-FIDELITY-QA/final/render/after-material-270.jpg": "d0776769ff2c9975879313a131200a753cd9eb8f11f6e1e80786ded3dfc08a17",
+    "outputs/UI-FIDELITY-QA/final/render/after-material-90.jpg": "4dacddfd895a424f9eac500d31a4f3e6eb41f1be536ea6901e5625462362dae0",
+    "outputs/UI-FIDELITY-QA/final/render/before-material-0.jpg": "33c25f372855109c5eb51d37ad2f13306dd624ae0feece9fa92ed6bafaae65f7",
+    "outputs/UI-FIDELITY-QA/final/render/before-material-180.jpg": "2030d8c67f463c677613b938a2158250263ae9ef54b99a184892358ffc8f8f04",
+    "outputs/UI-FIDELITY-QA/final/render/before-material-270.jpg": "c35fc2b06b3bf08f65057adcc119c54583e046de05ff8d9fff9d994061b58d34",
+    "outputs/UI-FIDELITY-QA/final/render/before-material-90.jpg": "a15a56b060fc30002b856daf5ae35cfe16be9f370aded5f7f0376a21159d82b3",
+    "outputs/UI-FIDELITY-QA/final/render/public-portable-home.jpg": "4428d92c5457ccc59e80baff8f4c14e43e1c45f3064e1970f122085e9d8b4d1f",
+    "outputs/UI-FIDELITY-QA/final/render/public-portable-layout.jpg": "77ba841289f85013e671988e0b0af0b7ee00f617103d20861ecacd4e80935932",
+    "outputs/UI-FIDELITY-QA/final/render/public-portable-menu.jpg": "ee542bbd1ee28c584b86300648155a837046cd2f575e3bd77f7fbbf0932ab88e",
+    "outputs/UI-FIDELITY-QA/final/render/public-portable-results.jpg": "0c9bf63d225c61528352dfc41b392f1142e92ccfe515294273e6f9302d98d77b",
+    "outputs/UI-FIDELITY-QA/final/render/public-portable-service.jpg": "606829e586707309ab82b6614dcf82bd1dc534ffcdb4359462d2779359eb447f",
+    "outputs/UI-FIDELITY-QA/final/render/public-portable-settings.jpg": "2136eb7f44ba75ef8b359797be72ee0bcfdef9fcfd7ce25c08806cf96026733d",
+    "outputs/UI-FIDELITY-QA/final/render/public-portable-shopping.jpg": "62d894bcfe84810637e8071f70e917215e71e4519e931490dcdc39c179c0d7ee",
+    "outputs/UI-FIDELITY-QA/final/render/RENDER-IMPORT-REVIEW.md": "1fd9ba1fe8d5980827bb3213754e64b6c8b32238d2651c46dda1fecd2b7860a0",
+    "outputs/UI-FIDELITY-QA/final/render/verification.json": "3afe0186d60bf4ca92592c4632f32196c294069e9c90649a96fa4be159edd207",
+    "outputs/UI-FIDELITY-QA/final/reference-1280x720/campaign.jpg": "14910bba3d8ea35743c6ad584a33aa7cf4720619372dba5489db31464b102669",
+    "outputs/UI-FIDELITY-QA/final/reference-1280x720/home.jpg": "d60322f81417f6ba863f0f175cbeba10bc32695486f6936dabdfe10e2843211b",
+    "outputs/UI-FIDELITY-QA/final/reference-1280x720/layout.jpg": "6b876586a258e12118eb0bf735a1dcc4aac5cb7179b4943a1616ab8520810154",
+    "outputs/UI-FIDELITY-QA/final/reference-1280x720/measurements.json": "d50b517e911913dc9f512e0178a25eaeb29f5a0982114035c8978ab2aac1b211",
+    "outputs/UI-FIDELITY-QA/final/reference-1280x720/menu.jpg": "ab50a1aae1be697ef6f159852540f9da61ed05bc72deb2153f764ab8376935b3",
+    "outputs/UI-FIDELITY-QA/final/reference-1280x720/pause.jpg": "6d0a550bc301ff9ea248f14a0f2b9f7690bd45c94e1686c7d42709ae97c0c506",
+    "outputs/UI-FIDELITY-QA/final/reference-1280x720/results.jpg": "749789902b7827de9f800929f49016a1f13ba66c7e3be1271fda12810fd46454",
+    "outputs/UI-FIDELITY-QA/final/reference-1280x720/settings.jpg": "452c4a52232cf9c92d715178fa16b211143cccdcee4aff4dc42f13d149b01869",
+    "outputs/UI-FIDELITY-QA/final/reference-1280x720/shift.jpg": "58bc17b9e316bacbf6af048a3360f79c1c8c207d8ab343f01a2a4d7a75b4525c",
+    "outputs/UI-FIDELITY-QA/final/reference-1280x720/shopping.jpg": "942351aabcbc5d0e8769a95f8c2954efd11238696b1cbe3a5275da659d6d4583",
+    "outputs/UI-FIDELITY-QA/final/reference-1280x720/tutorial.jpg": "68b342aab02c12d64618a55c9cb78a8310518573ed3ec06d7043cf05d5c3ee86",
+    "outputs/UI-FIDELITY-QA/final/reference-1280x720/upgrades.jpg": "310b7c20f9e633c189febb5a923512d821eea46693e4ae0bae0947c35e8773df",
+    "outputs/UI-FIDELITY-QA/final/reference-1920x1080/campaign.jpg": "9a6a4f6ca8987dae096048b93739a83426613f699a1be00bb3eab0d756ffa731",
+    "outputs/UI-FIDELITY-QA/final/reference-1920x1080/home.jpg": "02d4f193954aa94a4ba4234bb1afcabf6d5b835e9860ace4ef5b04eada21d2ad",
+    "outputs/UI-FIDELITY-QA/final/reference-1920x1080/layout.jpg": "887939f5bdd593a06d0e2bb3a1a358b9bc4731142c0eab26e84f3af8b5dbc72b",
+    "outputs/UI-FIDELITY-QA/final/reference-1920x1080/measurements.json": "e8eeda15d508861e92941e4fb98009fffd326b80b65c56fe25cf6094970e82d2",
+    "outputs/UI-FIDELITY-QA/final/reference-1920x1080/menu.jpg": "1652b7b9d6e574c21ecc9cd4bb191727f2661cff45e2e6ba2ec7fc63340a63ac",
+    "outputs/UI-FIDELITY-QA/final/reference-1920x1080/pause.jpg": "d073f84233bb086641ca6836f464d8dee81fc5fa0362ba528bfe874e45d633a0",
+    "outputs/UI-FIDELITY-QA/final/reference-1920x1080/results.jpg": "10446530e7aec813ca6a38a9183b94dc34520d98c54d84b9978181aa4147f278",
+    "outputs/UI-FIDELITY-QA/final/reference-1920x1080/settings.jpg": "c11752e82fedc7bb8c917d535a1c099172fa77a2d026e21c701b36239ec4bfe9",
+    "outputs/UI-FIDELITY-QA/final/reference-1920x1080/shift.jpg": "d073f84233bb086641ca6836f464d8dee81fc5fa0362ba528bfe874e45d633a0",
+    "outputs/UI-FIDELITY-QA/final/reference-1920x1080/shopping.jpg": "17763bf0cc1005758eef76890eac728be6c9c3cf4416e2f9898927950eca2470",
+    "outputs/UI-FIDELITY-QA/final/reference-1920x1080/tutorial.jpg": "f73715d88211372ec277044b091cf2eb7f0cdaf4118b2412f6ca365da6b150d3",
+    "outputs/UI-FIDELITY-QA/final/reference-1920x1080/upgrades.jpg": "aa0a3d3f0d4efb37f2ae4ef5f1c546dc9f607379dcc969bcb815d74aa2e1d624"
+  },
+  "performance": {
+    "scope": "Local Unity render-loop diagnostics only; not display-present FPS, whole-browser RAM or the formal 4 GB VM acceptance.",
+    "samples": [
+      {
+        "key": "00d7c7ca0e6445228707f3921b23410e:2",
+        "shift": 2,
+        "width": 1920,
+        "height": 1080,
+        "frames": 57507,
+        "wallSeconds": 240.02100000000004,
+        "averageFPS": 239.59153574062265,
+        "secondsAtLeast30": 240,
+        "frameBinAudit": "PASS",
+        "localNumericalThreshold": "PASS",
+        "rawFile": "outputs\\UI-FIDELITY-QA\\local-performance-shift-2-raw.json",
+        "peakAllocatedBytes": 61965396,
+        "peakReservedBytes": 74103306
+      }
+    ]
+  },
+  "browser": {
+    "sourceCommit": "0367cb042150c6f002130078faaaa4a95f02bc1b",
+    "url": "https://bewreks.github.io/rush-hour-kitchen/?ui=0367cb0",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "scope": "Actual published IAB WebGL through visible UI; not full native Chrome/Edge matrix",
+    "summary": [
+      "Реальный опубликованный WebGL: главное меню → продолжение → меню блюд → закупка → кухня → настройки → рабочая смена. Кириллица, галочки и обозначения валюты отображаются без квадратов.",
+      "Продолжено сохранение второй смены: прогноз 14 заказов / цель 9, закупка 113, деньги 193 → 80. Настройки открываются и закрываются; кухня и шесть карточек сотрудников видимы без прокрутки.",
+      "Полная смена 2: 240,021 с без пауз, 1920×1080; средний цикл рендера 239,59 FPS, все 240 из 240 секундных интервалов не ниже 30 FPS. Это рабочий ПК, не ВМ 4 ГБ и не проверка самой нагруженной шестой смены.",
+      "Смена дошла до итогов: выдано 6 при цели 9, потеряно 8, остаток 130. Прогон без вмешательства проверял работу и рендер; победа или качество баланса им не утверждаются."
+    ],
+    "glyphsVerified": [
+      "Cyrillic",
+      "U+2713",
+      "U+25C9"
+    ],
+    "status": "PASS for listed actual visual/UI smoke and complete local render-loop sample",
+    "scripts": [
+      "Build/2ee25c79cc3936306d5eae2afaad2b9a.loader.js",
+      "Build/ca4a4fed5bafeded614b7f9fa90ce2a7.framework.js"
+    ],
+    "consoleWarningsAndErrorsObserved": [],
+    "performance": "local-performance.json",
+    "buildGuid": "00d7c7ca0e6445228707f3921b23410e"
+  },
+  "pdf": {
+    "pages": 33,
+    "bytes": 25664880,
+    "sha256": "0f46bc2207a5433136e579d3c081e59e14ad07779e2c51982d25ef4a678a021a",
+    "visualReview": "Pages1-31 unchanged from reviewed32-page draft; added32 and final33 rendered and visually inspected. All33 final pages covered; no clipping/overlap observed."
+  },
+  "independentPublishedProof": "published-proof-independent.json",
+  "delivery": "DELIVERY.json"
+}

@@ -1,0 +1,59 @@
+{
+    "unity": "6000.3.24f1",
+    "fonts": [
+        {
+            "path": "Assets/RushHourKitchen/UI/Resources/Fonts/Carlito-Regular-SDF.asset",
+            "source": "Assets/RushHourKitchen/UI/Resources/Fonts/Carlito-Regular.ttf",
+            "sourceSha256": "f6418f708baede9789daef5d458c0f53d2a888af9820e8062934e504fedc6595",
+            "population": "Dynamic",
+            "shader": "Hidden/TextCore/Distance Field SSD",
+            "glyphs": 202,
+            "characters": 202,
+            "atlasCount": 1,
+            "persistedAtlases": [
+                "Assets/RushHourKitchen/UI/Resources/Fonts/Carlito-Regular-SDF.asset#Carlito - Regular Atlas 1024x1024"
+            ],
+            "fallbacks": [
+                "Assets/RushHourKitchen/UI/Resources/Fonts/NotoSansSymbols2-SDF.asset"
+            ]
+        },
+        {
+            "path": "Assets/RushHourKitchen/UI/Resources/Fonts/Carlito-Bold-SDF.asset",
+            "source": "Assets/RushHourKitchen/UI/Resources/Fonts/Carlito-Bold.ttf",
+            "sourceSha256": "bb5d20f79b82599ec72983597437373a80f2d2085fa91fc144fd74e876a594db",
+            "population": "Dynamic",
+            "shader": "Hidden/TextCore/Distance Field SSD",
+            "glyphs": 202,
+            "characters": 202,
+            "atlasCount": 1,
+            "persistedAtlases": [
+                "Assets/RushHourKitchen/UI/Resources/Fonts/Carlito-Bold-SDF.asset#Carlito - Bold Atlas 1024x1024"
+            ],
+            "fallbacks": [
+                "Assets/RushHourKitchen/UI/Resources/Fonts/NotoSansSymbols2-SDF.asset"
+            ]
+        },
+        {
+            "path": "Assets/RushHourKitchen/UI/Resources/Fonts/NotoSansSymbols2-SDF.asset",
+            "source": "Assets/RushHourKitchen/UI/Resources/Fonts/NotoSansSymbols2-Regular.ttf",
+            "sourceSha256": "7d5fb73b7ca67a6798101741f5d280a3d016a56a197afcd4199dbb57b4b82a21",
+            "population": "Dynamic",
+            "shader": "Hidden/TextCore/Distance Field SSD",
+            "glyphs": 19,
+            "characters": 19,
+            "atlasCount": 1,
+            "persistedAtlases": [
+                "Assets/RushHourKitchen/UI/Resources/Fonts/NotoSansSymbols2-SDF.asset#Noto Sans Symbols 2 - Regular Atlas 1024x1024"
+            ],
+            "fallbacks": []
+        }
+    ],
+    "requiredSymbols": [
+        "U+2713",
+        "U+25C9",
+        "U+2605",
+        "U+25B3"
+    ],
+    "regularCoverage": true,
+    "boldCoverage": true
+}

@@ -59,12 +59,6 @@
 !/outputs/UI-FIDELITY-QA/final/reference-1920x1080/
 !/outputs/UI-FIDELITY-QA/final/before/
 !/outputs/UI-FIDELITY-QA/final/render/
-!/outputs/UI-FIDELITY-QA/final/runtime-webprofile/
-/outputs/UI-FIDELITY-QA/final/runtime-webprofile/*
-!/outputs/UI-FIDELITY-QA/final/runtime-webprofile/*.png
-/outputs/UI-FIDELITY-QA/final/runtime-webprofile/*-ui.png
-/outputs/UI-FIDELITY-QA/final/runtime-webprofile/*-world.png
-!/outputs/UI-FIDELITY-QA/final/runtime-webprofile/*.json
 
 /game/[Ll]ibrary/
 /game/[Tt]emp/
@@ -98,3 +92,10 @@ Thumbs.db
 *.p12
 *.pem
 *.key
+
+!/outputs/UI-FIDELITY-QA/final/runtime-portable/
+/outputs/UI-FIDELITY-QA/final/runtime-portable/*
+!/outputs/UI-FIDELITY-QA/final/runtime-portable/*.png
+/outputs/UI-FIDELITY-QA/final/runtime-portable/*-ui.png
+/outputs/UI-FIDELITY-QA/final/runtime-portable/*-world.png
+!/outputs/UI-FIDELITY-QA/final/runtime-portable/*.json

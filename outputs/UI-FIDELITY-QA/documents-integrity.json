@@ -1,0 +1,45 @@
+{
+  "baseline": "12384d007622a0885cbe433db7d7feaa0d364a0e",
+  "scope": "Requirement/acceptance/decision identity and original GDD numeric tables; not a declaration of visual or human acceptance",
+  "ids": {
+    "REQ": {
+      "before": 88,
+      "after": 88,
+      "removed": [],
+      "added": []
+    },
+    "AC": {
+      "before": 88,
+      "after": 88,
+      "removed": [],
+      "added": []
+    },
+    "DEC": {
+      "before": 44,
+      "after": 44,
+      "removed": [],
+      "added": []
+    }
+  },
+  "copies": {
+    "GDD.md": {
+      "identical": true,
+      "sha256": "fb253b43baea7ee6f8da4b35a6bce17bdee7a8ccda04b4d7bd01470422ff73a7"
+    },
+    "TECHNICAL-SPEC.md": {
+      "identical": true,
+      "sha256": "ab75054db6250c9ca9685082022f2848bd626673a1f129bbf75ea9baafe44cdd"
+    }
+  },
+  "numericGddRows": {
+    "before": 27,
+    "missing": []
+  },
+  "allRequirementReferences": {
+    "before": 96,
+    "after": 96,
+    "removed": [],
+    "added": []
+  },
+  "status": "PASS"
+}

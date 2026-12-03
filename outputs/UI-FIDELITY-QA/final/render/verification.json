@@ -1,0 +1,243 @@
+{
+  "stage": "final chosen E after corrected hatch import; controlled Editor capture, not browser FPS proof",
+  "unity": "6000.3.24f1",
+  "colorSpace": "Gamma",
+  "qualityIndex": 3,
+  "msaa": 2,
+  "skinWeights": 4,
+  "shadowDistance": 20.0,
+  "shadowCascades": 1,
+  "lights": [
+    {
+      "name": "Kitchen soft fill",
+      "shadows": "None",
+      "color": {
+        "r": 1.0,
+        "g": 0.9700000286102295,
+        "b": 0.8999999761581421,
+        "a": 1.0
+      },
+      "direction": {
+        "x": 0.6796277761459351,
+        "y": -0.713608980178833,
+        "z": -0.16990704834461212
+      },
+      "intensity": 0.18000000715255737,
+      "strength": 1.0,
+      "bias": 0.05000000074505806,
+      "normalBias": 0.4000000059604645,
+      "nearPlane": 0.20000000298023224
+    },
+    {
+      "name": "Kitchen ceiling warmth",
+      "shadows": "None",
+      "color": {
+        "r": 1.0,
+        "g": 0.8500000238418579,
+        "b": 0.699999988079071,
+        "a": 1.0
+      },
+      "direction": {
+        "x": 0.0,
+        "y": -0.9333456754684448,
+        "z": 0.3589789867401123
+      },
+      "intensity": 0.07000000029802322,
+      "strength": 1.0,
+      "bias": 0.05000000074505806,
+      "normalBias": 0.4000000059604645,
+      "nearPlane": 0.20000000298023224
+    },
+    {
+      "name": "Warm key light",
+      "shadows": "Soft",
+      "color": {
+        "r": 1.0,
+        "g": 0.9300000071525574,
+        "b": 0.8100000023841858,
+        "a": 1.0
+      },
+      "direction": {
+        "x": -0.5544869303703308,
+        "y": -0.7208330631256104,
+        "z": -0.4158652126789093
+      },
+      "intensity": 0.4000000059604645,
+      "strength": 0.550000011920929,
+      "bias": 0.019999999552965164,
+      "normalBias": 0.03999999910593033,
+      "nearPlane": 0.10000000149011612
+    }
+  ],
+  "ambient": {
+    "r": 0.800000011920929,
+    "g": 0.7799999713897705,
+    "b": 0.7099999785423279,
+    "a": 1.0
+  },
+  "sourceGeometryIdentity": [
+    {
+      "id": "room",
+      "beforeSha256": "6e25306683ed7bbf7ce0b14b8e82fbd2d0734c264b6a76af2ded242054528442",
+      "afterSha256": "6e25306683ed7bbf7ce0b14b8e82fbd2d0734c264b6a76af2ded242054528442",
+      "sha256Unchanged": true,
+      "trianglesUnchanged": true,
+      "dimensionsUnchanged": true,
+      "authorizedRearSurfaceRepair": false
+    },
+    {
+      "id": "fridge",
+      "beforeSha256": "8fd634af35262169f01e8b14443c3260f91e6ef711d3dd338ec805578c26398f",
+      "afterSha256": "8fd634af35262169f01e8b14443c3260f91e6ef711d3dd338ec805578c26398f",
+      "sha256Unchanged": true,
+      "trianglesUnchanged": true,
+      "dimensionsUnchanged": true,
+      "authorizedRearSurfaceRepair": false
+    },
+    {
+      "id": "prep-counter",
+      "beforeSha256": "7b9bf10d49139d855a1f534fe00c841c84991e54c2aeeb88e4c036efed050746",
+      "afterSha256": "7b9bf10d49139d855a1f534fe00c841c84991e54c2aeeb88e4c036efed050746",
+      "sha256Unchanged": true,
+      "trianglesUnchanged": true,
+      "dimensionsUnchanged": true,
+      "authorizedRearSurfaceRepair": false
+    },
+    {
+      "id": "single-stove",
+      "beforeSha256": "790f590cf85fa322ba7f6231e680e69b3a90aa63a9533f52b05da3dbde37a5a7",
+      "afterSha256": "790f590cf85fa322ba7f6231e680e69b3a90aa63a9533f52b05da3dbde37a5a7",
+      "sha256Unchanged": true,
+      "trianglesUnchanged": true,
+      "dimensionsUnchanged": true,
+      "authorizedRearSurfaceRepair": false
+    },
+    {
+      "id": "assembly-counter",
+      "beforeSha256": "a2c7ff3742c9c83080da2bff5eb90f8f6b4ae8c93e9ef6f27aa047f64359e186",
+      "afterSha256": "a2c7ff3742c9c83080da2bff5eb90f8f6b4ae8c93e9ef6f27aa047f64359e186",
+      "sha256Unchanged": true,
+      "trianglesUnchanged": true,
+      "dimensionsUnchanged": true,
+      "authorizedRearSurfaceRepair": false
+    },
+    {
+      "id": "serving-hatch",
+      "beforeSha256": "f0c47b1806375fdda721efa99bcdd0fa1374b0328c953e8ff06220ff4274567b",
+      "afterSha256": "b63ee27c442d3a3989f40c5c992e4f0a84b44cceeda5258c09563d87de675de5",
+      "sha256Unchanged": false,
+      "trianglesUnchanged": true,
+      "dimensionsUnchanged": true,
+      "authorizedRearSurfaceRepair": true
+    },
+    {
+      "id": "chef-prep",
+      "beforeSha256": "28461f24cff1dd1db6194f841d9a675c72e4772328a4c6cc73fd9ddaf1d8200c",
+      "afterSha256": "28461f24cff1dd1db6194f841d9a675c72e4772328a4c6cc73fd9ddaf1d8200c",
+      "sha256Unchanged": true,
+      "trianglesUnchanged": true,
+      "dimensionsUnchanged": true,
+      "authorizedRearSurfaceRepair": false
+    },
+    {
+      "id": "chef-cook",
+      "beforeSha256": "3b50f24b61bcdd55c7a39918efdba30c6ca111776bdcdd5386e35adf52b465b3",
+      "afterSha256": "3b50f24b61bcdd55c7a39918efdba30c6ca111776bdcdd5386e35adf52b465b3",
+      "sha256Unchanged": true,
+      "trianglesUnchanged": true,
+      "dimensionsUnchanged": true,
+      "authorizedRearSurfaceRepair": false
+    }
+  ],
+  "sevenOtherFbxUnchanged": true,
+  "allTriangleCountsAndDimensionsUnchanged": true,
+  "totalImportedTriangles": 180913,
+  "rearSurfaceRepair": {
+    "evidence": "work/hatch-surface-review/staged-fix.json",
+    "beforeOverlapPairs": 11,
+    "beforeOverlapAreaM2": 0.3024560657443941,
+    "afterOverlapPairs": 0,
+    "afterOverlapAreaM2": 0,
+    "changedVertices": 16,
+    "inwardMeters": 0.001,
+    "sourceClearRays": 72,
+    "assembledGlbClearRays": 72,
+    "otherSourcesUnchanged": 29,
+    "fourSynchronizedSourceHashes": {
+      "kitchen": "dd342fcc825489d76f6aaf6ed7adb2f340d7a44df526dbfd4b4bd0113a709e00",
+      "module_blend": "4091d30016b8a6d502f1ec4e51ecbe88438371b8afdb8998ffcd33fb99988802",
+      "module_glb": "25ea231ccefb680fe8145b6769a59370118dc5155a365bb99293af89d123233d",
+      "fbx": "b63ee27c442d3a3989f40c5c992e4f0a84b44cceeda5258c09563d87de675de5"
+    }
+  },
+  "tests": [
+    {
+      "path": "work/ui-fidelity/verified-editmode.xml",
+      "sha256": "b0a59c4bd18b586aa1c3a490fa9e007865cee2217cf3dbf38ba4b681c818fbe9",
+      "result": "Passed",
+      "total": "299",
+      "passed": "299",
+      "failed": "0",
+      "skipped": "0"
+    },
+    {
+      "path": "work/ui-fidelity/verified-playmode.xml",
+      "sha256": "e179e63d5d3f983c98f8667ecf7c021c211861fd7da22c7607edb44ae8997873",
+      "result": "Passed",
+      "total": "81",
+      "passed": "81",
+      "failed": "0",
+      "skipped": "0"
+    }
+  ],
+  "sourcesSha256": {
+    "game/Assets/VisualDiagnostics/Editor/G4VisualAudit.cs": "b7c7bb64b5bb864db182b572c7d62a6d5fe2e3cfa2e666a4f859d23fe622f558",
+    "game/Assets/G1ImportTools/Editor/G1ArtImportProbe.cs": "9f7f70501d82f2f0dde2fd441326b58a567e75918250e2c2982f1f20b0239a4c",
+    "game/Assets/RushHourKitchen/Presentation/KitchenLightingEnvironment.cs": "5c42bed3d5064be13066952efc02c670d4763a5d696cced68324eaa073849741",
+    "game/Assets/RushHourKitchen/Presentation/Resources/KitchenOverlay.shader": "faac2e552f6126753d064f1b4eb7af7e5bbc2306780786f09cbbca977ed9273f",
+    "game/Assets/RushHourKitchen/Presentation/PlayableKitchenView.cs": "0f899a6073dc5926a803069fa14c0e3c23a1de4f40a48201b8018376050dc59f",
+    "game/ProjectSettings/QualitySettings.asset": "5d8e7e08c5aa96ea6179dd1a03cf803ac0ac140d5f709f0ea479f7e96cb6fa70",
+    "game/Assets/RushHourKitchen/Scenes/G4Kitchen.unity": "d6e87b8b7129fd7bbb890262b0874c994b96889076652a4906fc8267c46afeed",
+    "game/Assets/Tests/G4/EditMode/G4RenderSettingsTests.cs": "6a4d0ae13a11ac56a5794e0a31db1de95351e13f32a5f100c4f9194a83530305",
+    "game/Assets/Art/G1Import/Materials/assembly-counter_Painted_vertex_colors_003.mat": "f7f1ff64704a8fdf16d82e10ca3b7f7a204d9519be5340ddaec7cfc5dcc2829a",
+    "game/Assets/Art/G1Import/Materials/chef-cook_DefaultMaterial.mat": "a4f5322e22f722a7a793aa6a737b5276901a9569516d37c031cb442aff55a695",
+    "game/Assets/Art/G1Import/Materials/chef-cook_Painted_character.mat": "b2b2bfe4b818e41b3adba545500475671b1c56183c914f329a55fd9ba4622888",
+    "game/Assets/Art/G1Import/Materials/chef-cook_Painted_character_001.mat": "982352ca6d84f5e348bee28ae5b584dfa7171a7ef8f86e7349ca3a544756833b",
+    "game/Assets/Art/G1Import/Materials/chef-prep_DefaultMaterial.mat": "fecfd6370955d51755c104597023aa53ecaecc670043795fb2f6687e442caa88",
+    "game/Assets/Art/G1Import/Materials/chef-prep_Painted_character.mat": "0679df96b9dbea774b4e46b21f46043551dcb49c60d87d38428f2cccc1b5d5ca",
+    "game/Assets/Art/G1Import/Materials/chef-prep_Painted_character_001.mat": "c2a17f1956f57bb87cf523a501423599d07dcc698efe5ed850c6604cab5e5a8e",
+    "game/Assets/Art/G1Import/Materials/fridge_Painted_vertex_colors.mat": "4ec08c5aac2114120c9a5005ba0c09940dcf234de92a976e1fed67c2f13ba05b",
+    "game/Assets/Art/G1Import/Materials/prep-counter_Painted_vertex_colors_001.mat": "52bd34558b77f34fe5e8e463362cfedaea529ec8dcd876db1739e33937187776",
+    "game/Assets/Art/G1Import/Materials/room_Cream_plaster.mat": "22b2a43b2aab88f6cd78c0b43ac84d04d93bb2f5a3c0b4594acb442be00879a5",
+    "game/Assets/Art/G1Import/Materials/room_Muted_teal_trim.mat": "1205bacdb0c7ae37ddd39c6dab3cbc0b934e0a8c5d51cc8d1956539d656b20aa",
+    "game/Assets/Art/G1Import/Materials/room_Terracotta_0.mat": "126b885c24654b6d57841e7f64ff5404eef671a89e1abd6b4f3cb536a167b327",
+    "game/Assets/Art/G1Import/Materials/room_Terracotta_1.mat": "ad5b692a62353ed81ff0d6fa65556f37762c8d2d34f8481d39ba2401a62c2086",
+    "game/Assets/Art/G1Import/Materials/room_Terracotta_2.mat": "0122becf7c0c47c4426d11a82fb973aa82986607091e1a25e57244e56624cc44",
+    "game/Assets/Art/G1Import/Materials/room_Terracotta_3.mat": "09d31f87e3e3bcb9cede0b2f60282dc53a3e2c674e6b7739512855c391e4cbe0",
+    "game/Assets/Art/G1Import/Materials/room_Tile_grout.mat": "064e6c1a469924f6de3f70b19e6e4372133f482c9066ded940934da4275d45eb",
+    "game/Assets/Art/G1Import/Materials/room_Warm_brass.mat": "0c4d4965d43190437f5979c02fda7699beb82c68ecd7898f026b15f2a0bd2386",
+    "game/Assets/Art/G1Import/Materials/room_Warm_oak.mat": "d10c13213264d3a8bc77913cfca6956a7ff76d90af222b396b7e866548b29f72",
+    "game/Assets/Art/G1Import/Materials/room_Window_blue.mat": "58d1f3b4fa20f114eef568f03489a20b29be42e505b5a37114b7b16a4662d1c5",
+    "game/Assets/Art/G1Import/Materials/serving-hatch_Cream_plaster.mat": "16e6e097b6e60c7768e2fe2f19472219c87e5c0904d86f857660ca101c1f376e",
+    "game/Assets/Art/G1Import/Materials/serving-hatch_Painted_vertex_colors_004.mat": "dbf027e452d1021460f579837034b9219f0b861ca129e13f8856d62d98321bea",
+    "game/Assets/Art/G1Import/Materials/serving-hatch_Warm_oak.mat": "6625efc58c5aacdb0ed82b192d8a30c3543bc2820ef56159423a805ced661c87",
+    "game/Assets/Art/G1Import/Materials/single-stove_Painted_vertex_colors_002.mat": "d3d6fc5b0ddcf2d790ce5010a2b6f43f6c3eb2c6a6975b62055dcacbfc348392"
+  },
+  "capturesSha256": {
+    "before\\material-0.png": "65827a8e5792d72c5755b12c2a3637f8f3c90cc002fd72f51162683fb52ade9e",
+    "before\\material-180.png": "40a4ff0f20434382f1bd17d3ff4789f0a6016ea6b2308d1e757565ce79d61d27",
+    "before\\material-270.png": "73825af0a6fb5a70b1604f5dad61d1b753ffd5629cc59aa3ae21fada11b79893",
+    "before\\material-90.png": "f3cf6b9163dc713546c221045ae0ba80fc23ffe0a59e2254fa023e89511eed37",
+    "before\\neutral-clay.png": "ca66e892a9e7cb283aa2566d67a8982839ce3fb130caf5c954e06c98321cc94e",
+    "before\\overlay-original-alpha.png": "f82c084d8d5a66682712d467939f3de417d8b64373339e7df0b6542944be006f",
+    "after\\material-0.png": "19f44a9e9cade625f188005cbf571ab56e9048278aee6a4134549149baac441d",
+    "after\\material-180-hatch-repaired.png": "5cb47f64f21064ed0bcd20cf26c6d63875f01bb17d32a71956653fef741339a6",
+    "after\\material-180.png": "5cb47f64f21064ed0bcd20cf26c6d63875f01bb17d32a71956653fef741339a6",
+    "after\\material-270.png": "89767429f1d72679b512eff77cc4311d13f8a67186ab2aa99803f91fb37362db",
+    "after\\material-90.png": "eb5233ff8222ec70f064b0512ae6e38549a7d9ad3958270c32aa92a22597f449",
+    "after\\neutral-clay.png": "66cbb0a5d18412f35f68c732c9d99993dc693e4a964332f2f3cbc16858e2cf98",
+    "after\\overlay-candidate-alpha.png": "983d7ec2f14799bc2acca2fd71bdd9895323fcd61d606598c209de4b66750c56"
+  },
+  "freshExternalReviewImage": "after/material-180-hatch-repaired.png",
+  "externalReviewObservation": "Viewed after corrected import: former speckled cap/backing strip is a clean continuous wood surface; clear opening remains visible."
+}

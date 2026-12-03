@@ -1,0 +1,28 @@
+{
+  "sourceCommit": "0367cb042150c6f002130078faaaa4a95f02bc1b",
+  "url": "https://bewreks.github.io/rush-hour-kitchen/?ui=0367cb0",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "scope": "Actual published IAB WebGL through visible UI; not full native Chrome/Edge matrix",
+  "summary": [
+    "Реальный опубликованный WebGL: главное меню → продолжение → меню блюд → закупка → кухня → настройки → рабочая смена. Кириллица, галочки и обозначения валюты отображаются без квадратов.",
+    "Продолжено сохранение второй смены: прогноз 14 заказов / цель 9, закупка 113, деньги 193 → 80. Настройки открываются и закрываются; кухня и шесть карточек сотрудников видимы без прокрутки.",
+    "Полная смена 2: 240,021 с без пауз, 1920×1080; средний цикл рендера 239,59 FPS, все 240 из 240 секундных интервалов не ниже 30 FPS. Это рабочий ПК, не ВМ 4 ГБ и не проверка самой нагруженной шестой смены.",
+    "Смена дошла до итогов: выдано 6 при цели 9, потеряно 8, остаток 130. Прогон без вмешательства проверял работу и рендер; победа или качество баланса им не утверждаются."
+  ],
+  "glyphsVerified": [
+    "Cyrillic",
+    "U+2713",
+    "U+25C9"
+  ],
+  "status": "PASS for listed actual visual/UI smoke and complete local render-loop sample",
+  "scripts": [
+    "Build/2ee25c79cc3936306d5eae2afaad2b9a.loader.js",
+    "Build/ca4a4fed5bafeded614b7f9fa90ce2a7.framework.js"
+  ],
+  "consoleWarningsAndErrorsObserved": [],
+  "performance": "local-performance.json",
+  "buildGuid": "00d7c7ca0e6445228707f3921b23410e"
+}

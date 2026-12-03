@@ -1,0 +1,480 @@
+{
+  "result": "PASS",
+  "captureDirectory": "final/runtime-portable",
+  "sourceCommitReportedByRoot": "0367cb0",
+  "scope": "Latest portable-font controlled capture. Independent32/64/32/profile/hash/required-information/effective-font metadata and coherent forecast/station-state audit; not pixel-perfect or artistic approval.",
+  "composites": 32,
+  "rawLayers": 64,
+  "geometryRecords": 32,
+  "htmlPairs": 22,
+  "unpairedAdditionalStates": 10,
+  "requiredInformation": {
+    "recipeSalePriceAndRawCostAllSixBothSizes": true,
+    "effectiveEconomicsFont": "Carlito-Bold-SDF",
+    "menuAndShoppingScenarioConditionsVisibleBothSizes": true,
+    "actualDemandAndGoalForecastBothSizes": true,
+    "coherentHotWorkForecastSeconds": 66,
+    "serviceStageMetadataSupplied": true
+  },
+  "quality": {
+    "level": 3,
+    "msaa": 2,
+    "skinWeights": 4,
+    "hdr": false,
+    "directionalLights": 3,
+    "shadowCastingLights": 1,
+    "ambientSHCoefficients": 27,
+    "panelScaleMode": 0,
+    "persistedTextSettings": true
+  },
+  "states": [
+    {
+      "id": "home",
+      "width": 1280,
+      "height": 720,
+      "pairedWithHtml": true,
+      "compositeSha256": "668f3746958e4fbeac3a45cc84552eddff6a5ffd92e28297097a53419f80e94c",
+      "elements": 30,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "menu",
+      "width": 1280,
+      "height": 720,
+      "pairedWithHtml": true,
+      "compositeSha256": "00c98d04d89b474c0c6d728ad2269f80078a58dac1d1449e521c8d5370640ab7",
+      "elements": 154,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "shopping",
+      "width": 1280,
+      "height": 720,
+      "pairedWithHtml": true,
+      "compositeSha256": "354611ce6e7755f4f60a55c834557e1c3c7ae8b64c5444ee5a3a1e3780df382f",
+      "elements": 119,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "layout",
+      "width": 1280,
+      "height": 720,
+      "pairedWithHtml": true,
+      "compositeSha256": "318bf75846d2390de6f2c769649e1b155a30e934c8020b25fcc81ad4dd60bb32",
+      "elements": 102,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 2,
+      "orderCount": 0
+    },
+    {
+      "id": "shift",
+      "width": 1280,
+      "height": 720,
+      "pairedWithHtml": true,
+      "compositeSha256": "54c385e15db51db8f47fba67ba70be8e7dafd437cfd90bca6fae6a9bc099e432",
+      "elements": 75,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 2,
+      "orderCount": 3
+    },
+    {
+      "id": "results",
+      "width": 1280,
+      "height": 720,
+      "pairedWithHtml": true,
+      "compositeSha256": "555223b1e986b8122d7f7fc6c24ad01f9bbb6e264113de8fa035ed30cdf5c417",
+      "elements": 90,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "upgrades",
+      "width": 1280,
+      "height": 720,
+      "pairedWithHtml": true,
+      "compositeSha256": "0f47da5ebec81f7716f9dc4939ca9ecb239fd28b77fdc325cd703b85965d175c",
+      "elements": 68,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "campaign",
+      "width": 1280,
+      "height": 720,
+      "pairedWithHtml": true,
+      "compositeSha256": "cfdd6b977a5f153a64ce2e4f2b81afea6f056ba169f4435e9319587cf5b653bd",
+      "elements": 71,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "pause",
+      "width": 1280,
+      "height": 720,
+      "pairedWithHtml": true,
+      "compositeSha256": "d7567d99e7f049401f89e77a953b4d8728a4b8fcaf94c13cbda6164ca81b2fd4",
+      "elements": 75,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 2,
+      "orderCount": 3
+    },
+    {
+      "id": "settings",
+      "width": 1280,
+      "height": 720,
+      "pairedWithHtml": true,
+      "compositeSha256": "8b15068a2397255dca3e56432c31cfdddfa94a0ca54873dc6884c8e575de927e",
+      "elements": 103,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 2,
+      "orderCount": 3
+    },
+    {
+      "id": "tutorial",
+      "width": 1280,
+      "height": 720,
+      "pairedWithHtml": true,
+      "compositeSha256": "cfd2e233eef824a8b0a2b56a854fcd59e12da4b539a36f7fedd89c08e5b4a720",
+      "elements": 111,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 2,
+      "orderCount": 0
+    },
+    {
+      "id": "recovery",
+      "width": 1280,
+      "height": 720,
+      "pairedWithHtml": false,
+      "compositeSha256": "1ae198410b636e39bac1d12609cef0feae1304081d4b1e43095bb4894df5adba",
+      "elements": 38,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "loading",
+      "width": 1280,
+      "height": 720,
+      "pairedWithHtml": false,
+      "compositeSha256": "ee5b3d6af21fe07a19e5dc126e0a2512fd198e94d66723ce43d4ebe87e0913ed",
+      "elements": 160,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "loading-error",
+      "width": 1280,
+      "height": 720,
+      "pairedWithHtml": false,
+      "compositeSha256": "e1a6331320a4fbab0514f1be1745a97f738af81c7df0bf745c1a6aca605c1bb0",
+      "elements": 161,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "new-campaign-confirm",
+      "width": 1280,
+      "height": 720,
+      "pairedWithHtml": false,
+      "compositeSha256": "113c13685a50e7f59ab01c49729112f47a0cb95975345b2ee35b0c833d58afaa",
+      "elements": 37,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "no-save-consent",
+      "width": 1280,
+      "height": 720,
+      "pairedWithHtml": false,
+      "compositeSha256": "0321cc43571e93eaac71a46097c2910796f0cde6e6df1bb5b910035192934b97",
+      "elements": 40,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "home",
+      "width": 1920,
+      "height": 1080,
+      "pairedWithHtml": true,
+      "compositeSha256": "70c0929564203e3ea27bdc72f98627cf56b47e6c19a3132cc614b49983f49e46",
+      "elements": 30,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "menu",
+      "width": 1920,
+      "height": 1080,
+      "pairedWithHtml": true,
+      "compositeSha256": "7345d58cd704e4449981fe7702256dce338b330fe5797e98b1bf36ef7bd03dea",
+      "elements": 154,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "shopping",
+      "width": 1920,
+      "height": 1080,
+      "pairedWithHtml": true,
+      "compositeSha256": "8f23640fa6e2010b5e438e0cc22a66f2b2a743d3748c829d6eb63e95e577b23f",
+      "elements": 119,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "layout",
+      "width": 1920,
+      "height": 1080,
+      "pairedWithHtml": true,
+      "compositeSha256": "085e3e8076909cccc193b0f9f5f0d0c75081d09c21a4c127e4757d2debd36d72",
+      "elements": 102,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 2,
+      "orderCount": 0
+    },
+    {
+      "id": "shift",
+      "width": 1920,
+      "height": 1080,
+      "pairedWithHtml": true,
+      "compositeSha256": "6cee28b4cb3e392dc4f1afd4e358b59f5e49d3dba664cfe1259da4c92ec04c26",
+      "elements": 75,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 2,
+      "orderCount": 3
+    },
+    {
+      "id": "results",
+      "width": 1920,
+      "height": 1080,
+      "pairedWithHtml": true,
+      "compositeSha256": "1fa3d5e388ea5244d23c4a819c2fc4348502406c6a37b0b948d0e603e0e16b30",
+      "elements": 90,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "upgrades",
+      "width": 1920,
+      "height": 1080,
+      "pairedWithHtml": true,
+      "compositeSha256": "4109b3f4ad55c81bc53d8b1b74e04a1082b075e2305c10b8c0b743877de4830c",
+      "elements": 68,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "campaign",
+      "width": 1920,
+      "height": 1080,
+      "pairedWithHtml": true,
+      "compositeSha256": "1b5d8a46ee1fe5310c7f849171fd1f75eaa1a00f8d0bbddd5594c8dbb6601da8",
+      "elements": 71,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "pause",
+      "width": 1920,
+      "height": 1080,
+      "pairedWithHtml": true,
+      "compositeSha256": "4abc791d255c0ae143951a68967e7a18a67bda11359ad8f7d18d059790338357",
+      "elements": 75,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 2,
+      "orderCount": 3
+    },
+    {
+      "id": "settings",
+      "width": 1920,
+      "height": 1080,
+      "pairedWithHtml": true,
+      "compositeSha256": "208be6f26f5f929f732e76ee5c3b8b30babf68b2bc22b7c1026a5a5a73524f4e",
+      "elements": 103,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 2,
+      "orderCount": 3
+    },
+    {
+      "id": "tutorial",
+      "width": 1920,
+      "height": 1080,
+      "pairedWithHtml": true,
+      "compositeSha256": "4b2f299b639ebdd1060a07237752a15c7aa2e9002392b30e0153e5e1bd2b8a4a",
+      "elements": 111,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 2,
+      "orderCount": 0
+    },
+    {
+      "id": "recovery",
+      "width": 1920,
+      "height": 1080,
+      "pairedWithHtml": false,
+      "compositeSha256": "c4d6f1d4beb6fd73f3398ed343b95152e927f191b68e494f6fc6f394be30e223",
+      "elements": 38,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "loading",
+      "width": 1920,
+      "height": 1080,
+      "pairedWithHtml": false,
+      "compositeSha256": "3b9c3dd5f4822641c060645450f93d25803afffd5d865c0b0e83c94dd03d7060",
+      "elements": 160,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "loading-error",
+      "width": 1920,
+      "height": 1080,
+      "pairedWithHtml": false,
+      "compositeSha256": "e0fdbe994bfd7698c19cf1662cf9397b5f04a428ca879c1adecdbdf2795dc582",
+      "elements": 161,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "new-campaign-confirm",
+      "width": 1920,
+      "height": 1080,
+      "pairedWithHtml": false,
+      "compositeSha256": "687e00fad20bab8ca05f1f0cb07650bbdc99d7b6b4d7d5ad3b4e677b6f6dbca0",
+      "elements": 37,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    },
+    {
+      "id": "no-save-consent",
+      "width": 1920,
+      "height": 1080,
+      "pairedWithHtml": false,
+      "compositeSha256": "6a45fee51eea96a027c9ae16b829ea19a998b753d29621e046270c4ff25bba2d",
+      "elements": 40,
+      "fontAssetNames": [
+        "Carlito-Bold-SDF",
+        "Carlito-Regular-SDF"
+      ],
+      "chefCount": 0,
+      "orderCount": 0
+    }
+  ]
+}

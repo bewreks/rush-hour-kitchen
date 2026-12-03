@@ -1,0 +1,404 @@
+{
+  "status": "Final candidate: paired immutable references and production UI captures; verification is recorded separately",
+  "scope": "11 states, two sizes; not pixel-perfect/user acceptance",
+  "reference_crop": {
+    "1280x720": {
+      "viewport": [
+        1280,
+        764
+      ],
+      "crop": [
+        0,
+        44,
+        1280,
+        720
+      ]
+    },
+    "1920x1080": {
+      "viewport": [
+        1920,
+        1124
+      ],
+      "crop": [
+        0,
+        44,
+        1920,
+        1080
+      ]
+    }
+  },
+  "current_expected_tests": {
+    "edit": 300,
+    "play": 81,
+    "total": 381,
+    "status": "Read FINAL-VERIFICATION.json for measured result"
+  },
+  "human_gates_open": [
+    "audio listening approval",
+    "user bottleneck explanation and improved retry",
+    "full native Chrome/Edge held-focus matrix",
+    "formal 4 GB VM G5",
+    "human content-duration assessment"
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "title": "Главное меню",
+      "reference_composition": "Левая колонка действий и wordmark; справа диорама и круглая печать.",
+      "before_observed": [
+        "Прежний UI переиспользовал общий header/footer и иные пропорции сцены.",
+        "У after-1 диораму ограничивал старый max-height 460; текст был центрирован на кнопках."
+      ],
+      "implementation_changes": [
+        "Общая шапка скрыта; колонка 340/370 px, фактический logo 326×165/356×180, действия до 285 px.",
+        "Сцена без старого ограничения высоты; слева выровненные подписи и line icons."
+      ],
+      "residual_or_intentional_differences": [
+        "Лицензированный Carlito отличается от Trebuchet/Segoe.",
+        "В tight-высоте кнопки 50 px вместо обычных 54; обычный размер должен проверяться отдельно.",
+        "Продолжить/сохранение отражают настоящий прогресс; недоступное действие не имитируется.",
+        "Портативные Carlito SDF и Noto Symbols2 включены в сборку; символы не зависят от шрифтов ОС."
+      ],
+      "verification_status": "Production UI capture plus independent geometry and regression verification; no pixel-perfect or human acceptance claim",
+      "pairs": [
+        {
+          "size": "1280x720",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1280x720/home.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1280x720-home.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-home.png"
+        },
+        {
+          "size": "1920x1080",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1920x1080/home.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1920x1080-home.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-home.png"
+        }
+      ]
+    },
+    {
+      "id": "menu",
+      "title": "Меню на вечер",
+      "reference_composition": "Одна большая бумажная панель с сеткой 3×2; справа прогноз шириной 300 px и отдельное предупреждение.",
+      "before_observed": [
+        "В исходном runtime карточки не образовывали общую панель макета.",
+        "After-1 выявил схлопнувшуюся высоту панели и CTA поверх карточек."
+      ],
+      "implementation_changes": [
+        "Общий paper, заголовок/счётчик выбора, whole-card Button без добавленной видимой кнопки «Выбрать».",
+        "Сетка естественной высоты, устойчивые округлённые ширины, три ячейки операций, selected/locked/focus.",
+        "Цена и себестоимость видны из настоящей модели; общий спрос, цель и условие вечера сохранены в прогнозе."
+      ],
+      "residual_or_intentional_differences": [
+        "Прогноз показывает фактические seeded counts и реальные времена; demo-проценты не копируются.",
+        "При 720 px HTML сам переполняется на 50 px; native использует компактные отступы без прокрутки.",
+        "Портативные Carlito SDF и Noto Symbols2 включены в сборку; символы не зависят от шрифтов ОС."
+      ],
+      "verification_status": "Production UI capture plus independent geometry and regression verification; no pixel-perfect or human acceptance claim",
+      "pairs": [
+        {
+          "size": "1280x720",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1280x720/menu.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1280x720-menu.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-menu.png"
+        },
+        {
+          "size": "1920x1080",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1920x1080/menu.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1920x1080-menu.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-menu.png"
+        }
+      ]
+    },
+    {
+      "id": "shopping",
+      "title": "Закупка",
+      "reference_composition": "Четыре колонки: продукт, цена, количество, сумма; отдельная правая панель бюджета/прогноза.",
+      "before_observed": [
+        "Прежний generic scaffold не передавал табличную композицию и отдельные суммы."
+      ],
+      "implementation_changes": [
+        "Иллюстрация ингредиента 46 px, реальные steppers и четыре согласованные колонки.",
+        "Реальные строки переупорядочены только для presentation; идентификаторы/команды прежние.",
+        "Условие вечера остаётся видимым в боковой панели."
+      ],
+      "residual_or_intentional_differences": [
+        "Оплата и переход к кухне остаются отдельными настоящими командами из-за асинхронного сохранения.",
+        "Склад, paid/draft, цена и сумма принадлежат реальному read model.",
+        "Портативные Carlito SDF и Noto Symbols2 включены в сборку; символы не зависят от шрифтов ОС."
+      ],
+      "verification_status": "Production UI capture plus independent geometry and regression verification; no pixel-perfect or human acceptance claim",
+      "pairs": [
+        {
+          "size": "1280x720",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1280x720/shopping.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1280x720-shopping.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-shopping.png"
+        },
+        {
+          "size": "1920x1080",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1920x1080/shopping.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1920x1080-shopping.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-shopping.png"
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "title": "Расстановка кухни",
+      "reference_composition": "Реальная кухня слева, инспектор 280 px справа, все шесть людей снизу и нижние действия.",
+      "before_observed": [
+        "Пропорции stage/inspector/header/ростера расходились с компактным HTML."
+      ],
+      "implementation_changes": [
+        "Оболочка и stage/inspector переносятся отдельно root по измеренной HTML-композиции.",
+        "Сохранены модель станции, поворот, вердикт, цветные клетки, синий подход и шесть персон."
+      ],
+      "residual_or_intentional_differences": [
+        "Вместо запечённых PNG слоёв работает настоящая 3D-сцена; её качество проверяется отдельно от UI.",
+        "Движение/достижимость и настоящее управление не подменяются старой demo-механикой.",
+        "Портативные Carlito SDF и Noto Symbols2 включены в сборку; символы не зависят от шрифтов ОС."
+      ],
+      "verification_status": "Production UI capture plus independent geometry and regression verification; no pixel-perfect or human acceptance claim",
+      "pairs": [
+        {
+          "size": "1280x720",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1280x720/layout.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1280x720-layout.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-layout.png"
+        },
+        {
+          "size": "1920x1080",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1920x1080/layout.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1920x1080-layout.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-layout.png"
+        }
+      ]
+    },
+    {
+      "id": "shift",
+      "title": "Смена",
+      "reference_composition": "Отдельный тёмный HUD; кухня и два выбранных сотрудника слева, tickets справа.",
+      "before_observed": [
+        "Generic заголовок и иная организация ticket/crew не повторяли композицию смены."
+      ],
+      "implementation_changes": [
+        "Специальные HUD/панель заказов/терпение/приоритет, размещение экипажа в левой части.",
+        "Показываются настоящие состояния станции, времени и очереди."
+      ],
+      "residual_or_intentional_differences": [
+        "При реальном наплыве до девяти заказов используется плотная адаптация, а не фиктивное ограничение тремя.",
+        "HTML на малом размере имеет +6 px overflow; native обязан оставаться без прокрутки.",
+        "Портативные Carlito SDF и Noto Symbols2 включены в сборку; символы не зависят от шрифтов ОС."
+      ],
+      "verification_status": "Production UI capture plus independent geometry and regression verification; no pixel-perfect or human acceptance claim",
+      "pairs": [
+        {
+          "size": "1280x720",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1280x720/shift.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1280x720-shift.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-shift.png"
+        },
+        {
+          "size": "1920x1080",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1920x1080/shift.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1920x1080-shift.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-shift.png"
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "title": "Итоги вечера",
+      "reference_composition": "Одна центрированная paper-панель до 1000 px; общий hero, две внутренние колонки и действия внутри.",
+      "before_observed": [
+        "Прежние две независимые широкие панели отличались от HTML; после первого переноса theme-паддинги раздули высоту."
+      ],
+      "implementation_changes": [
+        "Paper max1000, заголовок перед звёздами, финансы и причины задержек в колонках.",
+        "Локальный footer, сохранены предыдущая попытка, потерянные/упущенные заказы и стоимость расхода."
+      ],
+      "residual_or_intentional_differences": [
+        "Все цифры/доли рассчитываются по настоящему отчёту; HTML sample 56/28/16 не используется.",
+        "Реальных строк больше, чем в демонстрации; компактная адаптация сохраняет все данные.",
+        "На исходном 720 px reference +23 px overflow.",
+        "Портативные Carlito SDF и Noto Symbols2 включены в сборку; символы не зависят от шрифтов ОС."
+      ],
+      "verification_status": "Production UI capture plus independent geometry and regression verification; no pixel-perfect or human acceptance claim",
+      "pairs": [
+        {
+          "size": "1280x720",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1280x720/results.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1280x720-results.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-results.png"
+        },
+        {
+          "size": "1920x1080",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1920x1080/results.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1920x1080-results.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-results.png"
+        }
+      ]
+    },
+    {
+      "id": "upgrades",
+      "title": "Улучшения кухни",
+      "reference_composition": "Сводка ограничения, сетка 2×2 с крупными иллюстрациями, отказ, checkout и нижние действия.",
+      "before_observed": [
+        "After-1 из-за унаследованных margins/flex правила разложил карточки в одну колонку и перекрыл checkout."
+      ],
+      "implementation_changes": [
+        "Явная двухколоночная сетка, естественная высота и устойчивость к дробному масштабу.",
+        "Радиопереключатели, куплено/выбрано/недоступно и настоящая смета сохранены."
+      ],
+      "residual_or_intentional_differences": [
+        "HTML 720 px имеет +101 px overflow; native уплотняет отступы.",
+        "Никакая покупка не происходит от одного выбора; списание только при подтверждении подготовки.",
+        "Стоимость/минимальный резерв и предупреждение на четыре порции не смешиваются.",
+        "Портативные Carlito SDF и Noto Symbols2 включены в сборку; символы не зависят от шрифтов ОС."
+      ],
+      "verification_status": "Production UI capture plus independent geometry and regression verification; no pixel-perfect or human acceptance claim",
+      "pairs": [
+        {
+          "size": "1280x720",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1280x720/upgrades.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1280x720-upgrades.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-upgrades.png"
+        },
+        {
+          "size": "1920x1080",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1920x1080/upgrades.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1920x1080-upgrades.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-upgrades.png"
+        }
+      ]
+    },
+    {
+      "id": "campaign",
+      "title": "Кампания",
+      "reference_composition": "Шесть карточек 3×2 с широким thumbnail, номером, заголовком и результатом.",
+      "before_observed": [
+        "Ранние thumbnails были маленькими отдельными картинками, а не широкой верхней частью карточек."
+      ],
+      "implementation_changes": [
+        "Full-width изображения 150/190 px и paper-body; устойчивые три колонки.",
+        "Текущие заголовки сверены с CampaignScenarios; номер сохранён также в текстовом «Смена N · …»."
+      ],
+      "residual_or_intentional_differences": [
+        "Нет произвольной загрузки любой прошлой смены: это не разрешено правилами кампании.",
+        "Показанные достижения и кошелёк фактические; не копируются звёзды демонстрации.",
+        "Портативные Carlito SDF и Noto Symbols2 включены в сборку; символы не зависят от шрифтов ОС."
+      ],
+      "verification_status": "Production UI capture plus independent geometry and regression verification; no pixel-perfect or human acceptance claim",
+      "pairs": [
+        {
+          "size": "1280x720",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1280x720/campaign.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1280x720-campaign.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-campaign.png"
+        },
+        {
+          "size": "1920x1080",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1920x1080/campaign.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1920x1080-campaign.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-campaign.png"
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "Настройки",
+      "reference_composition": "Отдельная бумажная модальная карточка с вертикальными ranges/процентами и действиями.",
+      "before_observed": [
+        "Runtime shell ранее не повторял размеры/заголовки/вертикальную организацию диалога."
+      ],
+      "implementation_changes": [
+        "Root переносит композицию dialog, percentage headers, реальные аудио/доступность контролы.",
+        "Модальность, восстановление фокуса и независимые причины паузы сохранены."
+      ],
+      "residual_or_intentional_differences": [
+        "HTML dialog центрируется по полному browser viewport; после crop его центр на 22 px выше игрового. Это нужно явно сопоставить.",
+        "Работа controls и художественное слуховое утверждение музыки — разные проверки.",
+        "Портативные Carlito SDF и Noto Symbols2 включены в сборку; символы не зависят от шрифтов ОС."
+      ],
+      "verification_status": "Production UI capture plus independent geometry and regression verification; no pixel-perfect or human acceptance claim",
+      "pairs": [
+        {
+          "size": "1280x720",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1280x720/settings.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1280x720-settings.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-settings.png"
+        },
+        {
+          "size": "1920x1080",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1920x1080/settings.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1920x1080-settings.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-settings.png"
+        }
+      ]
+    },
+    {
+      "id": "tutorial",
+      "title": "Совет шефа",
+      "reference_composition": "Акцентный символ, eyebrow шага, тематический заголовок, объяснение и нижние действия.",
+      "before_observed": [
+        "Generic окно «Совет шефа» не передавало визуальную иерархию исходного tutorial."
+      ],
+      "implementation_changes": [
+        "Добавлены символ, счётчик шага и пять тематических названий.",
+        "Реальные тексты и Dismiss/Skip/пауза не заменены демонстрационной логикой."
+      ],
+      "residual_or_intentional_differences": [
+        "Текущее обучение имеет пять реальных шагов; счётчик «1 из 3» из старого HTML не копируется.",
+        "Пауза Tutorial снимает только собственную причину; скрытая пауза следующей смены не допускается.",
+        "Портативные Carlito SDF и Noto Symbols2 включены в сборку; символы не зависят от шрифтов ОС."
+      ],
+      "verification_status": "Production UI capture plus independent geometry and regression verification; no pixel-perfect or human acceptance claim",
+      "pairs": [
+        {
+          "size": "1280x720",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1280x720/tutorial.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1280x720-tutorial.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-tutorial.png"
+        },
+        {
+          "size": "1920x1080",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1920x1080/tutorial.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1920x1080-tutorial.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-tutorial.png"
+        }
+      ]
+    },
+    {
+      "id": "pause",
+      "title": "Активная пауза",
+      "reference_composition": "Та же игровая смена с остановленным временем; приоритет и инспекция доступны.",
+      "before_observed": [
+        "Пауза могла ошибочно восприниматься как отдельный generic modal или настройки."
+      ],
+      "implementation_changes": [
+        "Сохраняется игровой HUD/сцена; активная пауза отдельно от окна настроек.",
+        "Команда продолжения проходит общий guard причин паузы."
+      ],
+      "residual_or_intentional_differences": [
+        "Это одиннадцатое дополнительное состояние отчёта, а не новый экран/новая механика.",
+        "Статический кадр не доказывает остановку тиков: нужен отдельный runtime/input сценарий.",
+        "Портативные Carlito SDF и Noto Symbols2 включены в сборку; символы не зависят от шрифтов ОС."
+      ],
+      "verification_status": "Production UI capture plus independent geometry and regression verification; no pixel-perfect or human acceptance claim",
+      "pairs": [
+        {
+          "size": "1280x720",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1280x720/pause.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1280x720-pause.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1280x720-pause.png"
+        },
+        {
+          "size": "1920x1080",
+          "reference": "outputs/UI-FIDELITY-QA/final/reference-1920x1080/pause.jpg",
+          "before": "outputs/UI-FIDELITY-QA/final/before/1920x1080-pause.jpg",
+          "after": "outputs/UI-FIDELITY-QA/final/runtime-portable/1920x1080-pause.png"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "status": "CAPTURED_WITH_KNOWN_TOOL_LIMITATIONS",
+  "notVisualAcceptance": true,
+  "scope": "Before UI changes:22 controlled state/size composites plus44raw layers and22geometry records. Root stopped its owned Editor after missing domain-reload completion callback. Capture generation is not an all-screen fidelity PASS.",
+  "knownLimitations": [
+    "RunFinished callback was lost at PlayMode domain reload, so no clean runner completion/exit proof. Fixed source for AFTER; not retroactively called a successful BEFORE test.",
+    "Native Screen640x480 differs from RT1280x720/1920x1080: old presenter Y-origin in captured station labels is wrong. Tags in header are a capture artifact, not proof of a production layout bug. Capture-only Y-origin fix prepared for AFTER.",
+    "Controlled fixtures do not match all HTML state-dependent strings/values/unlocks. Compare geometry with those differences explicitly annotated.",
+    "The initial camera aspect was set from the full RT rather than the smaller world viewport; projected world proportions are therefore not a geometry-quality oracle. Corrected for after-2 and later using viewport pixel width/height. UI layers remain useful for old UI composition."
+  ],
+  "captures": [
+    {
+      "state": "home",
+      "width": 1280,
+      "height": 720,
+      "compositeSha256": "3aa5c9373144e1f2ba422fca6fbee99ee01d5234fbfdf3363183c05e8e509f03",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 30
+    },
+    {
+      "state": "menu",
+      "width": 1280,
+      "height": 720,
+      "compositeSha256": "2da7b9d6e2900a76f488205f61212e36fca46e9a7f64b4f0ac257d3f694d7746",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 125
+    },
+    {
+      "state": "shopping",
+      "width": 1280,
+      "height": 720,
+      "compositeSha256": "d720b36b9b961fac9eed3de375f3b4fcf6cddb39d84bd9835b3fd3b555f9302d",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 83
+    },
+    {
+      "state": "layout",
+      "width": 1280,
+      "height": 720,
+      "compositeSha256": "e730180b8d4fd57d6237163f12081c0dfe1b1ce4be87ff85d2436c2cb0d2fa74",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 50
+    },
+    {
+      "state": "shift",
+      "width": 1280,
+      "height": 720,
+      "compositeSha256": "8ca95e6ef1f4066788d2ec918200dce88a518248bc5f5e71cafde64131425fe0",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 55
+    },
+    {
+      "state": "results",
+      "width": 1280,
+      "height": 720,
+      "compositeSha256": "9ee0965de14691b488f7c91e3c6c4783a58e6a8dc849aa14ebabfe01ebf47e92",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 81
+    },
+    {
+      "state": "upgrades",
+      "width": 1280,
+      "height": 720,
+      "compositeSha256": "801bd38e78272f503f0c3512ddb66f9824dc80987971fd68d9baccac8ed4d5b9",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 60
+    },
+    {
+      "state": "campaign",
+      "width": 1280,
+      "height": 720,
+      "compositeSha256": "c90afd98cabdf5d91db007e4261ad287dfd082f21943a65b7d513589ea72c923",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 61
+    },
+    {
+      "state": "pause",
+      "width": 1280,
+      "height": 720,
+      "compositeSha256": "82f8ecc7066fa851860a8b9304f008d201690e0feac17f79342111c458c792c7",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 55
+    },
+    {
+      "state": "settings",
+      "width": 1280,
+      "height": 720,
+      "compositeSha256": "d23ed749e6d3e5acc4c3da85b2e080fe127722de0412213307bf0b43c4332feb",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 50
+    },
+    {
+      "state": "tutorial",
+      "width": 1280,
+      "height": 720,
+      "compositeSha256": "5e2322413311294b5c64ffd1e9a7e39ea99d126145402555666ea74fa1361fd7",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 57
+    },
+    {
+      "state": "home",
+      "width": 1920,
+      "height": 1080,
+      "compositeSha256": "683f8e4207c9779d504dcc0d610cf06d6587e784eafeb0938e988393af42f792",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 30
+    },
+    {
+      "state": "menu",
+      "width": 1920,
+      "height": 1080,
+      "compositeSha256": "49fc9f31f1d70966ed6f1e14c831740cd6248fad388d92e70ada51eb69231607",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 125
+    },
+    {
+      "state": "shopping",
+      "width": 1920,
+      "height": 1080,
+      "compositeSha256": "925cf04843fca4f7405d20b58faa8b1783949fdb2bca1d2daee5d74ab2a50615",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 83
+    },
+    {
+      "state": "layout",
+      "width": 1920,
+      "height": 1080,
+      "compositeSha256": "4ef596207d52c0cd3c7ff98f08deff9ce5e8ec181c4f8629c1bba67d7ad04f67",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 50
+    },
+    {
+      "state": "shift",
+      "width": 1920,
+      "height": 1080,
+      "compositeSha256": "0a12e688f6bfe3b5fc35d67395ba8775cc43141c672ee65a7ff1157d1d368318",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 55
+    },
+    {
+      "state": "results",
+      "width": 1920,
+      "height": 1080,
+      "compositeSha256": "655a7dbec5dfc4c51031cab6092bb02ccef5c73b638d98aaf1fd939a998dbcd0",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 81
+    },
+    {
+      "state": "upgrades",
+      "width": 1920,
+      "height": 1080,
+      "compositeSha256": "1829aa932a34066f97f28e3f29ac9d8c4d4852aa708fec86de7457924dd1d7f7",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 60
+    },
+    {
+      "state": "campaign",
+      "width": 1920,
+      "height": 1080,
+      "compositeSha256": "90fb04c264b2513bf5065da12c32423c10b3769b9debe6bf9f3de20e1993ac9b",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 61
+    },
+    {
+      "state": "pause",
+      "width": 1920,
+      "height": 1080,
+      "compositeSha256": "53efdce3e267cd67bfdfcb1fde46ef96f2a6d53bc9d5997487734d228bf78040",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 55
+    },
+    {
+      "state": "settings",
+      "width": 1920,
+      "height": 1080,
+      "compositeSha256": "ebc4be06bd7632e37de5fffd95bf79c5c02850ecfe3ae2e9a3450567e8e35745",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 50
+    },
+    {
+      "state": "tutorial",
+      "width": 1920,
+      "height": 1080,
+      "compositeSha256": "caacca258f2c915414b298a3c85bdb938af218a7ec689310cb31bb1413b757f6",
+      "actualScreen": [
+        640,
+        480
+      ],
+      "elements": 57
+    }
+  ]
+}
