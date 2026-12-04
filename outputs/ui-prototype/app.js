@@ -491,5 +491,3 @@
   document.querySelector('.skip-link').addEventListener('click', event => { event.preventDefault(); screen.focus(); });
   route(location.hash.slice(1) || 'home', false);
 })();
-
-

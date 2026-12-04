@@ -7,3 +7,5 @@
 Проверки: 99 PlayMode PASS, 0 FAIL, 2 upstream Ignored. Включены новые регрессии загрузки аудио в меню, повторного запуска после ошибки без навигации, звука настроек мышью/клавиатурой; существующая геометрическая проверка дополнена центром логотипа и отсутствием штампа. XML: menu-audio-verified-playmode.xml. Захват home в 1280×720 и 1920×1080: menu-audio-home; capture PASS. HTML app.js: node --check PASS. Web build: menu-audio-web-build.json, 0 ошибок/предупреждений.
 
 Ограничение autoplay: браузер может не разрешить музыку до первого действия пользователя. Используется штатное возобновление Unity Web Audio, без обхода браузерных разрешений. [Unity 6000.3 Audio in Web](https://docs.unity.com/en-us/engine/6000.3/manual/platform-specific/webgl/develop/audio). Native-тесты и доставка файлов не выдаются за новое слуховое утверждение пользователя.
+
+Публикация: source `b5e1bb251bc2ae01ffc649e4546b2b872219430b`, Pages `cd5e61b3669afd3c7939ad7274de5b7d8c5c7cd2`. Все 11 файлов SHA-256 / HTTP / MIME PASS.

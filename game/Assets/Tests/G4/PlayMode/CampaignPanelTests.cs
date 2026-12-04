@@ -509,7 +509,7 @@ namespace RHK.Tests.G4
                     {
                         Assert.That(Displayed(screen.Q(className:"game-header")),Is.False,context+" no generic Home header");
                         var logo=screen.Q<Image>("home-logo");float copyWidth=size.x>=1600?370:340;
-                        // HTML img max-width100% clamps nominal330/360 to copy inner326/356 (padding10+4).
+                        // Preserve desktop logo size while centering it on the introduction column.
                         Assert.That(logo.worldBound.width,Is.EqualTo(copyWidth-14).Within(1));Assert.That(logo.worldBound.height,Is.EqualTo(size.x>=1600?180:165).Within(1));
                         Assert.That(logo.worldBound.center.x,Is.EqualTo(screen.Q(className:"home-intro").worldBound.center.x).Within(1),context+" logo centered on introduction");Assert.That(screen.Q(className:"home-seal"),Is.Null,context+" stamp removed by user request");
                         var actions=screen.Q(className:"home-actions");Assert.That(actions.worldBound.width,Is.EqualTo(285).Within(1),context+" Home action column is not scaled with viewport");
