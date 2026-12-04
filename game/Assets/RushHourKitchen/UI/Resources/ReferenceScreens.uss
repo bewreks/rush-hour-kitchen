@@ -88,16 +88,14 @@
 .page-mainmenu .home-layout { height: 100%; width: 100%; padding: 0; align-items: center; flex-direction: row; background-color: transparent; border-width: 0; }
 .page-mainmenu .home-copy { flex-shrink: 0; padding: 22px 4px 22px 10px; width: 340px; }
 .page-mainmenu .home-copy > .eyebrow { font-size: 12.32px; margin: 8px 0 18px; white-space: normal; }
-.page-mainmenu .home-logo { flex-shrink: 0; }
+.page-mainmenu .home-logo-wrap { width: 290px; max-width: 100%; align-items: center; flex-shrink: 0; }
+.page-mainmenu .home-logo { flex-shrink: 0; max-width: none; }
 .page-mainmenu .home-intro { max-width: 290px; font-size: 15.2px; white-space: normal; margin: 14px 0 28px; }
 .page-mainmenu .home-actions { max-width: 285px; width: 100%; }
 .page-mainmenu .home-actions > Button { min-height: 54px; margin: 0 0 12px; padding: 15px 20px 15px 44px; width: 100%; -unity-text-align: middle-left; }
 .page-mainmenu .home-meta { font-size: 11.68px; color: #806852; margin-top: 24px; }
 .page-mainmenu .home-scene { flex-grow: 1; flex-basis: 0; height: 100%; max-height: none; margin-left: -40px; min-width: 0; position: relative; }
 .page-mainmenu .home-diorama { width: 100%; height: 100%; }
-.page-mainmenu .home-seal { width: 115px; height: 115px; top: 9%; right: 5%; border-radius: 60px; border-width: 2px; background-color: #f9e9cc; border-color: #bb9361; rotate: 9deg; justify-content: center; align-items: center; }
-.page-mainmenu .home-seal-title { font-size: 12.48px; margin-top: 5px; }
-.page-mainmenu .home-seal-subtitle { font-size: 10.08px; letter-spacing: .8064px; margin-top: 5px; }
 .page-mainmenu .reference-footer { margin-top: 0; }
 .page-campaign .campaign-content { width: 100%; flex-grow: 0; flex-basis: auto; height: auto; flex-shrink: 0; }
 .page-campaign #campaign-summary { font-size: 13px; color: #806852; margin-bottom: 16px; }

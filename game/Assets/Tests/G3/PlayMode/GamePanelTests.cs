@@ -45,6 +45,35 @@ namespace RHK.Tests.G3
             yield return null;
         }
         [UnityTest]
+        public IEnumerator MainMenuPreloadsAudioWithoutStartingOrNavigatingCampaign()
+        {
+            source.Publish(Data(GamePage.MainMenu));audio.Hold=true;
+            panel=new GamePanel(Root,source,audio,()=>Assert.Fail("Startup must not create campaign"),()=>{});
+            panel.BeginCampaignInitialization();
+            Assert.That(audio.Preparations,Is.EqualTo(1));Assert.That(panel.Loading.IsVisible,Is.True);
+            panel.BeginCampaignInitialization();Assert.That(audio.Preparations,Is.EqualTo(1));
+            audio.Complete();for(int n=0;n<5;n++)yield return null;
+            Assert.That(panel.Loading.IsVisible,Is.False);Assert.That(source.Commands,Is.Empty);
+            Assert.That(Root.Q<Button>("home-settings"),Is.Not.Null);
+        }
+        [UnityTest]
+        public IEnumerator MainMenuAudioRetryStaysOnMainMenuAndCommonButtonsHaveClickSound()
+        {
+            source.Publish(Data(GamePage.MainMenu));audio.FailPreparation=true;
+            panel=new GamePanel(Root,source,audio,()=>Assert.Fail("Retry must not create campaign"),()=>{});
+            panel.BeginCampaignInitialization();for(int n=0;n<3;n++)yield return null;
+            Assert.That(Root.Q<Button>("loading-retry").resolvedStyle.display,Is.Not.EqualTo(DisplayStyle.None));
+            audio.FailPreparation=false;Submit(Root.Q<Button>("loading-retry"));for(int n=0;n<5;n++)yield return null;
+            Assert.That(audio.Preparations,Is.EqualTo(2));Assert.That(source.Commands,Is.Empty);
+            audio.Cues.Clear();Submit(Root.Q<Button>("home-settings"));yield return null;
+            Assert.That(audio.Cues.Count(x=>x=="ui-click"),Is.EqualTo(1));Assert.That(panel.IsModalOpen,Is.True);
+            audio.Cues.Clear();Submit(Root.Q<Button>("settings-close"));yield return null;
+            Assert.That(audio.Cues.Count(x=>x=="ui-click"),Is.EqualTo(1));Assert.That(panel.IsModalOpen,Is.False);
+            audio.Cues.Clear();var settingsButton=Root.Q<Button>("home-settings");
+            using(var press=PointerDownEvent.GetPooled(new Event{type=EventType.MouseDown,button=0})){press.target=settingsButton;settingsButton.SendEvent(press);}
+            Assert.That(audio.Cues.Count(x=>x=="ui-click"),Is.EqualTo(1));
+        }
+        [UnityTest]
         public IEnumerator SettingsRetainAccessibilityFlagsAcrossScaleChangesAndRouteAfterClosing()
         {
             var storage=new AccessibilityStorage();float actualScale=1;
@@ -251,17 +280,19 @@ namespace RHK.Tests.G3
         private sealed class FakeAudio : IGameAudio
         {
             private TaskCompletionSource<bool> pending;
-            public bool Hold;
+            public bool Hold,FailPreparation;
+            public int Preparations;
+            public readonly List<string> Cues=new List<string>();
             public CancellationToken Token;
             public IProgress<float?> Progress;
             public bool IsReady => !Hold;
             public float MusicLevel => .5f;
             public float SfxLevel => .5f;
             public Task PrepareAsync(CancellationToken cancellation, IProgress<float?> progress = null)
-            { Token = cancellation; Progress = progress; if (!Hold) return Task.CompletedTask; pending = new TaskCompletionSource<bool>(); return pending.Task; }
+            { Preparations++;Token = cancellation; Progress = progress; if(FailPreparation)return Task.FromException(new InvalidOperationException("Audio unavailable"));if (!Hold) return Task.CompletedTask; pending = new TaskCompletionSource<bool>(); return pending.Task; }
             public void Complete() { pending?.TrySetResult(true); }
             public void SetStage(GameAudioStage stage) { }
-            public void Play(string cue) { }
+            public void Play(string cue) { Cues.Add(cue); }
             public void SetLevels(float music, float sfx) { }
             public void SetSuspended(bool suspended) { }
             public void StopShiftEffects() { }

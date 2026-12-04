@@ -68,8 +68,8 @@ namespace RHK.Bootstrap
             previousTime=Time.unscaledTimeAsDouble;fractionalMilliseconds=0;active=true;audioObserver.Render(state.Shift);ApplyAudioStage(state);panel.BeginCampaignInitialization();
         }
         private void ApplyAudioStage(GameSnapshot snapshot)
-        {if(snapshot.Campaign!=null&&(snapshot.Page==GamePage.Results||snapshot.Page==GamePage.Upgrades||snapshot.Page==GamePage.Campaign&&snapshot.Campaign.CurrentResult!=null))audio.SetStage(GameAudioStage.Results);}
-        public void ReapplyAudio(){if(active&&!disposed)audioObserver.Render(state.Shift);}
+        {if(snapshot.Page==GamePage.MainMenu)audio.SetStage(GameAudioStage.Preparation);else if(snapshot.Campaign!=null&&(snapshot.Page==GamePage.Results||snapshot.Page==GamePage.Upgrades||snapshot.Page==GamePage.Campaign&&snapshot.Campaign.CurrentResult!=null))audio.SetStage(GameAudioStage.Results);}
+        public void ReapplyAudio(){if(active&&!disposed){audioObserver.Render(state.Shift);ApplyAudioStage(state);}}
         private void ValidateAssets()
         {
             if(assets==null||camera==null)throw new InvalidOperationException("Playable scene assets/camera missing.");

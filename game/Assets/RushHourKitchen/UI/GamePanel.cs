@@ -42,6 +42,7 @@ namespace RHK.UI
         private bool builtCampaignResult;
         private bool consentShown,waitingForSave;
         private bool disposed,dragging,pendingNew;
+        private Action loadingCompleted;
         private float scale=1;
         public UiNavigationManager Navigation { get; }
         public UiLoadingManager Loading { get; }
@@ -81,10 +82,20 @@ namespace RHK.UI
             var snapshot=session.Snapshot;if(snapshot.Page!=sourcePage||snapshot.Shift.AttemptId!=attempt||!snapshot.CartPaid)return;
             var navigation=session.Execute(new GameAction(GameActionKind.Navigate,page:next.Value));if(!navigation.Succeeded)audio.Play("ui-denied");
         }
-        public void BeginCampaignInitialization()
-        {if(!disposed&&campaignActions!=null&&current.Campaign?.SaveStatus==CampaignSaveStatus.NotLoaded)_ = RunCampaignActionAsync(new GameAction(GameActionKind.InitializeCampaign));}
+        public async void BeginCampaignInitialization()
+        {
+            if(disposed||Loading.IsVisible)return;
+            loadingCompleted=null;
+            await Loading.RunAsync(LoadingTitle("Готовим главное меню"),async(ct,p)=>
+            {
+                await audio.PrepareAsync(ct,new AudioProgress(p));ct.ThrowIfCancellationRequested();
+                if(campaignActions!=null&&session.Snapshot.Campaign?.SaveStatus==CampaignSaveStatus.NotLoaded)
+                    await campaignActions.ExecuteAsync(new GameAction(GameActionKind.InitializeCampaign),ct);
+            });
+        }
         private async System.Threading.Tasks.Task RunCampaignActionAsync(GameAction action,GamePage? navigateAfter=null)
         {
+            loadingCompleted=null;
             long attempt=session.Snapshot.Shift.AttemptId;var sourcePage=session.Snapshot.Page;
             CommandResult result=new CommandResult(FailureCode.None);
             var loading=await Loading.RunAsync(LoadingTitle("Сохраняем изменения"),async(ct,progress)=>{result=await campaignActions.ExecuteAsync(action,ct);});
@@ -240,8 +251,8 @@ namespace RHK.UI
             }
         }
         private async void PrepareAudio(bool newGame)
-        {if(!Background)return;pendingNew=newGame;var result=await Loading.RunAsync(LoadingTitle("Готовим кухню"),async(ct,p)=>{await audio.PrepareAsync(ct,new AudioProgress(p));ct.ThrowIfCancellationRequested();if(newGame){if(campaignActions!=null){var changed=await campaignActions.ExecuteAsync(new GameAction(GameActionKind.NewCampaign),ct);if(!changed.Succeeded)return;}else newCampaign();}});if(!disposed&&result.Outcome==LoadOutcome.Success)EnterPrepared();}
-        private async void RetryLoading(){if(disposed)return;var result=await Loading.RetryAsync();if(!disposed&&result.Outcome==LoadOutcome.Success)EnterPrepared();}
+        {if(!Background)return;pendingNew=newGame;loadingCompleted=EnterPrepared;var result=await Loading.RunAsync(LoadingTitle("Готовим кухню"),async(ct,p)=>{await audio.PrepareAsync(ct,new AudioProgress(p));ct.ThrowIfCancellationRequested();if(newGame){if(campaignActions!=null){var changed=await campaignActions.ExecuteAsync(new GameAction(GameActionKind.NewCampaign),ct);if(!changed.Succeeded)return;}else newCampaign();}});if(!disposed&&result.Outcome==LoadOutcome.Success)EnterPrepared();}
+        private async void RetryLoading(){if(disposed)return;var result=await Loading.RetryAsync();if(!disposed&&result.Outcome==LoadOutcome.Success)loadingCompleted?.Invoke();}
         private void EnterPrepared(){if(!pendingNew)session.Execute(new GameAction(GameActionKind.Navigate,page:current.ContinuePage));}
         private async void RetryShift()
         {if(!Background)return;if(campaignActions!=null){await RunCampaignActionAsync(new GameAction(GameActionKind.RetryCampaign));return;}pendingNew=true;await Loading.RunAsync(LoadingTitle("Готовим повтор смены"),(ct,p)=>{ct.ThrowIfCancellationRequested();retry();return System.Threading.Tasks.Task.CompletedTask;});}
@@ -397,12 +408,15 @@ namespace RHK.UI
         }
         private void NavigationSubmit(NavigationSubmitEvent evt)
         {
+            PlayButtonClick(evt.target as VisualElement);
             // Preserve UI ownership even when the submitted action replaces the page
             // and transfers focus to the kitchen during this same input update.
             for(var element=evt.target as VisualElement;element!=null;element=element.parent)
                 if(element.ClassListContains("input-blocker")){keyboardFrame=Time.frameCount;return;}
         }
-        private void PointerDown(PointerDownEvent evt)=>Record(evt.target as VisualElement);
+        private void PointerDown(PointerDownEvent evt){Record(evt.target as VisualElement);if(evt.button==0)PlayButtonClick(evt.target as VisualElement);}
+        private void PlayButtonClick(VisualElement element)
+        {for(;element!=null;element=element.parent)if(element is Button button){if(button.enabledInHierarchy)audio.Play("ui-click");return;}}
         private void Wheel(WheelEvent evt)=>Record(evt.target as VisualElement);
         private void Record(VisualElement element){for(;element!=null;element=element.parent)if(element.ClassListContains("input-blocker")){pointerFrame=Time.frameCount;return;}}
         public bool IsPointerOverUI(float x,float y){if(disposed||root.panel==null)return false;if(pointerFrame==Time.frameCount)return true;var point=RuntimePanelUtils.ScreenToPanel(root.panel,new Vector2(x,Screen.height-y));for(var e=root.panel.Pick(point);e!=null;e=e.parent)if(e.ClassListContains("input-blocker"))return true;return false;}

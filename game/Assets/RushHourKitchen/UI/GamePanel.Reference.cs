@@ -95,17 +95,14 @@ namespace RHK.UI
             var old=content.Q(className:"center-card");if(old==null)return;
             var buttons=old.Query<Button>().ToList();old.Clear();old.RemoveFromClassList("center-card");old.AddToClassList("home-layout");
             var copy=new VisualElement();copy.AddToClassList("home-copy");old.Add(copy);
-            Text(copy,"ХОРОШИЙ ВЕЧЕР НАЧИНАЕТСЯ С ПЛАНА","eyebrow");copy.Add(Art("logo","home-logo",330,165));
+            Text(copy,"ХОРОШИЙ ВЕЧЕР НАЧИНАЕТСЯ С ПЛАНА","eyebrow");var logoWrap=new VisualElement();logoWrap.AddToClassList("home-logo-wrap");copy.Add(logoWrap);logoWrap.Add(Art("logo","home-logo",326,165));
             Text(copy,"<line-height=23.56px>Выберите меню, распределите работу и превратите маленькую кухню в слаженную команду.</line-height>","home-intro");
             var homeActions=new VisualElement();homeActions.AddToClassList("home-actions");copy.Add(homeActions);
             var continuation=buttons.FirstOrDefault(b=>b.name=="continue-game");if(continuation!=null)homeActions.Add(continuation);
             foreach(var button in buttons.Where(b=>b!=continuation)){if(button.name=="campaign-progress")button.text="Выбор смены";homeActions.Add(button);}
             AddButton(homeActions,"home-settings","Настройки",OpenSettings).style.marginBottom=0;var meta=Text(copy,"Одиночная игра · Активная пауза","home-meta");IconBackground(meta,"icon.leaf",15,0);meta.style.paddingLeft=22;
             var scene=new VisualElement();scene.AddToClassList("home-scene");old.Add(scene);var image=Art("home","home-diorama",600,480);image.style.width=Length.Percent(100);image.style.height=Length.Percent(100);scene.Add(image);
-            var seal=new VisualElement();seal.AddToClassList("home-seal");scene.Add(seal);
-            var sealIcon=Art("icon.chef","home-seal-icon",24,24);sealIcon.tintColor=new Color32(184,121,57,255);seal.Add(sealIcon);
-            Text(seal,"Твоя кухня","home-seal-title");Text(seal,"ТВОЙ ПЛАН СМЕНЫ","home-seal-subtitle");
-            LocalFooter(copy);Responsive(old,()=>{bool wide=screen.resolvedStyle.width>=1600;copy.style.width=wide?370:340;var logo=copy.Q<Image>("home-logo");logo.style.width=wide?360:330;logo.style.height=wide?180:165;});
+            LocalFooter(copy);Responsive(old,()=>{bool wide=screen.resolvedStyle.width>=1600;copy.style.width=wide?370:340;var logo=copy.Q<Image>("home-logo");logo.style.width=wide?356:326;logo.style.height=wide?180:165;});
         }
         private VisualElement ReferencePaper(VisualElement parent,string name)
         {var paper=new VisualElement{name=name};paper.AddToClassList("reference-paper");parent.Add(paper);return paper;}
