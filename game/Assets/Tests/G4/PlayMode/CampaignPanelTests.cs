@@ -45,6 +45,45 @@ namespace RHK.Tests.G4
             if(uiObject!=null)UnityEngine.Object.Destroy(uiObject);if(settings!=null)UnityEngine.Object.Destroy(settings);yield return null;
         }
         private void Create()=>panel=new GamePanel(Root,source,new Audio(),()=>Assert.Fail("G4 must use its campaign command port."),()=>Assert.Fail("G4 retry must use its campaign port."),campaignActions:flow);
+        [UnityTest] public IEnumerator ShoppingAdvancesOnlyAfterSuccessfulPersistedPaymentAndNeverPaysTwice()
+        {
+            source.Publish(Data(GamePage.Shopping,richFixture:true,shiftMoney:220));flow.Hold=true;Create();yield return null;
+            Submit(Root.Q<Button>("buy-cart"));yield return null;
+            Assert.That(flow.Actions.Single().Kind,Is.EqualTo(GameActionKind.BuyCart));Assert.That(source.Actions,Is.Empty,"No navigation while payment is pending.");
+            source.Publish(Data(GamePage.Shopping,richFixture:true,cartPaid:true,shiftMoney:153));
+            flow.Pending.SetResult(new CommandResult(FailureCode.None));for(int i=0;i<4;i++)yield return null;
+            Assert.That(source.Actions.Single().Kind,Is.EqualTo(GameActionKind.Navigate));Assert.That(source.Actions.Single().Page,Is.EqualTo(GamePage.Kitchen));
+            int paidCommands=flow.Actions.Count;Submit(Root.Q<Button>("buy-cart"));yield return null;
+            Assert.That(flow.Actions.Count,Is.EqualTo(paidCommands),"An already-paid cart can only navigate, never issue a second purchase.");
+            foreach(bool cancelled in new[]{false,true})
+            {
+                source.Actions.Clear();flow.Actions.Clear();flow.Pending=new TaskCompletionSource<CommandResult>();
+                source.Publish(Data(GamePage.Shopping,richFixture:true,shiftMoney:220));yield return null;
+                Submit(Root.Q<Button>("buy-cart"));yield return null;
+                if(cancelled)Assert.That(panel.Loading.Cancel(),Is.True);
+                source.Publish(Data(GamePage.Shopping,richFixture:true,cartPaid:true,shiftMoney:153));
+                flow.Pending.SetResult(new CommandResult(cancelled?FailureCode.None:FailureCode.InsufficientMoney));for(int i=0;i<4;i++)yield return null;
+                Assert.That(source.Actions,Is.Empty,cancelled?"Late cancelled completion cannot navigate.":"A failed purchase cannot navigate, even if a newer snapshot is paid.");
+            }
+        }
+        [UnityTest] public IEnumerator UpgradeChoiceUsesSourceRadioAndWholeCardClickWithoutRetiredCallbacks()
+        {
+            headerTarget=new RenderTexture(1280,720,24);headerTarget.Create();settings.targetTexture=headerTarget;
+            source.Publish(Data(GamePage.Upgrades));Create();yield return null;yield return null;
+            var radio=Root.Q<RadioButton>("upgrade-8");var card=radio.parent;
+            while(card!=null&&!card.ClassListContains("game-card"))card=card.parent;
+            Assert.That(card,Is.Not.Null);var paint=radio.Q("html-radio-paint");Assert.That(paint,Is.Not.Null);
+            Assert.That(paint.worldBound.width,Is.EqualTo(22).Within(1));Assert.That(paint.worldBound.height,Is.EqualTo(22).Within(1));
+            Assert.That(radio.labelElement.worldBound.xMin-paint.worldBound.xMax,Is.EqualTo(9).Within(1),"Source circle precedes its label.");
+            using(var click=PointerUpEvent.GetPooled(new Event{type=EventType.MouseUp,button=0})){click.target=card;card.SendEvent(click);}
+            Assert.That(source.Actions.Count(a=>a.Kind==GameActionKind.SelectUpgrade),Is.EqualTo(1));
+            Assert.That(source.Actions.Last().Value,Is.EqualTo((int)UpgradeFlags.Training));Assert.That(flow.Actions,Is.Empty,"Selection must not pay or advance.");
+            source.Publish(Data(GamePage.Menu));yield return null;
+            radio.SetValueWithoutNotify(false);
+            using(var retired=PointerUpEvent.GetPooled(new Event{type=EventType.MouseUp,button=0})){retired.target=card;card.SendEvent(retired);}
+            Assert.That(radio.value,Is.False,"Disposed choice paint must release its whole-card callback.");Assert.That(radio.Q("html-radio-paint"),Is.Null);
+            Assert.That(source.Actions.Count(a=>a.Kind==GameActionKind.SelectUpgrade),Is.EqualTo(1));
+        }
         [UnityTest] public IEnumerator G4_UI_001_UpgradeSelectionIsNotPaymentAndOwnedOrUnaffordableChoicesCannotConfirm()
         {
             source.Publish(Data(GamePage.Upgrades,selected:UpgradeFlags.SharpKnife,owned:UpgradeFlags.PowerfulBurner));Create();yield return null;
@@ -58,6 +97,17 @@ namespace RHK.Tests.G4
             source.Publish(Data(GamePage.Upgrades,selected:UpgradeFlags.Assembly,owned:UpgradeFlags.PowerfulBurner));yield return null;
             var before=source.Snapshot;Submit(Root.Q<Button>("confirm-advance"));yield return null;
             Assert.That(flow.Actions.Single().Kind,Is.EqualTo(GameActionKind.ConfirmAdvance));Assert.That(source.Snapshot,Is.SameAs(before));
+        }
+        [UnityTest] public IEnumerator CampaignPreviewsFollowTheThreeApprovedHtmlSources()
+        {
+            source.Publish(Data(GamePage.Campaign));Create();yield return null;
+            for(int number=1;number<=6;number++)
+            {
+                var image=Root.Q<Image>("campaign-art-"+number);Assert.That(image,Is.Not.Null);
+                string resource=number==1?"CampaignFirst":number==2?"HomePreview":"CampaignLayout";
+                Assert.That(image.sprite.texture,Is.SameAs(Resources.Load<Texture2D>("UIReference/"+resource)),"Campaign preview "+number);
+                Assert.That(image.scaleMode,Is.EqualTo(ScaleMode.ScaleAndCrop));
+            }
         }
         [UnityTest] public IEnumerator G4_UI_002_NoSaveRequiresASeparateConfirmAndValidatedBackupRemainsAnExplicitAction()
         {
@@ -89,6 +139,7 @@ namespace RHK.Tests.G4
         [UnityTest] public IEnumerator G4_UI_004_TutorialDismissEscapeAndSkipHaveOneOwnedCommandAndNeverClearOtherPauseReasonsInThePresenter()
         {
             source.Publish(Data(GamePage.Kitchen,tutorial:TutorialStep.PlaceStation,tutorialVisible:true,pause:PauseReason.Manual|PauseReason.Focus));Create();yield return null;
+            Assert.That(Root.Q<Button>("tutorial-close").ClassListContains("primary"),Is.True,"The shared surface must paint the source primary fill behind the light tutorial label.");
             Submit(Root.Q<Button>("tutorial-close"));yield return null;Assert.That(flow.Actions.Count(a=>a.Kind==GameActionKind.DismissTutorial),Is.EqualTo(1));
             source.Publish(Data(GamePage.Kitchen,tutorial:TutorialStep.ChooseCrew,tutorialVisible:true,pause:PauseReason.Manual|PauseReason.Focus));yield return null;
             using(var escape=KeyDownEvent.GetPooled(new Event{type=EventType.KeyDown,keyCode=KeyCode.Escape})){escape.target=Root;Root.SendEvent(escape);}yield return null;yield return null;
@@ -108,7 +159,8 @@ namespace RHK.Tests.G4
         [UnityTest] public IEnumerator G4_UI_006_SixCampaignCardsAndFinalResultUseTheReadModelWithoutInventingASeventhShift()
         {
             source.Publish(Data(GamePage.Campaign,complete:true));Create();yield return null;
-            Assert.That(Root.Query<Label>().ToList().Count(label=>label.text!=null&&label.text.StartsWith("Смена ",StringComparison.Ordinal)),Is.EqualTo(6));
+            Assert.That(Root.Query<Label>(className:"campaign-number").ToList().Select(label=>label.text),Is.EqualTo(new[]{"1","2","3","4","5","6"}));
+            Assert.That(Root.Query<VisualElement>(className:"illustrated-campaign").ToList().Count,Is.EqualTo(6));
             source.Publish(Data(GamePage.Results,complete:true));yield return null;
             Assert.That(Text(),Does.Contain("Кампания завершена"));AssertDeliveredResult(14,14);
             Assert.That(Root.Q<Button>("open-upgrades"),Is.Null);Assert.That(Root.Q<Button>("confirm-advance"),Is.Null);
@@ -150,6 +202,12 @@ namespace RHK.Tests.G4
                         source.Publish(Data(page,campaignTitle:"Ограниченная поставка",campaignCondition:"Можно купить не более 5 единиц мяса за подготовку. Остатки прошлой смены доступны."));
                         yield return null;yield return null;
                         string context=size+" scale="+uiScale+" page="+page;
+                    if(page==GamePage.Service)
+                    {
+                        Assert.That(Root.Q<Label>("service-money").text,Is.EqualTo(source.Snapshot.Shift.Money.ToString()),context+" separate live budget");
+                        Assert.That(Root.Q<Label>("service-delivered").text,Is.EqualTo("Выдано "+source.Snapshot.Shift.Delivered+" / "+source.Snapshot.Shift.Goal),context+" delivered counter retains the real goal");
+                        Assert.That(Root.Q<Label>("service-lost").text,Is.EqualTo("Потеряно "+source.Snapshot.Shift.Lost),context+" separate lost counter");
+                    }
                         var canvas=Root.panel.visualTree.worldBound;
                         Assert.That(canvas.width,Is.GreaterThan(0),context+" target canvas width");Assert.That(canvas.height,Is.GreaterThan(0),context+" target canvas height");
                         Assert.That(Root.worldBound.width,Is.EqualTo(canvas.width).Within(2),context+" document must fill its actual target canvas.");
@@ -217,12 +275,19 @@ namespace RHK.Tests.G4
                     }
                     if(page==GamePage.Menu)
                     {
+                        foreach(var step in new[]{GamePage.Menu,GamePage.Shopping,GamePage.Kitchen})
+                        {
+                            var tab=screen.Q<Button>("step-"+step);var badge=tab.Q<Label>("step-"+step+"-number");
+                            Assert.That(badge,Is.Not.Null,context+" shared numbered preparation step "+step);
+                            Assert.That(badge.pickingMode,Is.EqualTo(PickingMode.Ignore),"The decoration must not capture button input.");
+                            Assert.That(badge.worldBound.width,Is.GreaterThanOrEqualTo(21),context+" complete step badge");
+                        }
                         foreach(string id in new[]{"salad","burger","soup","sandwich","stew","cheese-salad"})
                         {
                             var operations=screen.Q("recipe-operations-"+id);Assert.That(operations,Is.Not.Null,context+" typed operation row "+id);
                             Assert.That(operations.Query<Image>().ToList().Count,Is.EqualTo(3),context+" three station columns "+id);
                         }
-                        CollectionAssert.AreEqual(new[]{"7с","—","3с"},screen.Q("recipe-operations-salad").Query<Label>().ToList().Select(label=>label.text.Replace(" ","").Replace("\u00a0","")),context+" salad timings");
+                        CollectionAssert.AreEqual(new[]{"7с","Безплиты","3с"},screen.Q("recipe-operations-salad").Query<Label>().ToList().Select(label=>label.text.Replace(" ","").Replace("\u00a0","")),context+" salad timings");
                         CollectionAssert.AreEqual(new[]{"3с","10с","4с"},screen.Q("recipe-operations-burger").Query<Label>().ToList().Select(label=>label.text.Replace(" ","").Replace("\u00a0","")),context+" burger timings");
                     }
                     var controls=screen.Query<VisualElement>().ToList().Where(e=>(e is Button||e is IntegerField||e is RadioButton||e is DropdownField)&&Displayed(e)).ToArray();
@@ -298,6 +363,20 @@ namespace RHK.Tests.G4
             Assert.That(row.Q<Label>(className:"finance-name").text,Is.EqualTo("Выдано заказов"));
             Assert.That(row.Q<Label>(className:"finance-value").text,Is.EqualTo(delivered+" / "+goal));
         }
+        [UnityTest] public IEnumerator G4_UI_013_ResizeWithoutPublishingAnotherSnapshotReflowsTheWholeOrderPanel()
+        {
+            settings.scaleMode=PanelScaleMode.ConstantPixelSize;settings.scale=1;
+            headerTarget=new RenderTexture(1920,1080,24);headerTarget.Create();settings.targetTexture=headerTarget;
+            yield return null;yield return null;
+            source.Publish(Data(GamePage.Service,richFixture:true,activeCount:3));Create();yield return null;yield return null;
+            var snapshot=source.Snapshot;var first=Root.Q(className:"source-order-ticket");float oldHeight=first.worldBound.height;
+            settings.targetTexture=null;headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);
+            headerTarget=new RenderTexture(1280,720,24);headerTarget.Create();settings.targetTexture=headerTarget;
+            yield return null;yield return null;yield return null;
+            Assert.That(source.Snapshot,Is.SameAs(snapshot),"A paused resize must not depend on another simulation tick.");
+            Assert.That(first.worldBound.height,Is.LessThan(oldHeight),"The shared ticket must adapt from FHD to the shorter viewport.");
+            ValidateReferenceScreen(new Vector2Int(1280,720),1,GamePage.Service);
+        }
         [UnityTest] public IEnumerator G4_UI_012_AllCampaignScheduleBoundOrdersRemainVisibleAndTheLastPriorityButtonIsReachable()
         {
             source.Publish(Data(GamePage.Service,richFixture:true,activeCount:9,shiftMoney:481));Create();var failures=new List<string>();
@@ -350,11 +429,11 @@ namespace RHK.Tests.G4
                 Assert.That(menuAdvice,Does.Contain("горяч"));Assert.That(menuAdvice,Does.Contain("станц"),"The advice must explain the shared hot-work resource without inventing selected dishes.");
                 source.Publish(Data(GamePage.Shopping,richFixture:true,shiftMoney:220));yield return null;
                 foreach(string id in new[]{"vegetables","greens","bun","meat","broth","cheese"})Assert.That(Root.Q<Image>("ingredient-art-"+id).sprite,Is.SameAs(artwork.GetSprite("ingredient."+id)));
-                int cartCost=source.Snapshot.CartCost;Assert.That(Root.Q<Label>("shopping-total").text,Is.EqualTo("К оплате: "+cartCost+" ◉"));
+                int cartCost=source.Snapshot.CartCost;Assert.That(Root.Q<Label>("shopping-total").text,Is.EqualTo(cartCost.ToString()));Assert.That(Root.Q<Label>("shopping-total-title").text,Is.EqualTo("К оплате"));
                 source.Publish(Data(GamePage.Shopping,richFixture:true,cartPaid:true,shiftMoney:153));yield return null;
                 Assert.That(source.Snapshot.CartCost,Is.EqualTo(cartCost));Assert.That(source.Snapshot.Shift.Money,Is.EqualTo(153));
-                Assert.That(Root.Q<Label>("shopping-total").text,Is.EqualTo("Оплачено: "+cartCost+" ◉"),"The same read-model cart cost must not be presented as a second payable charge.");
-                Assert.That(Root.Q<Button>("buy-cart").enabledInHierarchy,Is.False);
+                Assert.That(Root.Q<Label>("shopping-total").text,Is.EqualTo(cartCost.ToString()));Assert.That(Root.Q<Label>("shopping-total-title").text,Is.EqualTo("Оплачено"),"A paid cart must not be presented as a second payable charge.");
+                Assert.That(Root.Q<Button>("buy-cart").text,Is.EqualTo("К расстановке"));Assert.That(Root.Q<Button>("buy-cart").enabledInHierarchy,Is.True);
                 source.Publish(Data(GamePage.Kitchen,selectedStation:"fridge"));yield return null;
                 Assert.That(Root.Q<Image>("station-preview").sprite,Is.SameAs(artwork.GetSprite("station.fridge")));
                 source.Publish(Data(GamePage.Kitchen,selectedStation:"single-stove"));yield return null;
@@ -410,14 +489,14 @@ namespace RHK.Tests.G4
                             var grid=cards[0].parent;
                             for(int i=0;i<6;i++)
                             {
-                                // HTML fractional tracks versus native pixel-snapped cards: <=2px per card
-                                // includes <1px flooring plus a shared <=2px wrap guard divided among3 columns.
-                                // Column count/alignment,15px gaps,106px artwork and all no-clip checks stay strict.
-                                Assert.That(cards[i].worldBound.width,Is.EqualTo((grid.contentRect.width-30)/3).Within(2),context+" three recipe columns (native rounding budget only)");
+                                // Original source uses 16px gaps and 125px dish art;
+                                // the short viewport uses its 95px source art adaptation.
+                                // Explicit no-wrap rows preserve fractional tracks without a width guard.
+                                Assert.That(cards[i].worldBound.width,Is.EqualTo((grid.contentRect.width-32)/3).Within(1),context+" three recipe columns (native pixel snapping only)");
                                 Assert.That(cards[i].worldBound.xMin,Is.EqualTo(cards[i%3].worldBound.xMin).Within(1),context+" row column alignment");
                                 Assert.That(cards[i].worldBound.yMin,Is.EqualTo(cards[i/3*3].worldBound.yMin).Within(1),context+" row baseline");
-                                if(i%3>0)Assert.That(cards[i].worldBound.xMin-cards[i-1].worldBound.xMax,Is.EqualTo(15).Within(1),context+" recipe card gap");
-                                var art=cards[i].Q<Image>();Assert.That(art.worldBound.width,Is.EqualTo(106).Within(1));Assert.That(art.worldBound.height,Is.EqualTo(106).Within(1));
+                                if(i%3>0)Assert.That(cards[i].worldBound.xMin-cards[i-1].worldBound.xMax,Is.EqualTo(16).Within(1),context+" recipe card gap");
+                                float artSize=size.y<900?95:125;var art=cards[i].Q<Image>();Assert.That(art.worldBound.width,Is.EqualTo(artSize).Within(1));Assert.That(art.worldBound.height,Is.EqualTo(artSize).Within(1));
                             }
                         }
                     }
@@ -446,8 +525,11 @@ namespace RHK.Tests.G4
                 var economics=screen.Q<Label>("recipe-price-"+recipe.Id);Assert.That(economics,Is.Not.Null,context+" price and raw cost "+recipe.Id);
                 Assert.That(Displayed(economics),Is.True,context+" cannot hide price/cost to fit the reference");
                 var actualFont=economics.resolvedStyle.unityFontDefinition.fontAsset;
-                Assert.That(actualFont,Is.SameAs(Resources.Load<UnityEngine.TextCore.Text.FontAsset>("Fonts/Carlito-Bold-SDF")),context+" price/currency text must actually bind the portable SDF, not a transient Font/OS fallback");
-                CollectionAssert.AreEqual(new[]{recipe.Price,recipe.Cost},Regex.Matches(economics.text,@"\d+").Cast<Match>().Select(match=>int.Parse(match.Value)).ToArray(),context+" actual sale price and ingredient cost, in that order "+recipe.Id);
+                Assert.That(actualFont,Is.SameAs(Resources.Load<UnityEngine.TextCore.Text.FontAsset>("Fonts/SourceSans3-Bold-SDF")),context+" price/currency text must actually bind the portable SDF, not a transient Font/OS fallback");
+                var rawCost=screen.Q<Label>("recipe-cost-"+recipe.Id);Assert.That(rawCost,Is.Not.Null);Assert.That(Displayed(rawCost),Is.True);
+                Assert.That(economics.text,Is.EqualTo(recipe.Price.ToString()),context+" actual sale price "+recipe.Id);
+                CollectionAssert.AreEqual(new[]{recipe.Cost},Regex.Matches(rawCost.text,@"\d+").Cast<Match>().Select(match=>int.Parse(match.Value)).ToArray(),context+" actual raw cost "+recipe.Id);
+                Contained(rawCost.worldBound,screen.worldBound,context+" raw cost "+recipe.Id);
                 Contained(economics.worldBound,screen.worldBound,context+" recipe economics "+recipe.Id);
             }
             var forecast=screen.Q<Label>("forecast-total");Assert.That(forecast,Is.Not.Null);Assert.That(Displayed(forecast),Is.True,context+" demand/goal forecast");

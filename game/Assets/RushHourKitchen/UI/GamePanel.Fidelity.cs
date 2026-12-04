@@ -13,6 +13,7 @@ namespace RHK.UI
     public sealed partial class GamePanel
     {
         private Label inspectorRole,inspectorName,inspectorDimensions,rotationLabel,placementStatus,crewCount;
+        private Controls.ServiceHud serviceHud;
         private void ConfigureReferenceShell(GameSnapshot state)
         {
             screen.AddToClassList("page-"+state.Page.ToString().ToLowerInvariant());
@@ -62,6 +63,7 @@ namespace RHK.UI
             var condition=screen.Q("shift-condition");if(condition!=null)screen.Q(className:"game-footer").Insert(0,condition);
             screen.Q<Label>("world-hint").text="Пробел — активная пауза · 1 / 2 — выбор повара · ПКМ — камера · Колесо — масштаб";
             var pause=screen.Q<Button>("pause-shift");screen.Q(className:"game-header").Add(pause);
+            var header=screen.Q(className:"game-header");serviceHud=new Controls.ServiceHud(artwork.GetSprite);header.Insert(header.IndexOf(hud),serviceHud);
         }
         private void BuildReferenceCrew(GameSnapshot state,bool service)
         {
@@ -81,6 +83,7 @@ namespace RHK.UI
         private void UpdateFidelityPresentation(GameSnapshot state)
         {
             ResizeReferenceShell();
+            if(state.Page==GamePage.Service)serviceHud?.SetValues(state.Shift.Money,Math.Max(0,2400-state.Shift.Tick)/10,state.Shift.Delivered,state.Shift.Goal,state.Shift.Lost);
             ApplyReferenceTypography(screen);hud.text=hud.text.Replace(" ◉","");
             if(crewCount!=null)crewCount.text=state.Page==GamePage.Kitchen?state.DraftCrew.Count+" из 2":"";
             foreach(var pair in crewButtons)
@@ -106,42 +109,42 @@ namespace RHK.UI
         }
         private void ApplyReferenceTypography(VisualElement scope)
         {
-            var regular=Resources.Load<FontAsset>("Fonts/Carlito-Regular-SDF");var bold=Resources.Load<FontAsset>("Fonts/Carlito-Bold-SDF");
+            var regular=Resources.Load<FontAsset>("Fonts/SourceSans3-Regular-SDF");var bold=Resources.Load<FontAsset>("Fonts/SourceSans3-Bold-SDF");
             if(regular==null||bold==null)throw new InvalidOperationException("Portable UI font assets are missing. Run PortableFontSetup.ConfigureFonts before building.");
             foreach(var element in scope.Query<TextElement>().ToList())
             {
                 if(element.ClassListContains("reference-font-applied"))continue;
-                bool strong=element is Button||element.ClassListContains("page-title")||element.ClassListContains("card-title")||element.ClassListContains("crew-person-name")||element.ClassListContains("eyebrow")||element.ClassListContains("title")||element.ClassListContains("hud")||element.ClassListContains("finance-value")||element.ClassListContains("recipe-price")||element.ClassListContains("crew-heading-title");
+                bool strong=element is Button||element.ClassListContains("order-title")||element.ClassListContains("order-time")||element.ClassListContains("step-label")||element.ClassListContains("step-number")||element.ClassListContains("page-title")||element.ClassListContains("card-title")||element.ClassListContains("crew-person-name")||element.ClassListContains("eyebrow")||element.ClassListContains("title")||element.ClassListContains("hud")||element.ClassListContains("finance-value")||element.ClassListContains("recipe-price")||element.ClassListContains("crew-heading-title")||element.ClassListContains("home-seal-title");
+                strong|=element.ClassListContains("service-hud-text");
+                strong|=element.ClassListContains("ingredient-name")||element.ClassListContains("table-heading")||element.ClassListContains("shopping-total")||element.ClassListContains("shopping-balance");
                 element.style.unityFontDefinition=FontDefinition.FromSDFFont(strong?bold:regular);element.style.unityFontStyleAndWeight=FontStyle.Normal;element.AddToClassList("reference-font-applied");
             }
         }
         private sealed class ReferencePaperSurface:VisualElement,IDisposable
         {
-            private readonly Func<VisualElement> window;private readonly IVisualElementScheduledItem redraw;private Texture2D texture;
+            private readonly Func<VisualElement> window;
+            private readonly IVisualElementScheduledItem refreshCutout;
+            private readonly Controls.HtmlPaperBackground paper = new Controls.HtmlPaperBackground();
             public ReferencePaperSurface(Func<VisualElement> window)
             {
                 this.window=window;name="reference-paper-surface";pickingMode=PickingMode.Ignore;style.position=Position.Absolute;style.left=0;style.top=0;style.right=0;style.bottom=0;
-                const int width=256,height=256;texture=new Texture2D(width,height,TextureFormat.RGBA32,false);texture.name="Owned UI paper surface";texture.wrapMode=TextureWrapMode.Clamp;
-                var pixels=new Color[width*height];var bottom=new Color(.918f,.839f,.706f);var light=new Color(1,.961f,.863f);
-                for(int y=0;y<height;y++)for(int x=0;x<width;x++){float u=x/(float)(width-1),v=1-y/(float)(height-1);float radial=Mathf.Clamp01(1-Mathf.Sqrt(Mathf.Pow((u-.3f)*1.3f,2)+Mathf.Pow(v,2))/.85f);var c=Color.Lerp(bottom,light,radial*.85f);float grain=Mathf.Sin((v*720+u*40)*.9f)*.006f;pixels[y*width+x]=new Color(c.r+grain,c.g+grain,c.b+grain,1);}
-                texture.SetPixels(pixels);texture.Apply();generateVisualContent+=Draw;redraw=schedule.Execute(MarkDirtyRepaint).Every(100);
+                Add(paper);
+                RegisterCallback<GeometryChangedEvent>(OnGeometry);
+                refreshCutout=schedule.Execute(UpdateCutout).Every(100);
             }
-            private void Draw(MeshGenerationContext context)
+            private void OnGeometry(GeometryChangedEvent _) { UpdateCutout(); }
+            private void UpdateCutout()
             {
-                var full=contentRect;if(texture==null||full.width<=0||full.height<=0)return;var target=window();
-                var hole=target!=null&&target.resolvedStyle.display!=DisplayStyle.None?this.WorldToLocal(target.worldBound):Rect.zero;
-                if(hole.width<=0||hole.height<=0){Quad(context,full,full);return;}
-                Quad(context,new Rect(0,0,full.width,hole.yMin),full);Quad(context,new Rect(0,hole.yMax,full.width,Mathf.Max(0,full.height-hole.yMax)),full);
-                Quad(context,new Rect(0,hole.yMin,hole.xMin,hole.height),full);Quad(context,new Rect(hole.xMax,hole.yMin,Mathf.Max(0,full.width-hole.xMax),hole.height),full);
+                var target=window();
+                paper.SetCutout(target!=null&&target.resolvedStyle.display!=DisplayStyle.None
+                    ? (Rect?)paper.WorldToLocal(target.worldBound) : null);
             }
-            private void Quad(MeshGenerationContext context,Rect rect,Rect full)
+            public void Dispose()
             {
-                if(rect.width<=0||rect.height<=0)return;var mesh=context.Allocate(4,6,texture);
-                var vertices=new Vertex[4];var positions=new[]{new Vector2(rect.xMin,rect.yMin),new Vector2(rect.xMax,rect.yMin),new Vector2(rect.xMax,rect.yMax),new Vector2(rect.xMin,rect.yMax)};
-                for(int i=0;i<4;i++)vertices[i]=new Vertex{position=new Vector3(positions[i].x,positions[i].y,Vertex.nearZ),tint=Color.white,uv=new Vector2(positions[i].x/full.width,1-positions[i].y/full.height)};
-                mesh.SetAllVertices(vertices);mesh.SetAllIndices(new ushort[]{0,1,2,2,3,0});
+                refreshCutout.Pause();
+                UnregisterCallback<GeometryChangedEvent>(OnGeometry);
+                paper.Dispose();
             }
-            public void Dispose(){redraw.Pause();generateVisualContent-=Draw;if(texture!=null)UnityEngine.Object.Destroy(texture);texture=null;}
         }
     }
 }

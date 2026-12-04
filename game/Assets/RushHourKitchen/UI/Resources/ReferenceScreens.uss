@@ -1,4 +1,11 @@
-﻿/* Composition measured from outputs/ui-prototype/styles.css. Runtime preserves real game data. */
+/* Composition measured from outputs/ui-prototype/styles.css. Runtime preserves real game data. */
+.game-root Button.step-tab { flex-direction: row; align-items: center; padding: 9px 15px; font-size: 14px; }
+.step-number { width: 22px; height: 22px; flex-shrink: 0; border-width: 1px; border-color: #493326; border-radius: 11px; color: #493326; font-size: 11.2px; -unity-text-align: middle-center; margin: 0; padding: 0; }
+.step-label { margin: 0 0 0 8px; padding: 0; color: #493326; font-size: 14px; flex-shrink: 0; }
+.step-tab.active .step-label { color: #fff4de; }
+.step-tab.active .step-number { color: #fff4de; border-color: #fff4de; }
+.narrow.game-root Button.step-tab { padding: 8px 10px; }
+.narrow .step-label { font-size: 12.8px; }
 .page-mainmenu .game-content, .page-menu .game-content, .page-shopping .game-content, .page-upgrades .game-content, .page-campaign .game-content, .page-results .game-content { flex-direction: column; flex-wrap: nowrap; }
 .reference-paper { padding: 24px; border-width: 1px; border-color: #d5b68b; border-radius: 21px; background-color: #fff3da; min-width: 0; }
 .reference-planning { flex-direction: row; width: 100%; min-width: 0; flex-grow: 0; }
@@ -6,6 +13,8 @@
 .reference-side-column { width: 300px; min-width: 300px; margin-left: 22px; }
 .reference-side-column .reference-sidebar { width: 100%; margin: 0; padding: 24px; border-bottom-width: 1px; }
 .reference-side-column > .notice { margin-top: 16px; font-size: 13px; padding: 16px; }
+.reference-sidebar .source-condition { font-size: 12.8px; color: #806852; white-space: normal; border-top-width: 1px; border-top-color: #d4b78e; padding-top: 12px; margin-top: 12px; }
+.forecast-total { border-top-width: 1px; border-top-color: #d4b78e; padding-top: 16px; margin-top: 14px; white-space: normal; }
 .reference-footer { margin-top: 22px; flex-direction: column; flex-shrink: 0; min-width: 0; }
 .reference-footer .game-actions { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; width: 100%; }
 .reference-footer .feedback { margin-bottom: 8px; margin-right: 0; }
@@ -13,18 +22,29 @@
 .section-heading { flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 20px; }
 .section-heading .card-title { font-size: 19.2px; margin: 0; }
 .selection-pill { font-size: 12.8px; color: #806852; padding: 6px 12px; border-radius: 20px; background-color: #eddfc5; }
+.selection-pill.positive { color: #3e602b; background-color: #e2ebcc; -unity-background-image-tint-color: #3e602b; }
+.menu-summary { margin-right: auto; font-size: 12.8px; color: #806852; white-space: normal; flex-shrink: 1; align-self: center; max-width: 62%; min-height: 36px; -unity-text-align: middle-left; }
 .page-menu .reference-grid { width: 100%; flex-direction: row; flex-wrap: wrap; min-width: 0; flex-grow: 0; flex-basis: auto; height: auto; flex-shrink: 0; }
 .page-menu .recipe-card { margin: 0; padding: 16px; min-height: 200px; border-width: 2px; border-color: #d5b68b; border-radius: 16px; background-color: #fff4de; flex-shrink: 0; }
-.page-menu .recipe-card.selected { border-color: #628e80; background-color: #f5efd7; }
-.page-menu .recipe-card.has-focus { border-color: #416e64; }
-.page-menu .recipe-art-row { flex-direction: row; align-items: center; justify-content: space-between; min-height: 106px; }
-.page-menu .recipe-price { font-size: 16.8px; -unity-font: url("Fonts/Carlito-Bold.ttf"); }
+.page-menu .recipe-card { --rhk-recipe-selected: 0; --rhk-recipe-focus: 0; --rhk-recipe-hover: 0; overflow: visible; transition-property: translate; transition-duration: .15s; }
+.page-menu .recipe-card.selected { --rhk-recipe-selected: 1; }
+.page-menu .recipe-card.has-focus { --rhk-recipe-focus: 1; }
+.page-menu .recipe-card:hover { --rhk-recipe-hover: 1; translate: 0 -2px; }
+.page-menu .recipe-art-row { flex-direction: row; align-items: center; justify-content: space-between; min-height: 125px; }
+.page-menu .recipe-price { font-size: 16.8px; -unity-font: url("Fonts/SourceSans3-Bold.ttf"); }
 .narrow.page-menu .recipe-price { font-size: 14px; }
+.recipe-economics { flex-grow: 1; flex-shrink: 0; min-width: 68px; align-items: flex-end; }
+.recipe-art-row > .reference-art { flex-shrink: 1; min-width: 0; width: 125px; height: 125px; }
+.recipe-money-row { flex-direction: row; align-items: center; justify-content: flex-end; padding-right: 2px; }
+.page-menu .recipe-money-row .recipe-price { color: #493326; }
+.recipe-money-row .recipe-cost { font-size: 12.8px; color: #806852; margin-top: 5px; flex-shrink: 0; }
 .page-menu .recipe-card .card-title { font-size: 16.48px; min-height: 39.55px; margin: 8px 0 0; -unity-text-align: middle-left; }
-.page-menu .recipe-stats { width: 100%; margin-top: 12px; padding-top: 11px; border-top-width: 1px; border-top-color: #d5b68b; flex-direction: row; justify-content: space-between; }
-.page-menu .recipe-stat { flex-direction: row; align-items: center; margin: 0; }
-.page-menu .stat-value { font-size: 14px; margin-left: 7px; }
-.page-menu .selection-mark { position: absolute; top: 11px; right: 12px; width: 25px; height: 25px; border-radius: 13px; background-color: #416e64; color: #fff4de; -unity-text-align: middle-center; font-size: 14px; }
+.page-menu .recipe-stats { width: 100%; margin-top: 12px; padding-top: 11px; border-top-width: 1px; border-top-color: #e6cda8; flex-direction: row; justify-content: flex-start; }
+.page-menu .recipe-stat { flex-direction: row; align-items: center; margin: 0 7px 0 0; }
+.page-menu .recipe-stat.last-stat { margin-right: 0; }
+.page-menu .stat-value { font-size: 14px; margin-left: 4px; }
+.page-menu .selection-mark { position: absolute; top: 11px; right: 12px; width: 25px; height: 25px; border-radius: 7px; border-width: 1px; border-color: #ccb18b; background-color: #f2e3c9; align-items: center; justify-content: center; }
+.page-menu .selected .selection-mark { border-color: #416e64; background-color: #416e64; }
 .game-root .recipe-hit { position: absolute; top: 0; left: 0; right: 0; bottom: 0; margin: 0; padding: 0; min-height: 0; font-size: 0; color: rgba(0,0,0,0); background-color: rgba(0,0,0,0); border-width: 0; border-radius: 14px; }
 .game-root .recipe-hit:hover, .game-root .recipe-hit:active, .game-root .recipe-hit:focus { background-color: rgba(0,0,0,0); border-width: 0; }
 .game-root .recipe-hit:disabled { opacity: 1; }
@@ -34,19 +54,35 @@
 .page-shopping .shopping-table { padding: 12px 22px; }
 .table-caption { font-size: 13.28px; color: #806852; padding: 12px 0 18px; }
 .shopping-table-head { flex-direction: row; align-items: center; padding: 10px 8px; border-bottom-width: 1px; border-bottom-color: #d5b68b; font-size: 14px; }
-.ingredient-heading, .ingredient-cell { flex-grow: 1; flex-basis: 0; min-width: 0; }
+.ingredient-heading, .ingredient-cell { width: 33.22%; flex-grow: 0; flex-shrink: 0; min-width: 0; }
 .page-shopping .shopping-table-row { width: 100%; min-height: 64px; margin: 0; padding: 8px; background-color: transparent; border-bottom-width: 1px; border-bottom-color: #e4d1ae; border-radius: 0; flex-shrink: 0; }
 .ingredient-cell { flex-direction: row; align-items: center; }
 .ingredient-cell .reference-art { margin-right: 10px; flex-shrink: 0; }
 .ingredient-cell Label { font-size: 14px; white-space: normal; flex-shrink: 1; }
-.unit-price { width: 76px; min-width: 76px; font-size: 14px; }
-.quantity-heading, .quantity-stepper { width: 160px; min-width: 160px; }
-.quantity-stepper { flex-direction: row; align-items: center; justify-content: space-between; }
-.game-root .quantity-stepper Button { min-height: 44px; width: 44px; height: 44px; padding: 0; font-size: 21px; margin: 0; }
-.quantity-stepper IntegerField { width: 48px; min-width: 48px; margin: 0; padding: 0; }
+.ingredient-copy { min-width: 0; flex-shrink: 1; }
+.ingredient-cell .ingredient-name { margin: 0; }
+.ingredient-cell .ingredient-stock { font-size: 11px; color: #806852; margin: 3px 0 0; }
+.unit-price { width: 13.2%; min-width: 0; flex-shrink: 0; font-size: 14px; }
+.quantity-heading, .quantity-cell { width: 39.53%; min-width: 132px; flex-shrink: 0; }
+.quantity-stepper { width: 132px; min-width: 132px; flex-direction: row; align-items: center; justify-content: space-between; }
+.game-root .quantity-stepper Button { min-height: 44px; width: 44px; height: 44px; padding: 0; font-size: 21px; margin: 0; color: #fff4df; background-color: #4b786b; border-width: 1px; border-color: #31584e; border-radius: 8px; }
+.game-root .quantity-stepper Button:hover { background-color: #578578; }
+.game-root .quantity-stepper Button:active { background-color: #3e665b; }
+.quantity-stepper IntegerField { width: 24px; min-width: 24px; margin: 0; padding: 0; }
 .quantity-stepper .unity-base-field__input { background-color: transparent; border-width: 0; -unity-text-align: middle-center; font-size: 14px; padding: 0; }
-.page-shopping .line-total { width: 74px; min-width: 74px; margin-left: 12px; -unity-text-align: middle-right; font-size: 14px; }
-.shopping-total { font-size: 26px; margin: 18px 0; -unity-font: url("Fonts/Carlito-Bold.ttf"); }
+.page-shopping .line-total { flex-grow: 1; flex-basis: 0; min-width: 0; margin-left: 0; -unity-text-align: middle-left; font-size: 14px; }
+.page-shopping .shopping-hint { color: #806852; font-size: 14px; white-space: normal; margin: 18px 0; }
+.page-shopping #forecast-cart { width: 100%; margin: 0 0 16px; padding-left: 42px; }
+.shopping-money-row { flex-direction: row; align-items: center; justify-content: space-between; margin-top: 16px; }
+.shopping-money-total { border-top-width: 1px; border-top-color: #d4b78e; padding-top: 16px; }
+.shopping-money-title { font-size: 14px; color: #806852; }
+.shopping-money-total .shopping-money-title { font-size: 16px; color: #493326; }
+.page-shopping .shopping-total { font-size: 24px; color: #416e64; margin: 0; }
+.shopping-balance { font-size: 14px; color: #493326; }
+.shopping-reserve { font-size: 12px; color: #806852; white-space: normal; margin-top: 12px; }
+.reference-side-column > .shopping-carry-notice.success { background-color: #e6edcc; border-color: #b7c88c; color: #526e3e; }
+.source-foot-actions .footer-back { margin-right: auto; }
+.shopping-total { font-size: 26px; margin: 18px 0; -unity-font: url("Fonts/SourceSans3-Bold.ttf"); }
 .page-shopping .reference-sidebar Button { width: 100%; margin-top: 16px; font-size: 13.6px; }
 .page-mainmenu .game-header { display: none; }
 .page-mainmenu .home-layout { height: 100%; width: 100%; padding: 0; align-items: center; flex-direction: row; background-color: transparent; border-width: 0; }
@@ -59,7 +95,9 @@
 .page-mainmenu .home-meta { font-size: 11.68px; color: #806852; margin-top: 24px; }
 .page-mainmenu .home-scene { flex-grow: 1; flex-basis: 0; height: 100%; max-height: none; margin-left: -40px; min-width: 0; position: relative; }
 .page-mainmenu .home-diorama { width: 100%; height: 100%; }
-.page-mainmenu .home-seal { width: 115px; height: 115px; top: 9%; right: 5%; border-radius: 60px; font-size: 15px; border-width: 2px; background-color: #f7e4ba; border-color: #b98f54; -unity-text-align: middle-center; rotate: 9deg; }
+.page-mainmenu .home-seal { width: 115px; height: 115px; top: 9%; right: 5%; border-radius: 60px; border-width: 2px; background-color: #f9e9cc; border-color: #bb9361; rotate: 9deg; justify-content: center; align-items: center; }
+.page-mainmenu .home-seal-title { font-size: 12.48px; margin-top: 5px; }
+.page-mainmenu .home-seal-subtitle { font-size: 10.08px; letter-spacing: .8064px; margin-top: 5px; }
 .page-mainmenu .reference-footer { margin-top: 0; }
 .page-campaign .campaign-content { width: 100%; flex-grow: 0; flex-basis: auto; height: auto; flex-shrink: 0; }
 .page-campaign #campaign-summary { font-size: 13px; color: #806852; margin-bottom: 16px; }
@@ -68,7 +106,7 @@
 .page-campaign .campaign-card-body { padding: 17px; }
 .page-campaign .campaign-card-body .card-title { font-size: 16px; margin: 0 0 7px; }
 .page-campaign .campaign-card-body .card-detail { font-size: 12.48px; margin: 0; }
-.page-campaign .campaign-number { position: absolute; top: 12px; left: 12px; right: auto; width: 30px; height: 30px; border-radius: 15px; font-size: 14px; -unity-text-align: middle-center; background-color: #fff4de; color: #493326; }
+.page-campaign .campaign-number { position: absolute; top: 12px; left: 12px; right: auto; width: 30px; height: 30px; border-radius: 15px; font-size: 14px; -unity-text-align: middle-center; background-color: #ab633a; color: #fff4de; }
 .page-upgrades .campaign-content { width: 100%; flex-grow: 0; flex-basis: auto; height: auto; flex-shrink: 0; }
 .page-upgrades #campaign-summary { padding: 17px 22px; margin: 0 0 20px; font-size: 14px; border-radius: 17px; background-color: #fff3da; border-width: 1px; border-color: #d5b68b; }
 .page-upgrades .campaign-cards { margin: 0; width: 100%; flex-direction: row; flex-wrap: wrap; flex-grow: 0; flex-basis: auto; height: auto; flex-shrink: 0; }
@@ -78,6 +116,12 @@
 .page-upgrades .upgrade-info .card-title { font-size: 17.6px; margin-bottom: 8px; }
 .page-upgrades .upgrade-info .card-detail { font-size: 13.6px; margin-bottom: 10px; }
 .page-upgrades .upgrade-info RadioButton { margin: 0; font-size: 14.4px; }
+.html-radio-surface { --rhk-choice-checked: 0; flex-direction: row-reverse; min-width: 0; min-height: 22px; padding: 0; }
+.html-radio-surface:checked { --rhk-choice-checked: 1; }
+.html-radio-surface > .unity-base-field__label { min-width: 0; width: auto; margin: 0 0 0 9px; flex-grow: 1; flex-shrink: 1; -unity-text-align: middle-left; }
+.html-radio-surface > .unity-base-field__input { width: 22px; min-width: 22px; max-width: 22px; height: 22px; min-height: 22px; padding: 0; margin: 0; flex-grow: 0; flex-shrink: 0; background-image: none; background-color: rgba(0,0,0,0); border-width: 0; }
+.html-radio-surface .unity-radio-button__checkmark { display: none; }
+.html-radio-paint { position: absolute; left: 0; top: 0; width: 22px; height: 22px; }
 .page-upgrades .skip-upgrade-card { width: 100%; min-height: 44px; margin: 20px 0; padding: 10px 16px; flex-direction: row; align-items: center; }
 .page-upgrades .skip-upgrade-card > .card-title, .page-upgrades .skip-upgrade-card > .card-detail { display: none; }
 .page-upgrades .upgrade-checkout { padding: 18px 22px; margin: 0; font-size: 13.6px; white-space: normal; border-width: 1px; border-color: #d5b68b; background-color: #fff3da; border-radius: 17px; }
@@ -106,8 +150,8 @@
 .compact.page-menu .reference-paper { padding: 18px; }
 .compact.page-menu .section-heading { margin-bottom: 12px; }
 .compact.page-menu .recipe-card { padding: 12px; min-height: 188px; }
-.compact.page-menu .recipe-art-row { min-height: 88px; }
-.compact.page-menu .recipe-art-row Image { width: 88px; height: 88px; }
+.compact.page-menu .recipe-art-row { min-height: 95px; }
+.compact.page-menu .recipe-art-row > .reference-art { width: 95px; height: 95px; }
 .compact.page-menu .recipe-card .card-title { min-height: 32px; font-size: 15.5px; }
 .compact.page-menu .recipe-stats { margin-top: 7px; padding-top: 8px; }
 .compact.page-menu .reference-footer { margin-top: 14px; }
@@ -117,6 +161,8 @@
 .compact.page-results .finance-row { padding: 5px 0; }
 .compact.page-results .result-summary { margin-top: 4px; }
 .compact.page-results .report-column .forecast-bar { margin-bottom: 7px; }
+/* A larger accessibility scale reduces logical height. Reflow spacing instead of clipping controls. */
+.tight.page-menu .reference-footer { margin-top: 8px; }
 .compact.page-results .reference-footer { margin-top: 12px; }
 .compact.page-results .notice { font-size: 11.5px; padding: 5px; }
 .compact.page-upgrades #campaign-summary { padding: 10px 16px; margin-bottom: 12px; font-size: 12.8px; }
@@ -135,6 +181,10 @@
 .compact.page-mainmenu .home-actions > Button { min-height: 54px; padding-top: 12px; padding-bottom: 12px; }
 .compact.page-mainmenu .home-intro { margin-bottom: 20px; }
 .compact.page-shopping .reference-footer { margin-top: 12px; }
+.compact.page-shopping .reference-side-column .reference-sidebar { padding: 18px; }
+.compact.page-shopping .shopping-hint { font-size: 13px; margin: 12px 0; }
+.compact.page-shopping .shopping-money-row { margin-top: 12px; }
+.compact.page-shopping .shopping-money-total { padding-top: 12px; }
 .compact.page-shopping .shopping-table-row { min-height: 60px; padding-top: 6px; padding-bottom: 6px; }
 .compact.page-results .result-hero { margin-bottom: 8px; }
 .compact.page-results .finance-row { padding-top: 4px; padding-bottom: 4px; }
@@ -159,6 +209,73 @@
 
 /* Preserve complete SDF text at short desktop heights without growing the viewport. */
 .compact.page-results .result-reference-layout { padding-top: 14px; padding-bottom: 14px; }
+.tight.page-results .result-reference-layout { padding-top: 4px; padding-bottom: 4px; }
+.tight.page-results .finance-row { padding-top: 4px; padding-bottom: 4px; }
+.tight.page-results .result-hero { margin-bottom: 6px; }
 .compact.page-upgrades #campaign-summary { padding-top: 6px; padding-bottom: 6px; }
 .compact.page-campaign .campaign-card-body { padding-top: 15px; padding-bottom: 15px; }
 .tight.page-campaign .campaign-card-body { padding-top: 8px; padding-bottom: 8px; }
+
+/* Source order-ticket family; compact queue mode retains every priority action. */
+.page-service .source-order-ticket { min-height: 160px; padding: 18px 16px 14px; flex-direction: column; align-items: stretch; margin: 0 0 12px; background-color: #fff1d7; border-width: 1px; border-color: #c6a171; border-radius: 9px 9px 17px 7px; }
+.page-service .source-order-ticket.urgent { border-width: 2px; border-color: #d69a33; background-color: #fff0cd; }
+.ticket-pin { position: absolute; top: -5px; left: 50%; width: 14px; height: 14px; margin-left: -7px; }
+.order-head { flex-direction: row; align-items: center; min-width: 0; }
+.order-food { width: 65px; height: 65px; flex-shrink: 0; margin-right: 6px; }
+.order-copy { flex-grow: 1; flex-basis: 0; min-width: 0; }
+.order-title { font-size: 17.6px; white-space: normal; margin: 0; padding: 0; }
+.order-stage { font-size: 12.8px; color: #806852; white-space: normal; margin: 4px 0 0; padding: 0; }
+.order-time { font-size: 16px; margin: 0 0 0 6px; padding: 0; flex-shrink: 0; }
+.page-service .source-order-ticket > .patience-bar { position: relative; left: auto; right: auto; top: auto; bottom: auto; height: 9px; min-height: 9px; margin: 10px 0; }
+.order-footer { flex-direction: row; align-items: center; justify-content: space-between; min-width: 0; }
+.order-note { color: #806852; font-size: 12px; white-space: normal; margin: 0 4px 0 0; padding: 0; flex-shrink: 1; }
+.game-root .source-order-ticket Button.priority-button { min-width: 0; min-height: 44px; margin: 0; padding: 6px 6px 6px 26px; border-width: 1px; border-color: #d0ae7a; background-color: #f2dfbd; color: #493326; border-radius: 7px; font-size: 14px; flex-shrink: 0; }
+.game-root .source-order-ticket Button.priority-button.selected { background-color: #a65d40; border-color: #85452d; color: #fff5df; -unity-background-image-tint-color: #fff5df; }
+.compact .order-food { width: 45px; height: 45px; }
+.compact.page-service .source-order-ticket { min-height: 132px; padding: 8px 10px; margin-bottom: 8px; }
+.compact.page-service .source-order-ticket > .patience-bar { margin: 7px 0; top: auto; bottom: auto; }
+.compact .order-title { font-size: 15px; }
+.compact .order-time { font-size: 14px; }
+.page-service #order-list.dense-orders > .source-order-ticket { min-height: 110px; padding: 8px 7px 6px; flex-direction: column; align-items: stretch; margin: 2px; }
+.dense-orders .order-food { width: 30px; height: 30px; }
+.dense-orders .order-title { font-size: 12px; }
+.dense-orders .order-stage { font-size: 10px; margin-top: 0; }
+.dense-orders .order-time { font-size: 11px; }
+.page-service #order-list.dense-orders > .source-order-ticket > .patience-bar { position: relative; left: auto; right: auto; top: auto; bottom: auto; margin: 5px 0; height: 5px; min-height: 5px; }
+.dense-orders .order-note { display: none; }
+.game-root .dense-orders .source-order-ticket Button.priority-button { min-height: 32px; font-size: 11px; flex-grow: 1; }
+#station-progress { height: 8px; min-height: 8px; margin-top: 8px; margin-bottom: 0; }
+.page-service .game-header { background-color: #4b3529; border-width: 1px; border-color: #77523a; border-radius: 16px; }
+.page-service .game-header #home, .page-service .game-header #eyebrow, .page-service .game-header #hud { display: none; }
+.page-service .game-header .header-titles { flex-grow: 0; flex-shrink: 0; margin-left: 0; margin-right: 18px; }
+.page-service .game-header .page-title { color: #f9e6c5; }
+.service-hud { flex-direction: row; align-items: center; flex-grow: 1; min-width: 0; margin-right: 12px; }
+.service-hud-values, .service-hud-counters { flex-direction: row; align-items: center; }
+.service-hud-counters { margin-left: auto; }
+.service-hud-value, .service-hud-counter { flex-direction: row; align-items: center; margin-right: 18px; }
+.service-hud-text { margin: 0; padding: 0; flex-shrink: 0; font-size: 17.6px; color: #f9e6c5; }
+.service-hud-icon { width: 24px; height: 24px; margin-right: 8px; flex-shrink: 0; -unity-background-image-tint-color: #e4bd70; }
+.service-hud-counter { padding: 8px 11px; border-radius: 8px; background-color: #f5e2bd; margin-right: 8px; }
+.service-hud-counter .service-hud-text { color: #493326; font-size: 14px; }
+.service-hud-counter .service-hud-icon { width: 18px; height: 18px; margin-right: 6px; -unity-background-image-tint-color: #493326; }
+.service-hud-counter.danger .service-hud-text { color: #a34835; }
+.service-hud-counter.danger .service-hud-icon { -unity-background-image-tint-color: #a34835; }
+.page-service .game-header #settings { background-color: #624839; border-width: 1px; border-color: #957052; -unity-background-image-tint-color: #f8e7c6; }
+.narrow .service-hud-value { margin-right: 10px; }
+.narrow .service-hud-text { font-size: 15.2px; }
+.narrow .service-hud-counter { padding: 8px; }
+.narrow .service-hud-counter .service-hud-text { font-size: 12.8px; }
+
+.page-campaign .campaign-description { font-size: 12.48px; color: #806852; margin: 0 0 12px; white-space: normal; }
+.page-campaign .campaign-status { padding-top: 9px; border-top-width: 1px; border-top-color: #e0cba6; font-size: 12px; white-space: normal; -unity-background-image-tint-color: #b87939; }
+.page-campaign .campaign-locked { opacity: .7; }
+.page-campaign .campaign-current { border-color: #4f8d7c; border-width: 2px; }
+
+.compact.page-campaign .campaign-card-body { padding: 12px 17px; }
+.compact.page-campaign .campaign-description { margin-bottom: 8px; }
+
+.compact.page-campaign .reference-footer { margin-top: 10px; }
+.reference-footer .game-actions > Button.footer-back { margin-right: auto; margin-left: 0; }
+
+.tight.page-campaign .campaign-card-body { padding-top: 8px; padding-bottom: 8px; }
+.tight.page-campaign .reference-footer { margin-top: 0; }

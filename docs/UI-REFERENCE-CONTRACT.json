@@ -1,0 +1,1192 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Инвентарь утверждённого HTML для переноса в Figma и RHK.UI. Это перечень проверок, не акт визуальной приёмки.",
+  "source": "outputs/ui-prototype",
+  "figmaFileKey": "xIuzHVZIaeM1RCjT0IikpN",
+  "rules": [
+    "Текст, данные и действия игрового MVP берутся из актуальных прикладных сценариев; демонстрационные числа HTML не заменяют баланс.",
+    "Визуальная композиция и общие элементы следуют HTML. Любое необходимое дополнительное игровое окно фиксируется отдельно.",
+    "Проверять отдельно наличие, порядок, текст, геометрию, типографику, иллюстрации, эффекты, состояния и действия.",
+    "Повторяющиеся части должны использовать общие компоненты; одинаковые пиксели не доказывают переиспользование.",
+    "Полоса выбора экрана HTML высотой 44 px не входит в игровой экран. Координаты DOM переводятся в координаты #screen только с учётом этого смещения.",
+    "Не обрезать переполнение импортов для получения нужного размера. Проверять адаптацию отдельно при 1280×720 и 1920×1080.",
+    "Непроверенные элементы имеют статус pending; старые runtime-снимки используются только как свидетельство прежних расхождений."
+  ],
+  "dimensions": [
+    "presence",
+    "order",
+    "copy",
+    "geometry",
+    "typography",
+    "artwork",
+    "effects",
+    "states",
+    "actions",
+    "shared-component"
+  ],
+  "families": [
+    {
+      "id": "surface",
+      "selectors": [
+        "#screen",
+        ".paper",
+        ".paper.clipped"
+      ],
+      "states": [
+        "plain",
+        "pinned"
+      ],
+      "dependencies": [],
+      "figma": {
+        "paper": "22:977",
+        "background1920": "22:756"
+      },
+      "runtime": {
+        "background": "RHK.UI.Controls.HtmlPaperBackground",
+        "paper": "RHK.UI.Controls.HtmlPaperSurface",
+        "status": "source screen/paper/modal surfaces integrated; remaining pins and full visual comparison pending"
+      }
+    },
+    {
+      "id": "icon",
+      "selectors": [
+        ".icon"
+      ],
+      "states": [
+        "source size",
+        "source color"
+      ],
+      "dependencies": [],
+      "figma": {
+        "count": 23
+      }
+    },
+    {
+      "id": "button",
+      "selectors": [
+        ".button",
+        ".button.primary",
+        ".button.small",
+        ".icon-button",
+        ".text-button"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible",
+        "disabled"
+      ],
+      "dependencies": [
+        "icon"
+      ],
+      "figma": {
+        "primary": "22:8",
+        "secondary": "22:22"
+      },
+      "runtime": {
+        "component": "RHK.UI.Controls.HtmlButtonSurface",
+        "status": "partial; source .button integrated, other button families and remaining effects pending"
+      }
+    },
+    {
+      "id": "page-header",
+      "selectors": [
+        ".view-header",
+        ".heading-cluster",
+        ".eyebrow",
+        ".header-actions"
+      ],
+      "states": [
+        "preparation",
+        "ordinary"
+      ],
+      "dependencies": [
+        "button",
+        "step-tab",
+        "coin-chip"
+      ]
+    },
+    {
+      "id": "step-tab",
+      "selectors": [
+        ".step-tabs",
+        ".step-tab",
+        ".step-number"
+      ],
+      "states": [
+        "inactive",
+        "active",
+        "focus-visible"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "coin-chip",
+      "selectors": [
+        ".coin-chip"
+      ],
+      "states": [
+        "budget value"
+      ],
+      "dependencies": [
+        "icon"
+      ]
+    },
+    {
+      "id": "pill",
+      "selectors": [
+        ".pill",
+        ".pill.positive"
+      ],
+      "states": [
+        "neutral",
+        "positive"
+      ],
+      "dependencies": [
+        "icon"
+      ]
+    },
+    {
+      "id": "dish-art",
+      "selectors": [
+        ".food-art"
+      ],
+      "states": [
+        "six source atlas cells"
+      ],
+      "dependencies": [],
+      "figma": {
+        "collection": "22:99"
+      }
+    },
+    {
+      "id": "recipe-card",
+      "selectors": [
+        ".recipe-card",
+        ".selection-check",
+        ".recipe-price",
+        ".recipe-name",
+        ".recipe-stats"
+      ],
+      "states": [
+        "selected",
+        "unselected",
+        "hover",
+        "focus-visible"
+      ],
+      "dependencies": [
+        "icon",
+        "dish-art"
+      ],
+      "figma": {
+        "set": "22:313",
+        "selected": "22:70",
+        "unselected": "22:314"
+      }
+    },
+    {
+      "id": "progress",
+      "selectors": [
+        ".bar-track",
+        ".bar-fill",
+        ".bar-fill.amber"
+      ],
+      "states": [
+        "green",
+        "amber",
+        "value 0 to 100"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "forecast-row",
+      "selectors": [
+        ".forecast-row",
+        ".row-heading"
+      ],
+      "states": [
+        "high",
+        "medium"
+      ],
+      "dependencies": [
+        "progress"
+      ]
+    },
+    {
+      "id": "notice",
+      "selectors": [
+        ".notice",
+        ".notice.success"
+      ],
+      "states": [
+        "warning",
+        "success"
+      ],
+      "dependencies": [
+        "icon"
+      ]
+    },
+    {
+      "id": "shopping-row",
+      "selectors": [
+        ".shopping-table",
+        ".ingredient-name",
+        ".ingredient-art"
+      ],
+      "states": [
+        "quantity and total"
+      ],
+      "dependencies": [
+        "stepper",
+        "dish-art"
+      ]
+    },
+    {
+      "id": "stepper",
+      "selectors": [
+        ".stepper"
+      ],
+      "states": [
+        "zero: minus disabled",
+        "1 to 98",
+        "99: plus disabled",
+        "focus-visible"
+      ],
+      "dependencies": [
+        "button"
+      ]
+    },
+    {
+      "id": "checkbox",
+      "selectors": [
+        "input[type=checkbox]",
+        ".crew-card input"
+      ],
+      "states": [
+        "checked",
+        "unchecked",
+        "focus-visible",
+        "context-specific size"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "radio",
+      "selectors": [
+        ".upgrade-choice input",
+        ".skip-upgrade input"
+      ],
+      "states": [
+        "checked",
+        "unchecked",
+        "disabled",
+        "focus-visible"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "slider",
+      "selectors": [
+        "input[type=range]"
+      ],
+      "states": [
+        "60",
+        "80",
+        "0 and 100: pending",
+        "focus-visible: pending"
+      ],
+      "dependencies": [],
+      "figma": {
+        "set": "34:448",
+        "musicInstance": "34:449",
+        "effectsInstance": "34:454",
+        "status": "connected; browser-UA geometry and full state coverage pending"
+      }
+    },
+    {
+      "id": "station-art",
+      "selectors": [
+        ".station-preview svg"
+      ],
+      "states": [
+        "current station and orientation"
+      ],
+      "dependencies": [],
+      "figma": {
+        "collection": "34:421",
+        "sourceInstance": "34:422",
+        "status": "four source illustrations; additional orientations and fixed hatch pending"
+      }
+    },
+    {
+      "id": "station-inspector",
+      "selectors": [
+        ".layout-inspector",
+        ".inspector-heading",
+        ".station-preview",
+        ".inspector-rotation",
+        ".placement-feedback",
+        ".compact-legend"
+      ],
+      "states": [
+        "movable valid",
+        "movable invalid",
+        "fixed hatch"
+      ],
+      "dependencies": [
+        "surface",
+        "button",
+        "notice",
+        "station-art"
+      ]
+    },
+    {
+      "id": "placement-overlay",
+      "selectors": [
+        ".placement-grid",
+        ".current-footprint",
+        ".access-marker",
+        ".scene-object"
+      ],
+      "states": [
+        "selected",
+        "valid target",
+        "invalid target",
+        "four rotations",
+        "pending drag",
+        "fixed hatch"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "skill-badge",
+      "selectors": [
+        ".skill-badge"
+      ],
+      "states": [
+        "cold",
+        "hot",
+        "all"
+      ],
+      "dependencies": [
+        "icon"
+      ]
+    },
+    {
+      "id": "crew-card",
+      "selectors": [
+        ".crew-card",
+        ".crew-person"
+      ],
+      "states": [
+        "chosen",
+        "not chosen",
+        "focused checkbox"
+      ],
+      "dependencies": [
+        "skill-badge",
+        "checkbox"
+      ]
+    },
+    {
+      "id": "staff-card",
+      "selectors": [
+        ".staff-card",
+        ".staff-info",
+        ".staff-dot"
+      ],
+      "states": [
+        "two selected people; fixed skills"
+      ],
+      "dependencies": [
+        "skill-badge"
+      ]
+    },
+    {
+      "id": "service-hud",
+      "selectors": [
+        ".shift-header",
+        ".hud-group",
+        ".hud-value",
+        ".hud-counter"
+      ],
+      "states": [
+        "running",
+        "paused"
+      ],
+      "dependencies": [
+        "icon",
+        "button",
+        "pill"
+      ]
+    },
+    {
+      "id": "order-ticket",
+      "selectors": [
+        ".order-ticket",
+        ".order-head",
+        ".order-name",
+        ".order-time",
+        ".order-footer"
+      ],
+      "states": [
+        "ordinary",
+        "urgent: less than 20 seconds",
+        "priority off",
+        "priority on"
+      ],
+      "dependencies": [
+        "dish-art",
+        "progress",
+        "priority-button"
+      ]
+    },
+    {
+      "id": "priority-button",
+      "selectors": [
+        ".priority-button"
+      ],
+      "states": [
+        "not pinned",
+        "pinned",
+        "focus-visible"
+      ],
+      "dependencies": [
+        "icon"
+      ]
+    },
+    {
+      "id": "station-status",
+      "selectors": [
+        ".scene-bottleneck",
+        ".scene-ready"
+      ],
+      "states": [
+        "queue",
+        "ready"
+      ],
+      "dependencies": [
+        "icon"
+      ]
+    },
+    {
+      "id": "result-metric",
+      "selectors": [
+        ".finance-row",
+        ".finance-row.total",
+        ".stars"
+      ],
+      "states": [
+        "ordinary row",
+        "total",
+        "filled star",
+        "empty star"
+      ],
+      "dependencies": [
+        "icon"
+      ]
+    },
+    {
+      "id": "analysis-row",
+      "selectors": [
+        ".analysis-block",
+        ".analysis-title"
+      ],
+      "states": [
+        "percentage"
+      ],
+      "dependencies": [
+        "progress"
+      ]
+    },
+    {
+      "id": "upgrade-card",
+      "selectors": [
+        ".upgrade-card",
+        ".upgrade-art",
+        ".upgrade-choice"
+      ],
+      "states": [
+        "available",
+        "chosen",
+        "installed",
+        "limit used",
+        "insufficient funds"
+      ],
+      "dependencies": [
+        "surface",
+        "radio"
+      ]
+    },
+    {
+      "id": "upgrade-checkout",
+      "selectors": [
+        ".upgrade-summary",
+        ".skip-upgrade",
+        ".upgrade-checkout",
+        ".reserve-warning"
+      ],
+      "states": [
+        "skip",
+        "pending purchase",
+        "reserve warning",
+        "already purchased"
+      ],
+      "dependencies": [
+        "surface",
+        "icon",
+        "radio"
+      ]
+    },
+    {
+      "id": "campaign-card",
+      "selectors": [
+        ".campaign-card",
+        ".campaign-image",
+        ".campaign-number",
+        ".campaign-status",
+        ".campaign-count"
+      ],
+      "states": [
+        "completed",
+        "current",
+        "locked"
+      ],
+      "dependencies": [
+        "icon"
+      ]
+    },
+    {
+      "id": "modal",
+      "selectors": [
+        "dialog",
+        "dialog::backdrop",
+        ".modal-paper",
+        ".modal-heading",
+        ".modal-actions"
+      ],
+      "states": [
+        "settings",
+        "tutorial"
+      ],
+      "dependencies": [
+        "surface",
+        "button"
+      ],
+      "figma": {
+        "backdrop": "34:431",
+        "settingsInstance": "34:432",
+        "tutorialInstance": "34:435",
+        "status": "shared backdrop connected; remaining shell and controls incomplete"
+      }
+    },
+    {
+      "id": "settings-control",
+      "selectors": [
+        ".range-row",
+        ".check-options",
+        ".scale-row"
+      ],
+      "states": [
+        "volume 0 to 100",
+        "checkbox on/off",
+        "scale 90/100/110",
+        "keyboard focus"
+      ],
+      "dependencies": [
+        "checkbox",
+        "slider"
+      ]
+    },
+    {
+      "id": "tutorial",
+      "selectors": [
+        ".tutorial-paper",
+        ".key-hint"
+      ],
+      "states": [
+        "tip 1",
+        "tip 2",
+        "tip 3: final label changes"
+      ],
+      "dependencies": [
+        "modal",
+        "icon"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "figmaRoot": "4:2",
+      "sourceFunction": "home",
+      "elements": [
+        {
+          "id": "intro",
+          "selector": ".home-copy > .eyebrow",
+          "family": "page-header"
+        },
+        {
+          "id": "wordmark",
+          "selector": ".home-logo",
+          "note": "Use source title artwork, not dish atlas."
+        },
+        {
+          "id": "description",
+          "selector": ".home-copy > p"
+        },
+        {
+          "id": "continue",
+          "selector": "[data-action=continue]",
+          "family": "button",
+          "action": "continue"
+        },
+        {
+          "id": "new-game",
+          "selector": "[data-action=new-game]",
+          "family": "button",
+          "action": "new-game"
+        },
+        {
+          "id": "campaign",
+          "selector": "[data-action=campaign]",
+          "family": "button",
+          "action": "campaign"
+        },
+        {
+          "id": "settings",
+          "selector": "[data-action=settings]",
+          "family": "button",
+          "action": "settings"
+        },
+        {
+          "id": "meta",
+          "selector": ".home-meta",
+          "family": "icon"
+        },
+        {
+          "id": "kitchen",
+          "selector": ".home-scene .scene-render",
+          "note": "Runtime uses the 3D scene; compare camera, framing and lighting separately."
+        },
+        {
+          "id": "seal",
+          "selector": ".home-seal",
+          "family": "icon"
+        }
+      ]
+    },
+    {
+      "id": "menu",
+      "figmaRoot": "8:2",
+      "sourceFunction": "menu",
+      "header": "preparation",
+      "elements": [
+        {
+          "id": "heading",
+          "selector": ".section-heading h2"
+        },
+        {
+          "id": "selected-count",
+          "selector": ".section-heading .pill",
+          "family": "pill"
+        },
+        {
+          "id": "recipes",
+          "selector": ".recipe-card",
+          "family": "recipe-card",
+          "count": 6,
+          "action": "data-recipe"
+        },
+        {
+          "id": "forecast",
+          "selector": ".paper.clipped",
+          "family": "surface"
+        },
+        {
+          "id": "forecast-title",
+          "selector": ".side-title"
+        },
+        {
+          "id": "demand",
+          "selector": ".forecast-row",
+          "family": "forecast-row",
+          "count": "one per selected recipe"
+        },
+        {
+          "id": "forecast-copy",
+          "selector": ".paper.clipped > .muted"
+        },
+        {
+          "id": "shared-stove",
+          "selector": ".sidebar > .notice",
+          "family": "notice"
+        },
+        {
+          "id": "summary",
+          "selector": ".menu-summary"
+        },
+        {
+          "id": "next",
+          "selector": "[data-action=shopping]",
+          "family": "button",
+          "action": "shopping",
+          "state": "disabled unless exactly 3 recipes"
+        }
+      ]
+    },
+    {
+      "id": "shopping",
+      "figmaRoot": "11:3",
+      "sourceFunction": "shopping",
+      "header": "preparation",
+      "elements": [
+        {
+          "id": "caption",
+          "selector": ".shopping-table caption"
+        },
+        {
+          "id": "columns",
+          "selector": ".shopping-table thead th",
+          "count": 4
+        },
+        {
+          "id": "ingredients",
+          "selector": ".shopping-table tbody tr",
+          "family": "shopping-row",
+          "count": "ingredients.length"
+        },
+        {
+          "id": "forecast-panel",
+          "selector": ".paper.clipped",
+          "family": "surface"
+        },
+        {
+          "id": "forecast-copy",
+          "selector": ".shopping-hint"
+        },
+        {
+          "id": "forecast-button",
+          "selector": "[data-action=forecast]",
+          "family": "button",
+          "action": "forecast"
+        },
+        {
+          "id": "totals",
+          "selector": ".total-line",
+          "count": 2
+        },
+        {
+          "id": "paid-status",
+          "selector": ".paper.clipped .pill",
+          "family": "pill",
+          "state": "only when purchase paid"
+        },
+        {
+          "id": "stock-notice",
+          "selector": ".sidebar > .notice",
+          "family": "notice"
+        },
+        {
+          "id": "back",
+          "selector": "[data-action=menu]",
+          "family": "button",
+          "action": "menu"
+        },
+        {
+          "id": "buy",
+          "selector": "[data-action=buy-products]",
+          "family": "button",
+          "action": "buy-products",
+          "state": "empty basket or over budget disables; label reflects paid purchase"
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "figmaRoot": "15:3",
+      "sourceFunction": "layout",
+      "header": "preparation",
+      "elements": [
+        {
+          "id": "stage-toolbar",
+          "selector": ".stage-toolbar"
+        },
+        {
+          "id": "kitchen",
+          "selector": ".layout-canvas"
+        },
+        {
+          "id": "grid-and-stations",
+          "selector": ".placement-grid, .scene-object",
+          "family": "placement-overlay"
+        },
+        {
+          "id": "controls",
+          "selector": ".layout-control-hint"
+        },
+        {
+          "id": "inspector",
+          "selector": ".layout-inspector",
+          "family": "station-inspector"
+        },
+        {
+          "id": "team-heading",
+          "selector": ".crew-heading"
+        },
+        {
+          "id": "crew",
+          "selector": ".crew-card",
+          "family": "crew-card",
+          "count": 6,
+          "action": "data-chef"
+        },
+        {
+          "id": "skills",
+          "selector": ".crew-skills"
+        },
+        {
+          "id": "team-warning",
+          "selector": ".layout-crew > .crew-warning",
+          "state": "only when role coverage is invalid"
+        },
+        {
+          "id": "plan-status",
+          "selector": ".layout-plan-status"
+        },
+        {
+          "id": "back",
+          "selector": "[data-action=shopping]",
+          "family": "button",
+          "action": "shopping"
+        },
+        {
+          "id": "start",
+          "selector": "[data-action=start-shift]",
+          "family": "button",
+          "action": "start-shift",
+          "state": "disabled for invalid team or placement; MVP adds chain reachability and stock checks"
+        }
+      ]
+    },
+    {
+      "id": "shift",
+      "figmaRoot": "12:3",
+      "sourceFunction": "shift",
+      "elements": [
+        {
+          "id": "hud",
+          "selector": ".shift-header",
+          "family": "service-hud"
+        },
+        {
+          "id": "kitchen",
+          "selector": ".room-stage .rendered-scene"
+        },
+        {
+          "id": "station-status",
+          "selector": ".scene-bottleneck, .scene-ready",
+          "family": "station-status"
+        },
+        {
+          "id": "team",
+          "selector": ".staff-card",
+          "family": "staff-card",
+          "count": 2
+        },
+        {
+          "id": "priority-explanation",
+          "selector": ".shift-bottom > p"
+        },
+        {
+          "id": "results",
+          "selector": "[data-action=results]",
+          "family": "button",
+          "action": "results",
+          "note": "HTML demo navigation; final game transition must follow simulation rules."
+        },
+        {
+          "id": "orders-heading",
+          "selector": ".side-header"
+        },
+        {
+          "id": "orders",
+          "selector": ".order-ticket",
+          "family": "order-ticket",
+          "count": "orders.length"
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "figmaRoot": "10:3",
+      "sourceFunction": "results",
+      "header": "ordinary",
+      "elements": [
+        {
+          "id": "result-heading",
+          "selector": ".result-top"
+        },
+        {
+          "id": "stars",
+          "selector": ".stars",
+          "family": "result-metric"
+        },
+        {
+          "id": "finance",
+          "selector": ".finance-row",
+          "family": "result-metric",
+          "count": 6
+        },
+        {
+          "id": "analysis-heading",
+          "selector": ".analysis-title"
+        },
+        {
+          "id": "analysis",
+          "selector": ".analysis-block",
+          "family": "analysis-row",
+          "count": 3
+        },
+        {
+          "id": "recommendation",
+          "selector": ".results-columns .notice",
+          "family": "notice"
+        },
+        {
+          "id": "replan",
+          "selector": "[data-action=menu]",
+          "family": "button",
+          "action": "menu"
+        },
+        {
+          "id": "upgrades",
+          "selector": "[data-action=upgrades]",
+          "family": "button",
+          "action": "upgrades"
+        }
+      ]
+    },
+    {
+      "id": "upgrades",
+      "figmaRoot": "13:3",
+      "sourceFunction": "upgradesView",
+      "header": "ordinary",
+      "elements": [
+        {
+          "id": "limit-explanation",
+          "selector": ".upgrade-summary",
+          "family": "upgrade-checkout"
+        },
+        {
+          "id": "upgrades",
+          "selector": ".upgrade-card",
+          "family": "upgrade-card",
+          "count": 4,
+          "action": "radio name=upgrade"
+        },
+        {
+          "id": "skip",
+          "selector": ".skip-upgrade",
+          "family": "upgrade-checkout",
+          "action": "radio name=upgrade value=empty"
+        },
+        {
+          "id": "checkout",
+          "selector": ".upgrade-checkout",
+          "family": "upgrade-checkout"
+        },
+        {
+          "id": "back",
+          "selector": "[data-action=results]",
+          "family": "button",
+          "action": "results"
+        },
+        {
+          "id": "confirm",
+          "selector": "[data-action=next-shift]",
+          "family": "button",
+          "action": "next-shift",
+          "note": "Apply current MVP reserve and transition rules; HTML demo does not implement all domain checks."
+        }
+      ]
+    },
+    {
+      "id": "campaign",
+      "figmaRoot": "14:3",
+      "sourceFunction": "campaign",
+      "header": "ordinary",
+      "elements": [
+        {
+          "id": "shifts",
+          "selector": ".campaign-card",
+          "family": "campaign-card",
+          "count": 6,
+          "action": "data-shift"
+        }
+      ]
+    },
+    {
+      "id": "pause",
+      "figmaRoot": "17:3",
+      "sourceFunction": "shift",
+      "inherits": "shift",
+      "elements": [
+        {
+          "id": "pause-status",
+          "selector": ".pause-status",
+          "family": "pill"
+        },
+        {
+          "id": "continue",
+          "selector": "[data-action=toggle-pause]",
+          "family": "button",
+          "action": "toggle-pause"
+        },
+        {
+          "id": "available-priorities",
+          "selector": ".priority-button",
+          "family": "priority-button",
+          "note": "Active pause does not open a blocking modal; order priorities remain available."
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "figmaRoot": "18:3",
+      "sourceFile": "index.html",
+      "elements": [
+        {
+          "id": "backdrop",
+          "selector": "#settings-dialog::backdrop",
+          "family": "modal"
+        },
+        {
+          "id": "paper",
+          "selector": "#settings-dialog .modal-paper",
+          "family": "modal"
+        },
+        {
+          "id": "heading",
+          "selector": "#settings-title"
+        },
+        {
+          "id": "music",
+          "selector": "#music-volume",
+          "family": "settings-control",
+          "action": "volume value"
+        },
+        {
+          "id": "effects",
+          "selector": "#effects-volume",
+          "family": "settings-control",
+          "action": "volume value"
+        },
+        {
+          "id": "shake",
+          "selector": "#shake-setting",
+          "family": "settings-control",
+          "action": "checkbox"
+        },
+        {
+          "id": "flash",
+          "selector": "#flash-setting",
+          "family": "settings-control",
+          "action": "checkbox"
+        },
+        {
+          "id": "scale",
+          "selector": "#interface-scale",
+          "family": "settings-control",
+          "action": "90/100/110"
+        },
+        {
+          "id": "done",
+          "selector": "#settings-dialog [value=resume]",
+          "family": "button",
+          "action": "close settings"
+        },
+        {
+          "id": "restart",
+          "selector": "#settings-dialog [value=restart]",
+          "family": "button",
+          "action": "preparation"
+        },
+        {
+          "id": "home",
+          "selector": "#settings-dialog [value=home]",
+          "family": "button",
+          "action": "home"
+        }
+      ]
+    },
+    {
+      "id": "tutorial",
+      "figmaRoot": "16:3",
+      "sourceFile": "index.html",
+      "elements": [
+        {
+          "id": "backdrop",
+          "selector": "#tutorial-dialog::backdrop",
+          "family": "modal"
+        },
+        {
+          "id": "paper",
+          "selector": ".tutorial-paper",
+          "family": "tutorial"
+        },
+        {
+          "id": "illustration",
+          "selector": ".tutorial-icon",
+          "note": "Source decorative exclamation mark; not an SVG icon."
+        },
+        {
+          "id": "counter",
+          "selector": ".tutorial-paper .eyebrow"
+        },
+        {
+          "id": "title",
+          "selector": "#tutorial-title"
+        },
+        {
+          "id": "copy",
+          "selector": "#tutorial-copy"
+        },
+        {
+          "id": "key-hint",
+          "selector": ".key-hint"
+        },
+        {
+          "id": "next",
+          "selector": "#tutorial-next",
+          "family": "button",
+          "action": "next tip or close on tip 3"
+        },
+        {
+          "id": "close",
+          "selector": "#tutorial-dialog [value=close]",
+          "family": "button",
+          "action": "close tutorial"
+        }
+      ]
+    }
+  ],
+  "runtimeOnlyWindows": {
+    "status": "Inventory required from current RHK.UI screen/window registry; no HTML fidelity claim.",
+    "knownEvidence": [
+      "loading",
+      "loading-error",
+      "no-save-consent",
+      "recovery",
+      "new-campaign-confirm"
+    ],
+    "rule": "Preserve their approved behavior; compose using the same library. Do not silently drop them because they have no HTML page."
+  },
+  "completion": {
+    "figmaAllElementsVerified": false,
+    "figmaLibraryComplete": false,
+    "runtimeLibraryComplete": false,
+    "freshRuntimeVisualAcceptance": false
+  }
+}

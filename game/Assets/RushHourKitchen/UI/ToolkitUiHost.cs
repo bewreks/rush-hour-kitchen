@@ -74,6 +74,8 @@ namespace RHK.UI
         private readonly Action cancelAction, retryAction, dismissAction;
         private VisualElement previousFocus;
         private bool visible, disposed;
+        private readonly Controls.HtmlPaperSurface paper;
+        private readonly Controls.HtmlButtonSurface cancelSurface,retrySurface,dismissSurface;
         public ToolkitLoadingView(VisualElement layer, Action cancelAction, Action retryAction, Action dismissAction)
         {
             this.cancelAction = cancelAction; this.retryAction = retryAction; this.dismissAction = dismissAction;
@@ -81,6 +83,9 @@ namespace RHK.UI
             title = overlay.Q<Label>("loading-title"); state = overlay.Q<Label>("loading-state");
             progress = overlay.Q<ProgressBar>("loading-progress"); error = overlay.Q<Label>("loading-error");
             cancel = overlay.Q<Button>("loading-cancel"); retry = overlay.Q<Button>("loading-retry"); dismiss = overlay.Q<Button>("loading-dismiss");
+            paper=new Controls.HtmlPaperSurface(overlay.Q(className:"settings-card"),true);
+            retry.AddToClassList("primary");
+            cancelSurface=new Controls.HtmlButtonSurface(cancel,false);retrySurface=new Controls.HtmlButtonSurface(retry,true);dismissSurface=new Controls.HtmlButtonSurface(dismiss,false);
             cancel.clicked += cancelAction; retry.clicked += retryAction; dismiss.clicked += dismissAction;
             overlay.style.display = DisplayStyle.None; layer.Add(overlay);
         }
@@ -111,6 +116,7 @@ namespace RHK.UI
             if (disposed) return;
             disposed = true;
             cancel.clicked -= cancelAction; retry.clicked -= retryAction; dismiss.clicked -= dismissAction;
+            cancelSurface.Dispose();retrySurface.Dispose();dismissSurface.Dispose();paper.Dispose();
             overlay.RemoveFromHierarchy(); previousFocus = null;
         }
     }

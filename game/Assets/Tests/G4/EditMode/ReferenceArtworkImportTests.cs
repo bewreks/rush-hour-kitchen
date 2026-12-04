@@ -17,7 +17,7 @@ namespace RHK.Tests.G4
         {
             var manifest=Resources.Load<TextAsset>("UIReference/provenance");Assert.That(manifest,Is.Not.Null);
             var entries=JsonUtility.FromJson<Entries>("{\"entries\":"+manifest.text+"}").entries;
-            CollectionAssert.AreEquivalent(new[]{"TitleWordmark","Dishes","Ingredients","Upgrades","Status","HomePreview","Fridge","Prep","Stove","Assembly"},entries.Select(e=>e.key));
+            CollectionAssert.AreEquivalent(new[]{"TitleWordmark","Dishes","Ingredients","Upgrades","Status","HomePreview","CampaignFirst","CampaignLayout","Fridge","Prep","Stove","Assembly"},entries.Select(e=>e.key));
             string project=Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath,"..",".."));
             foreach(var entry in entries)
             {

@@ -13,7 +13,7 @@ namespace RHK.Tests.G4
     {
         [Test] public void G4_FONT_001_RequiredRussianAndUiSymbolsHavePersistedAtlasGlyphsWithoutOsFallback()
         {
-            var regular=Resources.Load<FontAsset>("Fonts/Carlito-Regular-SDF");var bold=Resources.Load<FontAsset>("Fonts/Carlito-Bold-SDF");var symbols=Resources.Load<FontAsset>("Fonts/NotoSansSymbols2-SDF");
+            var regular=Resources.Load<FontAsset>("Fonts/SourceSans3-Regular-SDF");var bold=Resources.Load<FontAsset>("Fonts/SourceSans3-Bold-SDF");var symbols=Resources.Load<FontAsset>("Fonts/NotoSansSymbols2-SDF");
             Assert.That(regular,Is.Not.Null);Assert.That(bold,Is.Not.Null);Assert.That(symbols,Is.Not.Null);
             foreach(var font in new[]{regular,bold,symbols})
             {
@@ -35,7 +35,7 @@ namespace RHK.Tests.G4
                 var character=provider.characterLookupTable[code];Assert.That(character.glyph.index,Is.GreaterThan(0),"A .notdef square is not a glyph for U+"+code.ToString("X4"));
                 Assert.That(character.glyph.glyphRect.width,Is.GreaterThan(0));Assert.That(character.glyph.glyphRect.height,Is.GreaterThan(0));
                 Assert.That(character.glyph.atlasIndex,Is.InRange(0,provider.atlasTextures.Length-1));
-                if(code==0x2713||code==0x25C9)Assert.That(provider,Is.SameAs(symbols),"The observed Web tofu glyphs must resolve through the bundled symbol fallback.");
+                if(code==0x2713||code==0x25C9)Assert.That(provider==primary||provider==symbols,Is.True,"Symbols must resolve through the embedded source or its bundled fallback; never an OS font.");
             }
             var panel=Resources.Load<PanelSettings>("GamePanelSettings");Assert.That(panel,Is.Not.Null);Assert.That(panel.textSettings,Is.Not.Null,"Native popup/control fallback must also be portable.");
             Assert.That(EditorUtility.IsPersistent(panel.textSettings),Is.True);

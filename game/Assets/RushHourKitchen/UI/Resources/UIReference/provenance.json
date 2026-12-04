@@ -48,5 +48,15 @@
     "key": "Assembly",
     "source": "outputs/visual-kit-v1/equipment/15-assembly-counter.png",
     "sha256": "bccc0311280df97805cf49b5d82b607cf24bed9745f6594791b302ec949c1cf5"
+  },
+  {
+    "key": "CampaignFirst",
+    "source": "outputs/visual-kit-v1/ui/05-shift-gameplay-v2.png",
+    "sha256": "cd8e5ca8462f40461439c9a5721dd05b3c38669ceed52eaf1b018797c4aeb540"
+  },
+  {
+    "key": "CampaignLayout",
+    "source": "outputs/visual-kit-v1/ui/04-layout-planning.png",
+    "sha256": "032cabca3f7a4edaab49852d8a13a7cf21879c76b5b179a862c05dca467af099"
   }
 ]

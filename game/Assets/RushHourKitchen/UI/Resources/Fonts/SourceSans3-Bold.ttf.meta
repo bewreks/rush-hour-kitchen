@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 1bc419ce0dd4c9c4e9943fb246320714
+guid: 69441f1461e947a4597409fa56c21957
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Carlito
+  - Source Sans 3
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

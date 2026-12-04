@@ -25,11 +25,12 @@ namespace RHK.FontTools.Editor
         {
             AssetDatabase.Refresh();
             var symbols=Create("NotoSansSymbols2-Regular.ttf","NotoSansSymbols2-SDF");
-            var regular=Create("Carlito-Regular.ttf","Carlito-Regular-SDF");
-            var bold=Create("Carlito-Bold.ttf","Carlito-Bold-SDF");
+            var regular=Create("SourceSans3-Regular.ttf","SourceSans3-Regular-SDF");
+            var bold=Create("SourceSans3-Bold.ttf","SourceSans3-Bold-SDF");
             symbols.fallbackFontAssetTable=new List<FontAsset>();
             regular.fallbackFontAssetTable=new List<FontAsset>{symbols};bold.fallbackFontAssetTable=new List<FontAsset>{symbols};
             regular.fontWeightTable[7]=new FontWeightPair {regularTypeface=bold};
+            regular.fontWeightTable[9]=new FontWeightPair {regularTypeface=bold};
             var basic=Enumerable.Range(32,95).Concat(Enumerable.Range(0x400,0x60)).Concat(UiSymbols.Select(c=>(int)c)).Select(c=>(uint)c).Distinct().ToArray();
             Warm(regular,basic);Warm(bold,basic);Warm(symbols,UiSymbols.Select(c=>(uint)c).Distinct());
             foreach(var font in new[]{symbols,regular,bold})PersistChildren(font);
@@ -39,22 +40,22 @@ namespace RHK.FontTools.Editor
                 if(!regular.HasCharacter(cp,true,false)||!bold.HasCharacter(cp,true,false))throw new InvalidOperationException("Embedded fallback coverage failed U+"+cp.ToString("X4"));
             }
             foreach(var cp in "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя".Select(c=>(uint)c))
-                if(!regular.HasCharacter(cp,false,false)||!bold.HasCharacter(cp,false,false))throw new InvalidOperationException("Carlito Cyrillic glyph absent U+"+cp.ToString("X4"));
+                if(!regular.HasCharacter(cp,false,false)||!bold.HasCharacter(cp,false,false))throw new InvalidOperationException("Source Sans 3 Cyrillic glyph absent U+"+cp.ToString("X4"));
             AssetDatabase.SaveAssets();
             // Force disk reload before reporting: native in-memory lookup alone is insufficient for a Web build.
             foreach(var font in new[]{symbols,regular,bold})AssetDatabase.ImportAsset(AssetDatabase.GetAssetPath(font),ImportAssetOptions.ForceUpdate);
             var report=new Report {unity=UnityEngine.Application.unityVersion,requiredSymbols=RequiredSymbols.Select(c=>"U+"+c.ToString("X4")).ToArray()};
-            foreach(var key in new[]{"Carlito-Regular-SDF","Carlito-Bold-SDF","NotoSansSymbols2-SDF"})
+            foreach(var key in new[]{"SourceSans3-Regular-SDF","SourceSans3-Bold-SDF","NotoSansSymbols2-SDF"})
             {
                 var font=AssetDatabase.LoadAssetAtPath<FontAsset>(Root+key+".asset");ValidatePersistence(font);
                 report.fonts.Add(new FontReport {path=AssetDatabase.GetAssetPath(font),source=AssetDatabase.GetAssetPath(font.sourceFontFile),sourceSha256=Hash(AssetDatabase.GetAssetPath(font.sourceFontFile)),population=font.atlasPopulationMode.ToString(),shader=font.material.shader.name,glyphs=font.glyphTable.Count,characters=font.characterTable.Count,atlasCount=font.atlasTextures.Length,persistedAtlases=font.atlasTextures.Select(t=>AssetDatabase.GetAssetPath(t)+"#"+t.name+" "+t.width+"x"+t.height).ToArray(),fallbacks=font.fallbackFontAssetTable.Select(AssetDatabase.GetAssetPath).ToArray()});
             }
-            var persistedRegular=AssetDatabase.LoadAssetAtPath<FontAsset>(Root+"Carlito-Regular-SDF.asset");var persistedBold=AssetDatabase.LoadAssetAtPath<FontAsset>(Root+"Carlito-Bold-SDF.asset");
+            var persistedRegular=AssetDatabase.LoadAssetAtPath<FontAsset>(Root+"SourceSans3-Regular-SDF.asset");var persistedBold=AssetDatabase.LoadAssetAtPath<FontAsset>(Root+"SourceSans3-Bold-SDF.asset");
             report.regularCoverage=RequiredSymbols.All(c=>persistedRegular.HasCharacter(c,true,false));report.boldCoverage=RequiredSymbols.All(c=>persistedBold.HasCharacter(c,true,false));
             if(!report.regularCoverage||!report.boldCoverage)throw new InvalidOperationException("Coverage did not survive asset import.");
             ConfigurePanelTextSettings(persistedRegular,AssetDatabase.LoadAssetAtPath<FontAsset>(Root+"NotoSansSymbols2-SDF.asset"));
             var output=Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath,"../../outputs/UI-FIDELITY-QA/fonts"));Directory.CreateDirectory(output);File.WriteAllText(Path.Combine(output,"font-assets.json"),JsonUtility.ToJson(report,true));
-            Debug.Log("PORTABLE_SDF_FONTS_CONFIGURED embedded Carlito Regular/Bold + Noto Symbols2, Cyrillic and U+2713/U+25C9/U+2605/U+25B3 verified");
+            Debug.Log("PORTABLE_SDF_FONTS_CONFIGURED embedded Source Sans 3 Regular/Bold + Noto Symbols2, Cyrillic and symbols verified");
         }
         static void ConfigurePanelTextSettings(FontAsset regular,FontAsset symbols)
         {

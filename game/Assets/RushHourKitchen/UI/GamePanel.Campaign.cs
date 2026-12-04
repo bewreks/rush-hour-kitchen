@@ -63,8 +63,6 @@ namespace RHK.UI
             Text(delays,result.GoalReached?"До подтверждения следующей подготовки можно переиграть этот вечер: новый результат заменит прежний, выручка не суммируется.":"Повтор вернёт деньги и запасы к началу подготовки. Подтверждённое улучшение останется.","card-detail");
             AddButton(actions,"retry-shift","Изменить план и повторить",RetryShift);
             if(result.GoalReached&&!state.Campaign.IsComplete)AddButton(actions,"open-upgrades","Выбрать улучшение",()=>Send(new GameAction(GameActionKind.Navigate,page:GamePage.Upgrades)));
-            AddButton(actions,"results-campaign","Кампания",()=>Send(new GameAction(GameActionKind.Navigate,page:GamePage.Campaign)));
-            AddButton(actions,"results-home","Главное меню",()=>Send(new GameAction(GameActionKind.Navigate,page:GamePage.MainMenu)));
         }
         private void RenderCampaign(GameSnapshot state)
         {
@@ -99,7 +97,7 @@ namespace RHK.UI
             if(disposed||Loading.IsVisible||Navigation.IsWorldInputBlocked)return;consentShown=true;
             var overlay=UiTemplates.Clone("WindowShell","shell-overlay");overlay.style.display=DisplayStyle.Flex;overlay.Q<Label>("shell-title").text="Продолжить без сохранения?";overlay.Q<Label>("shell-caption").text="Прогресс этого сеанса может потеряться при перезагрузке. Исходное сохранение не будет автоматически перезаписано. Вы можете отменить и повторить сохранение позже.";
             var owned=new Bindings();var cancel=new Button {name="volatile-cancel",text="Отмена"};overlay.Q("shell-content").Add(cancel);owned.Click(cancel,()=>Navigation.CloseTopWindow());var accept=new Button {name="volatile-confirm",text="Согласен, без сохранения"};overlay.Q("shell-content").Add(accept);owned.Click(accept,()=>{Navigation.CloseTopWindow();_ = RunCampaignActionAsync(new GameAction(GameActionKind.AcceptNoSave));});
-            ApplyReferenceTypography(overlay);
+            ApplyReferenceTypography(overlay);ApplyPaperSurfaces(overlay,owned);ReferenceButtons(overlay,owned);
             if(!Navigation.PushWindow("volatile-consent",()=>new ToolkitUiView("volatile-consent",overlay,host.Windows,owned.Dispose)))owned.Dispose();
         }
         private void ShowTutorial(TutorialStep step)
@@ -111,7 +109,7 @@ namespace RHK.UI
             var owned=new Bindings();bool handled=false,admitted=false;
             void Close(GameActionKind kind){handled=true;Navigation.CloseTopWindow();_ = RunCampaignActionAsync(new GameAction(kind));}
             var next=new Button {name="tutorial-close",text="Понятно"};overlay.Q("shell-content").Add(next);owned.Click(next,()=>Close(GameActionKind.DismissTutorial));var skip=new Button {name="tutorial-skip",text="Пропустить обучение"};overlay.Q("shell-content").Add(skip);owned.Click(skip,()=>Close(GameActionKind.SkipTutorial));
-            ApplyReferenceTypography(overlay);
+            ApplyReferenceTypography(overlay);ApplyPaperSurfaces(overlay,owned);ReferenceButtons(overlay,owned);
             admitted=Navigation.PushWindow("tutorial",()=>new ToolkitUiView("tutorial",overlay,host.Windows,()=>{owned.Dispose();if(!disposed&&admitted&&!handled)root.schedule.Execute(()=>{if(!disposed)_ = RunCampaignActionAsync(new GameAction(GameActionKind.DismissTutorial));});}));
             if(!admitted)owned.Dispose();
         }

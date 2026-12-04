@@ -36,7 +36,9 @@ namespace RHK.UI
         public Sprite GetSprite(string key)
         {
             if(disposed)throw new ObjectDisposedException(nameof(ReferenceArtwork));
-            if(string.IsNullOrEmpty(key))return null;if(sprites.TryGetValue(key,out var existing))return existing;
+            if(string.IsNullOrEmpty(key))return null;
+            if(key.StartsWith("station.",StringComparison.Ordinal)&&key.IndexOf('.',8)<0)key+=".0";
+            if(sprites.TryGetValue(key,out var existing))return existing;
             if(key.StartsWith("icon.",StringComparison.Ordinal))
             {
                 string path="UIReference/LineIcons/"+key.Substring(5);
@@ -49,12 +51,11 @@ namespace RHK.UI
             else if(key.StartsWith("upgrade.",StringComparison.Ordinal)){texture="Upgrades";columns=4;index=Array.IndexOf(Upgrades,key.Substring(8));}
             else if(key.StartsWith("icon.",StringComparison.Ordinal)){texture="Status";columns=4;rows=4;index=Array.IndexOf(Icons,key.Substring(5));}
             else if(key=="home")texture="HomePreview";
+            else if(key=="campaign.first")texture="CampaignFirst";
+            else if(key=="campaign.layout")texture="CampaignLayout";
             else if(key=="logo")texture="TitleWordmark";
-            else if(key=="station.fridge")texture="Fridge";
-            else if(key=="station.prep")texture="Prep";
-            else if(key=="station.stove")texture="Stove";
-            else if(key=="station.assembly")texture="Assembly";
-            else if(key=="station.hatch")return GetSprite("icon.bell");
+            else if(key.StartsWith("station.",StringComparison.Ordinal))
+            {var station=key.Substring(8);texture="StationPreviews/"+station.Replace('.','-')+(station.IndexOf('.')<0?"-0":"");}
             else return null;
             if(index<0)return null;
             if(!textures.TryGetValue(texture,out var source)){source=Resources.Load<Texture2D>("UIReference/"+texture);textures.Add(texture,source);}

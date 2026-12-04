@@ -1,0 +1,803 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="26" result="Passed" total="26" passed="26" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-04 16:08:24Z" end-time="2026-12-04 16:08:34Z" duration="10.2647656">
+  <test-suite type="TestSuite" id="1137" name="Rush Hour Kitchen" fullname="Rush Hour Kitchen" runstate="Runnable" testcasecount="96" result="Passed" start-time="2026-12-04 16:08:24Z" end-time="2026-12-04 16:08:34Z" duration="10.264766" total="26" passed="26" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1073" name="RHK.Tests.G4.PlayMode.dll" fullname="E:/Work/rush-hour-kitchen/game/Library/ScriptAssemblies/RHK.Tests.G4.PlayMode.dll" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-12-04 16:08:24Z" end-time="2026-12-04 16:08:34Z" duration="10.258444" total="26" passed="26" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="14588" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1074" name="RHK" fullname="RHK" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-12-04 16:08:24Z" end-time="2026-12-04 16:08:34Z" duration="10.257985" total="26" passed="26" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1075" name="Tests" fullname="RHK.Tests" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-12-04 16:08:24Z" end-time="2026-12-04 16:08:34Z" duration="10.257672" total="26" passed="26" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1076" name="G4" fullname="RHK.Tests.G4" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-12-04 16:08:24Z" end-time="2026-12-04 16:08:34Z" duration="10.257322" total="26" passed="26" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1041" name="CampaignKeyboardScopeTests" fullname="RHK.Tests.G4.CampaignKeyboardScopeTests" classname="RHK.Tests.G4.CampaignKeyboardScopeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-04 16:08:24Z" end-time="2026-12-04 16:08:26Z" duration="1.897715" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1042" name="G4_UI_INPUT_001_RealScopeWorldKeyboardFocusSurvivesImmediateAndDeferredPlacementSaves" fullname="RHK.Tests.G4.CampaignKeyboardScopeTests.G4_UI_INPUT_001_RealScopeWorldKeyboardFocusSurvivesImmediateAndDeferredPlacementSaves" methodname="G4_UI_INPUT_001_RealScopeWorldKeyboardFocusSurvivesImmediateAndDeferredPlacementSaves" classname="RHK.Tests.G4.CampaignKeyboardScopeTests" runstate="Runnable" seed="825864543" result="Passed" start-time="2026-12-04 16:08:24Z" end-time="2026-12-04 16:08:25Z" duration="1.501468" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Unknown pseudo class "last-child" in StyleSheet ReferenceScreens
+RHK_PANEL_FOCUS_IN frame=15 target=Button/home#-957967872 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=15 target=Button/home#-957967872 related=Button/loading-cancel#-1979772376 focus=Button/home#-957967872 world=VisualElement/world-area#-101062804 modal=True capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=15 target=Button/loading-cancel#-1979772376 related=Button/home#-957967872 focus=Button/home#-957967872 world=VisualElement/world-area#-101062804 modal=True capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=15 target=Button/loading-cancel#-1979772376 related=Button/home#-957967872 focus=Button/loading-cancel#-1979772376 world=VisualElement/world-area#-101062804 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=15 target=Button/home#-957967872 related=Button/loading-cancel#-1979772376 focus=Button/loading-cancel#-1979772376 world=VisualElement/world-area#-101062804 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=15 target=Button/home#-957967872 related=null focus=Button/home#-957967872 world=VisualElement/world-area#-101062804 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=18 target=Button/loading-cancel#-1979772376 related=null focus=null world=VisualElement/world-area#-101062804 modal=True capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=18 target=Button/home#1533097040 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=18 target=Button/loading-cancel#-1979772376 related=null focus=Button/loading-cancel#-1979772376 world=VisualElement/world-area#-101062804 modal=True capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=18 target=Button/home#1533097040 related=Button/loading-cancel#-634950064 focus=Button/home#1533097040 world=VisualElement/world-area#-1553309112 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=18 target=Button/loading-cancel#-634950064 related=Button/home#1533097040 focus=Button/home#1533097040 world=VisualElement/world-area#-1553309112 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=18 target=Button/loading-cancel#-634950064 related=Button/home#1533097040 focus=Button/loading-cancel#-634950064 world=VisualElement/world-area#-1553309112 modal=False capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=18 target=Button/home#1533097040 related=Button/loading-cancel#-634950064 focus=Button/loading-cancel#-634950064 world=VisualElement/world-area#-1553309112 modal=False capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=19 target=Button/home#1533097040 related=Button/loading-cancel#-634950064 focus=Button/home#1533097040 world=VisualElement/world-area#-1553309112 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=19 target=Button/loading-cancel#-634950064 related=Button/home#1533097040 focus=Button/home#1533097040 world=VisualElement/world-area#-1553309112 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=19 target=Button/loading-cancel#-634950064 related=Button/home#1533097040 focus=Button/loading-cancel#-634950064 world=VisualElement/world-area#-1553309112 modal=False capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=19 target=Button/home#1533097040 related=Button/loading-cancel#-634950064 focus=Button/loading-cancel#-634950064 world=VisualElement/world-area#-1553309112 modal=False capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=20 target=Button/home#1533097040 related=Button/loading-cancel#-634950064 focus=Button/home#1533097040 world=VisualElement/world-area#-1553309112 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=20 target=Button/loading-cancel#-634950064 related=Button/home#1533097040 focus=Button/home#1533097040 world=VisualElement/world-area#-1553309112 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=20 target=Button/loading-cancel#-634950064 related=Button/home#1533097040 focus=Button/loading-cancel#-634950064 world=VisualElement/world-area#-1553309112 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=20 target=Button/home#1533097040 related=Button/loading-cancel#-634950064 focus=Button/loading-cancel#-634950064 world=VisualElement/world-area#-1553309112 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=20 target=Button/home#1335797760 related=null focus=null world=VisualElement/world-area#-1553309112 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=25 target=Button/home#1335797760 related=VisualElement/world-area#1131756176 focus=Button/home#1335797760 world=VisualElement/world-area#1131756176 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=25 target=VisualElement/world-area#1131756176 related=Button/home#1335797760 focus=Button/home#1335797760 world=VisualElement/world-area#1131756176 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_INPUT_KEY frame=28 key=Down capture=False modal=False pending=False dragging=False page=Kitchen station=fridge anchor=0,6 rotation=0
+RHK_PANEL_FOCUS_OUT frame=28 target=VisualElement/world-area#1131756176 related=Button/loading-cancel#-634950064 focus=VisualElement/world-area#1131756176 world=VisualElement/world-area#1131756176 modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=28 target=Button/loading-cancel#-634950064 related=VisualElement/world-area#1131756176 focus=VisualElement/world-area#1131756176 world=VisualElement/world-area#1131756176 modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=28 target=Button/loading-cancel#-634950064 related=VisualElement/world-area#1131756176 focus=Button/loading-cancel#-634950064 world=VisualElement/world-area#1131756176 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=28 target=VisualElement/world-area#1131756176 related=Button/loading-cancel#-634950064 focus=Button/loading-cancel#-634950064 world=VisualElement/world-area#1131756176 modal=False capture=True keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE first Down deferred=False frame=30 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI 771be645c9844955a8f1964e5e5fea11-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=2
+RHK_PANEL_WORLD_GUARD frame=30 direction=Down target=VisualElement/world-area#1131756176 focus=VisualElement/world-area#1131756176 world=VisualElement/world-area#1131756176 modal=False capture=False keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE Down default after save deferred=False frame=32 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI 771be645c9844955a8f1964e5e5fea11-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=2
+RHK_INPUT_KEY frame=33 key=R capture=False modal=False pending=False dragging=False page=Kitchen station=fridge anchor=0,5 rotation=0
+RHK_PANEL_FOCUS_OUT frame=33 target=VisualElement/world-area#1131756176 related=Button/loading-cancel#-634950064 focus=VisualElement/world-area#1131756176 world=VisualElement/world-area#1131756176 modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=33 target=Button/loading-cancel#-634950064 related=VisualElement/world-area#1131756176 focus=VisualElement/world-area#1131756176 world=VisualElement/world-area#1131756176 modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=33 target=Button/loading-cancel#-634950064 related=VisualElement/world-area#1131756176 focus=Button/loading-cancel#-634950064 world=VisualElement/world-area#1131756176 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=33 target=VisualElement/world-area#1131756176 related=Button/loading-cancel#-634950064 focus=Button/loading-cancel#-634950064 world=VisualElement/world-area#1131756176 modal=False capture=True keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE R after save deferred=False frame=35 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI 771be645c9844955a8f1964e5e5fea11-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=3
+RHK_INPUT_KEY frame=36 key=Right capture=False modal=False pending=False dragging=False page=Kitchen station=fridge anchor=0,5 rotation=1
+RHK_PANEL_FOCUS_OUT frame=36 target=VisualElement/world-area#1131756176 related=Button/loading-cancel#-634950064 focus=VisualElement/world-area#1131756176 world=VisualElement/world-area#1131756176 modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=36 target=Button/loading-cancel#-634950064 related=VisualElement/world-area#1131756176 focus=VisualElement/world-area#1131756176 world=VisualElement/world-area#1131756176 modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=36 target=Button/loading-cancel#-634950064 related=VisualElement/world-area#1131756176 focus=Button/loading-cancel#-634950064 world=VisualElement/world-area#1131756176 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=36 target=VisualElement/world-area#1131756176 related=Button/loading-cancel#-634950064 focus=Button/loading-cancel#-634950064 world=VisualElement/world-area#1131756176 modal=False capture=True keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE Right after second save deferred=False frame=38 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI 771be645c9844955a8f1964e5e5fea11-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=4
+RHK_PANEL_WORLD_GUARD frame=38 direction=Right target=VisualElement/world-area#1131756176 focus=VisualElement/world-area#1131756176 world=VisualElement/world-area#1131756176 modal=False capture=False keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE Right default after save deferred=False frame=40 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI 771be645c9844955a8f1964e5e5fea11-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=4
+RHK_PANEL_WORLD_GUARD frame=40 direction=Up target=VisualElement/world-area#1131756176 focus=VisualElement/world-area#1131756176 world=VisualElement/world-area#1131756176 modal=False capture=False keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE Up default after save deferred=False frame=42 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI 771be645c9844955a8f1964e5e5fea11-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=4
+RHK_PANEL_WORLD_GUARD frame=42 direction=Left target=VisualElement/world-area#1131756176 focus=VisualElement/world-area#1131756176 world=VisualElement/world-area#1131756176 modal=False capture=False keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE Left default after save deferred=False frame=44 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI 771be645c9844955a8f1964e5e5fea11-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=4
+G4_SCOPE_NAV before direction=Next target=world-area G4_KEYBOARD_SCOPE native navigation deferred=False frame=44 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI 771be645c9844955a8f1964e5e5fea11-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=4
+RHK_PANEL_FOCUS_OUT frame=44 target=VisualElement/world-area#1131756176 related=VisualElement/#1408553032 focus=VisualElement/world-area#1131756176 world=VisualElement/world-area#1131756176 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=44 target=VisualElement/#1408553032 related=VisualElement/world-area#1131756176 focus=VisualElement/world-area#1131756176 world=VisualElement/world-area#1131756176 modal=False capture=False keyboardFrame=-1 page=Kitchen
+G4_SCOPE_NAV after direction=Next target=world-area focused=DropdownField/station-choice frame=44
+RHK_PANEL_FOCUS_OUT frame=46 target=VisualElement/#1408553032 related=Button/rotate-station#571103744 focus=DropdownField/station-choice#-749862360 world=VisualElement/world-area#1131756176 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=46 target=Button/rotate-station#571103744 related=VisualElement/#1408553032 focus=DropdownField/station-choice#-749862360 world=VisualElement/world-area#1131756176 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_NAV frame=47 direction=Down target=Button/rotate-station#571103744 focus=Button/rotate-station#571103744 world=VisualElement/world-area#1131756176 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_UI_NAV frame=47 direction=Down target=Button/rotate-station#571103744 focus=Button/rotate-station#571103744 world=VisualElement/world-area#1131756176 modal=False capture=True
+G4_SCOPE_NAV before direction=Down target=rotate-station G4_KEYBOARD_SCOPE native navigation deferred=False frame=47 focus=Button/rotate-station attached=True ancestors=rotate-station:Flex > inspector:Flex > inspector-backdrop:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI 771be645c9844955a8f1964e5e5fea11-container:Flex > GamePanelSettings(Clone):Flex captured=True loader=False revision=4
+RHK_PANEL_FOCUS_OUT frame=47 target=Button/rotate-station#571103744 related=Button/reset-layout#-882930096 focus=Button/rotate-station#571103744 world=VisualElement/world-area#1131756176 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=47 target=Button/reset-layout#-882930096 related=Button/rotate-station#571103744 focus=Button/rotate-station#571103744 world=VisualElement/world-area#1131756176 modal=False capture=True keyboardFrame=-1 page=Kitchen
+G4_SCOPE_NAV after direction=Down target=rotate-station focused=Button/reset-layout frame=47
+RHK_PANEL_FOCUS_IN frame=53 target=Button/home#-583715760 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=53 target=Button/home#-583715760 related=Button/loading-cancel#-646575024 focus=Button/home#-583715760 world=VisualElement/world-area#-153129108 modal=True capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=53 target=Button/loading-cancel#-646575024 related=Button/home#-583715760 focus=Button/home#-583715760 world=VisualElement/world-area#-153129108 modal=True capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=53 target=Button/loading-cancel#-646575024 related=Button/home#-583715760 focus=Button/loading-cancel#-646575024 world=VisualElement/world-area#-153129108 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=53 target=Button/home#-583715760 related=Button/loading-cancel#-646575024 focus=Button/loading-cancel#-646575024 world=VisualElement/world-area#-153129108 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=53 target=Button/home#-583715760 related=null focus=Button/home#-583715760 world=VisualElement/world-area#-153129108 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=56 target=Button/loading-cancel#-646575024 related=null focus=null world=VisualElement/world-area#-153129108 modal=True capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=56 target=Button/home#-1857721816 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=56 target=Button/loading-cancel#-646575024 related=null focus=Button/loading-cancel#-646575024 world=VisualElement/world-area#-153129108 modal=True capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=56 target=Button/home#-1857721816 related=Button/loading-cancel#-1285642712 focus=Button/home#-1857721816 world=VisualElement/world-area#2003703148 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=56 target=Button/loading-cancel#-1285642712 related=Button/home#-1857721816 focus=Button/home#-1857721816 world=VisualElement/world-area#2003703148 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=56 target=Button/loading-cancel#-1285642712 related=Button/home#-1857721816 focus=Button/loading-cancel#-1285642712 world=VisualElement/world-area#2003703148 modal=False capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=56 target=Button/home#-1857721816 related=Button/loading-cancel#-1285642712 focus=Button/loading-cancel#-1285642712 world=VisualElement/world-area#2003703148 modal=False capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=57 target=Button/home#-1857721816 related=Button/loading-cancel#-1285642712 focus=Button/home#-1857721816 world=VisualElement/world-area#2003703148 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=57 target=Button/loading-cancel#-1285642712 related=Button/home#-1857721816 focus=Button/home#-1857721816 world=VisualElement/world-area#2003703148 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=57 target=Button/loading-cancel#-1285642712 related=Button/home#-1857721816 focus=Button/loading-cancel#-1285642712 world=VisualElement/world-area#2003703148 modal=False capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=57 target=Button/home#-1857721816 related=Button/loading-cancel#-1285642712 focus=Button/loading-cancel#-1285642712 world=VisualElement/world-area#2003703148 modal=False capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=58 target=Button/home#-1857721816 related=Button/loading-cancel#-1285642712 focus=Button/home#-1857721816 world=VisualElement/world-area#2003703148 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=58 target=Button/loading-cancel#-1285642712 related=Button/home#-1857721816 focus=Button/home#-1857721816 world=VisualElement/world-area#2003703148 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=58 target=Button/loading-cancel#-1285642712 related=Button/home#-1857721816 focus=Button/loading-cancel#-1285642712 world=VisualElement/world-area#2003703148 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=58 target=Button/home#-1857721816 related=Button/loading-cancel#-1285642712 focus=Button/loading-cancel#-1285642712 world=VisualElement/world-area#2003703148 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=58 target=Button/home#-1084279768 related=null focus=null world=VisualElement/world-area#2003703148 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=63 target=Button/home#-1084279768 related=VisualElement/world-area#382493476 focus=Button/home#-1084279768 world=VisualElement/world-area#382493476 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=63 target=VisualElement/world-area#382493476 related=Button/home#-1084279768 focus=Button/home#-1084279768 world=VisualElement/world-area#382493476 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_INPUT_KEY frame=66 key=Down capture=False modal=False pending=False dragging=False page=Kitchen station=fridge anchor=0,6 rotation=0
+RHK_PANEL_FOCUS_OUT frame=66 target=VisualElement/world-area#382493476 related=Button/loading-cancel#-1285642712 focus=VisualElement/world-area#382493476 world=VisualElement/world-area#382493476 modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=66 target=Button/loading-cancel#-1285642712 related=VisualElement/world-area#382493476 focus=VisualElement/world-area#382493476 world=VisualElement/world-area#382493476 modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=67 target=Button/loading-cancel#-1285642712 related=VisualElement/world-area#382493476 focus=Button/loading-cancel#-1285642712 world=VisualElement/world-area#382493476 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=67 target=VisualElement/world-area#382493476 related=Button/loading-cancel#-1285642712 focus=Button/loading-cancel#-1285642712 world=VisualElement/world-area#382493476 modal=False capture=True keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE first Down deferred=True frame=69 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI e89fe6f99e6742d4beafab9f7831531a-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=2
+RHK_PANEL_WORLD_GUARD frame=69 direction=Down target=VisualElement/world-area#382493476 focus=VisualElement/world-area#382493476 world=VisualElement/world-area#382493476 modal=False capture=False keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE Down default after save deferred=True frame=71 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI e89fe6f99e6742d4beafab9f7831531a-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=2
+RHK_INPUT_KEY frame=72 key=R capture=False modal=False pending=False dragging=False page=Kitchen station=fridge anchor=0,5 rotation=0
+RHK_PANEL_FOCUS_OUT frame=72 target=VisualElement/world-area#382493476 related=Button/loading-cancel#-1285642712 focus=VisualElement/world-area#382493476 world=VisualElement/world-area#382493476 modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=72 target=Button/loading-cancel#-1285642712 related=VisualElement/world-area#382493476 focus=VisualElement/world-area#382493476 world=VisualElement/world-area#382493476 modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=73 target=Button/loading-cancel#-1285642712 related=VisualElement/world-area#382493476 focus=Button/loading-cancel#-1285642712 world=VisualElement/world-area#382493476 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=73 target=VisualElement/world-area#382493476 related=Button/loading-cancel#-1285642712 focus=Button/loading-cancel#-1285642712 world=VisualElement/world-area#382493476 modal=False capture=True keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE R after save deferred=True frame=75 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI e89fe6f99e6742d4beafab9f7831531a-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=3
+RHK_INPUT_KEY frame=76 key=Right capture=False modal=False pending=False dragging=False page=Kitchen station=fridge anchor=0,5 rotation=1
+RHK_PANEL_FOCUS_OUT frame=76 target=VisualElement/world-area#382493476 related=Button/loading-cancel#-1285642712 focus=VisualElement/world-area#382493476 world=VisualElement/world-area#382493476 modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=76 target=Button/loading-cancel#-1285642712 related=VisualElement/world-area#382493476 focus=VisualElement/world-area#382493476 world=VisualElement/world-area#382493476 modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=77 target=Button/loading-cancel#-1285642712 related=VisualElement/world-area#382493476 focus=Button/loading-cancel#-1285642712 world=VisualElement/world-area#382493476 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=77 target=VisualElement/world-area#382493476 related=Button/loading-cancel#-1285642712 focus=Button/loading-cancel#-1285642712 world=VisualElement/world-area#382493476 modal=False capture=True keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE Right after second save deferred=True frame=79 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI e89fe6f99e6742d4beafab9f7831531a-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=4
+RHK_PANEL_WORLD_GUARD frame=79 direction=Right target=VisualElement/world-area#382493476 focus=VisualElement/world-area#382493476 world=VisualElement/world-area#382493476 modal=False capture=False keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE Right default after save deferred=True frame=81 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI e89fe6f99e6742d4beafab9f7831531a-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=4
+RHK_PANEL_WORLD_GUARD frame=81 direction=Up target=VisualElement/world-area#382493476 focus=VisualElement/world-area#382493476 world=VisualElement/world-area#382493476 modal=False capture=False keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE Up default after save deferred=True frame=83 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI e89fe6f99e6742d4beafab9f7831531a-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=4
+RHK_PANEL_WORLD_GUARD frame=83 direction=Left target=VisualElement/world-area#382493476 focus=VisualElement/world-area#382493476 world=VisualElement/world-area#382493476 modal=False capture=False keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE Left default after save deferred=True frame=85 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI e89fe6f99e6742d4beafab9f7831531a-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=4
+G4_SCOPE_NAV before direction=Next target=world-area G4_KEYBOARD_SCOPE native navigation deferred=True frame=85 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI e89fe6f99e6742d4beafab9f7831531a-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=4
+RHK_PANEL_FOCUS_OUT frame=85 target=VisualElement/world-area#382493476 related=VisualElement/#1580940944 focus=VisualElement/world-area#382493476 world=VisualElement/world-area#382493476 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=85 target=VisualElement/#1580940944 related=VisualElement/world-area#382493476 focus=VisualElement/world-area#382493476 world=VisualElement/world-area#382493476 modal=False capture=False keyboardFrame=-1 page=Kitchen
+G4_SCOPE_NAV after direction=Next target=world-area focused=DropdownField/station-choice frame=85
+RHK_PANEL_FOCUS_OUT frame=87 target=VisualElement/#1580940944 related=Button/rotate-station#1793611816 focus=DropdownField/station-choice#1634299984 world=VisualElement/world-area#382493476 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=87 target=Button/rotate-station#1793611816 related=VisualElement/#1580940944 focus=DropdownField/station-choice#1634299984 world=VisualElement/world-area#382493476 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_NAV frame=88 direction=Down target=Button/rotate-station#1793611816 focus=Button/rotate-station#1793611816 world=VisualElement/world-area#382493476 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_UI_NAV frame=88 direction=Down target=Button/rotate-station#1793611816 focus=Button/rotate-station#1793611816 world=VisualElement/world-area#382493476 modal=False capture=True
+G4_SCOPE_NAV before direction=Down target=rotate-station G4_KEYBOARD_SCOPE native navigation deferred=True frame=88 focus=Button/rotate-station attached=True ancestors=rotate-station:Flex > inspector:Flex > inspector-backdrop:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI e89fe6f99e6742d4beafab9f7831531a-container:Flex > GamePanelSettings(Clone):Flex captured=True loader=False revision=4
+RHK_PANEL_FOCUS_OUT frame=88 target=Button/rotate-station#1793611816 related=Button/reset-layout#-1769964544 focus=Button/rotate-station#1793611816 world=VisualElement/world-area#382493476 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=88 target=Button/reset-layout#-1769964544 related=Button/rotate-station#1793611816 focus=Button/rotate-station#1793611816 world=VisualElement/world-area#382493476 modal=False capture=True keyboardFrame=-1 page=Kitchen
+G4_SCOPE_NAV after direction=Down target=rotate-station focused=Button/reset-layout frame=88
+]]></output>
+              </test-case>
+              <test-case id="1043" name="G4_UI_INPUT_002_ReplayedCachedNullPanelTargetRetainsWorldOwnershipWithoutStealingModalOrUiNavigation" fullname="RHK.Tests.G4.CampaignKeyboardScopeTests.G4_UI_INPUT_002_ReplayedCachedNullPanelTargetRetainsWorldOwnershipWithoutStealingModalOrUiNavigation" methodname="G4_UI_INPUT_002_ReplayedCachedNullPanelTargetRetainsWorldOwnershipWithoutStealingModalOrUiNavigation" classname="RHK.Tests.G4.CampaignKeyboardScopeTests" runstate="Runnable" seed="1557615447" result="Passed" start-time="2026-12-04 16:08:25Z" end-time="2026-12-04 16:08:26Z" duration="0.387162" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=96 target=Button/home#-393356720 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=96 target=Button/home#-393356720 related=Button/loading-cancel#-849864152 focus=Button/home#-393356720 world=VisualElement/world-area#933566756 modal=True capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=96 target=Button/loading-cancel#-849864152 related=Button/home#-393356720 focus=Button/home#-393356720 world=VisualElement/world-area#933566756 modal=True capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=96 target=Button/loading-cancel#-849864152 related=Button/home#-393356720 focus=Button/loading-cancel#-849864152 world=VisualElement/world-area#933566756 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=96 target=Button/home#-393356720 related=Button/loading-cancel#-849864152 focus=Button/loading-cancel#-849864152 world=VisualElement/world-area#933566756 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=96 target=Button/home#-393356720 related=null focus=Button/home#-393356720 world=VisualElement/world-area#933566756 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=99 target=Button/loading-cancel#-849864152 related=null focus=null world=VisualElement/world-area#933566756 modal=True capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=99 target=Button/home#-1904879536 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=99 target=Button/loading-cancel#-849864152 related=null focus=Button/loading-cancel#-849864152 world=VisualElement/world-area#933566756 modal=True capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=99 target=Button/home#-1904879536 related=Button/loading-cancel#-2050086320 focus=Button/home#-1904879536 world=VisualElement/world-area#1864315172 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=99 target=Button/loading-cancel#-2050086320 related=Button/home#-1904879536 focus=Button/home#-1904879536 world=VisualElement/world-area#1864315172 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=99 target=Button/loading-cancel#-2050086320 related=Button/home#-1904879536 focus=Button/loading-cancel#-2050086320 world=VisualElement/world-area#1864315172 modal=False capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=99 target=Button/home#-1904879536 related=Button/loading-cancel#-2050086320 focus=Button/loading-cancel#-2050086320 world=VisualElement/world-area#1864315172 modal=False capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=100 target=Button/home#-1904879536 related=Button/loading-cancel#-2050086320 focus=Button/home#-1904879536 world=VisualElement/world-area#1864315172 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=100 target=Button/loading-cancel#-2050086320 related=Button/home#-1904879536 focus=Button/home#-1904879536 world=VisualElement/world-area#1864315172 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=100 target=Button/loading-cancel#-2050086320 related=Button/home#-1904879536 focus=Button/loading-cancel#-2050086320 world=VisualElement/world-area#1864315172 modal=False capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=100 target=Button/home#-1904879536 related=Button/loading-cancel#-2050086320 focus=Button/loading-cancel#-2050086320 world=VisualElement/world-area#1864315172 modal=False capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=101 target=Button/home#-1904879536 related=Button/loading-cancel#-2050086320 focus=Button/home#-1904879536 world=VisualElement/world-area#1864315172 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=101 target=Button/loading-cancel#-2050086320 related=Button/home#-1904879536 focus=Button/home#-1904879536 world=VisualElement/world-area#1864315172 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=101 target=Button/loading-cancel#-2050086320 related=Button/home#-1904879536 focus=Button/loading-cancel#-2050086320 world=VisualElement/world-area#1864315172 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=101 target=Button/home#-1904879536 related=Button/loading-cancel#-2050086320 focus=Button/loading-cancel#-2050086320 world=VisualElement/world-area#1864315172 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=101 target=Button/home#1048472064 related=null focus=null world=VisualElement/world-area#1864315172 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=104 target=Button/home#1048472064 related=VisualElement/world-area#-1666716672 focus=Button/home#1048472064 world=VisualElement/world-area#-1666716672 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=104 target=VisualElement/world-area#-1666716672 related=Button/home#1048472064 focus=Button/home#1048472064 world=VisualElement/world-area#-1666716672 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_INPUT_KEY frame=107 key=Down capture=False modal=False pending=False dragging=False page=Kitchen station=fridge anchor=0,6 rotation=0
+RHK_PANEL_FOCUS_OUT frame=107 target=VisualElement/world-area#-1666716672 related=Button/loading-cancel#-2050086320 focus=VisualElement/world-area#-1666716672 world=VisualElement/world-area#-1666716672 modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=107 target=Button/loading-cancel#-2050086320 related=VisualElement/world-area#-1666716672 focus=VisualElement/world-area#-1666716672 world=VisualElement/world-area#-1666716672 modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=107 target=Button/loading-cancel#-2050086320 related=VisualElement/world-area#-1666716672 focus=Button/loading-cancel#-2050086320 world=VisualElement/world-area#-1666716672 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=107 target=VisualElement/world-area#-1666716672 related=Button/loading-cancel#-2050086320 focus=Button/loading-cancel#-2050086320 world=VisualElement/world-area#-1666716672 modal=False capture=True keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE queued Down before fallback replay deferred=False frame=109 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI 966d8a78e6974457b84a759db253d151-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=2
+RHK_PANEL_WORLD_GUARD frame=109 direction=Down target=PanelRootElement/GamePanelSettings(Clone)#-2012527836 focus=VisualElement/world-area#-1666716672 world=VisualElement/world-area#-1666716672 modal=False capture=False keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE cached-null PANEL replay (0.00, -1.00) deferred=False frame=111 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI 966d8a78e6974457b84a759db253d151-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=2
+RHK_PANEL_FOCUS_OUT frame=111 target=VisualElement/world-area#-1666716672 related=null focus=VisualElement/world-area#-1666716672 world=VisualElement/world-area#-1666716672 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_WORLD_GUARD frame=112 direction=Down target=PanelRootElement/GamePanelSettings(Clone)#-2012527836 focus=null world=VisualElement/world-area#-1666716672 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=112 target=VisualElement/world-area#-1666716672 related=null focus=null world=VisualElement/world-area#-1666716672 modal=False capture=False keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE cached-null PANEL replay (0.00, -1.00) deferred=False frame=114 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI 966d8a78e6974457b84a759db253d151-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=2
+RHK_PANEL_WORLD_GUARD frame=114 direction=Right target=PanelRootElement/GamePanelSettings(Clone)#-2012527836 focus=VisualElement/world-area#-1666716672 world=VisualElement/world-area#-1666716672 modal=False capture=False keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE cached-null PANEL replay (1.00, 0.00) deferred=False frame=116 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI 966d8a78e6974457b84a759db253d151-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=2
+RHK_PANEL_FOCUS_OUT frame=116 target=VisualElement/world-area#-1666716672 related=null focus=VisualElement/world-area#-1666716672 world=VisualElement/world-area#-1666716672 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_WORLD_GUARD frame=117 direction=Right target=PanelRootElement/GamePanelSettings(Clone)#-2012527836 focus=null world=VisualElement/world-area#-1666716672 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=117 target=VisualElement/world-area#-1666716672 related=null focus=null world=VisualElement/world-area#-1666716672 modal=False capture=False keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE cached-null PANEL replay (1.00, 0.00) deferred=False frame=119 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI 966d8a78e6974457b84a759db253d151-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=2
+RHK_PANEL_WORLD_GUARD frame=119 direction=Up target=PanelRootElement/GamePanelSettings(Clone)#-2012527836 focus=VisualElement/world-area#-1666716672 world=VisualElement/world-area#-1666716672 modal=False capture=False keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE cached-null PANEL replay (0.00, 1.00) deferred=False frame=121 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI 966d8a78e6974457b84a759db253d151-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=2
+RHK_PANEL_FOCUS_OUT frame=121 target=VisualElement/world-area#-1666716672 related=null focus=VisualElement/world-area#-1666716672 world=VisualElement/world-area#-1666716672 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_WORLD_GUARD frame=122 direction=Up target=PanelRootElement/GamePanelSettings(Clone)#-2012527836 focus=null world=VisualElement/world-area#-1666716672 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=122 target=VisualElement/world-area#-1666716672 related=null focus=null world=VisualElement/world-area#-1666716672 modal=False capture=False keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE cached-null PANEL replay (0.00, 1.00) deferred=False frame=124 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI 966d8a78e6974457b84a759db253d151-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=2
+RHK_PANEL_WORLD_GUARD frame=124 direction=Left target=PanelRootElement/GamePanelSettings(Clone)#-2012527836 focus=VisualElement/world-area#-1666716672 world=VisualElement/world-area#-1666716672 modal=False capture=False keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE cached-null PANEL replay (-1.00, 0.00) deferred=False frame=126 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI 966d8a78e6974457b84a759db253d151-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=2
+RHK_PANEL_FOCUS_OUT frame=126 target=VisualElement/world-area#-1666716672 related=null focus=VisualElement/world-area#-1666716672 world=VisualElement/world-area#-1666716672 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_WORLD_GUARD frame=127 direction=Left target=PanelRootElement/GamePanelSettings(Clone)#-2012527836 focus=null world=VisualElement/world-area#-1666716672 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=127 target=VisualElement/world-area#-1666716672 related=null focus=null world=VisualElement/world-area#-1666716672 modal=False capture=False keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE cached-null PANEL replay (-1.00, 0.00) deferred=False frame=129 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI 966d8a78e6974457b84a759db253d151-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=2
+RHK_INPUT_KEY frame=130 key=R capture=False modal=False pending=False dragging=False page=Kitchen station=fridge anchor=0,5 rotation=0
+RHK_PANEL_FOCUS_OUT frame=130 target=VisualElement/world-area#-1666716672 related=Button/loading-cancel#-2050086320 focus=VisualElement/world-area#-1666716672 world=VisualElement/world-area#-1666716672 modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=130 target=Button/loading-cancel#-2050086320 related=VisualElement/world-area#-1666716672 focus=VisualElement/world-area#-1666716672 world=VisualElement/world-area#-1666716672 modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=130 target=Button/loading-cancel#-2050086320 related=VisualElement/world-area#-1666716672 focus=Button/loading-cancel#-2050086320 world=VisualElement/world-area#-1666716672 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=130 target=VisualElement/world-area#-1666716672 related=Button/loading-cancel#-2050086320 focus=Button/loading-cancel#-2050086320 world=VisualElement/world-area#-1666716672 modal=False capture=True keyboardFrame=-1 page=Kitchen
+G4_KEYBOARD_SCOPE fresh R after panel-root replay deferred=False frame=132 focus=VisualElement/world-area attached=True ancestors=world-area:Flex > :Flex > game-shell:Flex > game-screen:Flex > screens-layer:Flex > game-root:Flex > Game UI 966d8a78e6974457b84a759db253d151-container:Flex > GamePanelSettings(Clone):Flex captured=False loader=False revision=3
+RHK_PANEL_FOCUS_OUT frame=132 target=VisualElement/world-area#-1666716672 related=VisualElement/#1247968108 focus=VisualElement/world-area#-1666716672 world=VisualElement/world-area#-1666716672 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=132 target=VisualElement/#1247968108 related=VisualElement/world-area#-1666716672 focus=VisualElement/world-area#-1666716672 world=VisualElement/world-area#-1666716672 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=134 target=VisualElement/#1247968108 related=Button/rotate-station#-368603648 focus=DropdownField/station-choice#1333528616 world=VisualElement/world-area#-1666716672 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=134 target=Button/rotate-station#-368603648 related=VisualElement/#1247968108 focus=DropdownField/station-choice#1333528616 world=VisualElement/world-area#-1666716672 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_NAV frame=135 direction=Down target=Button/rotate-station#-368603648 focus=Button/rotate-station#-368603648 world=VisualElement/world-area#-1666716672 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_UI_NAV frame=135 direction=Down target=Button/rotate-station#-368603648 focus=Button/rotate-station#-368603648 world=VisualElement/world-area#-1666716672 modal=False capture=True
+RHK_PANEL_FOCUS_OUT frame=135 target=Button/rotate-station#-368603648 related=Button/reset-layout#1319423568 focus=Button/rotate-station#-368603648 world=VisualElement/world-area#-1666716672 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=135 target=Button/reset-layout#1319423568 related=Button/rotate-station#-368603648 focus=Button/rotate-station#-368603648 world=VisualElement/world-area#-1666716672 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=137 target=Button/reset-layout#1319423568 related=null focus=Button/reset-layout#1319423568 world=VisualElement/world-area#-1666716672 modal=False capture=True keyboardFrame=137 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=137 target=Button/settings-close#-980702208 related=null focus=null world=VisualElement/world-area#-1666716672 modal=True capture=True keyboardFrame=137 page=Kitchen
+RHK_PANEL_NAV frame=139 direction=Down target=PanelRootElement/GamePanelSettings(Clone)#-2012527836 focus=Button/settings-close#-980702208 world=VisualElement/world-area#-1666716672 modal=True capture=True keyboardFrame=137 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=139 target=Button/settings-close#-980702208 related=Button/settings-preparation#-994807256 focus=Button/settings-close#-980702208 world=VisualElement/world-area#-1666716672 modal=True capture=True keyboardFrame=137 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=139 target=Button/settings-preparation#-994807256 related=Button/settings-close#-980702208 focus=Button/settings-close#-980702208 world=VisualElement/world-area#-1666716672 modal=True capture=True keyboardFrame=137 page=Kitchen
+G4_KEYBOARD_SCOPE cached-null PANEL replay (0.00, -1.00) deferred=False frame=141 focus=Button/settings-preparation attached=True ancestors=settings-preparation:Flex > :Flex > game-settings:Flex > windows-layer:Flex > game-root:Flex > Game UI 966d8a78e6974457b84a759db253d151-container:Flex > GamePanelSettings(Clone):Flex captured=True loader=False revision=3
+RHK_PANEL_FOCUS_IN frame=141 target=Button/reset-layout#1319423568 related=null focus=null world=VisualElement/world-area#-1666716672 modal=False capture=False keyboardFrame=137 page=Kitchen
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1044" name="CampaignPanelTests" fullname="RHK.Tests.G4.CampaignPanelTests" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-04 16:08:26Z" end-time="2026-12-04 16:08:33Z" duration="7.069587" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1048" name="CampaignPreviewsFollowTheThreeApprovedHtmlSources" fullname="RHK.Tests.G4.CampaignPanelTests.CampaignPreviewsFollowTheThreeApprovedHtmlSources" methodname="CampaignPreviewsFollowTheThreeApprovedHtmlSources" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="826095918" result="Passed" start-time="2026-12-04 16:08:26Z" end-time="2026-12-04 16:08:26Z" duration="0.048175" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=150 target=Button/home#1036214272 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Campaign
+]]></output>
+              </test-case>
+              <test-case id="1047" name="G4_UI_001_UpgradeSelectionIsNotPaymentAndOwnedOrUnaffordableChoicesCannotConfirm" fullname="RHK.Tests.G4.CampaignPanelTests.G4_UI_001_UpgradeSelectionIsNotPaymentAndOwnedOrUnaffordableChoicesCannotConfirm" methodname="G4_UI_001_UpgradeSelectionIsNotPaymentAndOwnedOrUnaffordableChoicesCannotConfirm" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="1977951164" result="Passed" start-time="2026-12-04 16:08:26Z" end-time="2026-12-04 16:08:26Z" duration="0.071363" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=155 target=Button/home#338034216 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_OUT frame=158 target=Button/home#338034216 related=Button/loading-cancel#1580268032 focus=Button/home#338034216 world=VisualElement/world-area#-1289931120 modal=False capture=True keyboardFrame=158 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=158 target=Button/loading-cancel#1580268032 related=Button/home#338034216 focus=Button/home#338034216 world=VisualElement/world-area#-1289931120 modal=False capture=True keyboardFrame=158 page=Upgrades
+RHK_PANEL_FOCUS_OUT frame=158 target=Button/loading-cancel#1580268032 related=Button/home#338034216 focus=Button/loading-cancel#1580268032 world=VisualElement/world-area#-1289931120 modal=False capture=True keyboardFrame=158 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=158 target=Button/home#338034216 related=Button/loading-cancel#1580268032 focus=Button/loading-cancel#1580268032 world=VisualElement/world-area#-1289931120 modal=False capture=True keyboardFrame=158 page=Upgrades
+]]></output>
+              </test-case>
+              <test-case id="1049" name="G4_UI_002_NoSaveRequiresASeparateConfirmAndValidatedBackupRemainsAnExplicitAction" fullname="RHK.Tests.G4.CampaignPanelTests.G4_UI_002_NoSaveRequiresASeparateConfirmAndValidatedBackupRemainsAnExplicitAction" methodname="G4_UI_002_NoSaveRequiresASeparateConfirmAndValidatedBackupRemainsAnExplicitAction" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="1796385427" result="Passed" start-time="2026-12-04 16:08:26Z" end-time="2026-12-04 16:08:26Z" duration="0.102477" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=163 target=Button/home#1396216400 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Recovery
+RHK_PANEL_FOCUS_OUT frame=164 target=Button/home#1396216400 related=null focus=Button/home#1396216400 world=VisualElement/world-area#1442522916 modal=False capture=True keyboardFrame=164 page=Recovery
+RHK_PANEL_FOCUS_IN frame=164 target=Button/volatile-cancel#816206848 related=null focus=null world=VisualElement/world-area#1442522916 modal=True capture=True keyboardFrame=164 page=Recovery
+RHK_PANEL_FOCUS_IN frame=165 target=Button/home#1396216400 related=null focus=null world=VisualElement/world-area#1442522916 modal=False capture=True keyboardFrame=165 page=Recovery
+RHK_PANEL_FOCUS_OUT frame=166 target=Button/home#1396216400 related=null focus=Button/home#1396216400 world=VisualElement/world-area#1442522916 modal=False capture=True keyboardFrame=166 page=Recovery
+RHK_PANEL_FOCUS_IN frame=166 target=Button/volatile-cancel#1445405776 related=null focus=null world=VisualElement/world-area#1442522916 modal=True capture=True keyboardFrame=166 page=Recovery
+RHK_PANEL_FOCUS_IN frame=167 target=Button/home#1396216400 related=null focus=null world=VisualElement/world-area#1442522916 modal=False capture=True keyboardFrame=167 page=Recovery
+RHK_PANEL_FOCUS_OUT frame=167 target=Button/home#1396216400 related=Button/loading-cancel#-1107291056 focus=Button/home#1396216400 world=VisualElement/world-area#1442522916 modal=False capture=True keyboardFrame=167 page=Recovery
+RHK_PANEL_FOCUS_IN frame=167 target=Button/loading-cancel#-1107291056 related=Button/home#1396216400 focus=Button/home#1396216400 world=VisualElement/world-area#1442522916 modal=False capture=True keyboardFrame=167 page=Recovery
+RHK_PANEL_FOCUS_OUT frame=167 target=Button/loading-cancel#-1107291056 related=null focus=Button/loading-cancel#-1107291056 world=VisualElement/world-area#1442522916 modal=False capture=True keyboardFrame=167 page=Recovery
+RHK_PANEL_FOCUS_IN frame=168 target=Button/home#-1593460144 related=null focus=null world=VisualElement/world-area#1442522916 modal=False capture=False keyboardFrame=167 page=Campaign
+RHK_PANEL_FOCUS_IN frame=169 target=Button/home#-1000190464 related=null focus=null world=VisualElement/world-area#1791315600 modal=False capture=False keyboardFrame=167 page=Recovery
+RHK_PANEL_FOCUS_OUT frame=170 target=Button/home#-1000190464 related=Button/loading-cancel#-1107291056 focus=Button/home#-1000190464 world=VisualElement/world-area#752239688 modal=False capture=True keyboardFrame=170 page=Recovery
+RHK_PANEL_FOCUS_IN frame=170 target=Button/loading-cancel#-1107291056 related=Button/home#-1000190464 focus=Button/home#-1000190464 world=VisualElement/world-area#752239688 modal=False capture=True keyboardFrame=170 page=Recovery
+RHK_PANEL_FOCUS_OUT frame=170 target=Button/loading-cancel#-1107291056 related=Button/home#-1000190464 focus=Button/loading-cancel#-1107291056 world=VisualElement/world-area#752239688 modal=False capture=True keyboardFrame=170 page=Recovery
+RHK_PANEL_FOCUS_IN frame=170 target=Button/home#-1000190464 related=Button/loading-cancel#-1107291056 focus=Button/loading-cancel#-1107291056 world=VisualElement/world-area#752239688 modal=False capture=True keyboardFrame=170 page=Recovery
+]]></output>
+              </test-case>
+              <test-case id="1050" name="G4_UI_003_NoSaveWarningRemainsVisibleAcrossEveryPageAndWhileASeparateSaveJobIsPending" fullname="RHK.Tests.G4.CampaignPanelTests.G4_UI_003_NoSaveWarningRemainsVisibleAcrossEveryPageAndWhileASeparateSaveJobIsPending" methodname="G4_UI_003_NoSaveWarningRemainsVisibleAcrossEveryPageAndWhileASeparateSaveJobIsPending" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="1425230807" result="Passed" start-time="2026-12-04 16:08:26Z" end-time="2026-12-04 16:08:26Z" duration="0.320977" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=175 target=Button/home#2138242088 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=177 target=Button/home#-1126238680 related=null focus=null world=VisualElement/world-area#1053129800 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=177 target=Button/home#-1126238680 related=null focus=Button/home#-1126238680 world=VisualElement/world-area#334431816 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=179 target=Button/home#-95686144 related=null focus=null world=VisualElement/world-area#334431816 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=181 target=Button/home#1345786408 related=null focus=null world=VisualElement/world-area#470890568 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=183 target=Button/home#2103421440 related=null focus=null world=VisualElement/world-area#978560364 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=185 target=Button/home#-410298880 related=null focus=null world=VisualElement/world-area#1691135780 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=185 target=Button/home#-410298880 related=VisualElement/world-area#466358124 focus=Button/home#-410298880 world=VisualElement/world-area#466358124 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=185 target=VisualElement/world-area#466358124 related=Button/home#-410298880 focus=Button/home#-410298880 world=VisualElement/world-area#466358124 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=187 target=Button/home#2064682064 related=null focus=null world=VisualElement/world-area#466358124 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=189 target=Button/home#262930432 related=null focus=null world=VisualElement/world-area#-840924820 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=191 target=Button/home#1025684992 related=null focus=null world=VisualElement/world-area#-1186788720 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=193 target=Button/home#-552167384 related=null focus=null world=VisualElement/world-area#207532836 modal=False capture=False keyboardFrame=-1 page=Recovery
+RHK_PANEL_FOCUS_IN frame=195 target=Button/home#-685235120 related=null focus=null world=VisualElement/world-area#-38804336 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=195 target=Button/home#-685235120 related=Button/loading-cancel#1984287272 focus=Button/home#-685235120 world=VisualElement/world-area#1794594596 modal=True capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=195 target=Button/loading-cancel#1984287272 related=Button/home#-685235120 focus=Button/home#-685235120 world=VisualElement/world-area#1794594596 modal=True capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=197 target=Button/loading-cancel#1984287272 related=Button/home#-685235120 focus=Button/loading-cancel#1984287272 world=VisualElement/world-area#1794594596 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=197 target=Button/home#-685235120 related=Button/loading-cancel#1984287272 focus=Button/loading-cancel#1984287272 world=VisualElement/world-area#1794594596 modal=False capture=True keyboardFrame=-1 page=Kitchen
+]]></output>
+              </test-case>
+              <test-case id="1051" name="G4_UI_004_TutorialDismissEscapeAndSkipHaveOneOwnedCommandAndNeverClearOtherPauseReasonsInThePresenter" fullname="RHK.Tests.G4.CampaignPanelTests.G4_UI_004_TutorialDismissEscapeAndSkipHaveOneOwnedCommandAndNeverClearOtherPauseReasonsInThePresenter" methodname="G4_UI_004_TutorialDismissEscapeAndSkipHaveOneOwnedCommandAndNeverClearOtherPauseReasonsInThePresenter" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="359492250" result="Passed" start-time="2026-12-04 16:08:26Z" end-time="2026-12-04 16:08:26Z" duration="0.090645" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=203 target=Button/home#255989840 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=203 target=Button/home#255989840 related=null focus=Button/home#255989840 world=VisualElement/world-area#-142672384 modal=False capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=203 target=Button/tutorial-close#-1260586496 related=null focus=null world=VisualElement/world-area#-142672384 modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=204 target=Button/home#255989840 related=null focus=null world=VisualElement/world-area#-142672384 modal=False capture=True keyboardFrame=204 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=204 target=Button/home#255989840 related=Button/loading-cancel#1827020368 focus=Button/home#255989840 world=VisualElement/world-area#-142672384 modal=False capture=True keyboardFrame=204 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=204 target=Button/loading-cancel#1827020368 related=Button/home#255989840 focus=Button/home#255989840 world=VisualElement/world-area#-142672384 modal=False capture=True keyboardFrame=204 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=204 target=Button/loading-cancel#1827020368 related=null focus=Button/loading-cancel#1827020368 world=VisualElement/world-area#-142672384 modal=False capture=True keyboardFrame=204 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=205 target=Button/tutorial-close#1225424896 related=null focus=null world=VisualElement/world-area#-142672384 modal=True capture=False keyboardFrame=204 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=206 target=Button/home#255989840 related=null focus=null world=VisualElement/world-area#-142672384 modal=False capture=False keyboardFrame=204 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=206 target=Button/home#255989840 related=Button/loading-cancel#1827020368 focus=Button/home#255989840 world=VisualElement/world-area#-142672384 modal=True capture=True keyboardFrame=204 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=206 target=Button/loading-cancel#1827020368 related=Button/home#255989840 focus=Button/home#255989840 world=VisualElement/world-area#-142672384 modal=True capture=True keyboardFrame=204 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=206 target=Button/loading-cancel#1827020368 related=Button/home#255989840 focus=Button/loading-cancel#1827020368 world=VisualElement/world-area#-142672384 modal=False capture=True keyboardFrame=204 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=206 target=Button/home#255989840 related=Button/loading-cancel#1827020368 focus=Button/loading-cancel#1827020368 world=VisualElement/world-area#-142672384 modal=False capture=True keyboardFrame=204 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=208 target=Button/home#255989840 related=null focus=Button/home#255989840 world=VisualElement/world-area#-142672384 modal=False capture=True keyboardFrame=204 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=208 target=Button/tutorial-close#-1181854208 related=null focus=null world=VisualElement/world-area#-142672384 modal=True capture=False keyboardFrame=204 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=209 target=Button/home#255989840 related=null focus=null world=VisualElement/world-area#-142672384 modal=False capture=True keyboardFrame=209 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=209 target=Button/home#255989840 related=Button/loading-cancel#1827020368 focus=Button/home#255989840 world=VisualElement/world-area#-142672384 modal=False capture=True keyboardFrame=209 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=209 target=Button/loading-cancel#1827020368 related=Button/home#255989840 focus=Button/home#255989840 world=VisualElement/world-area#-142672384 modal=False capture=True keyboardFrame=209 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=209 target=Button/loading-cancel#1827020368 related=null focus=Button/loading-cancel#1827020368 world=VisualElement/world-area#-142672384 modal=False capture=True keyboardFrame=209 page=Kitchen
+]]></output>
+              </test-case>
+              <test-case id="1052" name="G4_UI_005_RemovedRadioAndRecoveryControlsCannotSendAfterBeingReattachedToANewPage" fullname="RHK.Tests.G4.CampaignPanelTests.G4_UI_005_RemovedRadioAndRecoveryControlsCannotSendAfterBeingReattachedToANewPage" methodname="G4_UI_005_RemovedRadioAndRecoveryControlsCannotSendAfterBeingReattachedToANewPage" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="73938153" result="Passed" start-time="2026-12-04 16:08:26Z" end-time="2026-12-04 16:08:26Z" duration="0.056646" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=214 target=Button/home#849074768 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=214 target=Button/home#1900514384 related=null focus=null world=VisualElement/world-area#1513001616 modal=False capture=False keyboardFrame=-1 page=Recovery
+RHK_PANEL_FOCUS_IN frame=215 target=Button/home#1704666664 related=null focus=null world=VisualElement/world-area#85376804 modal=False capture=False keyboardFrame=-1 page=Campaign
+]]></output>
+              </test-case>
+              <test-case id="1053" name="G4_UI_006_SixCampaignCardsAndFinalResultUseTheReadModelWithoutInventingASeventhShift" fullname="RHK.Tests.G4.CampaignPanelTests.G4_UI_006_SixCampaignCardsAndFinalResultUseTheReadModelWithoutInventingASeventhShift" methodname="G4_UI_006_SixCampaignCardsAndFinalResultUseTheReadModelWithoutInventingASeventhShift" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="225999464" result="Passed" start-time="2026-12-04 16:08:26Z" end-time="2026-12-04 16:08:26Z" duration="0.078891" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=221 target=Button/home#952388648 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=222 target=Button/home#2079169536 related=null focus=null world=VisualElement/world-area#-1253210480 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=223 target=Button/home#-1659815896 related=null focus=null world=VisualElement/world-area#996847908 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=223 target=Button/home#-1659815896 related=null focus=Button/home#-1659815896 world=VisualElement/world-area#1566017608 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=224 target=Button/home#543131136 related=null focus=null world=VisualElement/world-area#1566017608 modal=False capture=False keyboardFrame=-1 page=Results
+]]></output>
+              </test-case>
+              <test-case id="1054" name="G4_UI_007_AResultThatFinishesSavingOnTheSamePageRebuildsItsReportAndBindingsOnce" fullname="RHK.Tests.G4.CampaignPanelTests.G4_UI_007_AResultThatFinishesSavingOnTheSamePageRebuildsItsReportAndBindingsOnce" methodname="G4_UI_007_AResultThatFinishesSavingOnTheSamePageRebuildsItsReportAndBindingsOnce" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="785505970" result="Passed" start-time="2026-12-04 16:08:26Z" end-time="2026-12-04 16:08:26Z" duration="0.043031" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=229 target=Button/home#1250745936 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=230 target=Button/home#579166208 related=null focus=null world=VisualElement/world-area#-564391644 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_OUT frame=231 target=Button/home#579166208 related=Button/loading-cancel#-183825840 focus=Button/home#579166208 world=VisualElement/world-area#319864976 modal=False capture=True keyboardFrame=231 page=Results
+RHK_PANEL_FOCUS_IN frame=231 target=Button/loading-cancel#-183825840 related=Button/home#579166208 focus=Button/home#579166208 world=VisualElement/world-area#319864976 modal=False capture=True keyboardFrame=231 page=Results
+RHK_PANEL_FOCUS_OUT frame=231 target=Button/loading-cancel#-183825840 related=Button/home#579166208 focus=Button/loading-cancel#-183825840 world=VisualElement/world-area#319864976 modal=False capture=True keyboardFrame=231 page=Results
+RHK_PANEL_FOCUS_IN frame=231 target=Button/home#579166208 related=Button/loading-cancel#-183825840 focus=Button/loading-cancel#-183825840 world=VisualElement/world-area#319864976 modal=False capture=True keyboardFrame=231 page=Results
+]]></output>
+              </test-case>
+              <test-case id="1055" name="G4_UI_008_DisposeDuringARealLoaderPreventsLatePortCompletionFromTouchingTheReplacement" fullname="RHK.Tests.G4.CampaignPanelTests.G4_UI_008_DisposeDuringARealLoaderPreventsLatePortCompletionFromTouchingTheReplacement" methodname="G4_UI_008_DisposeDuringARealLoaderPreventsLatePortCompletionFromTouchingTheReplacement" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="236580694" result="Passed" start-time="2026-12-04 16:08:26Z" end-time="2026-12-04 16:08:26Z" duration="0.011267" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=236 target=Button/home#1459655760 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_OUT frame=236 target=Button/home#1459655760 related=Button/loading-cancel#-546995120 focus=Button/home#1459655760 world=VisualElement/world-area#-754909332 modal=True capture=True keyboardFrame=236 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=236 target=Button/loading-cancel#-546995120 related=Button/home#1459655760 focus=Button/home#1459655760 world=VisualElement/world-area#-754909332 modal=True capture=True keyboardFrame=236 page=Upgrades
+]]></output>
+              </test-case>
+              <test-case id="1056" name="G4_UI_009_RealHeaderLabelsStayInsideTheHeaderAndNeverOverlapAtTargetResolutionsAndUiScales" fullname="RHK.Tests.G4.CampaignPanelTests.G4_UI_009_RealHeaderLabelsStayInsideTheHeaderAndNeverOverlapAtTargetResolutionsAndUiScales" methodname="G4_UI_009_RealHeaderLabelsStayInsideTheHeaderAndNeverOverlapAtTargetResolutionsAndUiScales" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="754353105" result="Passed" start-time="2026-12-04 16:08:26Z" end-time="2026-12-04 16:08:27Z" duration="0.365575" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=242 target=Button/home#240275024 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=242 target=Button/home#240275024 related=null focus=Button/home#240275024 world=VisualElement/world-area#459233132 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=244 target=Button/home#-1862485464 related=null focus=null world=VisualElement/world-area#459233132 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=246 target=Button/home#-375425496 related=null focus=null world=VisualElement/world-area#1919448648 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=246 target=Button/home#-375425496 related=VisualElement/world-area#1127540588 focus=Button/home#-375425496 world=VisualElement/world-area#1127540588 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=246 target=VisualElement/world-area#1127540588 related=Button/home#-375425496 focus=Button/home#-375425496 world=VisualElement/world-area#1127540588 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=248 target=Button/home#656776272 related=null focus=null world=VisualElement/world-area#1127540588 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=248 target=Button/home#656776272 related=null focus=Button/home#656776272 world=VisualElement/world-area#1360828048 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=250 target=Button/home#378699776 related=null focus=null world=VisualElement/world-area#1360828048 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=252 target=Button/home#-95686144 related=null focus=null world=VisualElement/world-area#1251668992 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=252 target=Button/home#-95686144 related=VisualElement/world-area#-142936064 focus=Button/home#-95686144 world=VisualElement/world-area#-142936064 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=252 target=VisualElement/world-area#-142936064 related=Button/home#-95686144 focus=Button/home#-95686144 world=VisualElement/world-area#-142936064 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=254 target=Button/home#626719272 related=null focus=null world=VisualElement/world-area#-142936064 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=254 target=Button/home#626719272 related=null focus=Button/home#626719272 world=VisualElement/world-area#-2059777756 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=256 target=Button/home#1758500944 related=null focus=null world=VisualElement/world-area#-2059777756 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=258 target=Button/home#1064384552 related=null focus=null world=VisualElement/world-area#-570388920 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=258 target=Button/home#1064384552 related=VisualElement/world-area#-2067852436 focus=Button/home#1064384552 world=VisualElement/world-area#-2067852436 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=258 target=VisualElement/world-area#-2067852436 related=Button/home#1064384552 focus=Button/home#1064384552 world=VisualElement/world-area#-2067852436 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=260 target=Button/home#-151605168 related=null focus=null world=VisualElement/world-area#-2067852436 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=260 target=Button/home#-151605168 related=null focus=Button/home#-151605168 world=VisualElement/world-area#-1921201520 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=262 target=Button/home#-1042123184 related=null focus=null world=VisualElement/world-area#-1921201520 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=264 target=Button/home#1930334248 related=null focus=null world=VisualElement/world-area#-1188200816 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=264 target=Button/home#1930334248 related=VisualElement/world-area#-1914907648 focus=Button/home#1930334248 world=VisualElement/world-area#-1914907648 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=264 target=VisualElement/world-area#-1914907648 related=Button/home#1930334248 focus=Button/home#1930334248 world=VisualElement/world-area#-1914907648 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=266 target=Button/home#-1929342384 related=null focus=null world=VisualElement/world-area#-1914907648 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=266 target=Button/home#-1929342384 related=null focus=Button/home#-1929342384 world=VisualElement/world-area#-1474259968 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=268 target=Button/home#-2125308848 related=null focus=null world=VisualElement/world-area#-1474259968 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=270 target=Button/home#-1862683136 related=null focus=null world=VisualElement/world-area#-2097098752 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=270 target=Button/home#-1862683136 related=VisualElement/world-area#-264808156 focus=Button/home#-1862683136 world=VisualElement/world-area#-264808156 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=270 target=VisualElement/world-area#-264808156 related=Button/home#-1862683136 focus=Button/home#-1862683136 world=VisualElement/world-area#-264808156 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=272 target=Button/home#-550702552 related=null focus=null world=VisualElement/world-area#-264808156 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=272 target=Button/home#-550702552 related=null focus=Button/home#-550702552 world=VisualElement/world-area#2086472996 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=274 target=Button/home#1784811048 related=null focus=null world=VisualElement/world-area#2086472996 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=276 target=Button/home#-1549218816 related=null focus=null world=VisualElement/world-area#-326097116 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=276 target=Button/home#-1549218816 related=VisualElement/world-area#-463367608 focus=Button/home#-1549218816 world=VisualElement/world-area#-463367608 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=276 target=VisualElement/world-area#-463367608 related=Button/home#-1549218816 focus=Button/home#-1549218816 world=VisualElement/world-area#-463367608 modal=False capture=True keyboardFrame=-1 page=Service
+]]></output>
+              </test-case>
+              <test-case id="1057" name="G4_UI_010_AllEightIllustratedScreensKeepControlsVisibleWithoutScrollingAtApprovedSizesAndScales" fullname="RHK.Tests.G4.CampaignPanelTests.G4_UI_010_AllEightIllustratedScreensKeepControlsVisibleWithoutScrollingAtApprovedSizesAndScales" methodname="G4_UI_010_AllEightIllustratedScreensKeepControlsVisibleWithoutScrollingAtApprovedSizesAndScales" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="1204327647" result="Passed" start-time="2026-12-04 16:08:27Z" end-time="2026-12-04 16:08:31Z" duration="4.444615" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=282 target=Button/home#-298738136 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=282 target=Button/home#-298738136 related=null focus=Button/home#-298738136 world=VisualElement/world-area#-1965878272 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=284 target=Button/home#-473698776 related=null focus=null world=VisualElement/world-area#-1965878272 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=286 target=Button/home#-1482744320 related=null focus=null world=VisualElement/world-area#1337724560 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=288 target=Button/home#733621840 related=null focus=null world=VisualElement/world-area#-461902776 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=290 target=Button/home#1243079168 related=null focus=null world=VisualElement/world-area#188044140 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=290 target=Button/home#1243079168 related=VisualElement/world-area#372089488 focus=Button/home#1243079168 world=VisualElement/world-area#372089488 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=290 target=VisualElement/world-area#372089488 related=Button/home#1243079168 focus=Button/home#1243079168 world=VisualElement/world-area#372089488 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=292 target=Button/home#1212731944 related=null focus=null world=VisualElement/world-area#372089488 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=294 target=Button/home#2063217232 related=null focus=null world=VisualElement/world-area#2118271780 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=296 target=Button/home#2110269480 related=null focus=null world=VisualElement/world-area#-533615544 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=298 target=Button/home#538817064 related=null focus=null world=VisualElement/world-area#1124367504 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=298 target=Button/home#538817064 related=null focus=Button/home#538817064 world=VisualElement/world-area#-1392176568 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=300 target=Button/home#154800168 related=null focus=null world=VisualElement/world-area#-1392176568 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=302 target=Button/home#985691728 related=null focus=null world=VisualElement/world-area#-340736952 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=304 target=Button/home#-2044531632 related=null focus=null world=VisualElement/world-area#-1967639700 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=306 target=Button/home#987657728 related=null focus=null world=VisualElement/world-area#-1998225116 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=306 target=Button/home#987657728 related=VisualElement/world-area#-1344926648 focus=Button/home#987657728 world=VisualElement/world-area#-1344926648 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=306 target=VisualElement/world-area#-1344926648 related=Button/home#987657728 focus=Button/home#987657728 world=VisualElement/world-area#-1344926648 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=308 target=Button/home#-56881112 related=null focus=null world=VisualElement/world-area#-1344926648 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=310 target=Button/home#-1370642944 related=null focus=null world=VisualElement/world-area#963656848 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=312 target=Button/home#792813136 related=null focus=null world=VisualElement/world-area#-376929792 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=314 target=Button/home#64997968 related=null focus=null world=VisualElement/world-area#1264811080 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=314 target=Button/home#64997968 related=null focus=Button/home#64997968 world=VisualElement/world-area#-333664256 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=316 target=Button/home#1099416144 related=null focus=null world=VisualElement/world-area#-333664256 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=318 target=Button/home#-1209787352 related=null focus=null world=VisualElement/world-area#700753920 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=320 target=Button/home#1984406016 related=null focus=null world=VisualElement/world-area#-383296220 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=322 target=Button/home#509682768 related=null focus=null world=VisualElement/world-area#-1646819184 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=322 target=Button/home#509682768 related=VisualElement/world-area#111020544 focus=Button/home#509682768 world=VisualElement/world-area#111020544 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=322 target=VisualElement/world-area#111020544 related=Button/home#509682768 focus=Button/home#509682768 world=VisualElement/world-area#111020544 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=324 target=Button/home#-328136112 related=null focus=null world=VisualElement/world-area#111020544 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=326 target=Button/home#1781947392 related=null focus=null world=VisualElement/world-area#735218248 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=328 target=Button/home#-1153670656 related=null focus=null world=VisualElement/world-area#-884190356 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=330 target=Button/home#-1885061592 related=null focus=null world=VisualElement/world-area#-89353072 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=330 target=Button/home#-1885061592 related=null focus=Button/home#-1885061592 world=VisualElement/world-area#-921141760 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=332 target=Button/home#362932224 related=null focus=null world=VisualElement/world-area#-921141760 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=334 target=Button/home#696822272 related=null focus=null world=VisualElement/world-area#373481324 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=336 target=Button/home#1550395432 related=null focus=null world=VisualElement/world-area#-1157582484 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=338 target=Button/home#-1106816432 related=null focus=null world=VisualElement/world-area#1651895148 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=338 target=Button/home#-1106816432 related=VisualElement/world-area#356724004 focus=Button/home#-1106816432 world=VisualElement/world-area#356724004 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=338 target=VisualElement/world-area#356724004 related=Button/home#-1106816432 focus=Button/home#-1106816432 world=VisualElement/world-area#356724004 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=340 target=Button/home#954051152 related=null focus=null world=VisualElement/world-area#356724004 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=342 target=Button/home#1888230400 related=null focus=null world=VisualElement/world-area#1356665196 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=344 target=Button/home#390720080 related=null focus=null world=VisualElement/world-area#-397737328 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=346 target=Button/home#2057715280 related=null focus=null world=VisualElement/world-area#1154312484 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=346 target=Button/home#2057715280 related=null focus=Button/home#2057715280 world=VisualElement/world-area#-959287152 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=348 target=Button/home#1814973520 related=null focus=null world=VisualElement/world-area#-959287152 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=350 target=Button/home#1765902888 related=null focus=null world=VisualElement/world-area#2087020176 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=352 target=Button/home#1531289600 related=null focus=null world=VisualElement/world-area#409918464 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=354 target=Button/home#-1386753456 related=null focus=null world=VisualElement/world-area#1317899628 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=354 target=Button/home#-1386753456 related=VisualElement/world-area#-150747504 focus=Button/home#-1386753456 world=VisualElement/world-area#-150747504 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=354 target=VisualElement/world-area#-150747504 related=Button/home#-1386753456 focus=Button/home#-1386753456 world=VisualElement/world-area#-150747504 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=356 target=Button/home#1193823784 related=null focus=null world=VisualElement/world-area#-150747504 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=358 target=Button/home#-643487152 related=null focus=null world=VisualElement/world-area#32888612 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=360 target=Button/home#781095976 related=null focus=null world=VisualElement/world-area#1000694344 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=362 target=Button/home#343325224 related=null focus=null world=VisualElement/world-area#-308212080 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=362 target=Button/home#343325224 related=null focus=Button/home#343325224 world=VisualElement/world-area#204939848 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=364 target=Button/home#-1224195544 related=null focus=null world=VisualElement/world-area#204939848 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=366 target=Button/home#49705040 related=null focus=null world=VisualElement/world-area#1917403720 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=368 target=Button/home#1980830248 related=null focus=null world=VisualElement/world-area#642941804 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=370 target=Button/home#1996663808 related=null focus=null world=VisualElement/world-area#-561924828 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=370 target=Button/home#1996663808 related=VisualElement/world-area#1436736584 focus=Button/home#1996663808 world=VisualElement/world-area#1436736584 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=370 target=VisualElement/world-area#1436736584 related=Button/home#1996663808 focus=Button/home#1996663808 world=VisualElement/world-area#1436736584 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=372 target=Button/home#1142919168 related=null focus=null world=VisualElement/world-area#1436736584 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=374 target=Button/home#-1669870552 related=null focus=null world=VisualElement/world-area#767901328 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=376 target=Button/home#-1528054784 related=null focus=null world=VisualElement/world-area#-102231040 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=378 target=Button/home#-1570725808 related=null focus=null world=VisualElement/world-area#-338955704 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=378 target=Button/home#-1570725808 related=null focus=Button/home#-1570725808 world=VisualElement/world-area#173721600 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=380 target=Button/home#1817955920 related=null focus=null world=VisualElement/world-area#173721600 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=382 target=Button/home#64997968 related=null focus=null world=VisualElement/world-area#-895214080 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=384 target=Button/home#606188072 related=null focus=null world=VisualElement/world-area#1972748580 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=386 target=Button/home#2035521576 related=null focus=null world=VisualElement/world-area#699698320 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=386 target=Button/home#2035521576 related=VisualElement/world-area#1711541248 focus=Button/home#2035521576 world=VisualElement/world-area#1711541248 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=386 target=VisualElement/world-area#1711541248 related=Button/home#2035521576 focus=Button/home#2035521576 world=VisualElement/world-area#1711541248 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=388 target=Button/home#1279140432 related=null focus=null world=VisualElement/world-area#1711541248 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=390 target=Button/home#-530884608 related=null focus=null world=VisualElement/world-area#2060829256 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=392 target=Button/home#-1300843440 related=null focus=null world=VisualElement/world-area#545143148 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=394 target=Button/home#810783824 related=null focus=null world=VisualElement/world-area#-1699505664 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=394 target=Button/home#810783824 related=null focus=Button/home#810783824 world=VisualElement/world-area#-1403781268 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=396 target=Button/home#1361857104 related=null focus=null world=VisualElement/world-area#-1403781268 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=398 target=Button/home#2094910544 related=null focus=null world=VisualElement/world-area#1580815212 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=400 target=Button/home#-139070424 related=null focus=null world=VisualElement/world-area#-1091761520 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=402 target=Button/home#1118456320 related=null focus=null world=VisualElement/world-area#-328637368 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=402 target=Button/home#1118456320 related=VisualElement/world-area#1805849964 focus=Button/home#1118456320 world=VisualElement/world-area#1805849964 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=402 target=VisualElement/world-area#1805849964 related=Button/home#1118456320 focus=Button/home#1118456320 world=VisualElement/world-area#1805849964 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=404 target=Button/home#1646795264 related=null focus=null world=VisualElement/world-area#1805849964 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=406 target=Button/home#961347624 related=null focus=null world=VisualElement/world-area#1292110336 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=408 target=Button/home#674562560 related=null focus=null world=VisualElement/world-area#-1630649564 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=410 target=Button/home#-1082023896 related=null focus=null world=VisualElement/world-area#1400194412 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=410 target=Button/home#-1082023896 related=null focus=Button/home#-1082023896 world=VisualElement/world-area#1269976356 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=412 target=Button/home#387065384 related=null focus=null world=VisualElement/world-area#1269976356 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=414 target=Button/home#1379379712 related=null focus=null world=VisualElement/world-area#1581395748 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=416 target=Button/home#-1664698288 related=null focus=null world=VisualElement/world-area#-67766712 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=418 target=Button/home#1709693992 related=null focus=null world=VisualElement/world-area#-2063360512 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=418 target=Button/home#1709693992 related=VisualElement/world-area#-1475388124 focus=Button/home#1709693992 world=VisualElement/world-area#-1475388124 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=418 target=VisualElement/world-area#-1475388124 related=Button/home#1709693992 focus=Button/home#1709693992 world=VisualElement/world-area#-1475388124 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=420 target=Button/home#-1741583320 related=null focus=null world=VisualElement/world-area#-1475388124 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=422 target=Button/home#438088744 related=null focus=null world=VisualElement/world-area#238942208 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=424 target=Button/home#1347778600 related=null focus=null world=VisualElement/world-area#-1130936320 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=426 target=Button/home#-1809931264 related=null focus=null world=VisualElement/world-area#1831968328 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=426 target=Button/home#-1809931264 related=null focus=Button/home#-1809931264 world=VisualElement/world-area#1627854188 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=428 target=Button/home#798104144 related=null focus=null world=VisualElement/world-area#1627854188 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=430 target=Button/home#-1155636656 related=null focus=null world=VisualElement/world-area#-1928821396 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=432 target=Button/home#1134012928 related=null focus=null world=VisualElement/world-area#1868953088 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=434 target=Button/home#-2054823424 related=null focus=null world=VisualElement/world-area#1076391936 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=434 target=Button/home#-2054823424 related=VisualElement/world-area#976102472 focus=Button/home#-2054823424 world=VisualElement/world-area#976102472 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=434 target=VisualElement/world-area#976102472 related=Button/home#-2054823424 focus=Button/home#-2054823424 world=VisualElement/world-area#976102472 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=436 target=Button/home#768798720 related=null focus=null world=VisualElement/world-area#976102472 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=438 target=Button/home#-1421943256 related=null focus=null world=VisualElement/world-area#-1953600660 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=440 target=Button/home#-1227322880 related=null focus=null world=VisualElement/world-area#-1273899888 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=442 target=Button/home#-7968688 related=null focus=null world=VisualElement/world-area#-1999795420 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=442 target=Button/home#-7968688 related=null focus=Button/home#-7968688 world=VisualElement/world-area#1373244048 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=444 target=Button/home#957719120 related=null focus=null world=VisualElement/world-area#1373244048 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=446 target=Button/home#-898908592 related=null focus=null world=VisualElement/world-area#-1956035440 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=448 target=Button/home#973552680 related=null focus=null world=VisualElement/world-area#-734239744 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=450 target=Button/home#-1799428528 related=null focus=null world=VisualElement/world-area#-879110292 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=450 target=Button/home#-1799428528 related=VisualElement/world-area#-839849840 focus=Button/home#-1799428528 world=VisualElement/world-area#-839849840 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=450 target=VisualElement/world-area#-839849840 related=Button/home#-1799428528 focus=Button/home#-1799428528 world=VisualElement/world-area#-839849840 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=452 target=Button/home#1087000144 related=null focus=null world=VisualElement/world-area#-839849840 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=454 target=Button/home#632339968 related=null focus=null world=VisualElement/world-area#706434340 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=456 target=Button/home#-2018129328 related=null focus=null world=VisualElement/world-area#698022984 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=458 target=Button/home#-1016142768 related=null focus=null world=VisualElement/world-area#652448400 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=458 target=Button/home#-1016142768 related=null focus=Button/home#-1016142768 world=VisualElement/world-area#-1224657336 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=460 target=Button/home#-1050660272 related=null focus=null world=VisualElement/world-area#-1224657336 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=462 target=Button/home#-1734682544 related=null focus=null world=VisualElement/world-area#184144968 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=464 target=Button/home#-595854808 related=null focus=null world=VisualElement/world-area#-1981098644 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=466 target=Button/home#314996736 related=null focus=null world=VisualElement/world-area#-1676645596 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=466 target=Button/home#314996736 related=VisualElement/world-area#869737544 focus=Button/home#314996736 world=VisualElement/world-area#869737544 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=466 target=VisualElement/world-area#869737544 related=Button/home#314996736 focus=Button/home#314996736 world=VisualElement/world-area#869737544 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=468 target=Button/home#-476826112 related=null focus=null world=VisualElement/world-area#869737544 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=470 target=Button/home#-464950744 related=null focus=null world=VisualElement/world-area#-1595795824 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=472 target=Button/home#2140497960 related=null focus=null world=VisualElement/world-area#772044800 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=474 target=Button/home#-1096102400 related=null focus=null world=VisualElement/world-area#182416456 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=474 target=Button/home#-1096102400 related=null focus=Button/home#-1096102400 world=VisualElement/world-area#1381160960 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=476 target=Button/home#231711744 related=null focus=null world=VisualElement/world-area#1381160960 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=478 target=Button/home#1846693376 related=null focus=null world=VisualElement/world-area#-571536896 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=480 target=Button/home#1916440144 related=null focus=null world=VisualElement/world-area#933408548 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=482 target=Button/home#-1848288216 related=null focus=null world=VisualElement/world-area#1291002000 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=482 target=Button/home#-1848288216 related=VisualElement/world-area#-1154092544 focus=Button/home#-1848288216 world=VisualElement/world-area#-1154092544 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=482 target=VisualElement/world-area#-1154092544 related=Button/home#-1848288216 focus=Button/home#-1848288216 world=VisualElement/world-area#-1154092544 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=484 target=Button/home#-1111659008 related=null focus=null world=VisualElement/world-area#-1154092544 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=486 target=Button/home#-265171376 related=null focus=null world=VisualElement/world-area#1399857736 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=488 target=Button/home#1145003560 related=null focus=null world=VisualElement/world-area#-618292372 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=490 target=Button/home#259301928 related=null focus=null world=VisualElement/world-area#-638011392 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=490 target=Button/home#259301928 related=null focus=Button/home#259301928 world=VisualElement/world-area#269969772 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=492 target=Button/home#-1645407704 related=null focus=null world=VisualElement/world-area#269969772 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=494 target=Button/home#-459659736 related=null focus=null world=VisualElement/world-area#-760147604 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=496 target=Button/home#-403121152 related=null focus=null world=VisualElement/world-area#-1347182960 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=498 target=Button/home#1908906536 related=null focus=null world=VisualElement/world-area#-666089912 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=498 target=Button/home#1908906536 related=VisualElement/world-area#-292833940 focus=Button/home#1908906536 world=VisualElement/world-area#-292833940 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=498 target=VisualElement/world-area#-292833940 related=Button/home#1908906536 focus=Button/home#1908906536 world=VisualElement/world-area#-292833940 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=500 target=Button/home#616664616 related=null focus=null world=VisualElement/world-area#-292833940 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=502 target=Button/home#-1874651056 related=null focus=null world=VisualElement/world-area#-300347904 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=504 target=Button/home#-2117748696 related=null focus=null world=VisualElement/world-area#605178660 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=506 target=Button/home#-651694552 related=null focus=null world=VisualElement/world-area#-711010964 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=506 target=Button/home#-651694552 related=null focus=Button/home#-651694552 world=VisualElement/world-area#1572647716 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=508 target=Button/home#-807799768 related=null focus=null world=VisualElement/world-area#1572647716 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=510 target=Button/home#572555304 related=null focus=null world=VisualElement/world-area#-1242701020 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=512 target=Button/home#-698825728 related=null focus=null world=VisualElement/world-area#-628009912 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=514 target=Button/home#1177964032 related=null focus=null world=VisualElement/world-area#-1262104064 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=514 target=Button/home#1177964032 related=VisualElement/world-area#802820900 focus=Button/home#1177964032 world=VisualElement/world-area#802820900 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=514 target=VisualElement/world-area#802820900 related=Button/home#1177964032 focus=Button/home#1177964032 world=VisualElement/world-area#802820900 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=516 target=Button/home#-1904220160 related=null focus=null world=VisualElement/world-area#802820900 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=518 target=Button/home#1853594152 related=null focus=null world=VisualElement/world-area#-1762397844 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=520 target=Button/home#889331712 related=null focus=null world=VisualElement/world-area#-1163474288 modal=False capture=False keyboardFrame=-1 page=Campaign
+]]></output>
+              </test-case>
+              <test-case id="1060" name="G4_UI_011_IllustrationsFollowSemanticReadModelAndBorrowedArtworkDoesNotOwnGameCommandsOrDisposal" fullname="RHK.Tests.G4.CampaignPanelTests.G4_UI_011_IllustrationsFollowSemanticReadModelAndBorrowedArtworkDoesNotOwnGameCommandsOrDisposal" methodname="G4_UI_011_IllustrationsFollowSemanticReadModelAndBorrowedArtworkDoesNotOwnGameCommandsOrDisposal" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="688313371" result="Passed" start-time="2026-12-04 16:08:31Z" end-time="2026-12-04 16:08:31Z" duration="0.161498" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=526 target=Button/home#1029300224 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=527 target=Button/home#1029300224 related=Button/loading-cancel#-2121508864 focus=Button/home#1029300224 world=VisualElement/world-area#2064444488 modal=False capture=True keyboardFrame=527 page=Menu
+RHK_PANEL_FOCUS_IN frame=527 target=Button/loading-cancel#-2121508864 related=Button/home#1029300224 focus=Button/home#1029300224 world=VisualElement/world-area#2064444488 modal=False capture=True keyboardFrame=527 page=Menu
+RHK_PANEL_FOCUS_OUT frame=527 target=Button/loading-cancel#-2121508864 related=Button/home#1029300224 focus=Button/loading-cancel#-2121508864 world=VisualElement/world-area#2064444488 modal=False capture=True keyboardFrame=527 page=Menu
+RHK_PANEL_FOCUS_IN frame=527 target=Button/home#1029300224 related=Button/loading-cancel#-2121508864 focus=Button/loading-cancel#-2121508864 world=VisualElement/world-area#2064444488 modal=False capture=True keyboardFrame=527 page=Menu
+RHK_PANEL_FOCUS_IN frame=529 target=Button/home#-350632960 related=null focus=null world=VisualElement/world-area#2064444488 modal=False capture=False keyboardFrame=527 page=Shopping
+RHK_PANEL_FOCUS_IN frame=531 target=Button/home#-1321611776 related=null focus=null world=VisualElement/world-area#657066496 modal=False capture=False keyboardFrame=527 page=Kitchen
+]]></output>
+              </test-case>
+              <test-case id="1059" name="G4_UI_012_AllCampaignScheduleBoundOrdersRemainVisibleAndTheLastPriorityButtonIsReachable" fullname="RHK.Tests.G4.CampaignPanelTests.G4_UI_012_AllCampaignScheduleBoundOrdersRemainVisibleAndTheLastPriorityButtonIsReachable" methodname="G4_UI_012_AllCampaignScheduleBoundOrdersRemainVisibleAndTheLastPriorityButtonIsReachable" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="1663756593" result="Passed" start-time="2026-12-04 16:08:31Z" end-time="2026-12-04 16:08:32Z" duration="0.728245" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=537 target=Button/home#1650120272 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=537 target=Button/home#1650120272 related=VisualElement/world-area#269243684 focus=Button/home#1650120272 world=VisualElement/world-area#269243684 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=537 target=VisualElement/world-area#269243684 related=Button/home#1650120272 focus=Button/home#1650120272 world=VisualElement/world-area#269243684 modal=False capture=True keyboardFrame=-1 page=Service
+]]></output>
+              </test-case>
+              <test-case id="1061" name="G4_UI_013_PrototypeCompositionUsesPixelScaleAndReferenceRegionProportions" fullname="RHK.Tests.G4.CampaignPanelTests.G4_UI_013_PrototypeCompositionUsesPixelScaleAndReferenceRegionProportions" methodname="G4_UI_013_PrototypeCompositionUsesPixelScaleAndReferenceRegionProportions" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="288623351" result="Passed" start-time="2026-12-04 16:08:32Z" end-time="2026-12-04 16:08:32Z" duration="0.254247" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=571 target=Button/home#-2016637952 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=571 target=Button/home#-2016637952 related=null focus=Button/home#-2016637952 world=VisualElement/world-area#2092027684 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=574 target=Button/home#1373640272 related=null focus=null world=VisualElement/world-area#2092027684 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=577 target=Button/home#1351169616 related=null focus=null world=VisualElement/world-area#-2143484636 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=580 target=Button/home#-1755780568 related=null focus=null world=VisualElement/world-area#-1332562944 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=583 target=Button/home#79208488 related=null focus=null world=VisualElement/world-area#1980896256 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=583 target=Button/home#79208488 related=null focus=Button/home#79208488 world=VisualElement/world-area#-69652992 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=586 target=Button/home#1738022480 related=null focus=null world=VisualElement/world-area#-69652992 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=589 target=Button/home#-32246784 related=null focus=null world=VisualElement/world-area#-1970918256 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=592 target=Button/home#13103144 related=null focus=null world=VisualElement/world-area#-958812528 modal=False capture=False keyboardFrame=-1 page=Results
+]]></output>
+              </test-case>
+              <test-case id="1058" name="G4_UI_013_ResizeWithoutPublishingAnotherSnapshotReflowsTheWholeOrderPanel" fullname="RHK.Tests.G4.CampaignPanelTests.G4_UI_013_ResizeWithoutPublishingAnotherSnapshotReflowsTheWholeOrderPanel" methodname="G4_UI_013_ResizeWithoutPublishingAnotherSnapshotReflowsTheWholeOrderPanel" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="915643200" result="Passed" start-time="2026-12-04 16:08:32Z" end-time="2026-12-04 16:08:32Z" duration="0.065007" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=601 target=Button/home#873933312 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=601 target=Button/home#873933312 related=VisualElement/world-area#-98173660 focus=Button/home#873933312 world=VisualElement/world-area#-98173660 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=601 target=VisualElement/world-area#-98173660 related=Button/home#873933312 focus=Button/home#873933312 world=VisualElement/world-area#-98173660 modal=False capture=True keyboardFrame=-1 page=Service
+]]></output>
+              </test-case>
+              <test-case id="1045" name="ShoppingAdvancesOnlyAfterSuccessfulPersistedPaymentAndNeverPaysTwice" fullname="RHK.Tests.G4.CampaignPanelTests.ShoppingAdvancesOnlyAfterSuccessfulPersistedPaymentAndNeverPaysTwice" methodname="ShoppingAdvancesOnlyAfterSuccessfulPersistedPaymentAndNeverPaysTwice" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="1365342061" result="Passed" start-time="2026-12-04 16:08:32Z" end-time="2026-12-04 16:08:33Z" duration="0.138695" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=610 target=Button/home#1743023616 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_OUT frame=611 target=Button/home#1743023616 related=Button/loading-cancel#1307403264 focus=Button/home#1743023616 world=VisualElement/world-area#-1544244224 modal=True capture=True keyboardFrame=611 page=Shopping
+RHK_PANEL_FOCUS_IN frame=611 target=Button/loading-cancel#1307403264 related=Button/home#1743023616 focus=Button/home#1743023616 world=VisualElement/world-area#-1544244224 modal=True capture=True keyboardFrame=611 page=Shopping
+RHK_PANEL_FOCUS_OUT frame=612 target=Button/loading-cancel#1307403264 related=Button/home#1743023616 focus=Button/loading-cancel#1307403264 world=VisualElement/world-area#-1544244224 modal=False capture=True keyboardFrame=611 page=Shopping
+RHK_PANEL_FOCUS_IN frame=612 target=Button/home#1743023616 related=Button/loading-cancel#1307403264 focus=Button/loading-cancel#1307403264 world=VisualElement/world-area#-1544244224 modal=False capture=True keyboardFrame=611 page=Shopping
+RHK_PANEL_FOCUS_OUT frame=618 target=Button/home#1743023616 related=Button/loading-cancel#1307403264 focus=Button/home#1743023616 world=VisualElement/world-area#-1544244224 modal=True capture=True keyboardFrame=618 page=Shopping
+RHK_PANEL_FOCUS_IN frame=618 target=Button/loading-cancel#1307403264 related=Button/home#1743023616 focus=Button/home#1743023616 world=VisualElement/world-area#-1544244224 modal=True capture=True keyboardFrame=618 page=Shopping
+RHK_PANEL_FOCUS_OUT frame=619 target=Button/loading-cancel#1307403264 related=Button/home#1743023616 focus=Button/loading-cancel#1307403264 world=VisualElement/world-area#-1544244224 modal=False capture=True keyboardFrame=618 page=Shopping
+RHK_PANEL_FOCUS_IN frame=619 target=Button/home#1743023616 related=Button/loading-cancel#1307403264 focus=Button/loading-cancel#1307403264 world=VisualElement/world-area#-1544244224 modal=False capture=True keyboardFrame=618 page=Shopping
+RHK_PANEL_FOCUS_OUT frame=624 target=Button/home#1743023616 related=Button/loading-cancel#1307403264 focus=Button/home#1743023616 world=VisualElement/world-area#-1544244224 modal=True capture=True keyboardFrame=624 page=Shopping
+RHK_PANEL_FOCUS_IN frame=624 target=Button/loading-cancel#1307403264 related=Button/home#1743023616 focus=Button/home#1743023616 world=VisualElement/world-area#-1544244224 modal=True capture=True keyboardFrame=624 page=Shopping
+RHK_PANEL_FOCUS_OUT frame=625 target=Button/loading-cancel#1307403264 related=null focus=Button/loading-cancel#1307403264 world=VisualElement/world-area#-1544244224 modal=True capture=True keyboardFrame=624 page=Shopping
+RHK_PANEL_FOCUS_IN frame=625 target=Button/home#1743023616 related=null focus=null world=VisualElement/world-area#-1544244224 modal=False capture=False keyboardFrame=624 page=Shopping
+]]></output>
+              </test-case>
+              <test-case id="1046" name="UpgradeChoiceUsesSourceRadioAndWholeCardClickWithoutRetiredCallbacks" fullname="RHK.Tests.G4.CampaignPanelTests.UpgradeChoiceUsesSourceRadioAndWholeCardClickWithoutRetiredCallbacks" methodname="UpgradeChoiceUsesSourceRadioAndWholeCardClickWithoutRetiredCallbacks" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="1349824909" result="Passed" start-time="2026-12-04 16:08:33Z" end-time="2026-12-04 16:08:33Z" duration="0.083707" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=633 target=Button/home#2061238312 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_OUT frame=635 target=Button/home#2061238312 related=VisualElement/#1033483336 focus=Button/home#2061238312 world=VisualElement/world-area#-1331995504 modal=False capture=True keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=635 target=VisualElement/#1033483336 related=Button/home#2061238312 focus=Button/home#2061238312 world=VisualElement/world-area#-1331995504 modal=False capture=True keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=635 target=Button/home#1293601360 related=null focus=null world=VisualElement/world-area#-1331995504 modal=False capture=False keyboardFrame=-1 page=Menu
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1062" name="CampaignScopeTests" fullname="RHK.Tests.G4.CampaignScopeTests" classname="RHK.Tests.G4.CampaignScopeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-04 16:08:33Z" end-time="2026-12-04 16:08:33Z" duration="0.307373" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1063" name="G4_SCOPE_001_RealControllerTransitionHostRetainsOldScopeOnAuthoringFailureAndCommitsOnlyASuccessfulRetry" fullname="RHK.Tests.G4.CampaignScopeTests.G4_SCOPE_001_RealControllerTransitionHostRetainsOldScopeOnAuthoringFailureAndCommitsOnlyASuccessfulRetry" methodname="G4_SCOPE_001_RealControllerTransitionHostRetainsOldScopeOnAuthoringFailureAndCommitsOnlyASuccessfulRetry" classname="RHK.Tests.G4.CampaignScopeTests" runstate="Runnable" seed="1804201007" result="Passed" start-time="2026-12-04 16:08:33Z" end-time="2026-12-04 16:08:33Z" duration="0.231880" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=643 target=Button/home#980150312 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=643 target=Button/home#980150312 related=Button/loading-cancel#1970353704 focus=Button/home#980150312 world=VisualElement/world-area#65288192 modal=True capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=643 target=Button/loading-cancel#1970353704 related=Button/home#980150312 focus=Button/home#980150312 world=VisualElement/world-area#65288192 modal=True capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=643 target=Button/loading-cancel#1970353704 related=Button/home#980150312 focus=Button/loading-cancel#1970353704 world=VisualElement/world-area#65288192 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=643 target=Button/home#980150312 related=Button/loading-cancel#1970353704 focus=Button/loading-cancel#1970353704 world=VisualElement/world-area#65288192 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=643 target=Button/home#980150312 related=null focus=Button/home#980150312 world=VisualElement/world-area#65288192 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=645 target=Button/loading-cancel#1970353704 related=null focus=null world=VisualElement/world-area#65288192 modal=True capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=645 target=Button/home#-1841440176 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=645 target=Button/loading-cancel#1970353704 related=null focus=Button/loading-cancel#1970353704 world=VisualElement/world-area#65288192 modal=True capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=645 target=Button/home#-1841440176 related=Button/loading-cancel#478358608 focus=Button/home#-1841440176 world=VisualElement/world-area#-305144468 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=645 target=Button/loading-cancel#478358608 related=Button/home#-1841440176 focus=Button/home#-1841440176 world=VisualElement/world-area#-305144468 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=645 target=Button/loading-cancel#478358608 related=Button/home#-1841440176 focus=Button/loading-cancel#478358608 world=VisualElement/world-area#-305144468 modal=False capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=645 target=Button/home#-1841440176 related=Button/loading-cancel#478358608 focus=Button/loading-cancel#478358608 world=VisualElement/world-area#-305144468 modal=False capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=646 target=Button/home#-1841440176 related=Button/loading-cancel#478358608 focus=Button/home#-1841440176 world=VisualElement/world-area#-305144468 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=646 target=Button/loading-cancel#478358608 related=Button/home#-1841440176 focus=Button/home#-1841440176 world=VisualElement/world-area#-305144468 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=646 target=Button/loading-cancel#478358608 related=Button/home#-1841440176 focus=Button/loading-cancel#478358608 world=VisualElement/world-area#-305144468 modal=False capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=646 target=Button/home#-1841440176 related=Button/loading-cancel#478358608 focus=Button/loading-cancel#478358608 world=VisualElement/world-area#-305144468 modal=False capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=649 target=Button/home#-967111600 related=null focus=null world=VisualElement/world-area#-305144468 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_OUT frame=649 target=Button/home#-967111600 related=Button/loading-cancel#478358608 focus=Button/home#-967111600 world=VisualElement/world-area#1830576492 modal=True capture=True keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=649 target=Button/loading-cancel#478358608 related=Button/home#-967111600 focus=Button/home#-967111600 world=VisualElement/world-area#1830576492 modal=True capture=True keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=649 target=Button/home#597558784 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=649 target=Button/loading-cancel#478358608 related=null focus=Button/loading-cancel#478358608 world=VisualElement/world-area#1830576492 modal=True capture=True keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_OUT frame=649 target=Button/home#597558784 related=Button/loading-cancel#-410140672 focus=Button/home#597558784 world=VisualElement/world-area#1332340736 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=649 target=Button/loading-cancel#-410140672 related=Button/home#597558784 focus=Button/home#597558784 world=VisualElement/world-area#1332340736 modal=True capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_OUT frame=649 target=Button/loading-cancel#-410140672 related=Button/home#597558784 focus=Button/loading-cancel#-410140672 world=VisualElement/world-area#1332340736 modal=False capture=True keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=649 target=Button/home#597558784 related=Button/loading-cancel#-410140672 focus=Button/loading-cancel#-410140672 world=VisualElement/world-area#1332340736 modal=False capture=True keyboardFrame=-1 page=Menu
+]]></output>
+              </test-case>
+              <test-case id="1064" name="G4_SCOPE_002_DestroyingCampaignCancelsItsInitialLoaderAndLateReadCannotAdoptIntoTheReplacement" fullname="RHK.Tests.G4.CampaignScopeTests.G4_SCOPE_002_DestroyingCampaignCancelsItsInitialLoaderAndLateReadCannotAdoptIntoTheReplacement" methodname="G4_SCOPE_002_DestroyingCampaignCancelsItsInitialLoaderAndLateReadCannotAdoptIntoTheReplacement" classname="RHK.Tests.G4.CampaignScopeTests" runstate="Runnable" seed="220800596" result="Passed" start-time="2026-12-04 16:08:33Z" end-time="2026-12-04 16:08:33Z" duration="0.072756" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=658 target=Button/home#1141335592 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=658 target=Button/home#1141335592 related=Button/loading-cancel#1713414696 focus=Button/home#1141335592 world=VisualElement/world-area#1988852368 modal=True capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=658 target=Button/loading-cancel#1713414696 related=Button/home#1141335592 focus=Button/home#1141335592 world=VisualElement/world-area#1988852368 modal=True capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=662 target=Button/home#-763637720 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=662 target=Button/home#-763637720 related=Button/loading-cancel#-1788833240 focus=Button/home#-763637720 world=VisualElement/world-area#1607059308 modal=True capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=662 target=Button/loading-cancel#-1788833240 related=Button/home#-763637720 focus=Button/home#-763637720 world=VisualElement/world-area#1607059308 modal=True capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=662 target=Button/loading-cancel#-1788833240 related=Button/home#-763637720 focus=Button/loading-cancel#-1788833240 world=VisualElement/world-area#1607059308 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=662 target=Button/home#-763637720 related=Button/loading-cancel#-1788833240 focus=Button/loading-cancel#-1788833240 world=VisualElement/world-area#1607059308 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=662 target=Button/home#-763637720 related=null focus=Button/home#-763637720 world=VisualElement/world-area#1607059308 modal=False capture=True keyboardFrame=-1 page=MainMenu
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1065" name="IsolatedSceneTests" fullname="RHK.Tests.G4.IsolatedSceneTests" classname="RHK.Tests.G4.IsolatedSceneTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-04 16:08:33Z" end-time="2026-12-04 16:08:34Z" duration="0.622320" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1066" name="G4_ZONES_001_ActualTwoRoomSceneRendersIndependentHatchesAndTwoLocalPhysicalRecipeChains" fullname="RHK.Tests.G4.IsolatedSceneTests.G4_ZONES_001_ActualTwoRoomSceneRendersIndependentHatchesAndTwoLocalPhysicalRecipeChains" methodname="G4_ZONES_001_ActualTwoRoomSceneRendersIndependentHatchesAndTwoLocalPhysicalRecipeChains" classname="RHK.Tests.G4.IsolatedSceneTests" runstate="Runnable" seed="562861032" result="Passed" start-time="2026-12-04 16:08:33Z" end-time="2026-12-04 16:08:34Z" duration="0.621657" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1067" name="PersistentInputTests" fullname="RHK.Tests.G4.PersistentInputTests" classname="RHK.Tests.G4.PersistentInputTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-04 16:08:34Z" end-time="2026-12-04 16:08:34Z" duration="0.025286" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1069" name="G4_INPUT_001_PersistentDragUsesTheAsyncPortAndBlocksNewGesturesUntilDurableAcknowledgement" fullname="RHK.Tests.G4.PersistentInputTests.G4_INPUT_001_PersistentDragUsesTheAsyncPortAndBlocksNewGesturesUntilDurableAcknowledgement" methodname="G4_INPUT_001_PersistentDragUsesTheAsyncPortAndBlocksNewGesturesUntilDurableAcknowledgement" classname="RHK.Tests.G4.PersistentInputTests" runstate="Runnable" seed="572303259" result="Passed" start-time="2026-12-04 16:08:34Z" end-time="2026-12-04 16:08:34Z" duration="0.010472" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_INPUT_KEY frame=674 key=R capture=False modal=False pending=True dragging=False page=Kitchen station=prep anchor=3,3 rotation=0
+RHK_INPUT_KEY frame=675 key=R capture=False modal=False pending=False dragging=False page=Kitchen station=prep anchor=3,3 rotation=0
+]]></output>
+              </test-case>
+              <test-case id="1070" name="G4_INPUT_002_DisposeCancelsPendingCommandAndIgnoresLateAcknowledgementAudio" fullname="RHK.Tests.G4.PersistentInputTests.G4_INPUT_002_DisposeCancelsPendingCommandAndIgnoresLateAcknowledgementAudio" methodname="G4_INPUT_002_DisposeCancelsPendingCommandAndIgnoresLateAcknowledgementAudio" classname="RHK.Tests.G4.PersistentInputTests" runstate="Runnable" seed="1026012818" result="Passed" start-time="2026-12-04 16:08:34Z" end-time="2026-12-04 16:08:34Z" duration="0.005348" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1068" name="G4_INPUT_003_ActualProjectUiNavigationReadsFourDirectionsAndReturnsToZeroAfterRelease" fullname="RHK.Tests.G4.PersistentInputTests.G4_INPUT_003_ActualProjectUiNavigationReadsFourDirectionsAndReturnsToZeroAfterRelease" methodname="G4_INPUT_003_ActualProjectUiNavigationReadsFourDirectionsAndReturnsToZeroAfterRelease" classname="RHK.Tests.G4.PersistentInputTests" runstate="Runnable" seed="1573751614" result="Passed" start-time="2026-12-04 16:08:34Z" end-time="2026-12-04 16:08:34Z" duration="0.008226" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1071" name="ReferenceArtworkTests" fullname="RHK.Tests.G4.ReferenceArtworkTests" classname="RHK.Tests.G4.ReferenceArtworkTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-04 16:08:34Z" end-time="2026-12-04 16:08:34Z" duration="0.333495" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1072" name="G4_ART_002_SemanticArtPreservesSourceContoursAndDisposesOnlyOwnedSprites" fullname="RHK.Tests.G4.ReferenceArtworkTests.G4_ART_002_SemanticArtPreservesSourceContoursAndDisposesOnlyOwnedSprites" methodname="G4_ART_002_SemanticArtPreservesSourceContoursAndDisposesOnlyOwnedSprites" classname="RHK.Tests.G4.ReferenceArtworkTests" runstate="Runnable" seed="296235539" result="Passed" start-time="2026-12-04 16:08:34Z" end-time="2026-12-04 16:08:34Z" duration="0.332799" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: E:/Work/rush-hour-kitchen/outputs/UI-MIGRATION-AUDIT/ui-final-paper.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

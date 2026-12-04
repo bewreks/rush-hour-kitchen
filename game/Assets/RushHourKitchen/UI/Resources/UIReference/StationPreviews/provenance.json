@@ -1,0 +1,223 @@
+[
+  {
+    "key": "station.fridge.0",
+    "source": "outputs\\ui-prototype\\assets\\fridge-layer.png",
+    "rect": [
+      619,
+      161,
+      861,
+      547
+    ],
+    "sourceSha256": "dfaf447cbfd6b897145a976c424625a0a5411c293d4df777c29ff602b3c5d0fd",
+    "output": "fridge-0.png",
+    "sha256": "644606af3beec889267fc7fb72f0b167a0e45954eef9fce8df4dd64e9bf96323"
+  },
+  {
+    "key": "station.fridge.1",
+    "source": "outputs\\ui-prototype\\assets\\fridge-r90-layer.png",
+    "rect": [
+      619,
+      161,
+      861,
+      547
+    ],
+    "sourceSha256": "99d9e167c4cc9e64ee9561f9d9045594efd353cc164dc22e958056b11e51ab44",
+    "output": "fridge-1.png",
+    "sha256": "6b9b5843b1b84f2504046f4db0612f9b2acf556d7d35fbf0071e2dc31c95db23"
+  },
+  {
+    "key": "station.fridge.2",
+    "source": "outputs\\ui-prototype\\assets\\fridge-r180-layer.png",
+    "rect": [
+      619,
+      161,
+      861,
+      547
+    ],
+    "sourceSha256": "7af7335890e6c5e0df0a2e542f813abd805775e7422786eb8429e1f04d528c13",
+    "output": "fridge-2.png",
+    "sha256": "53a5f95a7c655b21b279362b9728f1b08ff080270453b69c815cb58808345ea0"
+  },
+  {
+    "key": "station.fridge.3",
+    "source": "outputs\\ui-prototype\\assets\\fridge-r270-layer.png",
+    "rect": [
+      619,
+      161,
+      861,
+      547
+    ],
+    "sourceSha256": "10221f6dfdfe3bdcaaa4b5b92b6a71b6e7f969f415d421ba6345a0b8b4f2343d",
+    "output": "fridge-3.png",
+    "sha256": "ad78c3af9348723d59b5ddfd5e9ff9b59b9d8f6ebc38569d5808cdbc67d4cba7"
+  },
+  {
+    "key": "station.prep.0",
+    "source": "outputs\\ui-prototype\\assets\\prep-counter-layer.png",
+    "rect": [
+      378,
+      414,
+      620,
+      668
+    ],
+    "sourceSha256": "ccf67240dd0f34a3b70d63b8a36556fd37c39ec3ee4d1d1660989dcad16d12ba",
+    "output": "prep-0.png",
+    "sha256": "a35f0c058565c4ef0f575e4643ad73067359f94adca92106e4a49652c058f504"
+  },
+  {
+    "key": "station.prep.1",
+    "source": "outputs\\ui-prototype\\assets\\prep-counter-r90-layer.png",
+    "rect": [
+      378,
+      414,
+      620,
+      668
+    ],
+    "sourceSha256": "67a1f6702ff18eae7d059d9fb39af0c1096e3c8f542e7df509dda4cf474251e0",
+    "output": "prep-1.png",
+    "sha256": "26987bb1935c3edf2b2f51c1ce4c00e4a703c307e54c2b3e399c278338fb3e47"
+  },
+  {
+    "key": "station.prep.2",
+    "source": "outputs\\ui-prototype\\assets\\prep-counter-r180-layer.png",
+    "rect": [
+      378,
+      414,
+      620,
+      668
+    ],
+    "sourceSha256": "a18a9d5c716cc2c48c2efacc71b3ba7ce0ddef66af301305947a71723eb7d345",
+    "output": "prep-2.png",
+    "sha256": "a301722d76b4196398684ee4fbd51900534ea85b53a3ae3d14fcf050e6026f2b"
+  },
+  {
+    "key": "station.prep.3",
+    "source": "outputs\\ui-prototype\\assets\\prep-counter-r270-layer.png",
+    "rect": [
+      378,
+      414,
+      620,
+      668
+    ],
+    "sourceSha256": "4de5a2853aa64d936df2553107df99ebdf0d45eb62f807e3c8e0e96c07206b23",
+    "output": "prep-3.png",
+    "sha256": "8ad56a5821a1f0e9b23726443b5b1936c6709ad9319291373f76c65c6bfc91c2"
+  },
+  {
+    "key": "station.stove.0",
+    "source": "outputs\\ui-prototype\\assets\\single-stove-layer.png",
+    "rect": [
+      860,
+      392,
+      1101,
+      668
+    ],
+    "sourceSha256": "b43656d9bb64860d205a8f86f48ab65f1184e98497359dcef0406f80c427d0e3",
+    "output": "stove-0.png",
+    "sha256": "ec5d1d9ee2a8ca20a838e9b615c5acad022cd05b0c1b8358b21cf5350346471e"
+  },
+  {
+    "key": "station.stove.1",
+    "source": "outputs\\ui-prototype\\assets\\single-stove-r90-layer.png",
+    "rect": [
+      860,
+      392,
+      1101,
+      668
+    ],
+    "sourceSha256": "72c2bb7bb52ae2b16995199b6c3dcb12a89ce565ba4054be1d18559e8b5e86a1",
+    "output": "stove-1.png",
+    "sha256": "164f001bce5be717d34d82ac0f993a764afd44ed1285fd56129bee279b450239"
+  },
+  {
+    "key": "station.stove.2",
+    "source": "outputs\\ui-prototype\\assets\\single-stove-r180-layer.png",
+    "rect": [
+      860,
+      392,
+      1101,
+      668
+    ],
+    "sourceSha256": "3b7436b5d0d1bf538c491df063a78f4e1acf3c4efc697041eb51e0e852f8df8c",
+    "output": "stove-2.png",
+    "sha256": "891d9fcdd91dae3e9b817c526cd8cb3a50c3f6a9bee8dc0344d7b0fe249cb832"
+  },
+  {
+    "key": "station.stove.3",
+    "source": "outputs\\ui-prototype\\assets\\single-stove-r270-layer.png",
+    "rect": [
+      860,
+      392,
+      1101,
+      668
+    ],
+    "sourceSha256": "f82cf01e93ee254e0837ca4731e65db559ac440cbebe850f46099d074b5529c0",
+    "output": "stove-3.png",
+    "sha256": "2da6f34ce7b0661dd17a7fef3caed9191ede7ca742c290f50ee4b08a44106417"
+  },
+  {
+    "key": "station.assembly.0",
+    "source": "outputs\\ui-prototype\\assets\\assembly-counter-layer.png",
+    "rect": [
+      559,
+      564,
+      861,
+      848
+    ],
+    "sourceSha256": "6c25fe8c3d3eacc15a774afe5efeb38e2a893226937a0ed4aa3d530a7cd4525f",
+    "output": "assembly-0.png",
+    "sha256": "c285e353c8cae43c5b9f4209ce0ece89dcad94d01f08773f2092469ecad7d201"
+  },
+  {
+    "key": "station.assembly.1",
+    "source": "outputs\\ui-prototype\\assets\\assembly-counter-r90-layer.png",
+    "rect": [
+      559,
+      564,
+      861,
+      848
+    ],
+    "sourceSha256": "024d62191aedee72aadf44735d14a23c85e705a35e63c18c74e78a9c7783c000",
+    "output": "assembly-1.png",
+    "sha256": "0079d80a34352646b8d9f36ee71dfc37efdaa510ecae66ac9d31c595f1625d06"
+  },
+  {
+    "key": "station.assembly.2",
+    "source": "outputs\\ui-prototype\\assets\\assembly-counter-r180-layer.png",
+    "rect": [
+      559,
+      564,
+      861,
+      848
+    ],
+    "sourceSha256": "ccdf54b922614b7f8fc9c3400927ed9644e82ccc4aa013220a467ce02d5adee7",
+    "output": "assembly-2.png",
+    "sha256": "04cb6a404f7fe1fcf5fe73028fb53b5127fb0266b74f12de99998183cd83f77f"
+  },
+  {
+    "key": "station.assembly.3",
+    "source": "outputs\\ui-prototype\\assets\\assembly-counter-r270-layer.png",
+    "rect": [
+      559,
+      564,
+      861,
+      848
+    ],
+    "sourceSha256": "ff0c8f65d28d3c1b95cdb4c6f2ff53b1db5b2774cc9edbcb914668eefa95d92d",
+    "output": "assembly-3.png",
+    "sha256": "a75415455950b1199dca6e5a6d5f5463b88e845a017e940619629e3eef4d44a3"
+  },
+  {
+    "key": "station.hatch.0",
+    "source": "outputs\\ui-prototype\\assets\\serving-hatch-layer.png",
+    "rect": [
+      1100,
+      374,
+      1360,
+      728
+    ],
+    "sourceSha256": "603d01f71eb5c6215ddfe88c709f30fbb417540990f5a945b933f92c50057c05",
+    "output": "hatch-0.png",
+    "sha256": "bf329673db066f625c1cc4362a2c3bb37f4071c85be6524aace3be75c2caa93e"
+  }
+]

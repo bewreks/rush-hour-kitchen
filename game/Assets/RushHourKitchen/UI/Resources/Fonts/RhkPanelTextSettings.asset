@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RhkPanelTextSettings
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.PanelTextSettings
   m_Version: 
-  m_DefaultFontAsset: {fileID: 11400000, guid: 81df5ed4bbd28744c8e80c02b80cd046, type: 2}
+  m_DefaultFontAsset: {fileID: 11400000, guid: e77ef012a3620444aab0db8abe810d5c, type: 2}
   m_DefaultFontAssetPath: Fonts/
   m_FallbackFontAssets:
   - {fileID: 11400000, guid: 861a56c13d979784d9a8505950c15d1f, type: 2}

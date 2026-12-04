@@ -1,0 +1,203 @@
+{
+  "scope": "review evidence, no automatic visual pass",
+  "pairs": [
+    {
+      "screen": "home",
+      "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\home.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1920x1080-home.png",
+      "sourceSize": [
+        1920,
+        1080
+      ],
+      "runtimeSize": [
+        1920,
+        1080
+      ],
+      "sameNativeViewport": true,
+      "sourceSha256": "a45bf1d895e5cfc88b3653a8e8916dc04a415f284aef4bebed7e1f4c4bd4e73a",
+      "runtimeSha256": "0f9b265a0db0adea9d9948b53e5e81ef22151ea88cc3c27cdca3d77048f63b09",
+      "pair": "outputs\\UI-MIGRATION-AUDIT\\source-pairs\\home.png",
+      "visualAcceptance": "pending"
+    },
+    {
+      "screen": "menu",
+      "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\menu.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1920x1080-menu.png",
+      "sourceSize": [
+        1920,
+        1080
+      ],
+      "runtimeSize": [
+        1920,
+        1080
+      ],
+      "sameNativeViewport": true,
+      "sourceSha256": "14c591ac4ff61c7f72797a15201c7a528aa212991d35b779c63c355e2c1338a9",
+      "runtimeSha256": "bfc5ecb8f55038e42331bc5fd3d9c3e53b5fdb72b89b69cd9435b8a31080124c",
+      "pair": "outputs\\UI-MIGRATION-AUDIT\\source-pairs\\menu.png",
+      "visualAcceptance": "pending"
+    },
+    {
+      "screen": "shopping",
+      "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\shopping.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1280x720-shopping.png",
+      "sourceSize": [
+        1280,
+        676
+      ],
+      "runtimeSize": [
+        1280,
+        720
+      ],
+      "sameNativeViewport": false,
+      "sourceSha256": "529ebb6798b61744e94b83947cc2e47a29d2f4e1f95043b6a399b3077609c5ba",
+      "runtimeSha256": "f1455a229df8a07b0754fe47be15695394eddc68f1902fff4cfe1f5e37c37aee",
+      "pair": "outputs\\UI-MIGRATION-AUDIT\\source-pairs\\shopping.png",
+      "visualAcceptance": "pending"
+    },
+    {
+      "screen": "layout",
+      "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\layout.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1280x720-layout.png",
+      "sourceSize": [
+        1292,
+        676
+      ],
+      "runtimeSize": [
+        1280,
+        720
+      ],
+      "sameNativeViewport": false,
+      "sourceSha256": "f8d6a2ab160fd528785b8f7ac1d9ba588907f02bdb74da2f58a7cf1d29a3d416",
+      "runtimeSha256": "130fd9f91050ede2c7fb485ae7bff581a050ca441101a8cc6147662d0c5528ec",
+      "pair": "outputs\\UI-MIGRATION-AUDIT\\source-pairs\\layout.png",
+      "visualAcceptance": "pending"
+    },
+    {
+      "screen": "shift",
+      "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\shift.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1280x720-shift.png",
+      "sourceSize": [
+        1280,
+        718
+      ],
+      "runtimeSize": [
+        1280,
+        720
+      ],
+      "sameNativeViewport": false,
+      "sourceSha256": "a1e343233527089e8bad037e741bebb699f9caafee017e9adf0e7fc9d32cf668",
+      "runtimeSha256": "ccbe1c568993c27e5a36bca5e74d864da9fc9ea367037341b35f8c7434110232",
+      "pair": "outputs\\UI-MIGRATION-AUDIT\\source-pairs\\shift.png",
+      "visualAcceptance": "pending"
+    },
+    {
+      "screen": "pause",
+      "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\pause.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1280x720-pause.png",
+      "sourceSize": [
+        1280,
+        718
+      ],
+      "runtimeSize": [
+        1280,
+        720
+      ],
+      "sameNativeViewport": false,
+      "sourceSha256": "443b6d22e0057c4003210b20626428e368cec26765f7dbb6a056858e36c0fce3",
+      "runtimeSha256": "5510551d77c3cc99fbfbf25e45b32749e3c11b96d959192c8dd7777e32848153",
+      "pair": "outputs\\UI-MIGRATION-AUDIT\\source-pairs\\pause.png",
+      "visualAcceptance": "pending"
+    },
+    {
+      "screen": "results",
+      "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\results.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1280x720-results.png",
+      "sourceSize": [
+        1280,
+        756
+      ],
+      "runtimeSize": [
+        1280,
+        720
+      ],
+      "sameNativeViewport": false,
+      "sourceSha256": "63287c4a613b0001a9c5b75d604a65a8b0ad3eadb653533cdc7fb959b65a05ec",
+      "runtimeSha256": "f0b967f2b4df1c2168fcd5ad7b03a778624076e9fbaefb21a2187be4d55880c4",
+      "pair": "outputs\\UI-MIGRATION-AUDIT\\source-pairs\\results.png",
+      "visualAcceptance": "pending"
+    },
+    {
+      "screen": "upgrades",
+      "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\upgrades.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1280x720-upgrades.png",
+      "sourceSize": [
+        1280,
+        821
+      ],
+      "runtimeSize": [
+        1280,
+        720
+      ],
+      "sameNativeViewport": false,
+      "sourceSha256": "a582f60d0a847b7e91122ddc7e191a68cf96a3ec81438c9edc86dd4c346ed81a",
+      "runtimeSha256": "c37c18f27c3478da920778abb8f094ec2a5ec1e813268beb3b9977a8f792e5cc",
+      "pair": "outputs\\UI-MIGRATION-AUDIT\\source-pairs\\upgrades.png",
+      "visualAcceptance": "pending"
+    },
+    {
+      "screen": "campaign",
+      "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\campaign.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1280x720-campaign.png",
+      "sourceSize": [
+        1280,
+        676
+      ],
+      "runtimeSize": [
+        1280,
+        720
+      ],
+      "sameNativeViewport": false,
+      "sourceSha256": "f39d4b9d8cf33b21ca8f58bfbb44613f467af0da410ba38798e6b37e78d41653",
+      "runtimeSha256": "50c972bd6de831e0b63ea2f49cb267a315a371016a355b24a26001400472a01c",
+      "pair": "outputs\\UI-MIGRATION-AUDIT\\source-pairs\\campaign.png",
+      "visualAcceptance": "pending"
+    },
+    {
+      "screen": "settings",
+      "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\settings.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1280x720-settings.png",
+      "sourceSize": [
+        1280,
+        776
+      ],
+      "runtimeSize": [
+        1280,
+        720
+      ],
+      "sameNativeViewport": false,
+      "sourceSha256": "b278260f824430bdda469e839e7734805f24bbef33f10d47eafa14bcf12ae5ad",
+      "runtimeSha256": "a6af37ad2cf83688b4fd8f31b948bce49cab5ba5f0f9ed5c8d6b857e9f45d3b0",
+      "pair": "outputs\\UI-MIGRATION-AUDIT\\source-pairs\\settings.png",
+      "visualAcceptance": "pending"
+    },
+    {
+      "screen": "tutorial",
+      "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\tutorial.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1280x720-tutorial.png",
+      "sourceSize": [
+        1280,
+        762
+      ],
+      "runtimeSize": [
+        1280,
+        720
+      ],
+      "sameNativeViewport": false,
+      "sourceSha256": "59e081c02c1a2ac7fdaf7f06da7cb77c1a20f2dede81d7359fd06caa236891b6",
+      "runtimeSha256": "8091247025923f711fd431bec450b8f020ba244b9ba31a2657037a41cbdd6f58",
+      "pair": "outputs\\UI-MIGRATION-AUDIT\\source-pairs\\tutorial.png",
+      "visualAcceptance": "pending"
+    }
+  ]
+}

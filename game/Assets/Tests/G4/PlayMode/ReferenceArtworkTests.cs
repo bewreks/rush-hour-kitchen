@@ -21,6 +21,16 @@ namespace RHK.Tests.G4
                 CheckAtlas(first,"Ingredients",3,2,new[]{"ingredient.vegetables","ingredient.greens","ingredient.bun","ingredient.meat","ingredient.broth","ingredient.cheese"},owned);
                 CheckIsolatedSubjects(first,owned,"Upgrades","upgrade.",new[]{"knife","burner","assembly","training"},new[]{new Vector2(300,350),new Vector2(800,350),new Vector2(1350,350),new Vector2(1900,350)});
                 CheckLineIcons(first,owned);
+                foreach(var kind in new[]{"fridge","prep","stove","assembly","hatch"})
+                {
+                    Assert.That(first.GetSprite("station."+kind),Is.SameAs(first.GetSprite("station."+kind+".0")));
+                    for(int rotation=0;rotation<(kind=="hatch"?1:4);rotation++)
+                    {
+                        var preview=first.GetSprite("station."+kind+"."+rotation);Assert.That(preview,Is.Not.Null);
+                        Assert.That(preview.texture,Is.SameAs(Resources.Load<Texture2D>("UIReference/StationPreviews/"+kind+"-"+rotation)));
+                        owned.Add(preview);
+                    }
+                }
                 var other=second.GetSprite("dish.salad");Assert.That(other,Is.Not.SameAs(first.GetSprite("dish.salad")),"Separate owners must not share a disposable sprite cache.");
                 Assert.That(other.texture,Is.SameAs(Resources.Load<Texture2D>("UIReference/Dishes")));
                 Assert.That(first.GetSprite("dish.unknown"),Is.Null);Assert.That(first.GetSprite("unknown"),Is.Null);

@@ -8,11 +8,11 @@
             <ui:Slider name="music-level" low-value="0" high-value="1"/>
             <ui:VisualElement class="range-heading"><ui:Label text="Эффекты"/><ui:Label name="sfx-value"/></ui:VisualElement>
             <ui:Slider name="sfx-level" low-value="0" high-value="1"/>
-            <ui:VisualElement class="range-heading"><ui:Label text="Масштаб интерфейса"/><ui:Label name="scale-value"/></ui:VisualElement>
-            <ui:Slider name="ui-scale" low-value="0.9" high-value="1.05"/>
-            <ui:Label text="Тряска камеры и вспышки в этом срезе отсутствуют. Все предупреждения видны без звука." class="card-detail"/>
-            <ui:Label text="После закрытия вернётся прежнее состояние паузы." class="card-detail"/>
+            <ui:VisualElement class="settings-options"><ui:Toggle name="screen-shake" label="Тряска экрана"/><ui:Toggle name="flashes" label="Вспышки"/></ui:VisualElement>
+            <ui:VisualElement class="settings-scale-row"><ui:Label text="Масштаб интерфейса"/><ui:DropdownField name="ui-scale"/></ui:VisualElement>
             <ui:Button name="settings-close" text="Готово" class="primary"/>
+            <ui:Button name="settings-preparation" text="К подготовке смены"/>
+            <ui:Button name="settings-home" text="В главное меню" class="text-button"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

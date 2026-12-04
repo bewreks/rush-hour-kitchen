@@ -56,7 +56,7 @@ namespace RHK.UI
             scale=accessibility?.LoadAccessibility().UiScale??1;applyScale?.Invoke(scale);
             host=new ToolkitUiHost(root.Q("game-root")??root);
             loadingView=new ToolkitLoadingView(host.Loading,()=>Loading.Cancel(),RetryLoading,()=>Loading.DismissError());
-            var bodyFont=Resources.Load<UnityEngine.TextCore.Text.FontAsset>("Fonts/Carlito-Regular-SDF");if(bodyFont!=null)root.style.unityFontDefinition=FontDefinition.FromSDFFont(bodyFont);ApplyReferenceTypography(root);
+            var bodyFont=Resources.Load<UnityEngine.TextCore.Text.FontAsset>("Fonts/SourceSans3-Regular-SDF");if(bodyFont!=null)root.style.unityFontDefinition=FontDefinition.FromSDFFont(bodyFont);ApplyReferenceTypography(root);
             Loading=new UiLoadingManager(loadingView,SynchronizationContext.Current,()=>Navigation?.IsMutating??false);Navigation=new UiNavigationManager(()=>Loading.IsVisible);
             Loading.Changed+=LoadingChanged;
             if(!deferAudioInitialization)ApplyAudioPreferences();
@@ -66,20 +66,32 @@ namespace RHK.UI
         private bool Background=>!disposed&&!Navigation.IsWorldInputBlocked;
         public void ApplyAudioPreferences()
         {if(preferences!=null){var levels=preferences.Load();audio.SetLevels(levels.MusicPercent/100f,levels.EffectsPercent/100f);}}
-        private void Send(GameAction action)
+        private void Send(GameAction action,GamePage? navigateAfter=null)
         {
-            if(!Background)return;if(campaignActions!=null&&PersistentAction(action.Kind)){_ = RunCampaignActionAsync(action);return;}var result=session.Execute(action);
+            if(!Background)return;long attempt=session.Snapshot.Shift.AttemptId;var sourcePage=session.Snapshot.Page;
+            if(campaignActions!=null&&PersistentAction(action.Kind)){_ = RunCampaignActionAsync(action,navigateAfter);return;}var result=session.Execute(action);
             audio.Play(result.Succeeded?(action.Kind==GameActionKind.PlaceStation?"station-place":action.Kind==GameActionKind.RotateStation?"station-rotate":"ui-confirm"):"ui-denied");
+            FinishShoppingNavigation(navigateAfter,sourcePage,attempt,result);
+        }
+        private void ConfirmCartAndPrepare()
+        {if(current.CartPaid)Send(new GameAction(GameActionKind.Navigate,page:GamePage.Kitchen));else Send(new GameAction(GameActionKind.BuyCart),GamePage.Kitchen);}
+        private void FinishShoppingNavigation(GamePage? next,GamePage sourcePage,long attempt,CommandResult result)
+        {
+            if(!next.HasValue||!result.Succeeded||!Background||sourcePage!=GamePage.Shopping)return;
+            var snapshot=session.Snapshot;if(snapshot.Page!=sourcePage||snapshot.Shift.AttemptId!=attempt||!snapshot.CartPaid)return;
+            var navigation=session.Execute(new GameAction(GameActionKind.Navigate,page:next.Value));if(!navigation.Succeeded)audio.Play("ui-denied");
         }
         public void BeginCampaignInitialization()
         {if(!disposed&&campaignActions!=null&&current.Campaign?.SaveStatus==CampaignSaveStatus.NotLoaded)_ = RunCampaignActionAsync(new GameAction(GameActionKind.InitializeCampaign));}
-        private async System.Threading.Tasks.Task RunCampaignActionAsync(GameAction action)
+        private async System.Threading.Tasks.Task RunCampaignActionAsync(GameAction action,GamePage? navigateAfter=null)
         {
+            long attempt=session.Snapshot.Shift.AttemptId;var sourcePage=session.Snapshot.Page;
             CommandResult result=new CommandResult(FailureCode.None);
             var loading=await Loading.RunAsync(LoadingTitle("Сохраняем изменения"),async(ct,progress)=>{result=await campaignActions.ExecuteAsync(action,ct);});
             if(disposed)return;
             if(loading.Outcome==LoadOutcome.Success)audio.Play(result.Succeeded?"ui-confirm":"ui-denied");
             Render(session.Snapshot);
+            if(loading.Outcome==LoadOutcome.Success)FinishShoppingNavigation(navigateAfter,sourcePage,attempt,result);
         }
         private void Build(GameSnapshot state)
         {
@@ -124,7 +136,7 @@ namespace RHK.UI
                     AddButton(row,"plus-"+line.IngredientId,"+",()=>Send(new GameAction(GameActionKind.SetCartQuantity,line.IngredientId,value:current.Cart.First(i=>i.IngredientId==line.IngredientId).Quantity+1)));
                 }
                 AddButton(actions,"forecast-cart","Закупить по прогнозу",()=>Send(new GameAction(GameActionKind.ForecastCart)));
-                AddButton(actions,"buy-cart","Оплатить закупку",()=>Send(new GameAction(GameActionKind.BuyCart)));
+                AddButton(actions,"buy-cart","Оплатить и к расстановке",ConfirmCartAndPrepare);
                 AddButton(actions,"to-menu","Меню",()=>Send(new GameAction(GameActionKind.Navigate,page:GamePage.Menu)));
                 AddButton(actions,"to-kitchen","Кухня",()=>Send(new GameAction(GameActionKind.Navigate,page:GamePage.Kitchen)));
             }
@@ -147,7 +159,7 @@ namespace RHK.UI
             else if(state.Page==GamePage.Service)
             {
                 Text(inspector,"Заказы · терпение","card-title");var queue=new VisualElement {name="order-list"};inspector.Add(queue);
-                stationInfo=Text(inspector,"","card-detail");operationProgress=new ProgressBar {name="station-progress",lowValue=0,highValue=100};inspector.Add(operationProgress);
+                stationInfo=Text(inspector,"","card-detail");operationProgress=new ProgressBar {name="station-progress",lowValue=0,highValue=100};operationProgress.AddToClassList("forecast-bar");inspector.Add(operationProgress);
                 foreach(var id in state.DraftCrew){var button=AddButton(crewBar,"select-"+id,"",()=>Send(new GameAction(GameActionKind.SelectChef,id)));button.AddToClassList("crew-card");crewButtons.Add(id,button);}
                 foreach(var id in state.DraftMenu)AddButton(actions,"close-recipe-"+id,"",()=>Send(new GameAction(GameActionKind.SetRecipeClosed,id,flag:!current.Shift.ClosedRecipes.Contains(id))));
                 AddButton(actions,"pause-shift","Пауза · Пробел",()=>Send(new GameAction(GameActionKind.TogglePause)));
@@ -183,7 +195,7 @@ namespace RHK.UI
             var forecastButton=screen.Q<Button>("forecast-cart");if(forecastButton!=null)forecastButton.SetEnabled(state.DraftMenu.Count==3);
             var next=screen.Q<Button>("next-menu");if(next!=null)next.SetEnabled(state.DraftMenu.Count==3);
             foreach(var line in state.Cart){if(quantities.TryGetValue(line.IngredientId,out var field))field.SetValueWithoutNotify(line.Quantity);var label=screen.Q<Label>("stock-"+line.IngredientId);if(label!=null)label.text=line.Name+" · цена "+line.Price+"\nНа складе: "+line.Available;}
-            var buy=screen.Q<Button>("buy-cart");if(buy!=null){buy.SetEnabled(!state.CartPaid&&state.CartCost<=state.Shift.Money);if(state.Campaign?.IsEditingNextPlan==true)buy.style.display=DisplayStyle.None;}
+            var buy=screen.Q<Button>("buy-cart");if(buy!=null){buy.SetEnabled(state.CartPaid||state.CartCost<=state.Shift.Money);buy.text=state.CartPaid?"К расстановке":"Оплатить и к расстановке";if(state.Campaign?.IsEditingNextPlan==true)buy.style.display=DisplayStyle.None;}
             if(state.Page==GamePage.Kitchen)
             {
                 foreach(var pair in crewButtons)pair.Value.EnableInClassList("selected",state.DraftCrew.Contains(pair.Key));
@@ -209,19 +221,24 @@ namespace RHK.UI
         private void RenderOrders(GameSnapshot state)
         {
             var active=state.Shift.Orders.Where(o=>o.Status==OrderStatus.Active).OrderBy(o=>o.DeadlineTick).ThenBy(o=>o.Id).ToArray();var list=screen.Q("order-list");
-            bool dense=active.Length>4;list.EnableInClassList("dense-orders",dense);inspector.style.width=dense?500:280;
+            bool dense=active.Length>4;list.EnableInClassList("dense-orders",dense);inspector.style.width=dense?560:280;
             foreach(var id in orderRows.Keys.Where(id=>!active.Any(o=>o.Id==id)).ToArray()){orderBindings[id].Dispose();orderBindings.Remove(id);orderRows[id].RemoveFromHierarchy();orderRows.Remove(id);}
             foreach(var order in active)
             {
                 if(!orderRows.TryGetValue(order.Id,out var row))
                 {
-                    row=new VisualElement();row.AddToClassList("order-row");row.Add(Art("dish."+order.RecipeId,"order-art-"+order.Id,34,34));Text(row,"","order-label");
-                    var rowOwned=new Bindings();bindings.Own(rowOwned.Dispose);var button=new Button {name="priority-"+order.Id,text="Срочно"};row.Add(button);rowOwned.Click(button,()=>Send(new GameAction(GameActionKind.TogglePriority,order.Id.ToString())));
-                    var patience=new ProgressBar {name="patience-"+order.Id,lowValue=0,highValue=100};patience.AddToClassList("patience-bar");row.Add(patience);list.Add(row);orderRows.Add(order.Id,row);orderBindings.Add(order.Id,rowOwned);
+                    row=Controls.OrderTicket.Create(order.Id,artwork.GetSprite("dish."+order.RecipeId));
+                    var rowOwned=new Bindings();bindings.Own(rowOwned.Dispose);var button=row.Q<Button>();IconBackground(button,"icon.star",14,7);rowOwned.Click(button,()=>Send(new GameAction(GameActionKind.TogglePriority,order.Id.ToString())));
+                    list.Add(row);orderRows.Add(order.Id,row);orderBindings.Add(order.Id,rowOwned);
                 }
-                int remaining=Math.Max(0,order.DeadlineTick-state.Shift.Tick);row.Q<Label>().text="#"+order.Id+" "+(state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId)+"\n"+(remaining<100?"! ":"")+remaining/10f+" с · "+StationName(ExpectedStation(state,order));
-                row.Q<Button>().text=state.Shift.PriorityOrderId==order.Id?"★":"Срочно";row.Q<ProgressBar>().value=100f*remaining/Math.Max(1,order.DeadlineTick-order.ArrivalTick);
-                row.EnableInClassList("urgent",remaining<100);row.EnableInClassList("warning",remaining>=100&&remaining<200);row.style.minHeight=dense?62:root.worldBound.height<800?104:144;row.style.width=dense?Length.Percent(48):Length.Percent(100);
+                int remaining=Math.Max(0,order.DeadlineTick-state.Shift.Tick);
+                row.Q<Label>("order-title").text=state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId;
+                row.Q<Label>("order-stage").text=StationName(ExpectedStation(state,order));
+                row.Q<Label>("order-time").text=remaining/10f+" с";
+                row.Q<Label>("order-note").text=remaining<200?"Гость скоро уйдёт":"Гость ждёт";
+                bool priority=state.Shift.PriorityOrderId==order.Id;var priorityButton=row.Q<Button>();priorityButton.text=priority?"В приоритете":"Приоритет";priorityButton.EnableInClassList("selected",priority);
+                row.Q<ProgressBar>().value=100f*remaining/Math.Max(1,order.DeadlineTick-order.ArrivalTick);
+                row.EnableInClassList("urgent",remaining<100);row.EnableInClassList("warning",remaining>=100&&remaining<200);row.style.width=dense?Length.Percent(31.5f):Length.Percent(100);
             }
         }
         private async void PrepareAudio(bool newGame)
@@ -234,18 +251,35 @@ namespace RHK.UI
         {
             var overlay=UiTemplates.Clone("WindowShell","shell-overlay");overlay.style.display=DisplayStyle.Flex;overlay.Q<Label>("shell-title").text="Начать новую кампанию?";overlay.Q<Label>("shell-caption").text="Текущий игровой прогресс будет сброшен. Настройки сохранятся.";var owned=new Bindings();
             var cancel=new Button {text="Отмена",name="new-game-cancel"};overlay.Q("shell-content").Add(cancel);owned.Click(cancel,()=>Navigation.CloseTopWindow());var confirm=new Button {text="Начать заново",name="new-game-confirm"};overlay.Q("shell-content").Add(confirm);owned.Click(confirm,()=>{Navigation.CloseTopWindow();PrepareAudio(true);});
-            ApplyReferenceTypography(overlay);
+            ApplyReferenceTypography(overlay);ApplyPaperSurfaces(overlay,owned);ReferenceButtons(overlay,owned);
             if(!Navigation.PushWindow("confirm-new-game",()=>new ToolkitUiView("confirm-new-game",overlay,host.Windows,owned.Dispose)))owned.Dispose();
         }
         private void OpenSettings()
         {
             if(!Background)return;session.Execute(new GameAction(GameActionKind.OpenSettings));var overlay=UiTemplates.Clone("GameSettings","game-settings");var owned=new Bindings();
-            Slider music=overlay.Q<Slider>("music-level"),sfx=overlay.Q<Slider>("sfx-level"),uiScale=overlay.Q<Slider>("ui-scale");music.SetValueWithoutNotify(audio.MusicLevel);sfx.SetValueWithoutNotify(audio.SfxLevel);uiScale.SetValueWithoutNotify(scale);
-            void Percentages(){overlay.Q<Label>("music-value").text=Mathf.RoundToInt(music.value*100)+"%";overlay.Q<Label>("sfx-value").text=Mathf.RoundToInt(sfx.value*100)+"%";overlay.Q<Label>("scale-value").text=Mathf.RoundToInt(uiScale.value*100)+"%";}
+            Slider music=overlay.Q<Slider>("music-level"),sfx=overlay.Q<Slider>("sfx-level");var uiScale=overlay.Q<DropdownField>("ui-scale");
+            var shake=overlay.Q<Toggle>("screen-shake");var flashes=overlay.Q<Toggle>("flashes");
+            var accessibilityValue=accessibility?.LoadAccessibility()??new AccessibilityPreferences(scale);
+            shake.SetValueWithoutNotify(!accessibilityValue.ReduceMotion);flashes.SetValueWithoutNotify(!accessibilityValue.ReduceFlashes);
+            uiScale.choices=new List<string>{"90%","100%","105%"};uiScale.SetValueWithoutNotify(Mathf.RoundToInt(scale*100)+"%");
+            music.SetValueWithoutNotify(audio.MusicLevel);sfx.SetValueWithoutNotify(audio.SfxLevel);
+            var musicTrack=new Controls.HtmlSliderTrack(music);var effectsTrack=new Controls.HtmlSliderTrack(sfx);
+            owned.Own(musicTrack.Dispose);owned.Own(effectsTrack.Dispose);
+            void Percentages(){overlay.Q<Label>("music-value").text=Mathf.RoundToInt(music.value*100)+"%";overlay.Q<Label>("sfx-value").text=Mathf.RoundToInt(sfx.value*100)+"%";}
             Percentages();
-            ApplyReferenceTypography(overlay);
+            ApplyReferenceTypography(overlay);ApplyPaperSurfaces(overlay,owned);ReferenceButtons(overlay,owned);
+            overlay.Q<Label>(className:"page-title").style.fontSize=Mathf.Clamp(root.worldBound.width*.024f,27.2f,36);
             void Levels(){audio.SetLevels(music.value,sfx.value);preferences?.Save(new AudioPreferences(Mathf.RoundToInt(music.value*100),Mathf.RoundToInt(sfx.value*100)));Percentages();}
-            owned.Change(music,(ChangeEvent<float> evt)=>Levels());owned.Change(sfx,(ChangeEvent<float> evt)=>Levels());owned.Change(uiScale,(ChangeEvent<float> evt)=>{scale=evt.newValue;applyScale?.Invoke(scale);accessibility?.SaveAccessibility(new AccessibilityPreferences(scale));Percentages();});owned.Click(overlay.Q<Button>("settings-close"),()=>Navigation.CloseTopWindow());
+            void SaveAccessibility()=>accessibility?.SaveAccessibility(new AccessibilityPreferences(scale,!shake.value,!flashes.value));
+            owned.Change(music,(ChangeEvent<float> evt)=>Levels());owned.Change(sfx,(ChangeEvent<float> evt)=>Levels());
+            owned.Change(uiScale,(ChangeEvent<string> evt)=>{scale=int.Parse(evt.newValue.TrimEnd('%'))/100f;applyScale?.Invoke(scale);SaveAccessibility();});
+            owned.Change(shake,(ChangeEvent<bool> evt)=>SaveAccessibility());owned.Change(flashes,(ChangeEvent<bool> evt)=>SaveAccessibility());
+            owned.Click(overlay.Q<Button>("settings-close"),()=>Navigation.CloseTopWindow());
+            var preparation=overlay.Q<Button>("settings-preparation");
+            bool preparing=current.Page==GamePage.Menu||current.Page==GamePage.Shopping||current.Page==GamePage.Kitchen;
+            preparation.SetEnabled(preparing);if(!preparing)preparation.tooltip="Подготовка доступна перед началом смены";
+            owned.Click(preparation,()=>{Navigation.CloseTopWindow();Send(new GameAction(GameActionKind.Navigate,page:GamePage.Kitchen));});
+            owned.Click(overlay.Q<Button>("settings-home"),()=>{Navigation.CloseTopWindow();Send(new GameAction(GameActionKind.Navigate,page:GamePage.MainMenu));});
             if(!Navigation.PushWindow("settings",()=>new ToolkitUiView("settings",overlay,host.Windows,()=>{owned.Dispose();if(!disposed)session.Execute(new GameAction(GameActionKind.CloseSettings));}))) {owned.Dispose();session.Execute(new GameAction(GameActionKind.CloseSettings));}
         }
         private void LoadingChanged(){if(!disposed){Navigation.RefreshInputState();ApplyReferenceTypography(root);loadingView.RestoreFocus();if(!Loading.IsVisible)Render(session.Snapshot);}}
@@ -383,7 +417,7 @@ namespace RHK.UI
         private VisualElement Card(string title,string detail){var card=UiTemplates.Clone("GameCard","card-root");card.Q<Label>("card-title").text=title;card.Q<Label>("card-detail").text=detail;return card;}
         private Button AddButton(VisualElement parent,string name,string text,Action action,bool enabled=true){var button=new Button {name=name,text=text};parent.Add(button);button.SetEnabled(enabled);bindings.Click(button,action);return button;}
         private static Label Text(VisualElement parent,string text,string style){var label=new Label(text);label.AddToClassList(style);parent.Add(label);return label;}
-        private static string Title(GamePage page)=>page==GamePage.Campaign?"Кампания":page==GamePage.Upgrades?"Улучшения кухни":page==GamePage.Recovery?"Восстановление прогресса":page==GamePage.MainMenu?"Шеф смены":page==GamePage.Menu?"Меню на вечер":page==GamePage.Shopping?"Закупка продуктов":page==GamePage.Kitchen?"Расстановка кухни":page==GamePage.Service?"Вечерняя смена":"Итоги вечера";
+        private static string Title(GamePage page)=>page==GamePage.Campaign?"Неделя на кухне":page==GamePage.Upgrades?"Улучшения кухни":page==GamePage.Recovery?"Восстановление прогресса":page==GamePage.MainMenu?"Шеф смены":page==GamePage.Menu?"Меню на вечер":page==GamePage.Shopping?"Закупка продуктов":page==GamePage.Kitchen?"Расстановка кухни":page==GamePage.Service?"Вечерняя смена":"Итоги смены";
         private static string StationName(StationKind kind)=>kind==StationKind.Fridge?"Холодильник":kind==StationKind.Prep?"Разделка":kind==StationKind.Stove?"Плита":kind==StationKind.Assembly?"Сборка":"Выдача";
         private static string IdleText(IdleReason reason)
         {switch(reason){case IdleReason.WaitingForProduct:return "Нужен продукт";case IdleReason.StationBusy:return "Станция занята";case IdleReason.Unreachable:return "Нет пути";case IdleReason.NoCompatibleSkill:return "Нет нужного навыка";default:return "Нет задач";}}

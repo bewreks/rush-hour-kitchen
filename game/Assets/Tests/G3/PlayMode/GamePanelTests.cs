@@ -45,6 +45,32 @@ namespace RHK.Tests.G3
             yield return null;
         }
         [UnityTest]
+        public IEnumerator SettingsRetainAccessibilityFlagsAcrossScaleChangesAndRouteAfterClosing()
+        {
+            var storage=new AccessibilityStorage();float actualScale=1;
+            panel=new GamePanel(Root,source,audio,()=>{},()=>{},applyScale:v=>actualScale=v,accessibility:storage);
+            Submit(Root.Q<Button>("settings"));yield return null;
+            var shake=Root.Q<Toggle>("screen-shake");var flashes=Root.Q<Toggle>("flashes");var choice=Root.Q<DropdownField>("ui-scale");
+            Assert.That(shake.value,Is.False);Assert.That(flashes.value,Is.False);
+            shake.value=true;choice.value="105%";
+            Assert.That(storage.Value.ReduceMotion,Is.False);Assert.That(storage.Value.ReduceFlashes,Is.True);
+            Assert.That(storage.Value.UiScale,Is.EqualTo(1.05f));Assert.That(actualScale,Is.EqualTo(1.05f));
+            flashes.value=true;choice.value="90%";
+            Assert.That(storage.Value.ReduceMotion,Is.False);Assert.That(storage.Value.ReduceFlashes,Is.False);
+            Assert.That(storage.Value.UiScale,Is.EqualTo(.9f));
+            Submit(Root.Q<Button>("settings-home"));yield return null;
+            Assert.That(panel.IsModalOpen,Is.False);
+            Assert.That(source.Commands[source.Commands.Count-2].Kind,Is.EqualTo(GameActionKind.CloseSettings));
+            Assert.That(source.Commands.Last().Kind,Is.EqualTo(GameActionKind.Navigate));Assert.That(source.Commands.Last().Page,Is.EqualTo(GamePage.MainMenu));
+        }
+        private sealed class AccessibilityStorage:IAccessibilitySettingsRepository
+        {
+            public AccessibilityPreferences Value=new AccessibilityPreferences(1,true,true);
+            public AccessibilityPreferences LoadAccessibility()=>Value;
+            public void SaveAccessibility(AccessibilityPreferences value)=>Value=value;
+        }
+
+        [UnityTest]
         public IEnumerator G3_UI_001_EveryPageCanRenderWithAnIndependentSourceAndClickItsOwnTypedAction()
         {
             panel = new GamePanel(Root, source, audio, () => { }, () => { });
@@ -69,11 +95,11 @@ namespace RHK.Tests.G3
                 CloneRoot(); source.Publish(Data(GamePage.Menu));
                 panel = new GamePanel(Root, source, audio, () => { }, () => { });
                 Assert.That(source.Subscriptions, Is.EqualTo(1));
-                var button = Root.Q<Button>("recipe-salad"); Submit(button);
+                var button = Root.Q<Button>("recipe-salad");var step=Root.Q<Button>("step-Shopping");Submit(button);
                 Assert.That(source.Commands.Count, Is.EqualTo(cycle + 1));
                 panel.Dispose(); panel.Dispose(); panel = null;
                 Assert.That(source.Subscriptions, Is.Zero);
-                ReattachRetired(button); Submit(button); yield return null;
+                ReattachRetired(button); Submit(button);ReattachRetired(step);Submit(step);yield return null;
                 Assert.That(source.Commands.Count, Is.EqualTo(cycle + 1));
             }
         }

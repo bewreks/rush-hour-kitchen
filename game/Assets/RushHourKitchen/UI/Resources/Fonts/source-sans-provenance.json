@@ -1,0 +1,21 @@
+{
+  "family": "Source Sans 3",
+  "commit": "87b37a2daaed80fcb8e8ccb0085c4d72ddade12e",
+  "decision": "User corrected PT Sans to Source Sans 3",
+  "fonts": [
+    {
+      "style": "Regular",
+      "weight": 400,
+      "ttfSha256": "4644c81b86ec9caaa76b634889968ed3c4f4f52f054855933acc7c2b21e53b0f",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/87b37a2daaed80fcb8e8ccb0085c4d72ddade12e/TTF/SourceSans3-Regular.ttf",
+      "xHeightRatio": 0.486
+    },
+    {
+      "style": "Bold",
+      "weight": 700,
+      "ttfSha256": "9214b9d95e4231c609802815c2646c98174e2102d0d37f88978a7f8e71006e6a",
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/87b37a2daaed80fcb8e8ccb0085c4d72ddade12e/TTF/SourceSans3-Bold.ttf",
+      "xHeightRatio": 0.496
+    }
+  ]
+}
