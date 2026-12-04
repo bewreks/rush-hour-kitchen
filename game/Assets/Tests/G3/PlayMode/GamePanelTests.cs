@@ -45,6 +45,21 @@ namespace RHK.Tests.G3
             yield return null;
         }
         [UnityTest]
+        public IEnumerator ContinueIsAbsentFromLayoutUntilAResumableCampaignExistsAndUpdatesOnTheSamePage()
+        {
+            source.Publish(Data(GamePage.MainMenu,hasCampaign:false));panel=new GamePanel(Root,source,audio,()=>{},()=>{});yield return null;
+            var continuation=Root.Q<Button>("continue-game");var newGame=Root.Q<Button>("new-game");
+            Assert.That(continuation.resolvedStyle.display,Is.EqualTo(DisplayStyle.None));Assert.That(continuation.enabledInHierarchy,Is.False);
+            float emptyTop=newGame.worldBound.yMin;Assert.That(newGame.resolvedStyle.display,Is.EqualTo(DisplayStyle.Flex));
+            source.Publish(Data(GamePage.MainMenu,hasCampaign:true));yield return null;
+            Assert.That(Root.Q<Button>("continue-game"),Is.SameAs(continuation));
+            Assert.That(continuation.resolvedStyle.display,Is.EqualTo(DisplayStyle.Flex));Assert.That(continuation.enabledInHierarchy,Is.True);
+            Assert.That(newGame.worldBound.yMin,Is.GreaterThan(continuation.worldBound.yMax));
+            source.Publish(Data(GamePage.MainMenu,hasCampaign:false));yield return null;
+            Assert.That(continuation.resolvedStyle.display,Is.EqualTo(DisplayStyle.None));Assert.That(newGame.worldBound.yMin,Is.EqualTo(emptyTop).Within(1));
+            Assert.That(source.Commands,Is.Empty,"Rendering save availability must never create or resume a campaign.");
+        }
+        [UnityTest]
         public IEnumerator MainMenuPreloadsAudioWithoutStartingOrNavigatingCampaign()
         {
             source.Publish(Data(GamePage.MainMenu));audio.Hold=true;

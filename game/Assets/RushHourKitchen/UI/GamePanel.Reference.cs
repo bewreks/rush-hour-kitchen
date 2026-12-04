@@ -264,6 +264,7 @@ namespace RHK.UI
         }
         private void UpdateReferencePresentation(GameSnapshot state)
         {
+            var continuation=screen.Q<Button>("continue-game");if(continuation!=null){continuation.SetEnabled(state.HasCampaign);continuation.style.display=state.HasCampaign?DisplayStyle.Flex:DisplayStyle.None;}
             var phase=screen.Q<Label>("eyebrow");if(phase!=null){if(state.Page==GamePage.Campaign)phase.text="КАМПАНИЯ · ШЕСТЬ СМЕН";else if(state.Page==GamePage.Upgrades)phase.text="ПЕРЕД СЛЕДУЮЩЕЙ СМЕНОЙ";else if(state.Page==GamePage.Results)phase.text="ВЕЧЕР ЗАКОНЧЕН";else if(state.Page==GamePage.Menu||state.Page==GamePage.Shopping||state.Page==GamePage.Kitchen)phase.text="СМЕНА "+(state.Campaign?.ShiftNumber??1)+" · ПОДГОТОВКА";}
             if(state.Page==GamePage.MainMenu&&state.Campaign!=null&&state.Error==null&&(state.Campaign.SaveStatus==CampaignSaveStatus.Ready||state.Campaign.IsVolatile))feedback.text=(state.Campaign.IsVolatile?"Без сохранения: перезагрузка потеряет прогресс. ":"")+"После перезагрузки подготовка возвращает бюджет и склад до закупки; меню, команда, расстановка и корзина сохраняются.";
             var count=screen.Q<Label>("menu-selection-count");if(count!=null){count.text="Выбрано "+state.DraftMenu.Count+" из 3";count.EnableInClassList("positive",state.DraftMenu.Count==3);}

@@ -14,6 +14,24 @@ namespace RHK.Tests.G4
     public sealed class CampaignControllerTests
     {
         private static readonly CancellationToken None=CancellationToken.None;
+        [Test] public async Task EmptyStorageDoesNotCreateAResumableCampaignButAValidatedSaveDoes()
+        {
+            var repository=new MemoryCampaignRepository();
+            using(var controller=new CampaignController(repository,new JsonCampaignSaveCodec()))
+            {
+                Assert.That(controller.CurrentSession.Snapshot.HasCampaign,Is.False);
+                Assert.That((await controller.InitializeAsync(None)).Succeeded,Is.True);
+                Assert.That(controller.CurrentSession.Snapshot.HasCampaign,Is.False);Assert.That(repository.Writes,Is.Zero);
+                Assert.That((await controller.ExecuteAsync(new GameAction(GameActionKind.NewCampaign),None)).Succeeded,Is.True);
+                Assert.That(controller.CurrentSession.Snapshot.HasCampaign,Is.True);
+            }
+            using(var restored=new CampaignController(repository,new JsonCampaignSaveCodec()))
+            {
+                Assert.That(restored.CurrentSession.Snapshot.HasCampaign,Is.False);
+                Assert.That((await restored.InitializeAsync(None)).Succeeded,Is.True);
+                Assert.That(restored.CurrentSession.Snapshot.HasCampaign,Is.True);
+            }
+        }
         [TestCase(GamePage.Menu)] [TestCase(GamePage.Shopping)] [TestCase(GamePage.Kitchen)]
         public async Task CurrentCampaignCardReallyLeavesTheMapAndResumesPreparation(GamePage target)
         {

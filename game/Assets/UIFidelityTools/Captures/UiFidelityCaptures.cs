@@ -108,7 +108,7 @@ namespace RHK.UIFidelity.Captures
                         selected:page==GamePage.Upgrades?UpgradeFlags.SharpKnife:UpgradeFlags.None,
                         selectedStation:page==GamePage.Kitchen?"assembly-counter":"fridge",
                         status:id=="recovery"?CampaignSaveStatus.RecoveryOffered:id=="no-save-consent"?CampaignSaveStatus.WriteBlocked:CampaignSaveStatus.Ready,
-                        hasBackup:id=="recovery");
+                        hasBackup:id=="recovery",hasCampaign:id!="home-empty");
                     // Kitchen has visible assigned chefs before the clock starts. All positions are explicit controlled inputs.
                     if(page==GamePage.Kitchen)snapshot=WithPreparationChefs(snapshot);
                     source=new Source(snapshot);panel=new GamePanel(root,source,new SilentAudio(),()=>{},()=>{},campaignActions:source);
@@ -162,7 +162,7 @@ namespace RHK.UIFidelity.Captures
         }
         private static GamePage Page(string id)
         {
-            switch(id){case "home":return GamePage.MainMenu;case "menu":return GamePage.Menu;case "shopping":return GamePage.Shopping;case "layout":case "tutorial":return GamePage.Kitchen;case "shift":case "pause":return GamePage.Service;case "results":return GamePage.Results;case "upgrades":return GamePage.Upgrades;case "campaign":case "campaign-active":return GamePage.Campaign;case "settings":case "settings-dropdown":return GamePage.Service;case "recovery":return GamePage.Recovery;case "loading":case "loading-error":return GamePage.Menu;case "new-campaign-confirm":case "no-save-consent":return GamePage.MainMenu;default:throw new ArgumentException("Unknown fidelity screen "+id);}
+            switch(id){case "home":case "home-empty":return GamePage.MainMenu;case "menu":return GamePage.Menu;case "shopping":return GamePage.Shopping;case "layout":case "tutorial":return GamePage.Kitchen;case "shift":case "pause":return GamePage.Service;case "results":return GamePage.Results;case "upgrades":return GamePage.Upgrades;case "campaign":case "campaign-active":return GamePage.Campaign;case "settings":case "settings-dropdown":return GamePage.Service;case "recovery":return GamePage.Recovery;case "loading":case "loading-error":return GamePage.Menu;case "new-campaign-confirm":case "no-save-consent":return GamePage.MainMenu;default:throw new ArgumentException("Unknown fidelity screen "+id);}
         }
         private static GameSnapshot WithPreparationChefs(GameSnapshot s)
         {
