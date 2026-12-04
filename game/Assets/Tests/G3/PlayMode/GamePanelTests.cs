@@ -28,7 +28,7 @@ namespace RHK.Tests.G3
         [UnitySetUp]
         public IEnumerator SetUp()
         {
-            settings = ScriptableObject.CreateInstance<PanelSettings>(); settings.scaleMode = PanelScaleMode.ConstantPixelSize; settings.scale = 1;
+            settings = ScriptableObject.CreateInstance<PanelSettings>(); settings.scaleMode = PanelScaleMode.ConstantPixelSize; settings.scale = 1;settings.themeStyleSheet=Resources.Load<ThemeStyleSheet>("HarnessTheme");
             uiObject = new GameObject("QA playable UI"); uiObject.SetActive(false);
             document = uiObject.AddComponent<UIDocument>(); document.panelSettings = settings;
             document.visualTreeAsset = Resources.Load<VisualTreeAsset>("GameRoot");
@@ -74,29 +74,53 @@ namespace RHK.Tests.G3
             Assert.That(audio.Cues.Count(x=>x=="ui-click"),Is.EqualTo(1));
         }
         [UnityTest]
-        public IEnumerator SettingsRetainAccessibilityFlagsAcrossScaleChangesAndRouteAfterClosing()
+        public IEnumerator SettingsOnlyExposeImplementedOptionsAndPreserveStoredFlagsAcrossScaleChanges()
         {
             var storage=new AccessibilityStorage();float actualScale=1;
             panel=new GamePanel(Root,source,audio,()=>{},()=>{},applyScale:v=>actualScale=v,accessibility:storage);
             Submit(Root.Q<Button>("settings"));yield return null;
-            var shake=Root.Q<Toggle>("screen-shake");var flashes=Root.Q<Toggle>("flashes");var choice=Root.Q<DropdownField>("ui-scale");
-            Assert.That(shake.value,Is.False);Assert.That(flashes.value,Is.False);
-            shake.value=true;choice.value="105%";
-            Assert.That(storage.Value.ReduceMotion,Is.False);Assert.That(storage.Value.ReduceFlashes,Is.True);
+            Assert.That(Root.Q<Toggle>("screen-shake"),Is.Null);Assert.That(Root.Q<Toggle>("flashes"),Is.Null);
+            Assert.That(Root.Q<Button>("settings-preparation"),Is.Null);
+            var choice=Root.Q<DropdownField>("ui-scale");choice.value="105%";
+            Assert.That(storage.Value.ReduceMotion,Is.True);Assert.That(storage.Value.ReduceFlashes,Is.True);
             Assert.That(storage.Value.UiScale,Is.EqualTo(1.05f));Assert.That(actualScale,Is.EqualTo(1.05f));
-            flashes.value=true;choice.value="90%";
-            Assert.That(storage.Value.ReduceMotion,Is.False);Assert.That(storage.Value.ReduceFlashes,Is.False);
-            Assert.That(storage.Value.UiScale,Is.EqualTo(.9f));
+            choice.value="90%";Assert.That(storage.Value.UiScale,Is.EqualTo(.9f));
             Submit(Root.Q<Button>("settings-home"));yield return null;
             Assert.That(panel.IsModalOpen,Is.False);
             Assert.That(source.Commands[source.Commands.Count-2].Kind,Is.EqualTo(GameActionKind.CloseSettings));
             Assert.That(source.Commands.Last().Kind,Is.EqualTo(GameActionKind.Navigate));Assert.That(source.Commands.Last().Page,Is.EqualTo(GamePage.MainMenu));
         }
+        [UnityTest]
+        public IEnumerator NativeScaleDropdownUsesSharedThemeAndKeyboardSelectionWithoutHorizontalOverflow()
+        {
+            var storage=new AccessibilityStorage();panel=new GamePanel(Root,source,audio,()=>{},()=>{},accessibility:storage);
+            Submit(Root.Q<Button>("settings"));yield return null;
+            var choice=Root.Q<DropdownField>("ui-scale");choice.Focus();
+            using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=choice;choice.SendEvent(submit);}
+            yield return null;yield return null;
+            var menu=Root.panel.visualTree.Q(className:GenericDropdownMenu.ussClassName);Assert.That(menu,Is.Not.Null);
+            var outer=menu.Q(className:GenericDropdownMenu.containerOuterUssClassName);
+            Assert.That(outer.resolvedStyle.backgroundColor,Is.EqualTo((Color)new Color32(255,243,216,255)));
+            var rows=menu.Query<VisualElement>(className:GenericDropdownMenu.itemUssClassName).ToList();Assert.That(rows.Count,Is.EqualTo(3));
+            var scroll=menu.Q<ScrollView>();Assert.That(scroll.contentContainer.worldBound.width,Is.LessThanOrEqualTo(scroll.contentViewport.worldBound.width+1));
+            Assert.That(scroll.horizontalScroller.resolvedStyle.display,Is.EqualTo(DisplayStyle.None));
+            var focused=Root.panel.focusController.focusedElement as VisualElement;Assert.That(focused,Is.Not.Null);
+            using(var move=NavigationMoveEvent.GetPooled(Vector2.down)){move.target=focused;focused.SendEvent(move);}
+            using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=focused;focused.SendEvent(submit);}
+            yield return null;
+            Assert.That(storage.Saves,Is.EqualTo(1));Assert.That(panel.IsModalOpen,Is.True);
+            Assert.That(Root.panel.visualTree.Q(className:GenericDropdownMenu.ussClassName),Is.Null);
+            choice.Focus();using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=choice;choice.SendEvent(submit);}yield return null;
+            focused=Root.panel.focusController.focusedElement as VisualElement;
+            using(var cancel=NavigationCancelEvent.GetPooled()){cancel.target=focused;focused.SendEvent(cancel);}yield return null;
+            Assert.That(panel.IsModalOpen,Is.True);Assert.That(Root.panel.visualTree.Q(className:GenericDropdownMenu.ussClassName),Is.Null);
+        }
         private sealed class AccessibilityStorage:IAccessibilitySettingsRepository
         {
             public AccessibilityPreferences Value=new AccessibilityPreferences(1,true,true);
             public AccessibilityPreferences LoadAccessibility()=>Value;
-            public void SaveAccessibility(AccessibilityPreferences value)=>Value=value;
+            public int Saves;
+            public void SaveAccessibility(AccessibilityPreferences value){Value=value;Saves++;}
         }
 
         [UnityTest]

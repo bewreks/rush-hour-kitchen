@@ -267,9 +267,7 @@ namespace RHK.UI
         {
             if(!Background)return;session.Execute(new GameAction(GameActionKind.OpenSettings));var overlay=UiTemplates.Clone("GameSettings","game-settings");var owned=new Bindings();
             Slider music=overlay.Q<Slider>("music-level"),sfx=overlay.Q<Slider>("sfx-level");var uiScale=overlay.Q<DropdownField>("ui-scale");
-            var shake=overlay.Q<Toggle>("screen-shake");var flashes=overlay.Q<Toggle>("flashes");
             var accessibilityValue=accessibility?.LoadAccessibility()??new AccessibilityPreferences(scale);
-            shake.SetValueWithoutNotify(!accessibilityValue.ReduceMotion);flashes.SetValueWithoutNotify(!accessibilityValue.ReduceFlashes);
             uiScale.choices=new List<string>{"90%","100%","105%"};uiScale.SetValueWithoutNotify(Mathf.RoundToInt(scale*100)+"%");
             music.SetValueWithoutNotify(audio.MusicLevel);sfx.SetValueWithoutNotify(audio.SfxLevel);
             var musicTrack=new Controls.HtmlSliderTrack(music);var effectsTrack=new Controls.HtmlSliderTrack(sfx);
@@ -279,15 +277,10 @@ namespace RHK.UI
             ApplyReferenceTypography(overlay);ApplyPaperSurfaces(overlay,owned);ReferenceButtons(overlay,owned);
             overlay.Q<Label>(className:"page-title").style.fontSize=Mathf.Clamp(root.worldBound.width*.024f,27.2f,36);
             void Levels(){audio.SetLevels(music.value,sfx.value);preferences?.Save(new AudioPreferences(Mathf.RoundToInt(music.value*100),Mathf.RoundToInt(sfx.value*100)));Percentages();}
-            void SaveAccessibility()=>accessibility?.SaveAccessibility(new AccessibilityPreferences(scale,!shake.value,!flashes.value));
+            void SaveAccessibility()=>accessibility?.SaveAccessibility(new AccessibilityPreferences(scale,accessibilityValue.ReduceMotion,accessibilityValue.ReduceFlashes));
             owned.Change(music,(ChangeEvent<float> evt)=>Levels());owned.Change(sfx,(ChangeEvent<float> evt)=>Levels());
             owned.Change(uiScale,(ChangeEvent<string> evt)=>{scale=int.Parse(evt.newValue.TrimEnd('%'))/100f;applyScale?.Invoke(scale);SaveAccessibility();});
-            owned.Change(shake,(ChangeEvent<bool> evt)=>SaveAccessibility());owned.Change(flashes,(ChangeEvent<bool> evt)=>SaveAccessibility());
             owned.Click(overlay.Q<Button>("settings-close"),()=>Navigation.CloseTopWindow());
-            var preparation=overlay.Q<Button>("settings-preparation");
-            bool preparing=current.Page==GamePage.Menu||current.Page==GamePage.Shopping||current.Page==GamePage.Kitchen;
-            preparation.SetEnabled(preparing);if(!preparing)preparation.tooltip="Подготовка доступна перед началом смены";
-            owned.Click(preparation,()=>{Navigation.CloseTopWindow();Send(new GameAction(GameActionKind.Navigate,page:GamePage.Kitchen));});
             owned.Click(overlay.Q<Button>("settings-home"),()=>{Navigation.CloseTopWindow();Send(new GameAction(GameActionKind.Navigate,page:GamePage.MainMenu));});
             if(!Navigation.PushWindow("settings",()=>new ToolkitUiView("settings",overlay,host.Windows,()=>{owned.Dispose();if(!disposed)session.Execute(new GameAction(GameActionKind.CloseSettings));}))) {owned.Dispose();session.Execute(new GameAction(GameActionKind.CloseSettings));}
         }

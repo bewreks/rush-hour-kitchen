@@ -349,8 +349,6 @@
     document.querySelector('#effects-volume').value = state.effects;
     document.querySelector('#music-value').textContent = state.music + '%';
     document.querySelector('#effects-value').textContent = state.effects + '%';
-    document.querySelector('#shake-setting').checked = state.shake;
-    document.querySelector('#flash-setting').checked = state.flashes;
     document.querySelector('#interface-scale').value = state.scale;
     if (!settings.open) settings.showModal();
   }

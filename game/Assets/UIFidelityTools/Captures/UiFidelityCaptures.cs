@@ -115,9 +115,9 @@ namespace RHK.UIFidelity.Captures
                     world=new PlayableKitchenView(owner.transform,camera,source,assets);world.Render(snapshot);
                     yield return null;yield return null;yield return null;
                     Task<LoadResult> captureLoad=null;
-                    if(id=="settings"||id=="new-campaign-confirm")
+                    if(id=="settings"||id=="settings-dropdown"||id=="new-campaign-confirm")
                     {
-                        var button=root.Q<Button>(id=="settings"?"settings":"new-game");Assert.That(button,Is.Not.Null);using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=button;button.SendEvent(submit);}yield return null;yield return null;
+                        var button=root.Q<Button>(id=="new-campaign-confirm"?"new-game":"settings");Assert.That(button,Is.Not.Null);using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=button;button.SendEvent(submit);}yield return null;yield return null;
                     }
                     else if(id=="loading")
                     {
@@ -137,6 +137,11 @@ namespace RHK.UIFidelity.Captures
                         Assert.That(panel.Loading.IsVisible&&!panel.Loading.IsRunning,Is.True,"Actual production loader must keep an explicit retry/dismiss error.");
                     }
                     if(id=="new-campaign-confirm")Assert.That(root.Q<Button>("new-game-confirm"),Is.Not.Null);
+                    if(id=="settings-dropdown")
+                    {
+                        var choice=root.Q<DropdownField>("ui-scale");choice.value="105%";settings.scale=1.05f;yield return null;
+                        choice.Focus();using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=choice;choice.SendEvent(submit);}yield return null;yield return null;
+                    }
                     if(id=="no-save-consent")Assert.That(root.Q<Button>("volatile-confirm"),Is.Not.Null);
                     modalBlur.SetVisible(panel.IsModalOpen,1,ToolkitUiHost.BackdropBlurPixels);camera.rect=panel.WorldViewport;camera.aspect=width*camera.rect.width/(height*camera.rect.height);world.Render(snapshot);foreach(var child in world.Root.GetComponentsInChildren<Transform>(true))child.gameObject.layer=31;// WorldToScreenPoint uses RT.height; production presenter flips via Screen.height.
                     // Translate only that Y origin for offscreen capture; with a real matching GameView this is identity.
@@ -157,7 +162,7 @@ namespace RHK.UIFidelity.Captures
         }
         private static GamePage Page(string id)
         {
-            switch(id){case "home":return GamePage.MainMenu;case "menu":return GamePage.Menu;case "shopping":return GamePage.Shopping;case "layout":case "tutorial":return GamePage.Kitchen;case "shift":case "pause":return GamePage.Service;case "results":return GamePage.Results;case "upgrades":return GamePage.Upgrades;case "campaign":case "campaign-active":return GamePage.Campaign;case "settings":return GamePage.Service;case "recovery":return GamePage.Recovery;case "loading":case "loading-error":return GamePage.Menu;case "new-campaign-confirm":case "no-save-consent":return GamePage.MainMenu;default:throw new ArgumentException("Unknown fidelity screen "+id);}
+            switch(id){case "home":return GamePage.MainMenu;case "menu":return GamePage.Menu;case "shopping":return GamePage.Shopping;case "layout":case "tutorial":return GamePage.Kitchen;case "shift":case "pause":return GamePage.Service;case "results":return GamePage.Results;case "upgrades":return GamePage.Upgrades;case "campaign":case "campaign-active":return GamePage.Campaign;case "settings":case "settings-dropdown":return GamePage.Service;case "recovery":return GamePage.Recovery;case "loading":case "loading-error":return GamePage.Menu;case "new-campaign-confirm":case "no-save-consent":return GamePage.MainMenu;default:throw new ArgumentException("Unknown fidelity screen "+id);}
         }
         private static GameSnapshot WithPreparationChefs(GameSnapshot s)
         {

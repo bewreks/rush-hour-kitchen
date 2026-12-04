@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#493326">
+  <meta name="description" content="Интерактивный макет интерфейса игры Шеф смены — Rush Hour Kitchen.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>Шеф смены · UI-прототип</title>
+  <link rel="stylesheet" href="styles.css?v=flush-wall-hatch4">
+  <script src="assets/grid-config.js?v=flush-wall-hatch4" defer></script>
+  <script src="assets/layout-data.js?v=flush-wall-hatch4" defer></script>
+  <script src="assets/layout-rotations.js?v=flush-wall-hatch4" defer></script>
+  <script src="placement.js?v=flush-wall-hatch4" defer></script>
+  <script src="app.js?v=flush-wall-hatch4" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#screen">К основному экрану</a>
+  <header class="prototype-bar">
+    <span class="prototype-label">Rush Hour Kitchen <span> / UI-прототип</span></span>
+    <div class="prototype-tools">
+      <label for="screen-picker">Экран</label>
+      <select id="screen-picker" aria-label="Экран прототипа">
+        <option value="home">Главное меню</option><option value="menu">Выбор блюд</option>
+        <option value="shopping">Закупка</option><option value="layout">Расстановка</option>
+        <option value="shift">Смена</option><option value="results">Результаты</option>
+        <option value="upgrades">Улучшения</option><option value="campaign">Выбор смены</option>
+        <option value="pause">Активная пауза</option><option value="settings">Настройки</option><option value="tutorial">Обучение</option>
+      </select>
+      <a href="references.html">Референсы</a>
+    </div>
+  </header>
+  <main id="screen" tabindex="-1"></main>
+  <div id="announcement" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form method="dialog" class="modal-paper">
+      <div class="modal-heading"><span class="eyebrow">Звук и интерфейс</span><h1 id="settings-title">Настройки</h1></div>
+      <label class="range-row" for="music-volume"><span>Музыка</span><output id="music-value">60%</output><input id="music-volume" type="range" min="0" max="100" value="60"></label>
+      <label class="range-row" for="effects-volume"><span>Эффекты</span><output id="effects-value">80%</output><input id="effects-volume" type="range" min="0" max="100" value="80"></label>
+      <label class="scale-row" for="interface-scale">Масштаб интерфейса<select id="interface-scale"><option value="90">90%</option><option value="100" selected>100%</option><option value="110">110%</option></select></label>
+      <div class="modal-actions"><button class="button primary" value="resume" autofocus>Готово</button><button class="text-button" value="home">В главное меню</button></div>
+    </form>
+  </dialog>
+  <dialog id="tutorial-dialog" aria-labelledby="tutorial-title">
+    <form method="dialog" class="modal-paper tutorial-paper">
+      <span class="tutorial-icon" aria-hidden="true">!</span>
+      <span class="eyebrow">Совет шефа · 1 из 3</span>
+      <h1 id="tutorial-title">У плиты очередь</h1>
+      <p id="tutorial-copy">Включите активную паузу, чтобы изменить приоритет заказа. Настройки открываются отдельно.</p>
+      <div class="key-hint"><kbd>Пробел</kbd><span>Активная пауза · без попапа</span></div>
+      <button class="button primary" id="tutorial-next" type="button" autofocus>Дальше</button>
+      <button class="text-button" value="close">Закрыть подсказку</button>
+    </form>
+  </dialog>
+  <noscript><p class="noscript">Включите JavaScript для переходов между экранами прототипа.</p></noscript>
+</body>
+</html>
