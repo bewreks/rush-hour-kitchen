@@ -109,12 +109,18 @@ namespace RHK.UIFidelity.Captures
                         selectedStation:page==GamePage.Kitchen?"assembly-counter":"fridge",
                         status:id=="recovery"?CampaignSaveStatus.RecoveryOffered:id=="no-save-consent"?CampaignSaveStatus.WriteBlocked:CampaignSaveStatus.Ready,
                         hasBackup:id=="recovery",hasCampaign:id!="home-empty");
+                    if(id.StartsWith("equipment-",StringComparison.Ordinal)||id.StartsWith("kitchen-",StringComparison.Ordinal))snapshot=FidelityReadModels.Planning(id=="kitchen-b"?3:id=="kitchen-c"?5:1,id=="kitchen-empty"||id=="equipment-shop");
                     // Kitchen has visible assigned chefs before the clock starts. All positions are explicit controlled inputs.
                     if(page==GamePage.Kitchen)snapshot=WithPreparationChefs(snapshot);
                     source=new Source(snapshot);panel=new GamePanel(root,source,new SilentAudio(),()=>{},()=>{},campaignActions:source);
                     world=new PlayableKitchenView(owner.transform,camera,source,assets);world.Render(snapshot);
                     yield return null;yield return null;yield return null;
                     Task<LoadResult> captureLoad=null;
+                    if(id=="equipment-shop"||id=="equipment-warehouse")
+                    {
+                        var open=root.Q<Button>("equipment-open");using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=open;open.SendEvent(submit);}yield return null;yield return null;
+                        if(id=="equipment-warehouse"){var tab=root.Q<Button>("equipment-tab-owned");using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=tab;tab.SendEvent(submit);}yield return null;yield return null;}
+                    }
                     if(id=="settings"||id=="settings-dropdown"||id=="new-campaign-confirm")
                     {
                         var button=root.Q<Button>(id=="new-campaign-confirm"?"new-game":"settings");Assert.That(button,Is.Not.Null);using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=button;button.SendEvent(submit);}yield return null;yield return null;
@@ -179,13 +185,13 @@ namespace RHK.UIFidelity.Captures
         }
         private static GamePage Page(string id)
         {
-            switch(id){case "home":case "home-empty":return GamePage.MainMenu;case "menu":return GamePage.Menu;case "shopping":return GamePage.Shopping;case "layout":case "layout-drag":case "layout-no-ao":case "tutorial":return GamePage.Kitchen;case "shift":case "pause":return GamePage.Service;case "results":return GamePage.Results;case "upgrades":return GamePage.Upgrades;case "campaign":case "campaign-active":return GamePage.Campaign;case "settings":case "settings-dropdown":return GamePage.Service;case "recovery":return GamePage.Recovery;case "loading":case "loading-error":return GamePage.Menu;case "new-campaign-confirm":case "no-save-consent":return GamePage.MainMenu;default:throw new ArgumentException("Unknown fidelity screen "+id);}
+            switch(id){case "home":case "home-empty":return GamePage.MainMenu;case "menu":return GamePage.Menu;case "shopping":return GamePage.Shopping;case "kitchen-empty":case "kitchen-b":case "kitchen-c":case "equipment-shop":case "equipment-warehouse":case "layout":case "layout-drag":case "layout-no-ao":case "tutorial":return GamePage.Kitchen;case "shift":case "pause":return GamePage.Service;case "results":return GamePage.Results;case "upgrades":return GamePage.Upgrades;case "campaign":case "campaign-active":return GamePage.Campaign;case "settings":case "settings-dropdown":return GamePage.Service;case "recovery":return GamePage.Recovery;case "loading":case "loading-error":return GamePage.Menu;case "new-campaign-confirm":case "no-save-consent":return GamePage.MainMenu;default:throw new ArgumentException("Unknown fidelity screen "+id);}
         }
         private static GameSnapshot WithPreparationChefs(GameSnapshot s)
         {
             var k=s.Shift;var people=k.CrewAssignments.Select(c=>new ChefSnapshot(c.ChefId,c.ZoneId,c.Spawn,0,IdleReason.NoAcceptedOrder));
             var shift=new ShiftSnapshot(k.AttemptId,k.Version,k.Tick,k.Phase,k.PauseReasons,k.Money,k.Revenue,k.PurchaseCost,k.FixedCosts,k.Fines,k.Missed,k.PotentialDemand,k.PriorityOrderId,k.Orders,k.Products,people,k.Tasks,k.Stock,k.Stations,k.Events,k.Goal,crew:k.CrewAssignments);
-            return new GameSnapshot(s.Page,shift,s.Layout,s.Recipes,s.Crew,s.Cart,s.DraftMenu,s.DraftCrew,s.Issues,s.SelectedStationId,s.SelectedChefId,s.Error,s.HasCampaign,s.ContinuePage,s.CanStart,s.CartPaid,s.PreviousAttempt,s.Report,s.ForecastStoveTicks,s.Campaign);
+            return new GameSnapshot(s.Page,shift,s.Layout,s.Recipes,s.Crew,s.Cart,s.DraftMenu,s.DraftCrew,s.Issues,s.SelectedStationId,s.SelectedChefId,s.Error,s.HasCampaign,s.ContinuePage,s.CanStart,s.CartPaid,s.PreviousAttempt,s.Report,s.ForecastStoveTicks,s.Campaign,s.Equipment,s.KitchenConfigurationId,s.KitchenConfigurationName);
         }
         private static Texture2D Read(RenderTexture target)
         {var prior=RenderTexture.active;try{RenderTexture.active=target;var result=new Texture2D(target.width,target.height,TextureFormat.RGBA32,false);result.ReadPixels(new Rect(0,0,target.width,target.height),0,0);result.Apply();return result;}finally{RenderTexture.active=prior;}}

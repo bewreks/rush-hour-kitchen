@@ -96,7 +96,7 @@ namespace RHK.Application
         }
         public ShiftSnapshot Snapshot=>new ShiftSnapshot(setup.AttemptId,setup.CatalogVersion+"/"+setup.Rules.Signature,Tick,Phase,clock.PauseReasons,wallet.Money,wallet.Revenue,wallet.PurchaseCost,wallet.FixedCosts,wallet.Fines,missed,
             setup.IsExplicitDemand?setup.Demand.Count(d=>d.AtTick<setup.Rules.AcceptUntilTick):setup.GeneratedDemandCount,orders.PriorityOrderId,
-            orders.All.Select(o=>new OrderSnapshot(o.Id,o.Recipe.Id,o.ZoneId,o.ArrivalTick,o.DeadlineTick,o.CompletedTick,o.Stage,o.Status)),
+            orders.All.Select(o=>new OrderSnapshot(o.Id,o.Recipe.Id,o.ZoneId,o.ArrivalTick,o.DeadlineTick,o.CompletedTick,o.Stage,o.Status,o.ServingTargetId)),
             orders.All.Select(o=>new ProductSnapshot(o.Id,o.ProductLocation,o.BufferStationId,o.CarrierChefId,o.OwnerTaskId)),
             Phase==ShiftPhase.Preparation?crew.Select(c=>new ChefSnapshot(c.ChefId,c.ZoneId,c.Spawn,0,IdleReason.None)):chefs.Values.Select(c=>new ChefSnapshot(c.Definition.Id,c.Assignment.ZoneId,c.Position,c.TaskId,ExplainIdle(c))),
             tasks.Values.Select(t=>new TaskSnapshot(t.Id,t.Order.Id,t.Chef.Definition.Id,t.Station.Id,t.Kind,t.Phase,t.Phase==TaskPhase.Working?t.WorkStartTick:t.AssignedTick,t.EndTick,t.Motion.ProgressUnits,t.SourceIndex,t.Path)),
@@ -246,22 +246,25 @@ namespace RHK.Application
                 }
                 if(!result.Any(i=>i.BlocksStart)&&QuoteMinimumResources().MinimumCost>0)result.Add(new PreparationIssue(FailureCode.InsufficientStock,"One portion of each selected recipe required.",true));
             }
+            if(menuError==FailureCode.None&&crewError==FailureCode.None)
+                foreach(var request in demand.Where(d=>d.ServingTargetId!=null&&menu.Contains(d.RecipeId)).GroupBy(d=>d.RecipeId+"|"+d.ServingTargetId).Select(g=>g.First()))
+                    if(!FeasibleZones(recipes[request.RecipeId],request.ServingTargetId).Any())result.Add(new PreparationIssue(FailureCode.Unreachable,request.ServingTargetId+":"+request.RecipeId,true));
             if(setup.IsExplicitDemand&&setup.Demand.Any(d=>d.AtTick<setup.Rules.AcceptUntilTick&&!menu.Contains(d.RecipeId)))result.Add(new PreparationIssue(FailureCode.InvalidData,"Explicit demand fixture does not match the selected menu.",true));
             if(!setup.IsExplicitDemand&&setup.GeneratedDemandCount>setup.Rules.AcceptUntilTick)result.Add(new PreparationIssue(FailureCode.InvalidData,"Generated demand requires at least one tick bucket per request.",true));
             return result.AsReadOnly();
         }
-        private IEnumerable<string> FeasibleZones(RecipeDefinition recipe)
+        private IEnumerable<string> FeasibleZones(RecipeDefinition recipe,string servingTargetId=null)
         {
             foreach(var zone in layout.Zones)
-                if(layout.Stations.Any(s=>s.ZoneId==zone.Id&&s.Kind==StationKind.Fridge&&CanAnyChefReach(zone.Id,s.Access,ChefSkill.None)&&CanContinue(recipe,zone.Id,s,0)))yield return zone.Id;
+                if(layout.Stations.Any(s=>s.ZoneId==zone.Id&&s.Kind==StationKind.Fridge&&CanAnyChefReach(zone.Id,s.Access,ChefSkill.None)&&CanContinue(recipe,zone.Id,s,0,servingTargetId)))yield return zone.Id;
         }
         private bool CanAnyChefReach(string zone,Cell cell,ChefSkill skill)=>crew.Any(c=>c.ZoneId==zone&&StaffRoster.CanWork(StaffRoster.All.Single(r=>r.Id==c.ChefId),skill)&&KitchenNavigation.FindPath(layout,zone,c.Spawn,cell).Count>0);
-        private bool CanContinue(RecipeDefinition recipe,string zone,StationPlacement source,int stage)
+        private bool CanContinue(RecipeDefinition recipe,string zone,StationPlacement source,int stage,string servingTargetId=null)
         {
             var kind=stage<recipe.Steps.Count?recipe.Steps[stage].Station:StationKind.Hatch;
             var skill=stage<recipe.Steps.Count?recipe.Steps[stage].RequiredSkill:ChefSkill.None;
-            foreach(var next in layout.Stations.Where(s=>s.ZoneId==zone&&s.Kind==kind))
-                if(CanAnyChefReach(zone,source.Access,skill)&&KitchenNavigation.FindPath(layout,zone,source.Access,next.Access).Count>0&&(stage==recipe.Steps.Count||CanContinue(recipe,zone,next,stage+1)))return true;
+            foreach(var next in layout.Stations.Where(s=>s.ZoneId==zone&&s.Kind==kind&&(kind!=StationKind.Hatch||servingTargetId==null||s.Id==servingTargetId)))
+                if(CanAnyChefReach(zone,source.Access,skill)&&KitchenNavigation.FindPath(layout,zone,source.Access,next.Access).Count>0&&(stage==recipe.Steps.Count||CanContinue(recipe,zone,next,stage+1,servingTargetId)))return true;
             return false;
         }
         public ResourceQuote QuoteMinimumResources(UpgradeFlags upgrade=UpgradeFlags.None)
@@ -297,9 +300,9 @@ namespace RHK.Application
             {
                 var request=demand[demandIndex++];var recipe=recipes[request.RecipeId];
                 if(closedRecipes.Contains(request.RecipeId)){missed++;Emit(SimulationEventKind.Missed,request.Id,entity:"closed-recipe");continue;}
-                var zones=FeasibleZones(recipe).Where(zone=>recipe.Ingredients.All(i=>stock.Available(zone,i.IngredientId)>=i.Quantity))
+                var zones=FeasibleZones(recipe,request.ServingTargetId).Where(zone=>recipe.Ingredients.All(i=>stock.Available(zone,i.IngredientId)>=i.Quantity))
                     .OrderBy(zone=>orders.All.Count(o=>o.ZoneId==zone&&o.Status==OrderStatus.Active)).ThenBy(zone=>zone,StringComparer.Ordinal).ToArray();
-                if(zones.Length==0){missed++;Emit(SimulationEventKind.Missed,request.Id,entity:FeasibleZones(recipe).Any()?"insufficient-local-stock":"no-feasible-chain");continue;}
+                if(zones.Length==0){missed++;Emit(SimulationEventKind.Missed,request.Id,entity:FeasibleZones(recipe,request.ServingTargetId).Any()?"insufficient-local-stock":"no-feasible-chain");continue;}
                 string selected=zones[0];var bundle=recipe.Ingredients.Select(i=>new StockItem(selected,i.IngredientId,i.Quantity)).ToArray();
                 if(!stock.TryReserve(request.Id,bundle))throw new InvalidOperationException("Single-owner admission precondition changed.");
                 if(!orders.Accept(request,recipe,selected,setup.Rules.PatienceTicks)){stock.Release(request.Id);throw new InvalidOperationException("Duplicate scheduled order.");}
@@ -314,12 +317,12 @@ namespace RHK.Application
                     var kind=order.Stage<0?StationKind.Fridge:order.Stage==order.Recipe.Steps.Count?StationKind.Hatch:order.Recipe.Steps[order.Stage].Station;
                     var skill=order.Stage<0||order.Stage==order.Recipe.Steps.Count?ChefSkill.None:order.Recipe.Steps[order.Stage].RequiredSkill;
                     if(!StaffRoster.CanWork(chef.Definition,skill))continue;
-                    foreach(var station in layout.Stations.Where(s=>s.ZoneId==order.ZoneId&&s.Kind==kind&&stations.Owner(s.Id)==0))
+                    foreach(var station in layout.Stations.Where(s=>s.ZoneId==order.ZoneId&&s.Kind==kind&&(kind!=StationKind.Hatch||order.ServingTargetId==null||s.Id==order.ServingTargetId)&&stations.Owner(s.Id)==0))
                     {
                         IReadOnlyList<Cell> first,second;int sourceIndex;
                         if(order.Stage<0)
                         {
-                            if(!CanContinue(order.Recipe,order.ZoneId,station,0))continue;
+                            if(!CanContinue(order.Recipe,order.ZoneId,station,0,order.ServingTargetId))continue;
                             first=KitchenNavigation.FindPath(layout,order.ZoneId,chef.Position,station.Access);second=Array.Empty<Cell>();sourceIndex=0;
                         }
                         else
@@ -328,7 +331,7 @@ namespace RHK.Application
                             var source=layout.Stations.Single(s=>s.Id==order.BufferStationId);
                             first=KitchenNavigation.FindPath(layout,order.ZoneId,chef.Position,source.Access);
                             second=KitchenNavigation.FindPath(layout,order.ZoneId,source.Access,station.Access);sourceIndex=first.Count-1;
-                            if(second.Count==0||order.Stage<order.Recipe.Steps.Count&&!CanContinue(order.Recipe,order.ZoneId,station,order.Stage+1))continue;
+                            if(second.Count==0||order.Stage<order.Recipe.Steps.Count&&!CanContinue(order.Recipe,order.ZoneId,station,order.Stage+1,order.ServingTargetId))continue;
                         }
                         if(first.Count==0)continue;
                         var path=first.Concat(second.Skip(1)).ToArray();
@@ -424,14 +427,14 @@ namespace RHK.Application
             var skill=order.Stage<0||order.Stage==order.Recipe.Steps.Count?ChefSkill.None:order.Recipe.Steps[order.Stage].RequiredSkill;
             var source=order.Stage<0?null:layout.Stations.FirstOrDefault(s=>s.Id==order.BufferStationId);
             if(order.Stage>=0&&source==null)yield break;
-            foreach(var target in layout.Stations.Where(s=>s.ZoneId==order.ZoneId&&s.Kind==kind))
+            foreach(var target in layout.Stations.Where(s=>s.ZoneId==order.ZoneId&&s.Kind==kind&&(kind!=StationKind.Hatch||order.ServingTargetId==null||s.Id==order.ServingTargetId)))
             {
                 var from=source==null?target.Access:source.Access;
                 bool chefCanReach=specificChef==null?CanAnyChefReach(order.ZoneId,from,skill)
                     :specificChef.Assignment.ZoneId==order.ZoneId&&StaffRoster.CanWork(specificChef.Definition,skill)&&KitchenNavigation.FindPath(layout,order.ZoneId,specificChef.Position,from).Count>0;
                 if(!chefCanReach||KitchenNavigation.FindPath(layout,order.ZoneId,from,target.Access).Count==0)continue;
                 int nextStage=order.Stage<0?0:order.Stage+1;
-                if(order.Stage<order.Recipe.Steps.Count&&!CanContinue(order.Recipe,order.ZoneId,target,nextStage))continue;
+                if(order.Stage<order.Recipe.Steps.Count&&!CanContinue(order.Recipe,order.ZoneId,target,nextStage,order.ServingTargetId))continue;
                 yield return target;
             }
         }

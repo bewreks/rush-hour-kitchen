@@ -31,3 +31,10 @@ outputs/UI-FIDELITY-QA/final/**/*.json -text whitespace=blank-at-eol,blank-at-eo
 # Preserve exported report bytes and original test evidence hashes.
 outputs/UI-FIDELITY-QA/*.pdf binary
 outputs/UI-FIDELITY-QA/*.xml -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Preserve planning release evidence and editable Blender geometry byte for byte.
+outputs/PLANNING-V2-QA/**/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+outputs/PLANNING-V2-QA/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+outputs/PLANNING-V2-QA/*.xml -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.blend binary
+*.glb binary

@@ -27,7 +27,7 @@ namespace RHK.Tests.G4
         private GameObject appObject,cameraObject;private GameAppLifetimeScope app;private PlayableSceneAssets assets;
         private Keyboard keyboard;private CampaignController controller;private GameLoop loop;private Repository repository;private UIDocument document;
         private VisualElement observedRoot;private EventCallback<NavigationMoveEvent> navigationObserver;
-        private RenderTexture panelTarget;
+        private RenderTexture panelTarget;private string testedStationId;
         public override void Setup(){base.Setup();keyboard=InputSystem.AddDevice<Keyboard>();InputSystem.AddDevice<Mouse>();}
         public override void TearDown(){CleanupObjects();base.TearDown();}
         [UnityTest] public IEnumerator G4_UI_INPUT_001_RealScopeWorldKeyboardFocusSurvivesImmediateAndDeferredPlacementSaves()
@@ -37,6 +37,7 @@ namespace RHK.Tests.G4
                 yield return BuildScope();
                 yield return Complete(controller.ExecuteAsync(new GameAction(GameActionKind.NewCampaign),CancellationToken.None));
                 yield return Complete(controller.ExecuteAsync(new GameAction(GameActionKind.SkipTutorial),CancellationToken.None));
+                yield return EquipFridgeForInput();
                 yield return Complete(controller.ExecuteAsync(new GameAction(GameActionKind.Navigate,page:GamePage.Kitchen),CancellationToken.None));
                 yield return null;yield return null;RefreshBindings();
                 panelTarget=new RenderTexture(1366,768,24);panelTarget.Create();document.panelSettings.targetTexture=panelTarget;
@@ -71,6 +72,7 @@ namespace RHK.Tests.G4
             yield return BuildScope();
             yield return Complete(controller.ExecuteAsync(new GameAction(GameActionKind.NewCampaign),CancellationToken.None));
             yield return Complete(controller.ExecuteAsync(new GameAction(GameActionKind.SkipTutorial),CancellationToken.None));
+                yield return EquipFridgeForInput();
             yield return Complete(controller.ExecuteAsync(new GameAction(GameActionKind.Navigate,page:GamePage.Kitchen),CancellationToken.None));
             RefreshBindings();panelTarget=new RenderTexture(1366,768,24);panelTarget.Create();document.panelSettings.targetTexture=panelTarget;
             document.rootVisualElement.style.width=Length.Percent(100);document.rootVisualElement.style.height=Length.Percent(100);document.rootVisualElement.style.flexGrow=1;
@@ -123,6 +125,14 @@ namespace RHK.Tests.G4
                 Assert.That(loop.Ui.IsKeyboardCaptured,Is.False,Describe("panel-root fallback",false));
             }
             else { Assert.That(loop.Ui.IsModalOpen,Is.True);Assert.That(loop.Ui.IsKeyboardCaptured,Is.True); }
+        }
+        private IEnumerator EquipFridgeForInput()
+        {
+            yield return Complete(controller.ExecuteAsync(new GameAction(GameActionKind.Navigate,page:GamePage.Kitchen),CancellationToken.None));
+            yield return Complete(controller.ExecuteAsync(new GameAction(GameActionKind.BuyEquipment,value:(int)RHK.Kitchen.Contracts.StationKind.Fridge),CancellationToken.None));
+            testedStationId=controller.CurrentSession.Snapshot.Equipment.Owned.Single(e=>e.Kind==RHK.Kitchen.Contracts.StationKind.Fridge).Id;
+            yield return Complete(controller.ExecuteAsync(new GameAction(GameActionKind.DeployEquipment,testedStationId,anchor:new Cell(0,6)),CancellationToken.None));
+            var selected=controller.CurrentSession.Execute(new GameAction(GameActionKind.SelectStation,testedStationId));Assert.That(selected.Succeeded,Is.True);
         }
         private IEnumerator BuildScope()
         {
@@ -189,7 +199,7 @@ namespace RHK.Tests.G4
                 {
                     Assert.That(defer,Is.True);yield return null;repository.Complete();acknowledged=true;
                 }
-                var station=controller.CurrentSession.Snapshot.Shift.Stations.Single(s=>s.Id=="fridge");
+                var station=controller.CurrentSession.Snapshot.Shift.Stations.Single(s=>s.Id==testedStationId);
                 if(station.Anchor==anchor&&station.Rotation==rotation&&!loop.Ui.Loading.IsVisible)
                 {
                     yield return null;yield return null;RefreshBindings();
@@ -201,7 +211,7 @@ namespace RHK.Tests.G4
                 }
                 yield return null;
             }
-            var actual=controller.CurrentSession.Snapshot.Shift.Stations.Single(s=>s.Id=="fridge");
+            var actual=controller.CurrentSession.Snapshot.Shift.Stations.Single(s=>s.Id==testedStationId);
             Assert.Fail(Describe(stage,defer)+" expected="+anchor+"/"+rotation+" actual="+actual.Anchor+"/"+actual.Rotation);
         }
         private string Describe(string stage,bool defer)

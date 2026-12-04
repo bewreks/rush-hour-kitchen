@@ -1,0 +1,36 @@
+.equipment-window #shell-card { width: 850px; max-width: 96%; padding: 20px; }
+.equipment-window .title { font-size: 28px; color: #493326; -unity-text-align: middle-center; margin: 0 0 6px; }
+.equipment-window .caption { font-size: 12.5px; white-space: normal; color: #806852; margin: 0 0 10px; -unity-text-align: middle-center; }
+.equipment-window #shell-content { width: 100%; }
+.equipment-totals { flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.equipment-totals .card-title { font-size: 18px; }
+.equipment-reserve { font-size: 13px; color: #806852; }
+.equipment-tabs { flex-direction: row; margin-bottom: 10px; }
+.equipment-tabs .step-tab { flex-grow: 1; min-height: 36px; margin: 0 5px 0 0; border-radius: 9px; background-color: #e7d5ad; color: #493326; }
+.equipment-tabs .step-tab.selected { background-color: #416e64; color: #fff3db; }
+.equipment-grid { flex-direction: row; flex-wrap: wrap; min-height: 266px; justify-content: space-between; align-content: flex-start; }
+.equipment-card { width: 49%; padding: 10px; min-height: 125px; margin-bottom: 8px; border-radius: 14px; }
+.equipment-card-row { flex-direction: row; align-items: center; margin-bottom: 5px; }
+.equipment-card-row Image { flex-shrink: 0; margin-right: 12px; }
+.equipment-card-copy { min-width: 0; flex-grow: 1; }
+.equipment-card .card-title { font-size: 17px; white-space: normal; }
+.equipment-description { font-size: 12.5px; white-space: normal; color: #806852; margin-top: 4px; }
+.equipment-card Button { min-height: 34px; margin: 0; font-size: 14px; }
+.equipment-message { font-size: 13px; white-space: normal; color: #806852; min-height: 28px; margin: 2px 0 6px; }
+.equipment-empty { flex-grow: 1; white-space: normal; -unity-text-align: middle-center; padding: 50px 20px; color: #806852; }
+.equipment-pager { flex-direction: row; justify-content: center; align-items: center; margin-bottom: 8px; }
+.equipment-pager Button { width: 48px; min-height: 32px; margin: 0 8px; }
+.equipment-page { min-width: 55px; -unity-text-align: middle-center; color: #806852; }
+.equipment-window #equipment-close { min-height: 40px; margin: 0; }
+
+.equipment-storage-actions { flex-direction: row; margin-top: 6px; flex-shrink: 0; }
+.game-root .equipment-storage-actions Button { min-width: 0; flex-grow: 1; flex-basis: 0; min-height: 34px; padding: 6px; font-size: 12.5px; margin: 0; }
+.game-root .equipment-storage-actions Button#store-selected-equipment { margin-right: 6px; }
+.game-root .equipment-inspector Button#equipment-open { min-height: 38px; margin: 0; }
+.equipment-inspector .placement-issues { font-size: 11px; margin-top: 6px; }
+
+/* Explicit row sizes avoid wrapped Yoga cross-axis stretching beyond the grid. */
+.game-root .equipment-window .equipment-grid { height: 266px; min-height: 266px; flex-shrink: 0; }
+.game-root .equipment-window .equipment-card { height: 125px; min-height: 125px; flex-shrink: 0; }
+.game-root .equipment-window .equipment-card Button { min-height: 34px; padding: 6px 10px; margin: 0; font-size: 14px; }
+.game-root .equipment-window .equipment-tabs Button.step-tab { min-height: 36px; padding: 6px 15px; }

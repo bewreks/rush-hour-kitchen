@@ -1,5 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="GameScreen.uss" />
     <Style src="GameFidelity.uss" />
+    <Style src="EquipmentWindow.uss" />
     <ui:VisualElement name="game-root" class="game-root" picking-mode="Ignore" />
 </ui:UXML>

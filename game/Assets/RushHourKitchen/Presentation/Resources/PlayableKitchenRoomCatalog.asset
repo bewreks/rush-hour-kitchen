@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cbc6d50508d48efb22c75c21fa433e3, type: 3}
+  m_Name: PlayableKitchenRoomCatalog
+  m_EditorClassIdentifier: RHK.Presentation::RHK.Presentation.PlayableKitchenRoomCatalog
+  Entries:
+  - Id: A
+    Room: {fileID: 919132149155446097, guid: 12d3e6f31d6fd4f498b63b6109a7b91a, type: 3}
+    Preview: {fileID: 2800000, guid: c1f326d3b95640e5bf30087f5f539171, type: 3}
+  - Id: B
+    Room: {fileID: 919132149155446097, guid: 1956c5f8ab074a359b735a1a0a88a34d, type: 3}
+    Preview: {fileID: 2800000, guid: f4c91fc1017a47489d291cf1e0add995, type: 3}
+  - Id: C
+    Room: {fileID: 919132149155446097, guid: 8ea1b9f46a0a455193a6dde3d209ecbb, type: 3}
+    Preview: {fileID: 2800000, guid: 0dd8364880d74643b7c00e91066064e8, type: 3}

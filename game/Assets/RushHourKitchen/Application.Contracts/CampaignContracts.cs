@@ -39,7 +39,9 @@ namespace RHK.Application.Contracts
         public int Number {get;}
         public int DemandCount {get;}
         public int Goal {get;}
-        public CampaignShiftView(int number,int demandCount,int goal){Number=number;DemandCount=demandCount;Goal=goal;}
+        public string KitchenConfigurationId {get;}
+        public string KitchenConfigurationName {get;}
+        public CampaignShiftView(int number,int demandCount,int goal,string kitchenConfigurationId=null,string kitchenConfigurationName=null){Number=number;DemandCount=demandCount;Goal=goal;KitchenConfigurationId=kitchenConfigurationId;KitchenConfigurationName=kitchenConfigurationName;}
     }
     public sealed class CampaignSnapshot
     {

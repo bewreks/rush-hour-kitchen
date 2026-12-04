@@ -1,0 +1,44 @@
+Kitchen configuration source package v2
+
+A: accepted original shell and right hatch (anchor 6,8), no blocked cells.
+B: fixed 2x2 island at x4..5/y3..4; left hatch (0,8).
+C: fixed rear 2x3 divider x4..5/y5..7, connected front passage; left and right hatches (0,8),(6,8).
+All rooms have 10x8 cells of 0.5 m, usable floor 5x4 m.
+
+Each folder contains editable separate architecture objects in .blend, room-only .glb,
+three review views and socket-manifest.json. Runtime FBX lives under
+game/Assets/Art/KitchenConfigurations/. Window modules appear in review PNGs only;
+they are deliberately excluded from room exports and editable room .blend.
+Existing serving-hatch source/export remains the independent replacement module.
+Source manifests give mounting coordinates and clear passage extents.
+
+Generator: work/build_kitchen_rooms_v2.py
+Run from repository root with a working Blender 5.x CLI:
+  blender --background --python work/build_kitchen_rooms_v2.py
+It reads outputs/3d-assets-v1/kitchen-scene/kitchen.blend, preserves its SHA256,
+reuses existing geometry/materials and creates the v2 output files only.
+Source report verification.json records 25 BVH rays per opening plus solid lintel
+positive controls, exact blocked footprints and identical overall room bounds.
+A/B/C front views and C rear view were visually inspected.
+
+UI previews: work/export_kitchen_room_previews.py (Python + Pillow)
+  python work/export_kitchen_room_previews.py
+Preview output and provenance: game/Assets/RushHourKitchen/UI/Resources/UIReference/RoomPreviews/
+They contain architecture and separate fixed hatch(es), no chefs/movable equipment.
+
+Unity 6000.3.24f1 import/verification (do not run parallel Editor instances):
+  -batchmode -quit -projectPath game -executeMethod RHK.RoomsV2.Editor.RoomAssetsSetup.Configure
+Creates Presentation/Resources/PlayableKitchenRoomCatalog.asset.
+A retains the accepted G1Import/room.fbx; B/C use new room-only FBX models.
+The importer copies accepted model settings and external material mappings.
+It checks imported bounds/materials/clear passages/lintels/blocked obstacles and
+writes unity-import-verification.json. Source checks alone are not Unity acceptance.
+
+Catalog direct asset references use existing Resources composition. This package
+does not by itself establish asynchronous Addressables room loading.
+No new characters, paid services or TRELLIS generation were used.
+
+Repository source/accepted-kitchen.blend is a byte-for-byte read-only copy of
+the accepted source scene, included for fresh-checkout reproducibility.
+The generator uses this copy when the original local v1 path is absent.
+It does not modify either source. Generated v2 .blend files remain editable.

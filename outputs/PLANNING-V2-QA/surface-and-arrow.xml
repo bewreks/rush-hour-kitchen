@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Passed" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-04 20:45:55Z" end-time="2026-12-04 20:45:57Z" duration="2.2268655">
+  <test-suite type="TestSuite" id="1155" name="Rush Hour Kitchen" fullname="Rush Hour Kitchen" runstate="Runnable" testcasecount="113" result="Passed" start-time="2026-12-04 20:45:55Z" end-time="2026-12-04 20:45:57Z" duration="2.226866" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1047" name="RHK.Tests.G3.PlayMode.dll" fullname="E:/Work/rush-hour-kitchen/game/Library/ScriptAssemblies/RHK.Tests.G3.PlayMode.dll" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-12-04 20:45:55Z" end-time="2026-12-04 20:45:55Z" duration="0.130733" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="5264" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1048" name="RHK" fullname="RHK" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-12-04 20:45:55Z" end-time="2026-12-04 20:45:55Z" duration="0.129152" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1049" name="Tests" fullname="RHK.Tests" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-12-04 20:45:55Z" end-time="2026-12-04 20:45:55Z" duration="0.127720" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1050" name="G3" fullname="RHK.Tests.G3" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-12-04 20:45:55Z" end-time="2026-12-04 20:45:55Z" duration="0.126270" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1037" name="PlayableWorldTests" fullname="RHK.Tests.G3.PlayableWorldTests" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-04 20:45:55Z" end-time="2026-12-04 20:45:55Z" duration="0.122264" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1042" name="V2_WORLD_001_ApproachPatternMatchesReferenceTransparencyAndHasAFilledArrowhead" fullname="RHK.Tests.G3.PlayableWorldTests.V2_WORLD_001_ApproachPatternMatchesReferenceTransparencyAndHasAFilledArrowhead" methodname="V2_WORLD_001_ApproachPatternMatchesReferenceTransparencyAndHasAFilledArrowhead" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="198602296" result="Passed" start-time="2026-12-04 20:45:55Z" end-time="2026-12-04 20:45:55Z" duration="0.113731" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1143" name="RHK.UIFidelity.Captures.dll" fullname="E:/Work/rush-hour-kitchen/game/Library/ScriptAssemblies/RHK.UIFidelity.Captures.dll" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-04 20:45:55Z" end-time="2026-12-04 20:45:57Z" duration="2.082369" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="5264" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1144" name="RHK" fullname="RHK" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-04 20:45:55Z" end-time="2026-12-04 20:45:57Z" duration="2.082020" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1145" name="UIFidelity" fullname="RHK.UIFidelity" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-04 20:45:55Z" end-time="2026-12-04 20:45:57Z" duration="2.081707" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1146" name="Captures" fullname="RHK.UIFidelity.Captures" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-04 20:45:55Z" end-time="2026-12-04 20:45:57Z" duration="2.081391" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1135" name="NativeSurfaceApiProbe" fullname="RHK.UIFidelity.Captures.NativeSurfaceApiProbe" classname="RHK.UIFidelity.Captures.NativeSurfaceApiProbe" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-04 20:45:55Z" end-time="2026-12-04 20:45:57Z" duration="2.080910" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1138" name="ButtonPaintOrdering" fullname="RHK.UIFidelity.Captures.NativeSurfaceApiProbe.ButtonPaintOrdering" methodname="ButtonPaintOrdering" classname="RHK.UIFidelity.Captures.NativeSurfaceApiProbe" runstate="Runnable" seed="511908012" result="Passed" start-time="2026-12-04 20:45:55Z" end-time="2026-12-04 20:45:55Z" duration="0.372373" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="Category" value="UIFeatureProbe" />
+                  <property name="Timeout" value="90000" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1140" name="CoordinateAndStorageControlGrid" fullname="RHK.UIFidelity.Captures.NativeSurfaceApiProbe.CoordinateAndStorageControlGrid" methodname="CoordinateAndStorageControlGrid" classname="RHK.UIFidelity.Captures.NativeSurfaceApiProbe" runstate="Runnable" seed="927886685" result="Passed" start-time="2026-12-04 20:45:55Z" end-time="2026-12-04 20:45:55Z" duration="0.046579" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="Category" value="UIFeatureProbe" />
+                  <property name="Timeout" value="90000" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1139" name="ExplicitAlphaSourceBackgroundAtBothSizes" fullname="RHK.UIFidelity.Captures.NativeSurfaceApiProbe.ExplicitAlphaSourceBackgroundAtBothSizes" methodname="ExplicitAlphaSourceBackgroundAtBothSizes" classname="RHK.UIFidelity.Captures.NativeSurfaceApiProbe" runstate="Runnable" seed="53459201" result="Passed" start-time="2026-12-04 20:45:55Z" end-time="2026-12-04 20:45:57Z" duration="1.555079" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="Category" value="UIFeatureProbe" />
+                  <property name="Timeout" value="90000" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1136" name="PaperSurfaceRimGradientShadowAndContent" fullname="RHK.UIFidelity.Captures.NativeSurfaceApiProbe.PaperSurfaceRimGradientShadowAndContent" methodname="PaperSurfaceRimGradientShadowAndContent" classname="RHK.UIFidelity.Captures.NativeSurfaceApiProbe" runstate="Runnable" seed="1278847912" result="Passed" start-time="2026-12-04 20:45:57Z" end-time="2026-12-04 20:45:57Z" duration="0.039754" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="Category" value="UIFeatureProbe" />
+                  <property name="Timeout" value="90000" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1137" name="SharedButtonsPreserveTextGradientAndSubmit" fullname="RHK.UIFidelity.Captures.NativeSurfaceApiProbe.SharedButtonsPreserveTextGradientAndSubmit" methodname="SharedButtonsPreserveTextGradientAndSubmit" classname="RHK.UIFidelity.Captures.NativeSurfaceApiProbe" runstate="Runnable" seed="1691246406" result="Passed" start-time="2026-12-04 20:45:57Z" end-time="2026-12-04 20:45:57Z" duration="0.065474" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="Category" value="UIFeatureProbe" />
+                  <property name="Timeout" value="90000" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: E:/Work/rush-hour-kitchen/outputs/PLANNING-V2-QA/surface-and-arrow.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

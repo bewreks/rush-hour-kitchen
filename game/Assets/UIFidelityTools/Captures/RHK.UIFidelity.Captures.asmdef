@@ -13,7 +13,8 @@
     "RHK.Economy.Contracts",
     "RHK.UI",
     "RHK.UI.Navigation",
-    "RHK.Presentation"
+    "RHK.Presentation",
+    "RHK.Persistence"
   ],
   "optionalUnityReferences": [
     "TestAssemblies"

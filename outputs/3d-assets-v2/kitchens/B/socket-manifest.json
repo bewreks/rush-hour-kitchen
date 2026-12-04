@@ -1,0 +1,100 @@
+{
+  "id": "B",
+  "roomM": [
+    5,
+    4
+  ],
+  "tileM": 0.5,
+  "tiles": [
+    10,
+    8
+  ],
+  "blocked": [
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      5,
+      4
+    ]
+  ],
+  "sockets": [
+    {
+      "stationId": "serving-hatch",
+      "anchor": [
+        0,
+        8
+      ],
+      "rotation": 0,
+      "mountBlenderM": [
+        -1.5,
+        2.075,
+        0
+      ],
+      "mountUnityM": [
+        1.5,
+        0,
+        -2.075
+      ],
+      "socketXBlenderM": [
+        -2.5,
+        -0.5
+      ],
+      "socketZBlenderM": [
+        0,
+        1.52
+      ],
+      "clearXBlenderM": [
+        -2.15,
+        -0.85
+      ],
+      "clearZBlenderM": [
+        0.43,
+        1.08
+      ],
+      "wallYM": [
+        2,
+        2.15
+      ],
+      "floorReservationTiles": 0,
+      "replaceable": true,
+      "lampRemoved": true
+    }
+  ],
+  "checks": [
+    {
+      "stationId": "serving-hatch",
+      "clearFrontToRear25Rays": true,
+      "lintelPositiveControl": true
+    }
+  ],
+  "windowMergedIntoRoom": false,
+  "meshBoundsBlenderM": {
+    "min": [
+      -2.694999933242798,
+      -2.134999990463257,
+      -0.21000000834465027
+    ],
+    "max": [
+      2.6600000858306885,
+      2.194999933242798,
+      2.679999828338623
+    ]
+  },
+  "vertices": 8208,
+  "triangles": 15816,
+  "files": {
+    "blend": "kitchen-b.blend",
+    "glb": "kitchen-b.glb",
+    "fbx": "game\\Assets\\Art\\KitchenConfigurations\\kitchen-b.fbx"
+  }
+}

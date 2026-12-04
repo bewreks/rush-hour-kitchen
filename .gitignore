@@ -99,3 +99,19 @@ Thumbs.db
 /outputs/UI-FIDELITY-QA/final/runtime-portable/*-ui.png
 /outputs/UI-FIDELITY-QA/final/runtime-portable/*-world.png
 !/outputs/UI-FIDELITY-QA/final/runtime-portable/*.json
+
+# Planning-v2 reproducible checks and reviewed native captures (no logs/build caches).
+!/outputs/PLANNING-V2-QA/
+/outputs/PLANNING-V2-QA/*
+!/outputs/PLANNING-V2-QA/*.md
+!/outputs/PLANNING-V2-QA/*.json
+!/outputs/PLANNING-V2-QA/*.xml
+!/outputs/PLANNING-V2-QA/*.ps1
+!/outputs/PLANNING-V2-QA/captures/
+/outputs/PLANNING-V2-QA/captures/*
+!/outputs/PLANNING-V2-QA/captures/*.png
+/outputs/PLANNING-V2-QA/captures/*-ui.png
+/outputs/PLANNING-V2-QA/captures/*-world.png
+!/outputs/PLANNING-V2-QA/captures/*.geometry.json
+!/outputs/PLANNING-V2-QA/captures/scene-authoring.json
+!/outputs/PLANNING-V2-QA/captures/capture-result.json

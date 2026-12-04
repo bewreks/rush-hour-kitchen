@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-04 21:03:43Z" end-time="2026-12-04 21:03:44Z" duration="1.1327392">
+  <test-suite type="TestSuite" id="1157" name="Rush Hour Kitchen" fullname="Rush Hour Kitchen" runstate="Runnable" testcasecount="115" result="Passed" start-time="2026-12-04 21:03:43Z" end-time="2026-12-04 21:03:44Z" duration="1.132739" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1093" name="RHK.Tests.G4.PlayMode.dll" fullname="E:/Work/rush-hour-kitchen/game/Library/ScriptAssemblies/RHK.Tests.G4.PlayMode.dll" runstate="Runnable" testcasecount="35" result="Passed" start-time="2026-12-04 21:03:43Z" end-time="2026-12-04 21:03:44Z" duration="1.121271" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="28096" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1094" name="RHK" fullname="RHK" runstate="Runnable" testcasecount="35" result="Passed" start-time="2026-12-04 21:03:43Z" end-time="2026-12-04 21:03:44Z" duration="1.120502" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1095" name="Tests" fullname="RHK.Tests" runstate="Runnable" testcasecount="35" result="Passed" start-time="2026-12-04 21:03:43Z" end-time="2026-12-04 21:03:44Z" duration="1.119786" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1096" name="G4" fullname="RHK.Tests.G4" runstate="Runnable" testcasecount="35" result="Passed" start-time="2026-12-04 21:03:43Z" end-time="2026-12-04 21:03:44Z" duration="1.118946" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1055" name="CampaignPanelTests" fullname="RHK.Tests.G4.CampaignPanelTests" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-12-04 21:03:43Z" end-time="2026-12-04 21:03:44Z" duration="1.116778" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1079" name="V2_UI_004_EquipmentActionsAndReserveFitTheMinimumViewportAt105Percent" fullname="RHK.Tests.G4.CampaignPanelTests.V2_UI_004_EquipmentActionsAndReserveFitTheMinimumViewportAt105Percent" methodname="V2_UI_004_EquipmentActionsAndReserveFitTheMinimumViewportAt105Percent" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="1953018877" result="Passed" start-time="2026-12-04 21:03:43Z" end-time="2026-12-04 21:03:44Z" duration="0.883632" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=14 target=Button/home#481120296 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=16 target=Button/home#481120296 related=null focus=Button/home#481120296 world=VisualElement/world-area#696997960 modal=False capture=True keyboardFrame=16 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=16 target=Button/equipment-tab-catalog#912637520 related=null focus=null world=VisualElement/world-area#696997960 modal=True capture=True keyboardFrame=16 page=Kitchen
+RHK_EQUIPMENT_GRID equipment-grid world=(x:209.52, y:254.29, width:800.00, height:266.67) layout=(x:0.00, y:81.90, width:800.00, height:266.67) height=266.6667 flexShrink=0; equipment-message world=(x:209.52, y:520.95, width:800.00, height:18.10) layout=(x:0.00, y:348.57, width:800.00, height:18.10) height=18.09528 flexShrink=0; vertical gap=0
+RHK_EQUIPMENT_GRID equipment-grid world=(x:209.52, y:254.29, width:800.00, height:266.67) layout=(x:0.00, y:81.90, width:800.00, height:266.67) height=266.6667 flexShrink=0; equipment-close world=(x:209.52, y:539.05, width:800.00, height:44.76) layout=(x:0.00, y:366.67, width:800.00, height:44.76) height=44.7619 flexShrink=0; vertical gap=18.09528
+RHK_EQUIPMENT_GRID equipment-grid world=(x:209.52, y:227.62, width:800.00, height:265.71) layout=(x:0.00, y:81.90, width:800.00, height:265.71) height=265.7143 flexShrink=0; equipment-message world=(x:209.52, y:493.33, width:800.00, height:18.10) layout=(x:0.00, y:347.62, width:800.00, height:18.10) height=18.09525 flexShrink=0; vertical gap=-3.051758E-05
+RHK_EQUIPMENT_GRID equipment-grid world=(x:209.52, y:227.62, width:800.00, height:265.71) layout=(x:0.00, y:81.90, width:800.00, height:265.71) height=265.7143 flexShrink=0;  world=(x:209.52, y:511.43, width:800.00, height:46.67) layout=(x:0.00, y:365.71, width:800.00, height:46.67) height=46.66669 flexShrink=1; vertical gap=18.09521
+RHK_EQUIPMENT_GRID equipment-grid world=(x:209.52, y:227.62, width:800.00, height:265.71) layout=(x:0.00, y:81.90, width:800.00, height:265.71) height=265.7143 flexShrink=0; equipment-close world=(x:209.52, y:565.71, width:800.00, height:44.76) layout=(x:0.00, y:420.00, width:800.00, height:44.76) height=44.7619 flexShrink=0; vertical gap=72.38092
+RHK_EQUIPMENT_GRID equipment-grid world=(x:209.52, y:227.62, width:800.00, height:265.71) layout=(x:0.00, y:81.90, width:800.00, height:265.71) height=265.7143 flexShrink=0; equipment-message world=(x:209.52, y:493.33, width:800.00, height:18.10) layout=(x:0.00, y:347.62, width:800.00, height:18.10) height=18.09525 flexShrink=0; vertical gap=-3.051758E-05
+RHK_EQUIPMENT_GRID equipment-grid world=(x:209.52, y:227.62, width:800.00, height:265.71) layout=(x:0.00, y:81.90, width:800.00, height:265.71) height=265.7143 flexShrink=0;  world=(x:209.52, y:511.43, width:800.00, height:46.67) layout=(x:0.00, y:365.71, width:800.00, height:46.67) height=46.66669 flexShrink=1; vertical gap=18.09521
+RHK_EQUIPMENT_GRID equipment-grid world=(x:209.52, y:227.62, width:800.00, height:265.71) layout=(x:0.00, y:81.90, width:800.00, height:265.71) height=265.7143 flexShrink=0; equipment-close world=(x:209.52, y:565.71, width:800.00, height:44.76) layout=(x:0.00, y:420.00, width:800.00, height:44.76) height=44.7619 flexShrink=0; vertical gap=72.38092
+]]></output>
+              </test-case>
+              <test-case id="1080" name="V2_UI_005_PlanningInspectorEquipmentAndStorageActionsStayVisibleWithoutOverlapAt105Percent" fullname="RHK.Tests.G4.CampaignPanelTests.V2_UI_005_PlanningInspectorEquipmentAndStorageActionsStayVisibleWithoutOverlapAt105Percent" methodname="V2_UI_005_PlanningInspectorEquipmentAndStorageActionsStayVisibleWithoutOverlapAt105Percent" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="1972907958" result="Passed" start-time="2026-12-04 21:03:44Z" end-time="2026-12-04 21:03:44Z" duration="0.220152" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=27 target=Button/home#533094400 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Kitchen
+Saving results to: E:/Work/rush-hour-kitchen/outputs/PLANNING-V2-QA/equipment-geometry.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

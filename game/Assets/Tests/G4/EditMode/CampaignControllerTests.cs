@@ -153,7 +153,7 @@ namespace RHK.Tests.G4
                 Assert.That(repository.Primary,Is.EqualTo(primary));Assert.That(repository.Backup,Is.EqualTo("bad backup"));Assert.That(repository.Writes,Is.Zero);
                 await Act(controller,GameActionKind.AcceptNoSave);await Act(controller,GameActionKind.NewCampaign);
                 Assert.That(controller.CurrentSession.Snapshot.Campaign.SaveStatus,Is.EqualTo(CampaignSaveStatus.Volatile));
-                Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(220));Assert.That(repository.Writes,Is.Zero);
+                Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(500));Assert.That(controller.CurrentSession.Snapshot.Equipment.Owned,Is.Empty);Assert.That(repository.Writes,Is.Zero);
             }
         }
         [Test] public async Task G4_SAVE_FLOW_003_FailedPurchaseLeavesWalletAndStockUnchangedUntilExplicitVolatileConsent()
@@ -190,6 +190,9 @@ namespace RHK.Tests.G4
                 Assert.That((await controller.ExecuteAsync(new GameAction(GameActionKind.PlaceStation,"prep-counter",anchor:new Cell(9,7)),None)).Succeeded,Is.False);
                 Assert.That(repository.Writes,Is.EqualTo(writes));Assert.That(controller.CurrentSession.Snapshot.Error,Is.Not.Null.And.Not.Empty);
                 await Act(controller,GameActionKind.ResetLayout);
+                Assert.That(controller.CurrentSession.Snapshot.Shift.Stations.All(s=>s.IsFixed),Is.True,"Reset returns movable equipment to the permanent store.");
+                Assert.That(controller.CurrentSession.Snapshot.Equipment.Owned.Count,Is.EqualTo(4));
+                await Act(controller,GameActionKind.DeployEquipment,"prep-counter",anchor:new Cell(0,2));
                 var baseline=controller.CurrentSession.Snapshot.Shift.Stations.Single(s=>s.Id=="prep-counter");Assert.That(baseline.Anchor,Is.EqualTo(new Cell(0,2)));Assert.That(baseline.Rotation,Is.Zero);
             }
         }
@@ -380,11 +383,11 @@ namespace RHK.Tests.G4
         public async Task G4_FLOW_006_SelectedNonFridgeAndChefSurvivePersistentCandidatesAndFailedAcknowledgement(bool nextPlanEditor)
         {
             var codec=new JsonCampaignSaveCodec();var repository=new MemoryCampaignRepository();
-            if(nextPlanEditor)repository.Primary=codec.Encode(ThroughThreeResults());
+            repository.Primary=codec.Encode(nextPlanEditor?ThroughThreeResults():CampaignFixtures.Initial());
             using(var controller=new CampaignController(repository,codec))
             {
                 Assert.That((await controller.InitializeAsync(None)).Succeeded,Is.True);
-                if(!nextPlanEditor)await Act(controller,GameActionKind.NewCampaign);
+                if(!nextPlanEditor)await Act(controller,GameActionKind.Navigate,page:GamePage.Menu);
                 await Act(controller,GameActionKind.SkipTutorial);await Act(controller,GameActionKind.Navigate,page:GamePage.Kitchen);
                 Assert.That(controller.CurrentSession.Snapshot.Campaign.IsEditingNextPlan,Is.EqualTo(nextPlanEditor));
                 await Act(controller,GameActionKind.SelectStation,"prep-counter");await Act(controller,GameActionKind.SelectChef,"timur");
@@ -415,6 +418,17 @@ namespace RHK.Tests.G4
             var state=CampaignFixtures.Initial();var goals=new[]{6,9,10};var demands=new[]{10,14,16};
             for(int i=0;i<3;i++)
             {
+                if(i==2)
+                {
+                    // Fixture for selection/replay tests: explicitly install owned items in roomB,
+                    // whose west hatch would be obstructed by the old roomA fridge position.
+                    state.Plan.Stations=CampaignKitchenConfigurations.CreateLayout(3,new[]{
+                        new RHK.Kitchen.Contracts.StationPlacement("fridge","kitchen",RHK.Kitchen.Contracts.StationKind.Fridge,new Cell(0,5)),
+                        new RHK.Kitchen.Contracts.StationPlacement("prep-counter","kitchen",RHK.Kitchen.Contracts.StationKind.Prep,new Cell(0,2)),
+                        new RHK.Kitchen.Contracts.StationPlacement("single-stove","kitchen",RHK.Kitchen.Contracts.StationKind.Stove,new Cell(6,6)),
+                        new RHK.Kitchen.Contracts.StationPlacement("assembly-counter","kitchen",RHK.Kitchen.Contracts.StationKind.Assembly,new Cell(6,2))
+                    }).Stations.Select(CampaignKitchenConfigurations.ToSave).ToArray();
+                }
                 int revenue=goals[i]*14;var result=new ResultSave {ShiftNumber=i+1,AttemptId=state.AttemptId,Seed=(uint)(i+1),Delivered=goals[i],Missed=demands[i]-goals[i],PotentialDemand=demands[i],Revenue=revenue,FixedCosts=50,Money=state.Checkpoint.Money+revenue-50,GoalReached=true,Stars=1,DeliveredElapsedTicks=500L*goals[i]};
                 state=RHK.Campaign.CampaignProgression.ReplaceResult(state,result);
                 if(i<2)state=CampaignRules.ConfirmAdvance(state,state.Plan,RHK.Economy.Contracts.UpgradeFlags.None).Candidate;
@@ -422,7 +436,13 @@ namespace RHK.Tests.G4
             return state;
         }
         private static async Task<CampaignController> Fresh(MemoryCampaignRepository repository)
-        {var controller=new CampaignController(repository,new JsonCampaignSaveCodec());Assert.That((await controller.InitializeAsync(None)).Succeeded,Is.True);await Act(controller,GameActionKind.NewCampaign);return controller;}
+        {
+            // Preserve the funded/equipped G4 integration baseline as an explicit imported campaign.
+            // New planning tests separately exercise the real empty-kitchen NewCampaign path.
+            var codec=new JsonCampaignSaveCodec();Assert.That((await repository.WriteAsync(codec.Encode(CampaignFixtures.Initial()),null,None)).Succeeded,Is.True);
+            var controller=new CampaignController(repository,codec);Assert.That((await controller.InitializeAsync(None)).Succeeded,Is.True);
+            await Act(controller,GameActionKind.Navigate,page:GamePage.Menu);return controller;
+        }
         private static Task Shopping(CampaignController c)=>Act(c,GameActionKind.Navigate,page:GamePage.Shopping);
         private static async Task Act(CampaignController c,GameActionKind kind,string id=null,int value=0,GamePage page=GamePage.MainMenu,Cell anchor=default)
         {var result=await c.ExecuteAsync(new GameAction(kind,id,value,page:page,anchor:anchor),None);Assert.That(result.Succeeded,Is.True,kind+": "+result.Failure+" "+result.Detail);}

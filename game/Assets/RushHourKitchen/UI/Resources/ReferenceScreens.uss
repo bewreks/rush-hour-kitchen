@@ -323,3 +323,9 @@
 .page-service .dense-orders .order-food { width: 30px; height: 30px; }
 
 .page-service .station-callout-progress { padding: 0; -unity-text-align: middle-center; font-size: 12.8px; color: #493326; }
+
+/* Screen height classes own preview sizing; avoid stale pre-layout inline sizes. */
+.page-campaign .campaign-preview { height: 190px; }
+.compact.page-campaign .campaign-preview { height: 150px; }
+.compact.page-campaign.campaign-complete .campaign-preview { height: 130px; }
+.compact.page-campaign.campaign-volatile .campaign-preview { height: 110px; }

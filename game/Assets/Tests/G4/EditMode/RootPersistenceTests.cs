@@ -38,12 +38,13 @@ namespace RHK.Tests.G4
         [TestCase(0)] [TestCase(1)] [TestCase(2)] [TestCase(3)] [TestCase(4)]
         public void G4_CODEC_003_CorruptionOrNoncanonicalPayloadNeverSilentlyInheritsDefaults(int fault)
         {
-            string wire = codec.Encode(Data()); var envelope = JsonUtility.FromJson<Wire>(wire);
+            var data=Data();string wire = codec.Encode(data); var envelope = JsonUtility.FromJson<Wire>(wire);
+            string schemaField="\"SchemaVersion\":"+data.SchemaVersion+",";
             if (fault == 0) { envelope.Payload = envelope.Payload.Replace("salad", "broken"); }
-            if (fault == 1) { envelope.Payload = envelope.Payload.Replace("\"SchemaVersion\":1,", ""); envelope.Sha256 = Digest(envelope.Payload); }
+            if (fault == 1) { envelope.Payload = envelope.Payload.Replace(schemaField, ""); envelope.Sha256 = Digest(envelope.Payload); }
             if (fault == 2) { envelope.Payload = envelope.Payload.Substring(0, envelope.Payload.Length - 1) + ",\"UnknownField\":42}"; envelope.Sha256 = Digest(envelope.Payload); }
             if (fault == 3) { envelope.FormatVersion = 2; }
-            if (fault == 4) { envelope.Payload = envelope.Payload.Insert(1, "\"SchemaVersion\":1,"); envelope.Sha256 = Digest(envelope.Payload); }
+            if (fault == 4) { envelope.Payload = envelope.Payload.Insert(1, schemaField); envelope.Sha256 = Digest(envelope.Payload); }
             Assert.That(codec.TryDecode(JsonUtility.ToJson(envelope), out var decoded), Is.False);
             Assert.That(decoded, Is.Null);
         }

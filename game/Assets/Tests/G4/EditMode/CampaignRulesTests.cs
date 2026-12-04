@@ -91,6 +91,7 @@ namespace RHK.Tests.G4
         {
             var state = CampaignFixtures.Initial();
             var counts = new[] {10,14,16,17,18,20}; var goals = new[] {6,9,10,11,12,14};
+            var ownedIds=state.Checkpoint.Equipment.Select(e=>e.Id).ToArray();
             for (int shift = 1; shift <= 6; shift++)
             {
                 Assert.That(state.ShiftNumber, Is.EqualTo(shift));
@@ -101,8 +102,18 @@ namespace RHK.Tests.G4
                 var unlocked = BaselineRecipes.All.Where(recipe=>CampaignProgression.IsRecipeUnlocked(recipe.UnlockedAfterShift,state)).Select(recipe=>recipe.Id).ToArray();
                 Assert.That(unlocked.Contains("sandwich"), Is.EqualTo(shift>=2)); Assert.That(unlocked.Contains("stew"), Is.EqualTo(shift>=3)); Assert.That(unlocked.Contains("cheese-salad"), Is.EqualTo(shift>=4));
                 Assert.That(CampaignProgression.CompletedCount(state), Is.EqualTo(shift));
-                var decision = CampaignRules.ConfirmAdvance(state,state.Plan,UpgradeFlags.None);
-                if (shift<6) { Assert.That(decision.Succeeded, Is.True, decision.Result.Detail); state=decision.Candidate; }
+                var nextPlan=CampaignSaveCopy.Clone(state.Plan);
+                // The fifth shift is a cold-only brief; preparation must follow its real menu contract.
+                if(shift==4)nextPlan.Menu=new[]{"salad","sandwich","cheese-salad"};
+                if(shift==5)nextPlan.Menu=new[]{"salad","burger","soup"};
+                var decision = CampaignRules.ConfirmAdvance(state,nextPlan,UpgradeFlags.None);
+                if (shift<6)
+                {
+                    Assert.That(decision.Succeeded, Is.True, decision.Result.Detail); state=decision.Candidate;
+                    CollectionAssert.AreEquivalent(ownedIds,state.Checkpoint.Equipment.Select(e=>e.Id),"Changing physical rooms preserves purchased ownership.");
+                    if(shift==2||shift==4)Assert.That(state.Plan.Stations.All(s=>s.IsFixed),Is.True,"A new room returns movable objects to the permanent store.");
+                    Assert.That(CampaignKitchenConfigurations.Id(state.ShiftNumber),Is.EqualTo(shift<2?"A":shift<4?"B":"C"));
+                }
                 else { Assert.That(state.CampaignComplete, Is.True); Assert.That(decision.Result.Failure, Is.EqualTo(FailureCode.InvalidPhase)); }
             }
         }

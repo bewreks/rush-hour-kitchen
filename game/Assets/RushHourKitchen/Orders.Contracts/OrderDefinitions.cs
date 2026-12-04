@@ -42,8 +42,9 @@ namespace RHK.Orders.Contracts
         public long Id { get; }
         public int AtTick { get; }
         public string RecipeId { get; }
-        public DemandRequest(long id, int atTick, string recipeId)
-        { if (id <= 0 || atTick < 0 || string.IsNullOrWhiteSpace(recipeId)) throw new ArgumentException("Invalid demand."); Id = id; AtTick = atTick; RecipeId = recipeId; }
+        public string ServingTargetId {get;}
+        public DemandRequest(long id, int atTick, string recipeId,string servingTargetId=null)
+        { if (id <= 0 || atTick < 0 || string.IsNullOrWhiteSpace(recipeId)||servingTargetId!=null&&string.IsNullOrWhiteSpace(servingTargetId)) throw new ArgumentException("Invalid demand."); Id = id; AtTick = atTick; RecipeId = recipeId; ServingTargetId=servingTargetId; }
     }
     public enum OrderStatus { Active, Delivered, Lost }
     public enum ProductLocation { ReservedRaw, Buffer, Carried, Processing, Discarded, Served }

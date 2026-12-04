@@ -8,6 +8,9 @@ using RHK.Application;
 using RHK.Application.Contracts;
 using RHK.Bootstrap;
 using RHK.Campaign.Contracts;
+using RHK.Core;
+using RHK.Kitchen.Contracts;
+using System.Linq;
 using RHK.Persistence;
 using RHK.Presentation;
 using Unity.Cinemachine;
@@ -51,7 +54,8 @@ namespace RHK.Tests.G4
             Assert.That(oldSession.Execute(new GameAction(GameActionKind.SelectStation,"fridge")).Failure,Is.EqualTo(FailureCode.Disposed));
             Assert.That(campaign.CurrentShift.Session,Is.SameAs(controller.CurrentSession));
             Assert.That(campaign.CurrentShift.GetComponentsInChildren<UIDocument>(true).Length,Is.EqualTo(1));
-            Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(220));
+            Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(500));
+            Assert.That(controller.CurrentSession.Snapshot.Equipment.Owned,Is.Empty);
         }
         [UnityTest] public IEnumerator G4_SCOPE_002_DestroyingCampaignCancelsItsInitialLoaderAndLateReadCannotAdoptIntoTheReplacement()
         {
@@ -67,6 +71,29 @@ namespace RHK.Tests.G4
             Assert.That(app.CurrentCampaign.Controller,Is.Not.SameAs(oldController));
             Assert.That(app.CurrentCampaign.Controller.Export().CampaignId,Is.Not.EqualTo("qa-late-old-campaign"));
             Assert.That(app.CurrentCampaign.CurrentShift.Session.Snapshot.HasCampaign,Is.False);
+        }
+        [UnityTest] public IEnumerator V2_SCOPE_001_BuyDeployAndStoreReconcileTheActualSceneByOwnedIdentity()
+        {
+            var repository=new Repository();app.SaveRepositoryOverride=repository;yield return StartApp();var campaign=app.CurrentCampaign;var controller=campaign.Controller;
+            yield return Completed(controller.ExecuteAsync(new GameAction(GameActionKind.NewCampaign),CancellationToken.None),true);
+            yield return Completed(controller.ExecuteAsync(new GameAction(GameActionKind.SkipTutorial),CancellationToken.None),true);
+            yield return Completed(controller.ExecuteAsync(new GameAction(GameActionKind.Navigate,page:GamePage.Kitchen),CancellationToken.None),true);
+            var loop=campaign.CurrentShift.Container.Resolve<GameLoop>();
+            Assert.That(controller.CurrentSession.Snapshot.Shift.Stations.Count(s=>!s.IsFixed),Is.Zero);
+            var ids=new System.Collections.Generic.List<string>();
+            for(int i=0;i<2;i++)
+            {
+                yield return Completed(controller.ExecuteAsync(new GameAction(GameActionKind.BuyEquipment,value:(int)StationKind.Prep),CancellationToken.None),true);
+                string id=controller.CurrentSession.Snapshot.Equipment.Owned.Single(e=>!ids.Contains(e.Id)).Id;ids.Add(id);yield return null;
+                Assert.That(loop.World.Root.Find(id),Is.Null,"Buying into the warehouse cannot create an already-installed model.");
+                yield return Completed(controller.ExecuteAsync(new GameAction(GameActionKind.DeployEquipment,id,anchor:new Cell(i*3,2)),CancellationToken.None),true);yield return null;
+                var model=loop.World.Root.Find(id);Assert.That(model,Is.Not.Null);Assert.That(model.GetComponentsInChildren<Renderer>(true).Length,Is.GreaterThan(0));
+                Assert.That(model.position,Is.EqualTo(KitchenCoordinateMapper.StationPosition(controller.CurrentSession.Snapshot.Shift.Stations.Single(s=>s.Id==id))));
+            }
+            Assert.That(loop.World.Root.Find(ids[0]),Is.Not.SameAs(loop.World.Root.Find(ids[1])));
+            yield return Completed(controller.ExecuteAsync(new GameAction(GameActionKind.StoreEquipment,ids[0]),CancellationToken.None),true);yield return null;yield return null;
+            Assert.That(loop.World.Root.Find(ids[0]),Is.Null);Assert.That(loop.World.Root.Find(ids[1]),Is.Not.Null);
+            Assert.That(controller.CurrentSession.Snapshot.Equipment.Owned.Count,Is.EqualTo(2));Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(380));
         }
         private IEnumerator StartApp()
         {appObject.SetActive(true);yield return null;yield return null;app.NewCampaign(GamePage.MainMenu);yield return null;yield return null;}

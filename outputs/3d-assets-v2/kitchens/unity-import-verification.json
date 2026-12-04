@@ -1,0 +1,60 @@
+{
+    "editor": "6000.3.24f1",
+    "passed": true,
+    "rooms": [
+        {
+            "id": "A",
+            "path": "Assets/Art/G1Import/room.fbx",
+            "dimensions": {
+                "x": 5.354999542236328,
+                "y": 2.890000104904175,
+                "z": 4.329999923706055
+            },
+            "renderers": 1,
+            "materials": 10,
+            "clearRays": 25,
+            "obstacleCells": 0,
+            "boundsMatch": true,
+            "materialsAssigned": true,
+            "openingsClear": true,
+            "lintelsPresent": true,
+            "obstaclesMatch": true
+        },
+        {
+            "id": "B",
+            "path": "Assets/Art/KitchenConfigurations/kitchen-b.fbx",
+            "dimensions": {
+                "x": 5.354999542236328,
+                "y": 2.890000104904175,
+                "z": 4.329999923706055
+            },
+            "renderers": 1,
+            "materials": 10,
+            "clearRays": 25,
+            "obstacleCells": 4,
+            "boundsMatch": true,
+            "materialsAssigned": true,
+            "openingsClear": true,
+            "lintelsPresent": true,
+            "obstaclesMatch": true
+        },
+        {
+            "id": "C",
+            "path": "Assets/Art/KitchenConfigurations/kitchen-c.fbx",
+            "dimensions": {
+                "x": 5.354999542236328,
+                "y": 2.890000104904175,
+                "z": 4.329999923706055
+            },
+            "renderers": 1,
+            "materials": 10,
+            "clearRays": 50,
+            "obstacleCells": 6,
+            "boundsMatch": true,
+            "materialsAssigned": true,
+            "openingsClear": true,
+            "lintelsPresent": true,
+            "obstaclesMatch": true
+        }
+    ]
+}

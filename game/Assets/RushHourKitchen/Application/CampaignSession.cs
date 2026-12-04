@@ -23,7 +23,10 @@ namespace RHK.Application
         public PlayableSession ActiveCore=>active;
         public CampaignSave Context=>context;
         public GamePage? OwnedPage=>ownedPage;
-        public PlanSave NextPlan=>CampaignSaveCopy.Clone(editor!=null?editor.ExportPlan():nextPlan??active.ExportPlan());
+        public PlanSave NextPlan
+        {
+            get {var plan=CampaignSaveCopy.Clone(editor!=null?editor.ExportPlan():nextPlan??active.ExportPlan());if(context.ShiftNumber<6)CampaignKitchenConfigurations.AdaptPlan(plan,context.ShiftNumber+1);return plan;}
+        }
         public UpgradeFlags SelectedUpgrade {get;private set;}
         public bool IsDisposed=>disposed;
         public bool IsEditingNextPlan=>editor!=null;
@@ -42,7 +45,7 @@ namespace RHK.Application
             {
                 if(cached!=null)return cached;var source=Core.Snapshot;var campaign=owner.View(this);
                 return cached=new GameSnapshot(ownedPage??source.Page,source.Shift,source.Layout,source.Recipes,source.Crew,source.Cart,source.DraftMenu,source.DraftCrew,source.Issues,source.SelectedStationId,source.SelectedChefId,LastError??source.Error,
-                    owner.HasCampaign,source.ContinuePage,source.CanStart,source.CartPaid,source.PreviousAttempt,source.Report,source.ForecastStoveTicks,campaign);
+                    owner.HasCampaign,source.ContinuePage,source.CanStart,source.CartPaid,source.PreviousAttempt,source.Report,source.ForecastStoveTicks,campaign,EquipmentRules.View(context,source,source.Shift.Phase==ShiftPhase.Preparation&&ownedPage==null,source.Shift.Phase==ShiftPhase.Preparation&&ownedPage==null&&editor==null&&!context.ResultPending),CampaignKitchenConfigurations.Id(editor!=null?context.ShiftNumber+1:context.ShiftNumber),CampaignKitchenConfigurations.Name(editor!=null?context.ShiftNumber+1:context.ShiftNumber));
             }
         }
         public CommandResult Execute(GameAction action)
@@ -87,9 +90,9 @@ namespace RHK.Application
             if(result.Succeeded)AdvanceTutorial(action);
             return result;
         }
-        internal PlayableSession CreateEditorCandidate()
+        internal PlayableSession CreateEditorCandidate(PlanSave plan=null)
         {
-            var candidate=new PlayableSession(NextContext(),Core.Snapshot.Page);
+            var next=NextContext();if(plan!=null)next.Plan=CampaignSaveCopy.Clone(plan);var candidate=new PlayableSession(next,Core.Snapshot.Page);
             candidate.CopyPresentationSelection(Core.Snapshot);return candidate;
         }
         internal void ReplaceEditor(PlayableSession next,CampaignSave newContext)
@@ -106,8 +109,8 @@ namespace RHK.Application
             var next=CampaignSaveCopy.Clone(context);next.ShiftNumber++;next.Seed=CampaignScenarios.Seed(next.ShiftNumber);next.CompletedResults=context.CompletedResults.Concat(new[]{context.CurrentResult}).Select(CampaignSaveCopy.Clone).ToArray();
             next.CurrentResult=null;next.ResultPending=false;next.Phase=0;next.CampaignComplete=false;next.Plan=NextPlan;next.Plan.CartPaid=false;
             if(next.Plan.Menu.Length==3)next.Plan.ConfirmedMenu=next.Plan.Menu.ToArray();if(next.Plan.Crew.Length==2)next.Plan.ConfirmedCrew=next.Plan.Crew.Select(CampaignSaveCopy.Clone).ToArray();
-            next.Checkpoint=new CheckpointSave {Money=context.CurrentResult.Money,Upgrades=context.Checkpoint.Upgrades,IntershiftChoiceCommitted=true,Stock=context.CurrentResult.AvailableStock.Select(CampaignSaveCopy.Clone).ToArray()};
-            return next;
+            next.Checkpoint=new CheckpointSave {Money=context.CurrentResult.Money,Equipment=context.Checkpoint.Equipment.Select(CampaignSaveCopy.Clone).ToArray(),NextEquipmentId=context.Checkpoint.NextEquipmentId,Upgrades=context.Checkpoint.Upgrades,IntershiftChoiceCommitted=true,Stock=context.CurrentResult.AvailableStock.Select(CampaignSaveCopy.Clone).ToArray()};
+            CampaignKitchenConfigurations.AdaptPlan(next.Plan,next.ShiftNumber);return next;
         }
         public ResourceQuote QuoteUpgrade()
         {
@@ -124,7 +127,7 @@ namespace RHK.Application
             int step=context.TutorialCompleted;
             if(context.ShiftNumber!=1)return step;
             if(action.Kind==GameActionKind.Start&&step<3)return 3;
-            bool done=step==0&&(action.Kind==GameActionKind.PlaceStation||action.Kind==GameActionKind.RotateStation)||step==1&&action.Kind==GameActionKind.ToggleChef&&prospective.DraftCrew.Count==2||step==3&&action.Kind==GameActionKind.SelectStation&&prospective.Shift.Tasks.Any(t=>t.StationId==action.TargetId)||step==4&&action.Kind==GameActionKind.TogglePause;
+            bool done=step==0&&(action.Kind==GameActionKind.PlaceStation||action.Kind==GameActionKind.RotateStation||action.Kind==GameActionKind.DeployEquipment)||step==1&&action.Kind==GameActionKind.ToggleChef&&prospective.DraftCrew.Count==2||step==3&&action.Kind==GameActionKind.SelectStation&&prospective.Shift.Tasks.Any(t=>t.StationId==action.TargetId)||step==4&&action.Kind==GameActionKind.TogglePause;
             return done?Math.Min(5,step+1):step;
         }
         private void AdvanceTutorial(GameAction action)

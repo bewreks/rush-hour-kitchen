@@ -49,7 +49,15 @@ namespace RHK.UI
             {var line=new VisualElement();line.AddToClassList("legend-row");var swatch=new VisualElement();swatch.AddToClassList("swatch");swatch.AddToClassList(entry.Item1);line.Add(swatch);Text(line,entry.Item2,"legend-text");legend.Add(line);}
             inspector.Insert(inspector.IndexOf(placementStatus)+1,legend);
             var hint=Text(inspector,"Нажмите зелёную клетку или перетащите станцию. Синий подход должен оставаться свободным.","inspector-hint");hint.style.marginTop=StyleKeyword.Auto;
-            var stageTop=new VisualElement();stageTop.AddToClassList("stage-toolbar");worldArea.Insert(0,stageTop);Text(stageTop,"Кухня 5 × 4 м","stage-meta");Text(stageTop,"Плитка и шаг 0,5 м","stage-meta");
+            if(state.Equipment!=null)
+            {
+                inspector.AddToClassList("equipment-inspector");hint.style.display=DisplayStyle.None;
+                var storage=new VisualElement{name="equipment-storage-actions"};storage.AddToClassList("equipment-storage-actions");inspector.Insert(inspector.IndexOf(inspector.Q<Button>("reset-layout")),storage);
+                storage.Add(inspector.Q<Button>("store-selected-equipment"));storage.Add(inspector.Q<Button>("reset-layout"));
+                storage.Q<Button>("store-selected-equipment").tooltip="Убрать выбранную станцию на постоянный склад";
+                storage.Q<Button>("reset-layout").tooltip="Убрать все переносимые станции на постоянный склад";
+            }
+            var stageTop=new VisualElement();stageTop.AddToClassList("stage-toolbar");worldArea.Insert(0,stageTop);var roomLabel=Text(stageTop,"Кухня 5 × 4 м","stage-meta");roomLabel.name="kitchen-configuration";Text(stageTop,"Плитка и шаг 0,5 м","stage-meta");
             screen.Q<Label>("world-hint").text="Мышь — перенос · Стрелки — шаг · R / Shift+R — поворот · ПКМ — камера · Колесо — масштаб";
             BuildReferenceCrew(state,false);
             var condition=screen.Q("shift-condition");if(condition!=null)crewBar.Add(condition);
@@ -100,9 +108,14 @@ namespace RHK.UI
                 var station=state.Shift.Stations.FirstOrDefault(s=>s.Id==state.SelectedStationId);if(station!=null)
                 {
                     inspectorRole.text=station.Kind==StationKind.Fridge?"ХРАНЕНИЕ":station.Kind==StationKind.Prep?"ПОДГОТОВКА":station.Kind==StationKind.Stove?"ГОРЯЧИЙ ЦЕХ":station.Kind==StationKind.Assembly?"СБОРКА":"ВЫДАЧА";
-                    inspectorName.text=station.Kind==StationKind.Assembly?"Стол сборки":StationName(station.Kind);inspectorDimensions.text=station.IsFixed?"Встроено в стену":station.Width+" × "+station.Height+" клетки";
+                    inspectorName.text=StationDisplayName(state,station);inspectorDimensions.text=station.IsFixed?"Встроено в стену":station.Width+" × "+station.Height+" клетки";
                     rotationLabel.text=station.IsFixed?"Фиксированная станция":"Поворот "+station.Rotation*90+"°";
                 }
+                else{inspectorRole.text="ОБОРУДОВАНИЕ";inspectorName.text="Кухня пуста";inspectorDimensions.text="Купите и поставьте станции";rotationLabel.text="";}
+                if(state.Equipment!=null){bool movable=station!=null&&!station.IsFixed;rotationLabel.style.display=movable?DisplayStyle.Flex:DisplayStyle.None;screen.Q<Button>("rotate-station").style.display=movable?DisplayStyle.Flex:DisplayStyle.None;}
+                var store=screen.Q<Button>("store-selected-equipment");if(store!=null){bool canStore=state.Equipment?.Owned.Any(i=>i.Id==state.SelectedStationId&&i.CanStore)==true;store.style.display=canStore?DisplayStyle.Flex:DisplayStyle.None;}
+                var reset=screen.Q<Button>("reset-layout");if(reset!=null&&state.Equipment!=null)reset.text="Всё на склад";
+                var roomLabel=screen.Q<Label>("kitchen-configuration");if(roomLabel!=null)roomLabel.text=(state.KitchenConfigurationName??"Кухня")+" · 5 × 4 м";
                 bool blocked=state.Issues.Any(i=>i.BlocksStart);placementStatus.text=dragging?"Перенос: допустимость показывает контур":blocked?"! Проверьте доступность станций":"✓ Положение допустимо";placementStatus.EnableInClassList("invalid",blocked&&!dragging);
                 serviceStatus.style.display=state.Issues.Count>0?DisplayStyle.Flex:DisplayStyle.None;
             }

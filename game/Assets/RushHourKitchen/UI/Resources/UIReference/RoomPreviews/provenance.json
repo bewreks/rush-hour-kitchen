@@ -1,0 +1,45 @@
+{
+  "origin": "Local Blender 5.3 procedural rearrangement of accepted kitchen scene; reviewed actual geometry, no image generation",
+  "roomSource": "outputs/3d-assets-v1/kitchen-scene/kitchen.blend",
+  "sourceGenerator": "work/build_kitchen_rooms_v2.py",
+  "previewGenerator": "work/export_kitchen_room_previews.py",
+  "resize": "Pillow LANCZOS, RGBA",
+  "contains": "Empty architecture plus separate existing serving module(s) for orientation; no chefs or movable equipment",
+  "runtimeRoomModels": "Room-only FBX; hatch modules remain separate",
+  "loadMode": "Resources texture references; this file does not establish Addressables loading",
+  "previews": [
+    {
+      "id": "A",
+      "source": "outputs/3d-assets-v2/kitchens/A/front.png",
+      "sourceSha256": "8b5edf6896f1ceaa958e55e6762a8206bac05dc599736cfccd7d9b3a825c9664",
+      "output": "kitchen-a.png",
+      "outputSha256": "8701a80731e12c54a05fa57b37de5d6c017bc0ef3e292a8283102729fbd3f7ee",
+      "size": [
+        512,
+        384
+      ]
+    },
+    {
+      "id": "B",
+      "source": "outputs/3d-assets-v2/kitchens/B/front.png",
+      "sourceSha256": "cd62247ceb7f763552d527cef01df14977bacfd07240209c7c4450768cc9c358",
+      "output": "kitchen-b.png",
+      "outputSha256": "8b7bfbed884949cbea4d5b7f500e70e7ebebdd45b3e59dd242cd309a5dba6b51",
+      "size": [
+        512,
+        384
+      ]
+    },
+    {
+      "id": "C",
+      "source": "outputs/3d-assets-v2/kitchens/C/front.png",
+      "sourceSha256": "2a05e450f7dd8dcce414eb73b061c515df8d1644921fbaddc9b94318f2e937d6",
+      "output": "kitchen-c.png",
+      "outputSha256": "a0f3d6b22c059dd05a3fddcee0c2c39e4b57840d14409d13031f6db222766d5a",
+      "size": [
+        512,
+        384
+      ]
+    }
+  ]
+}

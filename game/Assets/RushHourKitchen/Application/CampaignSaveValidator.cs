@@ -17,10 +17,16 @@ namespace RHK.Application
             reason=null;
             try
             {
-                if(save==null||save.SchemaVersion!=1||save.GridVersion!=6||save.CatalogVersion!=BaselineRecipes.Version||save.ScenarioVersion!=CampaignScenarios.Version)throw new ArgumentException("Unsupported save version.");
+                if(save==null||save.GridVersion!=6||!(save.SchemaVersion==1&&save.CatalogVersion==BaselineRecipes.Version&&save.ScenarioVersion=="campaign-technical-v1"||save.SchemaVersion==2&&save.CatalogVersion==PlanningRecipes.Version&&save.ScenarioVersion==CampaignScenarios.Version))throw new ArgumentException("Unsupported save version.");
                 if(string.IsNullOrWhiteSpace(save.CampaignId)||save.CampaignId.Length>128||save.Revision<0||save.Revision==long.MaxValue||save.AttemptId<=0||save.NextAttemptId<=save.AttemptId||save.NextAttemptId==long.MaxValue||save.ShiftNumber<1||save.ShiftNumber>6||save.Phase<0||save.Phase>2||save.Seed!=CampaignScenarios.Seed(save.ShiftNumber))throw new ArgumentException("Invalid campaign context.");
                 if(save.Checkpoint==null||save.Checkpoint.Money<0||save.Checkpoint.Money>1000000||save.Checkpoint.Upgrades<0||save.Checkpoint.Upgrades>15||!save.Checkpoint.IntershiftChoiceCommitted||save.TutorialCompleted<0||save.TutorialCompleted>5)throw new ArgumentException("Invalid checkpoint.");
                 ValidateStock(save.Checkpoint.Stock);
+                if(save.SchemaVersion==2)
+                {
+                    var equipment=save.Checkpoint.Equipment;
+                    if(equipment==null||equipment.Length>EquipmentRules.MaximumEquipment||save.Checkpoint.NextEquipmentId<1||save.Checkpoint.NextEquipmentId>1000000||equipment.Any(e=>e==null||string.IsNullOrWhiteSpace(e.Id)||e.Id.Length>128||e.Id=="serving-hatch"||e.Id=="serving-hatch-west"||e.Id=="serving-hatch-east"||!EquipmentRules.Kinds.Contains((StationKind)e.Kind))||equipment.Select(e=>e.Id).Distinct().Count()!=equipment.Length)throw new ArgumentException("Invalid equipment ownership.");
+                    if(equipment.Any(e=>e.Id.StartsWith("equipment-",StringComparison.Ordinal)&&(!int.TryParse(e.Id.Substring(10),out var n)||n<1||n>=save.Checkpoint.NextEquipmentId)))throw new ArgumentException("Invalid equipment identity sequence.");
+                }
                 if(save.CompletedResults==null||save.CompletedResults.Length!=save.ShiftNumber-1||save.BestResults==null||save.BestResults.Length>6)throw new ArgumentException("Invalid progression.");
                 for(int i=0;i<save.CompletedResults.Length;i++){ValidateResult(save.CompletedResults[i]);if(save.CompletedResults[i].ShiftNumber!=i+1||!save.CompletedResults[i].GoalReached)throw new ArgumentException("Unsuccessful committed progression.");}
                 foreach(var best in save.BestResults)ValidateResult(best);
@@ -35,8 +41,8 @@ namespace RHK.Application
                 }
                 if(save.CampaignComplete!=(save.ResultPending&&save.ShiftNumber==6&&save.CurrentResult.GoalReached))throw new ArgumentException("Invalid campaign completion.");
                 int completed=save.CompletedResults.Length+(save.ResultPending&&save.CurrentResult.GoalReached?1:0);
-                ValidatePlan(save.Plan,completed);
-                if(save.NextPlan!=null){if(!save.ResultPending||!save.CurrentResult.GoalReached||save.ShiftNumber==6)throw new ArgumentException("Next-plan outside an intershift transition.");ValidatePlan(save.NextPlan,completed);}
+                ValidatePlan(save.Plan,completed,save,save.ShiftNumber);
+                if(save.NextPlan!=null){if(!save.ResultPending||!save.CurrentResult.GoalReached||save.ShiftNumber==6)throw new ArgumentException("Next-plan outside an intershift transition.");ValidatePlan(save.NextPlan,completed,save,save.ShiftNumber+1);}
                 if(save.Phase!=0&&save.Plan.CartPaid)throw new ArgumentException("Non-preparation saves cannot retain a paid cart.");
                 return true;
             }
@@ -48,8 +54,25 @@ namespace RHK.Application
             migrated=CampaignSaveCopy.Clone(source);
             if(migrated!=null&&migrated.SchemaVersion==1&&migrated.GridVersion==3&&migrated.Plan!=null)
             {migrated.GridVersion=6;migrated.Plan.Stations=CampaignPlans.Default().Stations;}
+            if(!TryValidate(migrated,out reason)){migrated=null;return false;}
+            if(migrated.SchemaVersion==1)
+            {
+                migrated.SchemaVersion=2;migrated.CatalogVersion=PlanningRecipes.Version;migrated.ScenarioVersion=CampaignScenarios.Version;
+                migrated.Checkpoint.Equipment=migrated.Plan.Stations.Where(s=>!s.IsFixed).Select(s=>new EquipmentSave {Id=s.Id,Kind=s.Kind}).ToArray();
+                migrated.Checkpoint.NextEquipmentId=1;
+                CampaignKitchenConfigurations.AdaptPlan(migrated.Plan,migrated.ShiftNumber);
+                if(migrated.NextPlan!=null)CampaignKitchenConfigurations.AdaptPlan(migrated.NextPlan,migrated.ShiftNumber+1);
+                // A former restriction or changed room may intersect an old placement: store it, never confiscate it.
+                NormalizeLegacyGeometry(migrated.Plan,migrated.ShiftNumber);
+                if(migrated.NextPlan!=null)NormalizeLegacyGeometry(migrated.NextPlan,migrated.ShiftNumber+1);
+            }
             if(TryValidate(migrated,out reason))return true;
             migrated=null;return false;
+        }
+        private static void NormalizeLegacyGeometry(PlanSave plan,int shift)
+        {
+            var layout=CampaignKitchenConfigurations.CreateLayout(shift,plan.Stations.Select(CampaignKitchenConfigurations.FromSave));
+            if(layout.Stations.Any(s=>!PlacementRules.Validate(layout,s).Allowed))plan.Stations=CampaignKitchenConfigurations.CreateLayout(shift).Stations.Select(CampaignKitchenConfigurations.ToSave).ToArray();
         }
         private static void ValidateStock(StockSave[] stock)
         {
@@ -63,7 +86,7 @@ namespace RHK.Application
             if(result.GoalReached!=goal||result.Stars!=stars)throw new ArgumentException("Invalid result criteria.");
             ValidateStock(result.AvailableStock);
         }
-        private static void ValidatePlan(PlanSave plan,int completed)
+        private static void ValidatePlan(PlanSave plan,int completed,CampaignSave save,int shift)
         {
             if(plan==null||plan.Menu==null||plan.Menu.Length>3||plan.Menu.Distinct().Count()!=plan.Menu.Length||plan.ConfirmedMenu==null||plan.ConfirmedMenu.Length!=3||plan.ConfirmedMenu.Distinct().Count()!=3)throw new ArgumentException("Invalid menu plan.");
             foreach(var id in plan.Menu.Concat(plan.ConfirmedMenu))if(!BaselineRecipes.All.Any(r=>r.Id==id&&r.UnlockedAfterShift<=completed))throw new ArgumentException("Unknown or locked recipe.");
@@ -73,20 +96,33 @@ namespace RHK.Application
                 if(group.Any(c=>c==null||!StaffRoster.All.Any(x=>x.Id==c.ChefId)||c.ZoneId!="kitchen"||c.X<0||c.X>=10||c.Y<0||c.Y>=8)||group.Select(c=>c.ChefId).Distinct().Count()!=group.Length)throw new ArgumentException("Unknown crew assignment.");
             }
             ValidateStock(plan.Cart);
-            var baseline=BaselineKitchen.CreateLayout();
-            if(plan.Stations==null||plan.Stations.Length!=baseline.Stations.Count||plan.Stations.Any(s=>s==null)||plan.Stations.Select(s=>s.Id).Distinct().Count()!=plan.Stations.Length)throw new ArgumentException("Invalid station identity set.");
+            var baseline=save.SchemaVersion==1?BaselineKitchen.CreateLayout():CampaignKitchenConfigurations.CreateLayout(shift);
+            if(plan.Stations==null||plan.Stations.Length>(save.SchemaVersion==1?baseline.Stations.Count:save.Checkpoint.Equipment.Length+baseline.Stations.Count)||plan.Stations.Any(s=>s==null)||plan.Stations.Select(s=>s.Id).Distinct().Count()!=plan.Stations.Length)throw new ArgumentException("Invalid station identity set.");
             var stations=plan.Stations.Select(s=>new StationPlacement(s.Id,s.ZoneId,(StationKind)s.Kind,new Cell(s.X,s.Y),s.Rotation)).ToArray();
             foreach(var station in stations)
             {
-                var expected=baseline.Stations.SingleOrDefault(x=>x.Id==station.Id);var dto=plan.Stations.Single(x=>x.Id==station.Id);
-                if(expected==null||expected.Kind!=station.Kind||expected.ZoneId!=station.ZoneId||expected.IsFixed!=dto.IsFixed||expected.IsFixed&&(expected.Anchor!=station.Anchor||expected.Rotation!=station.Rotation))throw new ArgumentException("Station identity/mount differs.");
+                var dto=plan.Stations.Single(x=>x.Id==station.Id);
+                if(station.IsFixed)
+                {
+                    var expected=baseline.Stations.SingleOrDefault(x=>x.Id==station.Id);
+                    if(expected==null||expected.Kind!=station.Kind||expected.ZoneId!=station.ZoneId||!dto.IsFixed||expected.Anchor!=station.Anchor||expected.Rotation!=station.Rotation)throw new ArgumentException("Fixed mount differs.");
+                }
+                else
+                {
+                    if(dto.IsFixed||station.ZoneId!="kitchen")throw new ArgumentException("Invalid movable station.");
+                    if(save.SchemaVersion==1){if(!baseline.Stations.Any(x=>x.Id==station.Id&&x.Kind==station.Kind))throw new ArgumentException("Unknown legacy station.");}
+                    else if(!save.Checkpoint.Equipment.Any(e=>e.Id==station.Id&&e.Kind==(int)station.Kind))throw new ArgumentException("Unowned equipment.");
+                }
             }
-            var layout=new KitchenLayout(10,8,baseline.Zones,stations);
+            if(baseline.Stations.Where(s=>s.IsFixed).Any(s=>!stations.Any(x=>x.Id==s.Id&&x.IsFixed))||save.SchemaVersion==1&&stations.Length!=baseline.Stations.Count)throw new ArgumentException("Incomplete fixed/legacy identity set.");
+            var layout=new KitchenLayout(10,8,baseline.Zones,stations,baseline.Blocked);
             if(stations.Any(s=>!PlacementRules.Validate(layout,s).Allowed))throw new ArgumentException("Invalid placement geometry.");
         }
     }
     public static class CampaignPlans
     {
+        public static PlanSave Empty(int shiftNumber)
+        {var plan=Default();plan.Stations=CampaignKitchenConfigurations.CreateLayout(shiftNumber).Stations.Select(CampaignKitchenConfigurations.ToSave).ToArray();return plan;}
         public static PlanSave Default()
         {
             var menu=new[]{"salad","burger","soup"};var crew=new[]{new CrewSave {ChefId="anya",ZoneId="kitchen",X=2,Y=0},new CrewSave {ChefId="timur",ZoneId="kitchen",X=3,Y=0}};

@@ -16,7 +16,7 @@ namespace RHK.FontTools.Editor
     {
         const string Root="Assets/RushHourKitchen/UI/Resources/Fonts/";
         static readonly uint[] RequiredSymbols={0x2713,0x25C9,0x2605,0x25B3};
-        const string UiSymbols="✓◉★△⚠↑↓←→✔✕✖×−–—…·°▸▾▶▮";
+        const string UiSymbols="✓◉★△⚠↑↓←→✔✕✖×−–—…·°▸▾▶▮№";
         [Serializable] sealed class Report { public string unity;public List<FontReport> fonts=new List<FontReport>();public string[] requiredSymbols;public bool regularCoverage,boldCoverage; }
         [Serializable] sealed class FontReport {public string path,source,sourceSha256,population,shader;public int glyphs,characters,atlasCount;public string[] persistedAtlases;public string[] fallbacks;}
 

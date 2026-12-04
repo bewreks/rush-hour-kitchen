@@ -59,7 +59,7 @@ namespace RHK.Tests.G4
         }
         [Test] public void G4_SAVE_004_Grid3MigrationResetsOnlyPlacementAndDefensivelyCopiesEconomyCrewAndCart()
         {
-            var state = CampaignFixtures.Initial(); state.GridVersion = 3; state.Checkpoint.Money = 123; state.Checkpoint.Upgrades = 1;
+            var state = CampaignFixtures.LegacyInitial(); state.GridVersion = 3; state.Checkpoint.Money = 123; state.Checkpoint.Upgrades = 1;
             state.Checkpoint.Stock = new[] { CampaignFixtures.Stock("vegetables",5), CampaignFixtures.Stock("meat",1) };
             state.Plan.Crew[0].ChefId = "lev"; state.Plan.ConfirmedCrew[0].ChefId = "lev";
             state.Plan.Cart = new[] { CampaignFixtures.Stock("vegetables",2) }; state.Plan.Stations[0].X = 999;
@@ -74,7 +74,7 @@ namespace RHK.Tests.G4
         }
         [Test] public void G4_SAVE_005_MigrationDoesNotLaunderInvalidEconomyOrUnsupportedSchema()
         {
-            var state = CampaignFixtures.Initial(); state.GridVersion = 3; state.Checkpoint.Stock = new[] { CampaignFixtures.Stock("unknown",1) };
+            var state = CampaignFixtures.LegacyInitial(); state.GridVersion = 3; state.Checkpoint.Stock = new[] { CampaignFixtures.Stock("unknown",1) };
             Assert.That(CampaignSaveValidator.TryMigrate(state, out var invalid, out _), Is.False); Assert.That(invalid, Is.Null);
             state.Checkpoint.Stock = Array.Empty<StockSave>(); state.SchemaVersion = 999;
             Assert.That(CampaignSaveValidator.TryMigrate(state, out invalid, out _), Is.False); Assert.That(invalid, Is.Null);

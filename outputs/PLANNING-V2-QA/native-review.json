@@ -1,0 +1,137 @@
+{
+  "scope": "Static review of controlled native production UI/renderer captures; not browser, user artistic, audio or VM acceptance",
+  "sizes": [
+    "1280x720",
+    "1920x1080"
+  ],
+  "captureCount": 20,
+  "reviewed": [
+    "warm paper background and viewport cutout",
+    "visible equipment modal, cards, pager, actions without scrolling",
+    "empty campaign room and actual preparation warnings contained in inspector",
+    "real room B island and C divider/two independent hatches",
+    "distinct duplicate equipment names",
+    "source-style blue translucent dashed approach and filled arrow",
+    "actual drag model preview",
+    "six room previews and complete campaign-card content"
+  ],
+  "captures": [
+    {
+      "file": "outputs/PLANNING-V2-QA/captures/1280x720-campaign.png",
+      "sha256": "87b7a08746a12888f5a3557367062193a446a9e4b5dcddebd0abaaaa9bfdc5a4"
+    },
+    {
+      "file": "outputs/PLANNING-V2-QA/captures/1280x720-equipment-shop.png",
+      "sha256": "c7ac3c59b665d76244123f39604389e26c084d88bc300180740cda2b9a16b8fc"
+    },
+    {
+      "file": "outputs/PLANNING-V2-QA/captures/1280x720-equipment-warehouse.png",
+      "sha256": "a3cf56acf71fbd792ef94e24e7312c6374740e602cc30e1ca021c694054202d1"
+    },
+    {
+      "file": "outputs/PLANNING-V2-QA/captures/1280x720-home-empty.png",
+      "sha256": "283e6bae43e8017f8d7f95d42674fa245a2bd96eb25997188936aa9d872de3d6"
+    },
+    {
+      "file": "outputs/PLANNING-V2-QA/captures/1280x720-kitchen-b.png",
+      "sha256": "83565271b44f397225352ccc21d5f89d76d846049cabdbbfade8227c7306cad7"
+    },
+    {
+      "file": "outputs/PLANNING-V2-QA/captures/1280x720-kitchen-c.png",
+      "sha256": "039a0de8b0d00130fbf668d6c0da92fb375ed5ce28c97272924aebbb14f3868f"
+    },
+    {
+      "file": "outputs/PLANNING-V2-QA/captures/1280x720-kitchen-empty.png",
+      "sha256": "5b8fcacc7d6b160807b10d910904bddd4c9b949827be736c0dd5381980132176"
+    },
+    {
+      "file": "outputs/PLANNING-V2-QA/captures/1280x720-layout-drag.png",
+      "sha256": "2a292b40f4cd9f3da9f424635fdc6192947cd86895c7f87241d3f5338adb6522"
+    },
+    {
+      "file": "outputs/PLANNING-V2-QA/captures/1280x720-layout.png",
+      "sha256": "ccd833b21b22219b7f6f3a51f07d03eefa0172a2c5883bcd6fc9569cb88626b1"
+    },
+    {
+      "file": "outputs/PLANNING-V2-QA/captures/1280x720-shift.png",
+      "sha256": "85f6f6412ce3ce7250589877d7cbdcbff61c5d6b5be6ddf2db33339ce9f5d743"
+    },
+    {
+      "file": "outputs/PLANNING-V2-QA/captures/1920x1080-campaign.png",
+      "sha256": "2f254ae3754e412a653d4c305824a6502da147dee8add397f31f8c140b07b5e4"
+    },
+    {
+      "file": "outputs/PLANNING-V2-QA/captures/1920x1080-equipment-shop.png",
+      "sha256": "2da55f05ee5ba590841080cc4007adb5529266c26ace9889533505c4778e5148"
+    },
+    {
+      "file": "outputs/PLANNING-V2-QA/captures/1920x1080-equipment-warehouse.png",
+      "sha256": "5e1d99491591a268fc6143073cfd0f6bd75f177e60933378749b3301bc0e417c"
+    },
+    {
+      "file": "outputs/PLANNING-V2-QA/captures/1920x1080-home-empty.png",
+      "sha256": "1125a167bad644d32bcda4d928cea17c69d585a7ae9c041da376e1d4863fcfc1"
+    },
+    {
+      "file": "outputs/PLANNING-V2-QA/captures/1920x1080-kitchen-b.png",
+      "sha256": "c04ce4dfdde7b597a6303d3ff85162098855b11c3a5aa03055004c8d4a50484c"
+    },
+    {
+      "file": "outputs/PLANNING-V2-QA/captures/1920x1080-kitchen-c.png",
+      "sha256": "394c50cafe81d7ee2404a9cbe1657c9c2ccfa4a4ef687318c9340a8e577e72fe"
+    },
+    {
+      "file": "outputs/PLANNING-V2-QA/captures/1920x1080-kitchen-empty.png",
+      "sha256": "923323394dca97d5dda0baf5741ccfe9d64cd727dfdaa5506e36981e2bf3ddd5"
+    },
+    {
+      "file": "outputs/PLANNING-V2-QA/captures/1920x1080-layout-drag.png",
+      "sha256": "3bd8ebba9d9b65a0b123a50408e708d7c418aff0f11ed04dbfa573abb93cf13f"
+    },
+    {
+      "file": "outputs/PLANNING-V2-QA/captures/1920x1080-layout.png",
+      "sha256": "347af35d6d35cfab010d9668e255922ff4392410256874f2c36d38d80e4c0c2d"
+    },
+    {
+      "file": "outputs/PLANNING-V2-QA/captures/1920x1080-shift.png",
+      "sha256": "e65e598e1f07b2d23ecfbd1a10f7f469bbb353ea2fe7fbd77ac0daf1134c3a15"
+    }
+  ],
+  "testEvidence": {
+    "editmode": {
+      "total": 346,
+      "passed": 346,
+      "failed": 0,
+      "skipped": 0,
+      "sha256": "a3bc50861bf3489fd6e6492c1dc508ff05819fc17b97928d1d20d5d64f4ece4c"
+    },
+    "playmode": {
+      "total": 105,
+      "passed": 105,
+      "failed": 0,
+      "skipped": 0,
+      "sha256": "67a18b8a31195f7aefc1c6d9cae69cf23b6076205b3aa8c75b158a9c15715300"
+    },
+    "surface-and-arrow": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "sha256": "b57ae61ef63358756fea1b8f9106136355b38bac8aec2406cb88b9e182f2e31e"
+    },
+    "equipment-geometry": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "sha256": "92cebdbd81b155b092bc92928064149e7b8e9f68a18f050e2f354359ff2fcf8a"
+    },
+    "final-panel": {
+      "total": 25,
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0,
+      "sha256": "10f268e8a0de0d288e57afe5427072c4e373a4913efef60b69bba11279342432"
+    }
+  }
+}

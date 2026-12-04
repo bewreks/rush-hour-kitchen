@@ -23,11 +23,22 @@ namespace RHK.Persistence
             public bool HasData, HasCheckpoint, HasPlan, HasCurrentResult, HasNextPlan;
             public CampaignSave Data;
         }
+        [Serializable] private sealed class LegacyCheckpoint
+        { public int Money; public int Upgrades; public bool IntershiftChoiceCommitted; public StockSave[] Stock; }
+        [Serializable] private sealed class LegacyCampaign
+        {
+            public int SchemaVersion,GridVersion;public string CatalogVersion,ScenarioVersion,CampaignId;public long Revision,AttemptId,NextAttemptId;public uint Seed;
+            public int Phase,ShiftNumber;public bool CampaignComplete,ResultPending;public LegacyCheckpoint Checkpoint;public PlanSave Plan,NextPlan;public ResultSave CurrentResult;
+            public ResultSave[] CompletedResults,BestResults,PreviousAttempts;public int TutorialCompleted;
+        }
+        [Serializable] private sealed class LegacyPayload
+        { public bool HasData,HasCheckpoint,HasPlan,HasCurrentResult,HasNextPlan;public LegacyCampaign Data; }
         public string Encode(CampaignSave save)
         {
             if (save == null) throw new ArgumentNullException(nameof(save));
             string payload = JsonUtility.ToJson(new Payload { HasData = true, HasCheckpoint = save.Checkpoint != null,
                 HasPlan = save.Plan != null, HasCurrentResult = save.CurrentResult != null, HasNextPlan = save.NextPlan != null, Data = save });
+            if(save.SchemaVersion==1)payload=JsonUtility.ToJson(JsonUtility.FromJson<LegacyPayload>(payload));
             string json = JsonUtility.ToJson(new Envelope { FormatVersion = 1, Payload = payload, Sha256 = Digest(payload) });
             if (json.Length > MaximumCharacters) throw new ArgumentException("Campaign save exceeds its bounded transport size.");
             return json;
@@ -44,7 +55,8 @@ namespace RHK.Persistence
                 var payload = JsonUtility.FromJson<Payload>(envelope.Payload);
                 // This is a machine-authored format, not a general JSON import. Requiring
                 // the complete canonical DTO prevents omitted fields inheriting valid defaults.
-                if (payload == null || !payload.HasData || payload.Data == null || !string.Equals(JsonUtility.ToJson(payload), envelope.Payload, StringComparison.Ordinal))
+                string canonical=payload?.Data?.SchemaVersion==1?JsonUtility.ToJson(JsonUtility.FromJson<LegacyPayload>(envelope.Payload)):JsonUtility.ToJson(payload);
+                if (payload == null || !payload.HasData || payload.Data == null || !string.Equals(canonical, envelope.Payload, StringComparison.Ordinal))
                 { save = null; return false; }
                 save = payload.Data;
                 if (!payload.HasCheckpoint) save.Checkpoint = null;

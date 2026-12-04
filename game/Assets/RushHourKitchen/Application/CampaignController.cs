@@ -132,6 +132,7 @@ namespace RHK.Application
                     if(!await PersistAsync(candidateSave,ct))return new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidData,message);
                     if(disposed)return new CommandResult(FailureCode.Disposed);state=CampaignSaveCopy.Clone(candidateSave);current.UpdateContext(state);return current.ExecuteDirect(action);
                 }
+                if(IsEquipmentAction(action.Kind))return await EquipmentTransactionAsync(action,ct);
                 if(current.IsEditingNextPlan&&NeedsPersistentPreparation(action.Kind))
                 {
                     if(action.Kind==GameActionKind.BuyCart||action.Kind==GameActionKind.Start)return new CommandResult(FailureCode.InvalidPhase);
@@ -164,6 +165,35 @@ namespace RHK.Application
             }
             catch(OperationCanceledException) when(linked.IsCancellationRequested){return new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidPhase,"Операция отменена.");}
             finally{EndOperation(linked);}
+        }
+        private static bool IsEquipmentAction(GameActionKind kind)=>kind==GameActionKind.BuyEquipment||kind==GameActionKind.DeployEquipment||kind==GameActionKind.StoreEquipment||kind==GameActionKind.ResetLayout;
+        private async Task<CommandResult> EquipmentTransactionAsync(GameAction action,CancellationToken ct)
+        {
+            if(!hasCampaign||current.Core.Snapshot.Shift.Phase!=ShiftPhase.Preparation||current.OwnedPage!=null||current.Core.Snapshot.Page!=GamePage.Kitchen||current.IsEditingNextPlan&&action.Kind==GameActionKind.BuyEquipment)return new CommandResult(FailureCode.InvalidPhase);
+            var candidateSave=Export();bool editing=current.IsEditingNextPlan;
+            if(!editing&&candidateSave.ResultPending)return new CommandResult(FailureCode.InvalidPhase);
+            int shift=candidateSave.ShiftNumber+(editing?1:0);
+            var plan=editing?candidateSave.NextPlan:candidateSave.Plan;
+            CampaignKitchenConfigurations.AdaptPlan(plan,shift);
+            var applied=EquipmentRules.Apply(candidateSave,current.Core.Snapshot,action,shift,plan);if(!applied.Succeeded)return applied;
+            candidateSave.Revision=checked(state.Revision+1);
+            if(!CampaignSaveValidator.TryValidate(candidateSave,out var reason))return new CommandResult(FailureCode.InvalidData,reason);
+            PlayableSession candidate=null;
+            try
+            {
+                // Recreate the preparation kernel with the new identity set; live state changes only after storage acknowledgement.
+                if(editing)candidate=current.CreateEditorCandidate(plan);
+                else candidate=new PlayableSession(candidateSave,current.Core.Snapshot.Page);
+                candidate.CopyPresentationSelection(current.Core.Snapshot);
+                if(action.Kind==GameActionKind.DeployEquipment)candidate.Execute(new GameAction(GameActionKind.SelectStation,action.TargetId));
+                candidateSave.TutorialCompleted=current.NextTutorial(action,candidate.Snapshot);
+                if(!await PersistAsync(candidateSave,ct))return new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidData,message);
+                if(disposed)return new CommandResult(FailureCode.Disposed);
+                state=CampaignSaveCopy.Clone(candidateSave);
+                if(editing)current.ReplaceEditor(candidate,state);else current.ReplaceCore(candidate,state,action);
+                candidate=null;return Ok();
+            }
+            finally{candidate?.Dispose();}
         }
         private async Task<CommandResult> LoadAsync(CancellationToken ct)
         {
@@ -265,10 +295,10 @@ namespace RHK.Application
             var context=owner.Context;var quote=owner.QuoteUpgrade();var result=context.CurrentResult;int displayShift=owner.IsEditingNextPlan?context.ShiftNumber+1:context.ShiftNumber;
             return new CampaignSnapshot(displayShift,CampaignScenarios.Title(displayShift),CampaignScenarios.Condition(displayShift),ShiftDefinition.Baseline[displayShift-1].DemandCount,ShiftDefinition.Baseline[displayShift-1].Goal,
                 context.CampaignComplete,CampaignProgression.CanReplay(context),CampaignProgression.CanAdvance(context)&&quote?.Allowed==true,owner.SelectedUpgrade,(UpgradeFlags)context.Checkpoint.Upgrades,quote,
-                busy?CampaignSaveStatus.Busy:status,message,(TutorialStep)Math.Min(5,context.TutorialCompleted),owner.TutorialVisible,context.CompletedResults.Select(r=>new CampaignResultView(r)),result==null?null:new CampaignResultView(result),owner.IsEditingNextPlan,backup!=null,context.PreviousAttempts.Length==0?null:new CampaignResultView(context.PreviousAttempts[0]),volatileMode,ShiftDefinition.Baseline.Select(d=>new CampaignShiftView(d.Number,d.DemandCount,d.Goal)));
+                busy?CampaignSaveStatus.Busy:status,message,(TutorialStep)Math.Min(5,context.TutorialCompleted),owner.TutorialVisible,context.CompletedResults.Select(r=>new CampaignResultView(r)),result==null?null:new CampaignResultView(result),owner.IsEditingNextPlan,backup!=null,context.PreviousAttempts.Length==0?null:new CampaignResultView(context.PreviousAttempts[0]),volatileMode,ShiftDefinition.Baseline.Select(d=>new CampaignShiftView(d.Number,d.DemandCount,d.Goal,CampaignKitchenConfigurations.Id(d.Number),CampaignKitchenConfigurations.Name(d.Number))));
         }
         internal bool HasCampaign=>hasCampaign;
-        internal bool NeedsAsync(GameActionKind kind)=>NeedsPersistentPreparation(kind)||kind==GameActionKind.InitializeCampaign||kind==GameActionKind.NewCampaign||kind==GameActionKind.RetryCampaign||kind==GameActionKind.ConfirmAdvance||kind==GameActionKind.RestoreBackup||kind==GameActionKind.AcceptNoSave||kind==GameActionKind.DismissTutorial||kind==GameActionKind.SkipTutorial||kind==GameActionKind.RetrySave;
+        internal bool NeedsAsync(GameActionKind kind)=>IsEquipmentAction(kind)||NeedsPersistentPreparation(kind)||kind==GameActionKind.InitializeCampaign||kind==GameActionKind.NewCampaign||kind==GameActionKind.RetryCampaign||kind==GameActionKind.ConfirmAdvance||kind==GameActionKind.RestoreBackup||kind==GameActionKind.AcceptNoSave||kind==GameActionKind.DismissTutorial||kind==GameActionKind.SkipTutorial||kind==GameActionKind.RetrySave;
         private static bool NeedsPersistentPreparation(GameActionKind kind)=>kind==GameActionKind.BuyCart||kind==GameActionKind.ToggleRecipe||kind==GameActionKind.ToggleChef||kind==GameActionKind.SetCartQuantity||kind==GameActionKind.ForecastCart||kind==GameActionKind.Start||kind==GameActionKind.PlaceStation||kind==GameActionKind.RotateStation||kind==GameActionKind.ResetLayout;
         private static CommandResult Ok()=>new CommandResult(FailureCode.None);
         private void Notify(){if(disposed)return;current?.Refresh();Changed?.Invoke();}

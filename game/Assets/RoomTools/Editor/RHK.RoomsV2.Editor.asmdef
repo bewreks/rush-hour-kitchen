@@ -1,0 +1,17 @@
+{
+  "name": "RHK.RoomsV2.Editor",
+  "references": [
+    "RHK.Presentation",
+    "RHK.Application",
+    "RHK.Application.Contracts",
+    "RHK.Campaign.Contracts",
+    "RHK.Core",
+    "RHK.Economy.Contracts",
+    "RHK.Kitchen.Contracts",
+    "RHK.Persistence"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}

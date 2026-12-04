@@ -8,7 +8,30 @@ namespace RHK.Tests.G4
 {
     internal static class CampaignFixtures
     {
-        public static CampaignSave Initial() => CampaignRules.NewCampaign("qa-stable-campaign");
+        // These G4 regressions intentionally begin from the old paid-for equipment kit.
+        // New planning-v2 tests call NewCampaign directly and must start empty.
+        public static CampaignSave Initial()
+        {
+            if(!CampaignSaveValidator.TryMigrate(LegacyInitial(),out var migrated,out var reason))throw new InvalidOperationException(reason);
+            return migrated;
+        }
+        public static CampaignSave LegacyInitial()
+        {
+            var menu=new[]{"salad","burger","soup"};
+            var people=new[]{new CrewSave{ChefId="anya",ZoneId="kitchen",X=2,Y=0},new CrewSave{ChefId="timur",ZoneId="kitchen",X=3,Y=0}};
+            return new CampaignSave
+            {
+                SchemaVersion=1,GridVersion=6,CatalogVersion="gdd-0.14-v1",ScenarioVersion="campaign-technical-v1",CampaignId="qa-stable-campaign",
+                Checkpoint=new CheckpointSave{Money=220},Seed=1,
+                Plan=new PlanSave{Menu=menu,ConfirmedMenu=menu.ToArray(),Crew=people,ConfirmedCrew=people.Select(CampaignSaveCopy.Clone).ToArray(),
+                    Stations=new[]{
+                        new StationSave{Id="fridge",ZoneId="kitchen",Kind=0,X=0,Y=6},
+                        new StationSave{Id="prep-counter",ZoneId="kitchen",Kind=1,X=0,Y=2},
+                        new StationSave{Id="single-stove",ZoneId="kitchen",Kind=2,X=4,Y=6},
+                        new StationSave{Id="assembly-counter",ZoneId="kitchen",Kind=3,X=4,Y=1},
+                        new StationSave{Id="serving-hatch",ZoneId="kitchen",Kind=4,X=6,Y=8,IsFixed=true}},Cart=Array.Empty<StockSave>()}
+            };
+        }
         public static CampaignSave Closed(int money = 254, params StockSave[] available)
         {
             var state = Initial();

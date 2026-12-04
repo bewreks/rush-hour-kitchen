@@ -232,7 +232,7 @@ namespace RHK.UIFidelity.Captures
                     AssertColor(pixels.GetPixel(size.x / 2, size.y / 2), centerBefore, "Removing the camera cutout restores the full background.");
                     candidate.RemoveFromHierarchy();
                     yield return null; yield return null;
-                    Assert.That(OwnedPaperImages(), Is.EqualTo(baselineImages), "Detach must release owned vector images.");
+                    Assert.That(OwnedPaperImages(), Is.EqualTo(baselineImages), "Detach must release owned paper textures.");
                     root.Add(candidate);
                     yield return null; yield return null; yield return null;
                     ReadInto(target, pixels);
@@ -248,13 +248,13 @@ namespace RHK.UIFidelity.Captures
                     if (target != null) { target.Release(); UnityEngine.Object.Destroy(target); }
                 }
                 yield return null;
-                Assert.That(OwnedPaperImages(), Is.EqualTo(baselineImages), "Disposal must release owned vector images.");
+                Assert.That(OwnedPaperImages(), Is.EqualTo(baselineImages), "Disposal must release owned paper textures.");
             }
         }
 
         private static int OwnedPaperImages()
         {
-            return Resources.FindObjectsOfTypeAll<VectorImage>().Count(v => v.name.StartsWith("RHK UI paper ", StringComparison.Ordinal));
+            return Resources.FindObjectsOfTypeAll<Texture2D>().Count(v => v.name.StartsWith("RHK UI paper ", StringComparison.Ordinal));
         }
         private static void AssertColor(Color actual, Color expected, string message)
         {

@@ -99,6 +99,52 @@ namespace RHK.Tests.G3
                 }
             }
         }
+        [UnityTest] public IEnumerator V2_WORLD_001_ApproachPatternMatchesReferenceTransparencyAndHasAFilledArrowhead()
+        {
+            view.Render(State());
+            Color32[] ReadPattern(Transform marker)
+            {
+                var material=marker.GetComponent<Renderer>().sharedMaterial;
+                Assert.That(material.shader.name,Is.EqualTo("RushHourKitchen/WorldOverlay"));
+                Assert.That(material.color,Is.EqualTo(Color.white));
+                var pattern=material.mainTexture;Assert.That(pattern,Is.Not.Null);
+                var target=RenderTexture.GetTemporary(pattern.width,pattern.height,0,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Linear);
+                var image=new Texture2D(pattern.width,pattern.height,TextureFormat.RGBA32,false,true);var previous=RenderTexture.active;
+                try{Graphics.Blit(pattern,target);RenderTexture.active=target;image.ReadPixels(new Rect(0,0,pattern.width,pattern.height),0,0);image.Apply();return image.GetPixels32();}
+                finally{RenderTexture.active=previous;RenderTexture.ReleaseTemporary(target);UnityEngine.Object.Destroy(image);}
+            }
+            void Pixel(Color32 actual,Color32 source,string message)
+            {
+                Color expected=source;if(QualitySettings.activeColorSpace==ColorSpace.Linear)expected=expected.linear;
+                var quantized=(Color32)expected;
+                Assert.That(actual.r,Is.EqualTo(quantized.r).Within(3),message+" red");Assert.That(actual.g,Is.EqualTo(quantized.g).Within(3),message+" green");
+                Assert.That(actual.b,Is.EqualTo(quantized.b).Within(3),message+" blue");Assert.That(actual.a,Is.EqualTo(source.a).Within(1),message+" alpha");
+            }
+            // Source CSS .access-marker polygon: #63b9e880 with #1d6b98 dashed outline.
+            var normal=ReadPattern(view.Root.Find("Access prep-counter"));Pixel(normal[32*64+32],new Color32(99,185,232,128),"normal source fill");
+            Pixel(normal[0],new Color32(29,107,152,255),"normal source stroke");
+            int opaque=Enumerable.Range(0,64).Count(x=>normal[x].a>250);
+            Assert.That(opaque,Is.InRange(30,50),"A source-style dashed edge contains both opaque strokes and translucent gaps.");
+            var selected=ReadPattern(view.Root.Find("Access fridge"));Pixel(selected[32*64+32],new Color32(112,213,247,196),"selected source fill");
+            var fridge=State().Shift.Stations.Single(s=>s.Id=="fridge");view.ShowPreview(new PlacementPreview(fridge.WithAnchor(new Cell(3,3)),false));
+            var blocked=ReadPattern(view.Root.Find("Access fridge"));Pixel(blocked[32*64+32],new Color32(236,144,144,189),"blocked source fill");view.ClearPreview();
+            for(int rotation=0;rotation<4;rotation++)
+            {
+                var snapshot=State(rotation);view.Render(snapshot);
+                foreach(var station in snapshot.Shift.Stations)
+                {
+                    var marker=view.Root.Find("Access "+station.Id);var head=marker.Find("Arrow head");Assert.That(head,Is.Not.Null);
+                    var mesh=head.GetComponent<MeshFilter>().sharedMesh;Assert.That(mesh.vertexCount,Is.EqualTo(3));Assert.That(mesh.triangles.Length,Is.EqualTo(3));
+                    var vertices=mesh.vertices.Select(head.TransformPoint).ToArray();
+                    Assert.That(Vector3.Cross(vertices[1]-vertices[0],vertices[2]-vertices[0]).magnitude,Is.GreaterThan(.0001f),"The arrowhead must be a filled nondegenerate triangle.");
+                    var center=KitchenCoordinateMapper.CellCenter(station.Access);
+                    foreach(var vertex in vertices){Assert.That(Mathf.Abs(vertex.x-center.x),Is.LessThan(.25f));Assert.That(Mathf.Abs(vertex.z-center.z),Is.LessThan(.25f));}
+                    Assert.That(head.GetComponent<Renderer>().sharedMaterial.color,Is.EqualTo((Color)new Color32(22,76,112,255)),"Source arrow #164c70.");
+                }
+            }
+            yield return null;
+        }
+
         [UnityTest] public IEnumerator G3_WORLD_002_ApproachArrowIsCardinalAndEntirelyInsideItsOwnCell()
         {
             for (int rotation = 0; rotation < 4; rotation++)
@@ -185,13 +231,29 @@ namespace RHK.Tests.G3
                 "A valid logical grid can still be invisible when its quad is under the actual rendered floor.");
         }
 
-        private static GameSnapshot State(int rotation = 0, TaskSnapshot[] tasks = null)
+        [UnityTest] public IEnumerator V2_WORLD_002_RetiredProductsCannotRemainVisibleInANewPlanOrAttempt()
+        {
+            var buffered=new[]{new ProductSnapshot(7,ProductLocation.Buffer,"prep-counter",null,0)};
+            view.Render(State(products:buffered));yield return null;
+            var previous=view.Root.Find("Order product 7");Assert.That(previous,Is.Not.Null);Assert.That(previous.gameObject.activeInHierarchy,Is.True);
+            view.Render(State(products:Array.Empty<ProductSnapshot>()));
+            Assert.That(previous==null||!previous.gameObject.activeInHierarchy,Is.True,"A product removed from the current read model must stop rendering immediately.");
+            yield return null;
+            view.Render(State(products:buffered));yield return null;
+            previous=view.Root.Find("Order product 7");Assert.That(previous,Is.Not.Null);Assert.That(previous.gameObject.activeInHierarchy,Is.True);
+            view.Render(State(products:Array.Empty<ProductSnapshot>(),attempt:2,room:"C"));
+            Assert.That(previous==null||!previous.gameObject.activeInHierarchy,Is.True,"Results→next preparation must not carry a previous attempt's buffered sphere into another room.");
+            yield return null;
+            Assert.That(view.Root.GetComponentsInChildren<Transform>().Any(t=>t.name=="Order product 7"&&t.gameObject.activeInHierarchy),Is.False);
+        }
+        private static GameSnapshot State(int rotation = 0, TaskSnapshot[] tasks = null,ProductSnapshot[] products=null,long attempt=1,string room="A")
         {
             var b = GamePanelTests.Data(GamePage.Kitchen); var s = b.Shift;
-            var stations = s.Stations.Select(station => station.IsFixed ? station : station.Rotate(rotation)).ToArray();
-            var shift = new ShiftSnapshot(1, "qa-model-oracle", 100, ShiftPhase.Preparation, PauseReason.None, 220, 0, 0, 0, 0, 0, 0, 0,
-                s.Orders, s.Products, s.Chefs, tasks ?? Array.Empty<TaskSnapshot>(), s.Stock, stations, s.Events, 6, crew: s.CrewAssignments);
-            return new GameSnapshot(GamePage.Kitchen, shift, b.Layout, b.Recipes, b.Crew, selectedStationId: "fridge");
+            var layout=room=="C"?RHK.Application.CampaignKitchenConfigurations.CreateLayout(5):b.Layout;
+            var stations = (room=="C"?layout.Stations:s.Stations).Select(station => station.IsFixed ? station : station.Rotate(rotation)).ToArray();
+            var shift = new ShiftSnapshot(attempt, "qa-model-oracle", 100, ShiftPhase.Preparation, PauseReason.None, 220, 0, 0, 0, 0, 0, 0, 0,
+                s.Orders, products??s.Products, s.Chefs, tasks ?? Array.Empty<TaskSnapshot>(), s.Stock, stations, s.Events, 6, crew: s.CrewAssignments);
+            return new GameSnapshot(GamePage.Kitchen, shift, layout, b.Recipes, b.Crew, selectedStationId: "fridge",kitchenConfigurationId:room);
         }
         private sealed class ReadOnlySource : IPlayableSession
         {

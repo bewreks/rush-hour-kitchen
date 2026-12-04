@@ -154,9 +154,11 @@ namespace RHK.UI
             else if(state.Page==GamePage.Kitchen)
             {
                 Text(inspector,"Рабочая станция","card-title");
-                var ids=state.Shift.Stations.Select(s=>s.Id).ToArray();var labels=state.Shift.Stations.Select(s=>StationName(s.Kind)).ToList();var choice=new DropdownField(labels,0) {name="station-choice"};inspector.Add(choice);owned.Change(choice,(ChangeEvent<string> evt)=>{int index=labels.IndexOf(evt.newValue);if(index>=0)Send(new GameAction(GameActionKind.SelectStation,ids[index]));});
+                var choice=new DropdownField(state.Shift.Stations.Select(s=>StationDisplayName(state,s)).ToList(),0){name="station-choice"};inspector.Add(choice);
+                owned.Change(choice,(ChangeEvent<string> evt)=>{var stations=current.Shift.Stations.ToArray();int index=Array.FindIndex(stations,s=>StationDisplayName(current,s)==evt.newValue);if(index>=0)Send(new GameAction(GameActionKind.SelectStation,stations[index].Id));});
                 stationInfo=Text(inspector,"","card-detail");
                 AddButton(inspector,"rotate-station","Повернуть 90° · R",()=>Send(new GameAction(GameActionKind.RotateStation,value:1)));
+                if(state.Equipment!=null){AddButton(inspector,"equipment-open","Оборудование · склад",OpenEquipment);AddButton(inspector,"store-selected-equipment","На склад",StoreSelectedEquipment);}
                 AddButton(inspector,"reset-layout","Сбросить план",()=>Send(new GameAction(GameActionKind.ResetLayout)));
                 Text(inspector,"Зелёный/красный — варианты опорной клетки. Контур — корпус. Синий квадрат и стрелка — подход; не занимать.","card-detail");
                 serviceStatus=Text(inspector,"","card-detail");
@@ -209,9 +211,13 @@ namespace RHK.UI
             var buy=screen.Q<Button>("buy-cart");if(buy!=null){buy.SetEnabled(state.CartPaid||state.CartCost<=state.Shift.Money);buy.text=state.CartPaid?"К расстановке":"Оплатить и к расстановке";if(state.Campaign?.IsEditingNextPlan==true)buy.style.display=DisplayStyle.None;}
             if(state.Page==GamePage.Kitchen)
             {
+                UpdateStationPicker(state);
                 foreach(var pair in crewButtons)pair.Value.EnableInClassList("selected",state.DraftCrew.Contains(pair.Key));
-                var selected=state.Shift.Stations.FirstOrDefault(s=>s.Id==state.SelectedStationId);if(selected!=null){stationInfo.text=StationName(selected.Kind)+$"\n{selected.Width}×{selected.Height} клеток · {selected.Rotation*90}°\n"+(selected.IsFixed?"Выдача встроена в стену. Не переносится.":"Подход — синяя клетка перед станцией.");screen.Q<DropdownField>("station-choice").SetValueWithoutNotify(StationName(selected.Kind));screen.Q<Button>("rotate-station").SetEnabled(!selected.IsFixed);}
-                serviceStatus.text=state.DraftCrew.Count+" из 2 поваров\n"+string.Join("\n",state.Issues.Take(4).Select(i=>(i.BlocksStart?"! ":"△ ")+IssueText(i,state)));screen.Q<Button>("start-shift").SetEnabled(state.Campaign?.IsEditingNextPlan==true||state.CanStart);
+                var selected=state.Shift.Stations.FirstOrDefault(s=>s.Id==state.SelectedStationId);if(selected!=null){stationInfo.text=StationDisplayName(state,selected)+$"\n{selected.Width}×{selected.Height} клеток · {selected.Rotation*90}°\n"+(selected.IsFixed?"Выдача встроена в стену. Не переносится.":"Подход — синяя клетка перед станцией.");screen.Q<Button>("rotate-station").SetEnabled(!selected.IsFixed);}
+                serviceStatus.text=state.Equipment!=null?string.Join("\n",state.Issues.Take(4).GroupBy(i=>i.Failure).Select(group=>{
+                    var texts=group.Select(i=>IssueText(i,state)).Distinct().ToArray();int colon=texts[0].IndexOf(':');
+                    return "! "+(colon<0?texts[0]:texts[0].Substring(0,colon+1)+" "+string.Join(", ",texts.Select(t=>t.Substring(t.IndexOf(':')+1).Trim()).Distinct()));
+                })):state.DraftCrew.Count+" из 2 поваров\n"+string.Join("\n",state.Issues.Take(4).Select(i=>(i.BlocksStart?"! ":"△ ")+IssueText(i,state)));screen.Q<Button>("start-shift").SetEnabled(state.Campaign?.IsEditingNextPlan==true||state.CanStart);
             }
             if(state.Page==GamePage.Service)
             {
@@ -219,7 +225,7 @@ namespace RHK.UI
                 foreach(var pair in crewButtons){var chef=state.Shift.Chefs.FirstOrDefault(c=>c.Id==pair.Key);var option=state.Crew.FirstOrDefault(c=>c.Id==pair.Key);pair.Value.text=(option?.Name??"Повар")+" · "+(chef?.TaskId>0?"Работает":IdleText(chef?.IdleReason??IdleReason.NoAcceptedOrder))+"\n"+option?.Skills;pair.Value.EnableInClassList("selected",state.SelectedChefId==pair.Key);}
                 foreach(var id in state.DraftMenu){var recipe=state.Recipes.FirstOrDefault(r=>r.Id==id);screen.Q<Button>("close-recipe-"+id).text=(recipe?.Name??id)+(state.Shift.ClosedRecipes.Contains(id)?" · закрыто":" · закрыть");}
                 screen.Q<Button>("pause-shift").text=state.Shift.PauseReasons==PauseReason.None?"Пауза · Пробел":"Продолжить · Пробел";
-                var selected=state.Shift.Stations.FirstOrDefault(s=>s.Id==state.SelectedStationId);if(selected!=null){var task=state.Shift.Tasks.FirstOrDefault(t=>t.StationId==selected.Id);stationInfo.text="<b>"+StationName(selected.Kind)+"</b>\n"+(task==null?"Свободна":task.Phase==TaskPhase.Working?"Работает "+(state.Crew.FirstOrDefault(c=>c.Id==task.ChefId)?.Name??"повар"):"Повар идёт к станции")+" · ждут этап: "+QueueFor(state,selected.Kind);operationProgress.value=task?.Phase==TaskPhase.Working?100f*(state.Shift.Tick-task.StartTick)/Math.Max(1,task.EndTick-task.StartTick):0;var icon=screen.Q<Image>("station-callout-icon");if(icon!=null)icon.sprite=artwork.GetSprite("icon."+(selected.Kind==StationKind.Fridge?"box":selected.Kind==StationKind.Prep?"knife":selected.Kind==StationKind.Stove?"pot":selected.Kind==StationKind.Assembly?"plate":"bell"));operationProgress.style.display=task!=null?DisplayStyle.Flex:DisplayStyle.None;}
+                var selected=state.Shift.Stations.FirstOrDefault(s=>s.Id==state.SelectedStationId);if(selected!=null){var task=state.Shift.Tasks.FirstOrDefault(t=>t.StationId==selected.Id);stationInfo.text="<b>"+StationDisplayName(state,selected)+"</b>\n"+(task==null?"Свободна":task.Phase==TaskPhase.Working?"Работает "+(state.Crew.FirstOrDefault(c=>c.Id==task.ChefId)?.Name??"повар"):"Повар идёт к станции")+" · ждут этап: "+QueueFor(state,selected.Kind);operationProgress.value=task?.Phase==TaskPhase.Working?100f*(state.Shift.Tick-task.StartTick)/Math.Max(1,task.EndTick-task.StartTick):0;var icon=screen.Q<Image>("station-callout-icon");if(icon!=null)icon.sprite=artwork.GetSprite("icon."+(selected.Kind==StationKind.Fridge?"box":selected.Kind==StationKind.Prep?"knife":selected.Kind==StationKind.Stove?"pot":selected.Kind==StationKind.Assembly?"plate":"bell"));operationProgress.style.display=task!=null?DisplayStyle.Flex:DisplayStyle.None;}
             }
             if(state.Campaign!=null)RenderCampaign(state);UpdateReferencePresentation(state);UpdateFidelityPresentation(state);
         }
@@ -438,7 +444,7 @@ namespace RHK.UI
         {if((reason&PauseReason.Tutorial)!=0)return "Подсказка остановила смену. Закройте её, чтобы продолжить.";if((reason&PauseReason.Settings)!=0)return "Открыты настройки. Закройте их, чтобы продолжить.";if((reason&PauseReason.Focus)!=0)return "Пауза после ухода из вкладки. Нажмите «Продолжить».";return "Ручная пауза. Приоритеты доступны; нажмите «Продолжить».";}
         private static string IssueText(PreparationIssue issue,GameSnapshot state)
         {
-            var id=(issue.EntityId??"").Split(':')[0];var station=state.Shift.Stations.FirstOrDefault(s=>s.Id==id);var recipe=state.Recipes.FirstOrDefault(r=>r.Id==id);string name=station!=null?StationName(station.Kind):recipe?.Name??"Станция";
+            var id=(issue.EntityId??"").Split(':')[0];var station=state.Shift.Stations.FirstOrDefault(s=>s.Id==id);var recipe=state.Recipes.FirstOrDefault(r=>r.Id==id);string name=station!=null?StationDisplayName(state,station):recipe?.Name??"Станция";
             switch(issue.Failure){case FailureCode.InvalidCrew:return "Выберите двух поваров";case FailureCode.InvalidMenu:return "Выберите три блюда";case FailureCode.InsufficientStock:return "Нужны продукты на одну порцию каждого блюда";case FailureCode.MissingSkill:return "Не хватает навыка: "+name;case FailureCode.Unreachable:return "Нет доступного пути: "+name;case FailureCode.InvalidPlacement:return "Проверьте корпус и подход: "+name;default:return "Проверьте выбранный план";}
         }
         private sealed class AudioProgress:IProgress<float?> {private readonly IProgress<LoadProgress> target;public AudioProgress(IProgress<LoadProgress> target){this.target=target;}public void Report(float? value)=>target.Report(new LoadProgress(value));}

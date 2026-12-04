@@ -199,8 +199,8 @@ namespace RHK.UI
         private void ReferenceCampaign(GameSnapshot state)
         {
             var summary=content.Q("campaign-summary");if(summary!=null)summary.style.display=state.Campaign?.IsComplete==true?DisplayStyle.Flex:DisplayStyle.None;
-            string[] titles={"Первый вечер","Обеденный поток","Горячее меню","Мало места","Ограниченная поставка","Вечер открытия"};
-            string[] descriptions={"Познакомьтесь со своей кухней","Справьтесь с первым наплывом","Найдите баланс нагрузки на плиту","Перестройте тесную кухню","Подберите меню под запасы","Проведите идеальный вечер"};
+            string[] titles={"Первый вечер","Обеденный поток","Горячее меню","Мало места","Холодный вечер","Вечер открытия"};
+            string[] descriptions={"Познакомьтесь со своей кухней","Справьтесь с первым наплывом","Найдите баланс нагрузки на плиту","Перестройте тесную кухню","Соберите холодные линии к двум выдачам","Проведите идеальный вечер"};
             int number=0;foreach(var card in content.Query<VisualElement>(className:"game-card").ToList())
             {
                 number++;card.AddToClassList("illustrated-campaign");
@@ -230,12 +230,14 @@ namespace RHK.UI
                     detail.style.paddingLeft=0;
                 }
                 else {IconBackground(detail,locked?"icon.lock":"icon.play",14,0);detail.style.paddingLeft=21;}
-                var preview=Art(number==1?"campaign.first":number==2?"home":"campaign.layout","campaign-art-"+number,260,150);
-                preview.AddToClassList("campaign-preview");preview.style.width=Length.Percent(100);preview.scaleMode=ScaleMode.ScaleAndCrop;card.Insert(0,preview);
+                var previewKey=string.IsNullOrEmpty(definition?.KitchenConfigurationId)?(number==1?"campaign.first":number==2?"home":"campaign.layout"):"room."+definition.KitchenConfigurationId;
+                var preview=Art(previewKey,"campaign-art-"+number,260,150);
+                if(!string.IsNullOrEmpty(definition?.KitchenConfigurationName))preview.tooltip=definition.KitchenConfigurationName;
+                preview.AddToClassList("campaign-preview");preview.style.height=StyleKeyword.Null;preview.style.width=Length.Percent(100);preview.scaleMode=ScaleMode.ScaleAndCrop;card.Insert(0,preview);
                 var badge=new Label(number.ToString());badge.AddToClassList("campaign-number");card.Add(badge);
             }
             var grid=content.Q("campaign-cards");ReferenceColumns(grid,3,20);LocalFooter(content);
-            Responsive(grid,()=>{bool compact=screen.ClassListContains("compact");foreach(var image in grid.Query<Image>(className:"campaign-preview").ToList())image.style.height=compact?(current?.Campaign?.IsVolatile==true?110:current?.Campaign?.IsComplete==true?130:150):190;});
+            screen.EnableInClassList("campaign-volatile",state.Campaign?.IsVolatile==true);screen.EnableInClassList("campaign-complete",state.Campaign?.IsComplete==true);
         }
         private void ReferenceResultHero(GameSnapshot state)
         {

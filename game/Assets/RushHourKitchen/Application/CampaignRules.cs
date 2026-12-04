@@ -23,7 +23,7 @@ namespace RHK.Application
     {
         public static CampaignSave NewCampaign(string id)
         {
-            var save=new CampaignSave {CampaignId=id,ScenarioVersion=CampaignScenarios.Version,Plan=CampaignPlans.Default(),Checkpoint=new CheckpointSave(),Seed=CampaignScenarios.Seed(1)};
+            var save=new CampaignSave {SchemaVersion=2,CatalogVersion=PlanningRecipes.Version,CampaignId=id,ScenarioVersion=CampaignScenarios.Version,Plan=CampaignPlans.Empty(1),Checkpoint=new CheckpointSave {Money=EquipmentRules.StartingMoney},Seed=CampaignScenarios.Seed(1)};
             if(!CampaignSaveValidator.TryValidate(save,out var reason))throw new ArgumentException(reason);
             return save;
         }
@@ -37,8 +37,8 @@ namespace RHK.Application
             var next=CampaignSaveCopy.Clone(source);next.ShiftNumber++;next.Seed=CampaignScenarios.Seed(next.ShiftNumber);next.Revision=checked(source.Revision+1);
             next.AttemptId=source.NextAttemptId;next.NextAttemptId=checked(source.NextAttemptId+1);next.Phase=0;next.ResultPending=false;next.CampaignComplete=false;next.CurrentResult=null;next.NextPlan=null;next.PreviousAttempts=Array.Empty<ResultSave>();
             next.CompletedResults=source.CompletedResults.Concat(new[]{source.CurrentResult}).Select(CampaignSaveCopy.Clone).ToArray();
-            next.Checkpoint=new CheckpointSave {Money=source.CurrentResult.Money,Upgrades=source.Checkpoint.Upgrades,IntershiftChoiceCommitted=true,Stock=source.CurrentResult.AvailableStock.Select(CampaignSaveCopy.Clone).ToArray()};
-            next.Plan=CampaignSaveCopy.Clone(nextPlan);next.Plan.ConfirmedMenu=next.Plan.Menu.ToArray();next.Plan.ConfirmedCrew=next.Plan.Crew.Select(CampaignSaveCopy.Clone).ToArray();next.Plan.CartPaid=false;
+            next.Checkpoint=new CheckpointSave {Money=source.CurrentResult.Money,Equipment=source.Checkpoint.Equipment.Select(CampaignSaveCopy.Clone).ToArray(),NextEquipmentId=source.Checkpoint.NextEquipmentId,Upgrades=source.Checkpoint.Upgrades,IntershiftChoiceCommitted=true,Stock=source.CurrentResult.AvailableStock.Select(CampaignSaveCopy.Clone).ToArray()};
+            next.Plan=CampaignSaveCopy.Clone(nextPlan);next.Plan.ConfirmedMenu=next.Plan.Menu.ToArray();next.Plan.ConfirmedCrew=next.Plan.Crew.Select(CampaignSaveCopy.Clone).ToArray();next.Plan.CartPaid=false;CampaignKitchenConfigurations.AdaptPlan(next.Plan,next.ShiftNumber);
             if(!CampaignSaveValidator.TryValidate(next,out reason))return Fail(FailureCode.InvalidData,reason);
             try
             {
@@ -57,7 +57,7 @@ namespace RHK.Application
             var result=new ResultSave {ShiftNumber=source.ShiftNumber,AttemptId=snapshot.AttemptId,Seed=snapshot.Seed,Money=snapshot.Money,Delivered=snapshot.Delivered,Lost=snapshot.Lost,Missed=snapshot.Missed,PotentialDemand=snapshot.PotentialDemand,Stars=snapshot.Stars,Revenue=snapshot.Revenue,PurchaseCost=snapshot.PurchaseCost,FixedCosts=snapshot.FixedCosts,Fines=snapshot.Fines,ConsumedIngredientCost=report.ConsumedIngredientCost,
                 DeliveredElapsedTicks=snapshot.Orders.Where(o=>o.Status==OrderStatus.Delivered).Sum(o=>(long)o.CompletedTick-o.ArrivalTick),WaitingStationTicks=checked((int)report.OrderDelays.Sum(x=>x.WaitingStationTicks)),WaitingChefTicks=checked((int)report.OrderDelays.Sum(x=>x.WaitingChefTicks)),TransportTicks=checked((int)report.OrderDelays.Sum(x=>x.TransportTicks)),WorkingTicks=checked((int)report.OrderDelays.Sum(x=>x.WorkingTicks)),GoalReached=snapshot.GoalReached,
                 AvailableStock=snapshot.Stock.Select(x=>new StockSave {ZoneId=x.ZoneId,IngredientId=x.IngredientId,Quantity=x.Available}).ToArray()};
-            var next=CampaignProgression.ReplaceResult(source,result);next.Plan.CartPaid=false;
+            var next=CampaignProgression.ReplaceResult(source,result);next.Plan.CartPaid=false;CampaignKitchenConfigurations.AdaptPlan(next.Plan,next.ShiftNumber);
             var best=next.BestResults.FirstOrDefault(x=>x.ShiftNumber==result.ShiftNumber);
             if(best==null||result.Stars>best.Stars||result.Stars==best.Stars&&(result.Delivered>best.Delivered||result.Delivered==best.Delivered&&result.Money>best.Money))next.BestResults=next.BestResults.Where(x=>x.ShiftNumber!=result.ShiftNumber).Concat(new[]{result}).OrderBy(x=>x.ShiftNumber).Select(CampaignSaveCopy.Clone).ToArray();
             if(!CampaignSaveValidator.TryValidate(next,out var reason))return Fail(FailureCode.InvalidData,reason);

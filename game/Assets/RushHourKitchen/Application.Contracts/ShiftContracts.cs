@@ -138,8 +138,9 @@ namespace RHK.Application.Contracts
         public int CompletedTick { get; }
         public int Stage { get; }
         public OrderStatus Status { get; }
-        public OrderSnapshot(long id,string recipe,string zone,int arrival,int deadline,int completed,int stage,OrderStatus status)
-        { Id=id;RecipeId=recipe;ZoneId=zone;ArrivalTick=arrival;DeadlineTick=deadline;CompletedTick=completed;Stage=stage;Status=status; }
+        public string ServingTargetId {get;}
+        public OrderSnapshot(long id,string recipe,string zone,int arrival,int deadline,int completed,int stage,OrderStatus status,string servingTargetId=null)
+        { Id=id;RecipeId=recipe;ZoneId=zone;ArrivalTick=arrival;DeadlineTick=deadline;CompletedTick=completed;Stage=stage;Status=status;ServingTargetId=servingTargetId; }
     }
     public sealed class ProductSnapshot
     {
@@ -214,7 +215,7 @@ namespace RHK.Application.Contracts
         public string ToCanonicalString()
         {
             var b=new StringBuilder();b.Append(AttemptId).Append('|').Append(Version).Append('|').Append(Tick).Append('|').Append(Phase).Append('|').Append(PauseReasons).Append('|').Append(Money).Append('|').Append(Revenue).Append('|').Append(PurchaseCost).Append('|').Append(FixedCosts).Append('|').Append(Fines).Append('|').Append(Missed).Append('|').Append(PotentialDemand).Append('|').Append(PriorityOrderId);
-            foreach(var o in Orders)b.Append("\nO:").Append(o.Id).Append(':').Append(o.RecipeId).Append(':').Append(o.ZoneId).Append(':').Append(o.ArrivalTick).Append(':').Append(o.DeadlineTick).Append(':').Append(o.CompletedTick).Append(':').Append(o.Stage).Append(':').Append(o.Status);
+            foreach(var o in Orders){b.Append("\nO:").Append(o.Id).Append(':').Append(o.RecipeId).Append(':').Append(o.ZoneId).Append(':').Append(o.ArrivalTick).Append(':').Append(o.DeadlineTick).Append(':').Append(o.CompletedTick).Append(':').Append(o.Stage).Append(':').Append(o.Status);if(o.ServingTargetId!=null)b.Append(":Target:").Append(o.ServingTargetId);}
             foreach(var p in Products)b.Append("\nP:").Append(p.OrderId).Append(':').Append(p.Location).Append(':').Append(p.StationId).Append(':').Append(p.ChefId).Append(':').Append(p.OwnerTaskId);
             foreach(var c in Chefs)b.Append("\nC:").Append(c.Id).Append(':').Append(c.ZoneId).Append(':').Append(c.Position).Append(':').Append(c.TaskId).Append(':').Append(c.IdleReason);
             foreach(var t in Tasks)b.Append("\nT:").Append(t.Id).Append(':').Append(t.OrderId).Append(':').Append(t.ChefId).Append(':').Append(t.StationId).Append(':').Append(t.Kind).Append(':').Append(t.Phase).Append(':').Append(t.StartTick).Append(':').Append(t.EndTick).Append(':').Append(t.ProgressUnits).Append(':').Append(t.SourcePathIndex).Append(':').Append(string.Join(";",t.Path));

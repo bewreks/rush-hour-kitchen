@@ -30,8 +30,16 @@ namespace RHK.Campaign.Contracts
         public ResultSave[] PreviousAttempts=Array.Empty<ResultSave>();
         public int TutorialCompleted;
     }
-    [Serializable] public sealed class CheckpointSave
+    [Serializable] public sealed class EquipmentSave
     {
+        public string Id;
+        public int Kind;
+    }
+    [Serializable]
+    public sealed class CheckpointSave
+    {
+        public EquipmentSave[] Equipment=Array.Empty<EquipmentSave>();
+        public int NextEquipmentId=1;
         public int Money=220;
         public int Upgrades;
         public bool IntershiftChoiceCommitted=true;

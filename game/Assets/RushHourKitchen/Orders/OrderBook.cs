@@ -10,6 +10,7 @@ namespace RHK.Orders
         public long Id { get; }
         public RecipeDefinition Recipe { get; }
         public string ZoneId { get; }
+        public string ServingTargetId {get;}
         public int ArrivalTick { get; }
         public int DeadlineTick { get; }
         public int CompletedTick { get; internal set; }=-1;
@@ -20,7 +21,7 @@ namespace RHK.Orders
         public string CarrierChefId { get; internal set; }
         public long OwnerTaskId { get; internal set; }
         internal OrderRecord(DemandRequest demand,RecipeDefinition recipe,string zone,int patience)
-        { Id=demand.Id;Recipe=recipe;ZoneId=zone;ArrivalTick=demand.AtTick;DeadlineTick=checked(demand.AtTick+patience); }
+        { Id=demand.Id;ServingTargetId=demand.ServingTargetId;Recipe=recipe;ZoneId=zone;ArrivalTick=demand.AtTick;DeadlineTick=checked(demand.AtTick+patience); }
     }
     public sealed class OrderBook
     {

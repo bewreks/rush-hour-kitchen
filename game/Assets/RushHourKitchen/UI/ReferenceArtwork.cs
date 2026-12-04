@@ -50,6 +50,7 @@ namespace RHK.UI
             else if(key.StartsWith("ingredient.",StringComparison.Ordinal)){texture="Ingredients";columns=3;rows=2;index=Array.IndexOf(Ingredients,key.Substring(11));}
             else if(key.StartsWith("upgrade.",StringComparison.Ordinal)){texture="Upgrades";columns=4;index=Array.IndexOf(Upgrades,key.Substring(8));}
             else if(key.StartsWith("icon.",StringComparison.Ordinal)){texture="Status";columns=4;rows=4;index=Array.IndexOf(Icons,key.Substring(5));}
+            else if(key.StartsWith("room.",StringComparison.Ordinal))texture="RoomPreviews/kitchen-"+key.Substring(5).ToLowerInvariant();
             else if(key=="home")texture="HomePreview";
             else if(key=="campaign.first")texture="CampaignFirst";
             else if(key=="campaign.layout")texture="CampaignLayout";
