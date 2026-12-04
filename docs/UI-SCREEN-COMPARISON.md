@@ -97,9 +97,9 @@ Figma: 90 мастеров, 2 variant sets; 65 text styles, 8 paint styles, 22 e
 
 ![tutorial · Figma / Unity](../outputs/UI-MIGRATION-AUDIT/source-pairs/tutorial.png)
 
-## Текущая публикация · настройки и native dropdown
+## Текущая публикация · доступность продолжения
 
-[Открыть игру](https://bewreks.github.io/rush-hour-kitchen/). Исходники: `3dad9773c148694630e2aa7c623be424b51af82f`; Pages: `39efde488f2e07b821eff8f5384d8e084913b281`. Web build: 138759076 байт, 77.59 с, 0 ошибок / 0 предупреждений. Все 11 файлов публичной сборки совпали по SHA-256, HTTP/MIME PASS. Последний PlayMode: 100 PASS, 0 FAIL, 2 upstream Ignored (`settings-dropdown-playmode.xml`). Свидетельства: `outputs/UI-MIGRATION-AUDIT/settings-dropdown-publication.json`, `settings-dropdown-public-delivery.json`, `settings-dropdown-web-build.json`. Проверка доставки не является ручной браузерной приёмкой.
+[Открыть игру](https://bewreks.github.io/rush-hour-kitchen/). Исходники: `450bb8bd3b98bfad79ddc8b6d4e9ab90e9a14633`; Pages: `330e7ca7a1f862ccdfb177ded7e22bdfd477e2d2`. Web build: 138759270 байт, 34.41 с, 0 ошибок / 0 предупреждений. Все 11 файлов публичной сборки совпали по SHA-256, HTTP/MIME PASS. Последний PlayMode: 101 PASS, 0 FAIL, 2 upstream Ignored (`home-save-verified-playmode.xml`); целевая EditMode-проверка пустого/валидного сохранения: 1/1 PASS (`home-save-editmode.xml`). Свидетельства: `outputs/UI-MIGRATION-AUDIT/home-save-publication.json`, `home-save-public-delivery.json`, `home-save-web-build.json`. Проверка доставки не является ручной браузерной приёмкой.
 
 ## Предыдущая публикация
 
