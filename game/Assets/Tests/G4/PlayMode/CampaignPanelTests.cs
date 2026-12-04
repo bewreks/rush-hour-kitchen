@@ -156,6 +156,16 @@ namespace RHK.Tests.G4
             var restore=Root.Q<Button>("restore-backup");source.Publish(Data(GamePage.Campaign));yield return null;
             restore.RemoveFromHierarchy();Root.Add(restore);restore.SetEnabled(true);Assert.That(restore.panel,Is.Not.Null);Submit(restore);yield return null;Assert.That(flow.Actions,Is.Empty);
         }
+        [UnityTest] public IEnumerator CampaignResumesOnlyTheCurrentAvailableShift()
+        {
+            source.Publish(Data(GamePage.Campaign,includeResult:false));Create();yield return null;
+            var resume=Root.Q<Button>("campaign-continue-1");Assert.That(resume,Is.Not.Null);
+            Assert.That(resume.style.backgroundImage.value.sprite,Is.Null,"A card hit target must not acquire the generic campaign/chart icon.");
+            Assert.That(Root.Query<Button>(className:"campaign-hit").ToList().Count,Is.EqualTo(1));
+            Submit(resume);yield return null;
+            Assert.That(source.Actions.Single().Kind,Is.EqualTo(GameActionKind.Navigate));
+            Assert.That(source.Actions.Single().Page,Is.EqualTo(source.Snapshot.ContinuePage));
+        }
         [UnityTest] public IEnumerator G4_UI_006_SixCampaignCardsAndFinalResultUseTheReadModelWithoutInventingASeventhShift()
         {
             source.Publish(Data(GamePage.Campaign,complete:true));Create();yield return null;
@@ -242,6 +252,20 @@ namespace RHK.Tests.G4
                         if(Displayed(home))Assert.That(labels.Min(label=>label.worldBound.xMin),Is.GreaterThanOrEqualTo(home.worldBound.xMax-.5f),context+" labels/Home overlap");
                         if(Displayed(settingsButton))Assert.That(labels.Max(label=>label.worldBound.xMax),Is.LessThanOrEqualTo(settingsButton.worldBound.xMin+.5f),context+" labels/Settings overlap");
                     }
+                }
+            }
+        }
+        [UnityTest] public IEnumerator CampaignTerminalAndUnsavedStatesRemainVisibleAtCompactScale()
+        {
+            foreach(var size in new[]{new Vector2Int(1280,720),new Vector2Int(1024,768)})
+            {
+                settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}
+                headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;settings.scaleMode=PanelScaleMode.ConstantPixelSize;settings.scale=1.05f;
+                foreach(var flags in new[]{(true,false),(false,true),(true,true)})
+                {
+                    panel?.Dispose();panel=null;source.Publish(Data(GamePage.Campaign,complete:flags.Item1,volatileMode:flags.Item2));Create();
+                    yield return null;yield return null;yield return null;
+                    ValidateReferenceScreen(size,1.05f,GamePage.Campaign);
                 }
             }
         }
@@ -377,9 +401,21 @@ namespace RHK.Tests.G4
             Assert.That(first.worldBound.height,Is.LessThan(oldHeight),"The shared ticket must adapt from FHD to the shorter viewport.");
             ValidateReferenceScreen(new Vector2Int(1280,720),1,GamePage.Service);
         }
+        [UnityTest] public IEnumerator FourOrdersUseTheCompactGridWithoutScrolling()
+        {
+            headerTarget=new RenderTexture(1280,720,24);headerTarget.Create();settings.targetTexture=headerTarget;settings.scaleMode=PanelScaleMode.ConstantPixelSize;settings.scale=1.05f;
+            source.Publish(Data(GamePage.Service,richFixture:true,activeCount:4));Create();yield return null;yield return null;yield return null;
+            Assert.That(Root.Q("order-list").ClassListContains("dense-orders"),Is.True);
+            Assert.That(Root.Q("station-callout"),Is.Not.Null);
+            var percent=Root.Q<Label>("station-progress");
+            Assert.That(percent.text,Is.EqualTo("50%"));Assert.That(Displayed(percent),Is.True,"The station percentage must remain visible after the source callout composition.");
+            ValidateReferenceScreen(new Vector2Int(1280,720),1.05f,GamePage.Service);
+        }
         [UnityTest] public IEnumerator G4_UI_012_AllCampaignScheduleBoundOrdersRemainVisibleAndTheLastPriorityButtonIsReachable()
         {
             source.Publish(Data(GamePage.Service,richFixture:true,activeCount:9,shiftMoney:481));Create();var failures=new List<string>();
+            Assert.That(Root.Q<Label>("order-count").text,Is.EqualTo("9 в работе"));
+            Assert.That(Root.Query<Label>(className:"station-tag").ToList().Count(Displayed),Is.LessThanOrEqualTo(1),"Only the selected relevant station gets a scene callout; the kitchen is not covered with duplicate inspector labels.");
             foreach(var size in new[]{new Vector2Int(1366,768),new Vector2Int(1920,1080),new Vector2Int(1280,720),new Vector2Int(1058,844),new Vector2Int(1024,768)})
             {
                 settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}
@@ -583,7 +619,7 @@ namespace RHK.Tests.G4
             var people=new[]{new CrewOption("anya","Аня","Холодный · разделка, сборка","chef-prep"),new CrewOption("misha","Миша","Холодный · разделка, сборка","chef-prep"),new CrewOption("timur","Тимур","Горячий · плита","chef-cook"),new CrewOption("vera","Вера","Горячий · плита","chef-cook"),new CrewOption("sonya","Соня","Универсал · работа ×1,2","chef-prep"),new CrewOption("lev","Лев","Универсал · работа ×1,2","chef-cook")};
             var result=includeResult&&activeCount<=3?new CampaignResultView(new ResultSave{ShiftNumber=complete?6:1,Delivered=complete?14:6,Missed=4,PotentialDemand=complete?20:10,Money=74,Stars=1,GoalReached=true,Revenue=84,FixedCosts=50}):null;
             var previous=richFixture&&page==GamePage.Results?new CampaignResultView(new ResultSave{ShiftNumber=1,AttemptId=1,Seed=1,Delivered=6,Missed=4,PotentialDemand=10,Revenue=84,PurchaseCost=30,FixedCosts=50,Money=224,Stars=1,GoalReached=true,DeliveredElapsedTicks=3000,ConsumedIngredientCost=30}):null;
-            var campaign=new CampaignSnapshot(complete||activeCount>3?6:1,campaignTitle??(richFixture?"Ограниченная поставка":"QA вечер"),campaignCondition??(richFixture?"Можно купить не более 5 единиц мяса за подготовку. Остатки прошлой смены доступны.":"QA условие"),potential,goal,isComplete:complete,canReplayCompleted:true,canAdvance:allowed,selectedUpgrade:selected,ownedUpgrades:owned,upgradeQuote:new ResourceQuote(14,60,allowed?14:13,Array.Empty<StockItem>()),saveStatus:status,saveMessage:"Тестовый режим сохранения",tutorial:tutorial,tutorialVisible:tutorialVisible,currentResult:result,hasValidBackup:hasBackup,previousAttempt:previous,isVolatile:volatileMode);
+            var campaign=new CampaignSnapshot(complete||activeCount>3?6:1,campaignTitle??(richFixture?"Ограниченная поставка":"QA вечер"),campaignCondition??(richFixture?"Можно купить не более 5 единиц мяса за подготовку. Остатки прошлой смены доступны.":"QA условие"),potential,goal,isComplete:complete,canReplayCompleted:true,canAdvance:allowed,selectedUpgrade:selected,ownedUpgrades:owned,upgradeQuote:new ResourceQuote(14,60,allowed?14:13,Array.Empty<StockItem>()),saveStatus:status,saveMessage:"Тестовый режим сохранения",tutorial:tutorial,tutorialVisible:tutorialVisible,currentResult:result,hasValidBackup:hasBackup,previousAttempt:previous,isVolatile:volatileMode,shifts:ShiftDefinition.Baseline.Select(d=>new CampaignShiftView(d.Number,d.DemandCount,d.Goal)));
             return new GameSnapshot(page,shift,layout,recipes,people,richFixture?new[]{new CartLine("vegetables","Овощи",3,4,0),new CartLine("greens","Зелень",2,3,0),new CartLine("bun","Булочка",2,3,0),new CartLine("meat","Мясо",5,3,0),new CartLine("broth","Бульон",4,4,0),new CartLine("cheese","Сыр",4,3,0)}:new[]{new CartLine("vegetables","Овощи",3,0,0)},orderRecipes,new[]{"anya","timur"},selectedStationId:selectedStation,selectedChefId:"anya",hasCampaign:true,canStart:true,cartPaid:cartPaid,campaign:campaign);
         }
         private sealed class ArtworkSpy : IUiArtwork

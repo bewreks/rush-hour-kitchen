@@ -4,7 +4,7 @@
     {
       "screen": "home",
       "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\home.png",
-      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1920x1080-home.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-parity-release\\1920x1080-home.png",
       "sourceSize": [
         1920,
         1080
@@ -15,14 +15,14 @@
       ],
       "sameNativeViewport": true,
       "sourceSha256": "a45bf1d895e5cfc88b3653a8e8916dc04a415f284aef4bebed7e1f4c4bd4e73a",
-      "runtimeSha256": "0f9b265a0db0adea9d9948b53e5e81ef22151ea88cc3c27cdca3d77048f63b09",
+      "runtimeSha256": "bba942bbc5960216d446ff509663f10fb2e4dd1ae46aa84290fa4746d7562a06",
       "pair": "outputs\\UI-MIGRATION-AUDIT\\source-pairs\\home.png",
       "visualAcceptance": "pending"
     },
     {
       "screen": "menu",
       "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\menu.png",
-      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1920x1080-menu.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-parity-release\\1920x1080-menu.png",
       "sourceSize": [
         1920,
         1080
@@ -40,7 +40,7 @@
     {
       "screen": "shopping",
       "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\shopping.png",
-      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1280x720-shopping.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-parity-release\\1280x720-shopping.png",
       "sourceSize": [
         1280,
         676
@@ -58,7 +58,7 @@
     {
       "screen": "layout",
       "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\layout.png",
-      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1280x720-layout.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-parity-release\\1280x720-layout.png",
       "sourceSize": [
         1292,
         676
@@ -69,14 +69,14 @@
       ],
       "sameNativeViewport": false,
       "sourceSha256": "f8d6a2ab160fd528785b8f7ac1d9ba588907f02bdb74da2f58a7cf1d29a3d416",
-      "runtimeSha256": "130fd9f91050ede2c7fb485ae7bff581a050ca441101a8cc6147662d0c5528ec",
+      "runtimeSha256": "b1999b51d9df750798171c89da098990c618f63fd0ebebda1b39c1e750d0f75b",
       "pair": "outputs\\UI-MIGRATION-AUDIT\\source-pairs\\layout.png",
       "visualAcceptance": "pending"
     },
     {
       "screen": "shift",
       "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\shift.png",
-      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1280x720-shift.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-parity-release\\1280x720-shift.png",
       "sourceSize": [
         1280,
         718
@@ -87,14 +87,14 @@
       ],
       "sameNativeViewport": false,
       "sourceSha256": "a1e343233527089e8bad037e741bebb699f9caafee017e9adf0e7fc9d32cf668",
-      "runtimeSha256": "ccbe1c568993c27e5a36bca5e74d864da9fc9ea367037341b35f8c7434110232",
+      "runtimeSha256": "6837b0e874e02d745aba6debf39a08b889a30ebfc9f77d6ae36a88e20915a779",
       "pair": "outputs\\UI-MIGRATION-AUDIT\\source-pairs\\shift.png",
       "visualAcceptance": "pending"
     },
     {
       "screen": "pause",
       "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\pause.png",
-      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1280x720-pause.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-parity-release\\1280x720-pause.png",
       "sourceSize": [
         1280,
         718
@@ -105,14 +105,14 @@
       ],
       "sameNativeViewport": false,
       "sourceSha256": "443b6d22e0057c4003210b20626428e368cec26765f7dbb6a056858e36c0fce3",
-      "runtimeSha256": "5510551d77c3cc99fbfbf25e45b32749e3c11b96d959192c8dd7777e32848153",
+      "runtimeSha256": "2b15f810896356d6b5bc7301d421bbc2767682aace7f72d693b670c566938f2f",
       "pair": "outputs\\UI-MIGRATION-AUDIT\\source-pairs\\pause.png",
       "visualAcceptance": "pending"
     },
     {
       "screen": "results",
       "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\results.png",
-      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1280x720-results.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-parity-release\\1280x720-results.png",
       "sourceSize": [
         1280,
         756
@@ -130,7 +130,7 @@
     {
       "screen": "upgrades",
       "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\upgrades.png",
-      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1280x720-upgrades.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-parity-release\\1280x720-upgrades.png",
       "sourceSize": [
         1280,
         821
@@ -141,14 +141,14 @@
       ],
       "sameNativeViewport": false,
       "sourceSha256": "a582f60d0a847b7e91122ddc7e191a68cf96a3ec81438c9edc86dd4c346ed81a",
-      "runtimeSha256": "c37c18f27c3478da920778abb8f094ec2a5ec1e813268beb3b9977a8f792e5cc",
+      "runtimeSha256": "b7f6f571c4ffe1aba1afe354db304bf5d9c1c5c5ba45057c36d7d40a1015f534",
       "pair": "outputs\\UI-MIGRATION-AUDIT\\source-pairs\\upgrades.png",
       "visualAcceptance": "pending"
     },
     {
       "screen": "campaign",
       "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\campaign.png",
-      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1280x720-campaign.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-parity-release\\1280x720-campaign.png",
       "sourceSize": [
         1280,
         676
@@ -159,14 +159,14 @@
       ],
       "sameNativeViewport": false,
       "sourceSha256": "f39d4b9d8cf33b21ca8f58bfbb44613f467af0da410ba38798e6b37e78d41653",
-      "runtimeSha256": "50c972bd6de831e0b63ea2f49cb267a315a371016a355b24a26001400472a01c",
+      "runtimeSha256": "f02f46daa71105effe38d6d23755438fe65b33c84550e300046827924faa0463",
       "pair": "outputs\\UI-MIGRATION-AUDIT\\source-pairs\\campaign.png",
       "visualAcceptance": "pending"
     },
     {
       "screen": "settings",
       "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\settings.png",
-      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1280x720-settings.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-parity-release\\1280x720-settings.png",
       "sourceSize": [
         1280,
         776
@@ -177,14 +177,14 @@
       ],
       "sameNativeViewport": false,
       "sourceSha256": "b278260f824430bdda469e839e7734805f24bbef33f10d47eafa14bcf12ae5ad",
-      "runtimeSha256": "a6af37ad2cf83688b4fd8f31b948bce49cab5ba5f0f9ed5c8d6b857e9f45d3b0",
+      "runtimeSha256": "be9d6562d621f3e176a8e7afa5d1b0b6f20eb32ded0691a3a842b16fead38a5f",
       "pair": "outputs\\UI-MIGRATION-AUDIT\\source-pairs\\settings.png",
       "visualAcceptance": "pending"
     },
     {
       "screen": "tutorial",
       "source": "work\\figma-html-reference\\all-screen-exports-shared-library\\tutorial.png",
-      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-source-review-v9\\1280x720-tutorial.png",
+      "runtime": "outputs\\UI-MIGRATION-AUDIT\\ui-parity-release\\1280x720-tutorial.png",
       "sourceSize": [
         1280,
         762
@@ -195,7 +195,7 @@
       ],
       "sameNativeViewport": false,
       "sourceSha256": "59e081c02c1a2ac7fdaf7f06da7cb77c1a20f2dede81d7359fd06caa236891b6",
-      "runtimeSha256": "8091247025923f711fd431bec450b8f020ba244b9ba31a2657037a41cbdd6f58",
+      "runtimeSha256": "9db4391e7d95a6b2bbd32dd4227fc283722811346e4b5e5cc54658c03993de61",
       "pair": "outputs\\UI-MIGRATION-AUDIT\\source-pairs\\tutorial.png",
       "visualAcceptance": "pending"
     }

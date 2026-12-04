@@ -14,6 +14,56 @@ namespace RHK.Tests.G4
     public sealed class CampaignControllerTests
     {
         private static readonly CancellationToken None=CancellationToken.None;
+        [TestCase(GamePage.Menu)] [TestCase(GamePage.Shopping)] [TestCase(GamePage.Kitchen)]
+        public async Task CurrentCampaignCardReallyLeavesTheMapAndResumesPreparation(GamePage target)
+        {
+            using(var controller=await Fresh(new MemoryCampaignRepository()))
+            {
+                await Act(controller,GameActionKind.Navigate,page:target);
+                await Act(controller,GameActionKind.Navigate,page:GamePage.MainMenu);
+                await Act(controller,GameActionKind.Navigate,page:GamePage.Campaign);
+                await Act(controller,GameActionKind.Navigate,page:controller.CurrentSession.Snapshot.ContinuePage);
+                Assert.That(controller.CurrentSession.Snapshot.Page,Is.EqualTo(target));
+                Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(220));
+            }
+        }
+
+        [TestCase(GamePage.Results)] [TestCase(GamePage.Upgrades)] [TestCase(GamePage.Kitchen)]
+        public async Task HomeAndCampaignMapRoundTripRestoresTheResultOrNextPlanWithoutSpending(GamePage previous)
+        {
+            var repository=new MemoryCampaignRepository{Primary=new JsonCampaignSaveCodec().Encode(CampaignFixtures.Closed())};
+            using(var controller=new CampaignController(repository,new JsonCampaignSaveCodec()))
+            {
+                Assert.That((await controller.InitializeAsync(None)).Succeeded,Is.True);
+                await Act(controller,GameActionKind.Navigate,page:previous);
+                var before=controller.CurrentSession.Snapshot;int writes=repository.Writes;
+                await Act(controller,GameActionKind.Navigate,page:GamePage.MainMenu);
+                await Act(controller,GameActionKind.Navigate,page:GamePage.Campaign);
+                await Act(controller,GameActionKind.Navigate,page:GamePage.MainMenu);
+                await Act(controller,GameActionKind.Navigate,page:controller.CurrentSession.Snapshot.ContinuePage);
+                Assert.That(controller.CurrentSession.Snapshot.Page,Is.EqualTo(previous));
+                if(previous==GamePage.Kitchen)
+                {
+                    await Act(controller,GameActionKind.Navigate,page:GamePage.Menu);
+                    Assert.That(controller.CurrentSession.Snapshot.Page,Is.EqualTo(GamePage.Menu),"The restored editor must not be masked by a stale owned-page override.");
+                    await Act(controller,GameActionKind.Navigate,page:GamePage.Kitchen);
+                }
+                Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(before.Shift.Money));
+                Assert.That(repository.Writes,Is.EqualTo(writes),"Navigation must not purchase, replay or advance a shift.");
+            }
+        }
+
+        [Test] public async Task CampaignMapExposesAllSixRealDemandCountsThroughTheReadModel()
+        {
+            using(var controller=await Fresh(new MemoryCampaignRepository()))
+            {
+                var shifts=controller.CurrentSession.Snapshot.Campaign.Shifts;
+                CollectionAssert.AreEqual(new[]{1,2,3,4,5,6},shifts.Select(s=>s.Number));
+                CollectionAssert.AreEqual(new[]{10,14,16,17,18,20},shifts.Select(s=>s.DemandCount));
+                CollectionAssert.AreEqual(new[]{6,9,10,11,12,14},shifts.Select(s=>s.Goal));
+            }
+        }
+
         [Test] public async Task G4_FLOW_001_ActualPaidStartTransfersTheLiveKernelButReloadRestoresTheUnpaidCheckpoint()
         {
             var repository=new MemoryCampaignRepository();

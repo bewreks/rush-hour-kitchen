@@ -25,7 +25,7 @@ namespace RHK.UI
                 foreach(var flag in flags)
                 {
                     var card=Card(UpgradeName(flag),UpgradeDescription(flag));card.AddToClassList("upgrade-card");cards.Add(card);
-                    var radio=new RadioButton {name="upgrade-"+(int)flag,label=flag==UpgradeFlags.None?"Без покупки":UpgradeCost(flag)+" ◉"};card.Q("card-content").Add(radio);
+                    var radio=new RadioButton {name="upgrade-"+(int)flag,label=flag==UpgradeFlags.None?"Без покупки":UpgradeCost(flag)+" · Выбрать"};card.Q("card-content").Add(radio);
                     radio.SetEnabled(flag==UpgradeFlags.None||(view.OwnedUpgrades&flag)==0);bindings.Change(radio,(ChangeEvent<bool> evt)=>{if(evt.newValue)Send(new GameAction(GameActionKind.SelectUpgrade,value:(int)flag));});
                 }
                 AddButton(actions,"edit-next-plan","Изменить план",()=>Send(new GameAction(GameActionKind.Navigate,page:GamePage.Kitchen)));
@@ -37,7 +37,6 @@ namespace RHK.UI
                 summary.text=view.IsComplete?"Кампания завершена. Все шесть вечеров позади!":"Шесть вечеров. Новые рецепты открываются после успешных смен 2, 3 и 4. Звёзды не блокируют продолжение.";
                 for(int number=1;number<=6;number++)
                 {var result=view.Results.FirstOrDefault(x=>x.ShiftNumber==number)??(view.CurrentResult?.ShiftNumber==number?view.CurrentResult:null);cards.Add(Card("Смена "+number,result!=null?new string('★',result.Stars)+$" · {result.Delivered} выдано · {result.Money} ◉":number==view.ShiftNumber?"Текущая смена":"Впереди"));}
-                AddButton(actions,"campaign-back",view.CurrentResult!=null?"К результатам":"Главное меню",()=>Send(new GameAction(GameActionKind.Navigate,page:view.CurrentResult!=null?GamePage.Results:GamePage.MainMenu)));
             }
             else
             {
@@ -73,7 +72,12 @@ namespace RHK.UI
             if(campaign.CurrentResult!=null&&(state.Page==GamePage.Results||state.Page==GamePage.Upgrades||state.Page==GamePage.Campaign||state.Page==GamePage.MainMenu))hud.text=campaign.CurrentResult.Money+" ◉";
             if(state.Page==GamePage.Upgrades)
             {
-                foreach(var flag in new[]{UpgradeFlags.None,UpgradeFlags.SharpKnife,UpgradeFlags.PowerfulBurner,UpgradeFlags.Assembly,UpgradeFlags.Training})screen.Q<RadioButton>("upgrade-"+(int)flag)?.SetValueWithoutNotify(campaign.SelectedUpgrade==flag);
+                foreach(var flag in new[]{UpgradeFlags.None,UpgradeFlags.SharpKnife,UpgradeFlags.PowerfulBurner,UpgradeFlags.Assembly,UpgradeFlags.Training})
+                {
+                    var radio=screen.Q<RadioButton>("upgrade-"+(int)flag);radio?.SetValueWithoutNotify(campaign.SelectedUpgrade==flag);
+                    var card=radio?.parent;while(card!=null&&!card.ClassListContains("upgrade-card"))card=card.parent;
+                    if(card!=null){card.EnableInClassList("chosen",campaign.SelectedUpgrade==flag);card.EnableInClassList("bought",flag!=UpgradeFlags.None&&(campaign.OwnedUpgrades&flag)!=0);card.Q("html-paper-face")?.MarkDirtyRepaint();}
+                }
                 var detail=screen.Q<Label>("campaign-detail");var quote=campaign.UpgradeQuote;
                 if(detail!=null)detail.text=quote==null?"Сначала исправьте план следующего вечера: меню, команда и полный путь должны быть доступны.":$"После выбора останется {quote.RemainingMoney} ◉. Минимум на недостающие продукты: {quote.MinimumCost} ◉.\nОриентир на четыре порции каждого блюда: {quote.ForecastCost} ◉. "+(!quote.Allowed?"Подтверждение запрещено: не останется на минимальную закупку.":quote.WarnForecast?"На полный ориентир не хватает. Можно продолжить, но победа не гарантирована.":"Резерв достаточен; стоимость спишется при подтверждении.");
                 screen.Q<Button>("confirm-advance")?.SetEnabled(campaign.CanAdvance);

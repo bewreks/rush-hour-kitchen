@@ -8,20 +8,21 @@ namespace RHK.UI.Controls
     public sealed class HtmlRecipeCardSurface:IDisposable
     {
         private readonly VisualElement card;
+        private readonly bool campaign;
         private static readonly CustomStyleProperty<float> Selected=new CustomStyleProperty<float>("--rhk-recipe-selected");
         private static readonly CustomStyleProperty<float> Focused=new CustomStyleProperty<float>("--rhk-recipe-focus");
         private static readonly CustomStyleProperty<float> Hovered=new CustomStyleProperty<float>("--rhk-recipe-hover");
         private readonly StyleColor background,left,right,top,bottom;
         private bool selected,focused,hovered,disposed;
-        public HtmlRecipeCardSurface(VisualElement card)
+        public HtmlRecipeCardSurface(VisualElement card,bool campaign=false)
         {
-            this.card=card??throw new ArgumentNullException(nameof(card));
+            this.card=card??throw new ArgumentNullException(nameof(card));this.campaign=campaign;
             background=card.style.backgroundColor;left=card.style.borderLeftColor;right=card.style.borderRightColor;
             top=card.style.borderTopColor;bottom=card.style.borderBottomColor;
             card.style.backgroundColor=Color.clear;
             card.style.borderLeftColor=card.style.borderRightColor=card.style.borderTopColor=card.style.borderBottomColor=Color.clear;
             var content=card.generateVisualContent;card.generateVisualContent=Draw;card.generateVisualContent+=content;
-            selected=card.ClassListContains("selected");card.RegisterCallback<CustomStyleResolvedEvent>(Changed);
+            selected=card.ClassListContains("selected")||card.ClassListContains("campaign-current");card.RegisterCallback<CustomStyleResolvedEvent>(Changed);
         }
         private void Changed(CustomStyleResolvedEvent evt)
         {
@@ -33,6 +34,12 @@ namespace RHK.UI.Controls
         {
             if(disposed)return;float w=card.layout.width,h=card.layout.height;if(w<8||h<8)return;
             var p=c.painter2D;
+            if(campaign)
+            {
+                p.fillColor=selected?new Color32(130,162,134,255):new Color32(207,173,131,255);Round(p,new Rect(0,4,w,h),18);p.Fill();
+                p.fillColor=selected?new Color32(86,140,121,255):new Color32(201,167,121,255);Round(p,new Rect(0,0,w,h),18);p.Fill();
+                float border=selected?2:1;p.fillColor=new Color32(255,241,215,255);Round(p,new Rect(border,border,w-2*border,h-2*border),18-border);p.Fill();return;
+            }
             if(focused){p.strokeColor=new Color32(22,102,97,255);p.lineWidth=3;Round(p,new Rect(-5.5f,-5.5f,w+11,h+11),21.5f);p.Stroke();}
             p.fillColor=selected?new Color32(142,172,138,255):new Color32(223,197,160,255);Round(p,new Rect(0,3,w,h),16);p.Fill();
             p.fillColor=selected?new Color32(79,141,124,255):hovered?new Color32(156,128,96,255):new Color32(215,188,150,255);Round(p,new Rect(0,0,w,h),16);p.Fill();

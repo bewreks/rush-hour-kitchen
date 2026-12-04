@@ -55,8 +55,9 @@ namespace RHK.UI.Controls
         private void DrawFace(MeshGenerationContext c)
         {
             var rect=new Rect(Vector2.zero,face.layout.size);if(rect.width<10||rect.height<10)return;
-            var p=c.painter2D;p.fillColor=modal?new Color32(167,124,73,255):new Color32(188,150,104,255);Round(p,rect,modal?23:21);p.Fill();
-            p.fillColor=modal?new Color32(255,240,210,255):new Color32(255,243,218,255);Round(p,new Rect(1,1,rect.width-2,rect.height-2),modal?22:20);p.Fill();
+            bool chosen=target.ClassListContains("chosen"),bought=target.ClassListContains("bought");
+            var p=c.painter2D;p.fillColor=chosen?new Color32(67,130,109,255):bought?new Color32(133,164,109,255):modal?new Color32(167,124,73,255):new Color32(188,150,104,255);Round(p,rect,modal?23:21);p.Fill();
+            p.fillColor=chosen?new Color32(190,214,184,255):bought?new Color32(216,230,191,255):modal?new Color32(255,240,210,255):new Color32(255,243,218,255);Round(p,new Rect(1,1,rect.width-2,rect.height-2),modal?22:20);p.Fill();
             float angle=modal?130:125;
             var direction=new Vector2(Mathf.Sin(angle*Mathf.Deg2Rad),-Mathf.Cos(angle*Mathf.Deg2Rad));
             float extent=(Mathf.Abs(direction.x)*rect.width+Mathf.Abs(direction.y)*rect.height)/2;

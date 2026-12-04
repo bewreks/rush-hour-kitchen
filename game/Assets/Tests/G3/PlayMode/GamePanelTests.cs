@@ -126,6 +126,7 @@ namespace RHK.Tests.G3
             Submit(Root.Q<Button>("settings")); yield return null;
             Assert.That(source.Commands.Last().Kind, Is.EqualTo(GameActionKind.OpenSettings));
             Assert.That(panel.IsModalOpen, Is.True);
+            Assert.That(Root.Q("screens-layer").style.filter.value.Count,Is.EqualTo(1),"All windows blur the shared screen layer, not their own controls.");
             int count = source.Commands.Count; Submit(Root.Q<Button>("priority-7")); Submit(Root.Q<Button>("pause-shift"));
             Assert.That(source.Commands.Count, Is.EqualTo(count));
             using (var key = KeyDownEvent.GetPooled(new Event { type = EventType.KeyDown, keyCode = KeyCode.Escape })) { key.target = Root; Root.SendEvent(key); }
@@ -133,6 +134,7 @@ namespace RHK.Tests.G3
             Assert.That(source.Commands.Last().Kind, Is.EqualTo(GameActionKind.CloseSettings));
             Assert.That(source.Commands.Count(action => action.Kind == GameActionKind.CloseSettings), Is.EqualTo(1));
             Assert.That(panel.IsModalOpen, Is.False);
+            Assert.That(Root.Q("screens-layer").style.filter.value.Count,Is.Zero,"Closing the last modal restores a sharp screen.");
         }
         [UnityTest]
         public IEnumerator G3_UI_005_CancelledOrDisposedAudioLoadingCannotStartANewCampaignOnLateCompletion()

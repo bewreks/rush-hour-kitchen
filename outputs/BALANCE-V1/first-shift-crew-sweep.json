@@ -1,0 +1,291 @@
+{
+    "scope": "First shift, salad/burger/soup, compact authored layout, forecast cart, no upgrades; headless, not a human playtest",
+    "scenarioVersion": "campaign-technical-v1",
+    "rows": [
+        {
+            "crew": [
+                "anya",
+                "misha"
+            ],
+            "started": false,
+            "passed": false,
+            "rejected": "MissingSkill: burger",
+            "delivered": 0,
+            "lost": 0,
+            "missed": 0,
+            "money": 0,
+            "stars": 0,
+            "waitingStationTicks": 0,
+            "waitingChefTicks": 0,
+            "transportTicks": 0,
+            "workingTicks": 0,
+            "deliveredElapsedTicks": 0
+        },
+        {
+            "crew": [
+                "anya",
+                "timur"
+            ],
+            "started": true,
+            "passed": true,
+            "rejected": "",
+            "delivered": 10,
+            "lost": 0,
+            "missed": 0,
+            "money": 279,
+            "stars": 3,
+            "waitingStationTicks": 138,
+            "waitingChefTicks": 299,
+            "transportTicks": 1250,
+            "workingTicks": 1500,
+            "deliveredElapsedTicks": 3187
+        },
+        {
+            "crew": [
+                "anya",
+                "vera"
+            ],
+            "started": true,
+            "passed": true,
+            "rejected": "",
+            "delivered": 10,
+            "lost": 0,
+            "missed": 0,
+            "money": 279,
+            "stars": 3,
+            "waitingStationTicks": 138,
+            "waitingChefTicks": 299,
+            "transportTicks": 1250,
+            "workingTicks": 1500,
+            "deliveredElapsedTicks": 3187
+        },
+        {
+            "crew": [
+                "anya",
+                "sonya"
+            ],
+            "started": true,
+            "passed": true,
+            "rejected": "",
+            "delivered": 10,
+            "lost": 0,
+            "missed": 0,
+            "money": 279,
+            "stars": 3,
+            "waitingStationTicks": 38,
+            "waitingChefTicks": 11,
+            "transportTicks": 955,
+            "workingTicks": 1664,
+            "deliveredElapsedTicks": 2668
+        },
+        {
+            "crew": [
+                "anya",
+                "lev"
+            ],
+            "started": true,
+            "passed": true,
+            "rejected": "",
+            "delivered": 10,
+            "lost": 0,
+            "missed": 0,
+            "money": 279,
+            "stars": 3,
+            "waitingStationTicks": 38,
+            "waitingChefTicks": 11,
+            "transportTicks": 955,
+            "workingTicks": 1664,
+            "deliveredElapsedTicks": 2668
+        },
+        {
+            "crew": [
+                "misha",
+                "timur"
+            ],
+            "started": true,
+            "passed": true,
+            "rejected": "",
+            "delivered": 10,
+            "lost": 0,
+            "missed": 0,
+            "money": 279,
+            "stars": 3,
+            "waitingStationTicks": 138,
+            "waitingChefTicks": 299,
+            "transportTicks": 1250,
+            "workingTicks": 1500,
+            "deliveredElapsedTicks": 3187
+        },
+        {
+            "crew": [
+                "misha",
+                "vera"
+            ],
+            "started": true,
+            "passed": true,
+            "rejected": "",
+            "delivered": 10,
+            "lost": 0,
+            "missed": 0,
+            "money": 279,
+            "stars": 3,
+            "waitingStationTicks": 138,
+            "waitingChefTicks": 299,
+            "transportTicks": 1250,
+            "workingTicks": 1500,
+            "deliveredElapsedTicks": 3187
+        },
+        {
+            "crew": [
+                "misha",
+                "sonya"
+            ],
+            "started": true,
+            "passed": true,
+            "rejected": "",
+            "delivered": 10,
+            "lost": 0,
+            "missed": 0,
+            "money": 279,
+            "stars": 3,
+            "waitingStationTicks": 38,
+            "waitingChefTicks": 11,
+            "transportTicks": 955,
+            "workingTicks": 1664,
+            "deliveredElapsedTicks": 2668
+        },
+        {
+            "crew": [
+                "misha",
+                "lev"
+            ],
+            "started": true,
+            "passed": true,
+            "rejected": "",
+            "delivered": 10,
+            "lost": 0,
+            "missed": 0,
+            "money": 279,
+            "stars": 3,
+            "waitingStationTicks": 38,
+            "waitingChefTicks": 11,
+            "transportTicks": 980,
+            "workingTicks": 1678,
+            "deliveredElapsedTicks": 2707
+        },
+        {
+            "crew": [
+                "timur",
+                "vera"
+            ],
+            "started": false,
+            "passed": false,
+            "rejected": "MissingSkill: burger",
+            "delivered": 0,
+            "lost": 0,
+            "missed": 0,
+            "money": 0,
+            "stars": 0,
+            "waitingStationTicks": 0,
+            "waitingChefTicks": 0,
+            "transportTicks": 0,
+            "workingTicks": 0,
+            "deliveredElapsedTicks": 0
+        },
+        {
+            "crew": [
+                "timur",
+                "sonya"
+            ],
+            "started": true,
+            "passed": true,
+            "rejected": "",
+            "delivered": 8,
+            "lost": 2,
+            "missed": 0,
+            "money": 227,
+            "stars": 2,
+            "waitingStationTicks": 960,
+            "waitingChefTicks": 1413,
+            "transportTicks": 931,
+            "workingTicks": 1524,
+            "deliveredElapsedTicks": 3794
+        },
+        {
+            "crew": [
+                "timur",
+                "lev"
+            ],
+            "started": true,
+            "passed": true,
+            "rejected": "",
+            "delivered": 8,
+            "lost": 2,
+            "missed": 0,
+            "money": 227,
+            "stars": 2,
+            "waitingStationTicks": 960,
+            "waitingChefTicks": 1413,
+            "transportTicks": 931,
+            "workingTicks": 1524,
+            "deliveredElapsedTicks": 3794
+        },
+        {
+            "crew": [
+                "vera",
+                "sonya"
+            ],
+            "started": true,
+            "passed": true,
+            "rejected": "",
+            "delivered": 8,
+            "lost": 2,
+            "missed": 0,
+            "money": 227,
+            "stars": 2,
+            "waitingStationTicks": 960,
+            "waitingChefTicks": 1413,
+            "transportTicks": 931,
+            "workingTicks": 1524,
+            "deliveredElapsedTicks": 3794
+        },
+        {
+            "crew": [
+                "vera",
+                "lev"
+            ],
+            "started": true,
+            "passed": true,
+            "rejected": "",
+            "delivered": 8,
+            "lost": 2,
+            "missed": 0,
+            "money": 227,
+            "stars": 2,
+            "waitingStationTicks": 960,
+            "waitingChefTicks": 1413,
+            "transportTicks": 931,
+            "workingTicks": 1524,
+            "deliveredElapsedTicks": 3794
+        },
+        {
+            "crew": [
+                "sonya",
+                "lev"
+            ],
+            "started": true,
+            "passed": true,
+            "rejected": "",
+            "delivered": 10,
+            "lost": 0,
+            "missed": 0,
+            "money": 279,
+            "stars": 3,
+            "waitingStationTicks": 12,
+            "waitingChefTicks": 2,
+            "transportTicks": 955,
+            "workingTicks": 1760,
+            "deliveredElapsedTicks": 2729
+        }
+    ]
+}

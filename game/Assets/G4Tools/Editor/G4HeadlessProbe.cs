@@ -20,6 +20,7 @@ namespace RHK.G4.Editor
         [Serializable] private sealed class ShiftResult
         {
             public int shift, delivered, lost, missed, money, goal, stars, purchase, revenue;
+            public long waitingStationTicks,waitingChefTicks,transportTicks,workingTicks,deliveredElapsedTicks;
             public int peakActiveOrders, scheduledPatienceWindowUpperBound;
             public int[] demandArrivalTicks;
             public string[] menu;
@@ -37,7 +38,9 @@ namespace RHK.G4.Editor
             public StationSave[] authoredPlan;
             public string error;
         }
-        public static void Run()
+        public static void Run()=>RunTo("../outputs/G4-QA/headless-campaign.json");
+        public static void RunBalanceBaseline()=>RunTo("../outputs/BALANCE-V1/baseline-campaign.json");
+        private static void RunTo(string reportPath)
         {
             var report = new Result();
             string directory = Path.GetFullPath("../work/g4-probe-" + Guid.NewGuid().ToString("N"));
@@ -91,7 +94,7 @@ namespace RHK.G4.Editor
                         var result = state.CurrentResult;
                         report.shifts.Add(new ShiftResult { shift = shift, delivered = result.Delivered, lost = result.Lost,
                             missed = result.Missed, money = result.Money, goal = session.Snapshot.Campaign.Goal, stars = result.Stars,
-                            purchase = result.PurchaseCost, revenue = result.Revenue, menu = menu, crew = session.Snapshot.DraftCrew.ToArray(),
+                            purchase = result.PurchaseCost, revenue = result.Revenue, waitingStationTicks=result.WaitingStationTicks, waitingChefTicks=result.WaitingChefTicks, transportTicks=result.TransportTicks, workingTicks=result.WorkingTicks, deliveredElapsedTicks=result.DeliveredElapsedTicks, menu = menu, crew = session.Snapshot.DraftCrew.ToArray(),
                             ownedUpgrades = state.Checkpoint.Upgrades, passed = result.GoalReached,
                             peakActiveOrders = peakActiveOrders, scheduledPatienceWindowUpperBound = scheduleUpperBound,
                             demandArrivalTicks = schedule.Select(d => d.AtTick).OrderBy(t => t).ToArray() });
@@ -118,7 +121,7 @@ namespace RHK.G4.Editor
             catch (Exception exception) { report.error = exception.ToString(); throw; }
             finally
             {
-                string path = Path.GetFullPath("../outputs/G4-QA/headless-campaign.json");
+                string path = Path.GetFullPath(reportPath);
                 Directory.CreateDirectory(Path.GetDirectoryName(path)); File.WriteAllText(path, JsonUtility.ToJson(report, true));
                 Debug.Log("G4_HEADLESS_CAMPAIGN " + JsonUtility.ToJson(report));
             }

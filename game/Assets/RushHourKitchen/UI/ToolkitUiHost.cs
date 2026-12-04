@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using RHK.UI.Navigation;
 using UnityEngine.UIElements;
 
@@ -7,7 +8,9 @@ namespace RHK.UI
     /// <summary>Concrete ordered UI Toolkit layers. The navigation module owns view lifetimes.</summary>
     public sealed class ToolkitUiHost : IDisposable
     {
+        public const float BackdropBlurPixels=3f;
         private readonly VisualElement root;
+        private bool backdropBlurred;
         public VisualElement Screens { get; }
         public VisualElement Transients { get; }
         public VisualElement Windows { get; }
@@ -23,6 +26,14 @@ namespace RHK.UI
         {
             var layer = new VisualElement { name = name, pickingMode = PickingMode.Ignore };
             layer.AddToClassList("ui-layer"); root.Add(layer); return layer;
+        }
+        public void SetBackdropBlur(bool blurred)
+        {
+            if(backdropBlurred==blurred)return;
+            backdropBlurred=blurred;
+            var blur=new FilterFunction(FilterFunctionType.Blur);blur.AddParameter(new FilterParameter(BackdropBlurPixels));
+            Screens.style.filter=blurred?new List<FilterFunction>{blur}:new List<FilterFunction>();
+            Transients.style.filter=blurred?new List<FilterFunction>{blur}:new List<FilterFunction>();
         }
         public void Dispose()
         { Screens.RemoveFromHierarchy(); Transients.RemoveFromHierarchy(); Windows.RemoveFromHierarchy(); Popups.RemoveFromHierarchy(); Loading.RemoveFromHierarchy(); }

@@ -58,6 +58,9 @@ namespace RHK.UI
         private void ReferenceService(GameSnapshot state)
         {
             screen.AddToClassList("service-screen");BuildReferenceCrew(state,true);
+            var callout=new VisualElement{name="station-callout",pickingMode=PickingMode.Ignore};callout.AddToClassList("station-callout");worldArea.Add(callout);
+            callout.Add(Art("icon.pot","station-callout-icon",18,18));callout.Add(stationInfo);stationInfo.AddToClassList("station-callout-copy");
+            callout.Add(operationProgress);operationProgress.AddToClassList("station-callout-progress");
             screen.Q<Label>("page-title").text=state.Campaign!=null?"Смена "+state.Campaign.ShiftNumber:"Вечерняя смена";
             var body=screen.Q(className:"game-body");var left=new VisualElement {name="service-kitchen-column"};left.AddToClassList("service-kitchen-column");body.Insert(0,left);left.Add(worldArea);left.Add(crewBar);left.Add(screen.Q(className:"game-footer"));
             var condition=screen.Q("shift-condition");if(condition!=null)screen.Q(className:"game-footer").Insert(0,condition);
@@ -103,9 +106,8 @@ namespace RHK.UI
                 bool blocked=state.Issues.Any(i=>i.BlocksStart);placementStatus.text=blocked?"! Проверьте доступность станций":"✓ Положение допустимо";placementStatus.EnableInClassList("invalid",blocked);
                 serviceStatus.style.display=state.Issues.Count>0?DisplayStyle.Flex:DisplayStyle.None;
             }
-            if(tagLayer!=null)tagLayer.style.display=state.Page==GamePage.Service?DisplayStyle.Flex:DisplayStyle.None;
-            if(state.Page==GamePage.Service)foreach(var pair in stationTags)
-            {var station=state.Shift.Stations.FirstOrDefault(s=>s.Id==pair.Key);bool relevant=state.Shift.Tasks.Any(t=>t.StationId==pair.Key)||station!=null&&QueueFor(state,station.Kind)>0;pair.Value.style.display=relevant?DisplayStyle.Flex:DisplayStyle.None;}
+            if(tagLayer!=null)tagLayer.style.display=DisplayStyle.None;
+
         }
         private void ApplyReferenceTypography(VisualElement scope)
         {
@@ -114,7 +116,7 @@ namespace RHK.UI
             foreach(var element in scope.Query<TextElement>().ToList())
             {
                 if(element.ClassListContains("reference-font-applied"))continue;
-                bool strong=element is Button||element.ClassListContains("order-title")||element.ClassListContains("order-time")||element.ClassListContains("step-label")||element.ClassListContains("step-number")||element.ClassListContains("page-title")||element.ClassListContains("card-title")||element.ClassListContains("crew-person-name")||element.ClassListContains("eyebrow")||element.ClassListContains("title")||element.ClassListContains("hud")||element.ClassListContains("finance-value")||element.ClassListContains("recipe-price")||element.ClassListContains("crew-heading-title")||element.ClassListContains("home-seal-title");
+                bool strong=element is Button||element.ClassListContains("station-callout-progress")||element.ClassListContains("order-title")||element.ClassListContains("order-time")||element.ClassListContains("step-label")||element.ClassListContains("step-number")||element.ClassListContains("page-title")||element.ClassListContains("card-title")||element.ClassListContains("crew-person-name")||element.ClassListContains("eyebrow")||element.ClassListContains("title")||element.ClassListContains("hud")||element.ClassListContains("finance-value")||element.ClassListContains("recipe-price")||element.ClassListContains("crew-heading-title")||element.ClassListContains("home-seal-title");
                 strong|=element.ClassListContains("service-hud-text");
                 strong|=element.ClassListContains("ingredient-name")||element.ClassListContains("table-heading")||element.ClassListContains("shopping-total")||element.ClassListContains("shopping-balance");
                 element.style.unityFontDefinition=FontDefinition.FromSDFFont(strong?bold:regular);element.style.unityFontStyleAndWeight=FontStyle.Normal;element.AddToClassList("reference-font-applied");

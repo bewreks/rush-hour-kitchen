@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using RHK.Application.Contracts;
 using RHK.Campaign;
@@ -56,7 +56,7 @@ namespace RHK.Application
         {
             if(disposed)return new CommandResult(FailureCode.Disposed);
             if(action.Kind==GameActionKind.Navigate&&action.Page==GamePage.Campaign)
-            {if(active.Snapshot.Shift.Phase==ShiftPhase.Running)active.Execute(new GameAction(GameActionKind.Navigate,page:GamePage.MainMenu));ownedPage=GamePage.Campaign;Refresh();return Ok();}
+            {if(context.ResultPending&&ownedPage!=GamePage.MainMenu&&ownedPage!=GamePage.Campaign)resumeOwnedPage=ownedPage??(editor!=null?editor.Snapshot.Page:GamePage.Results);if(active.Snapshot.Shift.Phase==ShiftPhase.Running)active.Execute(new GameAction(GameActionKind.Navigate,page:GamePage.MainMenu));ownedPage=GamePage.Campaign;Refresh();return Ok();}
             if(ownedPage==GamePage.Campaign&&action.Kind==GameActionKind.Navigate&&action.Page==GamePage.MainMenu)
             {ownedPage=GamePage.MainMenu;Refresh();return Ok();}
             if(action.Kind==GameActionKind.SelectUpgrade)
@@ -71,17 +71,19 @@ namespace RHK.Application
             }
             if(context.ResultPending&&action.Kind==GameActionKind.Navigate)
             {
-                if(action.Page==GamePage.MainMenu){resumeOwnedPage=ownedPage??GamePage.Results;ownedPage=GamePage.MainMenu;Refresh();return Ok();}
+                if(action.Page==GamePage.MainMenu){resumeOwnedPage=ownedPage??(editor!=null?editor.Snapshot.Page:GamePage.Results);ownedPage=GamePage.MainMenu;Refresh();return Ok();}
                 if(action.Page==GamePage.Upgrades&&CampaignProgression.CanAdvance(context)){EndEditor();ownedPage=GamePage.Upgrades;Refresh();return Ok();}
                 if(action.Page==GamePage.Campaign){ownedPage=GamePage.Campaign;Refresh();return Ok();}
                 if(action.Page==GamePage.Results){EndEditor();ownedPage=GamePage.Results;Refresh();return Ok();}
                 if(action.Page==GamePage.Kitchen&&CampaignProgression.CanAdvance(context)){if(editor==null)BeginEditor();else {var moved=editor.Execute(action);if(!moved.Succeeded)return moved;}ownedPage=null;Refresh();return Ok();}
-                if(ownedPage==GamePage.MainMenu){ownedPage=resumeOwnedPage;Refresh();return Ok();}
+                if(ownedPage==GamePage.MainMenu){ownedPage=editor!=null&&(resumeOwnedPage==GamePage.Menu||resumeOwnedPage==GamePage.Shopping||resumeOwnedPage==GamePage.Kitchen)?(GamePage?)null:resumeOwnedPage;Refresh();return Ok();}
             }
             if(ownedPage==GamePage.Recovery)return new CommandResult(FailureCode.InvalidPhase);
             if(ownedPage==GamePage.MainMenu&&action.Kind==GameActionKind.Navigate)ownedPage=null;
             if(editor!=null&&action.Kind==GameActionKind.Start)return new CommandResult(FailureCode.InvalidPhase,"Return to upgrades before confirming the next shift.");
+            bool leavingCampaign=ownedPage==GamePage.Campaign&&action.Kind==GameActionKind.Navigate;
             var result=Core.Execute(action);
+            if(result.Succeeded&&leavingCampaign){ownedPage=null;Refresh();}
             if(result.Succeeded)AdvanceTutorial(action);
             return result;
         }

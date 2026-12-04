@@ -40,6 +40,7 @@ namespace RHK.UI
             foreach(var button in scope.Query<Button>().ToList())
             {
                 string name=button.name??"";
+                if(button.ClassListContains("recipe-hit"))continue;
                 if((button.ClassListContains("text-button")||name=="tutorial-skip")&&!button.ClassListContains("html-text-link"))
                 {var link=new Controls.HtmlTextLinkSurface(button);owner.Own(link.Dispose);}
                 if(name=="continue-game"||name=="start-shift"||name=="buy-cart"||name=="next-menu"||name=="confirm-advance"||name=="open-upgrades"||name=="restore-backup"||name=="tutorial-close")button.AddToClassList("primary");
@@ -95,7 +96,7 @@ namespace RHK.UI
             var buttons=old.Query<Button>().ToList();old.Clear();old.RemoveFromClassList("center-card");old.AddToClassList("home-layout");
             var copy=new VisualElement();copy.AddToClassList("home-copy");old.Add(copy);
             Text(copy,"ХОРОШИЙ ВЕЧЕР НАЧИНАЕТСЯ С ПЛАНА","eyebrow");copy.Add(Art("logo","home-logo",330,165));
-            Text(copy,"Выберите меню, распределите работу и превратите маленькую кухню в слаженную команду.","home-intro");
+            Text(copy,"<line-height=23.56px>Выберите меню, распределите работу и превратите маленькую кухню в слаженную команду.</line-height>","home-intro");
             var homeActions=new VisualElement();homeActions.AddToClassList("home-actions");copy.Add(homeActions);
             var continuation=buttons.FirstOrDefault(b=>b.name=="continue-game");if(continuation!=null)homeActions.Add(continuation);
             foreach(var button in buttons.Where(b=>b!=continuation)){if(button.name=="campaign-progress")button.text="Выбор смены";homeActions.Add(button);}
@@ -114,7 +115,7 @@ namespace RHK.UI
             {
                 bool paper=target.ClassListContains("reference-paper")||target.ClassListContains("settings-card")
                     ||target.ClassListContains("result-reference-layout")||target.ClassListContains("illustrated-upgrade")||target.name=="inspector-backdrop";
-                if(!paper||target.ClassListContains("html-paper-bound"))continue;
+                if(!paper||target.ClassListContains("html-paper-bound")||(target.name=="inspector-backdrop"&&scope.ClassListContains("page-service")))continue;
                 target.AddToClassList("html-paper-bound");var surface=new Controls.HtmlPaperSurface(target,target.ClassListContains("settings-card"),target.name=="menu-forecast"||target.name=="shopping-forecast");
                 owned.Own(()=>{surface.Dispose();target.RemoveFromClassList("html-paper-bound");});
             }
@@ -200,28 +201,44 @@ namespace RHK.UI
         }
         private void ReferenceCampaign(GameSnapshot state)
         {
+            var summary=content.Q("campaign-summary");if(summary!=null)summary.style.display=state.Campaign?.IsComplete==true?DisplayStyle.Flex:DisplayStyle.None;
             string[] titles={"Первый вечер","Обеденный поток","Горячее меню","Мало места","Ограниченная поставка","Вечер открытия"};
             string[] descriptions={"Познакомьтесь со своей кухней","Справьтесь с первым наплывом","Найдите баланс нагрузки на плиту","Перестройте тесную кухню","Подберите меню под запасы","Проведите идеальный вечер"};
             int number=0;foreach(var card in content.Query<VisualElement>(className:"game-card").ToList())
             {
                 number++;card.AddToClassList("illustrated-campaign");
                 var result=state.Campaign?.Results.FirstOrDefault(x=>x.ShiftNumber==number)??(state.Campaign?.CurrentResult?.ShiftNumber==number?state.Campaign.CurrentResult:null);
-                bool locked=number>(state.Campaign?.ShiftNumber??1),active=!locked&&result==null;
-                card.EnableInClassList("campaign-locked",locked);card.EnableInClassList("campaign-current",active);
+                bool locked=number>(state.Campaign?.ShiftNumber??1),active=!locked&&(result==null||!result.GoalReached);
+                card.EnableInClassList("campaign-locked",locked);card.EnableInClassList("campaign-current",active);var cardSurface=new Controls.HtmlRecipeCardSurface(card,true);bindings.Own(cardSurface.Dispose);
                 var body=new VisualElement();body.AddToClassList("campaign-card-body");
                 foreach(var child in card.Children().ToArray())body.Add(child);card.Add(body);
                 card.Q<Label>("card-title").text=titles[number-1];
                 var description=Text(body,descriptions[number-1],"campaign-description");body.Insert(1,description);
                 var detail=card.Q<Label>("card-detail");
-                if(locked)detail.text="После предыдущей смены";
+                if(locked)detail.text="После предыдущей смены";else if(result?.GoalReached==true)detail.text="Завершено";
+                if(active)
+                {
+                    detail.text="Продолжить";
+                    var resume=new Button {name="campaign-continue-"+number,tooltip="Продолжить текущую смену"};resume.AddToClassList("recipe-hit");resume.AddToClassList("campaign-hit");
+                    bindings.Click(resume,()=>Send(new GameAction(GameActionKind.Navigate,page:current.Campaign?.CurrentResult!=null?GamePage.Results:current.ContinuePage)));card.Add(resume);
+                }
+                var statusRow=new VisualElement();statusRow.AddToClassList("campaign-status-row");body.Insert(body.IndexOf(detail),statusRow);statusRow.Add(detail);
+                var definition=state.Campaign?.Shifts.FirstOrDefault(d=>d.Number==number);
+                if(definition!=null)Text(statusRow,definition.DemandCount+" заказов","campaign-count");
                 detail.AddToClassList("campaign-status");
-                IconBackground(detail,result!=null?"icon.star":locked?"icon.lock":"icon.play",14,0);detail.style.paddingLeft=21;
+                if(result?.GoalReached==true)
+                {
+                    var stars=new VisualElement();stars.AddToClassList("campaign-stars");statusRow.Insert(0,stars);
+                    for(int i=0;i<3;i++){var star=Art("icon.star","campaign-star-"+number+"-"+i,13,13);star.tintColor=new Color32(184,121,57,255);star.style.opacity=i<result.Stars?1:.3f;stars.Add(star);}
+                    detail.style.paddingLeft=0;
+                }
+                else {IconBackground(detail,locked?"icon.lock":"icon.play",14,0);detail.style.paddingLeft=21;}
                 var preview=Art(number==1?"campaign.first":number==2?"home":"campaign.layout","campaign-art-"+number,260,150);
                 preview.AddToClassList("campaign-preview");preview.style.width=Length.Percent(100);preview.scaleMode=ScaleMode.ScaleAndCrop;card.Insert(0,preview);
                 var badge=new Label(number.ToString());badge.AddToClassList("campaign-number");card.Add(badge);
             }
             var grid=content.Q("campaign-cards");ReferenceColumns(grid,3,20);LocalFooter(content);
-            Responsive(grid,()=>{bool compact=screen.ClassListContains("compact");foreach(var image in grid.Query<Image>(className:"campaign-preview").ToList())image.style.height=compact?120:190;});
+            Responsive(grid,()=>{bool compact=screen.ClassListContains("compact");foreach(var image in grid.Query<Image>(className:"campaign-preview").ToList())image.style.height=compact?(current?.Campaign?.IsVolatile==true?110:current?.Campaign?.IsComplete==true?130:150):190;});
         }
         private void ReferenceResultHero(GameSnapshot state)
         {

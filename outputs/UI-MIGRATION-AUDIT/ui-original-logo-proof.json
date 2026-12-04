@@ -1,0 +1,8 @@
+{
+  "source": "outputs/visual-kit-v1/ui-elements/27-title-wordmark.png",
+  "runtime": "game/Assets/RushHourKitchen/UI/Resources/UIReference/TitleWordmark.png",
+  "identicalBytes": true,
+  "sha256": "aff9e3c2b9faf67e136ba6dc44a54425e298865bba73f653ce3b67dc780d2c88",
+  "topLeftAlpha": 0,
+  "conclusion": "HTML image is transparent; the visible matte in the imported Figma image is not a required runtime background."
+}

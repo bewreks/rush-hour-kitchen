@@ -1,0 +1,73 @@
+{
+  "scenarioVersion": "campaign-technical-v1",
+  "seedPolicy": "CampaignScenarios.Seed(shift), unmodified",
+  "campaignComplete": true,
+  "reloadMatches": true,
+  "crewCases": 15,
+  "startedCrewCases": 13,
+  "simulationSources": [
+    {
+      "path": "game/Assets/RushHourKitchen/Core/Cell.cs",
+      "sha256": "b15863b334557cf003e96bcd9cd6a09e1dd7e61a9033b8aff2fe9f7785e5d20c"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Core/SimulationClock.cs",
+      "sha256": "8aa752c3605f61daba78bb7359ad937a9c979853bc88dfc2848cd9c7917d4db1"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Kitchen/BaselineKitchen.cs",
+      "sha256": "2e826949c6c360bf741f46dac42c57be955430b74280c2936a2c51869bbaf5f8"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Kitchen/KitchenNavigation.cs",
+      "sha256": "a49200cc09b01e4f9d0e50f5d4d9af578ddc6a28a36ed2f44484cd652ee93e38"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Kitchen/PlacementRules.cs",
+      "sha256": "28a7ad7c471d11e322b6958d4106fb6ee213ee5867b47c1032f88802c17efb53"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Kitchen/StockLedger.cs",
+      "sha256": "1a255e62566147f0d7d71448f851ec3786efc0f7580fe1007744c6f8e0134659"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Staff/ChefAgent.cs",
+      "sha256": "a76c9940aabf0bd81dfcf466e81cbb051baa8e2c8a549a6a69596a3cdee8de51"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Staff/RouteMotion.cs",
+      "sha256": "3e6a1ec960437ecf6ad661ce7b18482ed4afdbb71d623fae1a0350f093677a0e"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Staff/StaffRoster.cs",
+      "sha256": "be8fe5d8a1e9dd6748d5f4f48f764e8d8b9f37c6c2d6b20d9a2018a3d9189b86"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Orders/BaselineRecipes.cs",
+      "sha256": "25365512e685bf9d6b3f98fb3c5cfcbaf61dac285b0e6437238c9b2aa7a32dd9"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Orders/DemandSchedule.cs",
+      "sha256": "c1961b3c1240b89f7a81a76633f3314bbab8fcfdf22f24965f649bebbc34d490"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Orders/OrderBook.cs",
+      "sha256": "29c9c9b56da122406168bfe39c3eb85aaa6d9be5240b0104a85b30ae4e8ad6c4"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Economy/EconomyRules.cs",
+      "sha256": "73c3e31cedbe31261ffcf51e7c80edc69f7459b02f20980a0c45dfe49034e76b"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Campaign/CampaignProgression.cs",
+      "sha256": "5c5da52929abc10b235478a647ffb5e1039a8529b0c509cba166f6c06f9662e0"
+    }
+  ],
+  "simulationSourceSetSha256": "1f9df177663342ae306b41bfd116465b563ace5bc9b517002fc3c4e9266f1bc5",
+  "parametersChanged": false,
+  "probeMethods": [
+    "RHK.G4.Editor.G4HeadlessProbe.RunBalanceBaseline",
+    "RHK.G4.Editor.BalanceCrewSweep.Run"
+  ],
+  "scope": "headless measurements, no rendered/human/VM acceptance"
+}

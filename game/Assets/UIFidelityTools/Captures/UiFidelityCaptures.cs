@@ -79,7 +79,7 @@ namespace RHK.UIFidelity.Captures
             var actualProbe=new SphericalHarmonicsL2();for(int channel=0;channel<3;channel++)for(int coefficient=0;coefficient<9;coefficient++)actualProbe[channel,coefficient]=authoring.ambientSH[channel*9+coefficient];RenderSettings.ambientProbe=actualProbe;
             owner=new GameObject("Controlled fidelity capture owner");
             var cameraObject=new GameObject("Authoring camera");cameraObject.transform.SetParent(owner.transform);
-            var camera=cameraObject.AddComponent<Camera>();camera.enabled=false;camera.cullingMask=1<<31;camera.orthographic=authoring.orthographic;camera.orthographicSize=authoring.orthographicSize;
+            var camera=cameraObject.AddComponent<Camera>();camera.enabled=false;var modalBlur=cameraObject.AddComponent<KitchenModalBlur>();modalBlur.SetVisible(false);camera.cullingMask=1<<31;camera.orthographic=authoring.orthographic;camera.orthographicSize=authoring.orthographicSize;
             camera.nearClipPlane=authoring.nearClip;camera.farClipPlane=authoring.farClip;camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=authoring.cameraBackground;camera.allowHDR=authoring.hdr;camera.allowMSAA=authoring.allowMsaa;
             camera.transform.SetPositionAndRotation(authoring.cameraPosition,Quaternion.Euler(authoring.cameraEuler));
             Assert.That(authoring.lights,Is.Not.Empty,"Every actual scene directional light must be exported.");
@@ -104,7 +104,7 @@ namespace RHK.UIFidelity.Captures
                 foreach(var id in requested)
                 {
                     var page=Page(id);bool tutorial=id=="tutorial";var pause=id=="pause"?PauseReason.Manual:PauseReason.None;
-                    var snapshot=FidelityReadModels.Build(page,richFixture:true,shiftMoney:page==GamePage.Kitchen?153:220,tutorial:TutorialStep.PlaceStation,tutorialVisible:tutorial,pause:pause,
+                    var snapshot=FidelityReadModels.Build(page,richFixture:true,shiftMoney:page==GamePage.Kitchen?153:220,tutorial:TutorialStep.PlaceStation,tutorialVisible:tutorial,pause:pause,includeResult:id!="campaign-active",
                         selected:page==GamePage.Upgrades?UpgradeFlags.SharpKnife:UpgradeFlags.None,
                         selectedStation:page==GamePage.Kitchen?"assembly-counter":"fridge",
                         status:id=="recovery"?CampaignSaveStatus.RecoveryOffered:id=="no-save-consent"?CampaignSaveStatus.WriteBlocked:CampaignSaveStatus.Ready,
@@ -138,7 +138,7 @@ namespace RHK.UIFidelity.Captures
                     }
                     if(id=="new-campaign-confirm")Assert.That(root.Q<Button>("new-game-confirm"),Is.Not.Null);
                     if(id=="no-save-consent")Assert.That(root.Q<Button>("volatile-confirm"),Is.Not.Null);
-                    camera.rect=panel.WorldViewport;camera.aspect=width*camera.rect.width/(height*camera.rect.height);world.Render(snapshot);foreach(var child in world.Root.GetComponentsInChildren<Transform>(true))child.gameObject.layer=31;// WorldToScreenPoint uses RT.height; production presenter flips via Screen.height.
+                    modalBlur.SetVisible(panel.IsModalOpen,1,ToolkitUiHost.BackdropBlurPixels);camera.rect=panel.WorldViewport;camera.aspect=width*camera.rect.width/(height*camera.rect.height);world.Render(snapshot);foreach(var child in world.Root.GetComponentsInChildren<Transform>(true))child.gameObject.layer=31;// WorldToScreenPoint uses RT.height; production presenter flips via Screen.height.
                     // Translate only that Y origin for offscreen capture; with a real matching GameView this is identity.
                     var tagPositions=world.StationScreenPositions().ToDictionary(pair=>pair.Key,pair=>new Vector2(pair.Value.x,pair.Value.y+Screen.height-height));
                     panel.PositionStationLabels(tagPositions);yield return null;yield return null;
@@ -157,7 +157,7 @@ namespace RHK.UIFidelity.Captures
         }
         private static GamePage Page(string id)
         {
-            switch(id){case "home":return GamePage.MainMenu;case "menu":return GamePage.Menu;case "shopping":return GamePage.Shopping;case "layout":case "tutorial":return GamePage.Kitchen;case "shift":case "pause":return GamePage.Service;case "results":return GamePage.Results;case "upgrades":return GamePage.Upgrades;case "campaign":return GamePage.Campaign;case "settings":return GamePage.Service;case "recovery":return GamePage.Recovery;case "loading":case "loading-error":return GamePage.Menu;case "new-campaign-confirm":case "no-save-consent":return GamePage.MainMenu;default:throw new ArgumentException("Unknown fidelity screen "+id);}
+            switch(id){case "home":return GamePage.MainMenu;case "menu":return GamePage.Menu;case "shopping":return GamePage.Shopping;case "layout":case "tutorial":return GamePage.Kitchen;case "shift":case "pause":return GamePage.Service;case "results":return GamePage.Results;case "upgrades":return GamePage.Upgrades;case "campaign":case "campaign-active":return GamePage.Campaign;case "settings":return GamePage.Service;case "recovery":return GamePage.Recovery;case "loading":case "loading-error":return GamePage.Menu;case "new-campaign-confirm":case "no-save-consent":return GamePage.MainMenu;default:throw new ArgumentException("Unknown fidelity screen "+id);}
         }
         private static GameSnapshot WithPreparationChefs(GameSnapshot s)
         {

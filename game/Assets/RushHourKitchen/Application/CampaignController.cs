@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -265,7 +265,7 @@ namespace RHK.Application
             var context=owner.Context;var quote=owner.QuoteUpgrade();var result=context.CurrentResult;int displayShift=owner.IsEditingNextPlan?context.ShiftNumber+1:context.ShiftNumber;
             return new CampaignSnapshot(displayShift,CampaignScenarios.Title(displayShift),CampaignScenarios.Condition(displayShift),ShiftDefinition.Baseline[displayShift-1].DemandCount,ShiftDefinition.Baseline[displayShift-1].Goal,
                 context.CampaignComplete,CampaignProgression.CanReplay(context),CampaignProgression.CanAdvance(context)&&quote?.Allowed==true,owner.SelectedUpgrade,(UpgradeFlags)context.Checkpoint.Upgrades,quote,
-                busy?CampaignSaveStatus.Busy:status,message,(TutorialStep)Math.Min(5,context.TutorialCompleted),owner.TutorialVisible,context.CompletedResults.Select(r=>new CampaignResultView(r)),result==null?null:new CampaignResultView(result),owner.IsEditingNextPlan,backup!=null,context.PreviousAttempts.Length==0?null:new CampaignResultView(context.PreviousAttempts[0]),volatileMode);
+                busy?CampaignSaveStatus.Busy:status,message,(TutorialStep)Math.Min(5,context.TutorialCompleted),owner.TutorialVisible,context.CompletedResults.Select(r=>new CampaignResultView(r)),result==null?null:new CampaignResultView(result),owner.IsEditingNextPlan,backup!=null,context.PreviousAttempts.Length==0?null:new CampaignResultView(context.PreviousAttempts[0]),volatileMode,ShiftDefinition.Baseline.Select(d=>new CampaignShiftView(d.Number,d.DemandCount,d.Goal)));
         }
         internal bool HasCampaign=>hasCampaign;
         internal bool NeedsAsync(GameActionKind kind)=>NeedsPersistentPreparation(kind)||kind==GameActionKind.InitializeCampaign||kind==GameActionKind.NewCampaign||kind==GameActionKind.RetryCampaign||kind==GameActionKind.ConfirmAdvance||kind==GameActionKind.RestoreBackup||kind==GameActionKind.AcceptNoSave||kind==GameActionKind.DismissTutorial||kind==GameActionKind.SkipTutorial||kind==GameActionKind.RetrySave;
