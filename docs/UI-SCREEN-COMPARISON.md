@@ -87,6 +87,10 @@ Figma: 90 мастеров, 2 variant sets; 65 text styles, 8 paint styles, 22 e
 
 ![tutorial · Figma / Unity](../outputs/UI-MIGRATION-AUDIT/source-pairs/tutorial.png)
 
+## Текущая публикация · 4 декабря, вечер
+
+[Открыть игру](https://bewreks.github.io/rush-hour-kitchen/). Исходники: `cedc8c3e11ade556f57d91845c99ff89432d026d`; Pages: `2a1ee7e5329b653e9c19ab8453421fdfc3ca76a5`. Unity 6000.3.24f1: 138,756,874 байт, 32.52 с, 0 ошибок / 0 предупреждений. Все 11 файлов опубликованной сборки проверены по HTTP, SHA-256 и MIME: PASS. Свидетельства: `outputs/UI-MIGRATION-AUDIT/pages-publication.json`, `public-delivery.json`, `web-build-report.json`. Это проверка доставки, не новое ручное прохождение в браузере.
+
 ## Предыдущая публикация
 
 Игра: https://bewreks.github.io/rush-hour-kitchen/ . Исходники: `e4eb47efa8adcf58eb2167548241a3992974960b`; Pages: `c1a6b3238f6e4846bb1973dbc18500d4716738ce`. Unity 6000.3.24f1: 138 737 468 байт, 41,46 с, 0 ошибок / 0 предупреждений. Это техническая готовность сборки; её публичная доставка проверяется отдельно по SHA-256.
