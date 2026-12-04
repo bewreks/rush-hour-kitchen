@@ -93,9 +93,9 @@ Figma: 90 мастеров, 2 variant sets; 65 text styles, 8 paint styles, 22 e
 
 ![tutorial · Figma / Unity](source-pairs/tutorial.png)
 
-## Текущая публикация · главное меню
+## Текущая публикация · настройки и native dropdown
 
-[Открыть игру](https://bewreks.github.io/rush-hour-kitchen/). Исходники: `b5e1bb251bc2ae01ffc649e4546b2b872219430b`; Pages: `cd5e61b3669afd3c7939ad7274de5b7d8c5c7cd2`. Web build: 138762656 байт, 39.75 с, 0 ошибок / 0 предупреждений. Все 11 файлов публичной сборки совпали по SHA-256, HTTP/MIME PASS. Последний PlayMode: 99 PASS, 0 FAIL, 2 upstream Ignored (`menu-audio-verified-playmode.xml`). Доставка не подменяет слуховую проверку. Свидетельства: `outputs/UI-MIGRATION-AUDIT/menu-audio-publication.json`, `menu-audio-public-delivery.json`, `menu-audio-web-build.json`.
+[Открыть игру](https://bewreks.github.io/rush-hour-kitchen/). Исходники: `3dad9773c148694630e2aa7c623be424b51af82f`; Pages: `39efde488f2e07b821eff8f5384d8e084913b281`. Web build: 138759076 байт, 77.59 с, 0 ошибок / 0 предупреждений. Все 11 файлов публичной сборки совпали по SHA-256, HTTP/MIME PASS. Последний PlayMode: 100 PASS, 0 FAIL, 2 upstream Ignored (`settings-dropdown-playmode.xml`). Свидетельства: `outputs/UI-MIGRATION-AUDIT/settings-dropdown-publication.json`, `settings-dropdown-public-delivery.json`, `settings-dropdown-web-build.json`. Проверка доставки не является ручной браузерной приёмкой.
 
 ## Предыдущая публикация
 

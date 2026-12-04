@@ -8,38 +8,28 @@
       "bytes": 2330,
       "status": 200,
       "mime": "text/html",
-      "sha256": "4505f266dc1d9db5dd537776c671c71176d936d8923ac330e5926247ee3f18e8",
-      "receivedSha256": "4505f266dc1d9db5dd537776c671c71176d936d8923ac330e5926247ee3f18e8",
+      "sha256": "c4f51eea47671ecdee33d166f1cbe3d5e5b9be202eb05656725621256e9c9eb3",
+      "receivedSha256": "c4f51eea47671ecdee33d166f1cbe3d5e5b9be202eb05656725621256e9c9eb3",
       "passed": true
     },
     {
-      "path": "Build/162f7f8928be093d2c8ef3ab91ccafcf.data",
-      "url": "https://bewreks.github.io/rush-hour-kitchen/Build/162f7f8928be093d2c8ef3ab91ccafcf.data",
-      "bytes": 49890182,
-      "status": 200,
-      "mime": "application/octet-stream",
-      "sha256": "07cabb8d3805f5219281a1cd01b09dd60f16b3de40fca69a01f7ae6178e26041",
-      "receivedSha256": "07cabb8d3805f5219281a1cd01b09dd60f16b3de40fca69a01f7ae6178e26041",
-      "passed": true
-    },
-    {
-      "path": "Build/39b938ce18607e70b14d65ac88799033.loader.js",
-      "url": "https://bewreks.github.io/rush-hour-kitchen/Build/39b938ce18607e70b14d65ac88799033.loader.js",
+      "path": "Build/02a6d8ca0e7928849e29a3748aa3aab9.loader.js",
+      "url": "https://bewreks.github.io/rush-hour-kitchen/Build/02a6d8ca0e7928849e29a3748aa3aab9.loader.js",
       "bytes": 58343,
       "status": 200,
       "mime": "application/javascript",
-      "sha256": "a395b5c7b1564ae3a297b6073700697199c80cb7f0ecff1c2b26176584647005",
-      "receivedSha256": "a395b5c7b1564ae3a297b6073700697199c80cb7f0ecff1c2b26176584647005",
+      "sha256": "25f7265a1cc5ff1d1bfb0d06ce50a4707cdcf128545aff4b8706d807b710a724",
+      "receivedSha256": "25f7265a1cc5ff1d1bfb0d06ce50a4707cdcf128545aff4b8706d807b710a724",
       "passed": true
     },
     {
-      "path": "Build/56510843fb28a9e5e140c67b0151b912.wasm",
-      "url": "https://bewreks.github.io/rush-hour-kitchen/Build/56510843fb28a9e5e140c67b0151b912.wasm",
-      "bytes": 81140626,
+      "path": "Build/1a7cb4cb362539322cf3b6e200e23d29.data",
+      "url": "https://bewreks.github.io/rush-hour-kitchen/Build/1a7cb4cb362539322cf3b6e200e23d29.data",
+      "bytes": 49889510,
       "status": 200,
-      "mime": "application/wasm",
-      "sha256": "35d5769c9ddc2b31db86595d9fb369176504e695768ce093818243f17bcb7377",
-      "receivedSha256": "35d5769c9ddc2b31db86595d9fb369176504e695768ce093818243f17bcb7377",
+      "mime": "application/octet-stream",
+      "sha256": "7d6628c89ccf2462b5f7b1545cef5f5baa8564283aab73d03f3a0b1936b642c1",
+      "receivedSha256": "7d6628c89ccf2462b5f7b1545cef5f5baa8564283aab73d03f3a0b1936b642c1",
       "passed": true
     },
     {
@@ -50,6 +40,16 @@
       "mime": "application/javascript",
       "sha256": "8db2f8f165df2fad7080c99c8fd0c913e86d8512aab1a749c2ed3b1e26940bdd",
       "receivedSha256": "8db2f8f165df2fad7080c99c8fd0c913e86d8512aab1a749c2ed3b1e26940bdd",
+      "passed": true
+    },
+    {
+      "path": "Build/f31427157f0309f777e39d73221c78da.wasm",
+      "url": "https://bewreks.github.io/rush-hour-kitchen/Build/f31427157f0309f777e39d73221c78da.wasm",
+      "bytes": 81137718,
+      "status": 200,
+      "mime": "application/wasm",
+      "sha256": "31c49df3d56a14abf9eca02cbc56f4f3b775180dcea389ffc80e6ca3d0ff0044",
+      "receivedSha256": "31c49df3d56a14abf9eca02cbc56f4f3b775180dcea389ffc80e6ca3d0ff0044",
       "passed": true
     },
     {
