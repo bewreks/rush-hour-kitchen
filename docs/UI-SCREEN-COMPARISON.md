@@ -46,8 +46,8 @@ Figma: 90 мастеров, 2 variant sets; 65 text styles, 8 paint styles, 22 e
 
 ## Проверки и незакрытая приёмка
 
-- EditMode: 309/309 PASS (`ui-parity-editmode-release.xml`).
-- Полный PlayMode: 97 PASS, 0 FAIL, 2 upstream Ignored (`ui-release-playmode.xml`).
+- Предыдущий полный EditMode: 309/309 PASS (`ui-parity-editmode-release.xml`); этот прогон предшествует текущим изменениям визуального адаптера.
+- Последний полный PlayMode: 104 PASS, 0 FAIL, 2 upstream Ignored (`world-msaa-release-playmode.xml`).
 - G3/G4 входят в полный прогон выше; регрессии включают очередь из четырёх/девяти заказов и возврат контекста редактора.
 - GPU blur/восстановление viewport и текущая карточка: 2/2; компактная завершённая/несохраняемая карта: 1/1.
 - Захваты: 11 экранов в двух размерах, раздельные UI/world и geometry. Сам факт capture PASS не является художественным утверждением.
@@ -101,9 +101,9 @@ Figma: 90 мастеров, 2 variant sets; 65 text styles, 8 paint styles, 22 e
 
 ![tutorial · Figma / Unity](../outputs/UI-MIGRATION-AUDIT/source-pairs/tutorial.png)
 
-## Текущая публикация · доступность продолжения
+## Текущая публикация · перенос модели и рендер кухни
 
-[Открыть игру](https://bewreks.github.io/rush-hour-kitchen/). Исходники: `450bb8bd3b98bfad79ddc8b6d4e9ab90e9a14633`; Pages: `330e7ca7a1f862ccdfb177ded7e22bdfd477e2d2`. Web build: 138759270 байт, 34.41 с, 0 ошибок / 0 предупреждений. Все 11 файлов публичной сборки совпали по SHA-256, HTTP/MIME PASS. Последний PlayMode: 101 PASS, 0 FAIL, 2 upstream Ignored (`home-save-verified-playmode.xml`); целевая EditMode-проверка пустого/валидного сохранения: 1/1 PASS (`home-save-editmode.xml`). Свидетельства: `outputs/UI-MIGRATION-AUDIT/home-save-publication.json`, `home-save-public-delivery.json`, `home-save-web-build.json`. Проверка доставки не является ручной браузерной приёмкой.
+[Открыть игру](https://bewreks.github.io/rush-hour-kitchen/). Исходники: `40a52be1d351d43b86b5c83111cd667ddc577515`; Pages: `5ad342ce9169222ba50e9834d51947131ef4e6d5`. Web build: 138774019 байт, 34.61 с, 0 ошибок / 0 предупреждений. Все 11 файлов публичной сборки совпали по SHA-256, HTTP/MIME PASS. Последний PlayMode: 104 PASS, 0 FAIL, 2 upstream Ignored (`world-msaa-release-playmode.xml`). Свидетельства: `outputs/UI-MIGRATION-AUDIT/world-msaa-publication.json`, `world-msaa-public-delivery.json`, `world-msaa-web-build.json`. По указанию пользователя новая браузерная проверка не выполнялась; её он проводит самостоятельно. Покупки/три кухни пока описаны как следующий срез, а не представлены готовыми в этой сборке.
 
 ## Предыдущая публикация
 

@@ -1,0 +1,23 @@
+{
+  "commit": "5ad342ce9169222ba50e9834d51947131ef4e6d5",
+  "parent": "330e7ca7a1f862ccdfb177ded7e22bdfd477e2d2",
+  "tree": "609c42a3ee364d16790474dc18521864c0f4e1e5",
+  "sourceCommit": "40a52be1d351d43b86b5c83111cd667ddc577515",
+  "url": "https://bewreks.github.io/rush-hour-kitchen/",
+  "method": "isolated index; source and existing deployment worktrees preserved",
+  "normalGame": true,
+  "files": [
+    ".nojekyll",
+    "Build/47c53116b1252785d89164fe6cb39a5d.wasm",
+    "Build/6f95c658db726ca8dfdff948abc50347.loader.js",
+    "Build/9afa4cb7a9ff742bc282cea01308eced.framework.js",
+    "Build/b0bed66bfe6ccf0ae1a5e07f273f8d90.data",
+    "StreamingAssets/aa/AddressablesLink/link.xml",
+    "StreamingAssets/aa/WebGL/rhkgameaudio_assets_all_7d17748caef6f34e451aadca004bd510.bundle",
+    "StreamingAssets/aa/WebGL/rhklocaleventdiagnostics_assets_all_8b524aff9888563d3d0eb43452b2cd3b.bundle",
+    "StreamingAssets/aa/catalog.bin",
+    "StreamingAssets/aa/catalog.hash",
+    "StreamingAssets/aa/settings.json",
+    "index.html"
+  ]
+}
