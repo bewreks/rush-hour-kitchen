@@ -60,3 +60,10 @@ After the final UI changes, all 25 CampaignPanelTests passed in `final-panel.xml
 Root inspected 20 fresh controlled native screenshots at 1280×720 and 1920×1080, with individual review of the equipment windows, actual empty-room warnings and campaign map. The final equipment cards are fixed-size rows inside the grid, with complete messages/pager/close. Irrelevant rotation is hidden for fixed hatches; repeated preparation causes are grouped while retaining the affected names. Campaign previews now use stylesheet height classes, preventing an early inline size from clipping the second row at 720p. Actual A/B/C previews replace the old generic room thumbnails. Evidence hashes and scope: `native-review.json`.
 
 The shared background no longer uses SavedVectorImage. Its native raster texture tests and captures are warm and correctly cut out around the camera. The latest user screenshot established that the previous Web fix had failed, so new browser verification remains explicitly open for the user. Delivery hashes will be recorded separately after publication. No audio, weak-hardware or complete visual acceptance is implied.
+
+
+## Published release
+
+Source `f3eab68c718d5d2056a767c5c1cb9940b625349b` is pushed to main. Pages `b07e9ee11bc507d1114a256c0f89e098c4595ce6` is built at https://bewreks.github.io/rush-hour-kitchen/. All 11 public files match the local normal-game build by SHA-256; HTTP/MIME checks passed. Build: 139,934,926 bytes, 0 errors/warnings. See `web-build-report.json`, `pages-publication.json`, `pages-status.json`, `public-delivery.json`.
+
+This confirms delivery, not a browser playthrough. Existing saves are migrated with ownership preserved; use New Game to examine the empty 500-money start. The user performs the browser check.
