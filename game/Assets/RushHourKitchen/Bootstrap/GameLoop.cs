@@ -30,6 +30,7 @@ namespace RHK.Bootstrap
         private GamePanel panel;
         private PlayableKitchenView world;
         private KitchenModalBlur modalBlur;
+        private KitchenAmbientOcclusion contactShading;
         private PlayableInputRouter input;
         private ContextMenuBridge contextMenu;
         private GameSnapshot state;
@@ -47,6 +48,7 @@ namespace RHK.Bootstrap
             ValidateAssets();
             state=session.Snapshot;session.Changed+=Changed;
             world=new PlayableKitchenView(owner.transform,camera,session,assets);
+            contactShading=camera.gameObject.AddComponent<KitchenAmbientOcclusion>();contactShading.enabled=false;
             modalBlur=camera.gameObject.AddComponent<KitchenModalBlur>();modalBlur.SetVisible(false);
             world.Root.gameObject.SetActive(false);
             uiObject=new GameObject("Game UI "+Guid.NewGuid().ToString("N"));uiObject.transform.SetParent(owner.transform,false);
@@ -93,11 +95,13 @@ namespace RHK.Bootstrap
             double now=Time.unscaledTimeAsDouble;fractionalMilliseconds+=Math.Max(0,now-previousTime)*1000;previousTime=now;
             long whole=(long)fractionalMilliseconds;fractionalMilliseconds-=whole;session.AdvanceElapsedMilliseconds(whole);if(disposed)return;
             camera.rect=panel.WorldViewport;world.Render(state,Time.unscaledDeltaTime);panel.PositionStationLabels(world.StationScreenPositions());sampler.Observe(state.Shift,state.Campaign!=null?RHK.Application.CampaignScenarios.Version:null,state.Campaign?.ShiftNumber??1);
+            contactShading.enabled=world.Root.gameObject.activeSelf;
             modalBlur.SetVisible(panel.IsModalOpen&&world.Root.gameObject.activeSelf,settings.scale,ToolkitUiHost.BackdropBlurPixels);
         }
         public void Dispose()
         {
             if(disposed)return;disposed=true;session.Changed-=Changed;input?.Dispose();contextMenu?.Shutdown();panel?.Dispose();world?.Dispose();if(active)audioObserver.Dispose();active=false;
+            if(contactShading!=null){contactShading.enabled=false;UnityEngine.Object.Destroy(contactShading);}
             if(modalBlur!=null){modalBlur.SetVisible(false);UnityEngine.Object.Destroy(modalBlur);}
             if(uiObject!=null){uiObject.SetActive(false);UnityEngine.Object.Destroy(uiObject);}if(settings!=null)UnityEngine.Object.Destroy(settings);
             session.Dispose();

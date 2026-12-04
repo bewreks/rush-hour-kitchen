@@ -33,6 +33,48 @@ namespace RHK.Tests.G3
         {
             view?.Dispose(); UnityEngine.Object.Destroy(owner); UnityEngine.Object.Destroy(cameraObject); yield return null;
         }
+        [UnityTest] public IEnumerator ContactShadingDarkensContactsWithoutDarkeningEmptyViewportOrChangingCameraOwnership()=>ContactShadingCase(true);
+        [UnityTest] public IEnumerator ContactShadingHandlesLdrMsaaAndAnAsymmetricViewport()=>ContactShadingCase(false);
+        private IEnumerator ContactShadingCase(bool hdr)
+        {
+            view.Render(State());camera.enabled=false;camera.allowHDR=hdr;camera.transform.position=new Vector3(-7,9,10);camera.transform.LookAt(new Vector3(0,.5f,0));
+            camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=Color.magenta;camera.rect=new Rect(.1f,.2f,.6f,.5f);
+            foreach(var t in view.Root.GetComponentsInChildren<Transform>(true))t.gameObject.layer=31;camera.cullingMask=1<<31;
+            var target=new RenderTexture(256,256,24,RenderTextureFormat.ARGB32);target.antiAliasing=2;target.Create();camera.targetTexture=target;
+            var pixels=new Texture2D(256,256,TextureFormat.RGBA32,false);KitchenAmbientOcclusion effect=null;
+            Color32[] Read(){camera.Render();var previous=RenderTexture.active;RenderTexture.active=target;try{pixels.ReadPixels(new Rect(0,0,256,256),0,0);pixels.Apply();return pixels.GetPixels32();}finally{RenderTexture.active=previous;}}
+            try
+            {
+                bool Clear(Color32 c)=>c.r>250&&c.g<5&&c.b>250; // Exclude one-pixel MSAA resolve edges, not empty background.
+                var baseline=Read();effect=cameraObject.AddComponent<KitchenAmbientOcclusion>();var changed=Read();int darkened=0,background=0;
+                for(int y=32;y<224;y++)for(int x=32;x<224;x++){int index=y*256+x;var a=baseline[index];var b=changed[index];if(a.r>250&&a.g<5&&a.b>250&&Clear(baseline[index-1])&&Clear(baseline[index+1])&&Clear(baseline[index-256])&&Clear(baseline[index+256])){background++;Assert.That(Mathf.Abs(a.r-b.r)+Mathf.Abs(a.g-b.g)+Mathf.Abs(a.b-b.b),Is.LessThan(12),"Contact shading must not create ghost silhouettes on the background.");}else if(a.r+a.g+a.b-b.r-b.g-b.b>12)darkened++;}
+                Assert.That(background,Is.GreaterThan(100));Assert.That(darkened,Is.GreaterThan(20));
+                Assert.That(camera.rect,Is.EqualTo(new Rect(.1f,.2f,.6f,.5f)));Assert.That(camera.targetTexture,Is.SameAs(target));
+                effect.enabled=false;var restored=Read();Assert.That(restored[128*256+128],Is.EqualTo(baseline[128*256+128]));
+            }
+            finally{if(effect!=null)effect.enabled=false;camera.targetTexture=null;target.Release();UnityEngine.Object.Destroy(target);UnityEngine.Object.Destroy(pixels);}
+            yield return null;
+        }
+        [UnityTest] public IEnumerator DragPreviewMovesActualModelAndApproachAcrossRenderAndCancellationRestoresCommittedPose()
+        {
+            var state=State();view.Render(state);var original=state.Shift.Stations.First(s=>s.Id=="fridge");
+            var target=original.WithAnchor(new Cell(3,3)).Rotate(1);var mesh=view.Root.Find("fridge");
+            view.ShowPreview(new PlacementPreview(target,true));
+            Assert.That(Vector3.Distance(mesh.position,KitchenCoordinateMapper.StationPosition(target)),Is.LessThan(.0001f));
+            view.Render(state,.016f);yield return null;
+            Assert.That(Vector3.Distance(mesh.position,KitchenCoordinateMapper.StationPosition(target)),Is.LessThan(.0001f),"Frame render must not snap the model back while dragging.");
+            Assert.That(Quaternion.Angle(mesh.rotation,KitchenCoordinateMapper.StationRotation(target.Rotation)),Is.LessThan(.001f));
+            Assert.That(Vector3.Distance(view.Root.Find("Access fridge").position,KitchenCoordinateMapper.CellCenter(target.Access)+Vector3.up*.035f),Is.LessThan(.0001f));
+            Assert.That(state.Shift.Stations.First(s=>s.Id=="fridge").Anchor,Is.EqualTo(original.Anchor),"Preview cannot mutate committed placement.");
+            var denied=target.WithAnchor(new Cell(6,1));view.ShowPreview(new PlacementPreview(denied,false));view.Render(state);
+            Assert.That(Vector3.Distance(mesh.position,KitchenCoordinateMapper.StationPosition(denied)),Is.LessThan(.0001f));
+            Assert.That(view.Root.Find("Placement outline").GetComponent<LineRenderer>().sharedMaterial.color.r,Is.GreaterThan(.8f));
+            view.ClearPreview();
+            Assert.That(Vector3.Distance(mesh.position,KitchenCoordinateMapper.StationPosition(original)),Is.LessThan(.0001f));
+            Assert.That(view.Root.Find("Placement outline").gameObject.activeSelf,Is.False);
+            view.ShowPreview(new PlacementPreview(target,true));view.Render(GamePanelTests.Data(GamePage.Service));
+            Assert.That(Vector3.Distance(mesh.position,KitchenCoordinateMapper.StationPosition(original)),Is.LessThan(.0001f),"Changing page cancels visual preview.");
+        }
         [UnityTest] public IEnumerator G3_WORLD_001_ActualMeshesFitWholeTilesAtAllFourRotationsAndHatchStaysInWall()
         {
             for (int rotation = 0; rotation < 4; rotation++)

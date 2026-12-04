@@ -35,6 +35,7 @@ namespace RHK.Presentation
         private float interpolationClock;
         private GameSnapshot current;
         private string gridKey;
+        private StationPlacement previewStation;
         private bool disposed;
         public Transform Root=>root.transform;
         public PlayableKitchenView(Transform owner,Camera camera,IPlayableSession session,PlayableSceneAssets assets)
@@ -85,6 +86,7 @@ namespace RHK.Presentation
         public void Render(GameSnapshot snapshot,float deltaSeconds=0)
         {
             if(disposed)return;current=snapshot;
+            if(previewStation!=null&&(snapshot.Page!=GamePage.Kitchen||snapshot.SelectedStationId!=previewStation.Id||renderedAttempt!=snapshot.Shift.AttemptId))ClearPreview();
             bool visible=snapshot.Page==GamePage.Kitchen||snapshot.Page==GamePage.Service;root.SetActive(visible);if(!visible)return;
             bool newTick=renderedTick!=snapshot.Shift.Tick||renderedAttempt!=snapshot.Shift.AttemptId;
             if(newTick){foreach(var pair in chefs)previousPositions[pair.Key]=pair.Value.transform.position;renderedTick=snapshot.Shift.Tick;renderedAttempt=snapshot.Shift.AttemptId;interpolationClock=0;}
@@ -92,21 +94,14 @@ namespace RHK.Presentation
             float alpha=deltaSeconds<=0?1:Mathf.Clamp01(interpolationClock/.1f);
             foreach(var station in snapshot.Shift.Stations)
             {
-                var instance=stations[station.Id];instance.transform.SetPositionAndRotation(KitchenCoordinateMapper.StationPosition(station),KitchenCoordinateMapper.StationRotation(station.Rotation));
-                var marker=accessMarkers[station.Id];marker.transform.position=KitchenCoordinateMapper.CellCenter(station.Access)+Vector3.up*.035f;marker.SetActive(snapshot.Page==GamePage.Kitchen);
-                var center=KitchenCoordinateMapper.CellCenter(station.Access)+Vector3.up*.045f;
-                // Point into the working face, not diagonally towards the mesh centre.
-                // Wide faces deliberately choose the lower-index adjacent cell.
-                var direction=station.Access.X<station.Anchor.X?Vector3.left:station.Access.X>=station.Anchor.X+station.Width?Vector3.right:
-                    station.Access.Y<station.Anchor.Y?Vector3.back:Vector3.forward;
-                var side=Vector3.Cross(direction,Vector3.up);var tip=center+direction*.15f;
-                marker.GetComponent<LineRenderer>().SetPositions(new[]{center-direction*.15f,tip,tip-direction*.10f+side*.07f,tip,tip-direction*.10f-side*.07f});
+                var rendered=previewStation?.Id==station.Id?previewStation:station;
+                RenderStation(rendered,snapshot.Page==GamePage.Kitchen);
             }
-            var selectedStation=snapshot.Shift.Stations.FirstOrDefault(s=>s.Id==snapshot.SelectedStationId);selectionOutline.gameObject.SetActive(selectedStation!=null);if(selectedStation!=null)selectionOutline.SetPositions(Outline(selectedStation));
-            string key=snapshot.Page+"/"+snapshot.SelectedStationId+"/"+string.Join(";",snapshot.Shift.Stations.Select(s=>s.Id+s.Anchor+s.Rotation))+"/"+string.Join(";",snapshot.Layout.Blocked);
+            var selectedStation=snapshot.Shift.Stations.FirstOrDefault(s=>s.Id==snapshot.SelectedStationId);selectionOutline.gameObject.SetActive(selectedStation!=null&&previewStation==null);if(selectedStation!=null)selectionOutline.SetPositions(Outline(selectedStation));
+            string key=previewStation?.Anchor.ToString()+"/"+previewStation?.Rotation+"/"+snapshot.Page+"/"+snapshot.SelectedStationId+"/"+string.Join(";",snapshot.Shift.Stations.Select(s=>s.Id+s.Anchor+s.Rotation))+"/"+string.Join(";",snapshot.Layout.Blocked);
             if(key!=gridKey)
             {
-                gridKey=key;var chosen=snapshot.Shift.Stations.FirstOrDefault(s=>s.Id==snapshot.SelectedStationId);
+                gridKey=key;var chosen=previewStation??snapshot.Shift.Stations.FirstOrDefault(s=>s.Id==snapshot.SelectedStationId);
                 for(int y=0;y<height;y++)for(int x=0;x<width;x++)
                 {
                     var cell=new Cell(x,y);var tile=cells[x,y];bool enabled=snapshot.Page==GamePage.Kitchen&&chosen!=null&&!chosen.IsFixed&&!chosen.Contains(cell);
@@ -175,12 +170,29 @@ namespace RHK.Presentation
         {var result=new Dictionary<string,Vector2>();if(current!=null)foreach(var station in current.Shift.Stations){var p=camera.WorldToScreenPoint(KitchenCoordinateMapper.StationPosition(station)+Vector3.up*1.1f);if(p.z>0)result[station.Id]=new Vector2(p.x,p.y);}return result;}
         public void ShowPreview(PlacementPreview preview)
         {
-            if(disposed||preview?.Station==null)return;var s=preview.Station;var line=previewObject.GetComponent<LineRenderer>();line.sharedMaterial=preview.Allowed?green:red;
+            if(disposed||current?.Page!=GamePage.Kitchen||preview?.Station==null||preview.Station.IsFixed||!stations.ContainsKey(preview.Station.Id))return;var s=preview.Station;previewStation=s;RenderStation(s,true);selectionOutline.gameObject.SetActive(false);var line=previewObject.GetComponent<LineRenderer>();line.sharedMaterial=preview.Allowed?green:red;
             line.SetPositions(Outline(s));previewObject.SetActive(true);
+        }
+        private void RenderStation(StationPlacement station,bool showAccess)
+        {
+                var instance=stations[station.Id];instance.transform.SetPositionAndRotation(KitchenCoordinateMapper.StationPosition(station),KitchenCoordinateMapper.StationRotation(station.Rotation));
+                var marker=accessMarkers[station.Id];marker.transform.position=KitchenCoordinateMapper.CellCenter(station.Access)+Vector3.up*.035f;marker.SetActive(showAccess);
+                var center=KitchenCoordinateMapper.CellCenter(station.Access)+Vector3.up*.045f;
+                // Point into the working face, not diagonally towards the mesh centre.
+                // Wide faces deliberately choose the lower-index adjacent cell.
+                var direction=station.Access.X<station.Anchor.X?Vector3.left:station.Access.X>=station.Anchor.X+station.Width?Vector3.right:
+                    station.Access.Y<station.Anchor.Y?Vector3.back:Vector3.forward;
+                var side=Vector3.Cross(direction,Vector3.up);var tip=center+direction*.15f;
+                marker.GetComponent<LineRenderer>().SetPositions(new[]{center-direction*.15f,tip,tip-direction*.10f+side*.07f,tip,tip-direction*.10f-side*.07f});
         }
         private static Vector3[] Outline(StationPlacement s)
         {Vector3 Corner(float x,float y)=>new Vector3(2.5f-x*.5f,.06f,2-y*.5f);return new[]{Corner(s.Anchor.X,s.Anchor.Y),Corner(s.Anchor.X+s.Width,s.Anchor.Y),Corner(s.Anchor.X+s.Width,s.Anchor.Y+s.Height),Corner(s.Anchor.X,s.Anchor.Y+s.Height)};}
-        public void ClearPreview(){if(!disposed)previewObject.SetActive(false);}
+        public void ClearPreview()
+        {
+            if(disposed)return;var id=previewStation?.Id;previewStation=null;gridKey=null;previewObject.SetActive(false);
+            var committed=current?.Shift.Stations.FirstOrDefault(s=>s.Id==id);if(committed!=null)RenderStation(committed,current.Page==GamePage.Kitchen);
+            var selected=current?.Shift.Stations.FirstOrDefault(s=>s.Id==current.SelectedStationId);selectionOutline.gameObject.SetActive(selected!=null);if(selected!=null)selectionOutline.SetPositions(Outline(selected));
+        }
         public void Dispose(){if(disposed)return;disposed=true;root.SetActive(false);UnityEngine.Object.Destroy(root);foreach(var material in materials)UnityEngine.Object.Destroy(material);}
     }
 }

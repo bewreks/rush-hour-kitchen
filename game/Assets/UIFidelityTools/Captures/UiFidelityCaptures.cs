@@ -79,7 +79,7 @@ namespace RHK.UIFidelity.Captures
             var actualProbe=new SphericalHarmonicsL2();for(int channel=0;channel<3;channel++)for(int coefficient=0;coefficient<9;coefficient++)actualProbe[channel,coefficient]=authoring.ambientSH[channel*9+coefficient];RenderSettings.ambientProbe=actualProbe;
             owner=new GameObject("Controlled fidelity capture owner");
             var cameraObject=new GameObject("Authoring camera");cameraObject.transform.SetParent(owner.transform);
-            var camera=cameraObject.AddComponent<Camera>();camera.enabled=false;var modalBlur=cameraObject.AddComponent<KitchenModalBlur>();modalBlur.SetVisible(false);camera.cullingMask=1<<31;camera.orthographic=authoring.orthographic;camera.orthographicSize=authoring.orthographicSize;
+            var camera=cameraObject.AddComponent<Camera>();camera.enabled=false;var contactShading=cameraObject.AddComponent<KitchenAmbientOcclusion>();contactShading.enabled=false;var modalBlur=cameraObject.AddComponent<KitchenModalBlur>();modalBlur.SetVisible(false);camera.cullingMask=1<<31;camera.orthographic=authoring.orthographic;camera.orthographicSize=authoring.orthographicSize;
             camera.nearClipPlane=authoring.nearClip;camera.farClipPlane=authoring.farClip;camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=authoring.cameraBackground;camera.allowHDR=authoring.hdr;camera.allowMSAA=authoring.allowMsaa;
             camera.transform.SetPositionAndRotation(authoring.cameraPosition,Quaternion.Euler(authoring.cameraEuler));
             Assert.That(authoring.lights,Is.Not.Empty,"Every actual scene directional light must be exported.");
@@ -143,11 +143,13 @@ namespace RHK.UIFidelity.Captures
                         choice.Focus();using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=choice;choice.SendEvent(submit);}yield return null;yield return null;
                     }
                     if(id=="no-save-consent")Assert.That(root.Q<Button>("volatile-confirm"),Is.Not.Null);
-                    modalBlur.SetVisible(panel.IsModalOpen,1,ToolkitUiHost.BackdropBlurPixels);camera.rect=panel.WorldViewport;camera.aspect=width*camera.rect.width/(height*camera.rect.height);world.Render(snapshot);foreach(var child in world.Root.GetComponentsInChildren<Transform>(true))child.gameObject.layer=31;// WorldToScreenPoint uses RT.height; production presenter flips via Screen.height.
+                    contactShading.enabled=world.Root.gameObject.activeSelf&&id!="layout-no-ao";modalBlur.SetVisible(panel.IsModalOpen,1,ToolkitUiHost.BackdropBlurPixels);camera.rect=panel.WorldViewport;camera.aspect=width*camera.rect.width/(height*camera.rect.height);world.Render(snapshot);foreach(var child in world.Root.GetComponentsInChildren<Transform>(true))child.gameObject.layer=31;// WorldToScreenPoint uses RT.height; production presenter flips via Screen.height.
+                    if(id=="layout-drag"){var candidate=source.PreviewPlacement("assembly-counter",new Cell(6,3),1);world.ShowPreview(candidate);panel.SetDragState(true);world.Render(snapshot);}
                     // Translate only that Y origin for offscreen capture; with a real matching GameView this is identity.
                     var tagPositions=world.StationScreenPositions().ToDictionary(pair=>pair.Key,pair=>new Vector2(pair.Value.x,pair.Value.y+Screen.height-height));
                     panel.PositionStationLabels(tagPositions);yield return null;yield return null;
                     Assert.That(root.worldBound.width,Is.GreaterThan(0));Assert.That(root.worldBound.height,Is.GreaterThan(0));
+                    if(id=="layout"&&width==1920&&Environment.GetEnvironmentVariable("RHK_RENDER_BENCH")=="1")RecordCameraCost(camera,contactShading,worldTarget);
                     camera.Render();var ui=Read(uiTarget);var backdrop=Read(worldTarget);var merged=Composite(ui,backdrop);
                     string prefix=Path.Combine(DirectoryPath,width+"x"+height+"-"+id);
                     File.WriteAllBytes(prefix+".png",merged.EncodeToPNG());File.WriteAllBytes(prefix+"-ui.png",ui.EncodeToPNG());File.WriteAllBytes(prefix+"-world.png",backdrop.EncodeToPNG());
@@ -160,9 +162,24 @@ namespace RHK.UIFidelity.Captures
                 settings.targetTexture=null;camera.targetTexture=null;UnityEngine.Object.Destroy(uiObject);UnityEngine.Object.Destroy(settings);uiTarget.Release();worldTarget.Release();UnityEngine.Object.Destroy(uiTarget);UnityEngine.Object.Destroy(worldTarget);uiTarget=null;worldTarget=null;yield return null;
             }
         }
+        private static void RecordCameraCost(Camera camera,KitchenAmbientOcclusion shading,RenderTexture target)
+        {
+            var pixel=new Texture2D(1,1,TextureFormat.RGBA32,false);var rows=new List<string>();var previous=RenderTexture.active;
+            try
+            {
+                foreach(bool enabled in new[]{false,true})
+                {
+                    shading.enabled=enabled;var samples=new List<double>();
+                    for(int i=0;i<36;i++){var watch=System.Diagnostics.Stopwatch.StartNew();camera.Render();RenderTexture.active=target;pixel.ReadPixels(new Rect(target.width/2,target.height/2,1,1),0,0);pixel.Apply();watch.Stop();if(i>=4)samples.Add(watch.Elapsed.TotalMilliseconds);}
+                    samples.Sort();rows.Add((enabled?"1":"0")+","+samples.Count+","+samples[samples.Count/2].ToString("F4",System.Globalization.CultureInfo.InvariantCulture)+","+samples[(int)(samples.Count*.95)].ToString("F4",System.Globalization.CultureInfo.InvariantCulture)+","+samples.Average().ToString("F4",System.Globalization.CultureInfo.InvariantCulture));
+                }
+                File.WriteAllLines(Path.Combine(DirectoryPath,"native-camera-cost.csv"),new[]{"# Camera.Render plus synchronous GPU readback; no UI; not player FPS or VM evidence","# "+SystemInfo.graphicsDeviceName+" / "+SystemInfo.graphicsDeviceType+" / "+target.width+"x"+target.height+" / "+camera.rect,"contactShading,samples,medianMs,p95Ms,meanMs"}.Concat(rows));
+            }
+            finally{RenderTexture.active=previous;UnityEngine.Object.Destroy(pixel);shading.enabled=true;}
+        }
         private static GamePage Page(string id)
         {
-            switch(id){case "home":case "home-empty":return GamePage.MainMenu;case "menu":return GamePage.Menu;case "shopping":return GamePage.Shopping;case "layout":case "tutorial":return GamePage.Kitchen;case "shift":case "pause":return GamePage.Service;case "results":return GamePage.Results;case "upgrades":return GamePage.Upgrades;case "campaign":case "campaign-active":return GamePage.Campaign;case "settings":case "settings-dropdown":return GamePage.Service;case "recovery":return GamePage.Recovery;case "loading":case "loading-error":return GamePage.Menu;case "new-campaign-confirm":case "no-save-consent":return GamePage.MainMenu;default:throw new ArgumentException("Unknown fidelity screen "+id);}
+            switch(id){case "home":case "home-empty":return GamePage.MainMenu;case "menu":return GamePage.Menu;case "shopping":return GamePage.Shopping;case "layout":case "layout-drag":case "layout-no-ao":case "tutorial":return GamePage.Kitchen;case "shift":case "pause":return GamePage.Service;case "results":return GamePage.Results;case "upgrades":return GamePage.Upgrades;case "campaign":case "campaign-active":return GamePage.Campaign;case "settings":case "settings-dropdown":return GamePage.Service;case "recovery":return GamePage.Recovery;case "loading":case "loading-error":return GamePage.Menu;case "new-campaign-confirm":case "no-save-consent":return GamePage.MainMenu;default:throw new ArgumentException("Unknown fidelity screen "+id);}
         }
         private static GameSnapshot WithPreparationChefs(GameSnapshot s)
         {

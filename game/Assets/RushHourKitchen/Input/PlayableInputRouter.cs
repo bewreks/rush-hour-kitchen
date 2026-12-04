@@ -43,7 +43,7 @@ namespace RHK.Input
             TracePressedKey();
 #endif
             committedThisPoll=false;
-            if(commitPending){CancelGesture();camera.Navigate(0,0,0);return;}
+            if(commitPending){CancelGesture(true);camera.Navigate(0,0,0);return;}
             var point=pointer.ReadValue<Vector2>();bool overUI=gate.IsPointerOverUI(point.x,point.y),modal=gate.IsModalOpen;
             bool dragOwnedThisFrame=dragging;
             bool inside=world.TryGetCell(point.x,point.y,out var cell);
@@ -69,7 +69,7 @@ namespace RHK.Input
                 if(left.WasReleasedThisFrame())
                 {
                     if(moved&&inside&&!overUI)Commit(new GameAction(GameActionKind.PlaceStation,dragStation,value:previewRotation,anchor:previewAnchor));
-                    CancelGesture();
+                    CancelGesture(commitPending);
                 }
                 else if(!left.IsPressed())CancelGesture();
             }
@@ -103,7 +103,7 @@ namespace RHK.Input
             Debug.Log("RHK_INPUT_KEY frame="+Time.frameCount+" key="+key+" capture="+gate.IsKeyboardCaptured+" modal="+gate.IsModalOpen+" pending="+commitPending+" dragging="+dragging+" page="+state.Page+" station="+station?.Id+" anchor="+station?.Anchor+" rotation="+station?.Rotation);
         }
 #endif
-        public void CancelGesture(){dragging=false;panning=false;dragStation=null;world.ClearPreview();gate.SetDragState(false);}
+        public void CancelGesture(bool keepPreview=false){dragging=false;panning=false;dragStation=null;if(!keepPreview)world.ClearPreview();gate.SetDragState(false);}
         private void Commit(GameAction action)
         {
             if(committedThisPoll)return;
@@ -116,7 +116,7 @@ namespace RHK.Input
         private async void CommitCampaignAsync(GameAction action)
         {
             if(disposed||commitPending)return;
-            commitPending=true;CancelGesture();
+            commitPending=true;CancelGesture(true);
             try
             {
                 var result=await campaignActions.ExecuteAsync(action,lifetime.Token);
@@ -125,7 +125,7 @@ namespace RHK.Input
             catch(OperationCanceledException) when(disposed||lifetime.IsCancellationRequested) { }
             catch(Exception exception)
             {if(!disposed){Debug.LogException(exception);audio?.Play("ui-denied");}}
-            finally{commitPending=false;}
+            finally{commitPending=false;if(!disposed)world.ClearPreview();}
         }
         private void PlayFeedback(GameAction action,CommandResult result)
         {audio?.Play(result.Succeeded?(action.Kind==GameActionKind.RotateStation?"station-rotate":"station-place"):"ui-denied");}

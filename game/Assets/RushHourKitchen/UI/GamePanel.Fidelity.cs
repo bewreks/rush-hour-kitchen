@@ -103,7 +103,7 @@ namespace RHK.UI
                     inspectorName.text=station.Kind==StationKind.Assembly?"Стол сборки":StationName(station.Kind);inspectorDimensions.text=station.IsFixed?"Встроено в стену":station.Width+" × "+station.Height+" клетки";
                     rotationLabel.text=station.IsFixed?"Фиксированная станция":"Поворот "+station.Rotation*90+"°";
                 }
-                bool blocked=state.Issues.Any(i=>i.BlocksStart);placementStatus.text=blocked?"! Проверьте доступность станций":"✓ Положение допустимо";placementStatus.EnableInClassList("invalid",blocked);
+                bool blocked=state.Issues.Any(i=>i.BlocksStart);placementStatus.text=dragging?"Перенос: допустимость показывает контур":blocked?"! Проверьте доступность станций":"✓ Положение допустимо";placementStatus.EnableInClassList("invalid",blocked&&!dragging);
                 serviceStatus.style.display=state.Issues.Count>0?DisplayStyle.Flex:DisplayStyle.None;
             }
             if(tagLayer!=null)tagLayer.style.display=DisplayStyle.None;

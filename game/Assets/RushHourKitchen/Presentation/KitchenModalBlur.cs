@@ -25,7 +25,8 @@ namespace RHK.Presentation
                 material.SetVector("_BlurStep",new Vector4(pixelRadius/source.width,0,0,0));
                 Graphics.Blit(source,temporary,material);
                 material.SetVector("_BlurStep",new Vector4(0,pixelRadius/source.height,0,0));
-                Graphics.Blit(temporary,destination,material);
+                Graphics.Blit(temporary,source,material);
+                material.SetVector("_BlurStep",Vector4.zero);CameraViewportBlit.Draw(source,destination,material,0,GetComponent<Camera>());
             }
             finally{RenderTexture.ReleaseTemporary(temporary);}
         }

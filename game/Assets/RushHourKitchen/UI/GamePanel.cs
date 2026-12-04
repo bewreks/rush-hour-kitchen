@@ -414,7 +414,7 @@ namespace RHK.UI
         private void Record(VisualElement element){for(;element!=null;element=element.parent)if(element.ClassListContains("input-blocker")){pointerFrame=Time.frameCount;return;}}
         public bool IsPointerOverUI(float x,float y){if(disposed||root.panel==null)return false;if(pointerFrame==Time.frameCount)return true;var point=RuntimePanelUtils.ScreenToPanel(root.panel,new Vector2(x,Screen.height-y));for(var e=root.panel.Pick(point);e!=null;e=e.parent)if(e.ClassListContains("input-blocker"))return true;return false;}
         public void FocusWorld(){if(worldArea!=null&&worldArea.resolvedStyle.display!=DisplayStyle.None)worldArea.Focus();else root.focusController?.focusedElement?.Blur();}
-        public void SetDragState(bool value){dragging=value;}
+        public void SetDragState(bool value){if(dragging==value)return;dragging=value;if(current?.Page==GamePage.Kitchen)UpdateFidelityPresentation(current);}
         public Rect WorldViewport
         {get{if(worldArea==null||worldArea.resolvedStyle.display==DisplayStyle.None||root.worldBound.width<=0||root.worldBound.height<=0)return new Rect(0,0,1,1);var rect=worldArea.worldBound;var all=root.worldBound;return new Rect((rect.x-all.x)/all.width,1-(rect.y+rect.height-all.y)/all.height,rect.width/all.width,rect.height/all.height);}}
         public void PositionStationLabels(IReadOnlyDictionary<string,Vector2> positions)
