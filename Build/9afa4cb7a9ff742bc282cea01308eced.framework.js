@@ -17304,6 +17304,7 @@ var wasmImports = {
   "invoke_vidi": invoke_vidi,
   "invoke_viffffffi": invoke_viffffffi,
   "invoke_viffi": invoke_viffi,
+  "invoke_viffii": invoke_viffii,
   "invoke_vifi": invoke_vifi,
   "invoke_vififiiii": invoke_vififiiii,
   "invoke_vifii": invoke_vifii,
@@ -17758,6 +17759,8 @@ var dynCall_viiifi = Module["dynCall_viiifi"] = createExportWrapper("dynCall_vii
 /** @type {function(...*):?} */
 var dynCall_viiijii = Module["dynCall_viiijii"] = createExportWrapper("dynCall_viiijii");
 /** @type {function(...*):?} */
+var dynCall_viffii = Module["dynCall_viffii"] = createExportWrapper("dynCall_viffii");
+/** @type {function(...*):?} */
 var dynCall_viiifiii = Module["dynCall_viiifiii"] = createExportWrapper("dynCall_viiifiii");
 /** @type {function(...*):?} */
 var dynCall_viiiffi = Module["dynCall_viiiffi"] = createExportWrapper("dynCall_viiiffi");
@@ -17877,8 +17880,6 @@ var dynCall_viiififi = Module["dynCall_viiififi"] = createExportWrapper("dynCall
 var dynCall_viiififfi = Module["dynCall_viiififfi"] = createExportWrapper("dynCall_viiififfi");
 /** @type {function(...*):?} */
 var dynCall_iifii = Module["dynCall_iifii"] = createExportWrapper("dynCall_iifii");
-/** @type {function(...*):?} */
-var dynCall_viffii = Module["dynCall_viffii"] = createExportWrapper("dynCall_viffii");
 /** @type {function(...*):?} */
 var dynCall_vidfiiii = Module["dynCall_vidfiiii"] = createExportWrapper("dynCall_vidfiiii");
 /** @type {function(...*):?} */
@@ -19237,6 +19238,17 @@ function invoke_viiifi(index,a1,a2,a3,a4,a5) {
   var sp = stackSave();
   try {
     dynCall_viiifi(index,a1,a2,a3,a4,a5);
+  } catch(e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_viffii(index,a1,a2,a3,a4,a5) {
+  var sp = stackSave();
+  try {
+    dynCall_viffii(index,a1,a2,a3,a4,a5);
   } catch(e) {
     stackRestore(sp);
     if (!(e instanceof EmscriptenEH)) throw e;
