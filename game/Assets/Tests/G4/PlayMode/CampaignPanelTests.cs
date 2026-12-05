@@ -401,11 +401,16 @@ namespace RHK.Tests.G4
             Assert.That(first.worldBound.height,Is.LessThan(oldHeight),"The shared ticket must adapt from FHD to the shorter viewport.");
             ValidateReferenceScreen(new Vector2Int(1280,720),1,GamePage.Service);
         }
-        [UnityTest] public IEnumerator FourOrdersUseTheCompactGridWithoutScrolling()
+        [UnityTest] public IEnumerator FourOrdersUseACompactReadableStackWithoutScrolling()
         {
             headerTarget=new RenderTexture(1280,720,24);headerTarget.Create();settings.targetTexture=headerTarget;settings.scaleMode=PanelScaleMode.ConstantPixelSize;settings.scale=1.05f;
             source.Publish(Data(GamePage.Service,richFixture:true,activeCount:4));Create();yield return null;yield return null;yield return null;
             Assert.That(Root.Q("order-list").ClassListContains("dense-orders"),Is.True);
+            var rows=Root.Query(className:"source-order-ticket").ToList();
+            Assert.That(rows.Count,Is.EqualTo(4));
+            for(int i=0;i<rows.Count;i++){Assert.That(rows[i].worldBound.height,Is.LessThan(90));Assert.That(rows[i].worldBound.x,Is.EqualTo(rows[0].worldBound.x).Within(1));if(i>0)Assert.That(rows[i].worldBound.yMin,Is.GreaterThanOrEqualTo(rows[i-1].worldBound.yMax));}
+            Assert.That(rows[0].Q<Button>().parent.ClassListContains("order-head"),Is.True);
+
             Assert.That(Root.Q("station-callout"),Is.Not.Null);
             var percent=Root.Q<ProgressBar>("station-progress");
             Assert.That(percent.value,Is.EqualTo(50));Assert.That(percent.worldBound.width,Is.LessThanOrEqualTo(100));Assert.That(percent.worldBound.height,Is.LessThanOrEqualTo(14));Assert.That(Displayed(percent),Is.True,"The station percentage must remain visible after the source callout composition.");
