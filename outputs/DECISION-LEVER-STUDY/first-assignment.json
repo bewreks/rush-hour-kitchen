@@ -1,0 +1,142 @@
+[
+  {
+    "input": "official-shift-1-s1-compact-sonya\u002Btimur-ordinal",
+    "swap": false,
+    "firstRecipe": "burger",
+    "firstChef": "timur",
+    "operation": "Pickup",
+    "routes": [
+      {
+        "id": "sonya",
+        "spawn": [
+          2,
+          0
+        ],
+        "paths": [
+          {
+            "station": "equipment-1",
+            "cells": 6
+          }
+        ]
+      },
+      {
+        "id": "timur",
+        "spawn": [
+          3,
+          0
+        ],
+        "paths": [
+          {
+            "station": "equipment-1",
+            "cells": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "input": "official-shift-1-s1-compact-sonya\u002Btimur-ordinal",
+    "swap": true,
+    "firstRecipe": "burger",
+    "firstChef": "sonya",
+    "operation": "Pickup",
+    "routes": [
+      {
+        "id": "sonya",
+        "spawn": [
+          3,
+          0
+        ],
+        "paths": [
+          {
+            "station": "equipment-1",
+            "cells": 5
+          }
+        ]
+      },
+      {
+        "id": "timur",
+        "spawn": [
+          2,
+          0
+        ],
+        "paths": [
+          {
+            "station": "equipment-1",
+            "cells": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "input": "official-shift-1-s1-dispersed-sonya\u002Btimur-ordinal",
+    "swap": false,
+    "firstRecipe": "burger",
+    "firstChef": "timur",
+    "operation": "Pickup",
+    "routes": [
+      {
+        "id": "sonya",
+        "spawn": [
+          2,
+          0
+        ],
+        "paths": [
+          {
+            "station": "equipment-1",
+            "cells": 7
+          }
+        ]
+      },
+      {
+        "id": "timur",
+        "spawn": [
+          3,
+          0
+        ],
+        "paths": [
+          {
+            "station": "equipment-1",
+            "cells": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "input": "official-shift-1-s1-dispersed-sonya\u002Btimur-ordinal",
+    "swap": true,
+    "firstRecipe": "burger",
+    "firstChef": "sonya",
+    "operation": "Pickup",
+    "routes": [
+      {
+        "id": "sonya",
+        "spawn": [
+          3,
+          0
+        ],
+        "paths": [
+          {
+            "station": "equipment-1",
+            "cells": 6
+          }
+        ]
+      },
+      {
+        "id": "timur",
+        "spawn": [
+          2,
+          0
+        ],
+        "paths": [
+          {
+            "station": "equipment-1",
+            "cells": 7
+          }
+        ]
+      }
+    ]
+  }
+]

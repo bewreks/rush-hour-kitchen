@@ -1,0 +1,9 @@
+﻿pilot,tactic,cases,goals,money
+True,none,48,41,365.3125
+True,old-reactive,48,43,370.0208333333333
+True,model-priority,48,44,372.0208333333333
+True,hybrid,48,43,373.7708333333333
+False,none,96,73,360.5104166666667
+False,old-reactive,96,71,364.1354166666667
+False,model-priority,96,76,369.34375
+False,hybrid,96,76,372.0520833333333

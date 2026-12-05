@@ -1,0 +1,22 @@
+{
+  "baselineCommit": "6963334",
+  "date": "2026-12-06",
+  "rules": "recipe-specialization-v1; prices/counts/goals/patience/routes unchanged; compressed arrival windows only in explicitly isolated rejected burst experiment",
+  "methods": {
+    "ablation": "144 same frozen preparations x6 controllers",
+    "bursts": "144 x2 linear timestamp-compression variants x6 controllers; shifts1/5 unchanged",
+    "pilot": "48 authored-seed preparations x5 controllers",
+    "confirm": "144 preparations x4 controllers; 96 preparations use the two seeds outside pilot",
+    "queueModel": "Exact known-queue projection through next65.1s, all future actual arrivals removed. Artificial one-order admission probe at next tick only for rejected model-stop pilot. Model priority uses no future demand or probes. Every fork must match current canonical state except potential-total and must leave live state untouched. Research controller, not a cheap player heuristic or runtime AI.",
+    "hybrid": "Same model priorities + unchanged old stop-list policy; future waves only via existing public coarse outlook",
+    "runtimeChange": "Compact shared order cards only; no automatic controller added to game; staffing policy unchanged"
+  },
+  "sourceSha256": {
+    "shift-decisions/Study/DispatchContracts.cs": "907f4caf3dd5e2ff298135ba6c4023e3fc02b3643f7f06d8d99c73996ffae0fd",
+    "shift-decisions/Study/LegacyReactive.cs": "db28843431cca12d1b1cb030a60b861af7a07262f0c157b3d2d028e5cb254207",
+    "shift-decisions/Study/Program.cs": "cc2b0d9b9aa4409525bb5b55c94c9ba34513504145d31aa2ec0af4478e1824d1",
+    "shift-decisions/Study/QueueModelPolicy.cs": "3df6d238f54eff52b447da6394114a12449dcb076264119d19564b2ce7798f36",
+    "shift-decisions/Study/StudyContracts.cs": "af1afa7c8e8eaff758ace28cb07b8a8591f23d28d085e031e14f9790179468ed"
+  },
+  "staffFilesUnchanged": true
+}

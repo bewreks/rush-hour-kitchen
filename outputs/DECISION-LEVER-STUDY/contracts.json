@@ -1,0 +1,5 @@
+{
+  "futureIsolationCases": 8,
+  "passed": true,
+  "scope": "Arbitrary future times/recipes changed, identical current state =\u003E identical model commands; every fork verifies exact current state and no mutation."
+}
