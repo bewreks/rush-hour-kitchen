@@ -438,6 +438,20 @@ namespace RHK.Tests.G4
             }
             Assert.That(failures,Is.Empty,string.Join("\n\n",failures));
         }
+        [UnityTest] public IEnumerator DecisionResultBreakdownFitsAtNarrowAndFullHdSizes()
+        {
+            var viewport=new ViewportUiScale(settings);
+            foreach(var size in new[]{new Vector2Int(713,718),new Vector2Int(800,600),new Vector2Int(1920,1080)})
+            {
+                panel?.Dispose();settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}
+                headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;viewport.SetPreferred(1);
+                source.Publish(Data(GamePage.Results,richFixture:true,decisionFixture:true));
+                panel=new GamePanel(Root,source,new Audio(),()=>{},()=>{},applyScale:viewport.SetPreferred,campaignActions:flow);yield return null;yield return null;yield return null;
+                Assert.That(Root.Q("result-stop-declined").Q<Label>("finance-value").text,Is.EqualTo("3"));
+                Assert.That(Root.Q("result-missed").Q<Label>("finance-value").text,Is.EqualTo("1"));
+                ValidateReferenceScreen(size,1,GamePage.Results);
+            }
+        }
         [UnityTest] public IEnumerator DecisionWarningsAndWaitingReasonsStayVisibleAtNarrowAndFullHdSizes()
         {
             var viewport=new ViewportUiScale(settings);
@@ -903,7 +917,7 @@ namespace RHK.Tests.G4
                 recipes=recipes.Select(r=>new RecipeOption(r.Id,r.Name,r.Price,r.Cost,r.Unlocked,r.Steps,forecastCount:r.Id=="salad"?4:r.Id=="burger"?3:r.Id=="soup"?3:0,operations:operations[r.Id])).ToArray();
             }
             var people=new[]{new CrewOption("anya","Аня","Холодный · разделка, сборка","chef-prep",RHK.Staff.Contracts.ChefSkill.Cold),new CrewOption("misha","Миша","Холодный · разделка, сборка","chef-prep",RHK.Staff.Contracts.ChefSkill.Cold),new CrewOption("timur","Тимур","Горячий · плита","chef-cook",RHK.Staff.Contracts.ChefSkill.Stove),new CrewOption("vera","Вера","Горячий · плита","chef-cook",RHK.Staff.Contracts.ChefSkill.Stove),new CrewOption("sonya","Соня","Универсал · работа ×1,2","chef-prep",RHK.Staff.Contracts.ChefSkill.Universal),new CrewOption("lev","Лев","Универсал · работа ×1,2","chef-cook",RHK.Staff.Contracts.ChefSkill.Universal)};
-            var result=includeResult&&activeCount<=3?new CampaignResultView(new ResultSave{ShiftNumber=complete?6:1,Delivered=complete?14:6,Missed=4,PotentialDemand=complete?20:10,Money=74,Stars=1,GoalReached=true,Revenue=84,FixedCosts=50}):null;
+            var result=includeResult&&activeCount<=3?new CampaignResultView(new ResultSave{ShiftNumber=complete?6:1,Delivered=complete?14:6,Missed=4,HasDemandBreakdown=decisionFixture,StopListDeclined=decisionFixture?3:0,DemandVersion=decisionFixture?CampaignScenarios.Version:null,PotentialDemand=complete?20:10,Money=74,Stars=1,GoalReached=true,Revenue=84,FixedCosts=50}):null;
             var previous=richFixture&&page==GamePage.Results?new CampaignResultView(new ResultSave{ShiftNumber=1,AttemptId=1,Seed=1,Delivered=6,Missed=4,PotentialDemand=10,Revenue=84,PurchaseCost=30,FixedCosts=50,Money=224,Stars=1,GoalReached=true,DeliveredElapsedTicks=3000,ConsumedIngredientCost=30}):null;
             var campaign=new CampaignSnapshot(complete||activeCount>3?6:1,campaignTitle??(richFixture?"Ограниченная поставка":"QA вечер"),campaignCondition??(richFixture?"Можно купить не более 5 единиц мяса за подготовку. Остатки прошлой смены доступны.":"QA условие"),potential,goal,isComplete:complete,canReplayCompleted:true,canAdvance:allowed,selectedUpgrade:selected,ownedUpgrades:owned,upgradeQuote:new ResourceQuote(14,60,allowed?14:13,Array.Empty<StockItem>()),saveStatus:status,saveMessage:"Тестовый режим сохранения",tutorial:tutorial,tutorialVisible:tutorialVisible,currentResult:result,hasValidBackup:hasBackup,previousAttempt:previous,isVolatile:volatileMode,shifts:ShiftDefinition.Baseline.Select(d=>new CampaignShiftView(d.Number,d.DemandCount,d.Goal)));
             return new GameSnapshot(page,shift,layout,recipes,people,richFixture?new[]{new CartLine("vegetables","Овощи",3,4,0),new CartLine("greens","Зелень",2,3,0),new CartLine("bun","Булочка",2,3,0),new CartLine("meat","Мясо",5,3,0),new CartLine("broth","Бульон",4,4,0),new CartLine("cheese","Сыр",4,3,0)}:new[]{new CartLine("vegetables","Овощи",3,0,0)},orderRecipes,new[]{"anya","timur"},issues:preparationIssues,selectedStationId:selectedStation,selectedChefId:"anya",hasCampaign:true,canStart:true,cartPaid:cartPaid,campaign:campaign,equipment:equipment,demandOutlook:outlook);

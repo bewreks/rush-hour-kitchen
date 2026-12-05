@@ -31,6 +31,3 @@ public static class DecisionExamples
  }
 }
 #endif
-
-
-
