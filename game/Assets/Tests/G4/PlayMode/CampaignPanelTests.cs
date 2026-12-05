@@ -410,9 +410,11 @@ namespace RHK.Tests.G4
             Assert.That(rows.Count,Is.EqualTo(4));
             for(int i=0;i<rows.Count;i++){Assert.That(rows[i].worldBound.height,Is.LessThan(90));Assert.That(rows[i].worldBound.x,Is.EqualTo(rows[0].worldBound.x).Within(1));if(i>0)Assert.That(rows[i].worldBound.yMin,Is.GreaterThanOrEqualTo(rows[i-1].worldBound.yMax));}
             Assert.That(rows[0].Q<Button>().parent.ClassListContains("order-head"),Is.True);
-            source.Publish(Data(GamePage.Service,richFixture:true,activeCount:3));yield return null;yield return null;
+            var unchangedMenu=source.Snapshot.DraftMenu.ToArray();
+            var previousTexture=RenderTexture.active;RenderTexture.active=headerTarget;var capture=new Texture2D(1280,720,TextureFormat.RGBA32,false);capture.ReadPixels(new Rect(0,0,1280,720),0,0);capture.Apply();RenderTexture.active=previousTexture;System.IO.Directory.CreateDirectory("../outputs/DECISION-LEVER-STUDY/ui-checks");System.IO.File.WriteAllBytes("../outputs/DECISION-LEVER-STUDY/ui-checks/orders-4.png",capture.EncodeToPNG());UnityEngine.Object.Destroy(capture);
+            source.Publish(Data(GamePage.Service,richFixture:true,activeCount:3,draftMenu:unchangedMenu,includeResult:false));yield return null;yield return null;
             Assert.That(Root.Q<Button>("priority-1").parent.ClassListContains("order-footer"),Is.True);
-            source.Publish(Data(GamePage.Service,richFixture:true,activeCount:6));yield return null;yield return null;
+            source.Publish(Data(GamePage.Service,richFixture:true,activeCount:6,draftMenu:unchangedMenu,includeResult:false));yield return null;yield return null;
             var compactButton=Root.Q<Button>("priority-1");Assert.That(compactButton.parent.ClassListContains("order-head"),Is.True);int sent=source.Actions.Count;Submit(compactButton);Assert.That(source.Actions.Count,Is.EqualTo(sent+1));
 
 
