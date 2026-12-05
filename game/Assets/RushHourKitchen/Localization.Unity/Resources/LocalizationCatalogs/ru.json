@@ -1702,7 +1702,7 @@
     },
     {
       "key": "text.87c9e3d56df0",
-      "value": "\nПринимаем заказы",
+      "value": "\nОстановить приём",
       "sources": [
         "game/Assets/RushHourKitchen/UI/GamePanel.cs:227"
       ]
@@ -2114,7 +2114,7 @@
     },
     {
       "key": "text.9f023910f405",
-      "value": "\nВ стоп-листе",
+      "value": "\nВозобновить приём",
       "sources": [
         "game/Assets/RushHourKitchen/UI/GamePanel.cs:227"
       ]

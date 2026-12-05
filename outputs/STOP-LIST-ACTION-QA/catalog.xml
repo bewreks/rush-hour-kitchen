@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="17" result="Passed" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.2264849">
+  <test-suite type="TestSuite" id="1000" name="Rush Hour Kitchen" fullname="Rush Hour Kitchen" runstate="Runnable" testcasecount="380" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.226485" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1474" name="RHK.Tests.Localization.EditMode.dll" fullname="E:/Work/rush-hour-kitchen/game/Library/ScriptAssemblies/RHK.Tests.Localization.EditMode.dll" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.214648" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="25404" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1475" name="RHK" fullname="RHK" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.214226" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1476" name="Tests" fullname="RHK.Tests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.214044" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1477" name="Localization" fullname="RHK.Tests.Localization" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.213854" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1454" name="LocalizationTests" fullname="RHK.Tests.Localization.LocalizationTests" classname="RHK.Tests.Localization.LocalizationTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.213332" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1472" name="DuplicateImageMappingsAreRejected" fullname="RHK.Tests.Localization.LocalizationTests.DuplicateImageMappingsAreRejected" methodname="DuplicateImageMappingsAreRejected" classname="RHK.Tests.Localization.LocalizationTests" runstate="Runnable" seed="203863832" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.009804" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1473" name="EveryRuntimeAndTemplateKeyExistsInTheCatalog" fullname="RHK.Tests.Localization.LocalizationTests.EveryRuntimeAndTemplateKeyExistsInTheCatalog" methodname="EveryRuntimeAndTemplateKeyExistsInTheCatalog" classname="RHK.Tests.Localization.LocalizationTests" runstate="Runnable" seed="147736703" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.031240" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1460" name="FormatCanReorderArgumentsWithoutChangingIdentity" fullname="RHK.Tests.Localization.LocalizationTests.FormatCanReorderArgumentsWithoutChangingIdentity" methodname="FormatCanReorderArgumentsWithoutChangingIdentity" classname="RHK.Tests.Localization.LocalizationTests" runstate="Runnable" seed="1545098217" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.004616" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1471" name="ImageFallbackRespectsLocaleAndEventProfile" fullname="RHK.Tests.Localization.LocalizationTests.ImageFallbackRespectsLocaleAndEventProfile" classname="RHK.Tests.Localization.LocalizationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.002612" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1467" name="ImageFallbackRespectsLocaleAndEventProfile(&quot;en&quot;,&quot;new-year&quot;,&quot;en-event&quot;)" fullname="RHK.Tests.Localization.LocalizationTests.ImageFallbackRespectsLocaleAndEventProfile(&quot;en&quot;,&quot;new-year&quot;,&quot;en-event&quot;)" methodname="ImageFallbackRespectsLocaleAndEventProfile" classname="RHK.Tests.Localization.LocalizationTests" runstate="Runnable" seed="1831069422" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.000912" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1468" name="ImageFallbackRespectsLocaleAndEventProfile(&quot;fr&quot;,&quot;new-year&quot;,&quot;ru-event&quot;)" fullname="RHK.Tests.Localization.LocalizationTests.ImageFallbackRespectsLocaleAndEventProfile(&quot;fr&quot;,&quot;new-year&quot;,&quot;ru-event&quot;)" methodname="ImageFallbackRespectsLocaleAndEventProfile" classname="RHK.Tests.Localization.LocalizationTests" runstate="Runnable" seed="1904398592" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.000073" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1469" name="ImageFallbackRespectsLocaleAndEventProfile(&quot;en&quot;,&quot;halloween&quot;,&quot;en-default&quot;)" fullname="RHK.Tests.Localization.LocalizationTests.ImageFallbackRespectsLocaleAndEventProfile(&quot;en&quot;,&quot;halloween&quot;,&quot;en-default&quot;)" methodname="ImageFallbackRespectsLocaleAndEventProfile" classname="RHK.Tests.Localization.LocalizationTests" runstate="Runnable" seed="495340244" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.000069" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1470" name="ImageFallbackRespectsLocaleAndEventProfile(&quot;fr&quot;,&quot;halloween&quot;,&quot;ru-default&quot;)" fullname="RHK.Tests.Localization.LocalizationTests.ImageFallbackRespectsLocaleAndEventProfile(&quot;fr&quot;,&quot;halloween&quot;,&quot;ru-default&quot;)" methodname="ImageFallbackRespectsLocaleAndEventProfile" classname="RHK.Tests.Localization.LocalizationTests" runstate="Runnable" seed="553503866" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.000066" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1464" name="InvalidOrChangedFormatArgumentsAreRejected" fullname="RHK.Tests.Localization.LocalizationTests.InvalidOrChangedFormatArgumentsAreRejected" classname="RHK.Tests.Localization.LocalizationTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.001106" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1461" name="InvalidOrChangedFormatArgumentsAreRejected(&quot;Hello {0}&quot;)" fullname="RHK.Tests.Localization.LocalizationTests.InvalidOrChangedFormatArgumentsAreRejected(&quot;Hello {0}&quot;)" methodname="InvalidOrChangedFormatArgumentsAreRejected" classname="RHK.Tests.Localization.LocalizationTests" runstate="Runnable" seed="471211780" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.000396" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1462" name="InvalidOrChangedFormatArgumentsAreRejected(&quot;Hello {0} {1} {2}&quot;)" fullname="RHK.Tests.Localization.LocalizationTests.InvalidOrChangedFormatArgumentsAreRejected(&quot;Hello {0} {1} {2}&quot;)" methodname="InvalidOrChangedFormatArgumentsAreRejected" classname="RHK.Tests.Localization.LocalizationTests" runstate="Runnable" seed="28121623" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.000088" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1463" name="InvalidOrChangedFormatArgumentsAreRejected(&quot;Hello {0&quot;)" fullname="RHK.Tests.Localization.LocalizationTests.InvalidOrChangedFormatArgumentsAreRejected(&quot;Hello {0&quot;)" methodname="InvalidOrChangedFormatArgumentsAreRejected" classname="RHK.Tests.Localization.LocalizationTests" runstate="Runnable" seed="846216554" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.000141" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1465" name="KnownContentNamesTranslateExactlyWhileUnknownUserDataDoesNot" fullname="RHK.Tests.Localization.LocalizationTests.KnownContentNamesTranslateExactlyWhileUnknownUserDataDoesNot" methodname="KnownContentNamesTranslateExactlyWhileUnknownUserDataDoesNot" classname="RHK.Tests.Localization.LocalizationTests" runstate="Runnable" seed="592813193" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.000161" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1466" name="LocaleContextsCannotChangeEachOther" fullname="RHK.Tests.Localization.LocalizationTests.LocaleContextsCannotChangeEachOther" methodname="LocaleContextsCannotChangeEachOther" classname="RHK.Tests.Localization.LocalizationTests" runstate="Runnable" seed="483328188" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.000194" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1459" name="MissingTranslationFallsBackAndUnknownKeysFailExplicitly" fullname="RHK.Tests.Localization.LocalizationTests.MissingTranslationFallsBackAndUnknownKeysFailExplicitly" methodname="MissingTranslationFallsBackAndUnknownKeysFailExplicitly" classname="RHK.Tests.Localization.LocalizationTests" runstate="Runnable" seed="2066083625" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.000287" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1455" name="OnlyRussianShipsAndUnknownLocalesUseRussianFallback" fullname="RHK.Tests.Localization.LocalizationTests.OnlyRussianShipsAndUnknownLocalesUseRussianFallback" methodname="OnlyRussianShipsAndUnknownLocalesUseRussianFallback" classname="RHK.Tests.Localization.LocalizationTests" runstate="Runnable" seed="804255326" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.014160" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1457" name="ReferencedTextCannotBeDeletedFromTheAuthoringCatalog" fullname="RHK.Tests.Localization.LocalizationTests.ReferencedTextCannotBeDeletedFromTheAuthoringCatalog" methodname="ReferencedTextCannotBeDeletedFromTheAuthoringCatalog" classname="RHK.Tests.Localization.LocalizationTests" runstate="Runnable" seed="816077533" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.064407" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1456" name="RussianSourceAndCompiledCatalogAreIdenticalAndValid" fullname="RHK.Tests.Localization.LocalizationTests.RussianSourceAndCompiledCatalogAreIdenticalAndValid" methodname="RussianSourceAndCompiledCatalogAreIdenticalAndValid" classname="RHK.Tests.Localization.LocalizationTests" runstate="Runnable" seed="129753968" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.070752" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1458" name="WebLoaderEscapesHtmlAndScriptContextsSeparately" fullname="RHK.Tests.Localization.LocalizationTests.WebLoaderEscapesHtmlAndScriptContextsSeparately" methodname="WebLoaderEscapesHtmlAndScriptContextsSeparately" classname="RHK.Tests.Localization.LocalizationTests" runstate="Runnable" seed="532737026" result="Passed" start-time="2026-12-05 08:21:49Z" end-time="2026-12-05 08:21:49Z" duration="0.004764" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: E:/Work/rush-hour-kitchen/outputs/STOP-LIST-ACTION-QA/catalog.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

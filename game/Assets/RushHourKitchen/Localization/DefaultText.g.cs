@@ -248,7 +248,7 @@ namespace RHK.Localization
   public const string K_86cc613553e9 = "✓ Корпус и рабочая сторона свободны";
   public const string K_872d9134befa = "Кухня пуста";
   public const string K_8779b3ccbd8b = "Расстановка кухни";
-  public const string K_87c9e3d56df0 = "\nПринимаем заказы";
+  public const string K_87c9e3d56df0 = "\nОстановить приём";
   public const string K_883dfa0613ec = "Поворот {0}° · R / Shift+R";
   public const string K_884ec7a9522d = "Не удалось запустить игру.\n";
   public const string K_886970a27c75 = "ВЕЧЕР ЗАКОНЧЕН";
@@ -306,7 +306,7 @@ namespace RHK.Localization
   public const string K_9e1aadbee820 = "Выберите ровно три блюда для прогноза.";
   public const string K_9e3d0f3ffdd6 = "<line-height=23.56px>Выберите меню, распределите работу и превратите маленькую кухню в слаженную команду.</line-height>";
   public const string K_9e4d256050a3 = "Пропустить обучение";
-  public const string K_9f023910f405 = "\nВ стоп-листе";
+  public const string K_9f023910f405 = "\nВозобновить приём";
   public const string K_a08cbcbf0e76 = "НЕ СОХРАНЕНО";
   public const string K_a12608d41a6d = "Расстановка доступна при подготовке кухни";
   public const string K_a18f6672c98c = "Шесть вечеров. Новые рецепты открываются после успешных смен 2, 3 и 4. Звёзды не блокируют продолжение.";

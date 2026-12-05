@@ -60,3 +60,7 @@ outputs/UNIFIED-EQUIPMENT-QA/**/*.json -text whitespace=blank-at-eol,blank-at-eo
 outputs/LOCALIZATION-QA/*.xml -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 outputs/LOCALIZATION-QA/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 outputs/LOCALIZATION-QA/**/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+outputs/STOP-LIST-ACTION-QA/*.xml -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+outputs/STOP-LIST-ACTION-QA/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+outputs/STOP-LIST-ACTION-QA/**/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
