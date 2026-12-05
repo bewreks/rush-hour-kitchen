@@ -1,0 +1,41 @@
+{
+  "moduleSha256": "d2b055e6ab1804cccdc4b4ec15cb3743269a4886300cb6902864c594ffc39eb1",
+  "renders": [
+    {
+      "path": "outputs\\3d-assets-v2\\kitchens\\A\\front.png",
+      "sha256": "6051ebc0e28aeedd42b8dcb8054b34e1ce603e8656b215e92f98694fc6691007"
+    },
+    {
+      "path": "outputs\\3d-assets-v2\\kitchens\\A\\rear.png",
+      "sha256": "50375b57ebdec8cbdc0095b4201cb3987c5ce62900de1a4aa4d4128eff79ff6c"
+    },
+    {
+      "path": "outputs\\3d-assets-v2\\kitchens\\A\\side.png",
+      "sha256": "5149144f60e17a454d5869e378c1da0ef8b7e4d0f13afa63407c3cf06186f769"
+    },
+    {
+      "path": "outputs\\3d-assets-v2\\kitchens\\B\\front.png",
+      "sha256": "c3241f7dd2e58dcbc52a4f71c2bef15d7045553ff10e5677bda7727b62681ae8"
+    },
+    {
+      "path": "outputs\\3d-assets-v2\\kitchens\\B\\rear.png",
+      "sha256": "31f78cee2146295740da3545632d8e68f38158bc8629ac11d70e9324fe337da9"
+    },
+    {
+      "path": "outputs\\3d-assets-v2\\kitchens\\B\\side.png",
+      "sha256": "2d5eada3d495d513e8ca43075aed06bf0adcaa39dc161706d047481c2059fecb"
+    },
+    {
+      "path": "outputs\\3d-assets-v2\\kitchens\\C\\front.png",
+      "sha256": "44bd5c581f43c3b7b6dd2081c4ce972badbc92b8da848431320df1a68003ae5c"
+    },
+    {
+      "path": "outputs\\3d-assets-v2\\kitchens\\C\\rear.png",
+      "sha256": "943f32b5e98d04a7ea96bb1ad2cc58cb957468653ac8daae6fa165e7cf1b6bfa"
+    },
+    {
+      "path": "outputs\\3d-assets-v2\\kitchens\\C\\side.png",
+      "sha256": "9a027f9e789b4dd5c5fc37b478670c7cc2218da1f955861d7f2a8b29009c6541"
+    }
+  ]
+}

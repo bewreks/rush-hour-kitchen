@@ -199,25 +199,14 @@
       ],
       "materials": [
         {
-          "name": "Painted vertex colors.004",
+          "name": "Cream plaster",
           "color": [
-            0.800000011920929,
-            0.800000011920929,
-            0.800000011920929,
+            0.7799999713897705,
+            0.6399999856948853,
+            0.4399999976158142,
             1.0
           ],
-          "images": [
-            {
-              "file": "Textures/serving-hatch/basecolor.004.png",
-              "source_image": "basecolor.004",
-              "color_space": "sRGB"
-            },
-            {
-              "file": "Textures/serving-hatch/normal.004.png",
-              "source_image": "normal.004",
-              "color_space": "Non-Color"
-            }
-          ]
+          "images": []
         },
         {
           "name": "Warm oak",
@@ -230,11 +219,11 @@
           "images": []
         },
         {
-          "name": "Cream plaster",
+          "name": "Muted teal trim",
           "color": [
-            0.7799999713897705,
-            0.6399999856948853,
-            0.4399999976158142,
+            0.17000000178813934,
+            0.33000001311302185,
+            0.28999999165534973,
             1.0
           ],
           "images": []
@@ -456,5 +445,10 @@
       "animated": true,
       "armature_bones": 20
     }
-  ]
+  ],
+  "geometryOptimization": {
+    "date": "2026-12-05",
+    "reports": "outputs/GEOMETRY-QA/reduction",
+    "method": "Weld split seams, reduce geometry, new UVs and selected-to-active albedo/normal baking; preserve original skeleton/clips. Room bevel reduction."
+  }
 }

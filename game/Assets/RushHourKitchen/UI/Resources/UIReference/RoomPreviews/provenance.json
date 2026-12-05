@@ -11,9 +11,9 @@
     {
       "id": "A",
       "source": "outputs/3d-assets-v2/kitchens/A/front.png",
-      "sourceSha256": "8b5edf6896f1ceaa958e55e6762a8206bac05dc599736cfccd7d9b3a825c9664",
+      "sourceSha256": "6051ebc0e28aeedd42b8dcb8054b34e1ce603e8656b215e92f98694fc6691007",
       "output": "kitchen-a.png",
-      "outputSha256": "8701a80731e12c54a05fa57b37de5d6c017bc0ef3e292a8283102729fbd3f7ee",
+      "outputSha256": "72d6ce0198a853428717a4ed4484c96f59ca46ccaf5605458589ed0736227ea6",
       "size": [
         512,
         384
@@ -22,9 +22,9 @@
     {
       "id": "B",
       "source": "outputs/3d-assets-v2/kitchens/B/front.png",
-      "sourceSha256": "cd62247ceb7f763552d527cef01df14977bacfd07240209c7c4450768cc9c358",
+      "sourceSha256": "c3241f7dd2e58dcbc52a4f71c2bef15d7045553ff10e5677bda7727b62681ae8",
       "output": "kitchen-b.png",
-      "outputSha256": "8b7bfbed884949cbea4d5b7f500e70e7ebebdd45b3e59dd242cd309a5dba6b51",
+      "outputSha256": "6357f53ce649451759642b246194bc292538fb53e1cf24f1d1a7f62ecea72ce9",
       "size": [
         512,
         384
@@ -33,9 +33,9 @@
     {
       "id": "C",
       "source": "outputs/3d-assets-v2/kitchens/C/front.png",
-      "sourceSha256": "2a05e450f7dd8dcce414eb73b061c515df8d1644921fbaddc9b94318f2e937d6",
+      "sourceSha256": "44bd5c581f43c3b7b6dd2081c4ce972badbc92b8da848431320df1a68003ae5c",
       "output": "kitchen-c.png",
-      "outputSha256": "a0f3d6b22c059dd05a3fddcee0c2c39e4b57840d14409d13031f6db222766d5a",
+      "outputSha256": "70f4b0e9684397a7f97a8d6ee9efbbba97c1986d67bb6b9108facd1c49cb7de5",
       "size": [
         512,
         384

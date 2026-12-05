@@ -1,0 +1,457 @@
+{
+  "passed": true,
+  "models": [
+    {
+      "id": "chef-prep",
+      "framesChecked": 30,
+      "fbxTriangles": 13000,
+      "fbxBones": 20,
+      "fbxActions": [
+        "chef-prep_rig|assembly",
+        "chef-prep_rig|carry",
+        "chef-prep_rig|cook",
+        "chef-prep_rig|idle",
+        "chef-prep_rig|prep",
+        "chef-prep_rig|walk"
+      ],
+      "poses": [
+        {
+          "clip": "assembly",
+          "frame": 1,
+          "maxSurfaceDistanceM": 0.003520018421113491,
+          "meanSurfaceDistanceM": 0.00025196472873932483,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "assembly",
+          "frame": 7,
+          "maxSurfaceDistanceM": 0.0030022107530385256,
+          "meanSurfaceDistanceM": 0.0002518082562043166,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "assembly",
+          "frame": 13,
+          "maxSurfaceDistanceM": 0.003520018421113491,
+          "meanSurfaceDistanceM": 0.00025196472873932483,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "assembly",
+          "frame": 19,
+          "maxSurfaceDistanceM": 0.0036500042770057917,
+          "meanSurfaceDistanceM": 0.00025211347002380367,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "assembly",
+          "frame": 25,
+          "maxSurfaceDistanceM": 0.003520018421113491,
+          "meanSurfaceDistanceM": 0.00025196472873932483,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "carry",
+          "frame": 1,
+          "maxSurfaceDistanceM": 0.003520018421113491,
+          "meanSurfaceDistanceM": 0.00025196472873932483,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "carry",
+          "frame": 7,
+          "maxSurfaceDistanceM": 0.003520018421113491,
+          "meanSurfaceDistanceM": 0.00025196472873932483,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "carry",
+          "frame": 13,
+          "maxSurfaceDistanceM": 0.003520018421113491,
+          "meanSurfaceDistanceM": 0.00025196472873932483,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "carry",
+          "frame": 19,
+          "maxSurfaceDistanceM": 0.003520018421113491,
+          "meanSurfaceDistanceM": 0.00025196472873932483,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "carry",
+          "frame": 25,
+          "maxSurfaceDistanceM": 0.003520018421113491,
+          "meanSurfaceDistanceM": 0.00025196472873932483,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "cook",
+          "frame": 1,
+          "maxSurfaceDistanceM": 0.003520018421113491,
+          "meanSurfaceDistanceM": 0.00025196472873932483,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "cook",
+          "frame": 7,
+          "maxSurfaceDistanceM": 0.003520018421113491,
+          "meanSurfaceDistanceM": 0.00025203701220117474,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "cook",
+          "frame": 13,
+          "maxSurfaceDistanceM": 0.003520018421113491,
+          "meanSurfaceDistanceM": 0.00025196472873932483,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "cook",
+          "frame": 19,
+          "maxSurfaceDistanceM": 0.003520018421113491,
+          "meanSurfaceDistanceM": 0.00025197634348294375,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "cook",
+          "frame": 25,
+          "maxSurfaceDistanceM": 0.003520018421113491,
+          "meanSurfaceDistanceM": 0.00025196472873932483,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "idle",
+          "frame": 1,
+          "maxSurfaceDistanceM": 0.0022986747790127993,
+          "meanSurfaceDistanceM": 0.00025352864762352424,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "idle",
+          "frame": 7,
+          "maxSurfaceDistanceM": 0.002300012158229947,
+          "meanSurfaceDistanceM": 0.0002537004660040653,
+          "maxBoundsDeltaM": 0.0005639791488647461
+        },
+        {
+          "clip": "idle",
+          "frame": 13,
+          "maxSurfaceDistanceM": 0.0022986747790127993,
+          "meanSurfaceDistanceM": 0.00025352864762352424,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "idle",
+          "frame": 19,
+          "maxSurfaceDistanceM": 0.0022972903680056334,
+          "meanSurfaceDistanceM": 0.00025337281222311643,
+          "maxBoundsDeltaM": 0.000474587082862854
+        },
+        {
+          "clip": "idle",
+          "frame": 25,
+          "maxSurfaceDistanceM": 0.0022986747790127993,
+          "meanSurfaceDistanceM": 0.00025352864762352424,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "prep",
+          "frame": 1,
+          "maxSurfaceDistanceM": 0.0035544168204069138,
+          "meanSurfaceDistanceM": 0.00025192561369148653,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "prep",
+          "frame": 7,
+          "maxSurfaceDistanceM": 0.0035544168204069138,
+          "meanSurfaceDistanceM": 0.0002524638026586649,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "prep",
+          "frame": 13,
+          "maxSurfaceDistanceM": 0.0035544168204069138,
+          "meanSurfaceDistanceM": 0.00025192561369148653,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "prep",
+          "frame": 19,
+          "maxSurfaceDistanceM": 0.0035544168204069138,
+          "meanSurfaceDistanceM": 0.00025155925269871346,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "prep",
+          "frame": 25,
+          "maxSurfaceDistanceM": 0.0035544168204069138,
+          "meanSurfaceDistanceM": 0.00025192561369148653,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "walk",
+          "frame": 1,
+          "maxSurfaceDistanceM": 0.0022986747790127993,
+          "meanSurfaceDistanceM": 0.00025352864762352424,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "walk",
+          "frame": 7,
+          "maxSurfaceDistanceM": 0.005026067141443491,
+          "meanSurfaceDistanceM": 0.0002575095590627618,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "walk",
+          "frame": 13,
+          "maxSurfaceDistanceM": 0.0022986747790127993,
+          "meanSurfaceDistanceM": 0.00025352865123382445,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        },
+        {
+          "clip": "walk",
+          "frame": 19,
+          "maxSurfaceDistanceM": 0.005468766205012798,
+          "meanSurfaceDistanceM": 0.00025750028183765583,
+          "maxBoundsDeltaM": 0.0005590766668319702
+        },
+        {
+          "clip": "walk",
+          "frame": 25,
+          "maxSurfaceDistanceM": 0.0022986747790127993,
+          "meanSurfaceDistanceM": 0.0002535286502384439,
+          "maxBoundsDeltaM": 0.0005012750625610352
+        }
+      ]
+    },
+    {
+      "id": "chef-cook",
+      "framesChecked": 30,
+      "fbxTriangles": 13000,
+      "fbxBones": 20,
+      "fbxActions": [
+        "chef-cook_rig|assembly",
+        "chef-cook_rig|carry",
+        "chef-cook_rig|cook",
+        "chef-cook_rig|idle",
+        "chef-cook_rig|prep",
+        "chef-cook_rig|walk"
+      ],
+      "poses": [
+        {
+          "clip": "assembly",
+          "frame": 1,
+          "maxSurfaceDistanceM": 0.004558582324534655,
+          "meanSurfaceDistanceM": 0.00032439353496210556,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "assembly",
+          "frame": 7,
+          "maxSurfaceDistanceM": 0.004558582324534655,
+          "meanSurfaceDistanceM": 0.0003242464351650147,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "assembly",
+          "frame": 13,
+          "maxSurfaceDistanceM": 0.004558582324534655,
+          "meanSurfaceDistanceM": 0.00032439353496210556,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "assembly",
+          "frame": 19,
+          "maxSurfaceDistanceM": 0.004558582324534655,
+          "meanSurfaceDistanceM": 0.00032454560334879576,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "assembly",
+          "frame": 25,
+          "maxSurfaceDistanceM": 0.004558582324534655,
+          "meanSurfaceDistanceM": 0.00032439353496210556,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "carry",
+          "frame": 1,
+          "maxSurfaceDistanceM": 0.004558582324534655,
+          "meanSurfaceDistanceM": 0.00032439353496210556,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "carry",
+          "frame": 7,
+          "maxSurfaceDistanceM": 0.004558582324534655,
+          "meanSurfaceDistanceM": 0.00032439353496210556,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "carry",
+          "frame": 13,
+          "maxSurfaceDistanceM": 0.004558582324534655,
+          "meanSurfaceDistanceM": 0.00032439353496210556,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "carry",
+          "frame": 19,
+          "maxSurfaceDistanceM": 0.004558582324534655,
+          "meanSurfaceDistanceM": 0.00032439353496210556,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "carry",
+          "frame": 25,
+          "maxSurfaceDistanceM": 0.004558582324534655,
+          "meanSurfaceDistanceM": 0.00032439353496210556,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "cook",
+          "frame": 1,
+          "maxSurfaceDistanceM": 0.004558582324534655,
+          "meanSurfaceDistanceM": 0.00032439353496210556,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "cook",
+          "frame": 7,
+          "maxSurfaceDistanceM": 0.004558582324534655,
+          "meanSurfaceDistanceM": 0.00032456370868162894,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "cook",
+          "frame": 13,
+          "maxSurfaceDistanceM": 0.004558582324534655,
+          "meanSurfaceDistanceM": 0.00032439353496210556,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "cook",
+          "frame": 19,
+          "maxSurfaceDistanceM": 0.004558582324534655,
+          "meanSurfaceDistanceM": 0.00032434673338165726,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "cook",
+          "frame": 25,
+          "maxSurfaceDistanceM": 0.004558582324534655,
+          "meanSurfaceDistanceM": 0.00032439353496210556,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "idle",
+          "frame": 1,
+          "maxSurfaceDistanceM": 0.0028047901578247547,
+          "meanSurfaceDistanceM": 0.0003229425268141857,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "idle",
+          "frame": 7,
+          "maxSurfaceDistanceM": 0.0027992527466267347,
+          "meanSurfaceDistanceM": 0.0003231138753869183,
+          "maxBoundsDeltaM": 0.0006314218044281006
+        },
+        {
+          "clip": "idle",
+          "frame": 13,
+          "maxSurfaceDistanceM": 0.0028047901578247547,
+          "meanSurfaceDistanceM": 0.0003229425268141857,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "idle",
+          "frame": 19,
+          "maxSurfaceDistanceM": 0.0028103378135710955,
+          "meanSurfaceDistanceM": 0.0003229812508907094,
+          "maxBoundsDeltaM": 0.0006421208381652832
+        },
+        {
+          "clip": "idle",
+          "frame": 25,
+          "maxSurfaceDistanceM": 0.0028047901578247547,
+          "meanSurfaceDistanceM": 0.0003229425268141857,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "prep",
+          "frame": 1,
+          "maxSurfaceDistanceM": 0.004457906354218721,
+          "meanSurfaceDistanceM": 0.0003241031415917113,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "prep",
+          "frame": 7,
+          "maxSurfaceDistanceM": 0.004457906354218721,
+          "meanSurfaceDistanceM": 0.0003243288155121219,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "prep",
+          "frame": 13,
+          "maxSurfaceDistanceM": 0.004457906354218721,
+          "meanSurfaceDistanceM": 0.0003241031415917113,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "prep",
+          "frame": 19,
+          "maxSurfaceDistanceM": 0.004457906354218721,
+          "meanSurfaceDistanceM": 0.00032451393036484784,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "prep",
+          "frame": 25,
+          "maxSurfaceDistanceM": 0.004457906354218721,
+          "meanSurfaceDistanceM": 0.0003241031415917113,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "walk",
+          "frame": 1,
+          "maxSurfaceDistanceM": 0.0028047836385667324,
+          "meanSurfaceDistanceM": 0.0003229423520808553,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "walk",
+          "frame": 7,
+          "maxSurfaceDistanceM": 0.004846497904509306,
+          "meanSurfaceDistanceM": 0.00032869016048576695,
+          "maxBoundsDeltaM": 0.00045956671237945557
+        },
+        {
+          "clip": "walk",
+          "frame": 13,
+          "maxSurfaceDistanceM": 0.0028047836385667324,
+          "meanSurfaceDistanceM": 0.0003229423520808553,
+          "maxBoundsDeltaM": 0.000640869140625
+        },
+        {
+          "clip": "walk",
+          "frame": 19,
+          "maxSurfaceDistanceM": 0.003663999028503895,
+          "meanSurfaceDistanceM": 0.0003279904169987114,
+          "maxBoundsDeltaM": 0.0007987916469573975
+        },
+        {
+          "clip": "walk",
+          "frame": 25,
+          "maxSurfaceDistanceM": 0.0028047836385667324,
+          "meanSurfaceDistanceM": 0.0003229423520808553,
+          "maxBoundsDeltaM": 0.000640869140625
+        }
+      ]
+    }
+  ]
+}

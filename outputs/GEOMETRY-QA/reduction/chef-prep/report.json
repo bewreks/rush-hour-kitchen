@@ -1,0 +1,59 @@
+{
+  "id": "chef-prep",
+  "beforeTriangles": 26000,
+  "afterTriangles": 13000,
+  "beforeVertices": 21477,
+  "afterVertices": 6502,
+  "sourceBounds": [
+    [
+      -0.47542914748191833,
+      -0.22505582869052887,
+      0.0002786840486805886
+    ],
+    [
+      0.47525039315223694,
+      0.22529028356075287,
+      1.6491366624832153
+    ]
+  ],
+  "optimizedBounds": [
+    [
+      -0.47542914748191833,
+      -0.22505582869052887,
+      0.00043066320358775556
+    ],
+    [
+      0.47505947947502136,
+      0.2253548800945282,
+      1.6486353874206543
+    ]
+  ],
+  "maxBoundsDeltaM": 0.0005012750625610352,
+  "bones": 20,
+  "actions": [
+    "assembly",
+    "carry",
+    "cook",
+    "idle",
+    "prep",
+    "walk"
+  ],
+  "weightNormalizationErrorBeforeRepair": 1.6624107956886292e-07,
+  "reviews": [
+    "rest-0",
+    "rest-90",
+    "rest-180",
+    "rest-270",
+    "assembly-0",
+    "carry-0",
+    "cook-0",
+    "idle-0",
+    "prep-0",
+    "walk-0"
+  ],
+  "maps": {
+    "basecolor": "bdca7fa7585c8760671d3fac0ac15afb0b4cbb48613328d4b691be5d5112d1ca",
+    "normal": "4d367e83d3a9ad674b7f62e19d2019be4756229d4ed4092b06ccc1283a990c36"
+  },
+  "staged": true
+}

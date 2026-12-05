@@ -1,6 +1,6 @@
 {
   "source": "outputs\\3d-assets-v1\\kitchen-scene\\kitchen.blend",
-  "sourceSha256": "dd342fcc825489d76f6aaf6ed7adb2f340d7a44df526dbfd4b4bd0113a709e00",
+  "sourceSha256": "12ff45c1ce8b04ecf06349e7733da86ee60e6db56cea0365859f81d4fa632f53",
   "generator": "Blender 5.3.0",
   "unitM": 0.5,
   "rooms": [
@@ -79,12 +79,19 @@
           2.679999828338623
         ]
       },
-      "vertices": 8096,
-      "triangles": 15600,
+      "vertices": 4192,
+      "triangles": 7800,
       "files": {
         "blend": "kitchen-a.blend",
         "glb": "kitchen-a.glb",
         "fbx": "game\\Assets\\Art\\KitchenConfigurations\\kitchen-a.fbx"
+      },
+      "optimization": {
+        "beforeTriangles": 15600,
+        "clearRaysAfterReduction": 126,
+        "report": "outputs\\GEOMETRY-QA\\reduction\\kitchen-a\\report.json",
+        "glbSha256": "61a069783674e9e8373da451b713d9021050d1315a226c23ce3a7dd396591e00",
+        "fbxSha256": "559adaf4073fe093883d5ad2cf06485df82d112c29a861d334818339ba73b586"
       }
     },
     {
@@ -179,12 +186,19 @@
           2.679999828338623
         ]
       },
-      "vertices": 8208,
-      "triangles": 15816,
+      "vertices": 4246,
+      "triangles": 7906,
       "files": {
         "blend": "kitchen-b.blend",
         "glb": "kitchen-b.glb",
         "fbx": "game\\Assets\\Art\\KitchenConfigurations\\kitchen-b.fbx"
+      },
+      "optimization": {
+        "beforeTriangles": 15816,
+        "clearRaysAfterReduction": 126,
+        "report": "outputs\\GEOMETRY-QA\\reduction\\kitchen-b\\report.json",
+        "glbSha256": "bcaf544df3cc770068d88896c6220f66123a7f8019a89e132e7d3430c00081ea",
+        "fbxSha256": "6795bb7f4fb118f9df9aa314bd1e66f56d69770e07f1e063a51b48bae949babc"
       }
     },
     {
@@ -333,13 +347,23 @@
           2.679999828338623
         ]
       },
-      "vertices": 7552,
-      "triangles": 14544,
+      "vertices": 3904,
+      "triangles": 7270,
       "files": {
         "blend": "kitchen-c.blend",
         "glb": "kitchen-c.glb",
         "fbx": "game\\Assets\\Art\\KitchenConfigurations\\kitchen-c.fbx"
+      },
+      "optimization": {
+        "beforeTriangles": 14544,
+        "clearRaysAfterReduction": 252,
+        "report": "outputs\\GEOMETRY-QA\\reduction\\kitchen-c\\report.json",
+        "glbSha256": "d6b974756a770713ab7bf15d3afd33d1c0ed4ce366d0c054fee84080c82e7aff",
+        "fbxSha256": "28c709cec145aa18a7cad1bf189e8afd98aaaf9e73eb049808a375b84786cd2f"
       }
     }
-  ]
+  ],
+  "optimizationGenerator": "tools/art/optimize_room_meshes.py",
+  "optimizationReports": "outputs/GEOMETRY-QA/reduction",
+  "originalSourceSha256": "dd342fcc825489d76f6aaf6ed7adb2f340d7a44df526dbfd4b4bd0113a709e00"
 }

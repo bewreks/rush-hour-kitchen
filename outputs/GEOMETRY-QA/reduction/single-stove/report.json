@@ -1,0 +1,60 @@
+{
+  "id": "single-stove",
+  "beforeTriangles": 23997,
+  "afterTriangles": 7999,
+  "beforeVertices": 18446,
+  "afterVertices": 3976,
+  "sourceBounds": [
+    [
+      -0.4999999701976776,
+      1.0000001192092896,
+      0.0
+    ],
+    [
+      0.4999999701976776,
+      2.0,
+      1.0500715970993042
+    ]
+  ],
+  "optimizedBounds": [
+    [
+      -0.4999999403953552,
+      1.0,
+      0.0
+    ],
+    [
+      0.49999991059303284,
+      1.9999998807907104,
+      1.0500715970993042
+    ]
+  ],
+  "maxBoundsDeltaM": 1.1920928955078125e-07,
+  "bones": 0,
+  "actions": [
+    "assembly",
+    "assembly.001",
+    "carry",
+    "carry.001",
+    "cook",
+    "cook.001",
+    "idle",
+    "idle.001",
+    "prep",
+    "prep.001",
+    "walk",
+    "walk.001"
+  ],
+  "weightNormalizationErrorBeforeRepair": 0,
+  "reviews": [
+    "rest-0",
+    "rest-90",
+    "rest-180",
+    "rest-270"
+  ],
+  "maps": {
+    "basecolor": "8bccff78061981d96d21deeda98ca9aa6d7f99c1292187b29aeffdd56f02a26a",
+    "normal": "481f336a00ecf2fbdd2b0d2be6511e7a93beef82799c039ca7986c955416cd38"
+  },
+  "staged": true,
+  "exactFootprintRestored": true
+}

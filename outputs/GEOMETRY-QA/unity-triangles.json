@@ -1,0 +1,103 @@
+{
+    "unity": "6000.3.24f1",
+    "assets": [
+        {
+            "id": "fridge",
+            "triangles": 5000,
+            "materials": 1,
+            "vertices": 4542,
+            "bones": 0,
+            "clips": []
+        },
+        {
+            "id": "prep-counter",
+            "triangles": 6000,
+            "materials": 1,
+            "vertices": 6657,
+            "bones": 0,
+            "clips": []
+        },
+        {
+            "id": "single-stove",
+            "triangles": 7999,
+            "materials": 1,
+            "vertices": 7665,
+            "bones": 0,
+            "clips": []
+        },
+        {
+            "id": "assembly-counter",
+            "triangles": 7000,
+            "materials": 1,
+            "vertices": 7605,
+            "bones": 0,
+            "clips": []
+        },
+        {
+            "id": "chef-prep",
+            "triangles": 13000,
+            "materials": 1,
+            "vertices": 12482,
+            "bones": 20,
+            "clips": [
+                "assembly",
+                "carry",
+                "cook",
+                "idle",
+                "prep",
+                "walk"
+            ]
+        },
+        {
+            "id": "chef-cook",
+            "triangles": 13000,
+            "materials": 1,
+            "vertices": 12286,
+            "bones": 20,
+            "clips": [
+                "assembly",
+                "carry",
+                "cook",
+                "idle",
+                "prep",
+                "walk"
+            ]
+        },
+        {
+            "id": "serving-hatch",
+            "triangles": 1020,
+            "materials": 3,
+            "vertices": 2040,
+            "bones": 0,
+            "clips": []
+        },
+        {
+            "id": "kitchen-a",
+            "triangles": 7800,
+            "materials": 10,
+            "vertices": 13075,
+            "bones": 0,
+            "clips": []
+        },
+        {
+            "id": "kitchen-b",
+            "triangles": 7906,
+            "materials": 10,
+            "vertices": 13159,
+            "bones": 0,
+            "clips": []
+        },
+        {
+            "id": "kitchen-c",
+            "triangles": 7270,
+            "materials": 10,
+            "vertices": 11830,
+            "bones": 0,
+            "clips": []
+        }
+    ],
+    "kitchenA": 60819,
+    "kitchenB": 60925,
+    "kitchenC": 61309,
+    "scope": "One room, one each of four movable stations, two chefs; A/B one hatch, C two. Excludes UI, overlays, transient products, culling and repeated shadow/light passes. Extra station instances add their own triangle count."
+}

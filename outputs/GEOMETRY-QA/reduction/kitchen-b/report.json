@@ -1,0 +1,18 @@
+{
+  "id": "kitchen-b",
+  "beforeTriangles": 15816,
+  "afterTriangles": 7906,
+  "clearRays": 126,
+  "materials": [
+    "Muted teal trim",
+    "Tile grout",
+    "Terracotta 0",
+    "Terracotta 1",
+    "Terracotta 2",
+    "Terracotta 3",
+    "Cream plaster",
+    "Window blue",
+    "Warm oak",
+    "Warm brass"
+  ]
+}

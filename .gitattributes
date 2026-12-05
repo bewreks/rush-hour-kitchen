@@ -19,6 +19,10 @@
 *.unity text eol=lf
 *.asset text eol=lf
 *.fbx binary
+*.blend binary
+*.glb binary
+outputs/GEOMETRY-QA/**/*.json -text
+outputs/GEOMETRY-QA/**/*.xml -text
 *.png binary
 *.wav binary
 

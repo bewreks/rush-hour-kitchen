@@ -1,0 +1,18 @@
+{
+  "id": "room",
+  "beforeTriangles": 17040,
+  "afterTriangles": 7560,
+  "clearRays": 126,
+  "materials": [
+    "Muted teal trim",
+    "Tile grout",
+    "Terracotta 0",
+    "Terracotta 1",
+    "Terracotta 2",
+    "Terracotta 3",
+    "Cream plaster",
+    "Window blue",
+    "Warm oak",
+    "Warm brass"
+  ]
+}
