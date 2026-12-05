@@ -17,16 +17,17 @@ namespace RHK.Tests.G2
                 SimulationFixture.Start(simulation);
                 SimulationFixture.Finish(simulation);
                 var report = simulation.Report;
-                Assert.That(report.DeliveredElapsedTicks, Is.EqualTo(370));
-                Assert.That(simulation.Snapshot.Orders.Single().CompletedTick, Is.EqualTo(370));
-                Assert.That(report.MovementPersonTicks, Is.EqualTo(180));
-                Assert.That(report.WorkingPersonTicks, Is.EqualTo(190));
+                // Movement20+50+40+45=155; work10+30+100+56+5=201; hot chef assembles after cooking.
+                Assert.That(report.DeliveredElapsedTicks, Is.EqualTo(356));
+                Assert.That(simulation.Snapshot.Orders.Single().CompletedTick, Is.EqualTo(356));
+                Assert.That(report.MovementPersonTicks, Is.EqualTo(155));
+                Assert.That(report.WorkingPersonTicks, Is.EqualTo(201));
                 var delay = report.OrderDelays.Single();
-                Assert.That(delay.TransportTicks, Is.EqualTo(180));
-                Assert.That(delay.WorkingTicks, Is.EqualTo(190));
+                Assert.That(delay.TransportTicks, Is.EqualTo(155));
+                Assert.That(delay.WorkingTicks, Is.EqualTo(201));
                 Assert.That(delay.WaitingChefTicks + delay.WaitingStationTicks, Is.Zero);
-                Assert.That(delay.TotalTicks, Is.EqualTo(370));
-                var expected = new[] { "assembly:105:40", "fridge:10:10", "hatch:55:10", "prep:50:30", "stove:150:100" };
+                Assert.That(delay.TotalTicks, Is.EqualTo(356));
+                var expected = new[] { "assembly:96:56", "fridge:10:10", "hatch:50:5", "prep:50:30", "stove:150:100" };
                 CollectionAssert.AreEquivalent(expected, report.StationUsage.Select(usage => usage.StationId + ":" + usage.ReservationTicks + ":" + usage.WorkTicks));
                 Assert.That(report.NetCashFlow, Is.EqualTo(-26));
                 Assert.That(report.ConsumedIngredientCost, Is.EqualTo(10));
@@ -54,13 +55,13 @@ namespace RHK.Tests.G2
                 SimulationFixture.Command(simulation, 3, ShiftCommandKind.Resume);
                 SimulationFixture.Finish(simulation);
                 var second = simulation.Report.OrderDelays.Single(delay => delay.OrderId == 2);
-                // Order2: station wait2..11 and36..101 =74; no Cold chef101..211=110.
-                // Transport15+60+25+45=145; operations10+70+30+10=120.
+                // Order2: station wait2..11 and36..101 =74; hot chef now handles Prep/Assembly.
+                // Transport15+20+25+45=105; work10+77+42+5=134; total313.
                 Assert.That(second.WaitingStationTicks, Is.EqualTo(74));
-                Assert.That(second.WaitingChefTicks, Is.EqualTo(110));
-                Assert.That(second.TransportTicks, Is.EqualTo(145));
-                Assert.That(second.WorkingTicks, Is.EqualTo(120));
-                Assert.That(second.TotalTicks, Is.EqualTo(449));
+                Assert.That(second.WaitingChefTicks, Is.Zero);
+                Assert.That(second.TransportTicks, Is.EqualTo(105));
+                Assert.That(second.WorkingTicks, Is.EqualTo(134));
+                Assert.That(second.TotalTicks, Is.EqualTo(313));
                 foreach (var order in simulation.Snapshot.Orders)
                     Assert.That(simulation.Report.OrderDelays.Single(delay => delay.OrderId == order.Id).TotalTicks,
                         Is.EqualTo(order.CompletedTick - order.ArrivalTick));
@@ -88,10 +89,10 @@ namespace RHK.Tests.G2
                 var report = disconnected.Report;
                 var second = report.OrderDelays.Single(delay => delay.OrderId == 2);
                 Assert.That(second.WaitingStationTicks, Is.EqualTo(74), "An unreachable free Prep cannot unblock the source component's occupied Prep.");
-                Assert.That(second.WaitingChefTicks, Is.EqualTo(110));
-                Assert.That(second.TransportTicks, Is.EqualTo(145));
-                Assert.That(second.WorkingTicks, Is.EqualTo(120));
-                Assert.That(second.TotalTicks, Is.EqualTo(449));
+                Assert.That(second.WaitingChefTicks, Is.Zero);
+                Assert.That(second.TransportTicks, Is.EqualTo(105));
+                Assert.That(second.WorkingTicks, Is.EqualTo(134));
+                Assert.That(second.TotalTicks, Is.EqualTo(313));
                 Assert.That(report.DeliveredElapsedTicks, Is.EqualTo(ordinary.Report.DeliveredElapsedTicks));
                 Assert.That(report.MovementPersonTicks, Is.EqualTo(ordinary.Report.MovementPersonTicks));
                 Assert.That(report.WorkingPersonTicks, Is.EqualTo(ordinary.Report.WorkingPersonTicks));

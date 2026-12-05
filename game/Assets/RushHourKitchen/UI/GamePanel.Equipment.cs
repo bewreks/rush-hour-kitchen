@@ -93,9 +93,9 @@ namespace RHK.UI
                 if(disposed||closed)return;var equipment=state.Equipment;if(equipment==null){Navigation.CloseTopWindow();return;}
                 cardBindings?.Dispose();cardBindings=new Bindings();grid.Clear();
                 demand.text=MenuDemandText(state);wallet.text="Деньги: "+state.Shift.Money;reserve.text="Минимум для запуска: "+equipment.MinimumReserve;
-                catalogTab.EnableInClassList("selected",!ownedTab);stockTab.EnableInClassList("selected",ownedTab);stockTab.text="Склад · "+equipment.Owned.Count;
-                int pages=ownedTab?Math.Max(1,(equipment.Owned.Count+3)/4):1;page=Mathf.Clamp(page,0,pages-1);pageLabel.text=(page+1)+" / "+pages;previous.SetEnabled(page>0);next.SetEnabled(page+1<pages);pager.style.display=pages>1?DisplayStyle.Flex:DisplayStyle.None;
-                message.text=state.Error??equipment.Message??(ownedTab?"Станции в кухне можно вернуть на склад.":"Сохраните деньги на обязательное оборудование и продукты.");
+                catalogTab.EnableInClassList("selected",!ownedTab);stockTab.EnableInClassList("selected",ownedTab);stockTab.text="Склад · "+equipment.Owned.Count(i=>!i.IsDeployed);
+                int pages=ownedTab?Math.Max(1,(equipment.Owned.Count(i=>!i.IsDeployed)+3)/4):1;page=Mathf.Clamp(page,0,pages-1);pageLabel.text=(page+1)+" / "+pages;previous.SetEnabled(page>0);next.SetEnabled(page+1<pages);pager.style.display=pages>1?DisplayStyle.Flex:DisplayStyle.None;
+                message.text=state.Error??equipment.Message??(ownedTab?"Здесь только свободные станции. Установленные можно вернуть на склад из кухни.":"Сохраните деньги на обязательное оборудование и продукты.");
                 VisualElement Item(string name,string title,StationKind kind,string description)
                 {
                     var card=new VisualElement{name=name};card.AddToClassList("equipment-card");grid.Add(card);var surface=new Controls.HtmlPaperSurface(card);cardBindings.Own(surface.Dispose);
@@ -111,7 +111,7 @@ namespace RHK.UI
                 }
                 else
                 {
-                    var items=equipment.Owned.OrderBy(i=>i.Kind).ThenBy(i=>i.Id,StringComparer.Ordinal).ToArray();
+                    var items=equipment.Owned.Where(i=>!i.IsDeployed).OrderBy(i=>i.Kind).ThenBy(i=>i.Id,StringComparer.Ordinal).ToArray();
                     if(items.Length==0)Text(grid,"Склад пуст. Купите оборудование на вкладке «Купить».","equipment-empty");
                     foreach(var item in items.Skip(page*4).Take(4))
                     {

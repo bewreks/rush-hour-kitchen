@@ -25,10 +25,15 @@ namespace RHK.Staff
     {
         public static int WorkTicks(int baseTicks, bool universal, bool upgraded)
         {
-            if (baseTicks <= 0) throw new ArgumentOutOfRangeException(nameof(baseTicks));
-            long numerator = checked((long)baseTicks * (universal ? 6 : 1) * (upgraded ? 4 : 1));
-            int denominator = (universal ? 5 : 1) * (upgraded ? 5 : 1);
-            return checked((int)((numerator + denominator - 1) / denominator));
+            return WorkTicks(baseTicks,universal?12:10,upgraded);
+        }
+        public static int WorkTicks(int baseTicks,int durationTenths,bool upgraded)
+        {
+            if(baseTicks<=0)throw new ArgumentOutOfRangeException(nameof(baseTicks));
+            if(durationTenths<=0)throw new ArgumentOutOfRangeException(nameof(durationTenths));
+            long numerator=checked((long)baseTicks*durationTenths*(upgraded?4:1));
+            int denominator=upgraded?50:10;
+            return checked((int)((numerator+denominator-1)/denominator));
         }
     }
 }

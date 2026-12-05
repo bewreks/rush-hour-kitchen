@@ -1,0 +1,143 @@
+{
+  "tests": {
+    "editmode.xml": {
+      "result": "Passed",
+      "total": "361",
+      "passed": "361",
+      "failed": "0",
+      "skipped": "0",
+      "start-time": "2026-12-05 06:25:08Z",
+      "end-time": "2026-12-05 06:25:43Z"
+    },
+    "playmode.xml": {
+      "result": "Passed",
+      "total": "116",
+      "passed": "116",
+      "failed": "0",
+      "skipped": "0",
+      "start-time": "2026-12-05 06:33:16Z",
+      "end-time": "2026-12-05 06:34:37Z"
+    },
+    "shared-controls.xml": {
+      "result": "Passed",
+      "total": "5",
+      "passed": "5",
+      "failed": "0",
+      "skipped": "0",
+      "start-time": "2026-12-05 06:35:04Z",
+      "end-time": "2026-12-05 06:35:06Z"
+    }
+  },
+  "nativeCaptures": [
+    {
+      "path": "1280x720-equipment-shop.png",
+      "sha256": "f6fa33bdec8f2d052cfb48982a1ad26cd36e4f7ed96baefde58fe6948b58a5f2"
+    },
+    {
+      "path": "1280x720-equipment-warehouse.png",
+      "sha256": "b1cd06da83bcb9bac218e910e4a3ed496b040f62f0e79bdb9f10eca018b331eb"
+    },
+    {
+      "path": "1280x720-kitchen-empty.png",
+      "sha256": "7d211e9354d49600adf498f0c6bae08230974b22fe64cf7690dfd5489f5cc865"
+    },
+    {
+      "path": "1280x720-layout.png",
+      "sha256": "46680137242a12357181160529d93c8429d95e2f1e86a3d90420abe67de0c1cd"
+    },
+    {
+      "path": "1280x720-results.png",
+      "sha256": "f3bdbeec62e18bbfe52a692f0de2bb2e50b950ae81dd7332eaf74555d7aeb082"
+    },
+    {
+      "path": "1280x720-settings.png",
+      "sha256": "8e36da23f8c5570fdae637ff28237980366a6671e14e41c5f77afa97a48434a6"
+    },
+    {
+      "path": "1280x720-shift.png",
+      "sha256": "082ea65009a53543030831c95d340ff8d9362bb099296abd8a9620ec74ca7a01"
+    },
+    {
+      "path": "1280x720-shopping.png",
+      "sha256": "86add2a673c2109fadeb56585390dc6f5b552332cd2d5151a7a9a7a5778d1b9e"
+    },
+    {
+      "path": "1280x720-upgrades.png",
+      "sha256": "d0481e5570938e9a8165e28c27e904f89aad214a3412312bf74229cccde64334"
+    },
+    {
+      "path": "1920x1080-equipment-shop.png",
+      "sha256": "d9b5dc096d433bea4d70aae50e091b010a481afa4766924295a1a9d976a8e8f7"
+    },
+    {
+      "path": "1920x1080-equipment-warehouse.png",
+      "sha256": "69d46145d44f888e5f5f3918c8fd88b580223149a04dbc1193eb2bb9e14c106c"
+    },
+    {
+      "path": "1920x1080-kitchen-empty.png",
+      "sha256": "ed0968c60ef1ce8056f1c1d7931d21b37fc9974bdb2339c966ae6f709092886c"
+    },
+    {
+      "path": "1920x1080-layout.png",
+      "sha256": "b2b56c64507e48e4aa069f50c003e62a2b07cb3329d8b89d5dfc6cbf2a72d326"
+    },
+    {
+      "path": "1920x1080-results.png",
+      "sha256": "c85ad19c34e025b45dfb38821a5d5f904b745a4b110c5887586a0d458635dbe6"
+    },
+    {
+      "path": "1920x1080-settings.png",
+      "sha256": "1f7a7e664f6b242f11d2e0ce1bee837264ef5dcb0d91b7dd478e42a8a4574c70"
+    },
+    {
+      "path": "1920x1080-shift.png",
+      "sha256": "088137a603706c6889f09d74a88b15bfae25bd239058d82270e9c1b26bea6e34"
+    },
+    {
+      "path": "1920x1080-shopping.png",
+      "sha256": "f9ee0143ad6aab82a7b488638ca6c441950378cf2849680032577420f627269f"
+    },
+    {
+      "path": "1920x1080-upgrades.png",
+      "sha256": "86f2b5684203e7d6c8b42c4a188ea5c4869bddd6c996f1869b0cc57945bc6bbd"
+    },
+    {
+      "path": "713x718-equipment-shop.png",
+      "sha256": "ef8a9233a997a79b9e341727ead1c471722f93215768696b789e4452a69eb808"
+    },
+    {
+      "path": "713x718-equipment-warehouse.png",
+      "sha256": "7c4443a883f269f908545bcaeec9a372a578bc99f25e17baf5ad5339c88724c7"
+    },
+    {
+      "path": "713x718-kitchen-empty.png",
+      "sha256": "644712f54f9ee464c4bb3e46d4cecaa074bda98071521be5ee8fa02a0472cbcd"
+    },
+    {
+      "path": "713x718-layout.png",
+      "sha256": "1feb6c862ddda291ee81725f744fcd50845e0fdceb439aa78a4482051411d8fb"
+    },
+    {
+      "path": "713x718-results.png",
+      "sha256": "86c142589970fb584f0d5a6111e4093b90fc45f57ec2498b2709b659a41e7fc2"
+    },
+    {
+      "path": "713x718-settings.png",
+      "sha256": "26fd2aef98a4dd9d39340e8278f994975ee828ef733b7d42ec89a1ffb3b80f87"
+    },
+    {
+      "path": "713x718-shift.png",
+      "sha256": "789261ffe9d9db92605ecd5c37ad81b2dbad6afd91386c07b8280cd1ad993bf4"
+    },
+    {
+      "path": "713x718-shopping.png",
+      "sha256": "16ee10c8b728b54322dd3d4df9d2ed6c449aa399bc6c81f5a1d473c5ba06da93"
+    },
+    {
+      "path": "713x718-upgrades.png",
+      "sha256": "e0da534e38c094e7d14dc25f7154f04beba383b538e48fb850469fc5e3215a15"
+    }
+  ],
+  "nativeIsControlledReadModel": true,
+  "latestFixtureNote": "Hot chef waits for a product instead of obsolete missing Prep skill; this is authored DTO state, not played simulation."
+}

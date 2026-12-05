@@ -34,7 +34,7 @@ namespace RHK.UI
         private readonly Dictionary<string,IntegerField> quantities=new Dictionary<string,IntegerField>();
         private VisualElement screen,content,worldArea,inspector,crewBar,actions,tagLayer,inputPanelRoot;
         private Label hud,feedback,stationInfo,serviceStatus;
-        private Controls.StationProgressLabel operationProgress;
+        private ProgressBar operationProgress;
         private Bindings bindings;
         private GameSnapshot current;
         private GamePage? renderedPage;
@@ -159,7 +159,7 @@ namespace RHK.UI
                 owned.Change(choice,(ChangeEvent<string> evt)=>{var stations=current.Shift.Stations.ToArray();int index=Array.FindIndex(stations,s=>StationDisplayName(current,s)==evt.newValue);if(index>=0)Send(new GameAction(GameActionKind.SelectStation,stations[index].Id));});
                 stationInfo=Text(inspector,"","card-detail");
                 AddButton(inspector,"rotate-station","Повернуть 90° · R",()=>Send(new GameAction(GameActionKind.RotateStation,value:1)));
-                if(state.Equipment!=null){AddButton(inspector,"equipment-open","Оборудование · склад",OpenEquipment);AddButton(inspector,"store-selected-equipment","На склад",StoreSelectedEquipment);}
+                if(state.Equipment!=null){AddButton(inspector,"equipment-open","Установить оборудование",OpenEquipment);AddButton(inspector,"store-selected-equipment","На склад",StoreSelectedEquipment);}
                 AddButton(inspector,"reset-layout","Сбросить план",()=>Send(new GameAction(GameActionKind.ResetLayout)));
                 Text(inspector,"Зелёный/красный — варианты опорной клетки. Контур — корпус. Синий квадрат и стрелка — подход; не занимать.","card-detail");
                 serviceStatus=Text(inspector,"","card-detail");
@@ -173,7 +173,7 @@ namespace RHK.UI
             else if(state.Page==GamePage.Service)
             {
                 var orderHeading=new VisualElement();orderHeading.AddToClassList("order-heading");inspector.Add(orderHeading);Text(orderHeading,"Заказы","card-title");var orderCount=Text(orderHeading,"","order-count");orderCount.name="order-count";var queue=new VisualElement {name="order-list"};inspector.Add(queue);
-                stationInfo=Text(inspector,"","card-detail");operationProgress=new Controls.StationProgressLabel();inspector.Add(operationProgress);
+                stationInfo=Text(inspector,"","card-detail");operationProgress=new ProgressBar{name="station-progress",title="",lowValue=0,highValue=100,pickingMode=PickingMode.Ignore};inspector.Add(operationProgress);
                 foreach(var id in state.DraftCrew){var button=AddButton(crewBar,"select-"+id,"",()=>Send(new GameAction(GameActionKind.SelectChef,id)));button.AddToClassList("crew-card");crewButtons.Add(id,button);}
                 foreach(var id in state.DraftMenu)AddButton(actions,"close-recipe-"+id,"",()=>Send(new GameAction(GameActionKind.SetRecipeClosed,id,flag:!current.Shift.ClosedRecipes.Contains(id))));
                 AddButton(actions,"pause-shift","Пауза · Пробел",()=>Send(new GameAction(GameActionKind.TogglePause)));
@@ -224,9 +224,9 @@ namespace RHK.UI
             {
                 RenderOrders(state);
                 foreach(var pair in crewButtons){var chef=state.Shift.Chefs.FirstOrDefault(c=>c.Id==pair.Key);var option=state.Crew.FirstOrDefault(c=>c.Id==pair.Key);pair.Value.text=(option?.Name??"Повар")+" · "+(chef?.TaskId>0?"Работает":IdleText(chef?.IdleReason??IdleReason.NoAcceptedOrder))+"\n"+option?.Skills;pair.Value.EnableInClassList("selected",state.SelectedChefId==pair.Key);}
-                foreach(var id in state.DraftMenu){var recipe=state.Recipes.FirstOrDefault(r=>r.Id==id);screen.Q<Button>("close-recipe-"+id).text=(recipe?.Name??id)+(state.Shift.ClosedRecipes.Contains(id)?" · закрыто":" · закрыть");}
+                foreach(var id in state.DraftMenu){var recipe=state.Recipes.FirstOrDefault(r=>r.Id==id);screen.Q<Button>("close-recipe-"+id).text=(recipe?.Name??id)+(state.Shift.ClosedRecipes.Contains(id)?"\nВ стоп-листе":"\nПринимаем заказы");}
                 screen.Q<Button>("pause-shift").text=state.Shift.PauseReasons==PauseReason.None?"Пауза · Пробел":"Продолжить · Пробел";
-                var selected=state.Shift.Stations.FirstOrDefault(s=>s.Id==state.SelectedStationId);if(selected!=null){var task=state.Shift.Tasks.FirstOrDefault(t=>t.StationId==selected.Id);stationInfo.text="<b>"+StationDisplayName(state,selected)+"</b>\n"+(task==null?"Свободна":task.Phase==TaskPhase.Working?"Работает "+(state.Crew.FirstOrDefault(c=>c.Id==task.ChefId)?.Name??"повар"):"Повар идёт к станции")+" · ждут этап: "+QueueFor(state,selected.Kind);operationProgress.value=task?.Phase==TaskPhase.Working?100f*(state.Shift.Tick-task.StartTick)/Math.Max(1,task.EndTick-task.StartTick):0;var icon=screen.Q<Image>("station-callout-icon");if(icon!=null)icon.sprite=artwork.GetSprite("icon."+(selected.Kind==StationKind.Fridge?"box":selected.Kind==StationKind.Prep?"knife":selected.Kind==StationKind.Stove?"pot":selected.Kind==StationKind.Assembly?"plate":"bell"));operationProgress.style.display=task!=null?DisplayStyle.Flex:DisplayStyle.None;}
+                var selected=state.Shift.Stations.FirstOrDefault(s=>s.Id==state.SelectedStationId);if(selected!=null){var task=state.Shift.Tasks.FirstOrDefault(t=>t.StationId==selected.Id);stationInfo.text="<b>"+StationDisplayName(state,selected)+"</b>\n"+(task==null?"Свободна":task.Phase==TaskPhase.Working?"Работает "+(state.Crew.FirstOrDefault(c=>c.Id==task.ChefId)?.Name??"повар"):"Повар идёт к станции")+" · ждут этап: "+QueueFor(state,selected.Kind);operationProgress.value=task?.Phase==TaskPhase.Working?100f*(state.Shift.Tick-task.StartTick)/Math.Max(1,task.EndTick-task.StartTick):0;var icon=screen.Q<Image>("station-callout-icon");if(icon!=null)icon.sprite=artwork.GetSprite("icon."+(selected.Kind==StationKind.Fridge?"box":selected.Kind==StationKind.Prep?"knife":selected.Kind==StationKind.Stove?"pot":selected.Kind==StationKind.Assembly?"plate":"bell"));operationProgress.style.display=task?.Phase==TaskPhase.Working?DisplayStyle.Flex:DisplayStyle.None;var callout=screen.Q("station-callout");if(callout!=null)callout.style.display=task?.Phase==TaskPhase.Working?DisplayStyle.Flex:DisplayStyle.None;}
             }
             if(state.Campaign!=null)RenderCampaign(state);UpdateReferencePresentation(state);UpdateFidelityPresentation(state);
         }

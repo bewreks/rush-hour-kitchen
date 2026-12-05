@@ -19,7 +19,7 @@ namespace RHK.Application.Contracts
         public int PickupTicks { get; }
         public int DeliveryTicks { get; }
         public int BufferPickupTicks => 0;
-        public SimulationRules(int closeTick=2400,int acceptUntilTick=2100,int patienceTicks=650,int pickupTicks=10,int deliveryTicks=10)
+        public SimulationRules(int closeTick=2400,int acceptUntilTick=2100,int patienceTicks=650,int pickupTicks=10,int deliveryTicks=5)
         {
             if(closeTick<=0||acceptUntilTick<0||acceptUntilTick>closeTick||patienceTicks<=0||pickupTicks<=0||deliveryTicks<=0)throw new ArgumentException("Invalid simulation rules.");
             CloseTick=closeTick;AcceptUntilTick=acceptUntilTick;PatienceTicks=patienceTicks;PickupTicks=pickupTicks;DeliveryTicks=deliveryTicks;

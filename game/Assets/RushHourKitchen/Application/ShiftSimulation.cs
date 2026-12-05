@@ -86,7 +86,7 @@ namespace RHK.Application
             foreach(var recipe in recipes.Values)
             {
                 foreach(var ingredient in recipe.Ingredients)if(!EconomyRules.Prices.ContainsKey(ingredient.IngredientId))throw new ArgumentException("Unknown ingredient.");
-                foreach(var step in recipe.Steps)checked { _=setup.Rules.CloseTick+OperationTiming.WorkTicks(step.BaseTicks,true,false); }
+                foreach(var step in recipe.Steps)checked { _=setup.Rules.CloseTick+OperationTiming.WorkTicks(step.BaseTicks,14,false); }
             }
             checked { _=setup.Rules.CloseTick+setup.Rules.PatienceTicks; _=setup.Rules.CloseTick+Math.Max(setup.Rules.PickupTicks,setup.Rules.DeliveryTicks); }
             if(setup.Demand.Any(d=>!recipes.ContainsKey(d.RecipeId)))throw new ArgumentException("Unknown demand recipe.");
@@ -94,7 +94,7 @@ namespace RHK.Application
             if(setup.Checkpoint.Stock.Any(i=>!layout.Zones.Any(z=>z.Id==i.ZoneId)||!EconomyRules.Prices.ContainsKey(i.IngredientId)))throw new ArgumentException("Invalid checkpoint stock.");
             wallet=new WalletLedger(Checkpoint.Money);stock=new StockLedger(Checkpoint.Stock);demand=setup.Demand;
         }
-        public ShiftSnapshot Snapshot=>new ShiftSnapshot(setup.AttemptId,setup.CatalogVersion+"/"+setup.Rules.Signature,Tick,Phase,clock.PauseReasons,wallet.Money,wallet.Revenue,wallet.PurchaseCost,wallet.FixedCosts,wallet.Fines,missed,
+        public ShiftSnapshot Snapshot=>new ShiftSnapshot(setup.AttemptId,setup.CatalogVersion+"/"+StaffRoster.BalanceVersion+"/"+setup.Rules.Signature,Tick,Phase,clock.PauseReasons,wallet.Money,wallet.Revenue,wallet.PurchaseCost,wallet.FixedCosts,wallet.Fines,missed,
             setup.IsExplicitDemand?setup.Demand.Count(d=>d.AtTick<setup.Rules.AcceptUntilTick):setup.GeneratedDemandCount,orders.PriorityOrderId,
             orders.All.Select(o=>new OrderSnapshot(o.Id,o.Recipe.Id,o.ZoneId,o.ArrivalTick,o.DeadlineTick,o.CompletedTick,o.Stage,o.Status,o.ServingTargetId)),
             orders.All.Select(o=>new ProductSnapshot(o.Id,o.ProductLocation,o.BufferStationId,o.CarrierChefId,o.OwnerTaskId)),
@@ -374,7 +374,7 @@ namespace RHK.Application
             if(task.Kind!=TaskKind.Pickup&&!task.Collected)Collect(task);
             if(!orders.BeginOperation(task.Order.Id,task.Id))return;
             int duration=task.Kind==TaskKind.Pickup?setup.Rules.PickupTicks:task.Kind==TaskKind.Serve?setup.Rules.DeliveryTicks:
-                OperationTiming.WorkTicks(task.Order.Recipe.Steps[task.Order.Stage].BaseTicks,task.Chef.Definition.IsUniversal,IsUpgraded(task.Station.Kind));
+                OperationTiming.WorkTicks(task.Order.Recipe.Steps[task.Order.Stage].BaseTicks,StaffRoster.OperationTenths(task.Chef.Definition,task.Order.Recipe.Steps[task.Order.Stage].RequiredSkill),IsUpgraded(task.Station.Kind));
             task.Phase=TaskPhase.Working;task.WorkStartTick=Tick;task.EndTick=checked(Tick+duration);Emit(SimulationEventKind.OperationStarted,task.Order.Id,task.Id,task.Station.Id,duration);
         }
         private bool IsUpgraded(StationKind kind)=>kind==StationKind.Prep?(Checkpoint.Upgrades&UpgradeFlags.SharpKnife)!=0:kind==StationKind.Stove?(Checkpoint.Upgrades&UpgradeFlags.PowerfulBurner)!=0:kind==StationKind.Assembly&&(Checkpoint.Upgrades&UpgradeFlags.Assembly)!=0;

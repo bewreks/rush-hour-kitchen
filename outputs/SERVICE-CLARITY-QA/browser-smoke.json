@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "origin": "http://127.0.0.1:8805/",
+  "viewportsObserved": [
+    [
+      1280,
+      720
+    ],
+    [
+      713,
+      718
+    ]
+  ],
+  "existingSaveRestored": true,
+  "money": 360,
+  "deployedPrepHiddenFromWarehouse": true,
+  "storedFridgeShown": true,
+  "afterFridgePlacementWarehouseCount": 0,
+  "afterFridgePlacementWarehouseEmpty": true,
+  "moneyAfterPlacement": 360,
+  "developmentWatermarkAbsent": true,
+  "publicUserSaveChanged": false,
+  "scope": "Home, Continue, Menu, Kitchen, shop/warehouse and placement; service/results controlled native and simulation tests separately"
+}

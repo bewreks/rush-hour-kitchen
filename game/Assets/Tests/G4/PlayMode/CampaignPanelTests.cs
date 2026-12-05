@@ -407,8 +407,8 @@ namespace RHK.Tests.G4
             source.Publish(Data(GamePage.Service,richFixture:true,activeCount:4));Create();yield return null;yield return null;yield return null;
             Assert.That(Root.Q("order-list").ClassListContains("dense-orders"),Is.True);
             Assert.That(Root.Q("station-callout"),Is.Not.Null);
-            var percent=Root.Q<Label>("station-progress");
-            Assert.That(percent.text,Is.EqualTo("50%"));Assert.That(Displayed(percent),Is.True,"The station percentage must remain visible after the source callout composition.");
+            var percent=Root.Q<ProgressBar>("station-progress");
+            Assert.That(percent.value,Is.EqualTo(50));Assert.That(percent.worldBound.width,Is.LessThanOrEqualTo(100));Assert.That(percent.worldBound.height,Is.LessThanOrEqualTo(14));Assert.That(Displayed(percent),Is.True,"The station percentage must remain visible after the source callout composition.");
             ValidateReferenceScreen(new Vector2Int(1280,720),1.05f,GamePage.Service);
         }
         [UnityTest] public IEnumerator G4_UI_012_AllCampaignScheduleBoundOrdersRemainVisibleAndTheLastPriorityButtonIsReachable()
@@ -580,16 +580,12 @@ namespace RHK.Tests.G4
             source.Publish(Data(GamePage.Kitchen,equipment:equipment));Create();yield return null;
             Submit(Root.Q<Button>("equipment-open"));yield return null;
             Submit(Root.Q<Button>("equipment-tab-owned"));yield return null;
-            AssertEquipmentWindow("equipment-deploy-equipment-1","equipment-store-equipment-2");
-            Assert.That(Root.Q("equipment-owned-equipment-1"),Is.Not.Null);Assert.That(Root.Q("equipment-owned-equipment-2"),Is.Not.Null);
+            AssertEquipmentWindow("equipment-deploy-equipment-1");
+            Assert.That(Root.Q("equipment-owned-equipment-1"),Is.Not.Null);Assert.That(Root.Q("equipment-owned-equipment-2"),Is.Null);Assert.That(Root.Q<Button>("equipment-tab-owned").text,Is.EqualTo("Склад · 1"));
             Submit(Root.Q<Button>("equipment-deploy-equipment-1"));for(int i=0;i<4;i++)yield return null;
             Assert.That(flow.Actions,Is.Empty,"Warehouse selection only starts a preview; it cannot deploy before a world click.");Assert.That(panel.EquipmentToPlaceId,Is.EqualTo("equipment-1"));Assert.That(panel.IsModalOpen,Is.False);panel.EndEquipmentPlacement();
-            // Re-open if a successful transaction intentionally closed its modal.
-            if(Root.Q("equipment-window")==null){Submit(Root.Q<Button>("equipment-open"));yield return null;Submit(Root.Q<Button>("equipment-tab-owned"));yield return null;}
-            AssertEquipmentWindow("equipment-store-equipment-2");
-            Submit(Root.Q<Button>("equipment-store-equipment-2"));for(int i=0;i<4;i++)yield return null;
-            Assert.That(flow.Actions.Count,Is.EqualTo(1));Assert.That(flow.Actions[0].Kind,Is.EqualTo(GameActionKind.StoreEquipment));Assert.That(flow.Actions[0].TargetId,Is.EqualTo("equipment-2"));
-            Assert.That(flow.Actions.Any(a=>a.Kind==GameActionKind.BuyEquipment),Is.False);
+            Assert.That(flow.Actions.Any(a=>a.Kind==GameActionKind.BuyEquipment||a.Kind==GameActionKind.StoreEquipment),Is.False);
+
         }
         [UnityTest] public IEnumerator V2_UI_003_WarehousePaginationKeepsAllOwnedItemsAvailableWithoutScrolling()
         {
@@ -806,6 +802,34 @@ namespace RHK.Tests.G4
             var wallet=Root.Q<Label>("hud");Assert.That(wallet.text,Is.EqualTo(money.ToString()),context);
             var coin=wallet.style.backgroundImage.value.sprite;Assert.That(coin,Is.Not.Null,context+" semantic currency artwork");
             Assert.That(coin.texture,Is.SameAs(Resources.Load<Texture2D>("UIReference/LineIcons/coin")),context+" source coin icon instead of a duplicate text glyph");
+        }
+
+        [UnityTest] public IEnumerator DeployedOnlyWarehouseIsEmptyAndCannotOfferAStoreAction()
+        {
+            EquipmentViewport();source.Publish(Data(GamePage.Kitchen,equipment:new EquipmentSnapshot(Array.Empty<EquipmentOffer>(),new[]{new EquipmentItem("installed",StationKind.Prep,"Разделка",true,false,true)},0,true)));Create();yield return null;
+            Assert.That(Root.Q<Button>("equipment-open").text,Is.EqualTo("Установить оборудование"));
+            Submit(Root.Q<Button>("equipment-open"));yield return null;Submit(Root.Q<Button>("equipment-tab-owned"));yield return null;
+            Assert.That(Root.Q<Button>("equipment-tab-owned").text,Is.EqualTo("Склад · 0"));Assert.That(Root.Query(className:"equipment-card").ToList(),Is.Empty);
+            Assert.That(Root.Q<Label>(className:"equipment-empty").text,Does.Contain("Склад пуст"));
+        }
+        [UnityTest] public IEnumerator ServiceExplainsObservationAndNewOrderStopListWithoutIdlePopup()
+        {
+            EquipmentViewport();source.Publish(Data(GamePage.Service,richFixture:true));Create();yield return null;yield return null;
+            Assert.That(Root.Q("stop-list"),Is.Not.Null);Assert.That(Root.Q<Label>(className:"stop-list-hint").text,Does.Contain("Принятые"));
+            var close=Root.Q<Button>("close-recipe-salad");Assert.That(close.text,Is.EqualTo("Салат\nПринимаем заказы"));
+            Submit(close);Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.SetRecipeClosed));Assert.That(source.Actions.Last().Flag,Is.True);
+            var chef=Root.Q<Button>("select-timur");Assert.That(chef.tooltip,Does.Contain("автоматически"));Assert.That(chef.Q<Label>("chef-activity-timur").text,Is.Not.Empty);
+            Submit(chef);Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.SelectChef));Assert.That(source.Actions.Last().TargetId,Is.EqualTo("timur"));
+            source.Publish(Data(GamePage.Service,richFixture:false));yield return null;Assert.That(Displayed(Root.Q("station-callout")),Is.False,"Idle stations must not obscure the kitchen.");
+        }
+        [UnityTest] public IEnumerator NarrowActionIconsReserveSpaceForText()
+        {
+            headerTarget=new RenderTexture(713,718,24);headerTarget.Create();settings.targetTexture=headerTarget;var fit=new ViewportUiScale(settings);fit.Refresh();
+            foreach(var page in new[]{GamePage.Shopping,GamePage.Kitchen})
+            {
+                panel?.Dispose();panel=null;source.Publish(Data(page,richFixture:true));Create();yield return null;yield return null;
+                var button=Root.Q<Button>(page==GamePage.Shopping?"buy-cart":"start-shift");Assert.That(button,Is.Not.Null,page.ToString());Assert.That(button.resolvedStyle.paddingLeft,Is.GreaterThanOrEqualTo(40));
+            }
         }
 
         private string Text()=>string.Join("\n",Root.Query<Label>().ToList().Select(label=>label.text));

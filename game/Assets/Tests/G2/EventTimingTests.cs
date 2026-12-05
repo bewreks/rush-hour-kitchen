@@ -12,7 +12,7 @@ namespace RHK.Tests.G2
         {
             // Fixture: pickup 10, fridge→prep 4 cells/20 ticks, prep 70,
             // prep→assembly 5 cells/25 ticks, assembly 30, assembly→hatch
-            // 9 cells/45 ticks, serving 10: 210 ticks after arrival at tick 1.
+            // 9 cells/45 ticks, serving 5: 205 ticks after arrival at tick 1.
             using (var simulation = SimulationFixture.Create(new[] { new DemandRequest(1, 1, "salad") }))
             {
                 SimulationFixture.Start(simulation);
@@ -31,9 +31,9 @@ namespace RHK.Tests.G2
                 Assert.That(simulation.Snapshot.Tasks.Single().EndTick, Is.EqualTo(156));
                 SimulationFixture.ToTick(simulation, 201);
                 Assert.That(simulation.Snapshot.Tasks.Single().Kind, Is.EqualTo(TaskKind.Serve));
-                Assert.That(simulation.Snapshot.Tasks.Single().EndTick, Is.EqualTo(211));
-                SimulationFixture.ToTick(simulation, 211);
-                Assert.That(simulation.Snapshot.Orders.Single().CompletedTick, Is.EqualTo(211));
+                Assert.That(simulation.Snapshot.Tasks.Single().EndTick, Is.EqualTo(206));
+                SimulationFixture.ToTick(simulation, 206);
+                Assert.That(simulation.Snapshot.Orders.Single().CompletedTick, Is.EqualTo(206));
                 Assert.That(simulation.Snapshot.Delivered, Is.EqualTo(1));
                 Assert.That(simulation.Snapshot.Revenue, Is.EqualTo(14));
                 Assert.That(SimulationFixture.Consumed(simulation, "vegetables"), Is.EqualTo(1));
@@ -69,9 +69,9 @@ namespace RHK.Tests.G2
             }
         }
 
-        [TestCase(209, OrderStatus.Lost)]
-        [TestCase(210, OrderStatus.Delivered)]
-        [TestCase(211, OrderStatus.Delivered)]
+        [TestCase(204, OrderStatus.Lost)]
+        [TestCase(205, OrderStatus.Delivered)]
+        [TestCase(206, OrderStatus.Delivered)]
         public void G2_EVENT_003_DeliveryAfterOnOrBeforeTheDeadlineHasOneTerminalOutcome(int patience, OrderStatus expected)
         {
             using (var simulation = SimulationFixture.Create(new[] { new DemandRequest(1, 1, "salad") },
@@ -86,9 +86,9 @@ namespace RHK.Tests.G2
             }
         }
 
-        [TestCase(210, OrderStatus.Lost)]
-        [TestCase(211, OrderStatus.Delivered)]
-        [TestCase(212, OrderStatus.Delivered)]
+        [TestCase(205, OrderStatus.Lost)]
+        [TestCase(206, OrderStatus.Delivered)]
+        [TestCase(207, OrderStatus.Delivered)]
         public void G2_EVENT_004_DeliveryHasTheSameInclusiveBoundaryAtShiftClosure(int close, OrderStatus expected)
         {
             using (var simulation = SimulationFixture.Create(new[] { new DemandRequest(1, 1, "salad") },

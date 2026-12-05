@@ -13,16 +13,17 @@ namespace RHK.UI.Controls
         private readonly bool primary;
         private readonly Sprite icon;
         private readonly StyleBackground originalImage;
+        private readonly StyleLength originalPaddingLeft;
         private readonly float iconSize, iconLeft;
         private float brightness = 1, pressed;
         private bool disposed;
         private bool pointerFocus, showFocus;
 
-        public HtmlButtonSurface(Button button, bool primary, Sprite icon = null, float iconSize = 20, float iconLeft = 9)
+        public HtmlButtonSurface(Button button, bool primary, Sprite icon = null, float iconSize = 20, float iconLeft = 9, float iconGap = 15)
         {
             this.button = button ?? throw new ArgumentNullException(nameof(button));
             this.primary = primary; this.icon = icon;this.iconSize=iconSize;this.iconLeft=iconLeft;
-            originalImage=button.style.backgroundImage;
+            originalImage=button.style.backgroundImage;originalPaddingLeft=button.style.paddingLeft;
             // TextElement registers its text painter in the constructor. Paint before it,
             // without adding children that would change intrinsic text measurement.
             var textPaint = button.generateVisualContent;
@@ -35,7 +36,7 @@ namespace RHK.UI.Controls
             button.RegisterCallback<NavigationSubmitEvent>(KeyboardFocus,TrickleDown.TrickleDown);
             button.RegisterCallback<NavigationMoveEvent>(KeyboardFocus,TrickleDown.TrickleDown);
             button.AddToClassList("html-button-surface");
-            if (icon != null) button.style.backgroundImage = StyleKeyword.None;
+            if (icon != null){button.style.backgroundImage = StyleKeyword.None;button.style.paddingLeft=iconLeft+iconSize+iconGap;}
         }
 
         private void StyleChanged(CustomStyleResolvedEvent evt)
@@ -130,7 +131,7 @@ namespace RHK.UI.Controls
             button.UnregisterCallback<NavigationSubmitEvent>(KeyboardFocus,TrickleDown.TrickleDown);
             button.UnregisterCallback<NavigationMoveEvent>(KeyboardFocus,TrickleDown.TrickleDown);
             button.RemoveFromClassList("html-button-surface");
-            if(icon!=null)button.style.backgroundImage=originalImage;
+            if(icon!=null){button.style.backgroundImage=originalImage;button.style.paddingLeft=originalPaddingLeft;}
         }
     }
 }

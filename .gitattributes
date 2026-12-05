@@ -47,3 +47,8 @@ outputs/NARROW-VIEWPORT-QA/*.json -text whitespace=blank-at-eol,blank-at-eof,spa
 outputs/PLACEMENT-UX-QA/*.xml -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 outputs/PLACEMENT-UX-QA/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 outputs/PLACEMENT-UX-QA/**/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Preserve service UI and specialization release evidence.
+outputs/SERVICE-CLARITY-QA/*.xml -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+outputs/SERVICE-CLARITY-QA/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+outputs/SERVICE-CLARITY-QA/**/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

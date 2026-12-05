@@ -14,7 +14,7 @@ namespace RHK.G4.Editor
             public long bytes;
             public double seconds;
             public int errors, warnings;
-            public bool isolatedStorageFailureHarness;
+            public bool isolatedStorageFailureHarness, developmentBuild;
         }
         public static void Build()
             =>BuildTo("../work/g4-web","../outputs/G4-QA/web-build-report.json",false);
@@ -37,14 +37,14 @@ namespace RHK.G4.Editor
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
                 scenes = new[] { scene }, locationPathName = destination,
-                target = BuildTarget.WebGL, options = BuildOptions.Development,
+                target = BuildTarget.WebGL, options = storageFaultHarness ? BuildOptions.Development : BuildOptions.None,
                 extraScriptingDefines = storageFaultHarness ? new[] {"RHK_QA_STORAGE_FAILURE"} : Array.Empty<string>()
             });
             var summary = report.summary;
             var result = new Result { editor = UnityEngine.Application.unityVersion, result = summary.result.ToString(), path = destination,
                 scene = scene, bytes = (long)summary.totalSize, seconds = summary.totalTime.TotalSeconds,
                 errors = (int)summary.totalErrors, warnings = (int)summary.totalWarnings,
-                isolatedStorageFailureHarness = storageFaultHarness };
+                isolatedStorageFailureHarness = storageFaultHarness, developmentBuild = storageFaultHarness };
             string output = Path.GetFullPath(reportPath);
             Directory.CreateDirectory(Path.GetDirectoryName(output));
             File.WriteAllText(output, JsonUtility.ToJson(result, true));

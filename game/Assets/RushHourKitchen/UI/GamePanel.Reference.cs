@@ -21,6 +21,7 @@ namespace RHK.UI
         {
             if(button==null||button.ClassListContains("illustrated-button"))return;
             IconBackground(button,"icon."+icon,20,9);button.AddToClassList("illustrated-button");
+            if(button.name=="settings")button.style.backgroundPositionX=new BackgroundPosition(BackgroundPositionKeyword.Center);
         }
         private void IconBackground(VisualElement element,string key,float size,float left)
         {
@@ -61,7 +62,7 @@ namespace RHK.UI
                 {
                     var sprite=button.style.backgroundImage.value.sprite;
                     bool homeAction=button.parent?.ClassListContains("home-actions")==true;
-                    var paint=new Controls.HtmlButtonSurface(button,button.ClassListContains("primary"),sprite,homeAction?23:20,homeAction?20:9);
+                    var paint=new Controls.HtmlButtonSurface(button,button.ClassListContains("primary"),sprite,homeAction?23:20,homeAction?20:9,homeAction?10:15);
                     owner.Own(paint.Dispose);
                 }
             }
@@ -254,13 +255,13 @@ namespace RHK.UI
             int delivered=result?.Delivered??state.Shift.Delivered,lost=result?.Lost??state.Shift.Lost,missed=result?.Missed??state.Shift.Missed;
             void MoneyRow(string id,string key,string title,string value,bool total=false)
             {var line=new VisualElement {name="result-"+id};line.AddToClassList("finance-row");if(total)line.AddToClassList("finance-total");finance.Add(line);line.Add(Art("icon."+key,"finance-icon-"+id,21,21));var nameLabel=Text(line,title,"finance-name");nameLabel.name="finance-name";var valueLabel=Text(line,value,"finance-value");valueLabel.name="finance-value";}
-            MoneyRow("delivered","bell","Выдано заказов",delivered+" / "+(state.Campaign?.Goal??state.Shift.Goal));MoneyRow("lost","close","Потеряно",lost.ToString());MoneyRow("missed","warning","Упущенный спрос",missed.ToString());
-            MoneyRow("revenue","coin","Выручка","+"+(result?.Revenue??state.Shift.Revenue));MoneyRow("purchase","plate","Закупка","−"+(result?.PurchaseCost??state.Shift.PurchaseCost));MoneyRow("fixed","gear","Зарплата и расходы","−"+(result?.FixedCosts??state.Shift.FixedCosts));MoneyRow("fines","warning","Штрафы","−"+(result?.Fines??state.Shift.Fines));MoneyRow("money","coin","Остаток",(result?.Money??state.Shift.Money)+" ◉",true);
-            Text(finance,"Расход сырья: "+(result?.ConsumedIngredientCost??state.Report?.ConsumedIngredientCost??0)+". Его стоимость уже учтена в закупке.","card-detail");
+            MoneyRow("delivered","bell","Выдано заказов",delivered+" / "+(state.Campaign?.Goal??state.Shift.Goal));MoneyRow("lost","close","Не выдано в срок",lost.ToString());MoneyRow("missed","warning","Не принято заявок",missed.ToString());
+            MoneyRow("revenue","coin","Выручка за блюда","+"+(result?.Revenue??state.Shift.Revenue));MoneyRow("purchase","plate","Закупка продуктов","−"+(result?.PurchaseCost??state.Shift.PurchaseCost));MoneyRow("fixed","gear","Зарплата и расходы","−"+(result?.FixedCosts??state.Shift.FixedCosts));MoneyRow("fines","warning","Штрафы за потери","−"+(result?.Fines??state.Shift.Fines));MoneyRow("money","coin","Деньги после смены",(result?.Money??state.Shift.Money)+" ◉",true);
+            Text(finance,"Потери — принятые заказы без выдачи. Не принято — отказ в новой заявке.\nРасход сырья: "+(result?.ConsumedIngredientCost??state.Report?.ConsumedIngredientCost??0)+" — уже входит в закупку.","card-detail");
             Text(analysis,"Где терялось время","card-title");long station=result?.WaitingStationTicks??state.Report?.OrderDelays.Sum(x=>x.WaitingStationTicks)??0,chef=result?.WaitingChefTicks??state.Report?.OrderDelays.Sum(x=>x.WaitingChefTicks)??0,transport=result?.TransportTicks??state.Report?.OrderDelays.Sum(x=>x.TransportTicks)??0,work=result?.WorkingTicks??state.Report?.OrderDelays.Sum(x=>x.WorkingTicks)??0;long sum=station+chef+transport+work;
-            foreach(var metric in new[]{("Ожидание станций",station),("Ожидание поваров",chef),("Переходы с продуктом",transport),("Работа над блюдами",work)})
+            foreach(var metric in new[]{("Ждали занятую станцию",station),("Ждали свободного повара",chef),("Ходьба и перенос продуктов",transport),("Операции у станций",work)})
             {Text(analysis,metric.Item1+" · "+metric.Item2/10f+" с","card-detail");var bar=new ProgressBar {lowValue=0,highValue=100,value=sum>0?100f*metric.Item2/sum:0};bar.AddToClassList("forecast-bar");analysis.Add(bar);}
-            Text(analysis,"Суммарное время по заказам: один интервал учитывается только в одной причине. Упущенный спрос показан отдельно.","card-detail");
+            Text(analysis,"Сумма по принятым заказам может быть больше длительности смены. Внутри заказа двойного учёта нет.","card-detail");
             var previous=state.Campaign?.PreviousAttempt;if(previous!=null)Text(analysis,$"Прошлая попытка: {previous.Delivered} выдано, остаток {previous.Money} ◉.","notice");else if(state.PreviousAttempt!=null)Text(analysis,$"Прошлая попытка: {state.PreviousAttempt.Delivered} выдано, остаток {state.PreviousAttempt.Money} ◉.","notice");
             Text(analysis,"Сравните очереди и переходы. Измените меню, команду или путь к рабочим станциям перед повтором.","notice");LocalFooter(layout);var retry=actions.Q<Button>("retry-shift");if(retry!=null)retry.AddToClassList("footer-back");
         }

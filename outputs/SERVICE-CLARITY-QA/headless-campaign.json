@@ -1,0 +1,1398 @@
+{
+    "kind": "Actual CampaignController + FileCampaignTextStorage + JsonCampaignSaveCodec; no grants, no rendered/browser claim",
+    "scenario": "campaign-planning-v2",
+    "initialMoney": 500,
+    "initiallyEmpty": true,
+    "complete": true,
+    "reloadMatches": true,
+    "shifts": [
+        {
+            "shift": 1,
+            "startMoney": 220,
+            "foodCost": 67,
+            "equipmentCost": 280,
+            "money": 279,
+            "delivered": 10,
+            "goal": 6,
+            "lost": 0,
+            "missed": 0,
+            "revenue": 176,
+            "fixedCosts": 50,
+            "fines": 0,
+            "upgrades": 0,
+            "stockBefore": [
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "broth",
+                    "Quantity": 1
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "bun",
+                    "Quantity": 3
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "cheese",
+                    "Quantity": 0
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "greens",
+                    "Quantity": 6
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "meat",
+                    "Quantity": 3
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "vegetables",
+                    "Quantity": 10
+                }
+            ],
+            "stationWait": 46,
+            "chefWait": 0,
+            "transport": 955,
+            "working": 1553,
+            "seed": 1,
+            "room": "A",
+            "menu": [
+                "salad",
+                "burger",
+                "soup"
+            ],
+            "crew": [
+                "anya",
+                "timur"
+            ],
+            "owned": [
+                {
+                    "Id": "equipment-1",
+                    "Kind": 0
+                },
+                {
+                    "Id": "equipment-2",
+                    "Kind": 1
+                },
+                {
+                    "Id": "equipment-3",
+                    "Kind": 2
+                },
+                {
+                    "Id": "equipment-4",
+                    "Kind": 3
+                }
+            ],
+            "layout": [
+                {
+                    "Id": "equipment-1",
+                    "ZoneId": "kitchen",
+                    "Kind": 0,
+                    "X": 0,
+                    "Y": 5,
+                    "Rotation": 1,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "equipment-2",
+                    "ZoneId": "kitchen",
+                    "Kind": 1,
+                    "X": 2,
+                    "Y": 5,
+                    "Rotation": 1,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "equipment-3",
+                    "ZoneId": "kitchen",
+                    "Kind": 2,
+                    "X": 4,
+                    "Y": 5,
+                    "Rotation": 2,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "equipment-4",
+                    "ZoneId": "kitchen",
+                    "Kind": 3,
+                    "X": 6,
+                    "Y": 4,
+                    "Rotation": 2,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "serving-hatch",
+                    "ZoneId": "kitchen",
+                    "Kind": 4,
+                    "X": 6,
+                    "Y": 8,
+                    "Rotation": 0,
+                    "IsFixed": true
+                }
+            ],
+            "passed": true,
+            "reloadMatches": true
+        },
+        {
+            "shift": 2,
+            "startMoney": 279,
+            "foodCost": 113,
+            "equipmentCost": 0,
+            "money": 302,
+            "delivered": 10,
+            "goal": 9,
+            "lost": 4,
+            "missed": 0,
+            "revenue": 194,
+            "fixedCosts": 50,
+            "fines": 8,
+            "upgrades": 0,
+            "stockBefore": [
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "broth",
+                    "Quantity": 4
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "bun",
+                    "Quantity": 7
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "cheese",
+                    "Quantity": 0
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "greens",
+                    "Quantity": 3
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "meat",
+                    "Quantity": 7
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "vegetables",
+                    "Quantity": 14
+                }
+            ],
+            "stationWait": 1411,
+            "chefWait": 1910,
+            "transport": 1160,
+            "working": 2150,
+            "seed": 2,
+            "room": "A",
+            "menu": [
+                "salad",
+                "burger",
+                "soup"
+            ],
+            "crew": [
+                "anya",
+                "timur"
+            ],
+            "owned": [
+                {
+                    "Id": "equipment-1",
+                    "Kind": 0
+                },
+                {
+                    "Id": "equipment-2",
+                    "Kind": 1
+                },
+                {
+                    "Id": "equipment-3",
+                    "Kind": 2
+                },
+                {
+                    "Id": "equipment-4",
+                    "Kind": 3
+                }
+            ],
+            "layout": [
+                {
+                    "Id": "equipment-1",
+                    "ZoneId": "kitchen",
+                    "Kind": 0,
+                    "X": 0,
+                    "Y": 5,
+                    "Rotation": 1,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "equipment-2",
+                    "ZoneId": "kitchen",
+                    "Kind": 1,
+                    "X": 2,
+                    "Y": 5,
+                    "Rotation": 1,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "equipment-3",
+                    "ZoneId": "kitchen",
+                    "Kind": 2,
+                    "X": 4,
+                    "Y": 5,
+                    "Rotation": 2,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "equipment-4",
+                    "ZoneId": "kitchen",
+                    "Kind": 3,
+                    "X": 6,
+                    "Y": 4,
+                    "Rotation": 2,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "serving-hatch",
+                    "ZoneId": "kitchen",
+                    "Kind": 4,
+                    "X": 6,
+                    "Y": 8,
+                    "Rotation": 0,
+                    "IsFixed": true
+                }
+            ],
+            "passed": true,
+            "reloadMatches": true
+        },
+        {
+            "shift": 3,
+            "startMoney": 302,
+            "foodCost": 115,
+            "equipmentCost": 0,
+            "money": 393,
+            "delivered": 14,
+            "goal": 10,
+            "lost": 2,
+            "missed": 0,
+            "revenue": 260,
+            "fixedCosts": 50,
+            "fines": 4,
+            "upgrades": 0,
+            "stockBefore": [
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "broth",
+                    "Quantity": 5
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "bun",
+                    "Quantity": 5
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "cheese",
+                    "Quantity": 0
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "greens",
+                    "Quantity": 6
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "meat",
+                    "Quantity": 5
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "vegetables",
+                    "Quantity": 16
+                }
+            ],
+            "stationWait": 1116,
+            "chefWait": 768,
+            "transport": 1405,
+            "working": 2892,
+            "seed": 3,
+            "room": "B",
+            "menu": [
+                "salad",
+                "burger",
+                "soup"
+            ],
+            "crew": [
+                "sonya",
+                "lev"
+            ],
+            "owned": [
+                {
+                    "Id": "equipment-1",
+                    "Kind": 0
+                },
+                {
+                    "Id": "equipment-2",
+                    "Kind": 1
+                },
+                {
+                    "Id": "equipment-3",
+                    "Kind": 2
+                },
+                {
+                    "Id": "equipment-4",
+                    "Kind": 3
+                }
+            ],
+            "layout": [
+                {
+                    "Id": "equipment-1",
+                    "ZoneId": "kitchen",
+                    "Kind": 0,
+                    "X": 6,
+                    "Y": 6,
+                    "Rotation": 2,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "equipment-2",
+                    "ZoneId": "kitchen",
+                    "Kind": 1,
+                    "X": 3,
+                    "Y": 6,
+                    "Rotation": 3,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "equipment-3",
+                    "ZoneId": "kitchen",
+                    "Kind": 2,
+                    "X": 3,
+                    "Y": 1,
+                    "Rotation": 2,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "equipment-4",
+                    "ZoneId": "kitchen",
+                    "Kind": 3,
+                    "X": 0,
+                    "Y": 1,
+                    "Rotation": 2,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "serving-hatch",
+                    "ZoneId": "kitchen",
+                    "Kind": 4,
+                    "X": 0,
+                    "Y": 8,
+                    "Rotation": 0,
+                    "IsFixed": true
+                }
+            ],
+            "passed": true,
+            "reloadMatches": true
+        },
+        {
+            "shift": 4,
+            "startMoney": 393,
+            "foodCost": 112,
+            "equipmentCost": 0,
+            "money": 471,
+            "delivered": 14,
+            "goal": 11,
+            "lost": 3,
+            "missed": 0,
+            "revenue": 246,
+            "fixedCosts": 50,
+            "fines": 6,
+            "upgrades": 0,
+            "stockBefore": [
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "broth",
+                    "Quantity": 6
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "bun",
+                    "Quantity": 3
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "cheese",
+                    "Quantity": 0
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "greens",
+                    "Quantity": 8
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "meat",
+                    "Quantity": 3
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "vegetables",
+                    "Quantity": 17
+                }
+            ],
+            "stationWait": 692,
+            "chefWait": 2492,
+            "transport": 1604,
+            "working": 2940,
+            "seed": 4,
+            "room": "B",
+            "menu": [
+                "salad",
+                "burger",
+                "soup"
+            ],
+            "crew": [
+                "sonya",
+                "lev"
+            ],
+            "owned": [
+                {
+                    "Id": "equipment-1",
+                    "Kind": 0
+                },
+                {
+                    "Id": "equipment-2",
+                    "Kind": 1
+                },
+                {
+                    "Id": "equipment-3",
+                    "Kind": 2
+                },
+                {
+                    "Id": "equipment-4",
+                    "Kind": 3
+                }
+            ],
+            "layout": [
+                {
+                    "Id": "equipment-1",
+                    "ZoneId": "kitchen",
+                    "Kind": 0,
+                    "X": 6,
+                    "Y": 6,
+                    "Rotation": 2,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "equipment-2",
+                    "ZoneId": "kitchen",
+                    "Kind": 1,
+                    "X": 3,
+                    "Y": 6,
+                    "Rotation": 3,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "equipment-3",
+                    "ZoneId": "kitchen",
+                    "Kind": 2,
+                    "X": 3,
+                    "Y": 1,
+                    "Rotation": 2,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "equipment-4",
+                    "ZoneId": "kitchen",
+                    "Kind": 3,
+                    "X": 0,
+                    "Y": 1,
+                    "Rotation": 2,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "serving-hatch",
+                    "ZoneId": "kitchen",
+                    "Kind": 4,
+                    "X": 0,
+                    "Y": 8,
+                    "Rotation": 0,
+                    "IsFixed": true
+                }
+            ],
+            "passed": true,
+            "reloadMatches": true
+        },
+        {
+            "shift": 5,
+            "startMoney": 351,
+            "foodCost": 132,
+            "equipmentCost": 60,
+            "money": 475,
+            "delivered": 18,
+            "goal": 12,
+            "lost": 0,
+            "missed": 0,
+            "revenue": 306,
+            "fixedCosts": 50,
+            "fines": 0,
+            "upgrades": 1,
+            "stockBefore": [
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "broth",
+                    "Quantity": 0
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "bun",
+                    "Quantity": 2
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "cheese",
+                    "Quantity": 12
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "greens",
+                    "Quantity": 16
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "meat",
+                    "Quantity": 0
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "vegetables",
+                    "Quantity": 16
+                }
+            ],
+            "stationWait": 3,
+            "chefWait": 54,
+            "transport": 1645,
+            "working": 1858,
+            "seed": 5,
+            "room": "C",
+            "menu": [
+                "salad",
+                "sandwich",
+                "cheese-salad"
+            ],
+            "crew": [
+                "anya",
+                "misha"
+            ],
+            "owned": [
+                {
+                    "Id": "equipment-1",
+                    "Kind": 0
+                },
+                {
+                    "Id": "equipment-2",
+                    "Kind": 1
+                },
+                {
+                    "Id": "equipment-3",
+                    "Kind": 2
+                },
+                {
+                    "Id": "equipment-4",
+                    "Kind": 3
+                },
+                {
+                    "Id": "equipment-5",
+                    "Kind": 1
+                }
+            ],
+            "layout": [
+                {
+                    "Id": "equipment-1",
+                    "ZoneId": "kitchen",
+                    "Kind": 0,
+                    "X": 3,
+                    "Y": 2,
+                    "Rotation": 1,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "equipment-2",
+                    "ZoneId": "kitchen",
+                    "Kind": 1,
+                    "X": 8,
+                    "Y": 2,
+                    "Rotation": 3,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "equipment-3",
+                    "ZoneId": "kitchen",
+                    "Kind": 2,
+                    "X": 5,
+                    "Y": 2,
+                    "Rotation": 2,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "equipment-4",
+                    "ZoneId": "kitchen",
+                    "Kind": 3,
+                    "X": 0,
+                    "Y": 1,
+                    "Rotation": 1,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "equipment-5",
+                    "ZoneId": "kitchen",
+                    "Kind": 1,
+                    "X": 0,
+                    "Y": 4,
+                    "Rotation": 0,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "serving-hatch-east",
+                    "ZoneId": "kitchen",
+                    "Kind": 4,
+                    "X": 6,
+                    "Y": 8,
+                    "Rotation": 0,
+                    "IsFixed": true
+                },
+                {
+                    "Id": "serving-hatch-west",
+                    "ZoneId": "kitchen",
+                    "Kind": 4,
+                    "X": 0,
+                    "Y": 8,
+                    "Rotation": 0,
+                    "IsFixed": true
+                }
+            ],
+            "passed": true,
+            "reloadMatches": true
+        },
+        {
+            "shift": 6,
+            "startMoney": 400,
+            "foodCost": 127,
+            "equipmentCost": 0,
+            "money": 489,
+            "delivered": 17,
+            "goal": 14,
+            "lost": 3,
+            "missed": 0,
+            "revenue": 272,
+            "fixedCosts": 50,
+            "fines": 6,
+            "upgrades": 9,
+            "stockBefore": [
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "broth",
+                    "Quantity": 0
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "bun",
+                    "Quantity": 11
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "cheese",
+                    "Quantity": 7
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "greens",
+                    "Quantity": 9
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "meat",
+                    "Quantity": 4
+                },
+                {
+                    "ZoneId": "kitchen",
+                    "IngredientId": "vegetables",
+                    "Quantity": 13
+                }
+            ],
+            "stationWait": 1231,
+            "chefWait": 3368,
+            "transport": 1684,
+            "working": 2279,
+            "seed": 6,
+            "room": "C",
+            "menu": [
+                "salad",
+                "sandwich",
+                "burger"
+            ],
+            "crew": [
+                "anya",
+                "sonya"
+            ],
+            "owned": [
+                {
+                    "Id": "equipment-1",
+                    "Kind": 0
+                },
+                {
+                    "Id": "equipment-2",
+                    "Kind": 1
+                },
+                {
+                    "Id": "equipment-3",
+                    "Kind": 2
+                },
+                {
+                    "Id": "equipment-4",
+                    "Kind": 3
+                },
+                {
+                    "Id": "equipment-5",
+                    "Kind": 1
+                }
+            ],
+            "layout": [
+                {
+                    "Id": "equipment-1",
+                    "ZoneId": "kitchen",
+                    "Kind": 0,
+                    "X": 2,
+                    "Y": 5,
+                    "Rotation": 3,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "equipment-2",
+                    "ZoneId": "kitchen",
+                    "Kind": 1,
+                    "X": 5,
+                    "Y": 2,
+                    "Rotation": 1,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "equipment-3",
+                    "ZoneId": "kitchen",
+                    "Kind": 2,
+                    "X": 3,
+                    "Y": 2,
+                    "Rotation": 2,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "equipment-4",
+                    "ZoneId": "kitchen",
+                    "Kind": 3,
+                    "X": 8,
+                    "Y": 3,
+                    "Rotation": 3,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "equipment-5",
+                    "ZoneId": "kitchen",
+                    "Kind": 1,
+                    "X": 1,
+                    "Y": 2,
+                    "Rotation": 3,
+                    "IsFixed": false
+                },
+                {
+                    "Id": "serving-hatch-east",
+                    "ZoneId": "kitchen",
+                    "Kind": 4,
+                    "X": 6,
+                    "Y": 8,
+                    "Rotation": 0,
+                    "IsFixed": true
+                },
+                {
+                    "Id": "serving-hatch-west",
+                    "ZoneId": "kitchen",
+                    "Kind": 4,
+                    "X": 0,
+                    "Y": 8,
+                    "Rotation": 0,
+                    "IsFixed": true
+                }
+            ],
+            "passed": true,
+            "reloadMatches": true
+        }
+    ],
+    "comparisons": [
+        {
+            "name": "A: two valid arrangements; identical flow, crew, stock, ownership and budget",
+            "first": {
+                "shift": 1,
+                "startMoney": 220,
+                "foodCost": 67,
+                "equipmentCost": 0,
+                "money": 279,
+                "delivered": 10,
+                "goal": 6,
+                "lost": 0,
+                "missed": 0,
+                "revenue": 176,
+                "fixedCosts": 50,
+                "fines": 0,
+                "upgrades": 0,
+                "stockBefore": [
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "broth",
+                        "Quantity": 1
+                    },
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "bun",
+                        "Quantity": 3
+                    },
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "cheese",
+                        "Quantity": 0
+                    },
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "greens",
+                        "Quantity": 6
+                    },
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "meat",
+                        "Quantity": 3
+                    },
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "vegetables",
+                        "Quantity": 10
+                    }
+                ],
+                "stationWait": 46,
+                "chefWait": 0,
+                "transport": 955,
+                "working": 1553,
+                "seed": 1,
+                "room": "A",
+                "menu": [
+                    "burger",
+                    "salad",
+                    "soup"
+                ],
+                "crew": [
+                    "anya",
+                    "timur"
+                ],
+                "owned": [
+                    {
+                        "Id": "equipment-1",
+                        "Kind": 0
+                    },
+                    {
+                        "Id": "equipment-2",
+                        "Kind": 1
+                    },
+                    {
+                        "Id": "equipment-3",
+                        "Kind": 2
+                    },
+                    {
+                        "Id": "equipment-4",
+                        "Kind": 3
+                    }
+                ],
+                "layout": [
+                    {
+                        "Id": "equipment-1",
+                        "ZoneId": "kitchen",
+                        "Kind": 0,
+                        "X": 0,
+                        "Y": 5,
+                        "Rotation": 1,
+                        "IsFixed": false
+                    },
+                    {
+                        "Id": "equipment-2",
+                        "ZoneId": "kitchen",
+                        "Kind": 1,
+                        "X": 2,
+                        "Y": 5,
+                        "Rotation": 1,
+                        "IsFixed": false
+                    },
+                    {
+                        "Id": "equipment-3",
+                        "ZoneId": "kitchen",
+                        "Kind": 2,
+                        "X": 4,
+                        "Y": 5,
+                        "Rotation": 2,
+                        "IsFixed": false
+                    },
+                    {
+                        "Id": "equipment-4",
+                        "ZoneId": "kitchen",
+                        "Kind": 3,
+                        "X": 6,
+                        "Y": 4,
+                        "Rotation": 2,
+                        "IsFixed": false
+                    },
+                    {
+                        "Id": "serving-hatch",
+                        "ZoneId": "kitchen",
+                        "Kind": 4,
+                        "X": 6,
+                        "Y": 8,
+                        "Rotation": 0,
+                        "IsFixed": true
+                    }
+                ],
+                "passed": true,
+                "reloadMatches": true
+            },
+            "second": {
+                "shift": 1,
+                "startMoney": 220,
+                "foodCost": 67,
+                "equipmentCost": 0,
+                "money": 279,
+                "delivered": 10,
+                "goal": 6,
+                "lost": 0,
+                "missed": 0,
+                "revenue": 176,
+                "fixedCosts": 50,
+                "fines": 0,
+                "upgrades": 0,
+                "stockBefore": [
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "broth",
+                        "Quantity": 1
+                    },
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "bun",
+                        "Quantity": 3
+                    },
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "cheese",
+                        "Quantity": 0
+                    },
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "greens",
+                        "Quantity": 6
+                    },
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "meat",
+                        "Quantity": 3
+                    },
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "vegetables",
+                        "Quantity": 10
+                    }
+                ],
+                "stationWait": 30,
+                "chefWait": 0,
+                "transport": 875,
+                "working": 1531,
+                "seed": 1,
+                "room": "A",
+                "menu": [
+                    "burger",
+                    "salad",
+                    "soup"
+                ],
+                "crew": [
+                    "anya",
+                    "timur"
+                ],
+                "owned": [
+                    {
+                        "Id": "equipment-1",
+                        "Kind": 0
+                    },
+                    {
+                        "Id": "equipment-2",
+                        "Kind": 1
+                    },
+                    {
+                        "Id": "equipment-3",
+                        "Kind": 2
+                    },
+                    {
+                        "Id": "equipment-4",
+                        "Kind": 3
+                    }
+                ],
+                "layout": [
+                    {
+                        "Id": "equipment-1",
+                        "ZoneId": "kitchen",
+                        "Kind": 0,
+                        "X": 8,
+                        "Y": 5,
+                        "Rotation": 1,
+                        "IsFixed": false
+                    },
+                    {
+                        "Id": "equipment-2",
+                        "ZoneId": "kitchen",
+                        "Kind": 1,
+                        "X": 6,
+                        "Y": 5,
+                        "Rotation": 1,
+                        "IsFixed": false
+                    },
+                    {
+                        "Id": "equipment-3",
+                        "ZoneId": "kitchen",
+                        "Kind": 2,
+                        "X": 4,
+                        "Y": 5,
+                        "Rotation": 2,
+                        "IsFixed": false
+                    },
+                    {
+                        "Id": "equipment-4",
+                        "ZoneId": "kitchen",
+                        "Kind": 3,
+                        "X": 1,
+                        "Y": 4,
+                        "Rotation": 2,
+                        "IsFixed": false
+                    },
+                    {
+                        "Id": "serving-hatch",
+                        "ZoneId": "kitchen",
+                        "Kind": 4,
+                        "X": 6,
+                        "Y": 8,
+                        "Rotation": 0,
+                        "IsFixed": true
+                    }
+                ],
+                "passed": true,
+                "reloadMatches": true
+            },
+            "sameMenuCrewStockOwnershipAndBudget": true,
+            "transportDelta": -80,
+            "stationWaitDelta": -16,
+            "chefWaitDelta": 0,
+            "deliveredDelta": 0
+        },
+        {
+            "name": "C: one deployed prep versus two; same owned equipment and all other inputs",
+            "first": {
+                "shift": 5,
+                "startMoney": 351,
+                "foodCost": 132,
+                "equipmentCost": 0,
+                "money": 454,
+                "delivered": 17,
+                "goal": 12,
+                "lost": 1,
+                "missed": 0,
+                "revenue": 287,
+                "fixedCosts": 50,
+                "fines": 2,
+                "upgrades": 1,
+                "stockBefore": [
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "broth",
+                        "Quantity": 0
+                    },
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "bun",
+                        "Quantity": 2
+                    },
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "cheese",
+                        "Quantity": 12
+                    },
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "greens",
+                        "Quantity": 16
+                    },
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "meat",
+                        "Quantity": 0
+                    },
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "vegetables",
+                        "Quantity": 16
+                    }
+                ],
+                "stationWait": 524,
+                "chefWait": 960,
+                "transport": 2555,
+                "working": 1810,
+                "seed": 5,
+                "room": "C",
+                "menu": [
+                    "cheese-salad",
+                    "salad",
+                    "sandwich"
+                ],
+                "crew": [
+                    "anya",
+                    "misha"
+                ],
+                "owned": [
+                    {
+                        "Id": "equipment-1",
+                        "Kind": 0
+                    },
+                    {
+                        "Id": "equipment-2",
+                        "Kind": 1
+                    },
+                    {
+                        "Id": "equipment-3",
+                        "Kind": 2
+                    },
+                    {
+                        "Id": "equipment-4",
+                        "Kind": 3
+                    },
+                    {
+                        "Id": "equipment-5",
+                        "Kind": 1
+                    }
+                ],
+                "layout": [
+                    {
+                        "Id": "equipment-1",
+                        "ZoneId": "kitchen",
+                        "Kind": 0,
+                        "X": 3,
+                        "Y": 2,
+                        "Rotation": 1,
+                        "IsFixed": false
+                    },
+                    {
+                        "Id": "equipment-2",
+                        "ZoneId": "kitchen",
+                        "Kind": 1,
+                        "X": 8,
+                        "Y": 2,
+                        "Rotation": 3,
+                        "IsFixed": false
+                    },
+                    {
+                        "Id": "equipment-3",
+                        "ZoneId": "kitchen",
+                        "Kind": 2,
+                        "X": 5,
+                        "Y": 2,
+                        "Rotation": 2,
+                        "IsFixed": false
+                    },
+                    {
+                        "Id": "equipment-4",
+                        "ZoneId": "kitchen",
+                        "Kind": 3,
+                        "X": 0,
+                        "Y": 1,
+                        "Rotation": 1,
+                        "IsFixed": false
+                    },
+                    {
+                        "Id": "serving-hatch-east",
+                        "ZoneId": "kitchen",
+                        "Kind": 4,
+                        "X": 6,
+                        "Y": 8,
+                        "Rotation": 0,
+                        "IsFixed": true
+                    },
+                    {
+                        "Id": "serving-hatch-west",
+                        "ZoneId": "kitchen",
+                        "Kind": 4,
+                        "X": 0,
+                        "Y": 8,
+                        "Rotation": 0,
+                        "IsFixed": true
+                    }
+                ],
+                "passed": true,
+                "reloadMatches": true
+            },
+            "second": {
+                "shift": 5,
+                "startMoney": 351,
+                "foodCost": 132,
+                "equipmentCost": 0,
+                "money": 475,
+                "delivered": 18,
+                "goal": 12,
+                "lost": 0,
+                "missed": 0,
+                "revenue": 306,
+                "fixedCosts": 50,
+                "fines": 0,
+                "upgrades": 1,
+                "stockBefore": [
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "broth",
+                        "Quantity": 0
+                    },
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "bun",
+                        "Quantity": 2
+                    },
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "cheese",
+                        "Quantity": 12
+                    },
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "greens",
+                        "Quantity": 16
+                    },
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "meat",
+                        "Quantity": 0
+                    },
+                    {
+                        "ZoneId": "kitchen",
+                        "IngredientId": "vegetables",
+                        "Quantity": 16
+                    }
+                ],
+                "stationWait": 3,
+                "chefWait": 54,
+                "transport": 1645,
+                "working": 1858,
+                "seed": 5,
+                "room": "C",
+                "menu": [
+                    "cheese-salad",
+                    "salad",
+                    "sandwich"
+                ],
+                "crew": [
+                    "anya",
+                    "misha"
+                ],
+                "owned": [
+                    {
+                        "Id": "equipment-1",
+                        "Kind": 0
+                    },
+                    {
+                        "Id": "equipment-2",
+                        "Kind": 1
+                    },
+                    {
+                        "Id": "equipment-3",
+                        "Kind": 2
+                    },
+                    {
+                        "Id": "equipment-4",
+                        "Kind": 3
+                    },
+                    {
+                        "Id": "equipment-5",
+                        "Kind": 1
+                    }
+                ],
+                "layout": [
+                    {
+                        "Id": "equipment-1",
+                        "ZoneId": "kitchen",
+                        "Kind": 0,
+                        "X": 3,
+                        "Y": 2,
+                        "Rotation": 1,
+                        "IsFixed": false
+                    },
+                    {
+                        "Id": "equipment-2",
+                        "ZoneId": "kitchen",
+                        "Kind": 1,
+                        "X": 8,
+                        "Y": 2,
+                        "Rotation": 3,
+                        "IsFixed": false
+                    },
+                    {
+                        "Id": "equipment-3",
+                        "ZoneId": "kitchen",
+                        "Kind": 2,
+                        "X": 5,
+                        "Y": 2,
+                        "Rotation": 2,
+                        "IsFixed": false
+                    },
+                    {
+                        "Id": "equipment-4",
+                        "ZoneId": "kitchen",
+                        "Kind": 3,
+                        "X": 0,
+                        "Y": 1,
+                        "Rotation": 1,
+                        "IsFixed": false
+                    },
+                    {
+                        "Id": "equipment-5",
+                        "ZoneId": "kitchen",
+                        "Kind": 1,
+                        "X": 0,
+                        "Y": 4,
+                        "Rotation": 0,
+                        "IsFixed": false
+                    },
+                    {
+                        "Id": "serving-hatch-east",
+                        "ZoneId": "kitchen",
+                        "Kind": 4,
+                        "X": 6,
+                        "Y": 8,
+                        "Rotation": 0,
+                        "IsFixed": true
+                    },
+                    {
+                        "Id": "serving-hatch-west",
+                        "ZoneId": "kitchen",
+                        "Kind": 4,
+                        "X": 0,
+                        "Y": 8,
+                        "Rotation": 0,
+                        "IsFixed": true
+                    }
+                ],
+                "passed": true,
+                "reloadMatches": true
+            },
+            "sameMenuCrewStockOwnershipAndBudget": true,
+            "transportDelta": -910,
+            "stationWaitDelta": -521,
+            "chefWaitDelta": -906,
+            "deliveredDelta": 1
+        }
+    ],
+    "error": ""
+}

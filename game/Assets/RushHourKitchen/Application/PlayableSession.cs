@@ -236,6 +236,6 @@ namespace RHK.Application
     }
     internal static class ChefDisplay
     {
-        public static string DefinitionLabel(this Staff.Contracts.ChefDefinition chef)=>chef.IsUniversal?"Универсал · работа ×1,2":chef.Skills==Staff.Contracts.ChefSkill.Stove?"Горячий · плита":"Холодный · разделка, сборка";
+        public static string DefinitionLabel(this Staff.Contracts.ChefDefinition chef)=>chef.IsUniversal?"Универсал · работа ×1,2":chef.Skills==Staff.Contracts.ChefSkill.Stove?"Горячий · плита ×1; разделка ×1,1, сборка ×1,4":"Холодный · разделка, сборка";
     }
 }

@@ -166,7 +166,7 @@ namespace RHK.Tests.G2
             Assert.That(StaffRoster.All.Count(chef => chef.Skills == ChefSkill.Cold), Is.EqualTo(2));
             Assert.That(StaffRoster.All.Count(chef => chef.Skills == ChefSkill.Stove), Is.EqualTo(2));
             Assert.That(StaffRoster.All.Count(chef => chef.IsUniversal), Is.EqualTo(2));
-            Assert.That(StaffRoster.CanWork(StaffRoster.All.Single(chef => chef.Id == "timur"), ChefSkill.Prep), Is.False);
+            Assert.That(StaffRoster.CanWork(StaffRoster.All.Single(chef => chef.Id == "timur"), ChefSkill.Prep), Is.True);
             Assert.That(StaffRoster.CanWork(StaffRoster.All.Single(chef => chef.Id == "timur"), ChefSkill.Stove), Is.True);
         }
 

@@ -3,9 +3,10 @@
     "result": "Succeeded",
     "path": "E:\\Work\\rush-hour-kitchen\\work\\ui-fidelity-web",
     "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
-    "bytes": 139971851,
-    "seconds": 35.3209807,
+    "bytes": 99108088,
+    "seconds": 165.719673,
     "errors": 0,
     "warnings": 0,
-    "isolatedStorageFailureHarness": false
+    "isolatedStorageFailureHarness": false,
+    "developmentBuild": false
 }

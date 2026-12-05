@@ -67,18 +67,19 @@ namespace RHK.UI
         {
             screen.AddToClassList("service-screen");BuildReferenceCrew(state,true);
             var callout=new VisualElement{name="station-callout",pickingMode=PickingMode.Ignore};callout.AddToClassList("station-callout");worldArea.Add(callout);
-            callout.Add(Art("icon.pot","station-callout-icon",18,18));callout.Add(stationInfo);stationInfo.AddToClassList("station-callout-copy");
+            stationInfo.style.display=DisplayStyle.None;
             callout.Add(operationProgress);operationProgress.AddToClassList("station-callout-progress");
             screen.Q<Label>("page-title").text=state.Campaign!=null?"Смена "+state.Campaign.ShiftNumber:"Вечерняя смена";
             var body=screen.Q(className:"game-body");var left=new VisualElement {name="service-kitchen-column"};left.AddToClassList("service-kitchen-column");body.Insert(0,left);left.Add(worldArea);left.Add(crewBar);left.Add(screen.Q(className:"game-footer"));
             var condition=screen.Q("shift-condition");if(condition!=null)screen.Q(className:"game-footer").Insert(0,condition);
             screen.Q<Label>("world-hint").text="Пробел — активная пауза · 1 / 2 — выбор повара · ПКМ — камера · Колесо — масштаб";
+            var stopList=new VisualElement{name="stop-list"};stopList.AddToClassList("stop-list");actions.parent.Insert(actions.parent.IndexOf(actions),stopList);Text(stopList,"Стоп-лист","card-title");Text(stopList,"Закрывает новые заказы. Принятые продолжаем готовить.","stop-list-hint");stopList.Add(actions);
             var pause=screen.Q<Button>("pause-shift");screen.Q(className:"game-header").Add(pause);
             var header=screen.Q(className:"game-header");serviceHud=new Controls.ServiceHud(artwork.GetSprite);header.Insert(header.IndexOf(hud),serviceHud);
         }
         private void BuildReferenceCrew(GameSnapshot state,bool service)
         {
-            var people=crewBar.Children().ToArray();var header=new VisualElement();header.AddToClassList("crew-heading");crewBar.Add(header);Text(header,service?"Команда смены":"Команда на смену","crew-heading-title");crewCount=Text(header,"","crew-count");Text(header,service?"Состав фиксирован до конца смены":"Для замены снимите выбор с одного повара","crew-replace-hint");
+            var people=crewBar.Children().ToArray();var header=new VisualElement();header.AddToClassList("crew-heading");crewBar.Add(header);Text(header,service?"Команда смены":"Команда на смену","crew-heading-title");crewCount=Text(header,"","crew-count");Text(header,service?"Выберите повара: занятие и маршрут":"Для замены снимите выбор с одного повара","crew-replace-hint");
             var row=new VisualElement {name="crew-cards"};row.AddToClassList("crew-cards");crewBar.Add(row);
             foreach(var button in people.OfType<Button>())
             {
@@ -86,10 +87,11 @@ namespace RHK.UI
                 string id=button.name.Substring(button.name.IndexOf('-')+1);var chef=state.Crew.FirstOrDefault(c=>c.Id==id);bool hot=chef?.Skills.StartsWith("Горячий",StringComparison.Ordinal)==true,all=chef?.Skills.StartsWith("Универсал",StringComparison.Ordinal)==true;
                 var badge=new VisualElement();badge.AddToClassList("skill-badge");badge.AddToClassList(hot?"hot":all?"all":"cold");IconBackground(badge,"icon."+(hot?"pot":all?"chef":"knife"),18,5);badge.style.unityBackgroundImageTintColor=new Color(.27f,.43f,.34f);button.Add(badge);
                 var info=new VisualElement();info.AddToClassList("crew-person");button.Add(info);Text(info,chef?.Name??"Повар","crew-person-name");Text(info,hot?"Горячий цех":all?"Универсал":"Холодный цех","crew-person-role");
+                if(service){var activity=Text(info,"","crew-activity");activity.name="chef-activity-"+id;}
                 var check=Text(button,"","crew-check");check.name="crew-check-"+id;
             }
             row.Children().LastOrDefault()?.AddToClassList("crew-card-last");
-            if(!service)Text(crewBar,"Холодный: разделка, сборка     Горячий: плита     Универсал: всё, время ×1,2","crew-skills");
+            if(!service)Text(crewBar,"Холодный: разделка и сборка ×1 · Горячий: плита ×1, разделка ×1,1, сборка ×1,4 · Универсал: всё ×1,2","crew-skills");
         }
         private void UpdateFidelityPresentation(GameSnapshot state)
         {
@@ -101,6 +103,7 @@ namespace RHK.UI
             {
                 var check=pair.Value.Q<Label>("crew-check-"+pair.Key);if(check==null)continue;pair.Value.text="";
                 bool selected=state.Page==GamePage.Kitchen?state.DraftCrew.Contains(pair.Key):state.SelectedChefId==pair.Key;check.text=selected?"✓":"";check.EnableInClassList("checked",selected);
+                if(state.Page==GamePage.Service){var activity=pair.Value.Q<Label>("chef-activity-"+pair.Key);if(activity!=null)activity.text=ChefActivity(state,pair.Key);pair.Value.tooltip="Наблюдать за поваром: занятие и маршрут. Задания назначаются автоматически.";check.text=selected?"◉":"";}
             }
             if(state.Page==GamePage.Kitchen&&inspectorName!=null)
             {
@@ -121,6 +124,14 @@ namespace RHK.UI
             }
             if(tagLayer!=null)tagLayer.style.display=DisplayStyle.None;
 
+        }
+        private static string ChefActivity(GameSnapshot state,string id)
+        {
+            var task=state.Shift.Tasks.FirstOrDefault(t=>t.ChefId==id);
+            if(task==null)return IdleText(state.Shift.Chefs.FirstOrDefault(c=>c.Id==id)?.IdleReason??IdleReason.NoAcceptedOrder);
+            var station=state.Shift.Stations.FirstOrDefault(s=>s.Id==task.StationId);
+            string target=station!=null?StationName(station.Kind):"продукт";
+            return task.Phase==TaskPhase.Working?"Работает: "+target:"Идёт: "+target;
         }
         private void ApplyReferenceTypography(VisualElement scope)
         {

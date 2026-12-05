@@ -257,8 +257,8 @@ namespace RHK.Tests.G4
                 repository.FailWrites=true;controller.CurrentSession.AdvanceElapsedMilliseconds(0);controller.CurrentSession.AdvanceElapsedMilliseconds(240000);
                 Assert.That((await controller.WaitForPendingAsync(None)).Succeeded,Is.False);Assert.That(controller.CurrentSession.Snapshot.Shift.Phase,Is.EqualTo(ShiftPhase.Closed));
                 await Act(controller,GameActionKind.AcceptNoSave);
-                Assert.That(controller.CurrentSession.Snapshot.Campaign.CurrentResult.Delivered,Is.EqualTo(7));
-                Assert.That(controller.CurrentSession.Snapshot.Campaign.CurrentResult.Money,Is.EqualTo(205));
+                Assert.That(controller.CurrentSession.Snapshot.Campaign.CurrentResult.Delivered,Is.EqualTo(10));
+                Assert.That(controller.CurrentSession.Snapshot.Campaign.CurrentResult.Money,Is.EqualTo(279));
                 await Act(controller,GameActionKind.ConfirmAdvance);
                 Assert.That(controller.Export().ShiftNumber,Is.EqualTo(2));Assert.That(controller.CurrentSession.Snapshot.Campaign.SaveStatus,Is.EqualTo(CampaignSaveStatus.Volatile));
             }

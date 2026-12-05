@@ -66,22 +66,26 @@ namespace RHK.Tests.G2
         }
 
         [Test]
-        public void G2_NAV_008_OneZoneIdDoesNotMakeDisconnectedColdAndHotSkillsAValidRecipeChain()
+        public void G2_NAV_008_DisconnectedHotChefCanFinishALocalLineWithoutCrossingTheWall()
         {
             var cells = Enumerable.Range(0, 8).SelectMany(y => Enumerable.Range(0, 20).Select(x => new Cell(x, y))).ToArray();
             var blocked = Enumerable.Range(0, 8).Select(y => new Cell(9, y));
             var layout = new KitchenLayout(20, 8, new[] { new ZoneDefinition("zone", cells, new Cell(2, 6)) },
                 SimulationFixture.Stations("zone").Concat(SimulationFixture.Stations("zone", 10, "-right")), blocked);
             var split = new[] { new ChefAssignment("anya", "zone", new Cell(2, 6)), new ChefAssignment("timur", "zone", new Cell(14, 5)) };
-            using (var simulation = SimulationFixture.Create(layout: layout, crew: split))
+            using(var simulation=SimulationFixture.Create(new[]{new DemandRequest(1,1,"burger")},layout:layout,crew:split))
             {
-                Assert.That(simulation.ValidatePreparation().Any(issue => issue.BlocksStart), Is.True);
-                string before = simulation.Snapshot.ToCanonicalString();
-                Assert.That(SimulationFixture.Command(simulation, 1, ShiftCommandKind.Start).Succeeded, Is.False);
-                Assert.That(simulation.Snapshot.ToCanonicalString(), Is.EqualTo(before));
-                var connected = new[] { new ChefAssignment("sonya", "zone", new Cell(12, 6)), new ChefAssignment("timur", "zone", new Cell(14, 5)) };
-                Assert.That(SimulationFixture.Command(simulation, 2, ShiftCommandKind.SetCrew, crew: connected).Succeeded, Is.True);
-                SimulationFixture.Start(simulation, 3);
+                SimulationFixture.Start(simulation);
+                while(simulation.Snapshot.Phase!=ShiftPhase.Closed)
+                {
+                    simulation.Step();
+                    foreach(var task in simulation.Snapshot.Tasks)
+                    {
+                        Assert.That(task.ChefId,Is.EqualTo("timur"));
+                        Assert.That(task.Path.All(cell=>cell.X>=10),Is.True,"No automatic transfer across the wall.");
+                    }
+                }
+                Assert.That(simulation.Snapshot.Delivered,Is.EqualTo(1));
             }
         }
 

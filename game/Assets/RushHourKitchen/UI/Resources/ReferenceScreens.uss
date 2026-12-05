@@ -312,9 +312,6 @@
 .page-service .order-count { font-size: 12.8px; color: #806852; }
 .page-service .station-tag.busy { background-color: #fff0c8; border-color: #dca247; }
 
-.page-service .station-callout { position: absolute; left: 8px; top: 8px; width: 280px; min-height: 54px; flex-direction: row; align-items: center; padding: 10px 12px; border-width: 1px; border-color: #bc812e; border-radius: 8px; background-color: #fff0c8; }
-.page-service .station-callout-copy { flex-grow: 1; flex-basis: 0; min-width: 0; margin: 0 7px; padding: 0; font-size: 12.8px; color: #806852; white-space: normal; }
-.page-service .station-callout-progress { width: 40px; min-width: 40px; height: 24px; min-height: 24px; margin: 0; flex-shrink: 0; }
 .compact.page-service #order-list .source-order-ticket { min-height: 170px; padding: 18px 16px 14px; }
 .compact.page-service .order-food { width: 65px; height: 65px; }
 .tight.page-service #order-list .source-order-ticket { min-height: 145px; padding: 10px; }
@@ -322,10 +319,36 @@
 .page-service #order-list.dense-orders > .source-order-ticket { min-height: 110px; padding: 8px 7px 6px; }
 .page-service .dense-orders .order-food { width: 30px; height: 30px; }
 
-.page-service .station-callout-progress { padding: 0; -unity-text-align: middle-center; font-size: 12.8px; color: #493326; }
 
 /* Screen height classes own preview sizing; avoid stale pre-layout inline sizes. */
 .page-campaign .campaign-preview { height: 190px; }
 .compact.page-campaign .campaign-preview { height: 150px; }
 .compact.page-campaign.campaign-complete .campaign-preview { height: 130px; }
 .compact.page-campaign.campaign-volatile .campaign-preview { height: 110px; }
+
+/* Compact selected-station progress: no idle popup over the kitchen. */
+.page-service .station-callout { position: absolute; width: 96px; height: 12px; min-height: 12px; padding: 0; border-width: 0; background-color: transparent; }
+.page-service .station-callout-progress { width: 96px; height: 12px; min-height: 12px; margin: 0; padding: 0; }
+.page-service .station-callout-progress .unity-progress-bar__container { padding: 0; }
+.page-service .station-callout-progress .unity-progress-bar__background { background-color: #efdfbf; border-width: 1px; border-color: #806852; border-radius: 6px; }
+.page-service .station-callout-progress .unity-progress-bar__progress { background-color: #4f8d7c; border-radius: 5px; }
+.page-service .station-callout-progress .unity-progress-bar__title-container { display: none; }
+.page-service .crew-activity { font-size: 12px; margin-top: 3px; white-space: normal; color: #493326; }
+.page-service .stop-list { align-items: flex-end; flex-shrink: 0; }
+.page-service .stop-list > .card-title { font-size: 14px; margin: 0; }
+.page-service .stop-list-hint { font-size: 12px; margin: 3px 0 7px; color: #806852; }
+.page-service .stop-list .game-actions > Button { min-width: 140px; min-height: 52px; -unity-text-align: middle-center; }
+.game-root .game-actions > Button.illustrated-button { padding-left: 40px; }
+
+.page-service .station-callout-progress .unity-progress-bar__container { height: 100%; min-height: 0; margin: 0; padding: 0; }
+.page-service .station-callout-progress .unity-progress-bar__background { height: 100%; min-height: 0; margin: 0; padding: 0; }
+.page-service .station-callout-progress .unity-progress-bar__progress { height: 100%; min-height: 0; margin: 0; }
+
+.page-service .stop-list .game-actions > Button { min-width: 180px; padding: 8px 12px; min-height: 60px; }
+.game-root .game-actions > Button.illustrated-button { padding-left: 44px; }
+
+.game-root .html-radio-surface .unity-radio-button__input { background-image: none; background-color: rgba(0,0,0,0); border-width: 0; margin: 0; padding: 0; }
+.game-root .html-radio-surface .unity-radio-button__checkmark { display: none; }
+
+/* Keep report explanations and actions visible at 720p without clipping text. */
+.compact.page-results .finance-row, .tight.page-results .finance-row { padding-top: 2px; padding-bottom: 3px; }
