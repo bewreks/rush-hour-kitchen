@@ -1,0 +1,30 @@
+[
+  {
+    "id": "APP-DEC-001",
+    "issue": "Incomplete draft menu crashed public demand outlook",
+    "fixedBy": "614ca2a",
+    "check": "EditingAnIncompleteMenuKeepsThePublicOutlookAvailableWithoutInventingADishForecast",
+    "status": "fixed"
+  },
+  {
+    "id": "UI-DEC-001",
+    "issue": "Admission status clipped horizontally in narrow pressure layout",
+    "fixedBy": "6e631e1",
+    "check": "full viewport/order pressure matrix",
+    "status": "fixed"
+  },
+  {
+    "id": "UI-DEC-002",
+    "issue": "New result row pushed footer outside report owner at800x600",
+    "fixedBy": "bc12197",
+    "check": "DecisionResultBreakdownFitsAtNarrowAndFullHdSizes; full PlayMode rerun",
+    "status": "fixed; full122/122 PlayMode verified"
+  },
+  {
+    "id": "DISPATCH-DEC-001",
+    "issue": "New tasks claimed for optimistically impossible remaining chain",
+    "fixedBy": "740da05",
+    "check": "CampaignKernelDoesNotStartADefinitelyImpossibleChainAndExpiresWithoutConsumingRaw",
+    "status": "fixed; queues can still make other admitted orders late"
+  }
+]
