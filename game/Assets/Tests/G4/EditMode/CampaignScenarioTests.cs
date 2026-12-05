@@ -19,13 +19,15 @@ namespace RHK.Tests.G4
             Assert.That(a.All(d => d.AtTick >= 0 && d.AtTick < 2100 && menu.Contains(d.RecipeId)), Is.True);
             CollectionAssert.AreEqual(a.Select(d => d.Id + "/" + d.AtTick + "/" + d.RecipeId), b.Select(d => d.Id + "/" + d.AtTick + "/" + d.RecipeId));
         }
-        [Test] public void G4_SCENARIO_002_PlanningVersionPreservesApprovedDemandBurstWindows()
+        [Test] public void G4_SCENARIO_002_VersionedPhasesMatchAuthoredCountsAndLeaveSeventySecondsForCompletion()
         {
-            Assert.That(CampaignScenarios.Version, Is.EqualTo("campaign-planning-v2"));
-            var second = CampaignScenarios.Generate(2, 2, new[] { "salad", "burger", "soup" });
-            CollectionAssert.AreEqual(new[] { 3, 7, 4 }, new[] { second.Count(d => d.AtTick < 700), second.Count(d => d.AtTick >= 700 && d.AtTick < 1050), second.Count(d => d.AtTick >= 1050) });
-            var sixth = CampaignScenarios.Generate(6, 6, new[] { "salad", "burger", "soup" });
-            CollectionAssert.AreEqual(new[] { 3, 6, 3, 6, 2 }, new[] { sixth.Count(d => d.AtTick < 400), sixth.Count(d => d.AtTick >= 400 && d.AtTick < 700), sixth.Count(d => d.AtTick >= 700 && d.AtTick < 1200), sixth.Count(d => d.AtTick >= 1200 && d.AtTick < 1500), sixth.Count(d => d.AtTick >= 1500) });
+            Assert.That(CampaignScenarios.Version,Is.EqualTo("campaign-waves-v1"));
+            foreach(int shift in new[]{1,2,3,4,5,6})
+            {
+                var requests=CampaignScenarios.Generate(shift,(uint)shift,new[]{"salad","burger","soup"});var phases=ShiftDemandProfiles.Phases(shift);
+                foreach(var phase in phases)Assert.That(requests.Count(r=>r.AtTick>=phase.FromTick&&r.AtTick<phase.UntilTick),Is.EqualTo(phase.Count));
+                Assert.That(requests.All(r=>r.AtTick<1700),Is.True);
+            }
         }
         [Test] public void G4_SCENARIO_003_ThirdShiftMatchesItsFrozenWeightedTechnicalDemandGolden()
         {
@@ -33,7 +35,7 @@ namespace RHK.Tests.G4
             // technical versioning evidence, not approval of subjective campaign balance.
             var expected = new[] { "salad", "salad", "soup", "salad", "salad", "burger", "burger", "soup", "salad", "salad", "soup", "burger", "burger", "soup", "soup", "burger" };
             var actual = CampaignScenarios.Generate(3, 3, new[] { "salad", "burger", "soup" });
-            CollectionAssert.AreEqual(expected, actual.Select(d => d.RecipeId));
+            CollectionAssert.AreEquivalent(expected, actual.Select(d => d.RecipeId),"Only temporal composition changes; total recipe demand is conserved.");
         }
         [Test] public void G4_SCENARIO_004_RoomTransitionUsesTheAuthoredRoomInsteadOfCarryingPreviousScenarioWalls()
         {
@@ -45,11 +47,11 @@ namespace RHK.Tests.G4
             Assert.That(fifth.Stations.Count(s=>s.Kind==StationKind.Hatch),Is.EqualTo(2));
             Assert.That(fifth.Blocked.Contains(new Cell(4,3)),Is.False);
         }
-        [Test] public void G4_SCENARIO_005_ColdOnlyBriefReplacesFormerMeatCapAndOtherBriefsRequireTheirActualMenuMix()
+        [Test] public void G4_SCENARIO_005_ColdMenuRemainsValidAndMeatCapEnablesMixedFifthShiftWithoutConfiscatingStock()
         {
-            Assert.That(CampaignScenarios.MeatPurchaseLimit(5),Is.EqualTo(int.MaxValue));
+            Assert.That(CampaignScenarios.MeatPurchaseLimit(5),Is.EqualTo(3));
             Assert.That(CampaignScenarios.MenuAllowed(5,new[]{"salad","sandwich","cheese-salad"}),Is.True);
-            Assert.That(CampaignScenarios.MenuAllowed(5,new[]{"salad","burger","sandwich"}),Is.False);
+            Assert.That(CampaignScenarios.MenuAllowed(5,new[]{"salad","burger","sandwich"}),Is.True);
             foreach(int shift in new[]{3,4})
             {
                 Assert.That(CampaignScenarios.MenuAllowed(shift,new[]{"salad","burger","soup"}),Is.True);

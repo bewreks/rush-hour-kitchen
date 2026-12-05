@@ -40,7 +40,7 @@ namespace RHK.Application
             baseLayout=BaselineKitchen.CreateLayout();page=initialPage;hasCampaign=initialPage!=GamePage.MainMenu;
             foreach(var id in new[]{"salad","burger","soup"})draftMenu.Add(id);
             draftCrew.AddRange(new[]{"anya","timur"});
-            simulation=new ShiftSimulation(new ShiftSetup(1,baseLayout,draftMenu,Assignments(),new AttemptCheckpoint(),null,seed:1,goal:definition.Goal,generatedDemandCount:definition.DemandCount),workPolicy);runner=new FixedStepRunner(simulation);
+            simulation=new ShiftSimulation(new ShiftSetup(1,baseLayout,draftMenu,Assignments(),new AttemptCheckpoint(),null,seed:1,goal:definition.Goal,generatedDemandCount:definition.DemandCount,demandVersion:campaignScenario?CampaignScenarios.Version:null),workPolicy);runner=new FixedStepRunner(simulation);
             foreach(var id in EconomyRules.Prices.Keys)cart.Add(id,0);
         }
         private PlayableSession(PlayableSession previous,bool candidate=false)
@@ -48,7 +48,7 @@ namespace RHK.Application
             workPolicy=previous.workPolicy;
             baseLayout=previous.baseLayout;definition=previous.definition;completedShifts=previous.completedShifts;campaignScenario=previous.campaignScenario;previousAttempt=previous.simulation.Snapshot;
             simulation=candidate?new ShiftSimulation(new ShiftSetup(previousAttempt.AttemptId+1,previous.CurrentLayout,previousAttempt.Menu,previousAttempt.CrewAssignments,previous.simulation.Checkpoint,null,
-                seed:previousAttempt.Seed,goal:definition.Goal,generatedDemandCount:definition.DemandCount),workPolicy):previous.simulation.Retry(previousAttempt.AttemptId+1);
+                seed:previousAttempt.Seed,goal:definition.Goal,generatedDemandCount:definition.DemandCount,demandVersion:campaignScenario?CampaignScenarios.Version:null),workPolicy):previous.simulation.Retry(previousAttempt.AttemptId+1);
             runner=new FixedStepRunner(simulation);
             page=GamePage.Menu;hasCampaign=true;foreach(var id in previous.draftMenu)draftMenu.Add(id);draftCrew.AddRange(previous.draftCrew);
             foreach(var pair in previous.cart)cart.Add(pair.Key,pair.Value);selectedStation=previous.selectedStation;selectedChef=previous.selectedChef;
@@ -66,7 +66,7 @@ namespace RHK.Application
             var crew=save.Plan.ConfirmedCrew.Select(c=>new Staff.Contracts.ChefAssignment(c.ChefId,c.ZoneId,new Cell(c.X,c.Y)));
             var checkpoint=new AttemptCheckpoint(save.Checkpoint.Money,save.Checkpoint.Stock.Select(i=>new StockItem(i.ZoneId,i.IngredientId,i.Quantity)),(Economy.Contracts.UpgradeFlags)save.Checkpoint.Upgrades,true);
             simulation=new ShiftSimulation(new ShiftSetup(save.AttemptId,layout,save.Plan.ConfirmedMenu,crew,checkpoint,
-                CampaignScenarios.Generate(save.ShiftNumber,save.Seed,save.Plan.ConfirmedMenu),save.Seed,completedShifts,recipes:PlanningRecipes.All,catalogVersion:PlanningRecipes.Version,goal:definition.Goal,generatedDemandCount:definition.DemandCount),workPolicy);
+                CampaignScenarios.Generate(save.ShiftNumber,save.Seed,save.Plan.ConfirmedMenu),save.Seed,completedShifts,recipes:PlanningRecipes.All,catalogVersion:PlanningRecipes.Version,goal:definition.Goal,generatedDemandCount:definition.DemandCount,demandVersion:campaignScenario?CampaignScenarios.Version:null),workPolicy);
             runner=new FixedStepRunner(simulation);
             foreach(var id in EconomyRules.Prices.Keys)cart.Add(id,save.Plan.Cart.Where(i=>i.IngredientId==id&&i.ZoneId=="kitchen").Sum(i=>i.Quantity));
             if(save.Plan.CartPaid){var bought=Apply(ShiftCommandKind.ConfirmPurchase,items:CartItems());if(!bought.Succeeded)throw new ArgumentException("Saved preparation purchase is invalid.");}
@@ -121,7 +121,7 @@ namespace RHK.Application
                 var lines=EconomyRules.Prices.OrderBy(p=>p.Key,StringComparer.Ordinal).Select(p=>new CartLine(p.Key,IngredientNames[p.Key],p.Value,cart[p.Key],state.Stock.Where(s=>s.ZoneId=="kitchen"&&s.IngredientId==p.Key).Sum(s=>s.Available)));
                 return cached=new GameSnapshot(page,state,CurrentLayout,recipes,roster,lines,draftMenu.OrderBy(s=>s,StringComparer.Ordinal),draftCrew,issues,selectedStation,selectedChef,error,hasCampaign,continuePage,
                     state.Phase==ShiftPhase.Preparation&&draftCrew.Count==2&&draftMenu.Count==3&&!issues.Any(i=>i.BlocksStart),state.PurchaseCost>0,previousAttempt,simulation.Report,
-                    forecast==null?0:Catalog.Sum(r=>(forecast.TryGetValue(r.Id,out var n)?n:0)*r.Steps.Where(s=>s.Station==StationKind.Stove).Sum(s=>s.BaseTicks)));
+                    forecast==null?0:Catalog.Sum(r=>(forecast.TryGetValue(r.Id,out var n)?n:0)*r.Steps.Where(s=>s.Station==StationKind.Stove).Sum(s=>s.BaseTicks)),demandOutlook:campaignScenario?CampaignScenarios.Outlook(definition.Number,state.Seed,draftMenu,state.Tick):null);
             }
         }
         private CommandResult Finish(CommandResult result)
@@ -209,7 +209,7 @@ namespace RHK.Application
             {
                 var previous=simulation;var state=previous.Snapshot;
                 var candidate=new ShiftSimulation(new ShiftSetup(state.AttemptId,CurrentLayout,draftMenu,state.CrewAssignments,previous.Checkpoint,
-                    Prediction(draftMenu),state.Seed,completedShifts,recipes:PlanningRecipes.All,catalogVersion:PlanningRecipes.Version,goal:definition.Goal,generatedDemandCount:definition.DemandCount),workPolicy);
+                    Prediction(draftMenu),state.Seed,completedShifts,recipes:PlanningRecipes.All,catalogVersion:PlanningRecipes.Version,goal:definition.Goal,generatedDemandCount:definition.DemandCount,demandVersion:campaignScenario?CampaignScenarios.Version:null),workPolicy);
                 runner.Dispose();previous.Dispose();simulation=candidate;runner=new FixedStepRunner(candidate);sequence=0;return new CommandResult(FailureCode.None);
             }
             return Apply(ShiftCommandKind.SetMenu,menu:draftMenu.OrderBy(s=>s,StringComparer.Ordinal));

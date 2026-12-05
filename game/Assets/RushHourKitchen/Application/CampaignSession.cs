@@ -45,7 +45,7 @@ namespace RHK.Application
             {
                 if(cached!=null)return cached;var source=Core.Snapshot;var campaign=owner.View(this);
                 return cached=new GameSnapshot(ownedPage??source.Page,source.Shift,source.Layout,source.Recipes,source.Crew,source.Cart,source.DraftMenu,source.DraftCrew,source.Issues,source.SelectedStationId,source.SelectedChefId,LastError??source.Error,
-                    owner.HasCampaign,source.ContinuePage,source.CanStart,source.CartPaid,source.PreviousAttempt,source.Report,source.ForecastStoveTicks,campaign,EquipmentRules.View(context,source,source.Shift.Phase==ShiftPhase.Preparation&&ownedPage==null,source.Shift.Phase==ShiftPhase.Preparation&&ownedPage==null&&editor==null&&!context.ResultPending),CampaignKitchenConfigurations.Id(editor!=null?context.ShiftNumber+1:context.ShiftNumber),CampaignKitchenConfigurations.Name(editor!=null?context.ShiftNumber+1:context.ShiftNumber));
+                    owner.HasCampaign,source.ContinuePage,source.CanStart,source.CartPaid,source.PreviousAttempt,source.Report,source.ForecastStoveTicks,campaign,EquipmentRules.View(context,source,source.Shift.Phase==ShiftPhase.Preparation&&ownedPage==null,source.Shift.Phase==ShiftPhase.Preparation&&ownedPage==null&&editor==null&&!context.ResultPending),CampaignKitchenConfigurations.Id(editor!=null?context.ShiftNumber+1:context.ShiftNumber),CampaignKitchenConfigurations.Name(editor!=null?context.ShiftNumber+1:context.ShiftNumber),source.DemandOutlook);
             }
         }
         public CommandResult Execute(GameAction action)

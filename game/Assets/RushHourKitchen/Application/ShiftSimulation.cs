@@ -98,15 +98,15 @@ namespace RHK.Application
             if(setup.Checkpoint.Stock.Any(i=>!layout.Zones.Any(z=>z.Id==i.ZoneId)||!EconomyRules.Prices.ContainsKey(i.IngredientId)))throw new ArgumentException("Invalid checkpoint stock.");
             wallet=new WalletLedger(Checkpoint.Money);stock=new StockLedger(Checkpoint.Stock);demand=setup.Demand;
         }
-        public ShiftSnapshot Snapshot=>new ShiftSnapshot(setup.AttemptId,setup.CatalogVersion+"/"+workPolicy.Version+"/"+setup.Rules.Signature,Tick,Phase,clock.PauseReasons,wallet.Money,wallet.Revenue,wallet.PurchaseCost,wallet.FixedCosts,wallet.Fines,missed,
+        public ShiftSnapshot Snapshot=>new ShiftSnapshot(setup.AttemptId,setup.CatalogVersion+"/"+workPolicy.Version+"/"+setup.Rules.Signature+(setup.DemandVersion==null?"":"/"+setup.DemandVersion+"/completion-bound-v1"),Tick,Phase,clock.PauseReasons,wallet.Money,wallet.Revenue,wallet.PurchaseCost,wallet.FixedCosts,wallet.Fines,missed,
             setup.IsExplicitDemand?setup.Demand.Count(d=>d.AtTick<setup.Rules.AcceptUntilTick):setup.GeneratedDemandCount,orders.PriorityOrderId,
-            orders.All.Select(o=>new OrderSnapshot(o.Id,o.Recipe.Id,o.ZoneId,o.ArrivalTick,o.DeadlineTick,o.CompletedTick,o.Stage,o.Status,o.ServingTargetId)),
+            orders.All.Select(o=>new OrderSnapshot(o.Id,o.Recipe.Id,o.ZoneId,o.ArrivalTick,o.DeadlineTick,o.CompletedTick,o.Stage,o.Status,o.ServingTargetId,OrderWait(o))),
             orders.All.Select(o=>new ProductSnapshot(o.Id,o.ProductLocation,o.BufferStationId,o.CarrierChefId,o.OwnerTaskId)),
             Phase==ShiftPhase.Preparation?crew.Select(c=>new ChefSnapshot(c.ChefId,c.ZoneId,c.Spawn,0,IdleReason.None)):chefs.Values.Select(c=>new ChefSnapshot(c.Definition.Id,c.Assignment.ZoneId,c.Position,c.TaskId,ExplainIdle(c))),
             tasks.Values.Select(t=>new TaskSnapshot(t.Id,t.Order.Id,t.Chef.Definition.Id,t.Station.Id,t.Kind,t.Phase,t.Phase==TaskPhase.Working?t.WorkStartTick:t.AssignedTick,t.EndTick,t.Motion.ProgressUnits,t.SourceIndex,t.Path)),
             stock.Snapshot(),layout.Stations,events,setup.Goal,menu,closedRecipes,crew,Checkpoint.Upgrades,setup.Seed,
             orders.All.Select(o=>{delayCounters.TryGetValue(o.Id,out var n);return new OrderDelaySnapshot(o.Id,n?[0]??0,n?[1]??0,n?[2]??0,n?[3]??0);}),
-            layout.Stations.Select(s=>{stationCounters.TryGetValue(s.Id,out var n);return new StationUsageSnapshot(s.Id,n?[0]??0,n?[1]??0);}),movementPersonTicks,workingPersonTicks);
+            layout.Stations.Select(s=>{stationCounters.TryGetValue(s.Id,out var n);return new StationUsageSnapshot(s.Id,n?[0]??0,n?[1]??0);}),movementPersonTicks,workingPersonTicks,setup.DemandVersion);
 
         private void Emit(SimulationEventKind kind,long order=0,long task=0,string entity=null,int amount=0)
         { events.Add(new SimulationEvent(events.Count+1L,Tick,kind,order,task,entity,amount)); }
@@ -303,7 +303,7 @@ namespace RHK.Application
             while(demandIndex<demand.Count&&demand[demandIndex].AtTick<=Tick)
             {
                 var request=demand[demandIndex++];var recipe=recipes[request.RecipeId];
-                if(closedRecipes.Contains(request.RecipeId)){missed++;Emit(SimulationEventKind.Missed,request.Id,entity:"closed-recipe");continue;}
+                if(closedRecipes.Contains(request.RecipeId)){missed++;Emit(SimulationEventKind.StopListDeclined,request.Id,entity:"closed-recipe");continue;}
                 var zones=FeasibleZones(recipe,request.ServingTargetId).Where(zone=>recipe.Ingredients.All(i=>stock.Available(zone,i.IngredientId)>=i.Quantity))
                     .OrderBy(zone=>orders.All.Count(o=>o.ZoneId==zone&&o.Status==OrderStatus.Active)).ThenBy(zone=>zone,StringComparer.Ordinal).ToArray();
                 if(zones.Length==0){missed++;Emit(SimulationEventKind.Missed,request.Id,entity:FeasibleZones(recipe,request.ServingTargetId).Any()?"insufficient-local-stock":"no-feasible-chain");continue;}
@@ -339,10 +339,39 @@ namespace RHK.Application
                         }
                         if(first.Count==0)continue;
                         var path=first.Concat(second.Skip(1)).ToArray();
+                        if(setup.DemandVersion!=null&&(long)Tick+EstimatedTaskTicks(path.Length-1,order,chef,station)+(order.Stage==order.Recipe.Steps.Count?0:RemainingBound(order.Recipe,order.ZoneId,station,order.Stage+1,order.ServingTargetId))>Math.Min(order.DeadlineTick,setup.Rules.CloseTick))continue;
                         yield return new Candidate {Order=order,Chef=chef,Station=station,Kind=order.Stage<0?TaskKind.Pickup:order.Stage==order.Recipe.Steps.Count?TaskKind.Serve:TaskKind.Work,Path=path,SourceIndex=sourceIndex,
                             Key=new TaskPriorityKey(orders.PriorityOrderId==order.Id,order.DeadlineTick,order.ArrivalTick,path.Length-1,order.Id,order.Stage,station.Id,chef.Definition.Id)};
                     }
                 }
+        }
+        private int EstimatedTaskTicks(int cells,OrderRecord order,ChefAgent chef,StationPlacement station)
+        {
+            int walk=checked((cells*100+(Trained?22:19))/(Trained?23:20));
+            int work=order.Stage<0?setup.Rules.PickupTicks:order.Stage==order.Recipe.Steps.Count?setup.Rules.DeliveryTicks:
+                OperationTiming.WorkTicks(order.Recipe.Steps[order.Stage].BaseTicks,workPolicy.DurationTenths(chef.Definition,order.Recipe.Steps[order.Stage].RequiredSkill,UsesStove(order.Recipe)),IsUpgraded(station.Kind));
+            return checked(walk+work);
+        }
+        private readonly Dictionary<(string recipe,string zone,string source,int stage,string hatch),int> remainingBounds=new Dictionary<(string,string,string,int,string),int>();
+        private int RemainingBound(RecipeDefinition recipe,string zone,StationPlacement source,int stage,string servingTargetId)
+        {
+            var key=(recipe.Id,zone,source.Id,stage,servingTargetId);
+            if(remainingBounds.TryGetValue(key,out var cached))return cached;
+            int best=int.MaxValue/4;
+            bool serve=stage==recipe.Steps.Count;
+            var kind=serve?StationKind.Hatch:recipe.Steps[stage].Station;
+            var skill=serve?ChefSkill.None:recipe.Steps[stage].RequiredSkill;
+            var workers=chefs.Values.Where(c=>c.Assignment.ZoneId==zone&&CanWork(c.Definition,skill,recipe)).ToArray();
+            if(workers.Length==0)return best;
+            foreach(var next in layout.Stations.Where(s=>s.ZoneId==zone&&s.Kind==kind&&(!serve||servingTargetId==null||s.Id==servingTargetId)))
+            {
+                var path=KitchenNavigation.FindPath(layout,zone,source.Access,next.Access);if(path.Count==0)continue;
+                int walk=((path.Count-1)*100+(Trained?22:19))/(Trained?23:20);
+                int work=serve?setup.Rules.DeliveryTicks:workers.Min(c=>OperationTiming.WorkTicks(recipe.Steps[stage].BaseTicks,workPolicy.DurationTenths(c.Definition,skill,UsesStove(recipe)),IsUpgraded(next.Kind)));
+                int remaining=serve?0:RemainingBound(recipe,zone,next,stage+1,servingTargetId);
+                best=Math.Min(best,walk+work+remaining);
+            }
+            remainingBounds[key]=best;return best;
         }
         private void Dispatch()
         {
@@ -418,6 +447,7 @@ namespace RHK.Application
             var compatible=active.Where(o=>o.Stage<0||o.Stage==o.Recipe.Steps.Count||CanWork(chef.Definition,o.Recipe.Steps[o.Stage].RequiredSkill,o.Recipe)).ToArray();
             if(compatible.Length==0)return IdleReason.NoCompatibleSkill;
             if(compatible.All(o=>o.OwnerTaskId!=0))return IdleReason.WaitingForProduct;
+            if(setup.DemandVersion!=null&&compatible.Where(o=>o.OwnerTaskId==0).All(o=>OrderWait(o)==OrderWaitReason.Deadline))return IdleReason.NoFeasibleDeadline;
             foreach(var order in compatible.Where(o=>o.OwnerTaskId==0))
             {
                 var reachable=ReachableTargets(order,chef).ToArray();
@@ -442,6 +472,20 @@ namespace RHK.Application
                 yield return target;
             }
         }
+        private OrderWaitReason OrderWait(OrderRecord order)
+        {
+            if(order.Status!=OrderStatus.Active)return OrderWaitReason.None;
+            if(order.OwnerTaskId!=0&&tasks.TryGetValue(order.OwnerTaskId,out var task))return task.Phase==TaskPhase.Working?OrderWaitReason.Working:OrderWaitReason.Transport;
+            if(setup.DemandVersion!=null)
+            {
+                int bound;
+                if(order.Stage<0)bound=layout.Stations.Where(s=>s.ZoneId==order.ZoneId&&s.Kind==StationKind.Fridge).Select(s=>setup.Rules.PickupTicks+RemainingBound(order.Recipe,order.ZoneId,s,0,order.ServingTargetId)).DefaultIfEmpty(int.MaxValue/4).Min();
+                else {var source=layout.Stations.FirstOrDefault(s=>s.Id==order.BufferStationId);bound=source==null?int.MaxValue/4:RemainingBound(order.Recipe,order.ZoneId,source,order.Stage,order.ServingTargetId);}
+                if((long)Tick+bound>Math.Min(order.DeadlineTick,setup.Rules.CloseTick))return OrderWaitReason.Deadline;
+            }
+            var matching=ReachableTargets(order).ToArray();if(matching.Length==0)return OrderWaitReason.Unavailable;
+            return matching.All(s=>stations.Owner(s.Id)!=0)?OrderWaitReason.Station:OrderWaitReason.Chef;
+        }
         private void AccumulateMetrics()
         {
             // One interval [T-1,T] per Step. Order categories are mutually exclusive;
@@ -465,7 +509,7 @@ namespace RHK.Application
         {
             if(disposed)throw new ObjectDisposedException(nameof(ShiftSimulation));
             if(newAttemptId<=setup.AttemptId)throw new ArgumentException("Retry requires a strictly newer attempt context.");
-            var fresh=new ShiftSimulation(new ShiftSetup(newAttemptId,layout,menu,crew,Checkpoint,setup.IsExplicitDemand?setup.Demand:null,setup.Seed,setup.CompletedShifts,setup.Rules,setup.Recipes,setup.CatalogVersion,setup.Goal,setup.GeneratedDemandCount),workPolicy);
+            var fresh=new ShiftSimulation(new ShiftSetup(newAttemptId,layout,menu,crew,Checkpoint,setup.IsExplicitDemand?setup.Demand:null,setup.Seed,setup.CompletedShifts,setup.Rules,setup.Recipes,setup.CatalogVersion,setup.Goal,setup.GeneratedDemandCount,setup.DemandVersion),workPolicy);
             fresh.cart=cart.ToArray();Dispose();return fresh;
         }
         public void Dispose()

@@ -26,13 +26,17 @@ namespace RHK.Application.Contracts
         public int Delivered { get; }
         public int Lost { get; }
         public int Missed { get; }
+        public int StopListDeclined {get;}
+        public bool HasDemandBreakdown {get;}
+        public int OtherMissed=>Missed-StopListDeclined;
+        public string DemandVersion {get;}
         public int Money { get; }
         public int Stars { get; }
         public bool GoalReached { get; }
         public CampaignResultView(int shiftNumber,int delivered,int lost,int missed,int money,int stars,bool goalReached)
         {ShiftNumber=shiftNumber;Delivered=delivered;Lost=lost;Missed=missed;Money=money;Stars=stars;GoalReached=goalReached;}
         public CampaignResultView(ResultSave result):this(result.ShiftNumber,result.Delivered,result.Lost,result.Missed,result.Money,result.Stars,result.GoalReached)
-        {Revenue=result.Revenue;PurchaseCost=result.PurchaseCost;FixedCosts=result.FixedCosts;Fines=result.Fines;ConsumedIngredientCost=result.ConsumedIngredientCost;DeliveredElapsedTicks=result.DeliveredElapsedTicks;WaitingStationTicks=result.WaitingStationTicks;WaitingChefTicks=result.WaitingChefTicks;TransportTicks=result.TransportTicks;WorkingTicks=result.WorkingTicks;}
+        {StopListDeclined=result.StopListDeclined;HasDemandBreakdown=result.HasDemandBreakdown;DemandVersion=result.DemandVersion;Revenue=result.Revenue;PurchaseCost=result.PurchaseCost;FixedCosts=result.FixedCosts;Fines=result.Fines;ConsumedIngredientCost=result.ConsumedIngredientCost;DeliveredElapsedTicks=result.DeliveredElapsedTicks;WaitingStationTicks=result.WaitingStationTicks;WaitingChefTicks=result.WaitingChefTicks;TransportTicks=result.TransportTicks;WorkingTicks=result.WorkingTicks;}
     }
     public sealed class CampaignShiftView
     {

@@ -65,7 +65,7 @@ namespace RHK.UI
         }
         private void RenderCampaign(GameSnapshot state)
         {
-            var campaign=state.Campaign;var condition=screen.Q<Label>("shift-condition");if(condition!=null)condition.text=campaign.Condition;screen.Q<Button>("continue-game")?.SetEnabled(state.HasCampaign);var progressButton=screen.Q<Button>("campaign-progress");if(progressButton!=null)progressButton.style.display=state.HasCampaign?DisplayStyle.Flex:DisplayStyle.None;var badge=screen.Q<Label>("save-status");
+            var campaign=state.Campaign;var condition=screen.Q<Label>("shift-condition");if(condition!=null)condition.text=state.DemandOutlook==null?campaign.Condition:DemandAnnouncement(state);screen.Q<Button>("continue-game")?.SetEnabled(state.HasCampaign);var progressButton=screen.Q<Button>("campaign-progress");if(progressButton!=null)progressButton.style.display=state.HasCampaign?DisplayStyle.Flex:DisplayStyle.None;var badge=screen.Q<Label>("save-status");
             if(badge!=null)badge.text=campaign.IsVolatile?localization.Text("text.d11f55d19b11"):campaign.SaveStatus==CampaignSaveStatus.WriteBlocked?localization.Text("text.a08cbcbf0e76"):campaign.SaveStatus==CampaignSaveStatus.Busy?localization.Text("text.9c27c381dd8b"):"";
             if(campaign.IsVolatile)feedback.text=localization.Text("text.015c0316e05e", feedback.text);
             if(campaign.SaveStatus==CampaignSaveStatus.WriteBlocked)feedback.text=campaign.SaveMessage;

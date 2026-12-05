@@ -438,6 +438,25 @@ namespace RHK.Tests.G4
             }
             Assert.That(failures,Is.Empty,string.Join("\n\n",failures));
         }
+        [UnityTest] public IEnumerator DecisionWarningsAndWaitingReasonsStayVisibleAtNarrowAndFullHdSizes()
+        {
+            var viewport=new ViewportUiScale(settings);
+            foreach(var size in new[]{new Vector2Int(713,718),new Vector2Int(1920,1080)})
+            {
+                panel?.Dispose();settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}
+                headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;viewport.SetPreferred(1);
+                source.Publish(Data(GamePage.Service,richFixture:true,activeCount:6,outlook:CampaignScenarios.Outlook(6,150),decisionFixture:true));
+                panel=new GamePanel(Root,source,new Audio(),()=>{},()=>{},applyScale:viewport.SetPreferred,campaignActions:flow);yield return null;yield return null;yield return null;
+                var warning=Root.Q<Label>("shift-condition");Assert.That(warning.text,Does.Contain("Через 25"));Contained(warning.worldBound,Root.worldBound,"public wave warning");
+                foreach(var ticket in Root.Query(className:"source-order-ticket").ToList())
+                {Assert.That(ticket.Q<Label>("order-stage").text,Does.Contain("Ожидает станцию"));RequireVisibleGeometry(ticket.Q("order-stage"),"reason visible under pressure");Contained(ticket.Q("order-stage").worldBound,Root.worldBound,"visible reason");}
+                var stop=Root.Q<Label>(className:"stop-list-hint");Assert.That(stop.text,Does.Contain("открыт"));Contained(stop.worldBound,Root.worldBound,"admission states");
+                Submit(Root.Q<Button>("priority-1"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.TogglePriority));
+                var close=Root.Query<Button>().ToList().First(b=>b.name.StartsWith("close-recipe-"));Submit(close);Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.SetRecipeClosed));Assert.That(source.Actions.Last().Flag,Is.True);
+                yield return new WaitForEndOfFrame();var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;
+                string target="../outputs/SHIFT-DECISIONS-QA/ui/";System.IO.Directory.CreateDirectory(target);System.IO.File.WriteAllBytes(target+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);
+            }
+        }
         private static bool Displayed(VisualElement element)
         {
             for(var current=element;current!=null;current=current.parent)if(current.resolvedStyle.display==DisplayStyle.None||current.resolvedStyle.visibility==Visibility.Hidden)return false;
@@ -855,15 +874,15 @@ namespace RHK.Tests.G4
         private string Text()=>string.Join("\n",Root.Query<Label>().ToList().Select(label=>label.text));
         private static void Submit(VisualElement element)
         {Assert.That(element,Is.Not.Null);using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=element;element.SendEvent(submit);}}
-        private static GameSnapshot Data(GamePage page,CampaignSaveStatus status=CampaignSaveStatus.Ready,UpgradeFlags selected=UpgradeFlags.None,UpgradeFlags owned=UpgradeFlags.None,bool allowed=true,bool hasBackup=false,bool complete=false,TutorialStep tutorial=TutorialStep.Complete,bool tutorialVisible=false,PauseReason pause=PauseReason.None,bool includeResult=true,bool volatileMode=false,string campaignTitle=null,string campaignCondition=null,bool richFixture=false,string selectedStation="fridge",int shiftMoney=74,int activeCount=3,bool cartPaid=false,string[] draftMenu=null,EquipmentSnapshot equipment=null,IEnumerable<PreparationIssue> preparationIssues=null,bool simultaneousWork=false,IEnumerable<string> closedRecipes=null)
+        private static GameSnapshot Data(GamePage page,CampaignSaveStatus status=CampaignSaveStatus.Ready,UpgradeFlags selected=UpgradeFlags.None,UpgradeFlags owned=UpgradeFlags.None,bool allowed=true,bool hasBackup=false,bool complete=false,TutorialStep tutorial=TutorialStep.Complete,bool tutorialVisible=false,PauseReason pause=PauseReason.None,bool includeResult=true,bool volatileMode=false,string campaignTitle=null,string campaignCondition=null,bool richFixture=false,string selectedStation="fridge",int shiftMoney=74,int activeCount=3,bool cartPaid=false,string[] draftMenu=null,EquipmentSnapshot equipment=null,IEnumerable<PreparationIssue> preparationIssues=null,bool simultaneousWork=false,IEnumerable<string> closedRecipes=null,DemandOutlook outlook=null,bool decisionFixture=false)
         {
             var plan=CampaignPlans.Default();var stations=plan.Stations.Select(s=>new StationPlacement(s.Id,s.ZoneId,(StationKind)s.Kind,new Cell(s.X,s.Y),s.Rotation)).ToArray();
             var cells=Enumerable.Range(0,8).SelectMany(y=>Enumerable.Range(0,10).Select(x=>new Cell(x,y)));var layout=new KitchenLayout(10,8,new[]{new ZoneDefinition("kitchen",cells,new Cell(2,0))},stations);
             var crew=plan.Crew.Select(c=>new ChefAssignment(c.ChefId,c.ZoneId,new Cell(c.X,c.Y))).ToArray();
             var phase=page==GamePage.Service?ShiftPhase.Running:page==GamePage.Results?ShiftPhase.Closed:ShiftPhase.Preparation;
             var orderRecipes=draftMenu??(activeCount>3?new[]{"cheese-salad","sandwich","stew"}:new[]{"salad","burger","soup"});
-            var orderViews=richFixture&&page==GamePage.Service?Enumerable.Range(0,activeCount).Select(index=>new OrderSnapshot(index+1,orderRecipes[index%3],"kitchen",index*50,650+index*50,0,0,OrderStatus.Active)).ToArray():Array.Empty<OrderSnapshot>();
-            int sampleTick=activeCount>3?600:100;int goal=complete||activeCount>3?14:6;int potential=complete||activeCount>3?20:10;
+            var orderViews=richFixture&&page==GamePage.Service?Enumerable.Range(0,activeCount).Select(index=>new OrderSnapshot(index+1,orderRecipes[index%3],"kitchen",decisionFixture?index*10:index*50,650+index*50,0,0,OrderStatus.Active,waitReason:decisionFixture?OrderWaitReason.Station:OrderWaitReason.None)).ToArray():Array.Empty<OrderSnapshot>();
+            int sampleTick=outlook?.Tick??(activeCount>3?600:100);int goal=complete||activeCount>3?14:6;int potential=complete||activeCount>3?20:10;
             var taskViews=richFixture&&page==GamePage.Service?new[]{new TaskSnapshot(1,1,"anya","fridge",TaskKind.Pickup,TaskPhase.Working,sampleTick-5,sampleTick+5,50,0,new[]{stations.Single(station=>station.Id=="fridge").Access})}:Array.Empty<TaskSnapshot>();
             if(simultaneousWork)taskViews=taskViews.Concat(new[]{new TaskSnapshot(2,2,"timur","prep-counter",TaskKind.Work,TaskPhase.Working,sampleTick-10,sampleTick+30,0,0,new[]{stations.Single(station=>station.Id=="prep-counter").Access})}).ToArray();
             var chefViews=taskViews.Length>0?new[]{new ChefSnapshot("anya","kitchen",stations.Single(station=>station.Id=="fridge").Access,1,IdleReason.None),new ChefSnapshot("timur","kitchen",new Cell(4,5),0,IdleReason.NoCompatibleSkill)}:Array.Empty<ChefSnapshot>();
@@ -887,7 +906,7 @@ namespace RHK.Tests.G4
             var result=includeResult&&activeCount<=3?new CampaignResultView(new ResultSave{ShiftNumber=complete?6:1,Delivered=complete?14:6,Missed=4,PotentialDemand=complete?20:10,Money=74,Stars=1,GoalReached=true,Revenue=84,FixedCosts=50}):null;
             var previous=richFixture&&page==GamePage.Results?new CampaignResultView(new ResultSave{ShiftNumber=1,AttemptId=1,Seed=1,Delivered=6,Missed=4,PotentialDemand=10,Revenue=84,PurchaseCost=30,FixedCosts=50,Money=224,Stars=1,GoalReached=true,DeliveredElapsedTicks=3000,ConsumedIngredientCost=30}):null;
             var campaign=new CampaignSnapshot(complete||activeCount>3?6:1,campaignTitle??(richFixture?"Ограниченная поставка":"QA вечер"),campaignCondition??(richFixture?"Можно купить не более 5 единиц мяса за подготовку. Остатки прошлой смены доступны.":"QA условие"),potential,goal,isComplete:complete,canReplayCompleted:true,canAdvance:allowed,selectedUpgrade:selected,ownedUpgrades:owned,upgradeQuote:new ResourceQuote(14,60,allowed?14:13,Array.Empty<StockItem>()),saveStatus:status,saveMessage:"Тестовый режим сохранения",tutorial:tutorial,tutorialVisible:tutorialVisible,currentResult:result,hasValidBackup:hasBackup,previousAttempt:previous,isVolatile:volatileMode,shifts:ShiftDefinition.Baseline.Select(d=>new CampaignShiftView(d.Number,d.DemandCount,d.Goal)));
-            return new GameSnapshot(page,shift,layout,recipes,people,richFixture?new[]{new CartLine("vegetables","Овощи",3,4,0),new CartLine("greens","Зелень",2,3,0),new CartLine("bun","Булочка",2,3,0),new CartLine("meat","Мясо",5,3,0),new CartLine("broth","Бульон",4,4,0),new CartLine("cheese","Сыр",4,3,0)}:new[]{new CartLine("vegetables","Овощи",3,0,0)},orderRecipes,new[]{"anya","timur"},issues:preparationIssues,selectedStationId:selectedStation,selectedChefId:"anya",hasCampaign:true,canStart:true,cartPaid:cartPaid,campaign:campaign,equipment:equipment);
+            return new GameSnapshot(page,shift,layout,recipes,people,richFixture?new[]{new CartLine("vegetables","Овощи",3,4,0),new CartLine("greens","Зелень",2,3,0),new CartLine("bun","Булочка",2,3,0),new CartLine("meat","Мясо",5,3,0),new CartLine("broth","Бульон",4,4,0),new CartLine("cheese","Сыр",4,3,0)}:new[]{new CartLine("vegetables","Овощи",3,0,0)},orderRecipes,new[]{"anya","timur"},issues:preparationIssues,selectedStationId:selectedStation,selectedChefId:"anya",hasCampaign:true,canStart:true,cartPaid:cartPaid,campaign:campaign,equipment:equipment,demandOutlook:outlook);
         }
         private sealed class ArtworkSpy : IUiArtwork
         {

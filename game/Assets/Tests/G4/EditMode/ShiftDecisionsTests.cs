@@ -1,0 +1,67 @@
+using System;
+using System.Linq;
+using NUnit.Framework;
+using RHK.Application;
+using RHK.Application.Contracts;
+using RHK.Orders;
+using RHK.Orders.Contracts;
+using RHK.Core;
+using RHK.Campaign.Contracts;
+using RHK.Kitchen.Contracts;
+using RHK.Staff.Contracts;
+namespace RHK.Tests.G4
+{
+ public sealed class ShiftDecisionsTests
+ {
+  [TestCase(1,249,false)] [TestCase(1,250,true)] [TestCase(2,149,false)] [TestCase(2,150,true)] [TestCase(2,399,true)] [TestCase(2,400,false)] [TestCase(6,849,false)] [TestCase(6,850,true)]
+  public void WarningChangesAtExactPublicBoundary(int shift,int tick,bool warning)
+  {Assert.That(CampaignScenarios.Outlook(shift,tick).IsWarning,Is.EqualTo(warning));}
+  [Test] public void LastPhaseIsACompletionPeriodAndSixthWaveBiasChanges()
+  {
+   Assert.That(CampaignScenarios.Outlook(6,400).Bias,Is.EqualTo(DemandBias.Hot));Assert.That(CampaignScenarios.Outlook(6,1100).Bias,Is.EqualTo(DemandBias.Cold));
+   Assert.That(CampaignScenarios.Outlook(6,1699).IsFinishing,Is.False);Assert.That(CampaignScenarios.Outlook(6,1700).IsFinishing,Is.True);
+   Assert.That(CampaignScenarios.Outlook(6,2400).NextBurstTick,Is.Null);
+  }
+  [Test] public void GeneratorRejectsDiscontinuousPhases()
+  {Assert.Throws<ArgumentException>(()=>DemandSchedule.GeneratePhased(1,new[]{"salad","burger","soup"},new[]{new DemandPhase(0,100,1),new DemandPhase(101,200,1)},new System.Collections.Generic.HashSet<string>{"burger","soup"}));}
+  [Test] public void StopListDoesNotChangeAcceptedWorkOrTransferRejectedRequestsAndRetryClearsIt()
+  {
+   using(var sim=Create(new[]{new DemandRequest(1,1,"salad"),new DemandRequest(2,2,"burger"),new DemandRequest(3,3,"salad"),new DemandRequest(4,4,"salad")}))
+   {
+    Start(sim);sim.Step();Assert.That(sim.Snapshot.Orders.Count,Is.EqualTo(1));
+    Assert.That(sim.Execute(new ShiftCommand(1,2,ShiftCommandKind.SetRecipeClosed,"salad",true)).Succeeded,Is.True);
+    sim.Step();sim.Step();Assert.That(sim.Snapshot.Orders.Select(o=>o.Id),Is.EquivalentTo(new long[]{1,2}));Assert.That(sim.Snapshot.StopListDeclined,Is.EqualTo(1));
+    sim.Execute(new ShiftCommand(1,3,ShiftCommandKind.SetRecipeClosed,"salad",false));sim.Step();Assert.That(sim.Snapshot.Orders.Select(o=>o.Id),Is.EquivalentTo(new long[]{1,2,4}));
+    while(sim.CanAdvance)sim.Step();Assert.That(sim.Snapshot.Orders.Single(o=>o.Id==1).Status,Is.EqualTo(OrderStatus.Delivered));
+    Assert.That(sim.Snapshot.Events.Count(e=>e.Kind==SimulationEventKind.StopListDeclined&&e.OrderId==3),Is.EqualTo(1));Assert.That(sim.Snapshot.OtherMissed,Is.Zero);
+    Assert.That(sim.Snapshot.Fines,Is.EqualTo(sim.Snapshot.Lost*2));Assert.That(sim.Snapshot.Delivered+sim.Snapshot.Lost+sim.Snapshot.Missed,Is.EqualTo(4));
+    using(var retry=sim.Retry(2)){Assert.That(retry.Snapshot.ClosedRecipes,Is.Empty);Assert.That(retry.Snapshot.StopListDeclined,Is.Zero);Assert.That(retry.Snapshot.DemandVersion,Is.EqualTo(CampaignScenarios.Version));}
+   }
+  }
+  [Test] public void PriorityChangesTheNextAvailableClaimWithoutPreemptingTheOwnedTask()
+  {
+   using(var sim=Create(new[]{new DemandRequest(1,1,"salad"),new DemandRequest(2,1,"burger"),new DemandRequest(3,1,"soup")}))
+   {
+    Start(sim);sim.Step();var owned=sim.Snapshot.Tasks.Select(t=>t.Id).ToArray();var unclaimed=sim.Snapshot.Orders.Last(o=>!sim.Snapshot.Tasks.Any(t=>t.OrderId==o.Id));
+    sim.Execute(new ShiftCommand(1,2,ShiftCommandKind.TogglePriority,unclaimed.Id.ToString()));Assert.That(sim.Snapshot.Tasks.Select(t=>t.Id),Is.EquivalentTo(owned));
+    int from=sim.Snapshot.Tick;while(sim.CanAdvance&&!sim.Snapshot.Events.Any(e=>e.Kind==SimulationEventKind.TaskAssigned&&e.Tick>from&&e.OrderId==unclaimed.Id))sim.Step();
+    Assert.That(sim.Snapshot.Events.Any(e=>e.Kind==SimulationEventKind.TaskAssigned&&e.OrderId==unclaimed.Id),Is.True);
+    Assert.That(sim.Snapshot.Tasks.Select(t=>t.ChefId),Is.Unique);Assert.That(sim.Snapshot.Tasks.Select(t=>t.StationId),Is.Unique);
+   }
+  }
+  [Test] public void CampaignKernelDoesNotStartADefinitelyImpossibleChainAndExpiresWithoutConsumingRaw()
+  {
+   using(var sim=Create(new[]{new DemandRequest(1,1,"burger")},patience:5))
+   {Start(sim);while(sim.CanAdvance)sim.Step();Assert.That(sim.Snapshot.Events.Any(e=>e.Kind==SimulationEventKind.TaskAssigned),Is.False);Assert.That(sim.Snapshot.Stock.Sum(s=>s.Consumed),Is.Zero);Assert.That(sim.Snapshot.Lost,Is.EqualTo(1));Assert.That(sim.Snapshot.StopListDeclined,Is.Zero);}
+  }
+  private static void Start(ShiftSimulation s){Assert.That(s.Execute(new ShiftCommand(1,1,ShiftCommandKind.Start)).Succeeded,Is.True);}
+  private static ShiftSimulation Create(DemandRequest[] demand,int patience=650)
+  {
+   var cells=Enumerable.Range(0,8).SelectMany(y=>Enumerable.Range(0,10).Select(x=>new Cell(x,y)));
+   var stations=new[]{new StationPlacement("fridge","zone",StationKind.Fridge,new Cell(0,6)),new StationPlacement("prep","zone",StationKind.Prep,new Cell(0,2)),new StationPlacement("stove","zone",StationKind.Stove,new Cell(4,6)),new StationPlacement("assembly","zone",StationKind.Assembly,new Cell(4,1)),new StationPlacement("hatch","zone",StationKind.Hatch,new Cell(6,8))};
+   var layout=new KitchenLayout(10,8,new[]{new ZoneDefinition("zone",cells,new Cell(2,6))},stations);
+   var stock=new[]{"vegetables","greens","bun","meat","broth","cheese"}.Select(id=>new StockItem("zone",id,20));
+   return new ShiftSimulation(new ShiftSetup(1,layout,new[]{"salad","burger","soup"},new[]{new ChefAssignment("anya","zone",new Cell(2,6)),new ChefAssignment("timur","zone",new Cell(4,5))},new AttemptCheckpoint(220,stock),demand,rules:new SimulationRules(patienceTicks:patience),recipes:PlanningRecipes.All,catalogVersion:PlanningRecipes.Version,goal:1,demandVersion:CampaignScenarios.Version));
+  }
+ }
+}

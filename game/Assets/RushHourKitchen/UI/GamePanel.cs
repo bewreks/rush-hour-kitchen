@@ -226,6 +226,7 @@ namespace RHK.UI
             {
                 RenderOrders(state);
                 foreach(var pair in crewButtons){var chef=state.Shift.Chefs.FirstOrDefault(c=>c.Id==pair.Key);var option=state.Crew.FirstOrDefault(c=>c.Id==pair.Key);pair.Value.text=localization.Text("text.1fd54b926781", (option?.Name??localization.Text("text.76f7f37026c6")), (chef?.TaskId>0?localization.Text("text.0232a305412b"):IdleText(chef?.IdleReason??IdleReason.NoAcceptedOrder)), option?.Skills);pair.Value.EnableInClassList("selected",state.SelectedChefId==pair.Key);}
+                var stopStatus=screen.Q<Label>(className:"stop-list-hint");if(stopStatus!=null)stopStatus.text=StopListStatus(state);
                 foreach(var id in state.DraftMenu){var recipe=state.Recipes.FirstOrDefault(r=>r.Id==id);screen.Q<Button>("close-recipe-"+id).text=(recipe?.Name??id)+(state.Shift.ClosedRecipes.Contains(id)?localization.Text("text.9f023910f405"):localization.Text("text.87c9e3d56df0"));}
                 screen.Q<Button>("pause-shift").text=state.Shift.PauseReasons==PauseReason.None?localization.Text("text.21391816d995"):localization.Text("text.82f90475ec2b");
                 RefreshStationProgress(state);
@@ -251,9 +252,9 @@ namespace RHK.UI
                 }
                 int remaining=Math.Max(0,order.DeadlineTick-state.Shift.Tick);
                 row.Q<Label>("order-title").text=state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId;
-                row.Q<Label>("order-stage").text=StationName(ExpectedStation(state,order));
+                row.Q<Label>("order-stage").text=ExpectedStation(state,order)==StationKind.Hatch?localization.Text("text.5bdbced1ba78"):StationName(ExpectedStation(state,order));
                 row.Q<Label>("order-time").text=localization.Text("text.4e3722729b4f", remaining/10f);
-                row.Q<Label>("order-note").text=remaining<200?localization.Text("text.a8b545dcea3f"):localization.Text("text.93d8aae664e5");
+                row.Q<Label>("order-note").text=OrderWaitingText(order);if(dense)row.Q<Label>("order-stage").text+="\n"+OrderWaitingText(order);row.tooltip=OrderWaitingText(order);
                 bool priority=state.Shift.PriorityOrderId==order.Id;var priorityButton=row.Q<Button>();priorityButton.text=priority?localization.Text("text.9bc6e4a80208"):localization.Text("text.0e5ac36d3f46");priorityButton.EnableInClassList("selected",priority);
                 row.Q<ProgressBar>().value=100f*remaining/Math.Max(1,order.DeadlineTick-order.ArrivalTick);
                 row.EnableInClassList("urgent",remaining<100);row.EnableInClassList("warning",remaining>=100&&remaining<200);row.style.width=dense?Length.Percent(31.5f):Length.Percent(100);
@@ -447,7 +448,7 @@ namespace RHK.UI
         private string Title(GamePage page)=>page==GamePage.Campaign?localization.Text("text.1990841fbcb9"):page==GamePage.Upgrades?localization.Text("text.d04cfd9e2bb5"):page==GamePage.Recovery?localization.Text("text.7188791af402"):page==GamePage.MainMenu?localization.Text("text.021ded1636d2"):page==GamePage.Menu?localization.Text("text.153ca6558f7b"):page==GamePage.Shopping?localization.Text("text.ef6f31ba424c"):page==GamePage.Kitchen?localization.Text("text.8779b3ccbd8b"):page==GamePage.Service?localization.Text("text.41477f2aa594"):localization.Text("text.537dbc601138");
         private string StationName(StationKind kind)=>kind==StationKind.Fridge?localization.Text("text.9ac26d16d02d"):kind==StationKind.Prep?localization.Text("text.3fdf7bc304ae"):kind==StationKind.Stove?localization.Text("text.ceca0b6fe220"):kind==StationKind.Assembly?localization.Text("text.8c39bb691b95"):localization.Text("text.eba0254cb6ac");
         private string IdleText(IdleReason reason)
-        {switch(reason){case IdleReason.WaitingForProduct:return localization.Text("text.968ca3b9d820");case IdleReason.StationBusy:return localization.Text("text.ba5616c97284");case IdleReason.Unreachable:return localization.Text("text.f0509dc7a30e");case IdleReason.NoCompatibleSkill:return localization.Text("text.af30f432b657");default:return localization.Text("text.996d33152c52");}}
+        {switch(reason){case IdleReason.NoFeasibleDeadline:return localization.Text("text.69fec840ac5e");case IdleReason.WaitingForProduct:return localization.Text("text.968ca3b9d820");case IdleReason.StationBusy:return localization.Text("text.ba5616c97284");case IdleReason.Unreachable:return localization.Text("text.f0509dc7a30e");case IdleReason.NoCompatibleSkill:return localization.Text("text.af30f432b657");default:return localization.Text("text.996d33152c52");}}
         private string PauseText(PauseReason reason)
         {if((reason&PauseReason.Tutorial)!=0)return localization.Text("text.00e9ad0bb1c3");if((reason&PauseReason.Settings)!=0)return localization.Text("text.e66b945a2d41");if((reason&PauseReason.Focus)!=0)return localization.Text("text.d831c030e3c6");return localization.Text("text.49e94329806c");}
         private string IssueText(PreparationIssue issue,GameSnapshot state)

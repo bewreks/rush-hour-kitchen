@@ -12,7 +12,17 @@ namespace RHK.Application
     /// <summary>Versioned technical authoring, subject to playtesting; baseline counts/goals are unchanged.</summary>
     public static class CampaignScenarios
     {
-        public const string Version = "campaign-planning-v2";
+        public const string Version = ShiftDemandProfiles.Version;
+        public static RHK.Application.Contracts.DemandOutlook Outlook(int shift,int tick)=>ShiftDemandProfiles.Outlook(shift,tick);
+        public static RHK.Application.Contracts.DemandOutlook Outlook(int shift,uint seed,IEnumerable<string> menu,int tick)
+        {
+            var view=Outlook(shift,tick);var potential=Generate(shift,seed,menu);var hot=PlanningRecipes.All.Where(r=>r.Steps.Any(s=>s.Station==StationKind.Stove)).Select(r=>r.Id).ToHashSet(StringComparer.Ordinal);
+            DemandBias Bias(int from,int until)
+            {var requests=potential.Where(r=>r.AtTick>=from&&r.AtTick<until).ToArray();int n=requests.Count(r=>hot.Contains(r.RecipeId));return requests.Length==0?DemandBias.Balanced:n*3>=requests.Length*2?DemandBias.Hot:(requests.Length-n)*3>=requests.Length*2?DemandBias.Cold:DemandBias.Balanced;}
+            int nextEnd=2400;if(view.NextBurstTick.HasValue){var phases=ShiftDemandProfiles.Phases(shift).Where(p=>p.FromTick>=view.NextBurstTick.Value).SkipWhile(p=>p.FromTick!=view.NextBurstTick.Value).TakeWhile(p=>p.IsBurst).ToArray();nextEnd=phases.Last().UntilTick;}
+            return new RHK.Application.Contracts.DemandOutlook(view.FromTick,view.UntilTick,view.IsBurst,view.IsFinishing,Bias(view.FromTick,view.UntilTick),view.NextBurstTick,view.NextBurstTick.HasValue?Bias(view.NextBurstTick.Value,nextEnd):DemandBias.Balanced,view.WarningLeadTicks,tick,view.LastArrivalTick);
+        }
+
         public static readonly Cell RestrictedCell = new Cell(3, 4);
         private static readonly string[] Titles = { RHK.Localization.DefaultText.Text("text.3ef40716c408"), RHK.Localization.DefaultText.Text("text.eb5bda980973"), RHK.Localization.DefaultText.Text("text.5697a8c2aac9"), RHK.Localization.DefaultText.Text("text.46851501c97e"), RHK.Localization.DefaultText.Text("text.aa12c6fb81d2"), RHK.Localization.DefaultText.Text("text.cf3c91cee3bf") };
         private static readonly string[] Conditions = {
@@ -30,7 +40,7 @@ namespace RHK.Application
         public static uint Seed(int shiftNumber) { Definition(shiftNumber); return (uint)shiftNumber; }
         public static string Title(int shiftNumber) { Definition(shiftNumber); return Titles[shiftNumber - 1]; }
         public static string Condition(int shiftNumber) { Definition(shiftNumber); return Conditions[shiftNumber - 1]; }
-        public static int MeatPurchaseLimit(int shiftNumber) { Definition(shiftNumber); return int.MaxValue; }
+        public static int MeatPurchaseLimit(int shiftNumber) { Definition(shiftNumber); return shiftNumber==5?ShiftDemandProfiles.MeatLimitShift5:int.MaxValue; }
         public static KitchenLayout ApplyLayout(int shiftNumber, KitchenLayout plan, bool removePreviousScenarioRestriction = false)
         {
             Definition(shiftNumber);
@@ -43,7 +53,7 @@ namespace RHK.Application
         {
             Definition(shiftNumber);var ids=menu.ToArray();if(ids.Length!=3||ids.Distinct().Count()!=3||ids.Any(id=>!PlanningRecipes.All.Any(r=>r.Id==id)))return false;
             int hot=ids.Count(id=>PlanningRecipes.All.Single(r=>r.Id==id).Steps.Any(s=>s.Station==StationKind.Stove));
-            return shiftNumber==5?hot==0:shiftNumber==6?hot>0&&hot<3:shiftNumber==3||shiftNumber==4?hot>=2:true;
+            return shiftNumber==5?hot<3:shiftNumber==6?hot>0&&hot<3:shiftNumber==3||shiftNumber==4?hot>=2:true;
         }
         private static IReadOnlyList<DemandRequest> AssignTargets(int shiftNumber,IEnumerable<DemandRequest> requests)
             =>Array.AsReadOnly(requests.Select(r=>new DemandRequest(r.Id,r.AtTick,r.RecipeId,shiftNumber>=5?(r.Id%2==1?"serving-hatch-west":"serving-hatch-east"):"serving-hatch")).ToArray());
@@ -54,30 +64,9 @@ namespace RHK.Application
             var ids = selectedMenu.OrderBy(s => s, StringComparer.Ordinal).ToArray();
             if (ids.Length != 3 || ids.Distinct(StringComparer.Ordinal).Count() != 3 || ids.Any(id => !PlanningRecipes.All.Any(r => r.Id == id)))
                 throw new ArgumentException("A campaign schedule requires three distinct known recipe IDs.", nameof(selectedMenu));
-            if (shiftNumber == 3)
-            {
-                var weights = ids.ToDictionary(id => id, id => PlanningRecipes.All.Single(r => r.Id == id).Steps.Any(s => s.Station == StationKind.Stove) ? 2 : 1, StringComparer.Ordinal);
-                return AssignTargets(shiftNumber,DemandSchedule.Generate(seed, ids, definition.DemandCount, weights: weights));
-            }
-            if (shiftNumber != 2 && shiftNumber != 6) return AssignTargets(shiftNumber,DemandSchedule.Generate(seed, ids, definition.DemandCount));
-            uint state = seed;
-            uint Next() { state = unchecked(state * 1664525u + 1013904223u); return state; }
-            var requests = new List<DemandRequest>();
-            void Segment(int from, int until, int count)
-            {
-                for (int i = 0; i < count; i++)
-                {
-                    int begin = from + (until - from) * i / count;
-                    int end = from + (until - from) * (i + 1) / count;
-                    int tick = begin + (int)(Next() % (uint)(end - begin));
-                    string recipe = ids[Next() % (uint)ids.Length];
-                    requests.Add(new DemandRequest(requests.Count + 1, tick, recipe));
-                }
-            }
-            if (shiftNumber == 2) { Segment(0, 700, 3); Segment(700, 1050, 7); Segment(1050, 2100, 4); }
-            else { Segment(0, 400, 3); Segment(400, 700, 6); Segment(700, 1200, 3); Segment(1200, 1500, 6); Segment(1500, 2100, 2); }
-            if (requests.Count != definition.DemandCount) throw new InvalidOperationException("Authored demand count differs from the baseline.");
-            return AssignTargets(shiftNumber,requests);
+            var hot=PlanningRecipes.All.Where(r=>r.Steps.Any(s=>s.Station==StationKind.Stove)).Select(r=>r.Id).ToHashSet(StringComparer.Ordinal);
+            var weights=ids.ToDictionary(id=>id,id=>shiftNumber==3&&hot.Contains(id)?2:1,StringComparer.Ordinal);
+            return AssignTargets(shiftNumber,DemandSchedule.GeneratePhased(seed,ids,ShiftDemandProfiles.Phases(shiftNumber),hot,weights));
         }
     }
 }

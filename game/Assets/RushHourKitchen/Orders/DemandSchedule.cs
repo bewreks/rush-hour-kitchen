@@ -9,6 +9,19 @@ namespace RHK.Orders
     public static class DemandSchedule
     {
         public const string Version="technical-uniform-buckets-v1";
+        public static IReadOnlyList<DemandRequest> GeneratePhased(uint seed,IEnumerable<string> menu,IReadOnlyList<DemandPhase> phases,ISet<string> hot,IReadOnlyDictionary<string,int> weights=null)
+        {
+            if(phases==null||phases.Count==0||phases[0].FromTick!=0||phases.Skip(1).Where((p,i)=>p.FromTick!=phases[i].UntilTick).Any())throw new ArgumentException("Phases must be contiguous");
+            int count=phases.Sum(p=>p.Count);var pool=Generate(seed,menu,count,weights:weights).Select(r=>r.RecipeId).ToList();var result=new List<DemandRequest>();uint state=seed^0x9e3779b9u;
+            uint Next(){state=unchecked(state*1664525u+1013904223u);return state;}
+            foreach(var phase in phases)for(int i=0;i<phase.Count;i++)
+            {
+                int begin=phase.FromTick+(phase.UntilTick-phase.FromTick)*i/phase.Count,end=phase.FromTick+(phase.UntilTick-phase.FromTick)*(i+1)/phase.Count;
+                int index=phase.Bias==DemandBias.Balanced?0:pool.FindIndex(id=>hot.Contains(id)==(phase.Bias==DemandBias.Hot));if(index<0)index=0;
+                string recipe=pool[index];pool.RemoveAt(index);result.Add(new DemandRequest(result.Count+1,begin+(int)(Next()%(uint)(end-begin)),recipe));
+            }
+            return result.AsReadOnly();
+        }
         public static IReadOnlyList<DemandRequest> Generate(uint seed,IEnumerable<string> menu,int count,int acceptUntilTick=2100,IReadOnlyDictionary<string,int> weights=null)
         {
             var ids=menu.OrderBy(s=>s,StringComparer.Ordinal).ToArray();

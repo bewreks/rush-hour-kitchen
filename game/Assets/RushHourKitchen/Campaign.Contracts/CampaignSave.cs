@@ -68,6 +68,9 @@ namespace RHK.Campaign.Contracts
         public int Delivered;
         public int Lost;
         public int Missed;
+        public int StopListDeclined;
+        public bool HasDemandBreakdown;
+        public string DemandVersion;
         public int PotentialDemand;
         public int Stars;
         public int Revenue;

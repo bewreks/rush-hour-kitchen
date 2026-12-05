@@ -358,7 +358,7 @@
     },
     {
       "key": "text.1cf564817e28",
-      "value": "Выберите три холодных блюда",
+      "value": "Хотя бы одно холодное блюдо; купить не более 3 порций мяса",
       "sources": [
         "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs:41"
       ]
@@ -2058,14 +2058,14 @@
     },
     {
       "key": "text.9bc6e4a80208",
-      "value": "В приоритете",
+      "value": "Снять приоритет",
       "sources": [
         "game/Assets/RushHourKitchen/UI/GamePanel.cs:255"
       ]
     },
     {
       "key": "text.9bded379cae6",
-      "value": "Только холодные блюда. Два окна выдачи; заказы закреплены за своим окном.",
+      "value": "Холодный акцент. Закупка мяса: максимум 3; остатки сохраняются. Два окна выдачи.",
       "sources": [
         "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs:23"
       ]
@@ -2271,7 +2271,7 @@
     },
     {
       "key": "text.aa12c6fb81d2",
-      "value": "Холодный вечер",
+      "value": "Мясо на счету",
       "sources": [
         "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs:17",
         "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:203"
@@ -3332,6 +3332,167 @@
       "value": "Загрузка кухни: {0}%",
       "sources": [
         "WebGLTemplates/G4/index.html"
+      ]
+    },
+    {
+      "key": "text.7905e37165b5",
+      "value": "горячие блюда",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.221907617b5b",
+      "value": "холодные блюда",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.2e90a89994e3",
+      "value": "смешанный спрос",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.37b656156aca",
+      "value": "Первый наплыв в {0}:{1:00}; приём до {2}:{3:00}",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.d299f3e35c43",
+      "value": "Через {0} с — наплыв: {1}",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.c5c2c72a73c6",
+      "value": "Приём завершён — закончите принятую очередь",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.720a85506e66",
+      "value": "Наплыв: {0}",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.a0f4fb963c01",
+      "value": "Спокойный поток — можно разгрузить очередь",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.47375978f98a",
+      "value": "Операция идёт",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.4a7facdb2ddf",
+      "value": "Повар несёт продукты",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.3e9496d72b4f",
+      "value": "Ожидает станцию",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.3e934ce0477a",
+      "value": "Ожидает повара",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.ea97e63e3825",
+      "value": "Нет доступной цепочки",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.69fec840ac5e",
+      "value": "Не успевает до выдачи",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.5ca3110a7874",
+      "value": "Приём: {0}",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.70099fd4677a",
+      "value": "закрыт",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.ec1c3400654c",
+      "value": "открыт",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.27c47e276c2e",
+      "value": "Мясо: свободно {0}, резерв {1}",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.04e61d88f755",
+      "value": "Отклонено стоп-листом",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.ed284c5f6bbd",
+      "value": "Не принято: сырьё / доступ",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.484384b06a92",
+      "value": "Упущено (старые итоги)",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.5bdbced1ba78",
+      "value": "Готово к выдаче",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.2a9de0b7de71",
+      "value": "Отказы: стоп-лист {0}, сырьё / доступ {1}",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
       ]
     }
   ],

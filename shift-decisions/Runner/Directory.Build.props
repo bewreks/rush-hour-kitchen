@@ -1,0 +1,1 @@
+<Project><PropertyGroup><BaseOutputPath>../../work/shift-decisions/bin/$(Baseline)/</BaseOutputPath><BaseIntermediateOutputPath>../../work/shift-decisions/obj/$(Baseline)/</BaseIntermediateOutputPath><DefaultItemExcludes>$(DefaultItemExcludes);obj/**;bin/**</DefaultItemExcludes></PropertyGroup></Project>

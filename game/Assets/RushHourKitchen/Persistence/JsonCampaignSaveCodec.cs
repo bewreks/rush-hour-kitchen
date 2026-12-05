@@ -28,18 +28,49 @@ namespace RHK.Persistence
         [Serializable] private sealed class LegacyCampaign
         {
             public int SchemaVersion,GridVersion;public string CatalogVersion,ScenarioVersion,CampaignId;public long Revision,AttemptId,NextAttemptId;public uint Seed;
-            public int Phase,ShiftNumber;public bool CampaignComplete,ResultPending;public LegacyCheckpoint Checkpoint;public PlanSave Plan,NextPlan;public ResultSave CurrentResult;
-            public ResultSave[] CompletedResults,BestResults,PreviousAttempts;public int TutorialCompleted;
+            public int Phase,ShiftNumber;public bool CampaignComplete,ResultPending;public LegacyCheckpoint Checkpoint;public PlanSave Plan,NextPlan;public OldResultSave CurrentResult;
+            public OldResultSave[] CompletedResults,BestResults,PreviousAttempts;public int TutorialCompleted;
         }
         [Serializable] private sealed class LegacyPayload
         { public bool HasData,HasCheckpoint,HasPlan,HasCurrentResult,HasNextPlan;public LegacyCampaign Data; }
+        [Serializable] private sealed class OldResultSave
+    {
+        public int ShiftNumber;
+        public long AttemptId;
+        public uint Seed;
+        public int Money;
+        public int Delivered;
+        public int Lost;
+        public int Missed;
+        public int PotentialDemand;
+        public int Stars;
+        public int Revenue;
+        public int PurchaseCost;
+        public int FixedCosts;
+        public int Fines;
+        public int ConsumedIngredientCost;
+        public long DeliveredElapsedTicks;
+        public int WaitingStationTicks;
+        public int WaitingChefTicks;
+        public int TransportTicks;
+        public int WorkingTicks;
+        public bool GoalReached;
+        public StockSave[] AvailableStock;
+    }
+        [Serializable] private sealed class OldPlanningCampaign
+        {
+            public int SchemaVersion,GridVersion;public string CatalogVersion,ScenarioVersion,CampaignId;public long Revision,AttemptId,NextAttemptId;public uint Seed;
+            public int Phase,ShiftNumber;public bool CampaignComplete,ResultPending;public CheckpointSave Checkpoint;public PlanSave Plan,NextPlan;public OldResultSave CurrentResult;
+            public OldResultSave[] CompletedResults,BestResults,PreviousAttempts;public int TutorialCompleted;
+        }
+        [Serializable] private sealed class OldPlanningPayload {public bool HasData,HasCheckpoint,HasPlan,HasCurrentResult,HasNextPlan;public OldPlanningCampaign Data;}
         public string Encode(CampaignSave save)
         {
             if (save == null) throw new ArgumentNullException(nameof(save));
             string payload = JsonUtility.ToJson(new Payload { HasData = true, HasCheckpoint = save.Checkpoint != null,
                 HasPlan = save.Plan != null, HasCurrentResult = save.CurrentResult != null, HasNextPlan = save.NextPlan != null, Data = save });
-            if(save.SchemaVersion==1)payload=JsonUtility.ToJson(JsonUtility.FromJson<LegacyPayload>(payload));
-            string json = JsonUtility.ToJson(new Envelope { FormatVersion = 1, Payload = payload, Sha256 = Digest(payload) });
+
+            string json = JsonUtility.ToJson(new Envelope { FormatVersion = 2, Payload = payload, Sha256 = Digest(payload) });
             if (json.Length > MaximumCharacters) throw new ArgumentException("Campaign save exceeds its bounded transport size.");
             return json;
         }
@@ -50,12 +81,12 @@ namespace RHK.Persistence
             try
             {
                 var envelope = JsonUtility.FromJson<Envelope>(json);
-                if (envelope == null || envelope.FormatVersion != 1 || string.IsNullOrWhiteSpace(envelope.Payload)
+                if (envelope == null || (envelope.FormatVersion != 1&&envelope.FormatVersion != 2) || string.IsNullOrWhiteSpace(envelope.Payload)
                     || !string.Equals(envelope.Sha256, Digest(envelope.Payload), StringComparison.Ordinal)) return false;
                 var payload = JsonUtility.FromJson<Payload>(envelope.Payload);
                 // This is a machine-authored format, not a general JSON import. Requiring
                 // the complete canonical DTO prevents omitted fields inheriting valid defaults.
-                string canonical=payload?.Data?.SchemaVersion==1?JsonUtility.ToJson(JsonUtility.FromJson<LegacyPayload>(envelope.Payload)):JsonUtility.ToJson(payload);
+                string canonical=envelope.FormatVersion==1?(payload?.Data?.SchemaVersion==1?JsonUtility.ToJson(JsonUtility.FromJson<LegacyPayload>(envelope.Payload)):JsonUtility.ToJson(JsonUtility.FromJson<OldPlanningPayload>(envelope.Payload))):JsonUtility.ToJson(payload);
                 if (payload == null || !payload.HasData || payload.Data == null || !string.Equals(canonical, envelope.Payload, StringComparison.Ordinal))
                 { save = null; return false; }
                 save = payload.Data;

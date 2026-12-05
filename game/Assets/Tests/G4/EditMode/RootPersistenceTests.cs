@@ -17,6 +17,17 @@ namespace RHK.Tests.G4
     {
         [Serializable] private sealed class Wire { public int FormatVersion; public string Payload; public string Sha256; }
         private readonly JsonCampaignSaveCodec codec = new JsonCampaignSaveCodec();
+        [TestCase("preparation")] [TestCase("result")]
+        public void DecisionCodecReadsGenuinePreChangeWireAndMarksOldDemandBreakdownUnknown(string name)
+        {
+            string wire=System.IO.File.ReadAllText("../outputs/SHIFT-DECISIONS-QA/legacy-wire/"+name+".json");
+            Assert.That(codec.TryDecode(wire,out var old),Is.True);
+            Assert.That(old.ScenarioVersion,Is.EqualTo("campaign-planning-v2"));
+            if(old.CurrentResult!=null){Assert.That(old.CurrentResult.HasDemandBreakdown,Is.False);Assert.That(old.CurrentResult.StopListDeclined,Is.Zero);}
+            Assert.That(CampaignSaveValidator.TryMigrate(old,out var migrated,out var reason),Is.True,reason);
+            Assert.That(migrated.ScenarioVersion,Is.EqualTo(CampaignScenarios.Version));Assert.That(migrated.Checkpoint.Money,Is.EqualTo(old.Checkpoint.Money));
+            Assert.That(codec.TryDecode(codec.Encode(migrated),out var roundTrip),Is.True);Assert.That(roundTrip.Checkpoint.Money,Is.EqualTo(old.Checkpoint.Money));
+        }
         [Test] public void G4_CODEC_001_ActualUnityCodecRoundTripsUnicodeUintMaxAndIndependentArrays()
         {
             var dto = Data(); string wire = codec.Encode(dto);
@@ -43,7 +54,7 @@ namespace RHK.Tests.G4
             if (fault == 0) { envelope.Payload = envelope.Payload.Replace("salad", "broken"); }
             if (fault == 1) { envelope.Payload = envelope.Payload.Replace(schemaField, ""); envelope.Sha256 = Digest(envelope.Payload); }
             if (fault == 2) { envelope.Payload = envelope.Payload.Substring(0, envelope.Payload.Length - 1) + ",\"UnknownField\":42}"; envelope.Sha256 = Digest(envelope.Payload); }
-            if (fault == 3) { envelope.FormatVersion = 2; }
+            if (fault == 3) { envelope.FormatVersion = 999; }
             if (fault == 4) { envelope.Payload = envelope.Payload.Insert(1, schemaField); envelope.Sha256 = Digest(envelope.Payload); }
             Assert.That(codec.TryDecode(JsonUtility.ToJson(envelope), out var decoded), Is.False);
             Assert.That(decoded, Is.Null);

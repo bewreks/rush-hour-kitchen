@@ -30,6 +30,7 @@ namespace RHK.Application.Contracts
     {
         public long AttemptId { get; }
         public string CatalogVersion { get; }
+        public string DemandVersion { get; }
         public uint Seed { get; }
         public int CompletedShifts { get; }
         public KitchenLayout Layout { get; }
@@ -43,10 +44,10 @@ namespace RHK.Application.Contracts
         public bool IsExplicitDemand { get; }
         public int GeneratedDemandCount { get; }
         public ShiftSetup(long attemptId,KitchenLayout layout,IEnumerable<string> menu,IEnumerable<ChefAssignment> crew,AttemptCheckpoint checkpoint,
-            IEnumerable<DemandRequest> demand,uint seed=1,int completedShifts=0,SimulationRules rules=null,IEnumerable<RecipeDefinition> recipes=null,string catalogVersion="gdd-0.14-v1",int goal=6,int generatedDemandCount=10)
+            IEnumerable<DemandRequest> demand,uint seed=1,int completedShifts=0,SimulationRules rules=null,IEnumerable<RecipeDefinition> recipes=null,string catalogVersion="gdd-0.14-v1",int goal=6,int generatedDemandCount=10,string demandVersion=null)
         {
             if(attemptId<=0||completedShifts<0||string.IsNullOrWhiteSpace(catalogVersion)||goal<0||generatedDemandCount<0)throw new ArgumentException("Invalid attempt context.");
-            AttemptId=attemptId;CatalogVersion=catalogVersion;Seed=seed;CompletedShifts=completedShifts;Goal=goal;Layout=layout??throw new ArgumentNullException(nameof(layout));
+            AttemptId=attemptId;CatalogVersion=catalogVersion;DemandVersion=demandVersion;Seed=seed;CompletedShifts=completedShifts;Goal=goal;Layout=layout??throw new ArgumentNullException(nameof(layout));
             Menu=Array.AsReadOnly(menu.ToArray());Crew=Array.AsReadOnly(crew.ToArray());Checkpoint=checkpoint??throw new ArgumentNullException(nameof(checkpoint));
             IsExplicitDemand=demand!=null;GeneratedDemandCount=generatedDemandCount;
             Demand=Array.AsReadOnly((demand??Array.Empty<DemandRequest>()).OrderBy(d=>d.AtTick).ThenBy(d=>d.Id).ToArray());
@@ -102,7 +103,7 @@ namespace RHK.Application.Contracts
     }
     public enum TaskPhase { ToSource,ToStation,Working }
     public enum TaskKind { Pickup,Work,Serve }
-    public enum IdleReason { None,NoAcceptedOrder,NoCompatibleSkill,WaitingForProduct,StationBusy,Unreachable }
+    public enum IdleReason { None,NoAcceptedOrder,NoCompatibleSkill,WaitingForProduct,StationBusy,Unreachable,NoFeasibleDeadline }
     public sealed class TaskSnapshot
     {
         public long Id { get; }
@@ -128,6 +129,7 @@ namespace RHK.Application.Contracts
         public IdleReason IdleReason { get; }
         public ChefSnapshot(string id,string zone,Cell position,long task,IdleReason idle) { Id=id;ZoneId=zone;Position=position;TaskId=task;IdleReason=idle; }
     }
+    public enum OrderWaitReason { None,Working,Transport,Chef,Station,Unavailable,Deadline }
     public sealed class OrderSnapshot
     {
         public long Id { get; }
@@ -139,8 +141,9 @@ namespace RHK.Application.Contracts
         public int Stage { get; }
         public OrderStatus Status { get; }
         public string ServingTargetId {get;}
-        public OrderSnapshot(long id,string recipe,string zone,int arrival,int deadline,int completed,int stage,OrderStatus status,string servingTargetId=null)
-        { Id=id;RecipeId=recipe;ZoneId=zone;ArrivalTick=arrival;DeadlineTick=deadline;CompletedTick=completed;Stage=stage;Status=status;ServingTargetId=servingTargetId; }
+        public OrderWaitReason WaitReason {get;}
+        public OrderSnapshot(long id,string recipe,string zone,int arrival,int deadline,int completed,int stage,OrderStatus status,string servingTargetId=null,OrderWaitReason waitReason=OrderWaitReason.None)
+        { Id=id;RecipeId=recipe;ZoneId=zone;ArrivalTick=arrival;DeadlineTick=deadline;CompletedTick=completed;Stage=stage;Status=status;ServingTargetId=servingTargetId;WaitReason=waitReason; }
     }
     public sealed class ProductSnapshot
     {
@@ -151,7 +154,7 @@ namespace RHK.Application.Contracts
         public long OwnerTaskId { get; }
         public ProductSnapshot(long order,ProductLocation location,string station,string chef,long owner) { OrderId=order;Location=location;StationId=station;ChefId=chef;OwnerTaskId=owner; }
     }
-    public enum SimulationEventKind { Started,Accepted,Missed,TaskAssigned,ProductPickedUp,OperationStarted,OperationFinished,Delivered,Lost,Closed,Purchase,Refund,Priority,RecipeClosed,PauseChanged }
+    public enum SimulationEventKind { Started,Accepted,Missed,TaskAssigned,ProductPickedUp,OperationStarted,OperationFinished,Delivered,Lost,Closed,Purchase,Refund,Priority,RecipeClosed,PauseChanged,StopListDeclined }
     public sealed class SimulationEvent
     {
         public long Sequence { get; }
@@ -177,6 +180,9 @@ namespace RHK.Application.Contracts
         public int FixedCosts { get; }
         public int Fines { get; }
         public int Missed { get; }
+        public int StopListDeclined=>Events.Count(e=>e.Kind==SimulationEventKind.StopListDeclined||e.Kind==SimulationEventKind.Missed&&e.EntityId=="closed-recipe");
+        public int OtherMissed=>Missed-StopListDeclined;
+        public string DemandVersion {get;}
         public int PotentialDemand { get; }
         public long PriorityOrderId { get; }
         public IReadOnlyList<OrderSnapshot> Orders { get; }
@@ -203,9 +209,9 @@ namespace RHK.Application.Contracts
         public ShiftSnapshot(long attempt,string version,int tick,ShiftPhase phase,PauseReason pause,int money,int revenue,int purchase,int fixedCosts,int fines,int missed,int potential,long priority,
             IEnumerable<OrderSnapshot> orders,IEnumerable<ProductSnapshot> products,IEnumerable<ChefSnapshot> chefs,IEnumerable<TaskSnapshot> tasks,IEnumerable<StockBalance> stock,IEnumerable<StationPlacement> stations,IEnumerable<SimulationEvent> events,int goal,
             IEnumerable<string> menu=null,IEnumerable<string> closedRecipes=null,IEnumerable<ChefAssignment> crew=null,UpgradeFlags upgrades=UpgradeFlags.None,uint seed=1,
-            IEnumerable<OrderDelaySnapshot> orderDelays=null,IEnumerable<StationUsageSnapshot> stationUsage=null,long movementPersonTicks=0,long workingPersonTicks=0)
+            IEnumerable<OrderDelaySnapshot> orderDelays=null,IEnumerable<StationUsageSnapshot> stationUsage=null,long movementPersonTicks=0,long workingPersonTicks=0,string demandVersion=null)
         {
-            AttemptId=attempt;Version=version;Tick=tick;Phase=phase;PauseReasons=pause;Money=money;Revenue=revenue;PurchaseCost=purchase;FixedCosts=fixedCosts;Fines=fines;Missed=missed;PotentialDemand=potential;PriorityOrderId=priority;
+            DemandVersion=demandVersion;AttemptId=attempt;Version=version;Tick=tick;Phase=phase;PauseReasons=pause;Money=money;Revenue=revenue;PurchaseCost=purchase;FixedCosts=fixedCosts;Fines=fines;Missed=missed;PotentialDemand=potential;PriorityOrderId=priority;
             Orders=Array.AsReadOnly(orders.OrderBy(o=>o.Id).ToArray());Products=Array.AsReadOnly(products.OrderBy(p=>p.OrderId).ToArray());Chefs=Array.AsReadOnly(chefs.OrderBy(c=>c.Id,StringComparer.Ordinal).ToArray());Tasks=Array.AsReadOnly(tasks.OrderBy(t=>t.Id).ToArray());Stock=Array.AsReadOnly(stock.ToArray());Stations=Array.AsReadOnly(stations.ToArray());Events=Array.AsReadOnly(events.ToArray());
             Menu=Array.AsReadOnly((menu??Array.Empty<string>()).OrderBy(s=>s,StringComparer.Ordinal).ToArray());ClosedRecipes=Array.AsReadOnly((closedRecipes??Array.Empty<string>()).OrderBy(s=>s,StringComparer.Ordinal).ToArray());CrewAssignments=Array.AsReadOnly((crew??Array.Empty<ChefAssignment>()).OrderBy(c=>c.ChefId,StringComparer.Ordinal).ToArray());Upgrades=upgrades;Seed=seed;
             OrderDelays=Array.AsReadOnly((orderDelays??Array.Empty<OrderDelaySnapshot>()).OrderBy(o=>o.OrderId).ToArray());StationUsage=Array.AsReadOnly((stationUsage??Array.Empty<StationUsageSnapshot>()).OrderBy(s=>s.StationId,StringComparer.Ordinal).ToArray());MovementPersonTicks=movementPersonTicks;WorkingPersonTicks=workingPersonTicks;
