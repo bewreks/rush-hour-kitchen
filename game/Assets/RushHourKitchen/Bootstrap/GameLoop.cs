@@ -30,7 +30,6 @@ namespace RHK.Bootstrap
         private PanelSettings settings;
         private ViewportUiScale viewportScale;
         private GamePanel panel;
-        private IDisposable uiExtension;
         private PlayableKitchenView world;
         private KitchenModalBlur modalBlur;
         private KitchenAmbientOcclusion contactShading;
@@ -63,11 +62,6 @@ namespace RHK.Bootstrap
             // Validate the initial view before replacement is committed. It stays
             // hidden and its reader never polls until Activate.
             world.Render(state);world.Root.gameObject.SetActive(false);
-        }
-        public void AttachUiExtension(Func<GamePanel,IPlayableSession,VisualElement,IDisposable> factory)
-        {
-            if(uiExtension!=null)throw new InvalidOperationException("UI extension already attached.");
-            Prepare();uiExtension=factory(panel,session,uiObject.GetComponent<UIDocument>().rootVisualElement);
         }
         public void Activate()
         {
@@ -109,7 +103,7 @@ namespace RHK.Bootstrap
         }
         public void Dispose()
         {
-            if(disposed)return;disposed=true;session.Changed-=Changed;input?.Dispose();contextMenu?.Shutdown();uiExtension?.Dispose();panel?.Dispose();world?.Dispose();if(active)audioObserver.Dispose();active=false;
+            if(disposed)return;disposed=true;session.Changed-=Changed;input?.Dispose();contextMenu?.Shutdown();panel?.Dispose();world?.Dispose();if(active)audioObserver.Dispose();active=false;
             if(contactShading!=null){contactShading.enabled=false;UnityEngine.Object.Destroy(contactShading);}
             if(modalBlur!=null){modalBlur.SetVisible(false);UnityEngine.Object.Destroy(modalBlur);}
             if(uiObject!=null){uiObject.SetActive(false);UnityEngine.Object.Destroy(uiObject);}if(settings!=null)UnityEngine.Object.Destroy(settings);

@@ -52,7 +52,7 @@ namespace RHK.Localization
   public const string K_172b0bc2ff3a = "В главное меню";
   public const string K_1990841fbcb9 = "Неделя на кухне";
   public const string K_19a69242c707 = "Стол разделки";
-  public const string K_1a2d72b2bd73 = "Горячий · плита ×1; разделка ×1,1, сборка ×1,4";
+  public const string K_1a2d72b2bd73 = "Горячий · горячие блюда ×1; холодные ×1,3";
   public const string K_1a3cc6cdef6e = "Уведомление";
   public const string K_1ae8916dd31c = "Найдите баланс нагрузки на плиту";
   public const string K_1b1b0252905c = "Мясо";
@@ -239,7 +239,7 @@ namespace RHK.Localization
   public const string K_83771ced7d0c = "Сыр";
   public const string K_8391da809dd9 = "{0}{1}";
   public const string K_8412c91f42ed = "{0:0} с · {1} ◉ · ✓{2}/{3} · ×{4}";
-  public const string K_84a23979f7e7 = "Холодный: разделка и сборка ×1 · Горячий: плита ×1, разделка ×1,1, сборка ×1,4 · Универсал: всё ×1,2";
+  public const string K_84a23979f7e7 = "Холодный: разделка и сборка ×1 · Горячий: горячие блюда ×1, холодные ×1,3 · Универсал: всё ×1,2";
   public const string K_853941b68979 = "Кампания завершена. Все шесть вечеров позади!";
   public const string K_856c08873af6 = "Штрафы за потери";
   public const string K_8577dc67d7fb = "Space — активная пауза; срочно — приоритет заказа; 1/2 — выбор повара. ПКМ/колесо — камера. Расстановка в смене недоступна.";

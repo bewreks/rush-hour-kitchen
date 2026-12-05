@@ -83,7 +83,7 @@ namespace RHK.Application
         public ShiftSimulation(ShiftSetup setup,IChefWorkPolicy workPolicy=null)
         {
             this.setup=setup??throw new ArgumentNullException(nameof(setup));
-            this.workPolicy=workPolicy??new DefaultChefWorkPolicy();
+            this.workPolicy=workPolicy??new ChefWorkPolicy();
             if(setup.Recipes!=null&&setup.CatalogVersion==BaselineRecipes.Version)throw new ArgumentException("Custom recipes need a distinct content version.");
             if(setup.Recipes==null&&setup.CatalogVersion!=BaselineRecipes.Version)throw new ArgumentException("Unsupported baseline catalog version.");
             recipes=(setup.Recipes??BaselineRecipes.All).ToDictionary(r=>r.Id,StringComparer.Ordinal);

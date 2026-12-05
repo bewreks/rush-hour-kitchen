@@ -20,9 +20,7 @@
     "RHK.Localization",
     "RHK.Localization.Unity",
     "RHK.Staff.Contracts",
-    "RHK.Staff",
-    "RHK.BalanceLab",
-    "RHK.BalanceLab.Unity"
+    "RHK.Staff"
   ],
   "autoReferenced": true,
   "noEngineReferences": false

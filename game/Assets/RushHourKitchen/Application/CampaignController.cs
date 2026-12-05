@@ -33,7 +33,7 @@ namespace RHK.Application
         public event Action Changed;
         public CampaignController(ISaveRepository repository,ICampaignSaveCodec codec,Staff.Contracts.IChefWorkPolicy workPolicy=null)
         {
-            WorkPolicy=workPolicy??new Staff.DefaultChefWorkPolicy();
+            WorkPolicy=workPolicy??new Staff.ChefWorkPolicy();
             this.repository=repository??throw new ArgumentNullException(nameof(repository));this.codec=codec??throw new ArgumentNullException(nameof(codec));
             state=CampaignRules.NewCampaign(Guid.NewGuid().ToString("N"));current=new CampaignSession(this,state,GamePage.MainMenu);
         }

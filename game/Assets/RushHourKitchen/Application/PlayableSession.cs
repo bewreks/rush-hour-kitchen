@@ -36,7 +36,7 @@ namespace RHK.Application
         private static readonly Dictionary<string,string> IngredientNames=new Dictionary<string,string> { ["vegetables"]=RHK.Localization.DefaultText.Text("text.c2c61722545d"),["greens"]=RHK.Localization.DefaultText.Text("text.0d5ef063e817"),["bun"]=RHK.Localization.DefaultText.Text("text.273a47e69ca2"),["meat"]=RHK.Localization.DefaultText.Text("text.1b1b0252905c"),["broth"]=RHK.Localization.DefaultText.Text("text.d3f330963c6a"),["cheese"]=RHK.Localization.DefaultText.Text("text.83771ced7d0c") };
         public PlayableSession(GamePage initialPage=GamePage.MainMenu,Staff.Contracts.IChefWorkPolicy workPolicy=null)
         {
-            this.workPolicy=workPolicy??new DefaultChefWorkPolicy();
+            this.workPolicy=workPolicy??new ChefWorkPolicy();
             baseLayout=BaselineKitchen.CreateLayout();page=initialPage;hasCampaign=initialPage!=GamePage.MainMenu;
             foreach(var id in new[]{"salad","burger","soup"})draftMenu.Add(id);
             draftCrew.AddRange(new[]{"anya","timur"});
@@ -55,7 +55,7 @@ namespace RHK.Application
         }
         internal PlayableSession(CampaignSave save,GamePage initialPage=GamePage.Menu,Staff.Contracts.IChefWorkPolicy workPolicy=null)
         {
-            this.workPolicy=workPolicy??new DefaultChefWorkPolicy();
+            this.workPolicy=workPolicy??new ChefWorkPolicy();
             definition=ShiftDefinition.Baseline[save.ShiftNumber-1];completedShifts=save.CompletedResults.Length;campaignScenario=true;campaignContext=CampaignSaveCopy.Clone(save);
             baseLayout=CampaignKitchenConfigurations.CreateLayout(save.ShiftNumber);page=initialPage;hasCampaign=true;
             foreach(var id in save.Plan.Menu)draftMenu.Add(id);draftCrew.AddRange(save.Plan.Crew.Select(c=>c.ChefId));

@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "version": "recipe-specialization-v1",
+  "tests": {
+    "editmode": {
+      "total": "386",
+      "passed": "386",
+      "failed": "0",
+      "duration": "37.4116261"
+    },
+    "playmode": {
+      "total": "120",
+      "passed": "120",
+      "failed": "0",
+      "duration": "83.6154782"
+    }
+  },
+  "concretePolicies": [
+    "game/Assets/RushHourKitchen/Staff/ChefWorkPolicy.cs"
+  ],
+  "sourceFilesScanned": 276,
+  "retiredSourceMarkers": [],
+  "removedDirectories": [
+    "game/Assets/ChefBalanceLab",
+    "game/Assets/BalanceLabBuildTools",
+    "balance-lab"
+  ],
+  "payload": [
+    {
+      "file": "7beb48835de1406a1db7dd81921641d2.data",
+      "sha256": "0f197f5e2196bb5d85a4fd314e4d9b8545a1ce721891bec47d26056ac2a4ac6f",
+      "bytes": 51149445,
+      "retiredMarkersFound": []
+    },
+    {
+      "file": "ef24b0da34156edd2b1664c0e2a546a3.wasm",
+      "sha256": "2a5be2fc76364f6637aa30d7a13bf49c84e5e440503d25a42483d473ffef9794",
+      "bytes": 40975374,
+      "retiredMarkersFound": []
+    }
+  ],
+  "normalSaveSchemaUnchanged": true,
+  "dispatchAlgorithmUnchanged": true,
+  "browserPlaytest": "NOT_RUN; automated Unity tests and release artifact checks only"
+}

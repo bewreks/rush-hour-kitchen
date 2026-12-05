@@ -1,7 +1,4 @@
 # Local generation/runtime data and prepared deliverable archives.
-/balance-lab/Runner/bin/
-/balance-lab/Runner/obj/
-/balance-lab/__pycache__/
 /.cache/
 /work/
 /outputs/*
@@ -141,3 +138,11 @@ Thumbs.db
 !/outputs/DISPATCH-INVESTIGATION/*.csv
 !/outputs/DISPATCH-INVESTIGATION/*.patch
 !/outputs/DISPATCH-INVESTIGATION/*.zip
+
+!/outputs/BALANCE-SELECTION-QA/
+/outputs/BALANCE-SELECTION-QA/*
+!/outputs/BALANCE-SELECTION-QA/*.md
+!/outputs/BALANCE-SELECTION-QA/*.json
+!/outputs/BALANCE-SELECTION-QA/*.xml
+!/outputs/BALANCE-SELECTION-QA/*.ps1
+!/outputs/BALANCE-SELECTION-QA/*.py

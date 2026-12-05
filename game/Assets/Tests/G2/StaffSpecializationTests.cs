@@ -2,30 +2,37 @@ using System.Linq;
 using NUnit.Framework;
 using RHK.Application.Contracts;
 using RHK.Orders.Contracts;
+using RHK.Orders;
 using RHK.Staff;
 using RHK.Staff.Contracts;
+using RHK.Kitchen.Contracts;
 
 namespace RHK.Tests.G2
 {
     public sealed class StaffSpecializationTests
     {
-        [TestCase("anya",ChefSkill.Prep,10,6)]
-        [TestCase("anya",ChefSkill.Assembly,10,6)]
-        [TestCase("timur",ChefSkill.Prep,11,7)]
-        [TestCase("timur",ChefSkill.Assembly,14,8)]
-        [TestCase("timur",ChefSkill.Stove,10,6)]
-        [TestCase("sonya",ChefSkill.Prep,12,7)]
-        [TestCase("sonya",ChefSkill.Stove,12,7)]
-        public void SpecializationAndUpgradeUseOneIntegerCeiling(string id,ChefSkill skill,int tenths,int expected)
+        [TestCase("anya",ChefSkill.Prep,false,10,6)]
+        [TestCase("misha",ChefSkill.Assembly,true,10,6)]
+        [TestCase("timur",ChefSkill.Prep,true,10,6)]
+        [TestCase("timur",ChefSkill.Assembly,true,10,6)]
+        [TestCase("timur",ChefSkill.Prep,false,13,8)]
+        [TestCase("timur",ChefSkill.Assembly,false,13,8)]
+        [TestCase("vera",ChefSkill.Prep,true,10,6)]
+        [TestCase("vera",ChefSkill.Assembly,false,13,8)]
+        [TestCase("timur",ChefSkill.Stove,true,10,6)]
+        [TestCase("sonya",ChefSkill.Prep,false,12,7)]
+        [TestCase("sonya",ChefSkill.Stove,true,12,7)]
+        [TestCase("lev",ChefSkill.Assembly,true,12,7)]
+        public void SpecializationAndUpgradeUseOneIntegerCeiling(string id,ChefSkill skill,bool hot,int tenths,int expected)
         {
             var chef=StaffRoster.All.Single(c=>c.Id==id);
             Assert.That(StaffRoster.CanWork(chef,skill),Is.True);
-            Assert.That(StaffRoster.OperationTenths(chef,skill),Is.EqualTo(tenths));
-            // 7 ticks × 1.4 × .8 = 7.84 -> 8, not ceil(9.8) × .8 by accident.
+            Assert.That(new ChefWorkPolicy().DurationTenths(chef,skill,hot),Is.EqualTo(tenths));
+            // 7 ticks × 1.3 × .8 = 7.28 -> 8 after a single rounding.
             Assert.That(OperationTiming.WorkTicks(7,tenths,true),Is.EqualTo(expected));
         }
         [Test] public void HotPrepUsesOneRoundingAfterUpgrade()
-        {Assert.That(OperationTiming.WorkTicks(70,StaffRoster.OperationTenths(StaffRoster.All.Single(c=>c.Id=="timur"),ChefSkill.Prep),true),Is.EqualTo(62));}
+        {var chef=StaffRoster.All.Single(c=>c.Id=="timur");Assert.That(OperationTiming.WorkTicks(70,new ChefWorkPolicy().DurationTenths(chef,ChefSkill.Prep,true),true),Is.EqualTo(56));Assert.That(OperationTiming.WorkTicks(70,new ChefWorkPolicy().DurationTenths(chef,ChefSkill.Prep,false),true),Is.EqualTo(73));}
         [Test] public void ColdCannotCookButBothHotChefsCanFinishWholeRecipes()
         {
             Assert.That(StaffRoster.CanWork(StaffRoster.All.Single(c=>c.Id=="anya"),ChefSkill.Stove),Is.False);
@@ -34,7 +41,22 @@ namespace RHK.Tests.G2
                 SimulationFixture.Start(sim);SimulationFixture.Finish(sim);
                 Assert.That(sim.Snapshot.Delivered,Is.EqualTo(1));
                 Assert.That(sim.Snapshot.Lost,Is.Zero);
-                Assert.That(sim.Report.WorkingPersonTicks,Is.EqualTo(10+33+100+56+5));
+                Assert.That(sim.Report.WorkingPersonTicks,Is.EqualTo(10+30+100+40+5));
+            }
+        }
+        [TestCase("salad",true,10)]
+        [TestCase("burger",false,13)]
+        public void ActualRecipeStepsDetermineHotChefTimingRegardlessOfRecipeName(string id,bool hot,int ticks)
+        {
+            var recipes=BaselineRecipes.All.Select(r=>r.Id!=id?r:new RecipeDefinition(r.Id,hot?"Hot salad":"Cold burger",r.Price,r.Ingredients,
+                hot?new[]{new RecipeStep(StationKind.Prep,ChefSkill.Prep,10),new RecipeStep(StationKind.Stove,ChefSkill.Stove,10),new RecipeStep(StationKind.Assembly,ChefSkill.Assembly,10)}:
+                new[]{new RecipeStep(StationKind.Prep,ChefSkill.Prep,10),new RecipeStep(StationKind.Assembly,ChefSkill.Assembly,10)})).ToArray();
+            using(var sim=SimulationFixture.Create(new[]{new DemandRequest(1,1,id)},crew:SimulationFixture.Crew("timur","vera"),recipes:recipes))
+            {
+                SimulationFixture.Start(sim);SimulationFixture.Finish(sim);
+                Assert.That(sim.Snapshot.Delivered,Is.EqualTo(1));
+                var operations=sim.Snapshot.Events.Where(e=>e.Kind==SimulationEventKind.OperationStarted&&(e.EntityId=="prep"||e.EntityId=="stove"||e.EntityId=="assembly")).ToArray();
+                Assert.That(operations.Length,Is.EqualTo(hot?3:2));Assert.That(operations.All(e=>e.Amount==ticks),Is.True);
             }
         }
         [TestCase(204,OrderStatus.Lost)]

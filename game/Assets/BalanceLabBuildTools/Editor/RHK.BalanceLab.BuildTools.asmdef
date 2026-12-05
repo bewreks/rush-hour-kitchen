@@ -1,7 +1,0 @@
-{
-  "name": "RHK.BalanceLab.BuildTools",
-  "includePlatforms": [
-    "Editor"
-  ],
-  "references": []
-}

@@ -68,7 +68,9 @@ outputs/STOP-LIST-ACTION-QA/**/*.json -text whitespace=blank-at-eol,blank-at-eof
 outputs/DISPATCH-INVESTIGATION/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 outputs/DISPATCH-INVESTIGATION/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 outputs/CHEF-BALANCE-LAB/figures/*.svg whitespace=-blank-at-eol
-game/Assets/ChefBalanceLab/Config/chef-balances.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 outputs/CHEF-BALANCE-LAB/**/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 outputs/CHEF-BALANCE-LAB/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 outputs/CHEF-BALANCE-LAB/**/*.xml -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+outputs/BALANCE-SELECTION-QA/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+outputs/BALANCE-SELECTION-QA/*.xml -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
