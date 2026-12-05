@@ -355,3 +355,6 @@
 
 .page-service .station-progress-layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 
+
+/* New reports add a separate admission row; preserve the viewport fit without shrinking type. */
+.compact.page-results.has-demand-breakdown .finance-row, .tight.page-results.has-demand-breakdown .finance-row { padding-top: 1px; padding-bottom: 1px; }
