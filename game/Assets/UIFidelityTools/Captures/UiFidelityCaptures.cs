@@ -112,7 +112,7 @@ namespace RHK.UIFidelity.Captures
                     if(id.StartsWith("equipment-",StringComparison.Ordinal)||id.StartsWith("kitchen-",StringComparison.Ordinal))snapshot=FidelityReadModels.Planning(id=="kitchen-b"?3:id=="kitchen-c"?5:1,id=="kitchen-empty"||id=="equipment-shop");
                     // Kitchen has visible assigned chefs before the clock starts. All positions are explicit controlled inputs.
                     if(page==GamePage.Kitchen)snapshot=WithPreparationChefs(snapshot);
-                    source=new Source(snapshot);panel=new GamePanel(root,source,new SilentAudio(),()=>{},()=>{},campaignActions:source);
+                    source=new Source(snapshot);var viewportScale=new ViewportUiScale(settings);panel=new GamePanel(root,source,new SilentAudio(),()=>{},()=>{},applyScale:viewportScale.SetPreferred,campaignActions:source);
                     world=new PlayableKitchenView(owner.transform,camera,source,assets);world.Render(snapshot);
                     yield return null;yield return null;yield return null;
                     Task<LoadResult> captureLoad=null;

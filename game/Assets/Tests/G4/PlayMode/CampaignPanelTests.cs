@@ -707,6 +707,33 @@ namespace RHK.Tests.G4
             Assert.That(element.worldBound.height,Is.GreaterThan(1),context+" positive height");
         }
 
+        [UnityTest] public IEnumerator NarrowEmbeddedViewportPreservesAllScreensAndRestoresPreferredScaleAfterResize()
+        {
+            var viewportScale=new ViewportUiScale(settings);
+            foreach(var size in new[]{new Vector2Int(713,718),new Vector2Int(800,600)})
+            {
+                settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}
+                headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;
+                viewportScale.SetPreferred(1.05f);
+                Assert.That(settings.scale,Is.LessThan(1.05f));
+                foreach(var page in new[]{GamePage.MainMenu,GamePage.Menu,GamePage.Shopping,GamePage.Kitchen,GamePage.Service,GamePage.Results,GamePage.Upgrades,GamePage.Campaign})
+                {
+                    panel?.Dispose();panel=null;source.Publish(Data(page,richFixture:true));
+                    panel=new GamePanel(Root,source,new Audio(),()=>{},()=>{},applyScale:viewportScale.SetPreferred,campaignActions:flow);
+                    viewportScale.SetPreferred(1.05f);yield return null;yield return null;yield return null;
+                    ValidateReferenceScreen(size,settings.scale,page);
+                    if(page==GamePage.Menu)
+                    {
+                        var title=Root.Q<Label>("page-title");Assert.That(title.worldBound.width,Is.GreaterThan(180),"Header must not collapse into one-letter columns.");
+                        Assert.That(title.worldBound.height,Is.LessThan(100),"Menu title must not take over the viewport height.");
+                    }
+                }
+            }
+            settings.targetTexture=null;headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);headerTarget=new RenderTexture(1280,720,24);headerTarget.Create();settings.targetTexture=headerTarget;viewportScale.Refresh();
+            Assert.That(settings.scale,Is.EqualTo(1.05f).Within(.00001f),"Resizing restores the selected scale; fitting never rewrites it.");
+            viewportScale.SetPreferred(.9f);Assert.That(settings.scale,Is.EqualTo(.9f).Within(.00001f));
+        }
+
         private void AssertPlanningInformation(VisualElement screen,GamePage page,string context)
         {
             if(page!=GamePage.Menu&&page!=GamePage.Shopping)return;

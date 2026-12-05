@@ -38,3 +38,7 @@ outputs/PLANNING-V2-QA/*.json -text whitespace=blank-at-eol,blank-at-eof,space-b
 outputs/PLANNING-V2-QA/*.xml -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 *.blend binary
 *.glb binary
+
+outputs/NARROW-VIEWPORT-QA/*.xml -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+outputs/NARROW-VIEWPORT-QA/**/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+outputs/NARROW-VIEWPORT-QA/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

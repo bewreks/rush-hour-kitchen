@@ -27,6 +27,7 @@ namespace RHK.Bootstrap
         private readonly GamePerformanceSampler sampler=new GamePerformanceSampler();
         private GameObject uiObject;
         private PanelSettings settings;
+        private ViewportUiScale viewportScale;
         private GamePanel panel;
         private PlayableKitchenView world;
         private KitchenModalBlur modalBlur;
@@ -54,7 +55,8 @@ namespace RHK.Bootstrap
             uiObject=new GameObject("Game UI "+Guid.NewGuid().ToString("N"));uiObject.transform.SetParent(owner.transform,false);
             var document=uiObject.AddComponent<UIDocument>();settings=UnityEngine.Object.Instantiate(Resources.Load<PanelSettings>("GamePanelSettings"));document.panelSettings=settings;document.visualTreeAsset=Resources.Load<VisualTreeAsset>("GameRoot");
             document.rootVisualElement.style.display=DisplayStyle.None;
-            panel=new GamePanel(document.rootVisualElement,session,audio,()=>app.NewCampaign(),()=>campaign.Retry(),preferences,value=>settings.scale=value,accessibility,true,campaign.Controller,artwork);
+            viewportScale=new ViewportUiScale(settings);
+            panel=new GamePanel(document.rootVisualElement,session,audio,()=>app.NewCampaign(),()=>campaign.Retry(),preferences,viewportScale.SetPreferred,accessibility,true,campaign.Controller,artwork);
             input=new PlayableInputRouter(session,panel,world,navigation,audio,campaign.Controller);prepared=true;
             // Validate the initial view before replacement is committed. It stays
             // hidden and its reader never polls until Activate.
@@ -91,7 +93,7 @@ namespace RHK.Bootstrap
         private void Changed(GameSnapshot snapshot){if(disposed)return;state=snapshot;if(active){audioObserver.Render(snapshot.Shift);ApplyAudioStage(snapshot);}}
         public void Tick()
         {
-            if(disposed||!active||input==null)return;input.Poll();if(disposed)return;
+            if(disposed||!active||input==null)return;viewportScale.Refresh();input.Poll();if(disposed)return;
             double now=Time.unscaledTimeAsDouble;fractionalMilliseconds+=Math.Max(0,now-previousTime)*1000;previousTime=now;
             long whole=(long)fractionalMilliseconds;fractionalMilliseconds-=whole;session.AdvanceElapsedMilliseconds(whole);if(disposed)return;
             camera.rect=panel.WorldViewport;world.Render(state,Time.unscaledDeltaTime);panel.PositionStationLabels(world.StationScreenPositions());sampler.Observe(state.Shift,state.Campaign!=null?RHK.Application.CampaignScenarios.Version:null,state.Campaign?.ShiftNumber??1);
