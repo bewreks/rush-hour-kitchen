@@ -24,6 +24,8 @@ namespace RHK.Tests.G4
   }
   [Test] public void GeneratorRejectsDiscontinuousPhases()
   {Assert.Throws<ArgumentException>(()=>DemandSchedule.GeneratePhased(1,new[]{"salad","burger","soup"},new[]{new DemandPhase(0,100,1),new DemandPhase(101,200,1)},new System.Collections.Generic.HashSet<string>{"burger","soup"}));}
+  [Test] public void EditingAnIncompleteMenuKeepsThePublicOutlookAvailableWithoutInventingADishForecast()
+  {foreach(var menu in new[]{Array.Empty<string>(),new[]{"salad"},new[]{"salad","burger"}})Assert.That(CampaignScenarios.Outlook(1,1,menu,0).NextBurstTick,Is.EqualTo(400));}
   [Test] public void StopListDoesNotChangeAcceptedWorkOrTransferRejectedRequestsAndRetryClearsIt()
   {
    using(var sim=Create(new[]{new DemandRequest(1,1,"salad"),new DemandRequest(2,2,"burger"),new DemandRequest(3,3,"salad"),new DemandRequest(4,4,"salad")}))
