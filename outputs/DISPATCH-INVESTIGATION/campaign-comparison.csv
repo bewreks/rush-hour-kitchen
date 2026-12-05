@@ -1,0 +1,13 @@
+﻿dispatch,profile,complete,attempts,rescued,regressed,failedStatuses
+eta,baseline,8,60,0,0,"{'FAILED_GOAL': 48, 'INVALID_START': 4}"
+eta,variant-1,8,60,0,0,"{'FAILED_GOAL': 48, 'INVALID_START': 4}"
+eta,variant-2,8,60,0,0,"{'FAILED_GOAL': 48, 'INVALID_START': 4}"
+eta,variant-3,0,60,0,0,{'FAILED_GOAL': 60}
+chain,baseline,28,60,20,0,"{'FAILED_GOAL': 28, 'INVALID_START': 4}"
+chain,variant-1,28,60,20,0,"{'FAILED_GOAL': 28, 'INVALID_START': 4}"
+chain,variant-2,28,60,20,0,"{'FAILED_GOAL': 28, 'INVALID_START': 4}"
+chain,variant-3,30,60,30,0,{'FAILED_GOAL': 30}
+chain-only,baseline,28,60,20,0,"{'FAILED_GOAL': 28, 'INVALID_START': 4}"
+chain-only,variant-1,28,60,20,0,"{'FAILED_GOAL': 28, 'INVALID_START': 4}"
+chain-only,variant-2,28,60,20,0,"{'FAILED_GOAL': 28, 'INVALID_START': 4}"
+chain-only,variant-3,30,60,30,0,{'FAILED_GOAL': 30}

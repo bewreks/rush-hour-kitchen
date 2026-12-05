@@ -18,7 +18,8 @@ public static class SweepDriver
     string Option(string name,string fallback=null){int index=Array.IndexOf(args,"--"+name);return index>=0&&index+1<args.Length?args[index+1]:fallback;}
     int workers=int.Parse(Option("workers","8"));if(workers<1||workers>32)throw new ArgumentException("workers must be 1..32.");
     Directory.CreateDirectory(Output);
-    if(mode=="prepare")Prepare(registry);
+    if(mode=="dispatch-audit")DispatchAudit.Run(registry);
+    else if(mode=="prepare")Prepare(registry);
     else if(mode=="sweep")Sweep(registry,workers);
     else if(mode=="campaign-sweep")EnrichCampaigns(registry,workers);
     else if(mode=="case")

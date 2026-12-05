@@ -1,0 +1,175 @@
+{
+  "passed": true,
+  "sameInputHash": "fd06bd3ffc81ddac9b548e76a493da490c4e8ed8f808bd6cfe12ed8ec8d106c0",
+  "sourceCommit": "e59254b64ecba328324b763b2ebdb11c1c243735",
+  "campaigns": [
+    {
+      "dispatch": "eta",
+      "profile": "baseline",
+      "complete": 8,
+      "attempts": 60,
+      "rescued": 0,
+      "regressed": 0,
+      "failedStatuses": {
+        "FAILED_GOAL": 48,
+        "INVALID_START": 4
+      }
+    },
+    {
+      "dispatch": "eta",
+      "profile": "variant-1",
+      "complete": 8,
+      "attempts": 60,
+      "rescued": 0,
+      "regressed": 0,
+      "failedStatuses": {
+        "FAILED_GOAL": 48,
+        "INVALID_START": 4
+      }
+    },
+    {
+      "dispatch": "eta",
+      "profile": "variant-2",
+      "complete": 8,
+      "attempts": 60,
+      "rescued": 0,
+      "regressed": 0,
+      "failedStatuses": {
+        "FAILED_GOAL": 48,
+        "INVALID_START": 4
+      }
+    },
+    {
+      "dispatch": "eta",
+      "profile": "variant-3",
+      "complete": 0,
+      "attempts": 60,
+      "rescued": 0,
+      "regressed": 0,
+      "failedStatuses": {
+        "FAILED_GOAL": 60
+      }
+    },
+    {
+      "dispatch": "chain",
+      "profile": "baseline",
+      "complete": 28,
+      "attempts": 60,
+      "rescued": 20,
+      "regressed": 0,
+      "failedStatuses": {
+        "FAILED_GOAL": 28,
+        "INVALID_START": 4
+      }
+    },
+    {
+      "dispatch": "chain",
+      "profile": "variant-1",
+      "complete": 28,
+      "attempts": 60,
+      "rescued": 20,
+      "regressed": 0,
+      "failedStatuses": {
+        "FAILED_GOAL": 28,
+        "INVALID_START": 4
+      }
+    },
+    {
+      "dispatch": "chain",
+      "profile": "variant-2",
+      "complete": 28,
+      "attempts": 60,
+      "rescued": 20,
+      "regressed": 0,
+      "failedStatuses": {
+        "FAILED_GOAL": 28,
+        "INVALID_START": 4
+      }
+    },
+    {
+      "dispatch": "chain",
+      "profile": "variant-3",
+      "complete": 30,
+      "attempts": 60,
+      "rescued": 30,
+      "regressed": 0,
+      "failedStatuses": {
+        "FAILED_GOAL": 30
+      }
+    },
+    {
+      "dispatch": "chain-only",
+      "profile": "baseline",
+      "complete": 28,
+      "attempts": 60,
+      "rescued": 20,
+      "regressed": 0,
+      "failedStatuses": {
+        "FAILED_GOAL": 28,
+        "INVALID_START": 4
+      }
+    },
+    {
+      "dispatch": "chain-only",
+      "profile": "variant-1",
+      "complete": 28,
+      "attempts": 60,
+      "rescued": 20,
+      "regressed": 0,
+      "failedStatuses": {
+        "FAILED_GOAL": 28,
+        "INVALID_START": 4
+      }
+    },
+    {
+      "dispatch": "chain-only",
+      "profile": "variant-2",
+      "complete": 28,
+      "attempts": 60,
+      "rescued": 20,
+      "regressed": 0,
+      "failedStatuses": {
+        "FAILED_GOAL": 28,
+        "INVALID_START": 4
+      }
+    },
+    {
+      "dispatch": "chain-only",
+      "profile": "variant-3",
+      "complete": 30,
+      "attempts": 60,
+      "rescued": 30,
+      "regressed": 0,
+      "failedStatuses": {
+        "FAILED_GOAL": 30
+      }
+    }
+  ],
+  "postDeadlinePersonSeconds": {
+    "current/baseline": 9.1,
+    "current/variant-1": 8.5,
+    "current/variant-2": 8.1,
+    "current/variant-3": 21.7,
+    "eta/baseline": 9.1,
+    "eta/variant-1": 8.5,
+    "eta/variant-2": 8.1,
+    "eta/variant-3": 21.0,
+    "chain-only/baseline": 0.0,
+    "chain-only/variant-1": 0.0,
+    "chain-only/variant-2": 0.0,
+    "chain-only/variant-3": 0.0
+  },
+  "targetedKernelChecks": 32,
+  "originalEvidenceUnchanged": true,
+  "unityRuntimeUnchanged": true,
+  "publishedBuildsUnchanged": true,
+  "limits": "Counterfactual CLI experiment only. No Unity/PlayMode/Web tests of the candidate, no full independent balance matrix rerun, no global optimality or monotonicity guarantee.",
+  "investigationSourceHashes": {
+    "game\\Assets\\RushHourKitchen\\Application\\ShiftSimulation.cs": "a1682639648a6fdef2aadfa38cb9133dc0004191c5b6586b4510a189bcd33088",
+    "balance-lab\\Runner\\DispatchAudit.cs": "aaf7b1ebac77080530580c106cfb741629ec924238a947a1e8202acbdccc4be3",
+    "balance-lab\\Runner\\DispatchChecks.cs": "c45411e9332990d9456b35964a6b6a71936bef1b1d5a427d774c6a8feb7a9565",
+    "balance-lab\\dispatch_experiment.py": "6994017e419108a6556a17f5dc5940148fd0ff835ddc292266fdf7632f9ccef0",
+    "balance-lab\\Runner\\RHK.BalanceLab.Runner.csproj": "3fb8d7ffe37c2c5e58ca398901cee88fcb6a8ab995e8b9444f271d9872f555db",
+    "balance-lab\\Runner\\Directory.Build.props": "2cf430ab4f34d7cd0a0f5a94264941d0e99389d444ad91067c2a07d7fc15e8c3"
+  }
+}

@@ -133,3 +133,11 @@ Thumbs.db
 !/outputs/PLANNING-V2-QA/captures/*.geometry.json
 !/outputs/PLANNING-V2-QA/captures/scene-authoring.json
 !/outputs/PLANNING-V2-QA/captures/capture-result.json
+
+!/outputs/DISPATCH-INVESTIGATION/
+/outputs/DISPATCH-INVESTIGATION/*
+!/outputs/DISPATCH-INVESTIGATION/*.md
+!/outputs/DISPATCH-INVESTIGATION/*.json
+!/outputs/DISPATCH-INVESTIGATION/*.csv
+!/outputs/DISPATCH-INVESTIGATION/*.patch
+!/outputs/DISPATCH-INVESTIGATION/*.zip

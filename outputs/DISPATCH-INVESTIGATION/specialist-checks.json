@@ -1,0 +1,113 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "test": "deterministic-repeat",
+      "profile": "baseline",
+      "passed": true,
+      "stateHash": "4c4b33ffdaf1b3e30d43fca448765de11e09a03957fb92d5e598e5bb1670fb80"
+    },
+    {
+      "test": "exact-deadline",
+      "profile": "baseline",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "test": "one-tick-late",
+      "profile": "baseline",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "test": "exact-closure",
+      "profile": "baseline",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "test": "deterministic-repeat",
+      "profile": "variant-1",
+      "passed": true,
+      "stateHash": "812bdc6cf196ab6bf46212031f5ea28be8b074f29dec7fc9d7324fb3f861e6d3"
+    },
+    {
+      "test": "exact-deadline",
+      "profile": "variant-1",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "test": "one-tick-late",
+      "profile": "variant-1",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "test": "exact-closure",
+      "profile": "variant-1",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "test": "deterministic-repeat",
+      "profile": "variant-2",
+      "passed": true,
+      "stateHash": "e46fb616b23deee7c29ced73b4e016c750082e636c0adf4350184633b8214650"
+    },
+    {
+      "test": "exact-deadline",
+      "profile": "variant-2",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "test": "one-tick-late",
+      "profile": "variant-2",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "test": "exact-closure",
+      "profile": "variant-2",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "test": "deterministic-repeat",
+      "profile": "variant-3",
+      "passed": true,
+      "stateHash": "f646b095f0d7d87365672849027fd118f602850aa60d52ad7064c7bc031d9d9e"
+    },
+    {
+      "test": "exact-deadline",
+      "profile": "variant-3",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "test": "one-tick-late",
+      "profile": "variant-3",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "test": "exact-closure",
+      "profile": "variant-3",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    }
+  ]
+}

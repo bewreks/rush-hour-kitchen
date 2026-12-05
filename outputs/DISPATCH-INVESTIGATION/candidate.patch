@@ -1,0 +1,42 @@
+--- a/game/Assets/RushHourKitchen/Application/ShiftSimulation.cs
++++ b/game/Assets/RushHourKitchen/Application/ShiftSimulation.cs
+@@ -339,10 +339,39 @@
+                         }
+                         if(first.Count==0)continue;
+                         var path=first.Concat(second.Skip(1)).ToArray();
++                        if(Tick+EstimatedTaskTicks(path.Length-1,order,chef,station)+(order.Stage==order.Recipe.Steps.Count?0:RemainingBound(order.Recipe,order.ZoneId,station,order.Stage+1,order.ServingTargetId))>Math.Min(order.DeadlineTick,setup.Rules.CloseTick))continue;
+                         yield return new Candidate {Order=order,Chef=chef,Station=station,Kind=order.Stage<0?TaskKind.Pickup:order.Stage==order.Recipe.Steps.Count?TaskKind.Serve:TaskKind.Work,Path=path,SourceIndex=sourceIndex,
+                             Key=new TaskPriorityKey(orders.PriorityOrderId==order.Id,order.DeadlineTick,order.ArrivalTick,path.Length-1,order.Id,order.Stage,station.Id,chef.Definition.Id)};
+                     }
+                 }
++        }
++        private int EstimatedTaskTicks(int cells,OrderRecord order,ChefAgent chef,StationPlacement station)
++        {
++            int walk=checked((cells*100+(Trained?22:19))/(Trained?23:20));
++            int work=order.Stage<0?setup.Rules.PickupTicks:order.Stage==order.Recipe.Steps.Count?setup.Rules.DeliveryTicks:
++                OperationTiming.WorkTicks(order.Recipe.Steps[order.Stage].BaseTicks,workPolicy.DurationTenths(chef.Definition,order.Recipe.Steps[order.Stage].RequiredSkill,UsesStove(order.Recipe)),IsUpgraded(station.Kind));
++            return checked(walk+work);
++        }
++        private readonly Dictionary<(string recipe,string zone,string source,int stage,string hatch),int> remainingBounds=new Dictionary<(string,string,string,int,string),int>();
++        private int RemainingBound(RecipeDefinition recipe,string zone,StationPlacement source,int stage,string servingTargetId)
++        {
++            var key=(recipe.Id,zone,source.Id,stage,servingTargetId);
++            if(remainingBounds.TryGetValue(key,out var cached))return cached;
++            int best=int.MaxValue/4;
++            bool serve=stage==recipe.Steps.Count;
++            var kind=serve?StationKind.Hatch:recipe.Steps[stage].Station;
++            var skill=serve?ChefSkill.None:recipe.Steps[stage].RequiredSkill;
++            var workers=chefs.Values.Where(c=>c.Assignment.ZoneId==zone&&CanWork(c.Definition,skill,recipe)).ToArray();
++            if(workers.Length==0)return best;
++            foreach(var next in layout.Stations.Where(s=>s.ZoneId==zone&&s.Kind==kind&&(!serve||servingTargetId==null||s.Id==servingTargetId)))
++            {
++                var path=KitchenNavigation.FindPath(layout,zone,source.Access,next.Access);if(path.Count==0)continue;
++                int walk=((path.Count-1)*100+(Trained?22:19))/(Trained?23:20);
++                int work=serve?setup.Rules.DeliveryTicks:workers.Min(c=>OperationTiming.WorkTicks(recipe.Steps[stage].BaseTicks,workPolicy.DurationTenths(c.Definition,skill,UsesStove(recipe)),IsUpgraded(next.Kind)));
++                int remaining=serve?0:RemainingBound(recipe,zone,next,stage+1,servingTargetId);
++                best=Math.Min(best,walk+work+remaining);
++            }
++            remainingBounds[key]=best;return best;
+         }
+         private void Dispatch()
+         {

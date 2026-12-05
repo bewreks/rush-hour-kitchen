@@ -11,4 +11,7 @@
 <Compile Include="../../game/Assets/RushHourKitchen/Orders/*.cs" />
 <Compile Include="../../game/Assets/RushHourKitchen/Orders.Contracts/*.cs" />
 <Compile Include="../../game/Assets/RushHourKitchen/Staff/*.cs" />
-<Compile Include="../../game/Assets/RushHourKitchen/Staff.Contracts/*.cs" /><Compile Include="../../game/Assets/ChefBalanceLab/Core/*.cs" /><Reference Include="Newtonsoft.Json"><HintPath>../../game/Assets/ChefBalanceLab/Plugins/Newtonsoft.Json.dll</HintPath></Reference></ItemGroup></Project>
+<Compile Include="../../game/Assets/RushHourKitchen/Staff.Contracts/*.cs" /><Compile Include="../../game/Assets/ChefBalanceLab/Core/*.cs" /><Reference Include="Newtonsoft.Json"><HintPath>../../game/Assets/ChefBalanceLab/Plugins/Newtonsoft.Json.dll</HintPath></Reference></ItemGroup>
+<PropertyGroup Condition="'$(DispatchExperiment)'=='true'"><DefineConstants>$(DefineConstants);DISPATCH_ETA</DefineConstants></PropertyGroup>
+<ItemGroup Condition="'$(DispatchExperiment)'=='true'"><Compile Remove="../../game/Assets/RushHourKitchen/Application/ShiftSimulation.cs"/><Compile Include="../../work/dispatch-investigation/ShiftSimulation.cs"/></ItemGroup>
+</Project>

@@ -1,0 +1,8 @@
+{
+  "mode": "eta",
+  "source": "game\\Assets\\RushHourKitchen\\Application\\ShiftSimulation.cs",
+  "sourceSha256": "a1682639648a6fdef2aadfa38cb9133dc0004191c5b6586b4510a189bcd33088",
+  "trialSha256": "3184c8766c2b609eaeab58c564e1bdb0b89ea2a7b8626602ee2694dc6ba81b1c",
+  "change": "ETA: integer walk+work. Feasible: reject impossible current stage. Chain: reject impossible optimistic remaining recipe. Specialist: minimize work ticks before walk. Pinned/deadline/arrival precede these tie-breaks. No permissions/speeds/catalog/economy/seed changes.",
+  "scope": "CLI counterfactual only; Unity runtime and published builds untouched"
+}

@@ -1,0 +1,3120 @@
+{
+  "dispatchPolicy": "current",
+  "profile": "variant-3",
+  "profileVersion": "symmetric-specialization-v1",
+  "configurationHash": "7397799fa85c69c3d86ca07992831ca331b2525798480407ec19e1aef73494ee",
+  "inputHash": "fd06bd3ffc81ddac9b548e76a493da490c4e8ed8f808bd6cfe12ed8ec8d106c0",
+  "delivered": 7,
+  "goal": 9,
+  "money": 238,
+  "assignments": [
+    {
+      "tick": 9,
+      "task": 1,
+      "order": 1,
+      "recipe": "salad",
+      "stage": -1,
+      "deadline": 659,
+      "chef": "timur",
+      "station": "equipment-1",
+      "kind": "Pickup",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 6,
+          "workTicks": 10,
+          "estimatedFinishTick": 49
+        },
+        {
+          "chef": "timur",
+          "pathCells": 5,
+          "workTicks": 10,
+          "estimatedFinishTick": 44
+        }
+      ]
+    },
+    {
+      "tick": 44,
+      "task": 2,
+      "order": 1,
+      "recipe": "salad",
+      "stage": 0,
+      "deadline": 659,
+      "chef": "timur",
+      "station": "equipment-2",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 9,
+          "workTicks": 70,
+          "estimatedFinishTick": 159
+        },
+        {
+          "chef": "timur",
+          "pathCells": 3,
+          "workTicks": 77,
+          "estimatedFinishTick": 136
+        }
+      ]
+    },
+    {
+      "tick": 136,
+      "task": 3,
+      "order": 1,
+      "recipe": "salad",
+      "stage": 1,
+      "deadline": 659,
+      "chef": "timur",
+      "station": "equipment-4",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 9,
+          "workTicks": 30,
+          "estimatedFinishTick": 211
+        },
+        {
+          "chef": "timur",
+          "pathCells": 6,
+          "workTicks": 39,
+          "estimatedFinishTick": 205
+        }
+      ]
+    },
+    {
+      "tick": 205,
+      "task": 4,
+      "order": 1,
+      "recipe": "salad",
+      "stage": 2,
+      "deadline": 659,
+      "chef": "timur",
+      "station": "serving-hatch",
+      "kind": "Serve",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 12,
+          "workTicks": 5,
+          "estimatedFinishTick": 270
+        },
+        {
+          "chef": "timur",
+          "pathCells": 3,
+          "workTicks": 5,
+          "estimatedFinishTick": 225
+        }
+      ]
+    },
+    {
+      "tick": 340,
+      "task": 5,
+      "order": 2,
+      "recipe": "burger",
+      "stage": -1,
+      "deadline": 990,
+      "chef": "anya",
+      "station": "equipment-1",
+      "kind": "Pickup",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 6,
+          "workTicks": 10,
+          "estimatedFinishTick": 380
+        },
+        {
+          "chef": "timur",
+          "pathCells": 6,
+          "workTicks": 10,
+          "estimatedFinishTick": 380
+        }
+      ]
+    },
+    {
+      "tick": 380,
+      "task": 6,
+      "order": 2,
+      "recipe": "burger",
+      "stage": 0,
+      "deadline": 990,
+      "chef": "anya",
+      "station": "equipment-2",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 3,
+          "workTicks": 30,
+          "estimatedFinishTick": 425
+        },
+        {
+          "chef": "timur",
+          "pathCells": 9,
+          "workTicks": 33,
+          "estimatedFinishTick": 458
+        }
+      ]
+    },
+    {
+      "tick": 425,
+      "task": 7,
+      "order": 2,
+      "recipe": "burger",
+      "stage": 1,
+      "deadline": 990,
+      "chef": "anya",
+      "station": "equipment-3",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 4,
+          "workTicks": 140,
+          "estimatedFinishTick": 585
+        },
+        {
+          "chef": "timur",
+          "pathCells": 13,
+          "workTicks": 100,
+          "estimatedFinishTick": 590
+        }
+      ]
+    },
+    {
+      "tick": 585,
+      "task": 8,
+      "order": 2,
+      "recipe": "burger",
+      "stage": 2,
+      "deadline": 990,
+      "chef": "anya",
+      "station": "equipment-4",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 6,
+          "workTicks": 40,
+          "estimatedFinishTick": 655
+        },
+        {
+          "chef": "timur",
+          "pathCells": 15,
+          "workTicks": 52,
+          "estimatedFinishTick": 712
+        }
+      ]
+    },
+    {
+      "tick": 645,
+      "task": 9,
+      "order": 3,
+      "recipe": "soup",
+      "stage": -1,
+      "deadline": 1295,
+      "chef": "timur",
+      "station": "equipment-1",
+      "kind": "Pickup",
+      "alternatives": [
+        {
+          "chef": "timur",
+          "pathCells": 6,
+          "workTicks": 10,
+          "estimatedFinishTick": 685
+        }
+      ]
+    },
+    {
+      "tick": 655,
+      "task": 10,
+      "order": 2,
+      "recipe": "burger",
+      "stage": 3,
+      "deadline": 990,
+      "chef": "anya",
+      "station": "serving-hatch",
+      "kind": "Serve",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 3,
+          "workTicks": 5,
+          "estimatedFinishTick": 675
+        }
+      ]
+    },
+    {
+      "tick": 685,
+      "task": 11,
+      "order": 3,
+      "recipe": "soup",
+      "stage": 0,
+      "deadline": 1295,
+      "chef": "timur",
+      "station": "equipment-2",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 9,
+          "workTicks": 50,
+          "estimatedFinishTick": 780
+        },
+        {
+          "chef": "timur",
+          "pathCells": 3,
+          "workTicks": 55,
+          "estimatedFinishTick": 755
+        }
+      ]
+    },
+    {
+      "tick": 747,
+      "task": 12,
+      "order": 4,
+      "recipe": "burger",
+      "stage": -1,
+      "deadline": 1397,
+      "chef": "anya",
+      "station": "equipment-1",
+      "kind": "Pickup",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 6,
+          "workTicks": 10,
+          "estimatedFinishTick": 787
+        }
+      ]
+    },
+    {
+      "tick": 755,
+      "task": 13,
+      "order": 3,
+      "recipe": "soup",
+      "stage": 1,
+      "deadline": 1295,
+      "chef": "timur",
+      "station": "equipment-3",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "timur",
+          "pathCells": 4,
+          "workTicks": 120,
+          "estimatedFinishTick": 895
+        }
+      ]
+    },
+    {
+      "tick": 787,
+      "task": 14,
+      "order": 4,
+      "recipe": "burger",
+      "stage": 0,
+      "deadline": 1397,
+      "chef": "anya",
+      "station": "equipment-2",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 3,
+          "workTicks": 30,
+          "estimatedFinishTick": 832
+        }
+      ]
+    },
+    {
+      "tick": 832,
+      "task": 15,
+      "order": 5,
+      "recipe": "salad",
+      "stage": -1,
+      "deadline": 1419,
+      "chef": "anya",
+      "station": "equipment-1",
+      "kind": "Pickup",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 3,
+          "workTicks": 10,
+          "estimatedFinishTick": 857
+        }
+      ]
+    },
+    {
+      "tick": 857,
+      "task": 16,
+      "order": 5,
+      "recipe": "salad",
+      "stage": 0,
+      "deadline": 1419,
+      "chef": "anya",
+      "station": "equipment-2",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 3,
+          "workTicks": 70,
+          "estimatedFinishTick": 942
+        }
+      ]
+    },
+    {
+      "tick": 895,
+      "task": 17,
+      "order": 3,
+      "recipe": "soup",
+      "stage": 2,
+      "deadline": 1295,
+      "chef": "timur",
+      "station": "equipment-4",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "timur",
+          "pathCells": 6,
+          "workTicks": 26,
+          "estimatedFinishTick": 951
+        }
+      ]
+    },
+    {
+      "tick": 942,
+      "task": 18,
+      "order": 4,
+      "recipe": "burger",
+      "stage": 1,
+      "deadline": 1397,
+      "chef": "anya",
+      "station": "equipment-3",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 4,
+          "workTicks": 140,
+          "estimatedFinishTick": 1102
+        }
+      ]
+    },
+    {
+      "tick": 951,
+      "task": 19,
+      "order": 3,
+      "recipe": "soup",
+      "stage": 3,
+      "deadline": 1295,
+      "chef": "timur",
+      "station": "serving-hatch",
+      "kind": "Serve",
+      "alternatives": [
+        {
+          "chef": "timur",
+          "pathCells": 3,
+          "workTicks": 5,
+          "estimatedFinishTick": 971
+        }
+      ]
+    },
+    {
+      "tick": 971,
+      "task": 20,
+      "order": 5,
+      "recipe": "salad",
+      "stage": 1,
+      "deadline": 1419,
+      "chef": "timur",
+      "station": "equipment-4",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "timur",
+          "pathCells": 15,
+          "workTicks": 39,
+          "estimatedFinishTick": 1085
+        }
+      ]
+    },
+    {
+      "tick": 1085,
+      "task": 21,
+      "order": 5,
+      "recipe": "salad",
+      "stage": 2,
+      "deadline": 1419,
+      "chef": "timur",
+      "station": "serving-hatch",
+      "kind": "Serve",
+      "alternatives": [
+        {
+          "chef": "timur",
+          "pathCells": 3,
+          "workTicks": 5,
+          "estimatedFinishTick": 1105
+        }
+      ]
+    },
+    {
+      "tick": 1102,
+      "task": 22,
+      "order": 4,
+      "recipe": "burger",
+      "stage": 2,
+      "deadline": 1397,
+      "chef": "anya",
+      "station": "equipment-4",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 6,
+          "workTicks": 40,
+          "estimatedFinishTick": 1172
+        }
+      ]
+    },
+    {
+      "tick": 1105,
+      "task": 23,
+      "order": 6,
+      "recipe": "soup",
+      "stage": -1,
+      "deadline": 1483,
+      "chef": "timur",
+      "station": "equipment-1",
+      "kind": "Pickup",
+      "alternatives": [
+        {
+          "chef": "timur",
+          "pathCells": 6,
+          "workTicks": 10,
+          "estimatedFinishTick": 1145
+        }
+      ]
+    },
+    {
+      "tick": 1145,
+      "task": 24,
+      "order": 6,
+      "recipe": "soup",
+      "stage": 0,
+      "deadline": 1483,
+      "chef": "timur",
+      "station": "equipment-2",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "timur",
+          "pathCells": 3,
+          "workTicks": 55,
+          "estimatedFinishTick": 1215
+        }
+      ]
+    },
+    {
+      "tick": 1172,
+      "task": 25,
+      "order": 4,
+      "recipe": "burger",
+      "stage": 3,
+      "deadline": 1397,
+      "chef": "anya",
+      "station": "serving-hatch",
+      "kind": "Serve",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 3,
+          "workTicks": 5,
+          "estimatedFinishTick": 1192
+        }
+      ]
+    },
+    {
+      "tick": 1192,
+      "task": 26,
+      "order": 7,
+      "recipe": "burger",
+      "stage": -1,
+      "deadline": 1503,
+      "chef": "anya",
+      "station": "equipment-1",
+      "kind": "Pickup",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 6,
+          "workTicks": 10,
+          "estimatedFinishTick": 1232
+        }
+      ]
+    },
+    {
+      "tick": 1215,
+      "task": 27,
+      "order": 6,
+      "recipe": "soup",
+      "stage": 1,
+      "deadline": 1483,
+      "chef": "timur",
+      "station": "equipment-3",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "timur",
+          "pathCells": 4,
+          "workTicks": 120,
+          "estimatedFinishTick": 1355
+        }
+      ]
+    },
+    {
+      "tick": 1232,
+      "task": 28,
+      "order": 7,
+      "recipe": "burger",
+      "stage": 0,
+      "deadline": 1503,
+      "chef": "anya",
+      "station": "equipment-2",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 3,
+          "workTicks": 30,
+          "estimatedFinishTick": 1277
+        }
+      ]
+    },
+    {
+      "tick": 1277,
+      "task": 29,
+      "order": 8,
+      "recipe": "burger",
+      "stage": -1,
+      "deadline": 1557,
+      "chef": "anya",
+      "station": "equipment-1",
+      "kind": "Pickup",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 3,
+          "workTicks": 10,
+          "estimatedFinishTick": 1302
+        }
+      ]
+    },
+    {
+      "tick": 1302,
+      "task": 30,
+      "order": 8,
+      "recipe": "burger",
+      "stage": 0,
+      "deadline": 1557,
+      "chef": "anya",
+      "station": "equipment-2",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 3,
+          "workTicks": 30,
+          "estimatedFinishTick": 1347
+        }
+      ]
+    },
+    {
+      "tick": 1347,
+      "task": 31,
+      "order": 9,
+      "recipe": "burger",
+      "stage": -1,
+      "deadline": 1603,
+      "chef": "anya",
+      "station": "equipment-1",
+      "kind": "Pickup",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 3,
+          "workTicks": 10,
+          "estimatedFinishTick": 1372
+        }
+      ]
+    },
+    {
+      "tick": 1355,
+      "task": 32,
+      "order": 6,
+      "recipe": "soup",
+      "stage": 2,
+      "deadline": 1483,
+      "chef": "timur",
+      "station": "equipment-4",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "timur",
+          "pathCells": 6,
+          "workTicks": 26,
+          "estimatedFinishTick": 1411
+        }
+      ]
+    },
+    {
+      "tick": 1372,
+      "task": 33,
+      "order": 7,
+      "recipe": "burger",
+      "stage": 1,
+      "deadline": 1503,
+      "chef": "anya",
+      "station": "equipment-3",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 7,
+          "workTicks": 140,
+          "estimatedFinishTick": 1547
+        }
+      ]
+    },
+    {
+      "tick": 1411,
+      "task": 34,
+      "order": 6,
+      "recipe": "soup",
+      "stage": 3,
+      "deadline": 1483,
+      "chef": "timur",
+      "station": "serving-hatch",
+      "kind": "Serve",
+      "alternatives": [
+        {
+          "chef": "timur",
+          "pathCells": 3,
+          "workTicks": 5,
+          "estimatedFinishTick": 1431
+        }
+      ]
+    },
+    {
+      "tick": 1431,
+      "task": 35,
+      "order": 9,
+      "recipe": "burger",
+      "stage": 0,
+      "deadline": 1603,
+      "chef": "timur",
+      "station": "equipment-2",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "timur",
+          "pathCells": 9,
+          "workTicks": 33,
+          "estimatedFinishTick": 1509
+        }
+      ]
+    },
+    {
+      "tick": 1509,
+      "task": 36,
+      "order": 10,
+      "recipe": "salad",
+      "stage": -1,
+      "deadline": 1695,
+      "chef": "timur",
+      "station": "equipment-1",
+      "kind": "Pickup",
+      "alternatives": [
+        {
+          "chef": "timur",
+          "pathCells": 3,
+          "workTicks": 10,
+          "estimatedFinishTick": 1534
+        }
+      ]
+    },
+    {
+      "tick": 1534,
+      "task": 37,
+      "order": 10,
+      "recipe": "salad",
+      "stage": 0,
+      "deadline": 1695,
+      "chef": "timur",
+      "station": "equipment-2",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "timur",
+          "pathCells": 3,
+          "workTicks": 77,
+          "estimatedFinishTick": 1626
+        }
+      ]
+    },
+    {
+      "tick": 1547,
+      "task": 38,
+      "order": 8,
+      "recipe": "burger",
+      "stage": 1,
+      "deadline": 1557,
+      "chef": "anya",
+      "station": "equipment-3",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 8,
+          "workTicks": 140,
+          "estimatedFinishTick": 1727
+        }
+      ]
+    },
+    {
+      "tick": 1557,
+      "task": 39,
+      "order": 9,
+      "recipe": "burger",
+      "stage": 1,
+      "deadline": 1603,
+      "chef": "anya",
+      "station": "equipment-3",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 7,
+          "workTicks": 140,
+          "estimatedFinishTick": 1732
+        }
+      ]
+    },
+    {
+      "tick": 1626,
+      "task": 40,
+      "order": 10,
+      "recipe": "salad",
+      "stage": 1,
+      "deadline": 1695,
+      "chef": "timur",
+      "station": "equipment-4",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "timur",
+          "pathCells": 6,
+          "workTicks": 39,
+          "estimatedFinishTick": 1695
+        }
+      ]
+    },
+    {
+      "tick": 1695,
+      "task": 41,
+      "order": 11,
+      "recipe": "soup",
+      "stage": -1,
+      "deadline": 1893,
+      "chef": "timur",
+      "station": "equipment-1",
+      "kind": "Pickup",
+      "alternatives": [
+        {
+          "chef": "timur",
+          "pathCells": 3,
+          "workTicks": 10,
+          "estimatedFinishTick": 1720
+        }
+      ]
+    },
+    {
+      "tick": 1720,
+      "task": 42,
+      "order": 11,
+      "recipe": "soup",
+      "stage": 0,
+      "deadline": 1893,
+      "chef": "timur",
+      "station": "equipment-2",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "timur",
+          "pathCells": 3,
+          "workTicks": 55,
+          "estimatedFinishTick": 1790
+        }
+      ]
+    },
+    {
+      "tick": 1732,
+      "task": 43,
+      "order": 12,
+      "recipe": "burger",
+      "stage": -1,
+      "deadline": 2153,
+      "chef": "anya",
+      "station": "equipment-1",
+      "kind": "Pickup",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 3,
+          "workTicks": 10,
+          "estimatedFinishTick": 1757
+        }
+      ]
+    },
+    {
+      "tick": 1790,
+      "task": 44,
+      "order": 11,
+      "recipe": "soup",
+      "stage": 1,
+      "deadline": 1893,
+      "chef": "timur",
+      "station": "equipment-3",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 7,
+          "workTicks": 168,
+          "estimatedFinishTick": 1993
+        },
+        {
+          "chef": "timur",
+          "pathCells": 4,
+          "workTicks": 120,
+          "estimatedFinishTick": 1930
+        }
+      ]
+    },
+    {
+      "tick": 1790,
+      "task": 45,
+      "order": 12,
+      "recipe": "burger",
+      "stage": 0,
+      "deadline": 2153,
+      "chef": "anya",
+      "station": "equipment-2",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 3,
+          "workTicks": 30,
+          "estimatedFinishTick": 1835
+        }
+      ]
+    },
+    {
+      "tick": 1835,
+      "task": 46,
+      "order": 13,
+      "recipe": "soup",
+      "stage": -1,
+      "deadline": 2466,
+      "chef": "anya",
+      "station": "equipment-1",
+      "kind": "Pickup",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 3,
+          "workTicks": 10,
+          "estimatedFinishTick": 1860
+        }
+      ]
+    },
+    {
+      "tick": 1860,
+      "task": 47,
+      "order": 13,
+      "recipe": "soup",
+      "stage": 0,
+      "deadline": 2466,
+      "chef": "anya",
+      "station": "equipment-2",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 3,
+          "workTicks": 50,
+          "estimatedFinishTick": 1925
+        }
+      ]
+    },
+    {
+      "tick": 1930,
+      "task": 48,
+      "order": 12,
+      "recipe": "burger",
+      "stage": 1,
+      "deadline": 2153,
+      "chef": "anya",
+      "station": "equipment-3",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 4,
+          "workTicks": 140,
+          "estimatedFinishTick": 2090
+        },
+        {
+          "chef": "timur",
+          "pathCells": 8,
+          "workTicks": 100,
+          "estimatedFinishTick": 2070
+        }
+      ]
+    },
+    {
+      "tick": 2086,
+      "task": 49,
+      "order": 14,
+      "recipe": "burger",
+      "stage": -1,
+      "deadline": 2736,
+      "chef": "timur",
+      "station": "equipment-1",
+      "kind": "Pickup",
+      "alternatives": [
+        {
+          "chef": "timur",
+          "pathCells": 3,
+          "workTicks": 10,
+          "estimatedFinishTick": 2111
+        }
+      ]
+    },
+    {
+      "tick": 2090,
+      "task": 50,
+      "order": 12,
+      "recipe": "burger",
+      "stage": 2,
+      "deadline": 2153,
+      "chef": "anya",
+      "station": "equipment-4",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 6,
+          "workTicks": 40,
+          "estimatedFinishTick": 2160
+        }
+      ]
+    },
+    {
+      "tick": 2111,
+      "task": 51,
+      "order": 13,
+      "recipe": "soup",
+      "stage": 1,
+      "deadline": 2466,
+      "chef": "timur",
+      "station": "equipment-3",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "timur",
+          "pathCells": 7,
+          "workTicks": 120,
+          "estimatedFinishTick": 2266
+        }
+      ]
+    },
+    {
+      "tick": 2160,
+      "task": 52,
+      "order": 14,
+      "recipe": "burger",
+      "stage": 0,
+      "deadline": 2736,
+      "chef": "anya",
+      "station": "equipment-2",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 6,
+          "workTicks": 30,
+          "estimatedFinishTick": 2220
+        }
+      ]
+    },
+    {
+      "tick": 2266,
+      "task": 53,
+      "order": 13,
+      "recipe": "soup",
+      "stage": 2,
+      "deadline": 2466,
+      "chef": "timur",
+      "station": "equipment-4",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 10,
+          "workTicks": 20,
+          "estimatedFinishTick": 2336
+        },
+        {
+          "chef": "timur",
+          "pathCells": 6,
+          "workTicks": 26,
+          "estimatedFinishTick": 2322
+        }
+      ]
+    },
+    {
+      "tick": 2266,
+      "task": 54,
+      "order": 14,
+      "recipe": "burger",
+      "stage": 1,
+      "deadline": 2736,
+      "chef": "anya",
+      "station": "equipment-3",
+      "kind": "Work",
+      "alternatives": [
+        {
+          "chef": "anya",
+          "pathCells": 4,
+          "workTicks": 140,
+          "estimatedFinishTick": 2426
+        }
+      ]
+    },
+    {
+      "tick": 2322,
+      "task": 55,
+      "order": 13,
+      "recipe": "soup",
+      "stage": 3,
+      "deadline": 2466,
+      "chef": "timur",
+      "station": "serving-hatch",
+      "kind": "Serve",
+      "alternatives": [
+        {
+          "chef": "timur",
+          "pathCells": 3,
+          "workTicks": 5,
+          "estimatedFinishTick": 2342
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "Sequence": 1,
+      "Tick": 0,
+      "Kind": 10,
+      "OrderId": 0,
+      "TaskId": 0,
+      "EntityId": null,
+      "Amount": 113
+    },
+    {
+      "Sequence": 2,
+      "Tick": 0,
+      "Kind": 0,
+      "OrderId": 0,
+      "TaskId": 0,
+      "EntityId": null,
+      "Amount": 0
+    },
+    {
+      "Sequence": 3,
+      "Tick": 9,
+      "Kind": 1,
+      "OrderId": 1,
+      "TaskId": 0,
+      "EntityId": "kitchen",
+      "Amount": 0
+    },
+    {
+      "Sequence": 4,
+      "Tick": 9,
+      "Kind": 3,
+      "OrderId": 1,
+      "TaskId": 1,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 5,
+      "Tick": 34,
+      "Kind": 5,
+      "OrderId": 1,
+      "TaskId": 1,
+      "EntityId": "equipment-1",
+      "Amount": 10
+    },
+    {
+      "Sequence": 6,
+      "Tick": 44,
+      "Kind": 6,
+      "OrderId": 1,
+      "TaskId": 1,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 7,
+      "Tick": 44,
+      "Kind": 3,
+      "OrderId": 1,
+      "TaskId": 2,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 8,
+      "Tick": 44,
+      "Kind": 4,
+      "OrderId": 1,
+      "TaskId": 2,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 9,
+      "Tick": 59,
+      "Kind": 5,
+      "OrderId": 1,
+      "TaskId": 2,
+      "EntityId": "equipment-2",
+      "Amount": 77
+    },
+    {
+      "Sequence": 10,
+      "Tick": 136,
+      "Kind": 6,
+      "OrderId": 1,
+      "TaskId": 2,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 11,
+      "Tick": 136,
+      "Kind": 3,
+      "OrderId": 1,
+      "TaskId": 3,
+      "EntityId": "equipment-4",
+      "Amount": 0
+    },
+    {
+      "Sequence": 12,
+      "Tick": 136,
+      "Kind": 4,
+      "OrderId": 1,
+      "TaskId": 3,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 13,
+      "Tick": 166,
+      "Kind": 5,
+      "OrderId": 1,
+      "TaskId": 3,
+      "EntityId": "equipment-4",
+      "Amount": 39
+    },
+    {
+      "Sequence": 14,
+      "Tick": 205,
+      "Kind": 6,
+      "OrderId": 1,
+      "TaskId": 3,
+      "EntityId": "equipment-4",
+      "Amount": 0
+    },
+    {
+      "Sequence": 15,
+      "Tick": 205,
+      "Kind": 3,
+      "OrderId": 1,
+      "TaskId": 4,
+      "EntityId": "serving-hatch",
+      "Amount": 0
+    },
+    {
+      "Sequence": 16,
+      "Tick": 205,
+      "Kind": 4,
+      "OrderId": 1,
+      "TaskId": 4,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 17,
+      "Tick": 220,
+      "Kind": 5,
+      "OrderId": 1,
+      "TaskId": 4,
+      "EntityId": "serving-hatch",
+      "Amount": 5
+    },
+    {
+      "Sequence": 18,
+      "Tick": 225,
+      "Kind": 7,
+      "OrderId": 1,
+      "TaskId": 4,
+      "EntityId": null,
+      "Amount": 14
+    },
+    {
+      "Sequence": 19,
+      "Tick": 340,
+      "Kind": 1,
+      "OrderId": 2,
+      "TaskId": 0,
+      "EntityId": "kitchen",
+      "Amount": 0
+    },
+    {
+      "Sequence": 20,
+      "Tick": 340,
+      "Kind": 3,
+      "OrderId": 2,
+      "TaskId": 5,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 21,
+      "Tick": 370,
+      "Kind": 5,
+      "OrderId": 2,
+      "TaskId": 5,
+      "EntityId": "equipment-1",
+      "Amount": 10
+    },
+    {
+      "Sequence": 22,
+      "Tick": 380,
+      "Kind": 6,
+      "OrderId": 2,
+      "TaskId": 5,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 23,
+      "Tick": 380,
+      "Kind": 3,
+      "OrderId": 2,
+      "TaskId": 6,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 24,
+      "Tick": 380,
+      "Kind": 4,
+      "OrderId": 2,
+      "TaskId": 6,
+      "EntityId": "anya",
+      "Amount": 0
+    },
+    {
+      "Sequence": 25,
+      "Tick": 395,
+      "Kind": 5,
+      "OrderId": 2,
+      "TaskId": 6,
+      "EntityId": "equipment-2",
+      "Amount": 30
+    },
+    {
+      "Sequence": 26,
+      "Tick": 425,
+      "Kind": 6,
+      "OrderId": 2,
+      "TaskId": 6,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 27,
+      "Tick": 425,
+      "Kind": 3,
+      "OrderId": 2,
+      "TaskId": 7,
+      "EntityId": "equipment-3",
+      "Amount": 0
+    },
+    {
+      "Sequence": 28,
+      "Tick": 425,
+      "Kind": 4,
+      "OrderId": 2,
+      "TaskId": 7,
+      "EntityId": "anya",
+      "Amount": 0
+    },
+    {
+      "Sequence": 29,
+      "Tick": 445,
+      "Kind": 5,
+      "OrderId": 2,
+      "TaskId": 7,
+      "EntityId": "equipment-3",
+      "Amount": 140
+    },
+    {
+      "Sequence": 30,
+      "Tick": 585,
+      "Kind": 6,
+      "OrderId": 2,
+      "TaskId": 7,
+      "EntityId": "equipment-3",
+      "Amount": 0
+    },
+    {
+      "Sequence": 31,
+      "Tick": 585,
+      "Kind": 3,
+      "OrderId": 2,
+      "TaskId": 8,
+      "EntityId": "equipment-4",
+      "Amount": 0
+    },
+    {
+      "Sequence": 32,
+      "Tick": 585,
+      "Kind": 4,
+      "OrderId": 2,
+      "TaskId": 8,
+      "EntityId": "anya",
+      "Amount": 0
+    },
+    {
+      "Sequence": 33,
+      "Tick": 615,
+      "Kind": 5,
+      "OrderId": 2,
+      "TaskId": 8,
+      "EntityId": "equipment-4",
+      "Amount": 40
+    },
+    {
+      "Sequence": 34,
+      "Tick": 645,
+      "Kind": 1,
+      "OrderId": 3,
+      "TaskId": 0,
+      "EntityId": "kitchen",
+      "Amount": 0
+    },
+    {
+      "Sequence": 35,
+      "Tick": 645,
+      "Kind": 3,
+      "OrderId": 3,
+      "TaskId": 9,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 36,
+      "Tick": 655,
+      "Kind": 6,
+      "OrderId": 2,
+      "TaskId": 8,
+      "EntityId": "equipment-4",
+      "Amount": 0
+    },
+    {
+      "Sequence": 37,
+      "Tick": 655,
+      "Kind": 3,
+      "OrderId": 2,
+      "TaskId": 10,
+      "EntityId": "serving-hatch",
+      "Amount": 0
+    },
+    {
+      "Sequence": 38,
+      "Tick": 655,
+      "Kind": 4,
+      "OrderId": 2,
+      "TaskId": 10,
+      "EntityId": "anya",
+      "Amount": 0
+    },
+    {
+      "Sequence": 39,
+      "Tick": 670,
+      "Kind": 5,
+      "OrderId": 2,
+      "TaskId": 10,
+      "EntityId": "serving-hatch",
+      "Amount": 5
+    },
+    {
+      "Sequence": 40,
+      "Tick": 675,
+      "Kind": 7,
+      "OrderId": 2,
+      "TaskId": 10,
+      "EntityId": null,
+      "Amount": 24
+    },
+    {
+      "Sequence": 41,
+      "Tick": 675,
+      "Kind": 5,
+      "OrderId": 3,
+      "TaskId": 9,
+      "EntityId": "equipment-1",
+      "Amount": 10
+    },
+    {
+      "Sequence": 42,
+      "Tick": 685,
+      "Kind": 6,
+      "OrderId": 3,
+      "TaskId": 9,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 43,
+      "Tick": 685,
+      "Kind": 3,
+      "OrderId": 3,
+      "TaskId": 11,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 44,
+      "Tick": 685,
+      "Kind": 4,
+      "OrderId": 3,
+      "TaskId": 11,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 45,
+      "Tick": 700,
+      "Kind": 5,
+      "OrderId": 3,
+      "TaskId": 11,
+      "EntityId": "equipment-2",
+      "Amount": 55
+    },
+    {
+      "Sequence": 46,
+      "Tick": 747,
+      "Kind": 1,
+      "OrderId": 4,
+      "TaskId": 0,
+      "EntityId": "kitchen",
+      "Amount": 0
+    },
+    {
+      "Sequence": 47,
+      "Tick": 747,
+      "Kind": 3,
+      "OrderId": 4,
+      "TaskId": 12,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 48,
+      "Tick": 755,
+      "Kind": 6,
+      "OrderId": 3,
+      "TaskId": 11,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 49,
+      "Tick": 755,
+      "Kind": 3,
+      "OrderId": 3,
+      "TaskId": 13,
+      "EntityId": "equipment-3",
+      "Amount": 0
+    },
+    {
+      "Sequence": 50,
+      "Tick": 755,
+      "Kind": 4,
+      "OrderId": 3,
+      "TaskId": 13,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 51,
+      "Tick": 769,
+      "Kind": 1,
+      "OrderId": 5,
+      "TaskId": 0,
+      "EntityId": "kitchen",
+      "Amount": 0
+    },
+    {
+      "Sequence": 52,
+      "Tick": 775,
+      "Kind": 5,
+      "OrderId": 3,
+      "TaskId": 13,
+      "EntityId": "equipment-3",
+      "Amount": 120
+    },
+    {
+      "Sequence": 53,
+      "Tick": 777,
+      "Kind": 5,
+      "OrderId": 4,
+      "TaskId": 12,
+      "EntityId": "equipment-1",
+      "Amount": 10
+    },
+    {
+      "Sequence": 54,
+      "Tick": 787,
+      "Kind": 6,
+      "OrderId": 4,
+      "TaskId": 12,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 55,
+      "Tick": 787,
+      "Kind": 3,
+      "OrderId": 4,
+      "TaskId": 14,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 56,
+      "Tick": 787,
+      "Kind": 4,
+      "OrderId": 4,
+      "TaskId": 14,
+      "EntityId": "anya",
+      "Amount": 0
+    },
+    {
+      "Sequence": 57,
+      "Tick": 802,
+      "Kind": 5,
+      "OrderId": 4,
+      "TaskId": 14,
+      "EntityId": "equipment-2",
+      "Amount": 30
+    },
+    {
+      "Sequence": 58,
+      "Tick": 832,
+      "Kind": 6,
+      "OrderId": 4,
+      "TaskId": 14,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 59,
+      "Tick": 832,
+      "Kind": 3,
+      "OrderId": 5,
+      "TaskId": 15,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 60,
+      "Tick": 833,
+      "Kind": 1,
+      "OrderId": 6,
+      "TaskId": 0,
+      "EntityId": "kitchen",
+      "Amount": 0
+    },
+    {
+      "Sequence": 61,
+      "Tick": 847,
+      "Kind": 5,
+      "OrderId": 5,
+      "TaskId": 15,
+      "EntityId": "equipment-1",
+      "Amount": 10
+    },
+    {
+      "Sequence": 62,
+      "Tick": 853,
+      "Kind": 1,
+      "OrderId": 7,
+      "TaskId": 0,
+      "EntityId": "kitchen",
+      "Amount": 0
+    },
+    {
+      "Sequence": 63,
+      "Tick": 857,
+      "Kind": 6,
+      "OrderId": 5,
+      "TaskId": 15,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 64,
+      "Tick": 857,
+      "Kind": 3,
+      "OrderId": 5,
+      "TaskId": 16,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 65,
+      "Tick": 857,
+      "Kind": 4,
+      "OrderId": 5,
+      "TaskId": 16,
+      "EntityId": "anya",
+      "Amount": 0
+    },
+    {
+      "Sequence": 66,
+      "Tick": 872,
+      "Kind": 5,
+      "OrderId": 5,
+      "TaskId": 16,
+      "EntityId": "equipment-2",
+      "Amount": 70
+    },
+    {
+      "Sequence": 67,
+      "Tick": 895,
+      "Kind": 6,
+      "OrderId": 3,
+      "TaskId": 13,
+      "EntityId": "equipment-3",
+      "Amount": 0
+    },
+    {
+      "Sequence": 68,
+      "Tick": 895,
+      "Kind": 3,
+      "OrderId": 3,
+      "TaskId": 17,
+      "EntityId": "equipment-4",
+      "Amount": 0
+    },
+    {
+      "Sequence": 69,
+      "Tick": 895,
+      "Kind": 4,
+      "OrderId": 3,
+      "TaskId": 17,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 70,
+      "Tick": 907,
+      "Kind": 1,
+      "OrderId": 8,
+      "TaskId": 0,
+      "EntityId": "kitchen",
+      "Amount": 0
+    },
+    {
+      "Sequence": 71,
+      "Tick": 925,
+      "Kind": 5,
+      "OrderId": 3,
+      "TaskId": 17,
+      "EntityId": "equipment-4",
+      "Amount": 26
+    },
+    {
+      "Sequence": 72,
+      "Tick": 942,
+      "Kind": 6,
+      "OrderId": 5,
+      "TaskId": 16,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 73,
+      "Tick": 942,
+      "Kind": 3,
+      "OrderId": 4,
+      "TaskId": 18,
+      "EntityId": "equipment-3",
+      "Amount": 0
+    },
+    {
+      "Sequence": 74,
+      "Tick": 942,
+      "Kind": 4,
+      "OrderId": 4,
+      "TaskId": 18,
+      "EntityId": "anya",
+      "Amount": 0
+    },
+    {
+      "Sequence": 75,
+      "Tick": 951,
+      "Kind": 6,
+      "OrderId": 3,
+      "TaskId": 17,
+      "EntityId": "equipment-4",
+      "Amount": 0
+    },
+    {
+      "Sequence": 76,
+      "Tick": 951,
+      "Kind": 3,
+      "OrderId": 3,
+      "TaskId": 19,
+      "EntityId": "serving-hatch",
+      "Amount": 0
+    },
+    {
+      "Sequence": 77,
+      "Tick": 951,
+      "Kind": 4,
+      "OrderId": 3,
+      "TaskId": 19,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 78,
+      "Tick": 953,
+      "Kind": 1,
+      "OrderId": 9,
+      "TaskId": 0,
+      "EntityId": "kitchen",
+      "Amount": 0
+    },
+    {
+      "Sequence": 79,
+      "Tick": 962,
+      "Kind": 5,
+      "OrderId": 4,
+      "TaskId": 18,
+      "EntityId": "equipment-3",
+      "Amount": 140
+    },
+    {
+      "Sequence": 80,
+      "Tick": 966,
+      "Kind": 5,
+      "OrderId": 3,
+      "TaskId": 19,
+      "EntityId": "serving-hatch",
+      "Amount": 5
+    },
+    {
+      "Sequence": 81,
+      "Tick": 971,
+      "Kind": 7,
+      "OrderId": 3,
+      "TaskId": 19,
+      "EntityId": null,
+      "Amount": 20
+    },
+    {
+      "Sequence": 82,
+      "Tick": 971,
+      "Kind": 3,
+      "OrderId": 5,
+      "TaskId": 20,
+      "EntityId": "equipment-4",
+      "Amount": 0
+    },
+    {
+      "Sequence": 83,
+      "Tick": 1016,
+      "Kind": 4,
+      "OrderId": 5,
+      "TaskId": 20,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 84,
+      "Tick": 1045,
+      "Kind": 1,
+      "OrderId": 10,
+      "TaskId": 0,
+      "EntityId": "kitchen",
+      "Amount": 0
+    },
+    {
+      "Sequence": 85,
+      "Tick": 1046,
+      "Kind": 5,
+      "OrderId": 5,
+      "TaskId": 20,
+      "EntityId": "equipment-4",
+      "Amount": 39
+    },
+    {
+      "Sequence": 86,
+      "Tick": 1085,
+      "Kind": 6,
+      "OrderId": 5,
+      "TaskId": 20,
+      "EntityId": "equipment-4",
+      "Amount": 0
+    },
+    {
+      "Sequence": 87,
+      "Tick": 1085,
+      "Kind": 3,
+      "OrderId": 5,
+      "TaskId": 21,
+      "EntityId": "serving-hatch",
+      "Amount": 0
+    },
+    {
+      "Sequence": 88,
+      "Tick": 1085,
+      "Kind": 4,
+      "OrderId": 5,
+      "TaskId": 21,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 89,
+      "Tick": 1100,
+      "Kind": 5,
+      "OrderId": 5,
+      "TaskId": 21,
+      "EntityId": "serving-hatch",
+      "Amount": 5
+    },
+    {
+      "Sequence": 90,
+      "Tick": 1102,
+      "Kind": 6,
+      "OrderId": 4,
+      "TaskId": 18,
+      "EntityId": "equipment-3",
+      "Amount": 0
+    },
+    {
+      "Sequence": 91,
+      "Tick": 1102,
+      "Kind": 3,
+      "OrderId": 4,
+      "TaskId": 22,
+      "EntityId": "equipment-4",
+      "Amount": 0
+    },
+    {
+      "Sequence": 92,
+      "Tick": 1102,
+      "Kind": 4,
+      "OrderId": 4,
+      "TaskId": 22,
+      "EntityId": "anya",
+      "Amount": 0
+    },
+    {
+      "Sequence": 93,
+      "Tick": 1105,
+      "Kind": 7,
+      "OrderId": 5,
+      "TaskId": 21,
+      "EntityId": null,
+      "Amount": 14
+    },
+    {
+      "Sequence": 94,
+      "Tick": 1105,
+      "Kind": 3,
+      "OrderId": 6,
+      "TaskId": 23,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 95,
+      "Tick": 1132,
+      "Kind": 5,
+      "OrderId": 4,
+      "TaskId": 22,
+      "EntityId": "equipment-4",
+      "Amount": 40
+    },
+    {
+      "Sequence": 96,
+      "Tick": 1135,
+      "Kind": 5,
+      "OrderId": 6,
+      "TaskId": 23,
+      "EntityId": "equipment-1",
+      "Amount": 10
+    },
+    {
+      "Sequence": 97,
+      "Tick": 1145,
+      "Kind": 6,
+      "OrderId": 6,
+      "TaskId": 23,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 98,
+      "Tick": 1145,
+      "Kind": 3,
+      "OrderId": 6,
+      "TaskId": 24,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 99,
+      "Tick": 1145,
+      "Kind": 4,
+      "OrderId": 6,
+      "TaskId": 24,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 100,
+      "Tick": 1160,
+      "Kind": 5,
+      "OrderId": 6,
+      "TaskId": 24,
+      "EntityId": "equipment-2",
+      "Amount": 55
+    },
+    {
+      "Sequence": 101,
+      "Tick": 1172,
+      "Kind": 6,
+      "OrderId": 4,
+      "TaskId": 22,
+      "EntityId": "equipment-4",
+      "Amount": 0
+    },
+    {
+      "Sequence": 102,
+      "Tick": 1172,
+      "Kind": 3,
+      "OrderId": 4,
+      "TaskId": 25,
+      "EntityId": "serving-hatch",
+      "Amount": 0
+    },
+    {
+      "Sequence": 103,
+      "Tick": 1172,
+      "Kind": 4,
+      "OrderId": 4,
+      "TaskId": 25,
+      "EntityId": "anya",
+      "Amount": 0
+    },
+    {
+      "Sequence": 104,
+      "Tick": 1187,
+      "Kind": 5,
+      "OrderId": 4,
+      "TaskId": 25,
+      "EntityId": "serving-hatch",
+      "Amount": 5
+    },
+    {
+      "Sequence": 105,
+      "Tick": 1192,
+      "Kind": 7,
+      "OrderId": 4,
+      "TaskId": 25,
+      "EntityId": null,
+      "Amount": 24
+    },
+    {
+      "Sequence": 106,
+      "Tick": 1192,
+      "Kind": 3,
+      "OrderId": 7,
+      "TaskId": 26,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 107,
+      "Tick": 1215,
+      "Kind": 6,
+      "OrderId": 6,
+      "TaskId": 24,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 108,
+      "Tick": 1215,
+      "Kind": 3,
+      "OrderId": 6,
+      "TaskId": 27,
+      "EntityId": "equipment-3",
+      "Amount": 0
+    },
+    {
+      "Sequence": 109,
+      "Tick": 1215,
+      "Kind": 4,
+      "OrderId": 6,
+      "TaskId": 27,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 110,
+      "Tick": 1222,
+      "Kind": 5,
+      "OrderId": 7,
+      "TaskId": 26,
+      "EntityId": "equipment-1",
+      "Amount": 10
+    },
+    {
+      "Sequence": 111,
+      "Tick": 1232,
+      "Kind": 6,
+      "OrderId": 7,
+      "TaskId": 26,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 112,
+      "Tick": 1232,
+      "Kind": 3,
+      "OrderId": 7,
+      "TaskId": 28,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 113,
+      "Tick": 1232,
+      "Kind": 4,
+      "OrderId": 7,
+      "TaskId": 28,
+      "EntityId": "anya",
+      "Amount": 0
+    },
+    {
+      "Sequence": 114,
+      "Tick": 1235,
+      "Kind": 5,
+      "OrderId": 6,
+      "TaskId": 27,
+      "EntityId": "equipment-3",
+      "Amount": 120
+    },
+    {
+      "Sequence": 115,
+      "Tick": 1243,
+      "Kind": 1,
+      "OrderId": 11,
+      "TaskId": 0,
+      "EntityId": "kitchen",
+      "Amount": 0
+    },
+    {
+      "Sequence": 116,
+      "Tick": 1247,
+      "Kind": 5,
+      "OrderId": 7,
+      "TaskId": 28,
+      "EntityId": "equipment-2",
+      "Amount": 30
+    },
+    {
+      "Sequence": 117,
+      "Tick": 1277,
+      "Kind": 6,
+      "OrderId": 7,
+      "TaskId": 28,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 118,
+      "Tick": 1277,
+      "Kind": 3,
+      "OrderId": 8,
+      "TaskId": 29,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 119,
+      "Tick": 1292,
+      "Kind": 5,
+      "OrderId": 8,
+      "TaskId": 29,
+      "EntityId": "equipment-1",
+      "Amount": 10
+    },
+    {
+      "Sequence": 120,
+      "Tick": 1302,
+      "Kind": 6,
+      "OrderId": 8,
+      "TaskId": 29,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 121,
+      "Tick": 1302,
+      "Kind": 3,
+      "OrderId": 8,
+      "TaskId": 30,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 122,
+      "Tick": 1302,
+      "Kind": 4,
+      "OrderId": 8,
+      "TaskId": 30,
+      "EntityId": "anya",
+      "Amount": 0
+    },
+    {
+      "Sequence": 123,
+      "Tick": 1317,
+      "Kind": 5,
+      "OrderId": 8,
+      "TaskId": 30,
+      "EntityId": "equipment-2",
+      "Amount": 30
+    },
+    {
+      "Sequence": 124,
+      "Tick": 1347,
+      "Kind": 6,
+      "OrderId": 8,
+      "TaskId": 30,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 125,
+      "Tick": 1347,
+      "Kind": 3,
+      "OrderId": 9,
+      "TaskId": 31,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 126,
+      "Tick": 1355,
+      "Kind": 6,
+      "OrderId": 6,
+      "TaskId": 27,
+      "EntityId": "equipment-3",
+      "Amount": 0
+    },
+    {
+      "Sequence": 127,
+      "Tick": 1355,
+      "Kind": 3,
+      "OrderId": 6,
+      "TaskId": 32,
+      "EntityId": "equipment-4",
+      "Amount": 0
+    },
+    {
+      "Sequence": 128,
+      "Tick": 1355,
+      "Kind": 4,
+      "OrderId": 6,
+      "TaskId": 32,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 129,
+      "Tick": 1362,
+      "Kind": 5,
+      "OrderId": 9,
+      "TaskId": 31,
+      "EntityId": "equipment-1",
+      "Amount": 10
+    },
+    {
+      "Sequence": 130,
+      "Tick": 1372,
+      "Kind": 6,
+      "OrderId": 9,
+      "TaskId": 31,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 131,
+      "Tick": 1372,
+      "Kind": 3,
+      "OrderId": 7,
+      "TaskId": 33,
+      "EntityId": "equipment-3",
+      "Amount": 0
+    },
+    {
+      "Sequence": 132,
+      "Tick": 1385,
+      "Kind": 5,
+      "OrderId": 6,
+      "TaskId": 32,
+      "EntityId": "equipment-4",
+      "Amount": 26
+    },
+    {
+      "Sequence": 133,
+      "Tick": 1387,
+      "Kind": 4,
+      "OrderId": 7,
+      "TaskId": 33,
+      "EntityId": "anya",
+      "Amount": 0
+    },
+    {
+      "Sequence": 134,
+      "Tick": 1407,
+      "Kind": 5,
+      "OrderId": 7,
+      "TaskId": 33,
+      "EntityId": "equipment-3",
+      "Amount": 140
+    },
+    {
+      "Sequence": 135,
+      "Tick": 1411,
+      "Kind": 6,
+      "OrderId": 6,
+      "TaskId": 32,
+      "EntityId": "equipment-4",
+      "Amount": 0
+    },
+    {
+      "Sequence": 136,
+      "Tick": 1411,
+      "Kind": 3,
+      "OrderId": 6,
+      "TaskId": 34,
+      "EntityId": "serving-hatch",
+      "Amount": 0
+    },
+    {
+      "Sequence": 137,
+      "Tick": 1411,
+      "Kind": 4,
+      "OrderId": 6,
+      "TaskId": 34,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 138,
+      "Tick": 1426,
+      "Kind": 5,
+      "OrderId": 6,
+      "TaskId": 34,
+      "EntityId": "serving-hatch",
+      "Amount": 5
+    },
+    {
+      "Sequence": 139,
+      "Tick": 1431,
+      "Kind": 7,
+      "OrderId": 6,
+      "TaskId": 34,
+      "EntityId": null,
+      "Amount": 20
+    },
+    {
+      "Sequence": 140,
+      "Tick": 1431,
+      "Kind": 3,
+      "OrderId": 9,
+      "TaskId": 35,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 141,
+      "Tick": 1461,
+      "Kind": 4,
+      "OrderId": 9,
+      "TaskId": 35,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 142,
+      "Tick": 1476,
+      "Kind": 5,
+      "OrderId": 9,
+      "TaskId": 35,
+      "EntityId": "equipment-2",
+      "Amount": 33
+    },
+    {
+      "Sequence": 143,
+      "Tick": 1503,
+      "Kind": 8,
+      "OrderId": 7,
+      "TaskId": 0,
+      "EntityId": "deadline",
+      "Amount": 2
+    },
+    {
+      "Sequence": 144,
+      "Tick": 1503,
+      "Kind": 1,
+      "OrderId": 12,
+      "TaskId": 0,
+      "EntityId": "kitchen",
+      "Amount": 0
+    },
+    {
+      "Sequence": 145,
+      "Tick": 1509,
+      "Kind": 6,
+      "OrderId": 9,
+      "TaskId": 35,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 146,
+      "Tick": 1509,
+      "Kind": 3,
+      "OrderId": 10,
+      "TaskId": 36,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 147,
+      "Tick": 1524,
+      "Kind": 5,
+      "OrderId": 10,
+      "TaskId": 36,
+      "EntityId": "equipment-1",
+      "Amount": 10
+    },
+    {
+      "Sequence": 148,
+      "Tick": 1534,
+      "Kind": 6,
+      "OrderId": 10,
+      "TaskId": 36,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 149,
+      "Tick": 1534,
+      "Kind": 3,
+      "OrderId": 10,
+      "TaskId": 37,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 150,
+      "Tick": 1534,
+      "Kind": 4,
+      "OrderId": 10,
+      "TaskId": 37,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 151,
+      "Tick": 1547,
+      "Kind": 3,
+      "OrderId": 8,
+      "TaskId": 38,
+      "EntityId": "equipment-3",
+      "Amount": 0
+    },
+    {
+      "Sequence": 152,
+      "Tick": 1549,
+      "Kind": 5,
+      "OrderId": 10,
+      "TaskId": 37,
+      "EntityId": "equipment-2",
+      "Amount": 77
+    },
+    {
+      "Sequence": 153,
+      "Tick": 1557,
+      "Kind": 8,
+      "OrderId": 8,
+      "TaskId": 0,
+      "EntityId": "deadline",
+      "Amount": 2
+    },
+    {
+      "Sequence": 154,
+      "Tick": 1557,
+      "Kind": 3,
+      "OrderId": 9,
+      "TaskId": 39,
+      "EntityId": "equipment-3",
+      "Amount": 0
+    },
+    {
+      "Sequence": 155,
+      "Tick": 1572,
+      "Kind": 4,
+      "OrderId": 9,
+      "TaskId": 39,
+      "EntityId": "anya",
+      "Amount": 0
+    },
+    {
+      "Sequence": 156,
+      "Tick": 1592,
+      "Kind": 5,
+      "OrderId": 9,
+      "TaskId": 39,
+      "EntityId": "equipment-3",
+      "Amount": 140
+    },
+    {
+      "Sequence": 157,
+      "Tick": 1603,
+      "Kind": 8,
+      "OrderId": 9,
+      "TaskId": 0,
+      "EntityId": "deadline",
+      "Amount": 2
+    },
+    {
+      "Sequence": 158,
+      "Tick": 1626,
+      "Kind": 6,
+      "OrderId": 10,
+      "TaskId": 37,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 159,
+      "Tick": 1626,
+      "Kind": 3,
+      "OrderId": 10,
+      "TaskId": 40,
+      "EntityId": "equipment-4",
+      "Amount": 0
+    },
+    {
+      "Sequence": 160,
+      "Tick": 1626,
+      "Kind": 4,
+      "OrderId": 10,
+      "TaskId": 40,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 161,
+      "Tick": 1656,
+      "Kind": 5,
+      "OrderId": 10,
+      "TaskId": 40,
+      "EntityId": "equipment-4",
+      "Amount": 39
+    },
+    {
+      "Sequence": 162,
+      "Tick": 1695,
+      "Kind": 8,
+      "OrderId": 10,
+      "TaskId": 0,
+      "EntityId": "deadline",
+      "Amount": 2
+    },
+    {
+      "Sequence": 163,
+      "Tick": 1695,
+      "Kind": 3,
+      "OrderId": 11,
+      "TaskId": 41,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 164,
+      "Tick": 1710,
+      "Kind": 5,
+      "OrderId": 11,
+      "TaskId": 41,
+      "EntityId": "equipment-1",
+      "Amount": 10
+    },
+    {
+      "Sequence": 165,
+      "Tick": 1720,
+      "Kind": 6,
+      "OrderId": 11,
+      "TaskId": 41,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 166,
+      "Tick": 1720,
+      "Kind": 3,
+      "OrderId": 11,
+      "TaskId": 42,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 167,
+      "Tick": 1720,
+      "Kind": 4,
+      "OrderId": 11,
+      "TaskId": 42,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 168,
+      "Tick": 1732,
+      "Kind": 3,
+      "OrderId": 12,
+      "TaskId": 43,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 169,
+      "Tick": 1735,
+      "Kind": 5,
+      "OrderId": 11,
+      "TaskId": 42,
+      "EntityId": "equipment-2",
+      "Amount": 55
+    },
+    {
+      "Sequence": 170,
+      "Tick": 1747,
+      "Kind": 5,
+      "OrderId": 12,
+      "TaskId": 43,
+      "EntityId": "equipment-1",
+      "Amount": 10
+    },
+    {
+      "Sequence": 171,
+      "Tick": 1757,
+      "Kind": 6,
+      "OrderId": 12,
+      "TaskId": 43,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 172,
+      "Tick": 1790,
+      "Kind": 6,
+      "OrderId": 11,
+      "TaskId": 42,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 173,
+      "Tick": 1790,
+      "Kind": 3,
+      "OrderId": 11,
+      "TaskId": 44,
+      "EntityId": "equipment-3",
+      "Amount": 0
+    },
+    {
+      "Sequence": 174,
+      "Tick": 1790,
+      "Kind": 4,
+      "OrderId": 11,
+      "TaskId": 44,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 175,
+      "Tick": 1790,
+      "Kind": 3,
+      "OrderId": 12,
+      "TaskId": 45,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 176,
+      "Tick": 1790,
+      "Kind": 4,
+      "OrderId": 12,
+      "TaskId": 45,
+      "EntityId": "anya",
+      "Amount": 0
+    },
+    {
+      "Sequence": 177,
+      "Tick": 1805,
+      "Kind": 5,
+      "OrderId": 12,
+      "TaskId": 45,
+      "EntityId": "equipment-2",
+      "Amount": 30
+    },
+    {
+      "Sequence": 178,
+      "Tick": 1810,
+      "Kind": 5,
+      "OrderId": 11,
+      "TaskId": 44,
+      "EntityId": "equipment-3",
+      "Amount": 120
+    },
+    {
+      "Sequence": 179,
+      "Tick": 1816,
+      "Kind": 1,
+      "OrderId": 13,
+      "TaskId": 0,
+      "EntityId": "kitchen",
+      "Amount": 0
+    },
+    {
+      "Sequence": 180,
+      "Tick": 1835,
+      "Kind": 6,
+      "OrderId": 12,
+      "TaskId": 45,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 181,
+      "Tick": 1835,
+      "Kind": 3,
+      "OrderId": 13,
+      "TaskId": 46,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 182,
+      "Tick": 1850,
+      "Kind": 5,
+      "OrderId": 13,
+      "TaskId": 46,
+      "EntityId": "equipment-1",
+      "Amount": 10
+    },
+    {
+      "Sequence": 183,
+      "Tick": 1860,
+      "Kind": 6,
+      "OrderId": 13,
+      "TaskId": 46,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 184,
+      "Tick": 1860,
+      "Kind": 3,
+      "OrderId": 13,
+      "TaskId": 47,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 185,
+      "Tick": 1860,
+      "Kind": 4,
+      "OrderId": 13,
+      "TaskId": 47,
+      "EntityId": "anya",
+      "Amount": 0
+    },
+    {
+      "Sequence": 186,
+      "Tick": 1875,
+      "Kind": 5,
+      "OrderId": 13,
+      "TaskId": 47,
+      "EntityId": "equipment-2",
+      "Amount": 50
+    },
+    {
+      "Sequence": 187,
+      "Tick": 1893,
+      "Kind": 8,
+      "OrderId": 11,
+      "TaskId": 0,
+      "EntityId": "deadline",
+      "Amount": 2
+    },
+    {
+      "Sequence": 188,
+      "Tick": 1925,
+      "Kind": 6,
+      "OrderId": 13,
+      "TaskId": 47,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 189,
+      "Tick": 1930,
+      "Kind": 3,
+      "OrderId": 12,
+      "TaskId": 48,
+      "EntityId": "equipment-3",
+      "Amount": 0
+    },
+    {
+      "Sequence": 190,
+      "Tick": 1930,
+      "Kind": 4,
+      "OrderId": 12,
+      "TaskId": 48,
+      "EntityId": "anya",
+      "Amount": 0
+    },
+    {
+      "Sequence": 191,
+      "Tick": 1950,
+      "Kind": 5,
+      "OrderId": 12,
+      "TaskId": 48,
+      "EntityId": "equipment-3",
+      "Amount": 140
+    },
+    {
+      "Sequence": 192,
+      "Tick": 2086,
+      "Kind": 1,
+      "OrderId": 14,
+      "TaskId": 0,
+      "EntityId": "kitchen",
+      "Amount": 0
+    },
+    {
+      "Sequence": 193,
+      "Tick": 2086,
+      "Kind": 3,
+      "OrderId": 14,
+      "TaskId": 49,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 194,
+      "Tick": 2090,
+      "Kind": 6,
+      "OrderId": 12,
+      "TaskId": 48,
+      "EntityId": "equipment-3",
+      "Amount": 0
+    },
+    {
+      "Sequence": 195,
+      "Tick": 2090,
+      "Kind": 3,
+      "OrderId": 12,
+      "TaskId": 50,
+      "EntityId": "equipment-4",
+      "Amount": 0
+    },
+    {
+      "Sequence": 196,
+      "Tick": 2090,
+      "Kind": 4,
+      "OrderId": 12,
+      "TaskId": 50,
+      "EntityId": "anya",
+      "Amount": 0
+    },
+    {
+      "Sequence": 197,
+      "Tick": 2101,
+      "Kind": 5,
+      "OrderId": 14,
+      "TaskId": 49,
+      "EntityId": "equipment-1",
+      "Amount": 10
+    },
+    {
+      "Sequence": 198,
+      "Tick": 2111,
+      "Kind": 6,
+      "OrderId": 14,
+      "TaskId": 49,
+      "EntityId": "equipment-1",
+      "Amount": 0
+    },
+    {
+      "Sequence": 199,
+      "Tick": 2111,
+      "Kind": 3,
+      "OrderId": 13,
+      "TaskId": 51,
+      "EntityId": "equipment-3",
+      "Amount": 0
+    },
+    {
+      "Sequence": 200,
+      "Tick": 2120,
+      "Kind": 5,
+      "OrderId": 12,
+      "TaskId": 50,
+      "EntityId": "equipment-4",
+      "Amount": 40
+    },
+    {
+      "Sequence": 201,
+      "Tick": 2126,
+      "Kind": 4,
+      "OrderId": 13,
+      "TaskId": 51,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 202,
+      "Tick": 2146,
+      "Kind": 5,
+      "OrderId": 13,
+      "TaskId": 51,
+      "EntityId": "equipment-3",
+      "Amount": 120
+    },
+    {
+      "Sequence": 203,
+      "Tick": 2153,
+      "Kind": 8,
+      "OrderId": 12,
+      "TaskId": 0,
+      "EntityId": "deadline",
+      "Amount": 2
+    },
+    {
+      "Sequence": 204,
+      "Tick": 2160,
+      "Kind": 3,
+      "OrderId": 14,
+      "TaskId": 52,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 205,
+      "Tick": 2175,
+      "Kind": 4,
+      "OrderId": 14,
+      "TaskId": 52,
+      "EntityId": "anya",
+      "Amount": 0
+    },
+    {
+      "Sequence": 206,
+      "Tick": 2190,
+      "Kind": 5,
+      "OrderId": 14,
+      "TaskId": 52,
+      "EntityId": "equipment-2",
+      "Amount": 30
+    },
+    {
+      "Sequence": 207,
+      "Tick": 2220,
+      "Kind": 6,
+      "OrderId": 14,
+      "TaskId": 52,
+      "EntityId": "equipment-2",
+      "Amount": 0
+    },
+    {
+      "Sequence": 208,
+      "Tick": 2266,
+      "Kind": 6,
+      "OrderId": 13,
+      "TaskId": 51,
+      "EntityId": "equipment-3",
+      "Amount": 0
+    },
+    {
+      "Sequence": 209,
+      "Tick": 2266,
+      "Kind": 3,
+      "OrderId": 13,
+      "TaskId": 53,
+      "EntityId": "equipment-4",
+      "Amount": 0
+    },
+    {
+      "Sequence": 210,
+      "Tick": 2266,
+      "Kind": 4,
+      "OrderId": 13,
+      "TaskId": 53,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 211,
+      "Tick": 2266,
+      "Kind": 3,
+      "OrderId": 14,
+      "TaskId": 54,
+      "EntityId": "equipment-3",
+      "Amount": 0
+    },
+    {
+      "Sequence": 212,
+      "Tick": 2266,
+      "Kind": 4,
+      "OrderId": 14,
+      "TaskId": 54,
+      "EntityId": "anya",
+      "Amount": 0
+    },
+    {
+      "Sequence": 213,
+      "Tick": 2286,
+      "Kind": 5,
+      "OrderId": 14,
+      "TaskId": 54,
+      "EntityId": "equipment-3",
+      "Amount": 140
+    },
+    {
+      "Sequence": 214,
+      "Tick": 2296,
+      "Kind": 5,
+      "OrderId": 13,
+      "TaskId": 53,
+      "EntityId": "equipment-4",
+      "Amount": 26
+    },
+    {
+      "Sequence": 215,
+      "Tick": 2322,
+      "Kind": 6,
+      "OrderId": 13,
+      "TaskId": 53,
+      "EntityId": "equipment-4",
+      "Amount": 0
+    },
+    {
+      "Sequence": 216,
+      "Tick": 2322,
+      "Kind": 3,
+      "OrderId": 13,
+      "TaskId": 55,
+      "EntityId": "serving-hatch",
+      "Amount": 0
+    },
+    {
+      "Sequence": 217,
+      "Tick": 2322,
+      "Kind": 4,
+      "OrderId": 13,
+      "TaskId": 55,
+      "EntityId": "timur",
+      "Amount": 0
+    },
+    {
+      "Sequence": 218,
+      "Tick": 2337,
+      "Kind": 5,
+      "OrderId": 13,
+      "TaskId": 55,
+      "EntityId": "serving-hatch",
+      "Amount": 5
+    },
+    {
+      "Sequence": 219,
+      "Tick": 2342,
+      "Kind": 7,
+      "OrderId": 13,
+      "TaskId": 55,
+      "EntityId": null,
+      "Amount": 20
+    },
+    {
+      "Sequence": 220,
+      "Tick": 2400,
+      "Kind": 8,
+      "OrderId": 14,
+      "TaskId": 0,
+      "EntityId": "shift-closed",
+      "Amount": 2
+    },
+    {
+      "Sequence": 221,
+      "Tick": 2400,
+      "Kind": 9,
+      "OrderId": 0,
+      "TaskId": 0,
+      "EntityId": null,
+      "Amount": 50
+    }
+  ]
+}

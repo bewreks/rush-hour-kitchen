@@ -1,0 +1,250 @@
+{
+  "files": [
+    {
+      "path": "campaign-comparison.csv",
+      "sha256": "5a0449ea111f01abc9460047cfd6fbd268785b9c65ecad1047c1615e6d03a96e",
+      "bytes": 847
+    },
+    {
+      "path": "candidate.patch",
+      "sha256": "c8cadb5f10de2f6ac76f9044a03d511eb2bf1748ce2d72e941d5cf08e6089072",
+      "bytes": 3386
+    },
+    {
+      "path": "chain-baseline.json",
+      "sha256": "877a032793cb4327cabff215ba99f94667aff1c93a10304759188249e73a0ec7",
+      "bytes": 61093
+    },
+    {
+      "path": "chain-campaigns.jsonl",
+      "sha256": "8c2c2cd9c70398db1e34477af01f411a6bb474c689f3777c7dcf4aef25ff9ba1",
+      "bytes": 6349655
+    },
+    {
+      "path": "chain-checks.json",
+      "sha256": "c7c4d548403382eaa0d6c2b47013096f4a070a870e5908878ff4255318e4ca7b",
+      "bytes": 2526
+    },
+    {
+      "path": "chain-counterfactual.json",
+      "sha256": "80bd50425353999487df4ec0f7022f1a59aecc59c3aa27adf6143827260d76d7",
+      "bytes": 644
+    },
+    {
+      "path": "chain-only-baseline.json",
+      "sha256": "c8142aef191dbf119b8a936ed44ebb7d397a6cf79c9d35bec89ff837137772c7",
+      "bytes": 61098
+    },
+    {
+      "path": "chain-only-campaigns.jsonl",
+      "sha256": "a7e1af1b591930fb4e220f50780547291a7f2523f75cfad7990a574a33623c1a",
+      "bytes": 6347274
+    },
+    {
+      "path": "chain-only-checks.json",
+      "sha256": "c7c4d548403382eaa0d6c2b47013096f4a070a870e5908878ff4255318e4ca7b",
+      "bytes": 2526
+    },
+    {
+      "path": "chain-only-counterfactual.json",
+      "sha256": "7aa127b6fe8bb973a79e5fe71319667a56c8bfa10ffe74d153c571a67e07581e",
+      "bytes": 649
+    },
+    {
+      "path": "chain-only-variant-1.json",
+      "sha256": "5246fbce41478aa302bbd8bf5565e530aa14dbe4220a0a9960d72b7155c31bd2",
+      "bytes": 63100
+    },
+    {
+      "path": "chain-only-variant-2.json",
+      "sha256": "252105fb515957419c30341003c75078c08942d5044d427cffb30681cbdc0f4a",
+      "bytes": 62824
+    },
+    {
+      "path": "chain-only-variant-3-without-cold-stove.json",
+      "sha256": "396f3b949a8766506f8a3f5161d1a2178faa31a136731941fb4157b96a597dcd",
+      "bytes": 63152
+    },
+    {
+      "path": "chain-only-variant-3.json",
+      "sha256": "40b3cb2f1548fe30afb4802f4ef975a0394a287b2dae5c3d75eba02a817d7b5d",
+      "bytes": 60805
+    },
+    {
+      "path": "chain-variant-1.json",
+      "sha256": "22f0dee0d271dbd7f1ade53b4fdab070aa2e9d02385fd046c90a33c8d814ca79",
+      "bytes": 63095
+    },
+    {
+      "path": "chain-variant-2.json",
+      "sha256": "40dd494623d84df9e06dc11dc4fdc660934cdab187bcba9b2d9a4dabf8361cc8",
+      "bytes": 62819
+    },
+    {
+      "path": "chain-variant-3-without-cold-stove.json",
+      "sha256": "9cbafe6613fe8408d6c715bd2b3b454a39ebd7e081e9bf9436da29b165f55c6e",
+      "bytes": 63147
+    },
+    {
+      "path": "chain-variant-3.json",
+      "sha256": "65ec2f40c1dee17470a9c94381b8385b4928c4391459c0c12ef08ad218a41c98",
+      "bytes": 60800
+    },
+    {
+      "path": "current-baseline.json",
+      "sha256": "e9b00b35672f86b68c9451c9161c2c8a5cb26b3a7c9b74777b8a60dc57229bf6",
+      "bytes": 62880
+    },
+    {
+      "path": "current-checks.json",
+      "sha256": "98814348454c8bea07b6a465386c9b76ba9f2063b780302d9b47352bf2af4d80",
+      "bytes": 2526
+    },
+    {
+      "path": "current-variant-1.json",
+      "sha256": "435f81b5abfc7bce6460d0b75d974da8635bf5692bd5c357160cf80862034b38",
+      "bytes": 62877
+    },
+    {
+      "path": "current-variant-2.json",
+      "sha256": "a5625b85a52b6d3d018c9301bb0f1c3c9d78d8766795c18b823cca7c668f49f2",
+      "bytes": 64714
+    },
+    {
+      "path": "current-variant-3-without-cold-stove.json",
+      "sha256": "b26ae9088b62d960f71cf3559a7cf25e43259ed5eef89d62b2d4e455ed462fae",
+      "bytes": 62929
+    },
+    {
+      "path": "current-variant-3.json",
+      "sha256": "bcfea89281d9e43d0556b2eabb47d92e1ca3e886bbca09040cf309a22d196e80",
+      "bytes": 61921
+    },
+    {
+      "path": "eta-baseline.json",
+      "sha256": "1d83adbe9218517367ae2d1cc2a064f32a35e444e45b6b99c14f933065d0b027",
+      "bytes": 62876
+    },
+    {
+      "path": "eta-campaigns.jsonl",
+      "sha256": "31a930ad89007318308d05c85e9d9c311b1958ec3d9b492357cc8be10bfc08b5",
+      "bytes": 3727127
+    },
+    {
+      "path": "eta-checks.json",
+      "sha256": "f3aace086f90c1cb7061956ea640326cba9a04abcf5394d914e9ac5866732a26",
+      "bytes": 2526
+    },
+    {
+      "path": "eta-counterfactual.json",
+      "sha256": "b0c6e6f0e365078e3d6c9ed4404d546474d76c06172f73238737ffdead68ea31",
+      "bytes": 642
+    },
+    {
+      "path": "eta-variant-1.json",
+      "sha256": "361e6fddf2409a3e2ed03ab9d992a5e5cf6c649da35d46d7b52bcbfa73b81a1d",
+      "bytes": 62873
+    },
+    {
+      "path": "eta-variant-2.json",
+      "sha256": "b5c8c99236a1f522e3798785b7d7df2a1895db4302b824d2b55fd41a619a42d1",
+      "bytes": 64710
+    },
+    {
+      "path": "eta-variant-3-without-cold-stove.json",
+      "sha256": "0e28f58a0c1722b336a101867043722f4f110f636d042e1ecd0ce42ea8339724",
+      "bytes": 62925
+    },
+    {
+      "path": "eta-variant-3.json",
+      "sha256": "48ea8a598b9572463e947720fd25450b5fbd5820e22160e02d6b4267d82b2c40",
+      "bytes": 64054
+    },
+    {
+      "path": "feasible-baseline.json",
+      "sha256": "89b1499a19470022c435355cd02ac1b779299a768e6da5050098c7cb5568f087",
+      "bytes": 61897
+    },
+    {
+      "path": "feasible-checks.json",
+      "sha256": "4fdb4dff0b6d0c3a445139cc042b4bc9df10dd3bdadcee05e560c4e646df38e2",
+      "bytes": 2526
+    },
+    {
+      "path": "feasible-counterfactual.json",
+      "sha256": "365a88a3e05c33d9571501ea951b3fff5c6f38030373129a491aaa7e404bdbfd",
+      "bytes": 647
+    },
+    {
+      "path": "feasible-variant-1.json",
+      "sha256": "b61f86c2555075cfb82f0faa73ceee77cc78140c1b65dd480cfcc1e92e0fcaad",
+      "bytes": 61894
+    },
+    {
+      "path": "feasible-variant-2.json",
+      "sha256": "9f2cf35d1966558fac6d8f9b8de17427c80f5c7343c98e98c79059fca2fc0bb8",
+      "bytes": 61901
+    },
+    {
+      "path": "feasible-variant-3-without-cold-stove.json",
+      "sha256": "704039371f1a3be1d15e783eaf6d59d58ba2dea628bf60a9f97867a18d3172eb",
+      "bytes": 61946
+    },
+    {
+      "path": "feasible-variant-3.json",
+      "sha256": "7e54fbacfe93556f7a333be8b46b0be85bf2461a12ba8231632a57412ccc6a94",
+      "bytes": 61897
+    },
+    {
+      "path": "impossible-current-stages.csv",
+      "sha256": "68eb40d4eb937b66b96d781b84300849c9b61bfb921369cbce3cd0ba85cf68e9",
+      "bytes": 1686
+    },
+    {
+      "path": "same-input.json",
+      "sha256": "fd06bd3ffc81ddac9b548e76a493da490c4e8ed8f808bd6cfe12ed8ec8d106c0",
+      "bytes": 9311
+    },
+    {
+      "path": "specialist-baseline.json",
+      "sha256": "ce38f2492522d995a869c153198cb4a339331f68defaaece262b235792bac36f",
+      "bytes": 64268
+    },
+    {
+      "path": "specialist-checks.json",
+      "sha256": "6f35f3f6cb0ea96fab526ca7dcddb81444431c0203f33221199cfc59e27d6645",
+      "bytes": 2526
+    },
+    {
+      "path": "specialist-counterfactual.json",
+      "sha256": "d468f80197728f14267c08d011e87e43f762b736eec44f476c30c6ff07646942",
+      "bytes": 649
+    },
+    {
+      "path": "specialist-variant-1.json",
+      "sha256": "d25a05788c8826e85d6979a93f02723e03f07e46ac201e3464c329bb1d425f56",
+      "bytes": 64265
+    },
+    {
+      "path": "specialist-variant-2.json",
+      "sha256": "a8a4e8614c789e248af1fb261a322b66a34761149f56061b468282695402d914",
+      "bytes": 64230
+    },
+    {
+      "path": "specialist-variant-3-without-cold-stove.json",
+      "sha256": "cc9ac19a0d06d024d89c7bc2689dde42111b1c258bc5b8508e05161f5ea8d683",
+      "bytes": 64317
+    },
+    {
+      "path": "specialist-variant-3.json",
+      "sha256": "020817ef76ee9fb2c4c23f17476e0ade8343a11c6790cef3c9e3667f9b82efcc",
+      "bytes": 65209
+    },
+    {
+      "path": "summary.json",
+      "sha256": "7af721438456c1230c6f75f79258305e8e6ad7462560ac6f819d7edd7b67165c",
+      "bytes": 4692
+    }
+  ],
+  "archiveSha256": "ae23cac829851bd7624c176d51282cbc19a05d7d2ee6ec858eec4cbc1159329c"
+}

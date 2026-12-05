@@ -1,5 +1,7 @@
 # Chef balance lab
 
+Уточнение назначения: [расследование провала варианта3](../outputs/DISPATCH-INVESTIGATION/REPORT.md). Прежняя рекомендация по балансам относится к старому диспетчеру; результаты отдельных кандидатных алгоритмов нельзя смешивать с основной матрицей. Повтор расследования: `powershell -NoProfile -File balance-lab/dispatch-investigation.ps1` (или `-Quick` без720 сквозных запусков). Trial компилируется с `-p:DispatchExperiment=true` из сгенерированного файла в `work`, в отдельных bin/obj; без этого свойства используется только штатная симуляция. Патч не применяется к Unity автоматически.
+
 Четыре профиля без изменения штатного баланса. [Отчёт](../outputs/CHEF-BALANCE-LAB/REPORT.md), [контракт](../docs/CHEF-BALANCE-LAB.md), [единый конфиг](../game/Assets/ChefBalanceLab/Config/chef-balances.json).
 
 ## Повтор измерений
