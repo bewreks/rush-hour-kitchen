@@ -12,7 +12,7 @@ namespace RHK.Application
   public const int WarningLeadTicks=250;
   public const int MeatLimitShift5=3;
   private static readonly int[] Boundaries={0,400,800,1100,1500,1700,2400};
-  private static readonly int[][] Counts={new[]{2,2,1,3,2,0},new[]{2,5,1,4,2,0},new[]{2,5,0,6,3,0},new[]{3,5,0,6,3,0},new[]{2,5,2,6,3,0},new[]{3,7,0,7,3,0}};
+  private static readonly int[][] Counts={new[]{2,2,1,3,2,0},new[]{2,5,1,4,2,0},new[]{2,4,1,6,3,0},new[]{2,5,1,6,3,0},new[]{2,5,2,6,3,0},new[]{2,6,2,7,3,0}};
   public static IReadOnlyList<DemandPhase> Phases(int shift)
   {
    if(shift<1||shift>6)throw new ArgumentOutOfRangeException(nameof(shift));
