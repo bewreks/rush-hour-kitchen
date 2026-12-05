@@ -144,11 +144,18 @@
       2.679999828338623
     ]
   },
-  "vertices": 7552,
-  "triangles": 14544,
+  "vertices": 3904,
+  "triangles": 7270,
   "files": {
     "blend": "kitchen-c.blend",
     "glb": "kitchen-c.glb",
     "fbx": "game\\Assets\\Art\\KitchenConfigurations\\kitchen-c.fbx"
+  },
+  "optimization": {
+    "beforeTriangles": 14544,
+    "clearRaysAfterReduction": 252,
+    "report": "outputs\\GEOMETRY-QA\\reduction\\kitchen-c\\report.json",
+    "glbSha256": "d6b974756a770713ab7bf15d3afd33d1c0ed4ce366d0c054fee84080c82e7aff",
+    "fbxSha256": "28c709cec145aa18a7cad1bf189e8afd98aaaf9e73eb049808a375b84786cd2f"
   }
 }

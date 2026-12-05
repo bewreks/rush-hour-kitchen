@@ -1,0 +1,98 @@
+[
+  {
+    "id": "fridge",
+    "rotation": 0,
+    "source": "outputs\\ui-prototype\\assets\\fridge-layer.png",
+    "sha256": "6fb73e8c03f38c967ce2c01cbfc407833b92a7fc70cfaf3f92007494b6f58822"
+  },
+  {
+    "id": "fridge",
+    "rotation": 1,
+    "source": "outputs\\ui-prototype\\assets\\fridge-r90-layer.png",
+    "sha256": "e08b9a01e07a498ba4b0e02d341b56b8bb98f6cf0c67640aafce380050a8dd18"
+  },
+  {
+    "id": "fridge",
+    "rotation": 2,
+    "source": "outputs\\ui-prototype\\assets\\fridge-r180-layer.png",
+    "sha256": "d75423d6740b3e643a4eb9b7a1030e739e774948d37f9a2c14112f07511777d9"
+  },
+  {
+    "id": "fridge",
+    "rotation": 3,
+    "source": "outputs\\ui-prototype\\assets\\fridge-r270-layer.png",
+    "sha256": "338fd09a03bcfbad537d6f391534949e450aea0dc05569fa7cea4135bb866bd0"
+  },
+  {
+    "id": "prep",
+    "rotation": 0,
+    "source": "outputs\\ui-prototype\\assets\\prep-counter-layer.png",
+    "sha256": "7f9a5d4af304e15b3d45f95b22edd839e09f2ae0a01d28ce24b224b74bf5a52c"
+  },
+  {
+    "id": "prep",
+    "rotation": 1,
+    "source": "outputs\\ui-prototype\\assets\\prep-counter-r90-layer.png",
+    "sha256": "11997bfca66c90667008c5c02f7d5fa070c64e16fbb58230ecae3daa5c261215"
+  },
+  {
+    "id": "prep",
+    "rotation": 2,
+    "source": "outputs\\ui-prototype\\assets\\prep-counter-r180-layer.png",
+    "sha256": "e346f105427981975f58ba04424e6d3a58fedf68e3f8fc9c2d766d6aac31c4b4"
+  },
+  {
+    "id": "prep",
+    "rotation": 3,
+    "source": "outputs\\ui-prototype\\assets\\prep-counter-r270-layer.png",
+    "sha256": "bf4317660bf36cf49cc5622eff6f872c43b1bab52220ca9518ccb6a73449ed48"
+  },
+  {
+    "id": "stove",
+    "rotation": 0,
+    "source": "outputs\\ui-prototype\\assets\\single-stove-layer.png",
+    "sha256": "e5dbcb334e7abb9b9eba39a5a6d5435464af26f165be66db7156f9799d5a0201"
+  },
+  {
+    "id": "stove",
+    "rotation": 1,
+    "source": "outputs\\ui-prototype\\assets\\single-stove-r90-layer.png",
+    "sha256": "6d57ee00eac89cef8a46bcfc839affcff3e63700e83abf84c984ef0ad27e6c20"
+  },
+  {
+    "id": "stove",
+    "rotation": 2,
+    "source": "outputs\\ui-prototype\\assets\\single-stove-r180-layer.png",
+    "sha256": "98e24911b61e867b4ada22e0a3c6cf22ac234ebe3997ab6e8cb237fe7ab49e27"
+  },
+  {
+    "id": "stove",
+    "rotation": 3,
+    "source": "outputs\\ui-prototype\\assets\\single-stove-r270-layer.png",
+    "sha256": "3ab1523363df5845499ba9f052b4df66454b7d95db7636e2b64deaff82ca59ae"
+  },
+  {
+    "id": "assembly",
+    "rotation": 0,
+    "source": "outputs\\ui-prototype\\assets\\assembly-counter-layer.png",
+    "sha256": "864bd2d08d3079a19464f25e52e908e03648b90c18edef997befc580dfcc3739"
+  },
+  {
+    "id": "assembly",
+    "rotation": 1,
+    "source": "outputs\\ui-prototype\\assets\\assembly-counter-r90-layer.png",
+    "sha256": "93818f7c95ca02d8841fa4094160fc9c335fc496b5ad01bc2c8616ef5c83eeff"
+  },
+  {
+    "id": "assembly",
+    "rotation": 2,
+    "source": "outputs\\ui-prototype\\assets\\assembly-counter-r180-layer.png",
+    "sha256": "44eba1dc10550c85feb59ad59e176fd7a8df4ed27bb387938ddc79433df469b6"
+  },
+  {
+    "id": "assembly",
+    "rotation": 3,
+    "source": "outputs\\ui-prototype\\assets\\assembly-counter-r270-layer.png",
+    "sha256": "90b273cf730f69d7abda676f6bfae5058dada534355c624941381e1339bdada0"
+  }
+]

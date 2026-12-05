@@ -1,0 +1,142 @@
+{
+  "backup": "work\\backups\\before-model-reduction",
+  "files": [
+    {
+      "path": "game\\Assets\\Art\\G1Import\\fridge.fbx",
+      "sha256": "59fdf49ab3a77681fece6c2586be8c1cd6b1d49125459d6c1e6040b332c1626a"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\Textures\\fridge\\basecolor.png",
+      "sha256": "c98094d78f2969103255f7bba1c12f03c08f6af9f7932243c6412f4096696391"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\Textures\\fridge\\normal.png",
+      "sha256": "21ff8e7904be0ed8c81bc27e254c378ff91c2103981c5c2aac85a6097ba5a6f6"
+    },
+    {
+      "path": "outputs\\3d-assets-v1\\modular-stations\\fridge.glb",
+      "sha256": "ddcb87f66dd6af00738e429702fbfc3af20ac48c59801daeb1ebe35a31e0838b"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\prep-counter.fbx",
+      "sha256": "6e1bc08c232dda6aae1a2b65441afc6defacc450adc8615fd42ee997d820a3d1"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\Textures\\prep-counter\\basecolor.001.png",
+      "sha256": "2313799c11b5dde2f194605c2c0976699a0eff416c9c8d0114cc9969cd4d2939"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\Textures\\prep-counter\\normal.001.png",
+      "sha256": "26293d9571377ca01a5ab4a4b174f7903a673ee5de1d41c868810733708e28a7"
+    },
+    {
+      "path": "outputs\\3d-assets-v1\\modular-stations\\prep-counter.glb",
+      "sha256": "95c1fbbf149b42dae27a980ae57611461e3c49d9402e4169a40e7210757f84db"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\single-stove.fbx",
+      "sha256": "94162affb5fe7635b0f7eb6a54388eb5d087a1df9789e468ea07c3c035affcdf"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\Textures\\single-stove\\basecolor.002.png",
+      "sha256": "8bccff78061981d96d21deeda98ca9aa6d7f99c1292187b29aeffdd56f02a26a"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\Textures\\single-stove\\normal.002.png",
+      "sha256": "481f336a00ecf2fbdd2b0d2be6511e7a93beef82799c039ca7986c955416cd38"
+    },
+    {
+      "path": "outputs\\3d-assets-v1\\modular-stations\\single-stove.glb",
+      "sha256": "99a4da6e92caff4f705ff60f690585ddc1fdaeb86795ce4826cdc9a717f8e348"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\assembly-counter.fbx",
+      "sha256": "4b512ef4b97c38e3b1314a37005022cac87257853d37edd371749350b7093299"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\Textures\\assembly-counter\\basecolor.003.png",
+      "sha256": "912cbd69a8bd93748363ac0576ef4fd4031ba9981b36686700ed648b777b7cc1"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\Textures\\assembly-counter\\normal.003.png",
+      "sha256": "a95f39903a2af0383226d812778cb13f9bc9004aaf69fa1c5633d2f89737d38d"
+    },
+    {
+      "path": "outputs\\3d-assets-v1\\modular-stations\\assembly-counter.glb",
+      "sha256": "30bf9caf70b03cfbf310a15d4fa5c694e5d23c7722bdc8ee7ffacb7291b16df8"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\chef-prep.fbx",
+      "sha256": "ce77fede93b3b531ad41e7984fd98f9ed8bbdb015975412444c42d4dd6dc4706"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\Textures\\chef-prep\\basecolor.png",
+      "sha256": "bdca7fa7585c8760671d3fac0ac15afb0b4cbb48613328d4b691be5d5112d1ca"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\Textures\\chef-prep\\chef-prep_basecolor.png",
+      "sha256": "bdca7fa7585c8760671d3fac0ac15afb0b4cbb48613328d4b691be5d5112d1ca"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\Textures\\chef-prep\\chef-prep_normal.png",
+      "sha256": "4d367e83d3a9ad674b7f62e19d2019be4756229d4ed4092b06ccc1283a990c36"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\Textures\\chef-prep\\normal.png",
+      "sha256": "4d367e83d3a9ad674b7f62e19d2019be4756229d4ed4092b06ccc1283a990c36"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\chef-cook.fbx",
+      "sha256": "efe950d7e1a56540a7edb9d6ff4fe3843685c7a358d7eef7517a0fcfdc3c262c"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\Textures\\chef-cook\\basecolor.png",
+      "sha256": "14891928e384212d8764de0e6df51292d9c9fff23c46d73b77914cb61082e589"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\Textures\\chef-cook\\chef-cook_basecolor.png",
+      "sha256": "14891928e384212d8764de0e6df51292d9c9fff23c46d73b77914cb61082e589"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\Textures\\chef-cook\\chef-cook_normal.png",
+      "sha256": "df91c9dd8f4dfdd5b0c89bd17e83435f2d45d01a4d50de4b7161e76e42722d2c"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\Textures\\chef-cook\\normal.png",
+      "sha256": "df91c9dd8f4dfdd5b0c89bd17e83435f2d45d01a4d50de4b7161e76e42722d2c"
+    },
+    {
+      "path": "game\\Assets\\Art\\G1Import\\room.fbx",
+      "sha256": "589175385cf8704182517f883ce11d93aae4ab24b4157d9d7b54211f3013d124"
+    },
+    {
+      "path": "outputs\\3d-assets-v1\\kitchen-scene\\room.glb",
+      "sha256": "2e0155943b704f29e35553b97add85e11488aae83ef317227849f83e644f3db7"
+    },
+    {
+      "path": "game\\Assets\\Art\\KitchenConfigurations\\kitchen-a.fbx",
+      "sha256": "559adaf4073fe093883d5ad2cf06485df82d112c29a861d334818339ba73b586"
+    },
+    {
+      "path": "outputs\\3d-assets-v2\\kitchens\\A\\kitchen-a.glb",
+      "sha256": "61a069783674e9e8373da451b713d9021050d1315a226c23ce3a7dd396591e00"
+    },
+    {
+      "path": "game\\Assets\\Art\\KitchenConfigurations\\kitchen-b.fbx",
+      "sha256": "6795bb7f4fb118f9df9aa314bd1e66f56d69770e07f1e063a51b48bae949babc"
+    },
+    {
+      "path": "outputs\\3d-assets-v2\\kitchens\\B\\kitchen-b.glb",
+      "sha256": "bcaf544df3cc770068d88896c6220f66123a7f8019a89e132e7d3430c00081ea"
+    },
+    {
+      "path": "game\\Assets\\Art\\KitchenConfigurations\\kitchen-c.fbx",
+      "sha256": "28c709cec145aa18a7cad1bf189e8afd98aaaf9e73eb049808a375b84786cd2f"
+    },
+    {
+      "path": "outputs\\3d-assets-v2\\kitchens\\C\\kitchen-c.glb",
+      "sha256": "d6b974756a770713ab7bf15d3afd33d1c0ed4ce366d0c054fee84080c82e7aff"
+    }
+  ],
+  "exactFootprintFitApplied": true
+}

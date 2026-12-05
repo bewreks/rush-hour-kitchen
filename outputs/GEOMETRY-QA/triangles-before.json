@@ -1,0 +1,123 @@
+{
+  "assembly-counter": {
+    "path": "game\\Assets\\Art\\G1Import\\assembly-counter.fbx",
+    "triangles": 24000,
+    "meshes": [
+      {
+        "object": "assembly-counter",
+        "triangles": 24000,
+        "vertices": 19871
+      }
+    ]
+  },
+  "chef-cook": {
+    "path": "game\\Assets\\Art\\G1Import\\chef-cook.fbx",
+    "triangles": 26000,
+    "meshes": [
+      {
+        "object": "chef-cook",
+        "triangles": 26000,
+        "vertices": 21235
+      }
+    ]
+  },
+  "chef-prep": {
+    "path": "game\\Assets\\Art\\G1Import\\chef-prep.fbx",
+    "triangles": 26000,
+    "meshes": [
+      {
+        "object": "chef-prep",
+        "triangles": 26000,
+        "vertices": 21477
+      }
+    ]
+  },
+  "fridge": {
+    "path": "game\\Assets\\Art\\G1Import\\fridge.fbx",
+    "triangles": 24000,
+    "meshes": [
+      {
+        "object": "fridge",
+        "triangles": 24000,
+        "vertices": 20094
+      }
+    ]
+  },
+  "prep-counter": {
+    "path": "game\\Assets\\Art\\G1Import\\prep-counter.fbx",
+    "triangles": 24000,
+    "meshes": [
+      {
+        "object": "prep-counter",
+        "triangles": 24000,
+        "vertices": 22658
+      }
+    ]
+  },
+  "room": {
+    "path": "game\\Assets\\Art\\G1Import\\room.fbx",
+    "triangles": 17040,
+    "meshes": [
+      {
+        "object": "RoomArchitecture",
+        "triangles": 17040,
+        "vertices": 8816
+      }
+    ]
+  },
+  "serving-hatch": {
+    "path": "game\\Assets\\Art\\G1Import\\serving-hatch.fbx",
+    "triangles": 15876,
+    "meshes": [
+      {
+        "object": "serving-hatch",
+        "triangles": 15876,
+        "vertices": 12651
+      }
+    ]
+  },
+  "single-stove": {
+    "path": "game\\Assets\\Art\\G1Import\\single-stove.fbx",
+    "triangles": 23997,
+    "meshes": [
+      {
+        "object": "single-stove",
+        "triangles": 23997,
+        "vertices": 18446
+      }
+    ]
+  },
+  "kitchen-a": {
+    "path": "game\\Assets\\Art\\KitchenConfigurations\\kitchen-a.fbx",
+    "triangles": 15600,
+    "meshes": [
+      {
+        "object": "RoomArchitecture",
+        "triangles": 15600,
+        "vertices": 8096
+      }
+    ]
+  },
+  "kitchen-b": {
+    "path": "game\\Assets\\Art\\KitchenConfigurations\\kitchen-b.fbx",
+    "triangles": 15816,
+    "meshes": [
+      {
+        "object": "RoomArchitecture",
+        "triangles": 15816,
+        "vertices": 8208
+      }
+    ]
+  },
+  "kitchen-c": {
+    "path": "game\\Assets\\Art\\KitchenConfigurations\\kitchen-c.fbx",
+    "triangles": 14544,
+    "meshes": [
+      {
+        "object": "RoomArchitecture",
+        "triangles": 14544,
+        "vertices": 7552
+      }
+    ]
+  }
+}

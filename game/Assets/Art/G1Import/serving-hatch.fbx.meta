@@ -7,13 +7,13 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Cream plaster
-    second: {fileID: 2100000, guid: 3d00fafa893087740b71928405775221, type: 2}
+      name: Muted teal trim
+    second: {fileID: 2100000, guid: 2c616e90156f4c6790eb83063c6786bf, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Painted vertex colors.004
-    second: {fileID: 2100000, guid: 2f9f1432eee306a46968a45ed056aea2, type: 2}
+      name: Cream plaster
+    second: {fileID: 2100000, guid: 3d00fafa893087740b71928405775221, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

@@ -1,0 +1,60 @@
+{
+  "id": "fridge",
+  "beforeTriangles": 24000,
+  "afterTriangles": 5000,
+  "beforeVertices": 20094,
+  "afterVertices": 2498,
+  "sourceBounds": [
+    [
+      -2.5,
+      1.0,
+      0.0
+    ],
+    [
+      -1.5,
+      2.0,
+      1.7999024391174316
+    ]
+  ],
+  "optimizedBounds": [
+    [
+      -2.5,
+      1.0,
+      0.0
+    ],
+    [
+      -1.5,
+      2.0,
+      1.7999024391174316
+    ]
+  ],
+  "maxBoundsDeltaM": 0.0,
+  "bones": 0,
+  "actions": [
+    "assembly",
+    "assembly.001",
+    "carry",
+    "carry.001",
+    "cook",
+    "cook.001",
+    "idle",
+    "idle.001",
+    "prep",
+    "prep.001",
+    "walk",
+    "walk.001"
+  ],
+  "weightNormalizationErrorBeforeRepair": 0,
+  "reviews": [
+    "rest-0",
+    "rest-90",
+    "rest-180",
+    "rest-270"
+  ],
+  "maps": {
+    "basecolor": "c98094d78f2969103255f7bba1c12f03c08f6af9f7932243c6412f4096696391",
+    "normal": "21ff8e7904be0ed8c81bc27e254c378ff91c2103981c5c2aac85a6097ba5a6f6"
+  },
+  "staged": true,
+  "exactFootprintRestored": true
+}

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-05 15:35:17Z" end-time="2026-12-05 15:35:18Z" duration="1.3537406">
+  <test-suite type="TestSuite" id="1172" name="Rush Hour Kitchen" fullname="Rush Hour Kitchen" runstate="Runnable" testcasecount="130" result="Passed" start-time="2026-12-05 15:35:17Z" end-time="2026-12-05 15:35:18Z" duration="1.353741" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1052" name="RHK.Tests.G3.PlayMode.dll" fullname="E:/Work/rush-hour-kitchen/game/Library/ScriptAssemblies/RHK.Tests.G3.PlayMode.dll" runstate="Runnable" testcasecount="44" result="Passed" start-time="2026-12-05 15:35:17Z" end-time="2026-12-05 15:35:17Z" duration="0.108025" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="28656" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1053" name="RHK" fullname="RHK" runstate="Runnable" testcasecount="44" result="Passed" start-time="2026-12-05 15:35:17Z" end-time="2026-12-05 15:35:17Z" duration="0.107121" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1054" name="Tests" fullname="RHK.Tests" runstate="Runnable" testcasecount="44" result="Passed" start-time="2026-12-05 15:35:17Z" end-time="2026-12-05 15:35:17Z" duration="0.106308" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1055" name="G3" fullname="RHK.Tests.G3" runstate="Runnable" testcasecount="44" result="Passed" start-time="2026-12-05 15:35:17Z" end-time="2026-12-05 15:35:17Z" duration="0.104179" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1040" name="PlayableWorldTests" fullname="RHK.Tests.G3.PlayableWorldTests" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-05 15:35:17Z" end-time="2026-12-05 15:35:17Z" duration="0.101099" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1044" name="G3_WORLD_001_ActualMeshesFitWholeTilesAtAllFourRotationsAndHatchStaysInWall" fullname="RHK.Tests.G3.PlayableWorldTests.G3_WORLD_001_ActualMeshesFitWholeTilesAtAllFourRotationsAndHatchStaysInWall" methodname="G3_WORLD_001_ActualMeshesFitWholeTilesAtAllFourRotationsAndHatchStaysInWall" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="1179570023" result="Passed" start-time="2026-12-05 15:35:17Z" end-time="2026-12-05 15:35:17Z" duration="0.091439" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1108" name="RHK.Tests.G4.PlayMode.dll" fullname="E:/Work/rush-hour-kitchen/game/Library/ScriptAssemblies/RHK.Tests.G4.PlayMode.dll" runstate="Runnable" testcasecount="46" result="Passed" start-time="2026-12-05 15:35:17Z" end-time="2026-12-05 15:35:18Z" duration="1.235471" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="28656" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1109" name="RHK" fullname="RHK" runstate="Runnable" testcasecount="46" result="Passed" start-time="2026-12-05 15:35:17Z" end-time="2026-12-05 15:35:18Z" duration="1.234040" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1110" name="Tests" fullname="RHK.Tests" runstate="Runnable" testcasecount="46" result="Passed" start-time="2026-12-05 15:35:17Z" end-time="2026-12-05 15:35:18Z" duration="1.231386" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1111" name="G4" fullname="RHK.Tests.G4" runstate="Runnable" testcasecount="46" result="Passed" start-time="2026-12-05 15:35:17Z" end-time="2026-12-05 15:35:18Z" duration="1.229944" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1100" name="IsolatedSceneTests" fullname="RHK.Tests.G4.IsolatedSceneTests" classname="RHK.Tests.G4.IsolatedSceneTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-05 15:35:17Z" end-time="2026-12-05 15:35:18Z" duration="0.845994" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1101" name="G4_ZONES_001_ActualTwoRoomSceneRendersIndependentHatchesAndTwoLocalPhysicalRecipeChains" fullname="RHK.Tests.G4.IsolatedSceneTests.G4_ZONES_001_ActualTwoRoomSceneRendersIndependentHatchesAndTwoLocalPhysicalRecipeChains" methodname="G4_ZONES_001_ActualTwoRoomSceneRendersIndependentHatchesAndTwoLocalPhysicalRecipeChains" classname="RHK.Tests.G4.IsolatedSceneTests" runstate="Runnable" seed="2117248751" result="Passed" start-time="2026-12-05 15:35:17Z" end-time="2026-12-05 15:35:18Z" duration="0.845210" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1106" name="ReferenceArtworkTests" fullname="RHK.Tests.G4.ReferenceArtworkTests" classname="RHK.Tests.G4.ReferenceArtworkTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-05 15:35:18Z" end-time="2026-12-05 15:35:18Z" duration="0.381233" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1107" name="G4_ART_002_SemanticArtPreservesSourceContoursAndDisposesOnlyOwnedSprites" fullname="RHK.Tests.G4.ReferenceArtworkTests.G4_ART_002_SemanticArtPreservesSourceContoursAndDisposesOnlyOwnedSprites" methodname="G4_ART_002_SemanticArtPreservesSourceContoursAndDisposesOnlyOwnedSprites" classname="RHK.Tests.G4.ReferenceArtworkTests" runstate="Runnable" seed="1012120678" result="Passed" start-time="2026-12-05 15:35:18Z" end-time="2026-12-05 15:35:18Z" duration="0.374431" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: E:/Work/rush-hour-kitchen/outputs/GEOMETRY-QA/art-regression.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,198 @@
+[
+  {
+    "name": "fridge",
+    "vertices": 20094,
+    "triangles": 24000,
+    "uvLayers": [
+      "UVMap"
+    ],
+    "materials": [
+      "Painted vertex colors"
+    ],
+    "groups": [],
+    "modifiers": [],
+    "candidateTriangles": 5000,
+    "candidateVertices": 8622,
+    "images": [
+      {
+        "name": "basecolor",
+        "path": ""
+      },
+      {
+        "name": "normal",
+        "path": ""
+      }
+    ]
+  },
+  {
+    "name": "prep-counter",
+    "vertices": 22658,
+    "triangles": 24000,
+    "uvLayers": [
+      "UVMap"
+    ],
+    "materials": [
+      "Painted vertex colors.001"
+    ],
+    "groups": [],
+    "modifiers": [],
+    "candidateTriangles": 6000,
+    "candidateVertices": 10485,
+    "images": [
+      {
+        "name": "basecolor.001",
+        "path": ""
+      },
+      {
+        "name": "normal.001",
+        "path": ""
+      }
+    ]
+  },
+  {
+    "name": "single-stove",
+    "vertices": 18446,
+    "triangles": 23997,
+    "uvLayers": [
+      "UVMap"
+    ],
+    "materials": [
+      "Painted vertex colors.002"
+    ],
+    "groups": [],
+    "modifiers": [],
+    "candidateTriangles": 8000,
+    "candidateVertices": 9159,
+    "images": [
+      {
+        "name": "basecolor.002",
+        "path": ""
+      },
+      {
+        "name": "normal.002",
+        "path": ""
+      }
+    ]
+  },
+  {
+    "name": "assembly-counter",
+    "vertices": 19871,
+    "triangles": 24000,
+    "uvLayers": [
+      "UVMap"
+    ],
+    "materials": [
+      "Painted vertex colors.003"
+    ],
+    "groups": [],
+    "modifiers": [],
+    "candidateTriangles": 7000,
+    "candidateVertices": 8975,
+    "images": [
+      {
+        "name": "basecolor.003",
+        "path": ""
+      },
+      {
+        "name": "normal.003",
+        "path": ""
+      }
+    ]
+  },
+  {
+    "name": "chef-prep",
+    "vertices": 21477,
+    "triangles": 26000,
+    "uvLayers": [
+      "UVMap"
+    ],
+    "materials": [
+      "Painted character"
+    ],
+    "groups": [
+      "root",
+      "pelvis",
+      "spine",
+      "chest",
+      "clavicle.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "clavicle.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "neck",
+      "head",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R"
+    ],
+    "modifiers": [
+      "ARMATURE"
+    ],
+    "candidateTriangles": 13000,
+    "candidateVertices": 14409,
+    "images": [
+      {
+        "name": "basecolor",
+        "path": ""
+      },
+      {
+        "name": "normal",
+        "path": ""
+      }
+    ]
+  },
+  {
+    "name": "chef-cook",
+    "vertices": 21235,
+    "triangles": 26000,
+    "uvLayers": [
+      "UVMap"
+    ],
+    "materials": [
+      "Painted character"
+    ],
+    "groups": [
+      "root",
+      "pelvis",
+      "spine",
+      "chest",
+      "clavicle.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "clavicle.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "neck",
+      "head",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R"
+    ],
+    "modifiers": [
+      "ARMATURE"
+    ],
+    "candidateTriangles": 13000,
+    "candidateVertices": 14122,
+    "images": [
+      {
+        "name": "basecolor",
+        "path": ""
+      },
+      {
+        "name": "normal",
+        "path": ""
+      }
+    ]
+  }
+]

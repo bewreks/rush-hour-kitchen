@@ -1,0 +1,60 @@
+{
+  "id": "prep-counter",
+  "beforeTriangles": 24000,
+  "afterTriangles": 6000,
+  "beforeVertices": 22658,
+  "afterVertices": 2982,
+  "sourceBounds": [
+    [
+      -2.499999761581421,
+      -0.9999998807907104,
+      0.0
+    ],
+    [
+      -1.4999998807907104,
+      5.960464477539063e-08,
+      0.9005140662193298
+    ]
+  ],
+  "optimizedBounds": [
+    [
+      -2.499999761581421,
+      -0.9999998807907104,
+      0.0
+    ],
+    [
+      -1.4999998807907104,
+      1.1920928955078125e-07,
+      0.9005140662193298
+    ]
+  ],
+  "maxBoundsDeltaM": 5.960464477539063e-08,
+  "bones": 0,
+  "actions": [
+    "assembly",
+    "assembly.001",
+    "carry",
+    "carry.001",
+    "cook",
+    "cook.001",
+    "idle",
+    "idle.001",
+    "prep",
+    "prep.001",
+    "walk",
+    "walk.001"
+  ],
+  "weightNormalizationErrorBeforeRepair": 0,
+  "reviews": [
+    "rest-0",
+    "rest-90",
+    "rest-180",
+    "rest-270"
+  ],
+  "maps": {
+    "basecolor": "2313799c11b5dde2f194605c2c0976699a0eff416c9c8d0114cc9969cd4d2939",
+    "normal": "26293d9571377ca01a5ab4a4b174f7903a673ee5de1d41c868810733708e28a7"
+  },
+  "staged": true,
+  "exactFootprintRestored": true
+}

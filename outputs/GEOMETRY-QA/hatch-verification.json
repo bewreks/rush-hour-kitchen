@@ -1,0 +1,19 @@
+{
+  "bounds": {
+    "min": [
+      0.5,
+      2.0,
+      0.0
+    ],
+    "max": [
+      2.5,
+      2.1500000953674316,
+      1.5199999809265137
+    ]
+  },
+  "clearRays": 270,
+  "beforeTriangles": 15876,
+  "afterTriangles": 1020,
+  ".glbClearRays": 270,
+  ".fbxClearRays": 270
+}

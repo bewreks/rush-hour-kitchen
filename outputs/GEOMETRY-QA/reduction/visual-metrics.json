@@ -1,0 +1,266 @@
+[
+  {
+    "id": "assembly-counter",
+    "view": "rest-0",
+    "silhouetteIoU": 0.9972817790559106,
+    "meanColorDifference255": 5.413999466724603
+  },
+  {
+    "id": "assembly-counter",
+    "view": "rest-180",
+    "silhouetteIoU": 0.9979268827492724,
+    "meanColorDifference255": 5.375584275498382
+  },
+  {
+    "id": "assembly-counter",
+    "view": "rest-270",
+    "silhouetteIoU": 0.9977621449145011,
+    "meanColorDifference255": 4.904246794871795
+  },
+  {
+    "id": "assembly-counter",
+    "view": "rest-90",
+    "silhouetteIoU": 0.9975298209120161,
+    "meanColorDifference255": 4.770356130461699
+  },
+  {
+    "id": "chef-cook",
+    "view": "assembly-0",
+    "silhouetteIoU": 0.9964450099165513,
+    "meanColorDifference255": 2.270291923288769
+  },
+  {
+    "id": "chef-cook",
+    "view": "carry-0",
+    "silhouetteIoU": 0.9964450099165513,
+    "meanColorDifference255": 2.270304441440088
+  },
+  {
+    "id": "chef-cook",
+    "view": "cook-0",
+    "silhouetteIoU": 0.9964450099165513,
+    "meanColorDifference255": 2.270329477742727
+  },
+  {
+    "id": "chef-cook",
+    "view": "idle-0",
+    "silhouetteIoU": 0.9964878194589747,
+    "meanColorDifference255": 1.9768528933883267
+  },
+  {
+    "id": "chef-cook",
+    "view": "prep-0",
+    "silhouetteIoU": 0.9964459408903853,
+    "meanColorDifference255": 2.2812840247794255
+  },
+  {
+    "id": "chef-cook",
+    "view": "rest-0",
+    "silhouetteIoU": 0.9970582268208562,
+    "meanColorDifference255": 1.967827630255141
+  },
+  {
+    "id": "chef-cook",
+    "view": "rest-180",
+    "silhouetteIoU": 0.996612161648287,
+    "meanColorDifference255": 2.0093424445292354
+  },
+  {
+    "id": "chef-cook",
+    "view": "rest-270",
+    "silhouetteIoU": 0.9970037169081393,
+    "meanColorDifference255": 2.012946830499233
+  },
+  {
+    "id": "chef-cook",
+    "view": "rest-90",
+    "silhouetteIoU": 0.9974996093139553,
+    "meanColorDifference255": 1.9469946211290408
+  },
+  {
+    "id": "chef-cook",
+    "view": "walk-0",
+    "silhouetteIoU": 0.9964878194589747,
+    "meanColorDifference255": 1.9769153855768027
+  },
+  {
+    "id": "chef-prep",
+    "view": "assembly-0",
+    "silhouetteIoU": 0.9958756702035919,
+    "meanColorDifference255": 2.2109107337826135
+  },
+  {
+    "id": "chef-prep",
+    "view": "carry-0",
+    "silhouetteIoU": 0.9958756702035919,
+    "meanColorDifference255": 2.2109609326958073
+  },
+  {
+    "id": "chef-prep",
+    "view": "cook-0",
+    "silhouetteIoU": 0.9958756702035919,
+    "meanColorDifference255": 2.2109609326958073
+  },
+  {
+    "id": "chef-prep",
+    "view": "idle-0",
+    "silhouetteIoU": 0.9964355271377651,
+    "meanColorDifference255": 2.136807297044795
+  },
+  {
+    "id": "chef-prep",
+    "view": "prep-0",
+    "silhouetteIoU": 0.9960637300843487,
+    "meanColorDifference255": 2.1992472713586753
+  },
+  {
+    "id": "chef-prep",
+    "view": "rest-0",
+    "silhouetteIoU": 0.9969236272580934,
+    "meanColorDifference255": 1.955661607281687
+  },
+  {
+    "id": "chef-prep",
+    "view": "rest-180",
+    "silhouetteIoU": 0.9968625968625968,
+    "meanColorDifference255": 1.6802416704585672
+  },
+  {
+    "id": "chef-prep",
+    "view": "rest-270",
+    "silhouetteIoU": 0.9973894533917025,
+    "meanColorDifference255": 1.8878150922122898
+  },
+  {
+    "id": "chef-prep",
+    "view": "rest-90",
+    "silhouetteIoU": 0.9977394507702613,
+    "meanColorDifference255": 1.8117255461385693
+  },
+  {
+    "id": "chef-prep",
+    "view": "walk-0",
+    "silhouetteIoU": 0.9964355271377651,
+    "meanColorDifference255": 2.136807297044795
+  },
+  {
+    "id": "fridge",
+    "view": "rest-0",
+    "silhouetteIoU": 0.9989721974211498,
+    "meanColorDifference255": 2.3216209568744826
+  },
+  {
+    "id": "fridge",
+    "view": "rest-180",
+    "silhouetteIoU": 0.9987650477376505,
+    "meanColorDifference255": 1.8195571533961619
+  },
+  {
+    "id": "fridge",
+    "view": "rest-270",
+    "silhouetteIoU": 0.9985472594655126,
+    "meanColorDifference255": 2.0744939162179183
+  },
+  {
+    "id": "fridge",
+    "view": "rest-90",
+    "silhouetteIoU": 0.9987955343677568,
+    "meanColorDifference255": 1.4983583299554113
+  },
+  {
+    "id": "kitchen-a",
+    "view": "front",
+    "silhouetteIoU": 0.9998676737575889,
+    "meanColorDifference255": 1.9353094902824395
+  },
+  {
+    "id": "kitchen-a",
+    "view": "rear",
+    "silhouetteIoU": 0.9998363933104816,
+    "meanColorDifference255": 0.13195774797786292
+  },
+  {
+    "id": "kitchen-b",
+    "view": "front",
+    "silhouetteIoU": 0.9998675879017714,
+    "meanColorDifference255": 2.037284239019597
+  },
+  {
+    "id": "kitchen-b",
+    "view": "rear",
+    "silhouetteIoU": 0.9998444335674418,
+    "meanColorDifference255": 0.20108129168058128
+  },
+  {
+    "id": "kitchen-c",
+    "view": "front",
+    "silhouetteIoU": 0.9998386311469708,
+    "meanColorDifference255": 1.5890153148916475
+  },
+  {
+    "id": "kitchen-c",
+    "view": "rear",
+    "silhouetteIoU": 0.9998363933104816,
+    "meanColorDifference255": 0.38873057684120904
+  },
+  {
+    "id": "prep-counter",
+    "view": "rest-0",
+    "silhouetteIoU": 0.9978529426935575,
+    "meanColorDifference255": 6.939339506212725
+  },
+  {
+    "id": "prep-counter",
+    "view": "rest-180",
+    "silhouetteIoU": 0.9984326723578646,
+    "meanColorDifference255": 5.57570903164238
+  },
+  {
+    "id": "prep-counter",
+    "view": "rest-270",
+    "silhouetteIoU": 0.9973013208324095,
+    "meanColorDifference255": 8.276514068775978
+  },
+  {
+    "id": "prep-counter",
+    "view": "rest-90",
+    "silhouetteIoU": 0.9977888788796986,
+    "meanColorDifference255": 7.145350354395003
+  },
+  {
+    "id": "room",
+    "view": "front",
+    "silhouetteIoU": 0.9997756048110329,
+    "meanColorDifference255": 3.9600618941620396
+  },
+  {
+    "id": "room",
+    "view": "rear",
+    "silhouetteIoU": 0.9995549922322304,
+    "meanColorDifference255": 1.2113747454310084
+  },
+  {
+    "id": "single-stove",
+    "view": "rest-0",
+    "silhouetteIoU": 0.9983832127384619,
+    "meanColorDifference255": 6.927217986805267
+  },
+  {
+    "id": "single-stove",
+    "view": "rest-180",
+    "silhouetteIoU": 0.9983643177129744,
+    "meanColorDifference255": 5.796274560148675
+  },
+  {
+    "id": "single-stove",
+    "view": "rest-270",
+    "silhouetteIoU": 0.9987200921043768,
+    "meanColorDifference255": 7.03943162214973
+  },
+  {
+    "id": "single-stove",
+    "view": "rest-90",
+    "silhouetteIoU": 0.9986793449550977,
+    "meanColorDifference255": 6.1097173419310415
+  }
+]

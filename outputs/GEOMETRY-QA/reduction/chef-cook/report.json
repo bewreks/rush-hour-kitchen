@@ -1,0 +1,59 @@
+{
+  "id": "chef-cook",
+  "beforeTriangles": 26000,
+  "afterTriangles": 13000,
+  "beforeVertices": 21235,
+  "afterVertices": 6496,
+  "sourceBounds": [
+    [
+      -0.5523648858070374,
+      -0.2631138265132904,
+      0.0004895927268080413
+    ],
+    [
+      0.5523590445518494,
+      0.26329901814460754,
+      1.8000316619873047
+    ]
+  ],
+  "optimizedBounds": [
+    [
+      -0.5522311329841614,
+      -0.26332715153694153,
+      0.0006253089522942901
+    ],
+    [
+      0.5519652366638184,
+      0.26393988728523254,
+      1.7999063730239868
+    ]
+  ],
+  "maxBoundsDeltaM": 0.000640869140625,
+  "bones": 20,
+  "actions": [
+    "assembly",
+    "carry",
+    "cook",
+    "idle",
+    "prep",
+    "walk"
+  ],
+  "weightNormalizationErrorBeforeRepair": 1.5739351511001587e-07,
+  "reviews": [
+    "rest-0",
+    "rest-90",
+    "rest-180",
+    "rest-270",
+    "assembly-0",
+    "carry-0",
+    "cook-0",
+    "idle-0",
+    "prep-0",
+    "walk-0"
+  ],
+  "maps": {
+    "basecolor": "14891928e384212d8764de0e6df51292d9c9fff23c46d73b77914cb61082e589",
+    "normal": "df91c9dd8f4dfdd5b0c89bd17e83435f2d45d01a4d50de4b7161e76e42722d2c"
+  },
+  "staged": true
+}
