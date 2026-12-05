@@ -61,6 +61,22 @@ namespace RHK.Tests.G4
             Assert.That(CampaignScenarios.MenuAllowed(6,new[]{"burger","soup","stew"}),Is.False);
             Assert.That(CampaignScenarios.MenuAllowed(6,new[]{"salad","sandwich","cheese-salad"}),Is.False);
         }
+        [Test] public void DecisionForecastCharacterMatchesActualPotentialWaveAcrossSeedsAndMenuPermutations()
+        {
+            foreach(int shift in new[]{1,2,3,4,5,6})foreach(uint seed in new uint[]{1,17,101})
+            {
+                var menu=new[]{"salad","burger","soup"};var requests=CampaignScenarios.Generate(shift,seed,menu);
+                foreach(int tick in new[]{0,150,399,400,800,850,1099,1100,1500,1700,2399})
+                {
+                    var a=CampaignScenarios.Outlook(shift,seed,menu,tick);var b=CampaignScenarios.Outlook(shift,seed,menu.Reverse(),tick);
+                    Assert.That(a.Bias,Is.EqualTo(b.Bias));
+                    var current=requests.Where(r=>r.AtTick>=a.FromTick&&r.AtTick<a.UntilTick).ToArray();int hot=current.Count(r=>r.RecipeId!="salad");
+                    var expected=current.Length==0?RHK.Orders.Contracts.DemandBias.Balanced:hot*3>=current.Length*2?RHK.Orders.Contracts.DemandBias.Hot:(current.Length-hot)*3>=current.Length*2?RHK.Orders.Contracts.DemandBias.Cold:RHK.Orders.Contracts.DemandBias.Balanced;
+                    Assert.That(a.Bias,Is.EqualTo(expected),shift+"/"+seed+"/"+tick);
+                    if(a.IsWarning)Assert.That(a.NextBurstTick,Is.GreaterThan(tick));
+                }
+            }
+        }
         [TestCase(0)] [TestCase(7)]
         public void G4_SCENARIO_006_ThereIsNoZerothOrSeventhCampaignShift(int shift)
         {

@@ -29,6 +29,14 @@ namespace RHK.Tests.G4
             Assert.That(migrated.ScenarioVersion,Is.EqualTo(CampaignScenarios.Version));Assert.That(migrated.Checkpoint.Money,Is.EqualTo(old.Checkpoint.Money));
             Assert.That(codec.TryDecode(codec.Encode(migrated),out var roundTrip),Is.True);Assert.That(roundTrip.Checkpoint.Money,Is.EqualTo(old.Checkpoint.Money));
         }
+        [Test] public void DecisionCodecPreservesExplicitNewBreakdownAndScenarioVersionInEveryResultCollection()
+        {
+            var data=Data();data.CurrentResult.HasDemandBreakdown=true;data.CurrentResult.StopListDeclined=2;data.CurrentResult.DemandVersion=CampaignScenarios.Version;
+            data.CompletedResults=new[]{data.CurrentResult};data.BestResults=new[]{data.CurrentResult};data.PreviousAttempts=new[]{data.CurrentResult};
+            Assert.That(codec.TryDecode(codec.Encode(data),out var decoded),Is.True);
+            foreach(var r in new[]{decoded.CurrentResult,decoded.CompletedResults[0],decoded.BestResults[0],decoded.PreviousAttempts[0]})
+            {Assert.That(r.HasDemandBreakdown,Is.True);Assert.That(r.StopListDeclined,Is.EqualTo(2));Assert.That(r.DemandVersion,Is.EqualTo(CampaignScenarios.Version));}
+        }
         [Test] public void G4_CODEC_001_ActualUnityCodecRoundTripsUnicodeUintMaxAndIndependentArrays()
         {
             var dto = Data(); string wire = codec.Encode(dto);
