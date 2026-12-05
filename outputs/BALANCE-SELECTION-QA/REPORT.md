@@ -33,3 +33,6 @@ GDD0.39 и ТЗ0.19 обновлены; зеркала в outputs байтово
 Обычная игра: https://bewreks.github.io/rush-hour-kitchen/ . Текущая публикация заменяет дерево Pages только обычной сборкой и убирает каталог старого стенда. SHA/HTTP/MIME доставки и проверка отсутствия старого адреса записываются рядом с этим отчётом после deployment; source/pages commits — в pages-publication.json.
 
 Повтор тестов/сборки: `powershell -NoProfile -File outputs/BALANCE-SELECTION-QA/run.ps1`. Проверка исходников/артефактов: `python outputs/BALANCE-SELECTION-QA/verify.py`. Публикация после source push: `publish.py`; после успешного Pages deployment — `verify_http.py`. Проверки не изменяют обычные пользовательские сохранения и громкость публичной игры.
+
+
+Публикация подтверждена: source `5c81c7b`, Pages `54dbb93` (built). Доставка обычной сборки11/11 HTTP/SHA/MIME PASS; прежний адрес стенда возвращает404, каталог отсутствует в дереве Pages. Доказательства: `pages-publication.json`, `pages-status.json`, `public-delivery.json`, `retired-test-player.json`.
