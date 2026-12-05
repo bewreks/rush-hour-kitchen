@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "url": "https://bewreks.github.io/rush-hour-kitchen/",
+  "pagesCommit": "7519c3a244eabbe72121d62d48454b6ba622acbb",
+  "viewport": [
+    713,
+    718
+  ],
+  "path": [
+    "Upgrades before reload",
+    "Reload new release",
+    "Home",
+    "Continue",
+    "Results",
+    "Upgrades"
+  ],
+  "moneyBefore": 279,
+  "moneyAfter": 279,
+  "delivered": 10,
+  "goal": 6,
+  "upgradeConfirmed": false,
+  "nextShiftConfirmed": false,
+  "replayConfirmed": false,
+  "watermarkAbsent": true,
+  "consoleWarningsAndErrors": []
+}
