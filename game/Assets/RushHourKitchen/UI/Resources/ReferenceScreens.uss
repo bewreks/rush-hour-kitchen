@@ -336,7 +336,7 @@
 .page-service .crew-activity { font-size: 12px; margin-top: 3px; white-space: normal; color: #493326; }
 .page-service .stop-list { align-items: flex-end; flex-shrink: 0; }
 .page-service .stop-list > .card-title { font-size: 14px; margin: 0; }
-.page-service .stop-list-hint { font-size: 12px; margin: 3px 0 7px; color: #806852; }
+.page-service .stop-list-hint { font-size: 12px; margin: 3px 0 7px; color: #806852; white-space: normal; max-width: 100%; align-self: stretch; -unity-text-align: upper-right; }
 .page-service .stop-list .game-actions > Button { min-width: 140px; min-height: 52px; -unity-text-align: middle-center; }
 .game-root .game-actions > Button.illustrated-button { padding-left: 40px; }
 

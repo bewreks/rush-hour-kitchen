@@ -453,7 +453,7 @@ namespace RHK.Tests.G4
                 var stop=Root.Q<Label>(className:"stop-list-hint");Assert.That(stop.text,Does.Contain("открыт"));Contained(stop.worldBound,Root.worldBound,"admission states");
                 Submit(Root.Q<Button>("priority-1"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.TogglePriority));
                 var close=Root.Query<Button>().ToList().First(b=>b.name.StartsWith("close-recipe-"));Submit(close);Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.SetRecipeClosed));Assert.That(source.Actions.Last().Flag,Is.True);
-                yield return new WaitForEndOfFrame();var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;
+                yield return null;var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;
                 string target="../outputs/SHIFT-DECISIONS-QA/ui/";System.IO.Directory.CreateDirectory(target);System.IO.File.WriteAllBytes(target+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);
             }
         }
@@ -820,7 +820,7 @@ namespace RHK.Tests.G4
         [UnityTest] public IEnumerator ServiceExplainsObservationAndNewOrderStopListWithoutIdlePopup()
         {
             EquipmentViewport();source.Publish(Data(GamePage.Service,richFixture:true));Create();yield return null;yield return null;
-            Assert.That(Root.Q("stop-list"),Is.Not.Null);Assert.That(Root.Q<Label>(className:"stop-list-hint").text,Does.Contain("Принятые"));
+            Assert.That(Root.Q("stop-list"),Is.Not.Null);Assert.That(Root.Q<Label>(className:"stop-list-hint").tooltip,Does.Contain("Принятые"));
             var close=Root.Q<Button>("close-recipe-salad");Assert.That(close.text,Is.EqualTo("Салат\nОстановить приём"));
             Submit(close);Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.SetRecipeClosed));Assert.That(source.Actions.Last().Flag,Is.True);
             source.Publish(Data(GamePage.Service,richFixture:true,closedRecipes:new[]{"salad"}));yield return null;
