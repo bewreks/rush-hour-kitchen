@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "scan": "normal uncompressed .data UTF8/UTF16LE; additional to assembly/build report guard",
+  "markersFound": {
+    "chef-balance-lab-v1": false,
+    "symmetric-specialization-v1": false,
+    "balance-lab-profile": false
+  }
+}
