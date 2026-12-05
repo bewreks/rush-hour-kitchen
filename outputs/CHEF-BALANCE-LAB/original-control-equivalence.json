@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "baselineCommit": "a89c27945cb9cf591258889351094248c1bec3bd",
+  "independentCases": 1980,
+  "campaignCases": 60,
+  "scope": "Unmodified pure C# sources read from git baseline commit, compiled independently; canonical final states/events/commands/ledger and campaign outcomes match."
+}

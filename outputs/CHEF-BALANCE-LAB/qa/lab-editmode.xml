@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="26" result="Passed" total="26" passed="26" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-05 09:51:23Z" end-time="2026-12-05 09:51:26Z" duration="3.7350757">
+  <test-suite type="TestSuite" id="1000" name="Rush Hour Kitchen" fullname="Rush Hour Kitchen" runstate="Runnable" testcasecount="406" result="Passed" start-time="2026-12-05 09:51:23Z" end-time="2026-12-05 09:51:26Z" duration="3.735076" total="26" passed="26" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1031" name="RHK.Tests.BalanceLab.EditMode.dll" fullname="E:/Work/rush-hour-kitchen/game/Library/ScriptAssemblies/RHK.Tests.BalanceLab.EditMode.dll" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-12-05 09:51:23Z" end-time="2026-12-05 09:51:26Z" duration="3.715606" total="26" passed="26" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="23640" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1032" name="RHK" fullname="RHK" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-12-05 09:51:23Z" end-time="2026-12-05 09:51:26Z" duration="3.715120" total="26" passed="26" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1033" name="Tests" fullname="RHK.Tests" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-12-05 09:51:23Z" end-time="2026-12-05 09:51:26Z" duration="3.714887" total="26" passed="26" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1034" name="BalanceLab" fullname="RHK.Tests.BalanceLab" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-12-05 09:51:23Z" end-time="2026-12-05 09:51:26Z" duration="3.714657" total="26" passed="26" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="BalancePolicyTests" fullname="RHK.Tests.BalanceLab.BalancePolicyTests" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-12-05 09:51:23Z" end-time="2026-12-05 09:51:26Z" duration="3.713998" total="26" passed="26" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1002" name="ConfigContainsExactlyFourImmutableProfilesAndExplicitPermissions" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.ConfigContainsExactlyFourImmutableProfilesAndExplicitPermissions" methodname="ConfigContainsExactlyFourImmutableProfilesAndExplicitPermissions" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="820620218" result="Passed" start-time="2026-12-05 09:51:23Z" end-time="2026-12-05 09:51:23Z" duration="0.054071" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1016" name="DuplicateJsonPropertiesAreRejected" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.DuplicateJsonPropertiesAreRejected" methodname="DuplicateJsonPropertiesAreRejected" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="1165688893" result="Passed" start-time="2026-12-05 09:51:23Z" end-time="2026-12-05 09:51:23Z" duration="0.001499" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1027" name="EachProfileReplaysDeterministically" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.EachProfileReplaysDeterministically" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-05 09:51:23Z" end-time="2026-12-05 09:51:25Z" duration="2.157747" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1023" name="EachProfileReplaysDeterministically(&quot;baseline&quot;)" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.EachProfileReplaysDeterministically(&quot;baseline&quot;)" methodname="EachProfileReplaysDeterministically" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="946836618" result="Passed" start-time="2026-12-05 09:51:23Z" end-time="2026-12-05 09:51:23Z" duration="0.603393" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1024" name="EachProfileReplaysDeterministically(&quot;variant-1&quot;)" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.EachProfileReplaysDeterministically(&quot;variant-1&quot;)" methodname="EachProfileReplaysDeterministically" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="456545626" result="Passed" start-time="2026-12-05 09:51:23Z" end-time="2026-12-05 09:51:24Z" duration="0.487699" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1025" name="EachProfileReplaysDeterministically(&quot;variant-2&quot;)" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.EachProfileReplaysDeterministically(&quot;variant-2&quot;)" methodname="EachProfileReplaysDeterministically" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="1445673724" result="Passed" start-time="2026-12-05 09:51:24Z" end-time="2026-12-05 09:51:24Z" duration="0.521867" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1026" name="EachProfileReplaysDeterministically(&quot;variant-3&quot;)" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.EachProfileReplaysDeterministically(&quot;variant-3&quot;)" methodname="EachProfileReplaysDeterministically" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="192546859" result="Passed" start-time="2026-12-05 09:51:24Z" end-time="2026-12-05 09:51:25Z" duration="0.541243" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1021" name="IntegerTimingRoundsUpOnlyAfterAllMultipliers" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.IntegerTimingRoundsUpOnlyAfterAllMultipliers" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-05 09:51:25Z" end-time="2026-12-05 09:51:25Z" duration="0.001790" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1017" name="IntegerTimingRoundsUpOnlyAfterAllMultipliers(70,12,True,68)" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.IntegerTimingRoundsUpOnlyAfterAllMultipliers(70,12,True,68)" methodname="IntegerTimingRoundsUpOnlyAfterAllMultipliers" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="1292919772" result="Passed" start-time="2026-12-05 09:51:25Z" end-time="2026-12-05 09:51:25Z" duration="0.000314" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1018" name="IntegerTimingRoundsUpOnlyAfterAllMultipliers(70,11,True,62)" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.IntegerTimingRoundsUpOnlyAfterAllMultipliers(70,11,True,62)" methodname="IntegerTimingRoundsUpOnlyAfterAllMultipliers" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="679272942" result="Passed" start-time="2026-12-05 09:51:25Z" end-time="2026-12-05 09:51:25Z" duration="0.000068" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1019" name="IntegerTimingRoundsUpOnlyAfterAllMultipliers(30,13,True,32)" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.IntegerTimingRoundsUpOnlyAfterAllMultipliers(30,13,True,32)" methodname="IntegerTimingRoundsUpOnlyAfterAllMultipliers" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="699169777" result="Passed" start-time="2026-12-05 09:51:25Z" end-time="2026-12-05 09:51:25Z" duration="0.000077" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1020" name="IntegerTimingRoundsUpOnlyAfterAllMultipliers(30,11,False,33)" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.IntegerTimingRoundsUpOnlyAfterAllMultipliers(30,11,False,33)" methodname="IntegerTimingRoundsUpOnlyAfterAllMultipliers" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="761662597" result="Passed" start-time="2026-12-05 09:51:25Z" end-time="2026-12-05 09:51:25Z" duration="0.000081" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1015" name="InvalidConfigurationIsRejectedInsteadOfFallingBack" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.InvalidConfigurationIsRejectedInsteadOfFallingBack" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-05 09:51:25Z" end-time="2026-12-05 09:51:25Z" duration="0.068010" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1003" name="InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;unknown-operation&quot;)" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;unknown-operation&quot;)" methodname="InvalidConfigurationIsRejectedInsteadOfFallingBack" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="1857556226" result="Passed" start-time="2026-12-05 09:51:25Z" end-time="2026-12-05 09:51:25Z" duration="0.018992" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1004" name="InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;unknown-profile&quot;)" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;unknown-profile&quot;)" methodname="InvalidConfigurationIsRejectedInsteadOfFallingBack" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="1485769731" result="Passed" start-time="2026-12-05 09:51:25Z" end-time="2026-12-05 09:51:25Z" duration="0.003768" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1005" name="InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;duplicate-profile&quot;)" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;duplicate-profile&quot;)" methodname="InvalidConfigurationIsRejectedInsteadOfFallingBack" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="1827618040" result="Passed" start-time="2026-12-05 09:51:25Z" end-time="2026-12-05 09:51:25Z" duration="0.005356" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1006" name="InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;duplicate-rule&quot;)" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;duplicate-rule&quot;)" methodname="InvalidConfigurationIsRejectedInsteadOfFallingBack" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="1708395978" result="Passed" start-time="2026-12-05 09:51:25Z" end-time="2026-12-05 09:51:25Z" duration="0.003494" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1007" name="InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;fractional-time&quot;)" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;fractional-time&quot;)" methodname="InvalidConfigurationIsRejectedInsteadOfFallingBack" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="410471893" result="Passed" start-time="2026-12-05 09:51:25Z" end-time="2026-12-05 09:51:25Z" duration="0.004423" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1008" name="InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;zero-time&quot;)" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;zero-time&quot;)" methodname="InvalidConfigurationIsRejectedInsteadOfFallingBack" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="146600291" result="Passed" start-time="2026-12-05 09:51:25Z" end-time="2026-12-05 09:51:25Z" duration="0.003948" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1009" name="InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;negative-time&quot;)" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;negative-time&quot;)" methodname="InvalidConfigurationIsRejectedInsteadOfFallingBack" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="136809394" result="Passed" start-time="2026-12-05 09:51:25Z" end-time="2026-12-05 09:51:25Z" duration="0.003227" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1010" name="InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;missing-rule&quot;)" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;missing-rule&quot;)" methodname="InvalidConfigurationIsRejectedInsteadOfFallingBack" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="295234329" result="Passed" start-time="2026-12-05 09:51:25Z" end-time="2026-12-05 09:51:25Z" duration="0.003882" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1011" name="InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;wrong-shared-time&quot;)" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;wrong-shared-time&quot;)" methodname="InvalidConfigurationIsRejectedInsteadOfFallingBack" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="588962539" result="Passed" start-time="2026-12-05 09:51:25Z" end-time="2026-12-05 09:51:25Z" duration="0.004828" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1012" name="InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;drifted-baseline&quot;)" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;drifted-baseline&quot;)" methodname="InvalidConfigurationIsRejectedInsteadOfFallingBack" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="1258412047" result="Passed" start-time="2026-12-05 09:51:25Z" end-time="2026-12-05 09:51:25Z" duration="0.004147" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1013" name="InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;unknown-property&quot;)" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;unknown-property&quot;)" methodname="InvalidConfigurationIsRejectedInsteadOfFallingBack" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="558775614" result="Passed" start-time="2026-12-05 09:51:25Z" end-time="2026-12-05 09:51:25Z" duration="0.005339" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1014" name="InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;denied-with-time&quot;)" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.InvalidConfigurationIsRejectedInsteadOfFallingBack(&quot;denied-with-time&quot;)" methodname="InvalidConfigurationIsRejectedInsteadOfFallingBack" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="1738400898" result="Passed" start-time="2026-12-05 09:51:25Z" end-time="2026-12-05 09:51:25Z" duration="0.003866" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1022" name="ProductionAndJsonBaselineHaveIdenticalEventsTimingEconomyAndRetry" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.ProductionAndJsonBaselineHaveIdenticalEventsTimingEconomyAndRetry" methodname="ProductionAndJsonBaselineHaveIdenticalEventsTimingEconomyAndRetry" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="2132989379" result="Passed" start-time="2026-12-05 09:51:25Z" end-time="2026-12-05 09:51:26Z" duration="1.151807" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1029" name="RecipePolicyUsesActualStoveStepDespiteMisleadingIdAndLocalizedName" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.RecipePolicyUsesActualStoveStepDespiteMisleadingIdAndLocalizedName" methodname="RecipePolicyUsesActualStoveStepDespiteMisleadingIdAndLocalizedName" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="559049837" result="Passed" start-time="2026-12-05 09:51:26Z" end-time="2026-12-05 09:51:26Z" duration="0.034813" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1028" name="SymmetricProfileEnablesColdStoveInPreparationStartAndActualExecution" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.SymmetricProfileEnablesColdStoveInPreparationStartAndActualExecution" methodname="SymmetricProfileEnablesColdStoveInPreparationStartAndActualExecution" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="1244195652" result="Passed" start-time="2026-12-05 09:51:26Z" end-time="2026-12-05 09:51:26Z" duration="0.216968" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1030" name="TestSaveMetadataCannotBeReadAsAnotherProfileOrConfiguration" fullname="RHK.Tests.BalanceLab.BalancePolicyTests.TestSaveMetadataCannotBeReadAsAnotherProfileOrConfiguration" methodname="TestSaveMetadataCannotBeReadAsAnotherProfileOrConfiguration" classname="RHK.Tests.BalanceLab.BalancePolicyTests" runstate="Runnable" seed="14166818" result="Passed" start-time="2026-12-05 09:51:26Z" end-time="2026-12-05 09:51:26Z" duration="0.015103" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: E:\Work\rush-hour-kitchen\outputs\CHEF-BALANCE-LAB\qa/lab-editmode.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

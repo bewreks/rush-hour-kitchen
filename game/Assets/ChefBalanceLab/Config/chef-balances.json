@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "version": "chef-balance-lab-v1",
+  "baselineCommit": "a89c27945cb9cf591258889351094248c1bec3bd",
+  "shared": {
+    "tickMs": 100,
+    "pickupTicks": 10,
+    "deliveryTicks": 5,
+    "bufferPickupTicks": 0
+  },
+  "profiles": [
+    {
+      "id": "baseline",
+      "name": "Текущий баланс",
+      "version": "staff-specialization-v1",
+      "rules": [
+        {
+          "role": "cold",
+          "operations": [
+            "prep"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 10
+        },
+        {
+          "role": "cold",
+          "operations": [
+            "stove"
+          ],
+          "recipe": "any",
+          "allowed": false,
+          "timeTenths": null
+        },
+        {
+          "role": "cold",
+          "operations": [
+            "assembly"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 10
+        },
+        {
+          "role": "hot",
+          "operations": [
+            "prep"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 11
+        },
+        {
+          "role": "hot",
+          "operations": [
+            "stove"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 10
+        },
+        {
+          "role": "hot",
+          "operations": [
+            "assembly"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 14
+        },
+        {
+          "role": "universal",
+          "operations": [
+            "prep"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 12
+        },
+        {
+          "role": "universal",
+          "operations": [
+            "stove"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 12
+        },
+        {
+          "role": "universal",
+          "operations": [
+            "assembly"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 12
+        }
+      ]
+    },
+    {
+      "id": "variant-1",
+      "name": "Вариант 1",
+      "version": "operation-speeds-v1",
+      "rules": [
+        {
+          "role": "cold",
+          "operations": [
+            "prep"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 10
+        },
+        {
+          "role": "cold",
+          "operations": [
+            "stove"
+          ],
+          "recipe": "any",
+          "allowed": false,
+          "timeTenths": null
+        },
+        {
+          "role": "cold",
+          "operations": [
+            "assembly"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 10
+        },
+        {
+          "role": "hot",
+          "operations": [
+            "prep"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 11
+        },
+        {
+          "role": "hot",
+          "operations": [
+            "stove"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 10
+        },
+        {
+          "role": "hot",
+          "operations": [
+            "assembly"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 13
+        },
+        {
+          "role": "universal",
+          "operations": [
+            "prep"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 11
+        },
+        {
+          "role": "universal",
+          "operations": [
+            "stove"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 12
+        },
+        {
+          "role": "universal",
+          "operations": [
+            "assembly"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 11
+        }
+      ]
+    },
+    {
+      "id": "variant-2",
+      "name": "Вариант 2",
+      "version": "recipe-specialization-v1",
+      "rules": [
+        {
+          "role": "cold",
+          "operations": [
+            "prep"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 10
+        },
+        {
+          "role": "cold",
+          "operations": [
+            "stove"
+          ],
+          "recipe": "any",
+          "allowed": false,
+          "timeTenths": null
+        },
+        {
+          "role": "cold",
+          "operations": [
+            "assembly"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 10
+        },
+        {
+          "role": "universal",
+          "operations": [
+            "prep"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 12
+        },
+        {
+          "role": "universal",
+          "operations": [
+            "stove"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 12
+        },
+        {
+          "role": "universal",
+          "operations": [
+            "assembly"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 12
+        },
+        {
+          "role": "hot",
+          "operations": [
+            "prep",
+            "assembly"
+          ],
+          "recipe": "hot",
+          "allowed": true,
+          "timeTenths": 10
+        },
+        {
+          "role": "hot",
+          "operations": [
+            "prep",
+            "assembly"
+          ],
+          "recipe": "cold",
+          "allowed": true,
+          "timeTenths": 13
+        },
+        {
+          "role": "hot",
+          "operations": [
+            "stove"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 10
+        }
+      ]
+    },
+    {
+      "id": "variant-3",
+      "name": "Вариант 3",
+      "version": "symmetric-specialization-v1",
+      "rules": [
+        {
+          "role": "cold",
+          "operations": [
+            "prep"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 10
+        },
+        {
+          "role": "cold",
+          "operations": [
+            "stove"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 14
+        },
+        {
+          "role": "cold",
+          "operations": [
+            "assembly"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 10
+        },
+        {
+          "role": "hot",
+          "operations": [
+            "prep"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 11
+        },
+        {
+          "role": "hot",
+          "operations": [
+            "stove"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 10
+        },
+        {
+          "role": "hot",
+          "operations": [
+            "assembly"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 13
+        },
+        {
+          "role": "universal",
+          "operations": [
+            "prep"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 11
+        },
+        {
+          "role": "universal",
+          "operations": [
+            "stove"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 11
+        },
+        {
+          "role": "universal",
+          "operations": [
+            "assembly"
+          ],
+          "recipe": "any",
+          "allowed": true,
+          "timeTenths": 11
+        }
+      ]
+    }
+  ]
+}

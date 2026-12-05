@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "tests": {
+    "production-editmode": {
+      "total": "379",
+      "passed": "379",
+      "failed": "0",
+      "duration": "36.6608665"
+    },
+    "production-playmode": {
+      "total": "120",
+      "passed": "120",
+      "failed": "0",
+      "duration": "82.8704112"
+    },
+    "lab-editmode": {
+      "total": "26",
+      "passed": "26",
+      "failed": "0",
+      "duration": "3.7350757"
+    },
+    "lab-playmode": {
+      "total": "3",
+      "passed": "3",
+      "failed": "0",
+      "duration": "23.3711787"
+    }
+  },
+  "browser": {
+    "origin": "http://127.0.0.1:8810/",
+    "releaseWebGL": true,
+    "profilesSelected": [
+      "baseline",
+      "variant-1",
+      "variant-2",
+      "variant-3"
+    ],
+    "observed": "badge and rules updated after each selection; default audio0; corrected rows readable",
+    "coverageLimit": "Browser smoke of configuration/startup. Full paid source replay and active/paused lock covered by PlayMode tests.",
+    "screenshots": {
+      "browser-baseline.png": "7be71723d024bc3b39ff6c6a6530cffb0b605ffdab7e1215ac721cfd78bd4e6e",
+      "browser-variant-1.png": "491c2df7bb0009fb46427d3f12ef2e7b98c78d64d43d693b7d88a64dccf6c58f",
+      "browser-variant-2.png": "75aa34a7dc08854d5e4b5ec56f8cf419ed098ae5531fe8c83280836f72151265",
+      "browser-variant-3.png": "ae676a388e66aff3daf9396aebd17fad81ea6dfc705dcd8c526860e8b81f8254"
+    }
+  }
+}

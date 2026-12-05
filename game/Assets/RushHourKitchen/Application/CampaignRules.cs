@@ -27,7 +27,7 @@ namespace RHK.Application
             if(!CampaignSaveValidator.TryValidate(save,out var reason))throw new ArgumentException(reason);
             return save;
         }
-        public static CampaignDecision ConfirmAdvance(CampaignSave source,PlanSave nextPlan,UpgradeFlags upgrade)
+        public static CampaignDecision ConfirmAdvance(CampaignSave source,PlanSave nextPlan,UpgradeFlags upgrade,Staff.Contracts.IChefWorkPolicy workPolicy=null)
         {
             if(!CampaignSaveValidator.TryValidate(source,out var reason))return Fail(FailureCode.InvalidData,reason);
             if(!CampaignProgression.CanAdvance(source))return Fail(FailureCode.InvalidPhase);
@@ -42,7 +42,7 @@ namespace RHK.Application
             if(!CampaignSaveValidator.TryValidate(next,out reason))return Fail(FailureCode.InvalidData,reason);
             try
             {
-                ResourceQuote quote;using(var attempt=new PlayableSession(next))quote=attempt.QuoteMinimum(upgrade);
+                ResourceQuote quote;using(var attempt=new PlayableSession(next,workPolicy:workPolicy))quote=attempt.QuoteMinimum(upgrade);
                 if(!quote.Allowed)return new CampaignDecision(new CommandResult(FailureCode.InsufficientMoney,"Minimum ingredients must remain affordable."),quote:quote);
                 next.Checkpoint.Money=quote.RemainingMoney;next.Checkpoint.Upgrades|=(int)upgrade;
                 if(!CampaignSaveValidator.TryValidate(next,out reason))return Fail(FailureCode.InvalidData,reason);

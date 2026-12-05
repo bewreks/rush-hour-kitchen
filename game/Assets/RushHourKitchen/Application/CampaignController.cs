@@ -13,6 +13,7 @@ namespace RHK.Application
     public sealed class CampaignController : ICampaignActions,IDisposable
     {
         private readonly ISaveRepository repository;
+        internal Staff.Contracts.IChefWorkPolicy WorkPolicy {get;}
         private readonly ICampaignSaveCodec codec;
         private readonly CancellationTokenSource lifetime=new CancellationTokenSource();
         private readonly object cancellationGate=new object();
@@ -30,8 +31,9 @@ namespace RHK.Application
         public IPlayableSession CurrentSession=>current;
         public Exception LastOperationError {get;private set;}
         public event Action Changed;
-        public CampaignController(ISaveRepository repository,ICampaignSaveCodec codec)
+        public CampaignController(ISaveRepository repository,ICampaignSaveCodec codec,Staff.Contracts.IChefWorkPolicy workPolicy=null)
         {
+            WorkPolicy=workPolicy??new Staff.DefaultChefWorkPolicy();
             this.repository=repository??throw new ArgumentNullException(nameof(repository));this.codec=codec??throw new ArgumentNullException(nameof(codec));
             state=CampaignRules.NewCampaign(Guid.NewGuid().ToString("N"));current=new CampaignSession(this,state,GamePage.MainMenu);
         }
@@ -122,7 +124,7 @@ namespace RHK.Application
                 }
                 if(action.Kind==GameActionKind.ConfirmAdvance)
                 {
-                    var decision=CampaignRules.ConfirmAdvance(Export(),current.NextPlan,current.SelectedUpgrade);
+                    var decision=CampaignRules.ConfirmAdvance(Export(),current.NextPlan,current.SelectedUpgrade,WorkPolicy);
                     if(!decision.Succeeded)return decision.Result;
                     return await ReplaceAsync(decision.Candidate,GamePage.Menu,ct);
                 }
@@ -148,7 +150,7 @@ namespace RHK.Application
                 }
                 if(current.Core.Snapshot.Shift.Phase==ShiftPhase.Preparation&&current.OwnedPage==null&&NeedsPersistentPreparation(action.Kind))
                 {
-                    var candidateSave=Export();var candidate=new PlayableSession(candidateSave,current.Core.Snapshot.Page);candidate.CopyPresentationSelection(current.Core.Snapshot);
+                    var candidateSave=Export();var candidate=new PlayableSession(candidateSave,current.Core.Snapshot.Page,workPolicy:WorkPolicy);candidate.CopyPresentationSelection(current.Core.Snapshot);
                     try
                     {
                         var result=candidate.Execute(action);if(!result.Succeeded)return result;
@@ -183,7 +185,7 @@ namespace RHK.Application
             {
                 // Recreate the preparation kernel with the new identity set; live state changes only after storage acknowledgement.
                 if(editing)candidate=current.CreateEditorCandidate(plan);
-                else candidate=new PlayableSession(candidateSave,current.Core.Snapshot.Page);
+                else candidate=new PlayableSession(candidateSave,current.Core.Snapshot.Page,workPolicy:WorkPolicy);
                 candidate.CopyPresentationSelection(current.Core.Snapshot);
                 if(action.Kind==GameActionKind.DeployEquipment)candidate.Execute(new GameAction(GameActionKind.SelectStation,action.TargetId));
                 candidateSave.TutorialCompleted=current.NextTutorial(action,candidate.Snapshot);

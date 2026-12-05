@@ -1,0 +1,29 @@
+{
+  "name": "RHK.Tests.BalanceLab.PlayMode",
+  "references": [
+    "RHK.BalanceLab",
+    "RHK.BalanceLab.Unity",
+    "RHK.Bootstrap",
+    "RHK.Application",
+    "RHK.Application.Contracts",
+    "RHK.Campaign.Contracts",
+    "RHK.Core",
+    "RHK.Staff.Contracts",
+    "RHK.UI",
+    "RHK.UI.Navigation",
+    "VContainer",
+    "RHK.Economy.Contracts",
+    "RHK.Kitchen.Contracts"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "RHK_BALANCE_LAB"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Newtonsoft.Json.dll"
+  ]
+}

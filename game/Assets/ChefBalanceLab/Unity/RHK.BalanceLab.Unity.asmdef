@@ -1,0 +1,23 @@
+{
+  "name": "RHK.BalanceLab.Unity",
+  "references": [
+    "RHK.BalanceLab",
+    "RHK.Application",
+    "RHK.Application.Contracts",
+    "RHK.Campaign.Contracts",
+    "RHK.Persistence",
+    "RHK.UI",
+    "RHK.UI.Navigation",
+    "RHK.Core",
+    "RHK.Staff",
+    "RHK.Staff.Contracts"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "RHK_BALANCE_LAB"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Newtonsoft.Json.dll"
+  ]
+}

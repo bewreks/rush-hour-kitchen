@@ -1,0 +1,1065 @@
+{
+  "id": "campaign-anya\u002Btimur-reference-ordinal-seed1",
+  "profile": "production-reference",
+  "profileVersion": "staff-specialization-v1",
+  "configHash": "7397799fa85c69c3d86ca07992831ca331b2525798480407ec19e1aef73494ee",
+  "pair": "anya\u002Btimur",
+  "layout": "reference",
+  "assignment": "ordinal",
+  "status": "COMPLETE",
+  "failure": null,
+  "seedBase": 1,
+  "actualSeedVector": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "finalMoney": 489,
+  "complete": true,
+  "shifts": [
+    {
+      "inputId": "campaign-anya\u002Btimur-reference-ordinal-seed1-shift1",
+      "inputHash": "b301f11719719ad58ac28a3e6e04d11677336dc71d090123a8beb513ec53fae6",
+      "scenario": "official-shift-1",
+      "kind": "continuous-official-campaign",
+      "room": "A",
+      "layout": "reference",
+      "assignment": "ordinal",
+      "pair": "anya\u002Btimur",
+      "pairRoles": "cold\u002Bhot",
+      "profile": "production-reference",
+      "profileVersion": "staff-specialization-v1",
+      "configHash": "7397799fa85c69c3d86ca07992831ca331b2525798480407ec19e1aef73494ee",
+      "status": "COMPLETE",
+      "failure": null,
+      "seed": 1,
+      "shift": 1,
+      "initialMoney": 220,
+      "goal": 6,
+      "delivered": 10,
+      "lost": 0,
+      "missed": 0,
+      "accepted": 10,
+      "notDeliveredAccepted": 0,
+      "potentialDemand": 10,
+      "revenue": 176,
+      "purchaseCost": 67,
+      "fixedCosts": 50,
+      "fines": 0,
+      "money": 279,
+      "consumedIngredientCost": 67,
+      "durationTicks": 2400,
+      "goalReached": true,
+      "meanDeliveredSeconds": 25.540000000000003,
+      "p95DeliveredSeconds": 35.9,
+      "notDeliveredAcceptedFraction": 0,
+      "unfulfilledDemandFraction": 0,
+      "chefs": [
+        {
+          "id": "anya",
+          "role": "cold",
+          "observedTicks": 2400,
+          "walkingTicks": 420,
+          "idleTicks": 1460,
+          "workTicks": {
+            "pickup": 50,
+            "prep": 330,
+            "assembly": 120,
+            "serve": 20
+          },
+          "completedOperations": {
+            "pickup": 5,
+            "prep": 5,
+            "assembly": 4,
+            "serve": 4
+          },
+          "idleReasonTicks": {
+            "NoAcceptedOrder": 348,
+            "WaitingForProduct": 752,
+            "NoCompatibleSkill": 314,
+            "StationBusy": 46
+          }
+        },
+        {
+          "id": "timur",
+          "role": "hot",
+          "observedTicks": 2400,
+          "walkingTicks": 535,
+          "idleTicks": 832,
+          "workTicks": {
+            "pickup": 50,
+            "prep": 253,
+            "stove": 420,
+            "assembly": 280,
+            "serve": 30
+          },
+          "completedOperations": {
+            "pickup": 5,
+            "prep": 5,
+            "stove": 4,
+            "assembly": 6,
+            "serve": 6
+          },
+          "idleReasonTicks": {
+            "NoAcceptedOrder": 348,
+            "WaitingForProduct": 484
+          }
+        }
+      ],
+      "stations": [
+        {
+          "utilization": 0.041666666666666664,
+          "meanSharedTypeBacklog": 0,
+          "id": "equipment-1",
+          "kind": "Fridge",
+          "reservationTicks": 580,
+          "workTicks": 100,
+          "readyBacklogSum": 0,
+          "maxReadyBacklog": 0,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.24291666666666667,
+          "meanSharedTypeBacklog": 0,
+          "id": "equipment-2",
+          "kind": "Prep",
+          "reservationTicks": 683,
+          "workTicks": 583,
+          "readyBacklogSum": 0,
+          "maxReadyBacklog": 0,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.175,
+          "meanSharedTypeBacklog": 0,
+          "id": "equipment-3",
+          "kind": "Stove",
+          "reservationTicks": 485,
+          "workTicks": 420,
+          "readyBacklogSum": 0,
+          "maxReadyBacklog": 0,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.16666666666666666,
+          "meanSharedTypeBacklog": 0.019166666666666665,
+          "id": "equipment-4",
+          "kind": "Assembly",
+          "reservationTicks": 660,
+          "workTicks": 400,
+          "readyBacklogSum": 46,
+          "maxReadyBacklog": 1,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.020833333333333332,
+          "meanSharedTypeBacklog": 0,
+          "id": "serving-hatch",
+          "kind": "Hatch",
+          "reservationTicks": 100,
+          "workTicks": 50,
+          "readyBacklogSum": 0,
+          "maxReadyBacklog": 0,
+          "observedTicks": 2400
+        }
+      ],
+      "finalStateHash": "ba3e324ed6c6b7cf1b0616b4265d9ffa14893ddaf655c842b13f87b0f3495db6",
+      "eventHash": "e050a87d088d77aab6ad09facf1dcd5b0050ae53e09fc4c68380bfd16ef34b64",
+      "commandsHash": null,
+      "deliveredLatencyTicks": [
+        195,
+        195,
+        214,
+        214,
+        216,
+        275,
+        284,
+        284,
+        318,
+        359
+      ],
+      "zoneViolation": false
+    },
+    {
+      "inputId": "campaign-anya\u002Btimur-reference-ordinal-seed1-shift2",
+      "inputHash": "80153353fc4aec6fd53c4a369809379bbccccb9422438faa7e800bf2cc1e3d8a",
+      "scenario": "official-shift-2",
+      "kind": "continuous-official-campaign",
+      "room": "A",
+      "layout": "reference",
+      "assignment": "ordinal",
+      "pair": "anya\u002Btimur",
+      "pairRoles": "cold\u002Bhot",
+      "profile": "production-reference",
+      "profileVersion": "staff-specialization-v1",
+      "configHash": "7397799fa85c69c3d86ca07992831ca331b2525798480407ec19e1aef73494ee",
+      "status": "COMPLETE",
+      "failure": null,
+      "seed": 2,
+      "shift": 2,
+      "initialMoney": 279,
+      "goal": 9,
+      "delivered": 10,
+      "lost": 4,
+      "missed": 0,
+      "accepted": 14,
+      "notDeliveredAccepted": 4,
+      "potentialDemand": 14,
+      "revenue": 194,
+      "purchaseCost": 113,
+      "fixedCosts": 50,
+      "fines": 8,
+      "money": 302,
+      "consumedIngredientCost": 113,
+      "durationTicks": 2400,
+      "goalReached": true,
+      "meanDeliveredSeconds": 43.669999999999995,
+      "p95DeliveredSeconds": 62.2,
+      "notDeliveredAcceptedFraction": 0.2857142857142857,
+      "unfulfilledDemandFraction": 0.2857142857142857,
+      "chefs": [
+        {
+          "id": "anya",
+          "role": "cold",
+          "observedTicks": 2400,
+          "walkingTicks": 445,
+          "idleTicks": 1315,
+          "workTicks": {
+            "pickup": 100,
+            "prep": 470,
+            "assembly": 60,
+            "serve": 10
+          },
+          "completedOperations": {
+            "pickup": 10,
+            "prep": 11,
+            "assembly": 2,
+            "serve": 2
+          },
+          "idleReasonTicks": {
+            "NoAcceptedOrder": 72,
+            "WaitingForProduct": 718,
+            "NoCompatibleSkill": 503,
+            "StationBusy": 22
+          }
+        },
+        {
+          "id": "timur",
+          "role": "hot",
+          "observedTicks": 2400,
+          "walkingTicks": 715,
+          "idleTicks": 72,
+          "workTicks": {
+            "pickup": 40,
+            "prep": 165,
+            "assembly": 322,
+            "serve": 40,
+            "stove": 1046
+          },
+          "completedOperations": {
+            "pickup": 4,
+            "prep": 3,
+            "assembly": 8,
+            "serve": 8,
+            "stove": 7
+          },
+          "idleReasonTicks": {
+            "NoAcceptedOrder": 72
+          }
+        }
+      ],
+      "stations": [
+        {
+          "utilization": 0.058333333333333334,
+          "meanSharedTypeBacklog": 0.9216666666666666,
+          "id": "equipment-1",
+          "kind": "Fridge",
+          "reservationTicks": 610,
+          "workTicks": 140,
+          "readyBacklogSum": 2212,
+          "maxReadyBacklog": 5,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.26458333333333334,
+          "meanSharedTypeBacklog": 0,
+          "id": "equipment-2",
+          "kind": "Prep",
+          "reservationTicks": 785,
+          "workTicks": 635,
+          "readyBacklogSum": 0,
+          "maxReadyBacklog": 0,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.43583333333333335,
+          "meanSharedTypeBacklog": 0.46208333333333335,
+          "id": "equipment-3",
+          "kind": "Stove",
+          "reservationTicks": 1306,
+          "workTicks": 1046,
+          "readyBacklogSum": 1109,
+          "maxReadyBacklog": 3,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.15916666666666668,
+          "meanSharedTypeBacklog": 0,
+          "id": "equipment-4",
+          "kind": "Assembly",
+          "reservationTicks": 612,
+          "workTicks": 382,
+          "readyBacklogSum": 0,
+          "maxReadyBacklog": 0,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.020833333333333332,
+          "meanSharedTypeBacklog": 0,
+          "id": "serving-hatch",
+          "kind": "Hatch",
+          "reservationTicks": 100,
+          "workTicks": 50,
+          "readyBacklogSum": 0,
+          "maxReadyBacklog": 0,
+          "observedTicks": 2400
+        }
+      ],
+      "finalStateHash": "b9ceb86fc0aa48133d7a40b3064789254796ae30cb6cf7d4608fd0b99f8de232",
+      "eventHash": "db76a13aac62baaa0b4c9e268419d8627b4505e138e775938b2c7df131aa13c4",
+      "commandsHash": null,
+      "deliveredLatencyTicks": [
+        284,
+        289,
+        298,
+        313,
+        417,
+        483,
+        504,
+        574,
+        583,
+        622
+      ],
+      "zoneViolation": false
+    },
+    {
+      "inputId": "campaign-anya\u002Btimur-reference-ordinal-seed1-shift3",
+      "inputHash": "1d4c26aa3ba543f812bc3109fca8b76a0e9c12fda4bbda88a11c75b0ff057704",
+      "scenario": "official-shift-3",
+      "kind": "continuous-official-campaign",
+      "room": "B",
+      "layout": "reference",
+      "assignment": "ordinal",
+      "pair": "lev\u002Bsonya",
+      "pairRoles": "universal\u002Buniversal",
+      "profile": "production-reference",
+      "profileVersion": "staff-specialization-v1",
+      "configHash": "7397799fa85c69c3d86ca07992831ca331b2525798480407ec19e1aef73494ee",
+      "status": "COMPLETE",
+      "failure": null,
+      "seed": 3,
+      "shift": 3,
+      "initialMoney": 302,
+      "goal": 10,
+      "delivered": 14,
+      "lost": 2,
+      "missed": 0,
+      "accepted": 16,
+      "notDeliveredAccepted": 2,
+      "potentialDemand": 16,
+      "revenue": 260,
+      "purchaseCost": 115,
+      "fixedCosts": 50,
+      "fines": 4,
+      "money": 393,
+      "consumedIngredientCost": 115,
+      "durationTicks": 2400,
+      "goalReached": true,
+      "meanDeliveredSeconds": 38.542857142857144,
+      "p95DeliveredSeconds": 52,
+      "notDeliveredAcceptedFraction": 0.125,
+      "unfulfilledDemandFraction": 0.125,
+      "chefs": [
+        {
+          "id": "lev",
+          "role": "universal",
+          "observedTicks": 2400,
+          "walkingTicks": 695,
+          "idleTicks": 137,
+          "workTicks": {
+            "pickup": 100,
+            "prep": 564,
+            "assembly": 228,
+            "serve": 30,
+            "stove": 646
+          },
+          "completedOperations": {
+            "pickup": 10,
+            "prep": 9,
+            "assembly": 6,
+            "serve": 6,
+            "stove": 4
+          },
+          "idleReasonTicks": {
+            "NoAcceptedOrder": 103,
+            "WaitingForProduct": 5,
+            "StationBusy": 29
+          }
+        },
+        {
+          "id": "sonya",
+          "role": "universal",
+          "observedTicks": 2400,
+          "walkingTicks": 710,
+          "idleTicks": 366,
+          "workTicks": {
+            "pickup": 60,
+            "prep": 420,
+            "assembly": 276,
+            "serve": 40,
+            "stove": 528
+          },
+          "completedOperations": {
+            "pickup": 6,
+            "prep": 7,
+            "assembly": 8,
+            "serve": 8,
+            "stove": 4
+          },
+          "idleReasonTicks": {
+            "NoAcceptedOrder": 103,
+            "WaitingForProduct": 126,
+            "StationBusy": 137
+          }
+        }
+      ],
+      "stations": [
+        {
+          "utilization": 0.06666666666666667,
+          "meanSharedTypeBacklog": 0.295,
+          "id": "equipment-1",
+          "kind": "Fridge",
+          "reservationTicks": 670,
+          "workTicks": 160,
+          "readyBacklogSum": 708,
+          "maxReadyBacklog": 2,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.41,
+          "meanSharedTypeBacklog": 0.050416666666666665,
+          "id": "equipment-2",
+          "kind": "Prep",
+          "reservationTicks": 1259,
+          "workTicks": 984,
+          "readyBacklogSum": 121,
+          "maxReadyBacklog": 2,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.4891666666666667,
+          "meanSharedTypeBacklog": 0.38916666666666666,
+          "id": "equipment-3",
+          "kind": "Stove",
+          "reservationTicks": 1284,
+          "workTicks": 1174,
+          "readyBacklogSum": 934,
+          "maxReadyBacklog": 2,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.21,
+          "meanSharedTypeBacklog": 0.021666666666666667,
+          "id": "equipment-4",
+          "kind": "Assembly",
+          "reservationTicks": 714,
+          "workTicks": 504,
+          "readyBacklogSum": 52,
+          "maxReadyBacklog": 1,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.029166666666666667,
+          "meanSharedTypeBacklog": 0.02875,
+          "id": "serving-hatch",
+          "kind": "Hatch",
+          "reservationTicks": 370,
+          "workTicks": 70,
+          "readyBacklogSum": 69,
+          "maxReadyBacklog": 1,
+          "observedTicks": 2400
+        }
+      ],
+      "finalStateHash": "1a728933b101127b07e9eed6f07452ae080dbcd4b783fab59edb55987f88bd86",
+      "eventHash": "92b47b06ad0e47d25c6f46e93da414b3a8c0b81ee07ab5f2f0af6b09879a466c",
+      "commandsHash": null,
+      "deliveredLatencyTicks": [
+        240,
+        245,
+        274,
+        300,
+        323,
+        363,
+        367,
+        395,
+        424,
+        476,
+        480,
+        491,
+        498,
+        520
+      ],
+      "zoneViolation": false
+    },
+    {
+      "inputId": "campaign-anya\u002Btimur-reference-ordinal-seed1-shift4",
+      "inputHash": "b086ac07765e6f39991483544d660df4d62a3c2a453a9c7b9da76adb8964e53f",
+      "scenario": "official-shift-4",
+      "kind": "continuous-official-campaign",
+      "room": "B",
+      "layout": "reference",
+      "assignment": "ordinal",
+      "pair": "lev\u002Bsonya",
+      "pairRoles": "universal\u002Buniversal",
+      "profile": "production-reference",
+      "profileVersion": "staff-specialization-v1",
+      "configHash": "7397799fa85c69c3d86ca07992831ca331b2525798480407ec19e1aef73494ee",
+      "status": "COMPLETE",
+      "failure": null,
+      "seed": 4,
+      "shift": 4,
+      "initialMoney": 393,
+      "goal": 11,
+      "delivered": 14,
+      "lost": 3,
+      "missed": 0,
+      "accepted": 17,
+      "notDeliveredAccepted": 3,
+      "potentialDemand": 17,
+      "revenue": 246,
+      "purchaseCost": 112,
+      "fixedCosts": 50,
+      "fines": 6,
+      "money": 471,
+      "consumedIngredientCost": 112,
+      "durationTicks": 2400,
+      "goalReached": true,
+      "meanDeliveredSeconds": 44.785714285714285,
+      "p95DeliveredSeconds": 63,
+      "notDeliveredAcceptedFraction": 0.17647058823529413,
+      "unfulfilledDemandFraction": 0.17647058823529413,
+      "chefs": [
+        {
+          "id": "lev",
+          "role": "universal",
+          "observedTicks": 2400,
+          "walkingTicks": 830,
+          "idleTicks": 92,
+          "workTicks": {
+            "pickup": 70,
+            "prep": 492,
+            "stove": 528,
+            "assembly": 348,
+            "serve": 40
+          },
+          "completedOperations": {
+            "pickup": 7,
+            "prep": 7,
+            "stove": 4,
+            "assembly": 10,
+            "serve": 8
+          },
+          "idleReasonTicks": {
+            "NoAcceptedOrder": 81,
+            "StationBusy": 11
+          }
+        },
+        {
+          "id": "sonya",
+          "role": "universal",
+          "observedTicks": 2400,
+          "walkingTicks": 774,
+          "idleTicks": 164,
+          "workTicks": {
+            "pickup": 100,
+            "prep": 612,
+            "stove": 576,
+            "assembly": 144,
+            "serve": 30
+          },
+          "completedOperations": {
+            "pickup": 10,
+            "prep": 8,
+            "stove": 4,
+            "assembly": 5,
+            "serve": 6
+          },
+          "idleReasonTicks": {
+            "NoAcceptedOrder": 81,
+            "WaitingForProduct": 83
+          }
+        }
+      ],
+      "stations": [
+        {
+          "utilization": 0.07083333333333333,
+          "meanSharedTypeBacklog": 1.1316666666666666,
+          "id": "equipment-1",
+          "kind": "Fridge",
+          "reservationTicks": 670,
+          "workTicks": 170,
+          "readyBacklogSum": 2716,
+          "maxReadyBacklog": 3,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.46,
+          "meanSharedTypeBacklog": 0.04583333333333333,
+          "id": "equipment-2",
+          "kind": "Prep",
+          "reservationTicks": 1449,
+          "workTicks": 1104,
+          "readyBacklogSum": 110,
+          "maxReadyBacklog": 1,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.46,
+          "meanSharedTypeBacklog": 0.024583333333333332,
+          "id": "equipment-3",
+          "kind": "Stove",
+          "reservationTicks": 1234,
+          "workTicks": 1104,
+          "readyBacklogSum": 59,
+          "maxReadyBacklog": 1,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.205,
+          "meanSharedTypeBacklog": 0.095,
+          "id": "equipment-4",
+          "kind": "Assembly",
+          "reservationTicks": 792,
+          "workTicks": 492,
+          "readyBacklogSum": 228,
+          "maxReadyBacklog": 1,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.029166666666666667,
+          "meanSharedTypeBacklog": 0.029583333333333333,
+          "id": "serving-hatch",
+          "kind": "Hatch",
+          "reservationTicks": 399,
+          "workTicks": 70,
+          "readyBacklogSum": 71,
+          "maxReadyBacklog": 1,
+          "observedTicks": 2400
+        }
+      ],
+      "finalStateHash": "3c8b8341d3d1f77b906392c6efd28b10362383a8604bcff99e1153bb309b3c6e",
+      "eventHash": "7bc1b11fbd755fe95b5987a67bfbd6a85e8270bc843f544b7707f9f3651342e8",
+      "commandsHash": null,
+      "deliveredLatencyTicks": [
+        300,
+        324,
+        341,
+        342,
+        358,
+        379,
+        412,
+        444,
+        516,
+        530,
+        543,
+        545,
+        606,
+        630
+      ],
+      "zoneViolation": false
+    },
+    {
+      "inputId": "campaign-anya\u002Btimur-reference-ordinal-seed1-shift5",
+      "inputHash": "3ac9316c03286ee22aaaecbee465e2118ae43d59e992130bf35fc097756d381a",
+      "scenario": "official-shift-5",
+      "kind": "continuous-official-campaign",
+      "room": "C",
+      "layout": "reference",
+      "assignment": "ordinal",
+      "pair": "anya\u002Bmisha",
+      "pairRoles": "cold\u002Bcold",
+      "profile": "production-reference",
+      "profileVersion": "staff-specialization-v1",
+      "configHash": "7397799fa85c69c3d86ca07992831ca331b2525798480407ec19e1aef73494ee",
+      "status": "COMPLETE",
+      "failure": null,
+      "seed": 5,
+      "shift": 5,
+      "initialMoney": 351,
+      "goal": 12,
+      "delivered": 18,
+      "lost": 0,
+      "missed": 0,
+      "accepted": 18,
+      "notDeliveredAccepted": 0,
+      "potentialDemand": 18,
+      "revenue": 306,
+      "purchaseCost": 132,
+      "fixedCosts": 50,
+      "fines": 0,
+      "money": 475,
+      "consumedIngredientCost": 132,
+      "durationTicks": 2400,
+      "goalReached": true,
+      "meanDeliveredSeconds": 19.777777777777775,
+      "p95DeliveredSeconds": 26.9,
+      "notDeliveredAcceptedFraction": 0,
+      "unfulfilledDemandFraction": 0,
+      "chefs": [
+        {
+          "id": "anya",
+          "role": "cold",
+          "observedTicks": 2400,
+          "walkingTicks": 900,
+          "idleTicks": 575,
+          "workTicks": {
+            "pickup": 90,
+            "prep": 440,
+            "assembly": 350,
+            "serve": 45
+          },
+          "completedOperations": {
+            "pickup": 9,
+            "prep": 9,
+            "assembly": 9,
+            "serve": 9
+          },
+          "idleReasonTicks": {
+            "NoAcceptedOrder": 194,
+            "WaitingForProduct": 378,
+            "StationBusy": 3
+          }
+        },
+        {
+          "id": "misha",
+          "role": "cold",
+          "observedTicks": 2400,
+          "walkingTicks": 745,
+          "idleTicks": 722,
+          "workTicks": {
+            "pickup": 90,
+            "prep": 408,
+            "assembly": 390,
+            "serve": 45
+          },
+          "completedOperations": {
+            "pickup": 9,
+            "prep": 9,
+            "assembly": 9,
+            "serve": 9
+          },
+          "idleReasonTicks": {
+            "NoAcceptedOrder": 194,
+            "WaitingForProduct": 528
+          }
+        }
+      ],
+      "stations": [
+        {
+          "utilization": 0.075,
+          "meanSharedTypeBacklog": 0.02375,
+          "id": "equipment-1",
+          "kind": "Fridge",
+          "reservationTicks": 715,
+          "workTicks": 180,
+          "readyBacklogSum": 57,
+          "maxReadyBacklog": 1,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.04,
+          "meanSharedTypeBacklog": 0,
+          "id": "equipment-2",
+          "kind": "Prep",
+          "reservationTicks": 176,
+          "workTicks": 96,
+          "readyBacklogSum": 0,
+          "maxReadyBacklog": 0,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0,
+          "meanSharedTypeBacklog": 0,
+          "id": "equipment-3",
+          "kind": "Stove",
+          "reservationTicks": 0,
+          "workTicks": 0,
+          "readyBacklogSum": 0,
+          "maxReadyBacklog": 0,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.30833333333333335,
+          "meanSharedTypeBacklog": 0,
+          "id": "equipment-4",
+          "kind": "Assembly",
+          "reservationTicks": 970,
+          "workTicks": 740,
+          "readyBacklogSum": 0,
+          "maxReadyBacklog": 0,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.31333333333333335,
+          "meanSharedTypeBacklog": 0,
+          "id": "equipment-5",
+          "kind": "Prep",
+          "reservationTicks": 832,
+          "workTicks": 752,
+          "readyBacklogSum": 0,
+          "maxReadyBacklog": 0,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.01875,
+          "meanSharedTypeBacklog": 0,
+          "id": "serving-hatch-east",
+          "kind": "Hatch",
+          "reservationTicks": 495,
+          "workTicks": 45,
+          "readyBacklogSum": 0,
+          "maxReadyBacklog": 0,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.01875,
+          "meanSharedTypeBacklog": 0,
+          "id": "serving-hatch-west",
+          "kind": "Hatch",
+          "reservationTicks": 315,
+          "workTicks": 45,
+          "readyBacklogSum": 0,
+          "maxReadyBacklog": 0,
+          "observedTicks": 2400
+        }
+      ],
+      "finalStateHash": "0158ad61e038c5190802af9cafa37a43a1c1123da71a3c7db693ba58556fd1d7",
+      "eventHash": "fbc81d60b638c7d7e43ec9be38685f8c5eabb7a65c6ea0dfebfe2d18ca7eb08e",
+      "commandsHash": null,
+      "deliveredLatencyTicks": [
+        171,
+        171,
+        171,
+        175,
+        175,
+        175,
+        181,
+        191,
+        195,
+        200,
+        201,
+        203,
+        205,
+        205,
+        205,
+        223,
+        244,
+        269
+      ],
+      "zoneViolation": false
+    },
+    {
+      "inputId": "campaign-anya\u002Btimur-reference-ordinal-seed1-shift6",
+      "inputHash": "8abafe2c53b4957a8998804db29f1c6a039180735f6a0e7cb5ef72eaff6766b4",
+      "scenario": "official-shift-6",
+      "kind": "continuous-official-campaign",
+      "room": "C",
+      "layout": "reference",
+      "assignment": "ordinal",
+      "pair": "anya\u002Bsonya",
+      "pairRoles": "cold\u002Buniversal",
+      "profile": "production-reference",
+      "profileVersion": "staff-specialization-v1",
+      "configHash": "7397799fa85c69c3d86ca07992831ca331b2525798480407ec19e1aef73494ee",
+      "status": "COMPLETE",
+      "failure": null,
+      "seed": 6,
+      "shift": 6,
+      "initialMoney": 400,
+      "goal": 14,
+      "delivered": 17,
+      "lost": 3,
+      "missed": 0,
+      "accepted": 20,
+      "notDeliveredAccepted": 3,
+      "potentialDemand": 20,
+      "revenue": 272,
+      "purchaseCost": 127,
+      "fixedCosts": 50,
+      "fines": 6,
+      "money": 489,
+      "consumedIngredientCost": 127,
+      "durationTicks": 2400,
+      "goalReached": true,
+      "meanDeliveredSeconds": 38.89411764705883,
+      "p95DeliveredSeconds": 62,
+      "notDeliveredAcceptedFraction": 0.15,
+      "unfulfilledDemandFraction": 0.15,
+      "chefs": [
+        {
+          "id": "anya",
+          "role": "cold",
+          "observedTicks": 2400,
+          "walkingTicks": 897,
+          "idleTicks": 273,
+          "workTicks": {
+            "pickup": 130,
+            "prep": 720,
+            "assembly": 330,
+            "serve": 50
+          },
+          "completedOperations": {
+            "pickup": 13,
+            "prep": 14,
+            "assembly": 11,
+            "serve": 10
+          },
+          "idleReasonTicks": {
+            "NoAcceptedOrder": 159,
+            "WaitingForProduct": 114
+          }
+        },
+        {
+          "id": "sonya",
+          "role": "universal",
+          "observedTicks": 2400,
+          "walkingTicks": 787,
+          "idleTicks": 422,
+          "workTicks": {
+            "pickup": 70,
+            "prep": 330,
+            "assembly": 276,
+            "serve": 35,
+            "stove": 480
+          },
+          "completedOperations": {
+            "pickup": 7,
+            "prep": 6,
+            "assembly": 7,
+            "serve": 7,
+            "stove": 2
+          },
+          "idleReasonTicks": {
+            "NoAcceptedOrder": 159,
+            "WaitingForProduct": 263
+          }
+        }
+      ],
+      "stations": [
+        {
+          "utilization": 0.08333333333333333,
+          "meanSharedTypeBacklog": 1.8095833333333333,
+          "id": "equipment-1",
+          "kind": "Fridge",
+          "reservationTicks": 676,
+          "workTicks": 200,
+          "readyBacklogSum": 4343,
+          "maxReadyBacklog": 5,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.36875,
+          "meanSharedTypeBacklog": 0.007083333333333333,
+          "id": "equipment-2",
+          "kind": "Prep",
+          "reservationTicks": 1157,
+          "workTicks": 885,
+          "readyBacklogSum": 17,
+          "maxReadyBacklog": 1,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.2,
+          "meanSharedTypeBacklog": 0.043333333333333335,
+          "id": "equipment-3",
+          "kind": "Stove",
+          "reservationTicks": 600,
+          "workTicks": 480,
+          "readyBacklogSum": 104,
+          "maxReadyBacklog": 1,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.2525,
+          "meanSharedTypeBacklog": 0.05625,
+          "id": "equipment-4",
+          "kind": "Assembly",
+          "reservationTicks": 861,
+          "workTicks": 606,
+          "readyBacklogSum": 135,
+          "maxReadyBacklog": 1,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.06875,
+          "meanSharedTypeBacklog": 0.007083333333333333,
+          "id": "equipment-5",
+          "kind": "Prep",
+          "reservationTicks": 246,
+          "workTicks": 165,
+          "readyBacklogSum": 17,
+          "maxReadyBacklog": 1,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.016666666666666666,
+          "meanSharedTypeBacklog": 0,
+          "id": "serving-hatch-east",
+          "kind": "Hatch",
+          "reservationTicks": 152,
+          "workTicks": 40,
+          "readyBacklogSum": 0,
+          "maxReadyBacklog": 0,
+          "observedTicks": 2400
+        },
+        {
+          "utilization": 0.01875,
+          "meanSharedTypeBacklog": 0,
+          "id": "serving-hatch-west",
+          "kind": "Hatch",
+          "reservationTicks": 413,
+          "workTicks": 45,
+          "readyBacklogSum": 0,
+          "maxReadyBacklog": 0,
+          "observedTicks": 2400
+        }
+      ],
+      "finalStateHash": "a51aa859914284aaace1fe137559de06d38bfdfcf18a75168ab64f7d8e82db99",
+      "eventHash": "bb12e87a7f67865bab30ef5f16493df3f970877adda0685116a2b498c8db6093",
+      "commandsHash": null,
+      "deliveredLatencyTicks": [
+        182,
+        196,
+        199,
+        235,
+        236,
+        272,
+        330,
+        375,
+        429,
+        436,
+        441,
+        512,
+        514,
+        517,
+        542,
+        576,
+        620
+      ],
+      "zoneViolation": false
+    }
+  ]
+}

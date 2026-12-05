@@ -1,0 +1,17 @@
+{
+  "name": "RHK.BalanceLab.Editor",
+  "references": [
+    "RHK.BalanceLab",
+    "RHK.BalanceLab.Unity",
+    "RHK.Bootstrap",
+    "RHK.Staff.Contracts",
+    "VContainer"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "defineConstraints": [
+    "RHK_BALANCE_LAB"
+  ],
+  "autoReferenced": true
+}

@@ -1,0 +1,152 @@
+{
+  "inputId": "mixed-s1-compact-lev\u002Bsonya-ordinal",
+  "inputHash": "d7edc64cede5f02d321cc2b10551d658b7183f7de39e798f24530bd5f3c75295",
+  "scenario": "mixed",
+  "kind": "synthetic-diagnostic",
+  "room": "A",
+  "layout": "compact",
+  "assignment": "ordinal",
+  "pair": "lev\u002Bsonya",
+  "pairRoles": "universal\u002Buniversal",
+  "profile": "variant-3",
+  "profileVersion": "symmetric-specialization-v1",
+  "configHash": "7397799fa85c69c3d86ca07992831ca331b2525798480407ec19e1aef73494ee",
+  "status": "COMPLETE",
+  "failure": null,
+  "seed": 1,
+  "shift": 0,
+  "initialMoney": 500,
+  "goal": 12,
+  "delivered": 16,
+  "lost": 4,
+  "missed": 0,
+  "accepted": 20,
+  "notDeliveredAccepted": 4,
+  "potentialDemand": 20,
+  "revenue": 296,
+  "purchaseCost": 168,
+  "fixedCosts": 50,
+  "fines": 8,
+  "money": 570,
+  "consumedIngredientCost": 146,
+  "durationTicks": 2400,
+  "goalReached": true,
+  "meanDeliveredSeconds": 39.62499999999999,
+  "p95DeliveredSeconds": 63.7,
+  "notDeliveredAcceptedFraction": 0.2,
+  "unfulfilledDemandFraction": 0.2,
+  "chefs": [
+    {
+      "id": "lev",
+      "role": "universal",
+      "observedTicks": 2400,
+      "walkingTicks": 745,
+      "idleTicks": 128,
+      "workTicks": {
+        "pickup": 90,
+        "prep": 572,
+        "stove": 594,
+        "assembly": 231,
+        "serve": 40
+      },
+      "completedOperations": {
+        "pickup": 9,
+        "prep": 10,
+        "stove": 5,
+        "assembly": 6,
+        "serve": 8
+      },
+      "idleReasonTicks": {
+        "NoAcceptedOrder": 33,
+        "WaitingForProduct": 95
+      }
+    },
+    {
+      "id": "sonya",
+      "role": "universal",
+      "observedTicks": 2400,
+      "walkingTicks": 805,
+      "idleTicks": 43,
+      "workTicks": {
+        "pickup": 110,
+        "prep": 550,
+        "stove": 489,
+        "assembly": 363,
+        "serve": 40
+      },
+      "completedOperations": {
+        "pickup": 11,
+        "prep": 10,
+        "stove": 4,
+        "assembly": 10,
+        "serve": 8
+      },
+      "idleReasonTicks": {
+        "NoAcceptedOrder": 33,
+        "WaitingForProduct": 4,
+        "StationBusy": 6
+      }
+    }
+  ],
+  "stations": [
+    {
+      "utilization": 0.2475,
+      "meanSharedTypeBacklog": 0.16458333333333333,
+      "id": "kitchen-Assembly",
+      "kind": "Assembly",
+      "reservationTicks": 1219,
+      "workTicks": 594,
+      "readyBacklogSum": 395,
+      "maxReadyBacklog": 1,
+      "observedTicks": 2400
+    },
+    {
+      "utilization": 0.08333333333333333,
+      "meanSharedTypeBacklog": 1.085,
+      "id": "kitchen-Fridge",
+      "kind": "Fridge",
+      "reservationTicks": 605,
+      "workTicks": 200,
+      "readyBacklogSum": 2604,
+      "maxReadyBacklog": 4,
+      "observedTicks": 2400
+    },
+    {
+      "utilization": 0.4675,
+      "meanSharedTypeBacklog": 0.0375,
+      "id": "kitchen-Prep",
+      "kind": "Prep",
+      "reservationTicks": 1152,
+      "workTicks": 1122,
+      "readyBacklogSum": 90,
+      "maxReadyBacklog": 2,
+      "observedTicks": 2400
+    },
+    {
+      "utilization": 0.45125,
+      "meanSharedTypeBacklog": 0.25375,
+      "id": "kitchen-Stove",
+      "kind": "Stove",
+      "reservationTicks": 1383,
+      "workTicks": 1083,
+      "readyBacklogSum": 609,
+      "maxReadyBacklog": 2,
+      "observedTicks": 2400
+    },
+    {
+      "utilization": 0.03333333333333333,
+      "meanSharedTypeBacklog": 0.030416666666666668,
+      "id": "serving-hatch",
+      "kind": "Hatch",
+      "reservationTicks": 270,
+      "workTicks": 80,
+      "readyBacklogSum": 73,
+      "maxReadyBacklog": 1,
+      "observedTicks": 2400
+    }
+  ],
+  "finalStateHash": "145640f0715a77f58af4093fc383befc8cfbdfcd10ea156ba014c131a5eaae79",
+  "eventHash": "f0c031e874e4090d042eae4861f227c19ce18818d635faa00ea05781eee3463d",
+  "commandsHash": "8daa3eb1e3be66e5dc7eac91e1bffd6dbf21426b54c280a267411f72cc9355a9",
+  "zoneViolation": false
+}

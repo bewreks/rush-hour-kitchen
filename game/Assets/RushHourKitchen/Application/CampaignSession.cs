@@ -34,7 +34,7 @@ namespace RHK.Application
         public event Action<GameSnapshot> Changed;
         public CampaignSession(CampaignController owner,CampaignSave context,GamePage page)
         {
-            this.owner=owner;this.context=CampaignSaveCopy.Clone(context);nextPlan=CampaignSaveCopy.Clone(context.NextPlan);active=new PlayableSession(context,page==GamePage.MainMenu?GamePage.MainMenu:GamePage.Menu);active.Changed+=CoreChanged;
+            this.owner=owner;this.context=CampaignSaveCopy.Clone(context);nextPlan=CampaignSaveCopy.Clone(context.NextPlan);active=new PlayableSession(context,page==GamePage.MainMenu?GamePage.MainMenu:GamePage.Menu,workPolicy:owner.WorkPolicy);active.Changed+=CoreChanged;
             if(page==GamePage.MainMenu){ownedPage=GamePage.MainMenu;resumeOwnedPage=context.ResultPending?GamePage.Results:GamePage.Menu;}
             else if(context.ResultPending)ownedPage=GamePage.Results;
             tutorialVisible=context.ShiftNumber==1&&context.TutorialCompleted<5;
@@ -92,7 +92,7 @@ namespace RHK.Application
         }
         internal PlayableSession CreateEditorCandidate(PlanSave plan=null)
         {
-            var next=NextContext();if(plan!=null)next.Plan=CampaignSaveCopy.Clone(plan);var candidate=new PlayableSession(next,Core.Snapshot.Page);
+            var next=NextContext();if(plan!=null)next.Plan=CampaignSaveCopy.Clone(plan);var candidate=new PlayableSession(next,Core.Snapshot.Page,workPolicy:owner.WorkPolicy);
             candidate.CopyPresentationSelection(Core.Snapshot);return candidate;
         }
         internal void ReplaceEditor(PlayableSession next,CampaignSave newContext)
@@ -100,7 +100,7 @@ namespace RHK.Application
         private void BeginEditor()
         {
             if(editor!=null)return;
-            var previous=Core.Snapshot;var preview=NextContext();editor=new PlayableSession(preview,GamePage.Kitchen);editor.CopyPresentationSelection(previous);editor.Changed+=CoreChanged;
+            var previous=Core.Snapshot;var preview=NextContext();editor=new PlayableSession(preview,GamePage.Kitchen,workPolicy:owner.WorkPolicy);editor.CopyPresentationSelection(previous);editor.Changed+=CoreChanged;
         }
         private void EndEditor()
         {if(editor==null)return;nextPlan=editor.ExportPlan();editor.Changed-=CoreChanged;editor.Dispose();editor=null;}
@@ -116,7 +116,7 @@ namespace RHK.Application
         {
             if(!CampaignProgression.CanAdvance(context)||NextPlan.Menu.Length!=3||NextPlan.Crew.Length!=2)return null;
             try
-            {using(var next=new PlayableSession(NextContext()))return next.QuoteMinimum(SelectedUpgrade);}
+            {using(var next=new PlayableSession(NextContext(),workPolicy:owner.WorkPolicy))return next.QuoteMinimum(SelectedUpgrade);}
             catch(InvalidOperationException){return null;}
             catch(ArgumentException){return null;}
         }

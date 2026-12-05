@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "configurationHash": "7397799fa85c69c3d86ca07992831ca331b2525798480407ec19e1aef73494ee",
+  "outcomes": 720,
+  "inputSnapshots": 564,
+  "sameGameStatesAndEventsAsFirstPass": true,
+  "seconds": 56.5379989,
+  "metadata": "Explicit requested vs actual seed vectors; full prepared inputs/failure checkpoint; derived geometry cost. No game rules/results changed."
+}

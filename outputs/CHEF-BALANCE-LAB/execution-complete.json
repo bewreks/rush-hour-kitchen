@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "configurationHash": "7397799fa85c69c3d86ca07992831ca331b2525798480407ec19e1aef73494ee",
+  "independentRows": 7920,
+  "completedIndependent": 7452,
+  "invalidStarts": 468,
+  "campaignRows": 720,
+  "campaignNotRun": 480,
+  "campaignCompleted": 24,
+  "campaignBaselineEquivalenceCases": 60,
+  "campaignDeterministicReplayCases": 16,
+  "zoneViolations": 0,
+  "seconds": 1064.7973091,
+  "finished": "2026-12-05T09:36:27.9488665+00:00"
+}

@@ -64,3 +64,9 @@ outputs/LOCALIZATION-QA/**/*.json -text whitespace=blank-at-eol,blank-at-eof,spa
 outputs/STOP-LIST-ACTION-QA/*.xml -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 outputs/STOP-LIST-ACTION-QA/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 outputs/STOP-LIST-ACTION-QA/**/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Raw configuration/evidence hashes survive checkout without newline normalization.
+outputs/CHEF-BALANCE-LAB/figures/*.svg whitespace=-blank-at-eol
+game/Assets/ChefBalanceLab/Config/chef-balances.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+outputs/CHEF-BALANCE-LAB/**/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+outputs/CHEF-BALANCE-LAB/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+outputs/CHEF-BALANCE-LAB/**/*.xml -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

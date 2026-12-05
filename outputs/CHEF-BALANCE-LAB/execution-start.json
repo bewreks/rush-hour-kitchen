@@ -1,0 +1,198 @@
+{
+  "configurationHash": "7397799fa85c69c3d86ca07992831ca331b2525798480407ec19e1aef73494ee",
+  "inputManifestHash": "27e9b2501cd019d5c708c50316a8e3cbca31b5d21b112598828e4bbe0f51ad5a",
+  "runtime": ".NET 8.0.11",
+  "os": "Microsoft Windows 10.0.22631",
+  "workers": 8,
+  "started": "2026-12-05T09:18:43.1563147+00:00",
+  "simulationSources": [
+    {
+      "path": "game/Assets/ChefBalanceLab/Core\\BalanceRegistry.cs",
+      "sha256": "dfe95f1c7561bf30f3d7f58ec4aa4c14797cf81d1bfad0cb746fcb5d50ad245b"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application.Contracts\\AccessibilityPreferences.cs",
+      "sha256": "aaa4f14a61c3851319beca0d771aea880ec1553203fa17d05d6f131df64e44da"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application.Contracts\\CampaignContracts.cs",
+      "sha256": "67e50ac9da4238e8dc566e73a5df8005c4679e35a5918e8ce3d68c1bb66f2c65"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application.Contracts\\EquipmentSnapshot.cs",
+      "sha256": "869ff1ad76f3bb269f885d595cf28ab515381f5445941def9ab780500e3fd7a4"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application.Contracts\\GameAudioContracts.cs",
+      "sha256": "e9765de0cb52822569ac59542bfc9fed62dd3c901c181e3119b97d485092233d"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application.Contracts\\GameContracts.cs",
+      "sha256": "c90f4e0f19a2754179c6e2282b5ed2b93955b8f1b8ca4bbdfc212d7cc181044b"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application.Contracts\\HarnessContracts.cs",
+      "sha256": "6a0aa543807165eeb0f1b02d8c2e00f1a6bed335ea760701734a94c607fe05aa"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application.Contracts\\ShiftContracts.cs",
+      "sha256": "43067f4f5e9adf1cfe59e2a18202f3690eec3a3f13c508388f8ffaa28e5a086e"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application.Contracts\\ShiftReport.cs",
+      "sha256": "4d1e8c2c9b106b3d6a81ee382e8002f88e0f9f9b7d342850166c5f92d7a2cbb3"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application\\CampaignController.cs",
+      "sha256": "0b646d5d78c42e3c7d66dc07718b4e6176f9178a208bc39bc7fba1b8c38ed0bb"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application\\CampaignKitchenConfigurations.cs",
+      "sha256": "8a718131531959e8977d8f3b2571ce3c75e677184c9242646bfb8d02a657a7c7"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application\\CampaignRules.cs",
+      "sha256": "67e138add0ca9e296598b40fd31d10dc67ab2cac5a5ef4cfc4a242f0bed41924"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application\\CampaignSaveValidator.cs",
+      "sha256": "18b9b170b6546aeeb6211bc1919080835505ebfa3121e825a66d3db09b71cb32"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application\\CampaignScenarios.cs",
+      "sha256": "10ee378d8da21b354dfc1c5d3e5c0c013b580d5c4a4ff80a5ed94acdc7e1ef78"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application\\CampaignSession.cs",
+      "sha256": "692d00c8c339af7a3c3e3fb7eb2f76d7e591d476dc96f34fbb1df0935e3398a9"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application\\EquipmentRules.cs",
+      "sha256": "fa715d8385bb0929e25438b4005276d67529e0538b3e5acd3c2a125a402225a7"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application\\FixedStepRunner.cs",
+      "sha256": "eca91fb26ac96ad21890fc93892ea68d8a4d4819d98db6ad10650a9d96d65192"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application\\HarnessSession.cs",
+      "sha256": "a13ca972b2e22122e1f23c31c1e8c7551463a52f7941c5a5aee1010673dece18"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application\\PlayableSession.cs",
+      "sha256": "671967e378840af4556e6134e6d4a70d5534c780dd6d8890828d6c2f7e6b72f8"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application\\ShiftReplay.cs",
+      "sha256": "67120df62ea0f8d76ed3b77ffdea8092fdcd1a5423eade4eda0d77fe13974c6c"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application\\ShiftSimulation.cs",
+      "sha256": "a1682639648a6fdef2aadfa38cb9133dc0004191c5b6586b4510a189bcd33088"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Campaign.Contracts\\AttemptCheckpoint.cs",
+      "sha256": "a3a4b049e7d688db7ffc32cd86ed092f74eb1ac8034baaf0c24451098fdb0fd5"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Campaign.Contracts\\CampaignSave.cs",
+      "sha256": "ecfe7886c45d5f2116e7e4fc7d3000e785ce69deb35af465045e6b9c45cdc463"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Campaign.Contracts\\CampaignSaveCopy.cs",
+      "sha256": "88646a3f767a4ebc3617c7ca06e12e588cd8127c6019eab8b79e54a50b701788"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Campaign\\CampaignProgression.cs",
+      "sha256": "5c5da52929abc10b235478a647ffb5e1039a8529b0c509cba166f6c06f9662e0"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Core\\Cell.cs",
+      "sha256": "b15863b334557cf003e96bcd9cd6a09e1dd7e61a9033b8aff2fe9f7785e5d20c"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Core\\SimulationClock.cs",
+      "sha256": "8aa752c3605f61daba78bb7359ad937a9c979853bc88dfc2848cd9c7917d4db1"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Economy.Contracts\\EconomyDefinitions.cs",
+      "sha256": "5c989b4413bd4a07a7b965835513c550c01079cd2bcaf0908e26fd49f9aa2d0c"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Economy\\EconomyRules.cs",
+      "sha256": "73c3e31cedbe31261ffcf51e7c80edc69f7459b02f20980a0c45dfe49034e76b"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Kitchen.Contracts\\KitchenDefinitions.cs",
+      "sha256": "d8b9b82b35e32c1b13bff4a236acfe77f80165a8eb6bf62c17772e219ac5d926"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Kitchen\\BaselineKitchen.cs",
+      "sha256": "2e826949c6c360bf741f46dac42c57be955430b74280c2936a2c51869bbaf5f8"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Kitchen\\KitchenNavigation.cs",
+      "sha256": "a49200cc09b01e4f9d0e50f5d4d9af578ddc6a28a36ed2f44484cd652ee93e38"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Kitchen\\PlacementRules.cs",
+      "sha256": "28a7ad7c471d11e322b6958d4106fb6ee213ee5867b47c1032f88802c17efb53"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Kitchen\\StockLedger.cs",
+      "sha256": "1a255e62566147f0d7d71448f851ec3786efc0f7580fe1007744c6f8e0134659"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Localization\\DefaultText.g.cs",
+      "sha256": "4fab6d447faa2edd1ab49bd64b28794882b76c2d2fcc96a20e8ca62a2f0a90c3"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Localization\\LocalizationCatalog.cs",
+      "sha256": "ff774613bad4dd17a39a114803b27fd62d5d6edc58356c66d1e6517160ac81fe"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Orders.Contracts\\OrderDefinitions.cs",
+      "sha256": "1eb518beee2ed8018038d8e9a1e12bd096ce28c443269d5a71053e954992e1ad"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Orders\\BaselineRecipes.cs",
+      "sha256": "ccd7c3873d258514c932b96bd597784fcb2279c871cb50c250be1969a736e6e0"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Orders\\DemandSchedule.cs",
+      "sha256": "c1961b3c1240b89f7a81a76633f3314bbab8fcfdf22f24965f649bebbc34d490"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Orders\\OrderBook.cs",
+      "sha256": "ecda0f231e484da43c821c7691e5848d9de40169e195633b94d9d26d82d2234e"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Orders\\PlanningRecipes.cs",
+      "sha256": "4fcdd87d1532de371bcbae6aa05761a799102c50d91d8a08e4084912d5a946eb"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Staff.Contracts\\IChefWorkPolicy.cs",
+      "sha256": "d97a662914087a9572ef1d7061b5d2646e53d028a4d0fdd7c34c8c3740bcc9e2"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Staff.Contracts\\StaffDefinitions.cs",
+      "sha256": "924a23c8f642d25f620a64cb37e4e79ad7b8712ed2f3ba635fbb1f7a906a9781"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Staff\\ChefAgent.cs",
+      "sha256": "a76c9940aabf0bd81dfcf466e81cbb051baa8e2c8a549a6a69596a3cdee8de51"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Staff\\DefaultChefWorkPolicy.cs",
+      "sha256": "9f966842a42e372bf71e0eec86b0b095e3c5878a4b675ad03759b932d7e698b0"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Staff\\RouteMotion.cs",
+      "sha256": "a7e7ec6eacd6ae5192bcb68d427ab6fd7075fc8d48772fdb3c16be788b46b0e3"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Staff\\StaffRoster.cs",
+      "sha256": "0e597aaabfbf3bf44389a9f79694240847207d79a0f3ee9437e3b5f3ed411781"
+    }
+  ]
+}

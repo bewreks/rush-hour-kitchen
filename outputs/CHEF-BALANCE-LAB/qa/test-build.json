@@ -1,0 +1,25 @@
+{
+    "result": "Succeeded",
+    "configHash": "7397799fa85c69c3d86ca07992831ca331b2525798480407ec19e1aef73494ee",
+    "baselineCommit": "a89c27945cb9cf591258889351094248c1bec3bd",
+    "define": "RHK_BALANCE_LAB",
+    "scene": "Assets/ChefBalanceLab/Scenes/ChefBalanceLab.unity",
+    "bytes": 111933619,
+    "seconds": 214.9831951,
+    "errors": 0,
+    "warnings": 0,
+    "developmentBuild": false,
+    "playerAssemblies": [
+        "RHK.BalanceLab",
+        "RHK.BalanceLab.Unity",
+        "RHK.Tests.BalanceLab.PlayMode"
+    ],
+    "includedLabAssets": [
+        "Assets/ChefBalanceLab/Config/chef-balances.json",
+        "Assets/ChefBalanceLab/Core/BalanceRegistry.cs",
+        "Assets/ChefBalanceLab/Unity/LabConfiguration.cs",
+        "Assets/ChefBalanceLab/Unity/LabCoordinator.cs",
+        "Assets/ChefBalanceLab/Unity/LabPersistence.cs",
+        "Assets/ChefBalanceLab/Unity/LabSettingsBinding.cs"
+    ]
+}

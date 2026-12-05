@@ -21,6 +21,9 @@ namespace RHK.Bootstrap
         [SerializeField] private CinemachineCamera rig;
         [SerializeField] private bool autoStart=true;
         [SerializeField] private bool enableCampaignFlow;
+#if RHK_BALANCE_LAB
+        [SerializeField] private RHK.BalanceLab.Unity.LabConfiguration balanceLabConfiguration;
+#endif
         public bool EnableCampaignFlow {get=>enableCampaignFlow;set=>enableCampaignFlow=value;}
         public ISaveRepository SaveRepositoryOverride {get;set;}
         public ICampaignSaveCodec SaveCodecOverride {get;set;}
@@ -32,12 +35,23 @@ namespace RHK.Bootstrap
         public GameCampaignLifetimeScope CurrentCampaign {get;private set;}
         protected override void Configure(IContainerBuilder builder)
         {
+            builder.RegisterInstance<RHK.Staff.Contracts.IChefWorkPolicy>(new RHK.Staff.DefaultChefWorkPolicy());
             builder.RegisterInstance<RHK.Localization.ILocalization>(RHK.Localization.Unity.LocalizationRuntime.Create());
             builder.RegisterInstance(assets);builder.RegisterInstance(sceneCamera);
+#if RHK_BALANCE_LAB
+            var labConfig=balanceLabConfiguration;
+            if(labConfig==null)throw new System.InvalidOperationException("RHK_BALANCE_LAB требует отдельную тестовую сцену и JSON конфигурации.");
+            builder.RegisterInstance(new RHK.BalanceLab.Unity.LabCoordinator(labConfig.Read(),()=>NewCampaign(GamePage.MainMenu)));
+#else
             if(SaveRepositoryOverride!=null)builder.RegisterInstance<ISaveRepository>(SaveRepositoryOverride);else builder.Register<ISaveRepository>(_=>CampaignPersistence.CreateDefault(),Lifetime.Singleton);
             if(SaveCodecOverride!=null)builder.RegisterInstance<ICampaignSaveCodec>(SaveCodecOverride);else builder.Register<ICampaignSaveCodec,JsonCampaignSaveCodec>(Lifetime.Singleton);
+#endif
             builder.RegisterInstance<ICameraNavigation>(new CinemachineNavigation(rig,2.4f,5.5f,1.8f));
+#if RHK_BALANCE_LAB
+            builder.Register<RHK.BalanceLab.Unity.LabPreferences>(Lifetime.Singleton).As<ISettingsRepository>().As<IAccessibilitySettingsRepository>();
+#else
             builder.Register<PlayerPrefsSettingsRepository>(Lifetime.Singleton).As<ISettingsRepository>().As<IAccessibilitySettingsRepository>();
+#endif
             builder.Register<AddressableContentProvider>(Lifetime.Singleton).As<IContentProvider>().AsSelf();
             builder.Register<EventContentCatalog>(_=>Resources.Load<EventContentSettings>("EventContentSettings").CreateCatalog(),Lifetime.Singleton);
             if(AudioOverride!=null)builder.RegisterInstance<IGameAudio>(AudioOverride);
@@ -66,7 +80,26 @@ namespace RHK.Bootstrap
         public GameShiftLifetimeScope CurrentShift {get;private set;}
         public CampaignController Controller {get;private set;}
         protected override void Configure(IContainerBuilder builder)
-        {builder.Register<CampaignController>(Lifetime.Scoped).AsSelf();builder.RegisterEntryPoint<Entry>();}
+        {
+#if RHK_BALANCE_LAB
+            builder.Register<ISaveRepository>(r=>new RHK.BalanceLab.Unity.LabRepository(r.Resolve<RHK.BalanceLab.Unity.LabCoordinator>().Selected),Lifetime.Scoped);
+            builder.Register<ICampaignSaveCodec>(r=>new RHK.BalanceLab.Unity.LabSaveCodec(r.Resolve<RHK.BalanceLab.Unity.LabCoordinator>().Selected),Lifetime.Scoped);
+            builder.Register<RHK.Staff.Contracts.IChefWorkPolicy>(r=>r.Resolve<RHK.BalanceLab.Unity.LabCoordinator>().Selected,Lifetime.Scoped);
+#endif
+            builder.Register<CampaignController>(r=>new CampaignController(r.Resolve<ISaveRepository>(),r.Resolve<ICampaignSaveCodec>(),r.Resolve<RHK.Staff.Contracts.IChefWorkPolicy>()),Lifetime.Scoped).AsSelf();
+            builder.RegisterEntryPoint<Entry>();
+        }
+        private void PrepareLoop(GameShiftLifetimeScope candidate)
+        {
+            var loop=candidate.Container.Resolve<GameLoop>();loop.Prepare();
+#if RHK_BALANCE_LAB
+            if(Controller!=null)
+            {
+                var lab=Container.Resolve<RHK.BalanceLab.Unity.LabCoordinator>();
+                loop.AttachUiExtension((panel,session,root)=>new RHK.BalanceLab.Unity.LabSettingsBinding(lab,panel,session,root,Controller));
+            }
+#endif
+        }
         public void Replace(IPlayableSession session)
             =>Replace(session,true);
         private void Replace(IPlayableSession session,bool activate)
@@ -75,7 +108,7 @@ namespace RHK.Bootstrap
             try
             {
                 candidate=CreateChild<GameShiftLifetimeScope>(b=>b.RegisterInstance(session),"Game Shift");
-                candidate.Container.Resolve<GameLoop>().Prepare();
+                PrepareLoop(candidate);
             }
             catch {candidate?.Dispose();session.Dispose();throw;}
             var old=CurrentShift;CurrentShift=candidate;old?.Dispose();if(activate)candidate.Container.Resolve<GameLoop>().Activate();
@@ -85,12 +118,12 @@ namespace RHK.Bootstrap
             if(CurrentShift!=null)return;
             if(Container.Resolve<GameLaunch>().CampaignMode)
             {Controller=Container.Resolve<CampaignController>();Controller.SetTransitionHost(this);Replace(Controller.CurrentSession,activate);}
-            else Replace(new PlayableSession(page),activate);
+            else Replace(new PlayableSession(page,Container.Resolve<RHK.Staff.Contracts.IChefWorkPolicy>()),activate);
         }
         public IPreparedCampaignTransition Prepare(IPlayableSession session)
         {
             GameShiftLifetimeScope candidate=null;
-            try{candidate=CreateChild<GameShiftLifetimeScope>(b=>b.RegisterInstance(session),"Game Shift");candidate.Container.Resolve<GameLoop>().Prepare();return new Prepared(this,candidate);}
+            try{candidate=CreateChild<GameShiftLifetimeScope>(b=>b.RegisterInstance(session),"Game Shift");PrepareLoop(candidate);return new Prepared(this,candidate);}
             catch{candidate?.Dispose();session.Dispose();throw;}
         }
         private sealed class Prepared:IPreparedCampaignTransition

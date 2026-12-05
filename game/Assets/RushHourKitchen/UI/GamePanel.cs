@@ -47,6 +47,7 @@ namespace RHK.UI
         private float scale=1;
         public UiNavigationManager Navigation { get; }
         public UiLoadingManager Loading { get; }
+        public event Action<VisualElement> SettingsOpened;
         public bool IsModalOpen=>!disposed&&Navigation.IsWorldInputBlocked;
         public bool IsStationDragging=>dragging;
         public bool IsKeyboardCaptured=>!disposed&&(keyboardFrame==Time.frameCount||(root.focusController?.focusedElement!=null&&root.focusController.focusedElement!=worldArea));
@@ -291,6 +292,7 @@ namespace RHK.UI
             owned.Change(uiScale,(ChangeEvent<string> evt)=>{scale=int.Parse(evt.newValue.TrimEnd('%'))/100f;applyScale?.Invoke(scale);SaveAccessibility();});
             owned.Click(overlay.Q<Button>("settings-close"),()=>Navigation.CloseTopWindow());
             owned.Click(overlay.Q<Button>("settings-home"),()=>{Navigation.CloseTopWindow();Send(new GameAction(GameActionKind.Navigate,page:GamePage.MainMenu));});
+            SettingsOpened?.Invoke(overlay);
             if(!Navigation.PushWindow("settings",()=>new ToolkitUiView("settings",overlay,host.Windows,()=>{owned.Dispose();if(!disposed)session.Execute(new GameAction(GameActionKind.CloseSettings));}))) {owned.Dispose();session.Execute(new GameAction(GameActionKind.CloseSettings));}
         }
         private void RefreshBackdrop(){if(!disposed)host.SetBackdropBlur(Navigation.IsWorldInputBlocked);}
@@ -440,7 +442,7 @@ namespace RHK.UI
                 callout.style.top=Mathf.Clamp(local.y-36,8,Mathf.Max(8,worldArea.layout.height-h-8));
             }
         }
-        public void Dispose(){if(disposed)return;disposed=true;session.Changed-=Render;ConfigurePanelInput(false);ConfigureInputDiagnostics(false);root.UnregisterCallback<NavigationMoveEvent>(WorldNavigationMove,TrickleDown.TrickleDown);root.UnregisterCallback<NavigationSubmitEvent>(NavigationSubmit,TrickleDown.TrickleDown);root.UnregisterCallback<KeyDownEvent>(KeyDown);root.UnregisterCallback<PointerDownEvent>(PointerDown,TrickleDown.TrickleDown);root.UnregisterCallback<WheelEvent>(Wheel,TrickleDown.TrickleDown);Loading.Changed-=LoadingChanged;Navigation.Changed-=RefreshBackdrop;Loading.Dispose();Navigation.Dispose();host.Dispose();if(ownsArtwork)artwork.Dispose();}
+        public void Dispose(){if(disposed)return;disposed=true;SettingsOpened=null;session.Changed-=Render;ConfigurePanelInput(false);ConfigureInputDiagnostics(false);root.UnregisterCallback<NavigationMoveEvent>(WorldNavigationMove,TrickleDown.TrickleDown);root.UnregisterCallback<NavigationSubmitEvent>(NavigationSubmit,TrickleDown.TrickleDown);root.UnregisterCallback<KeyDownEvent>(KeyDown);root.UnregisterCallback<PointerDownEvent>(PointerDown,TrickleDown.TrickleDown);root.UnregisterCallback<WheelEvent>(Wheel,TrickleDown.TrickleDown);Loading.Changed-=LoadingChanged;Navigation.Changed-=RefreshBackdrop;Loading.Dispose();Navigation.Dispose();host.Dispose();if(ownsArtwork)artwork.Dispose();}
         private VisualElement Card(string title,string detail){var card=CloneUi("GameCard","card-root");card.Q<Label>("card-title").text=title;card.Q<Label>("card-detail").text=detail;return card;}
         private Button AddButton(VisualElement parent,string name,string text,Action action,bool enabled=true){var button=new Button {name=name,text=localization.Known(text)};parent.Add(button);button.SetEnabled(enabled);bindings.Click(button,action);return button;}
         private Label Text(VisualElement parent,string text,string style){var label=new Label(localization.Known(text));label.AddToClassList(style);parent.Add(label);return label;}

@@ -19,6 +19,9 @@ namespace RHK.Application
     public sealed class ShiftSimulation : IDisposable
     {
         private readonly ShiftSetup setup;
+        private readonly IChefWorkPolicy workPolicy;
+        private static bool UsesStove(RecipeDefinition recipe)=>recipe.Steps.Any(step=>step.Station==StationKind.Stove);
+        private bool CanWork(ChefDefinition chef,ChefSkill skill,RecipeDefinition recipe)=>workPolicy.CanWork(chef,skill,UsesStove(recipe));
         private readonly SimulationClock clock=new SimulationClock();
         private readonly Dictionary<string,RecipeDefinition> recipes;
         private readonly WalletLedger wallet;
@@ -77,9 +80,10 @@ namespace RHK.Application
             public TaskPriorityKey Key;
         }
 
-        public ShiftSimulation(ShiftSetup setup)
+        public ShiftSimulation(ShiftSetup setup,IChefWorkPolicy workPolicy=null)
         {
             this.setup=setup??throw new ArgumentNullException(nameof(setup));
+            this.workPolicy=workPolicy??new DefaultChefWorkPolicy();
             if(setup.Recipes!=null&&setup.CatalogVersion==BaselineRecipes.Version)throw new ArgumentException("Custom recipes need a distinct content version.");
             if(setup.Recipes==null&&setup.CatalogVersion!=BaselineRecipes.Version)throw new ArgumentException("Unsupported baseline catalog version.");
             recipes=(setup.Recipes??BaselineRecipes.All).ToDictionary(r=>r.Id,StringComparer.Ordinal);
@@ -94,7 +98,7 @@ namespace RHK.Application
             if(setup.Checkpoint.Stock.Any(i=>!layout.Zones.Any(z=>z.Id==i.ZoneId)||!EconomyRules.Prices.ContainsKey(i.IngredientId)))throw new ArgumentException("Invalid checkpoint stock.");
             wallet=new WalletLedger(Checkpoint.Money);stock=new StockLedger(Checkpoint.Stock);demand=setup.Demand;
         }
-        public ShiftSnapshot Snapshot=>new ShiftSnapshot(setup.AttemptId,setup.CatalogVersion+"/"+StaffRoster.BalanceVersion+"/"+setup.Rules.Signature,Tick,Phase,clock.PauseReasons,wallet.Money,wallet.Revenue,wallet.PurchaseCost,wallet.FixedCosts,wallet.Fines,missed,
+        public ShiftSnapshot Snapshot=>new ShiftSnapshot(setup.AttemptId,setup.CatalogVersion+"/"+workPolicy.Version+"/"+setup.Rules.Signature,Tick,Phase,clock.PauseReasons,wallet.Money,wallet.Revenue,wallet.PurchaseCost,wallet.FixedCosts,wallet.Fines,missed,
             setup.IsExplicitDemand?setup.Demand.Count(d=>d.AtTick<setup.Rules.AcceptUntilTick):setup.GeneratedDemandCount,orders.PriorityOrderId,
             orders.All.Select(o=>new OrderSnapshot(o.Id,o.Recipe.Id,o.ZoneId,o.ArrivalTick,o.DeadlineTick,o.CompletedTick,o.Stage,o.Status,o.ServingTargetId)),
             orders.All.Select(o=>new ProductSnapshot(o.Id,o.ProductLocation,o.BufferStationId,o.CarrierChefId,o.OwnerTaskId)),
@@ -241,7 +245,7 @@ namespace RHK.Application
                 foreach(var id in menu)
                 {
                     var recipe=recipes[id];
-                    if(recipe.Steps.Any(s=>!crew.Any(c=>StaffRoster.CanWork(StaffRoster.All.Single(r=>r.Id==c.ChefId),s.RequiredSkill))))result.Add(new PreparationIssue(FailureCode.MissingSkill,id,true));
+                    if(recipe.Steps.Any(s=>!crew.Any(c=>CanWork(StaffRoster.All.Single(r=>r.Id==c.ChefId),s.RequiredSkill,recipe))))result.Add(new PreparationIssue(FailureCode.MissingSkill,id,true));
                     else if(!FeasibleZones(recipe).Any())result.Add(new PreparationIssue(FailureCode.Unreachable,id,true));
                 }
                 if(!result.Any(i=>i.BlocksStart)&&QuoteMinimumResources().MinimumCost>0)result.Add(new PreparationIssue(FailureCode.InsufficientStock,"One portion of each selected recipe required.",true));
@@ -256,15 +260,15 @@ namespace RHK.Application
         private IEnumerable<string> FeasibleZones(RecipeDefinition recipe,string servingTargetId=null)
         {
             foreach(var zone in layout.Zones)
-                if(layout.Stations.Any(s=>s.ZoneId==zone.Id&&s.Kind==StationKind.Fridge&&CanAnyChefReach(zone.Id,s.Access,ChefSkill.None)&&CanContinue(recipe,zone.Id,s,0,servingTargetId)))yield return zone.Id;
+                if(layout.Stations.Any(s=>s.ZoneId==zone.Id&&s.Kind==StationKind.Fridge&&CanAnyChefReach(zone.Id,s.Access,ChefSkill.None,recipe)&&CanContinue(recipe,zone.Id,s,0,servingTargetId)))yield return zone.Id;
         }
-        private bool CanAnyChefReach(string zone,Cell cell,ChefSkill skill)=>crew.Any(c=>c.ZoneId==zone&&StaffRoster.CanWork(StaffRoster.All.Single(r=>r.Id==c.ChefId),skill)&&KitchenNavigation.FindPath(layout,zone,c.Spawn,cell).Count>0);
+        private bool CanAnyChefReach(string zone,Cell cell,ChefSkill skill,RecipeDefinition recipe)=>crew.Any(c=>c.ZoneId==zone&&CanWork(StaffRoster.All.Single(r=>r.Id==c.ChefId),skill,recipe)&&KitchenNavigation.FindPath(layout,zone,c.Spawn,cell).Count>0);
         private bool CanContinue(RecipeDefinition recipe,string zone,StationPlacement source,int stage,string servingTargetId=null)
         {
             var kind=stage<recipe.Steps.Count?recipe.Steps[stage].Station:StationKind.Hatch;
             var skill=stage<recipe.Steps.Count?recipe.Steps[stage].RequiredSkill:ChefSkill.None;
             foreach(var next in layout.Stations.Where(s=>s.ZoneId==zone&&s.Kind==kind&&(kind!=StationKind.Hatch||servingTargetId==null||s.Id==servingTargetId)))
-                if(CanAnyChefReach(zone,source.Access,skill)&&KitchenNavigation.FindPath(layout,zone,source.Access,next.Access).Count>0&&(stage==recipe.Steps.Count||CanContinue(recipe,zone,next,stage+1,servingTargetId)))return true;
+                if(CanAnyChefReach(zone,source.Access,skill,recipe)&&KitchenNavigation.FindPath(layout,zone,source.Access,next.Access).Count>0&&(stage==recipe.Steps.Count||CanContinue(recipe,zone,next,stage+1,servingTargetId)))return true;
             return false;
         }
         public ResourceQuote QuoteMinimumResources(UpgradeFlags upgrade=UpgradeFlags.None)
@@ -316,7 +320,7 @@ namespace RHK.Application
                 {
                     var kind=order.Stage<0?StationKind.Fridge:order.Stage==order.Recipe.Steps.Count?StationKind.Hatch:order.Recipe.Steps[order.Stage].Station;
                     var skill=order.Stage<0||order.Stage==order.Recipe.Steps.Count?ChefSkill.None:order.Recipe.Steps[order.Stage].RequiredSkill;
-                    if(!StaffRoster.CanWork(chef.Definition,skill))continue;
+                    if(!CanWork(chef.Definition,skill,order.Recipe))continue;
                     foreach(var station in layout.Stations.Where(s=>s.ZoneId==order.ZoneId&&s.Kind==kind&&(kind!=StationKind.Hatch||order.ServingTargetId==null||s.Id==order.ServingTargetId)&&stations.Owner(s.Id)==0))
                     {
                         IReadOnlyList<Cell> first,second;int sourceIndex;
@@ -374,7 +378,7 @@ namespace RHK.Application
             if(task.Kind!=TaskKind.Pickup&&!task.Collected)Collect(task);
             if(!orders.BeginOperation(task.Order.Id,task.Id))return;
             int duration=task.Kind==TaskKind.Pickup?setup.Rules.PickupTicks:task.Kind==TaskKind.Serve?setup.Rules.DeliveryTicks:
-                OperationTiming.WorkTicks(task.Order.Recipe.Steps[task.Order.Stage].BaseTicks,StaffRoster.OperationTenths(task.Chef.Definition,task.Order.Recipe.Steps[task.Order.Stage].RequiredSkill),IsUpgraded(task.Station.Kind));
+                OperationTiming.WorkTicks(task.Order.Recipe.Steps[task.Order.Stage].BaseTicks,workPolicy.DurationTenths(task.Chef.Definition,task.Order.Recipe.Steps[task.Order.Stage].RequiredSkill,UsesStove(task.Order.Recipe)),IsUpgraded(task.Station.Kind));
             task.Phase=TaskPhase.Working;task.WorkStartTick=Tick;task.EndTick=checked(Tick+duration);Emit(SimulationEventKind.OperationStarted,task.Order.Id,task.Id,task.Station.Id,duration);
         }
         private bool IsUpgraded(StationKind kind)=>kind==StationKind.Prep?(Checkpoint.Upgrades&UpgradeFlags.SharpKnife)!=0:kind==StationKind.Stove?(Checkpoint.Upgrades&UpgradeFlags.PowerfulBurner)!=0:kind==StationKind.Assembly&&(Checkpoint.Upgrades&UpgradeFlags.Assembly)!=0;
@@ -411,7 +415,7 @@ namespace RHK.Application
         {
             if(chef.TaskId!=0)return IdleReason.None;
             var active=orders.All.Where(o=>o.Status==OrderStatus.Active&&o.ZoneId==chef.Assignment.ZoneId).ToArray();if(active.Length==0)return IdleReason.NoAcceptedOrder;
-            var compatible=active.Where(o=>o.Stage<0||o.Stage==o.Recipe.Steps.Count||StaffRoster.CanWork(chef.Definition,o.Recipe.Steps[o.Stage].RequiredSkill)).ToArray();
+            var compatible=active.Where(o=>o.Stage<0||o.Stage==o.Recipe.Steps.Count||CanWork(chef.Definition,o.Recipe.Steps[o.Stage].RequiredSkill,o.Recipe)).ToArray();
             if(compatible.Length==0)return IdleReason.NoCompatibleSkill;
             if(compatible.All(o=>o.OwnerTaskId!=0))return IdleReason.WaitingForProduct;
             foreach(var order in compatible.Where(o=>o.OwnerTaskId==0))
@@ -430,8 +434,8 @@ namespace RHK.Application
             foreach(var target in layout.Stations.Where(s=>s.ZoneId==order.ZoneId&&s.Kind==kind&&(kind!=StationKind.Hatch||order.ServingTargetId==null||s.Id==order.ServingTargetId)))
             {
                 var from=source==null?target.Access:source.Access;
-                bool chefCanReach=specificChef==null?CanAnyChefReach(order.ZoneId,from,skill)
-                    :specificChef.Assignment.ZoneId==order.ZoneId&&StaffRoster.CanWork(specificChef.Definition,skill)&&KitchenNavigation.FindPath(layout,order.ZoneId,specificChef.Position,from).Count>0;
+                bool chefCanReach=specificChef==null?CanAnyChefReach(order.ZoneId,from,skill,order.Recipe)
+                    :specificChef.Assignment.ZoneId==order.ZoneId&&CanWork(specificChef.Definition,skill,order.Recipe)&&KitchenNavigation.FindPath(layout,order.ZoneId,specificChef.Position,from).Count>0;
                 if(!chefCanReach||KitchenNavigation.FindPath(layout,order.ZoneId,from,target.Access).Count==0)continue;
                 int nextStage=order.Stage<0?0:order.Stage+1;
                 if(order.Stage<order.Recipe.Steps.Count&&!CanContinue(order.Recipe,order.ZoneId,target,nextStage,order.ServingTargetId))continue;
@@ -461,7 +465,7 @@ namespace RHK.Application
         {
             if(disposed)throw new ObjectDisposedException(nameof(ShiftSimulation));
             if(newAttemptId<=setup.AttemptId)throw new ArgumentException("Retry requires a strictly newer attempt context.");
-            var fresh=new ShiftSimulation(new ShiftSetup(newAttemptId,layout,menu,crew,Checkpoint,setup.IsExplicitDemand?setup.Demand:null,setup.Seed,setup.CompletedShifts,setup.Rules,setup.Recipes,setup.CatalogVersion,setup.Goal,setup.GeneratedDemandCount));
+            var fresh=new ShiftSimulation(new ShiftSetup(newAttemptId,layout,menu,crew,Checkpoint,setup.IsExplicitDemand?setup.Demand:null,setup.Seed,setup.CompletedShifts,setup.Rules,setup.Recipes,setup.CatalogVersion,setup.Goal,setup.GeneratedDemandCount),workPolicy);
             fresh.cart=cart.ToArray();Dispose();return fresh;
         }
         public void Dispose()

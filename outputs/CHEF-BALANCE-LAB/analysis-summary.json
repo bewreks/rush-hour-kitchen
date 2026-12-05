@@ -1,0 +1,216 @@
+{
+  "profiles": [
+    {
+      "profile": "baseline",
+      "n": 1824,
+      "complete": 1824,
+      "invalid": 0,
+      "goalRate": 0.27631578947368424,
+      "delivered": 6.360745614035087,
+      "lost": 10.961622807017545,
+      "missed": 1.0986842105263157,
+      "money": 292.5043859649123,
+      "meanDeliveredSeconds": 44.335510466945266,
+      "p95DeliveredSeconds": 55.707926829268295,
+      "notDeliveredAcceptedFraction": 0.5816789267780693,
+      "workPersonSeconds": 167.79512061403508,
+      "walkPersonSeconds": 197.64939692982458,
+      "idlePersonSeconds": 114.55548245614035,
+      "workCapacityPercent": 34.957316794590646,
+      "pooledMeanDeliveredSeconds": 39.231813480434404,
+      "pooledP95DeliveredSeconds": 62.4,
+      "pooledNotDeliveredFraction": 0.6328016204582858
+    },
+    {
+      "profile": "variant-1",
+      "n": 1824,
+      "complete": 1824,
+      "invalid": 0,
+      "goalRate": 0.29714912280701755,
+      "delivered": 6.478070175438597,
+      "lost": 10.844298245614034,
+      "missed": 1.0986842105263157,
+      "money": 295.0625,
+      "meanDeliveredSeconds": 43.86995144211143,
+      "p95DeliveredSeconds": 55.381651884700666,
+      "notDeliveredAcceptedFraction": 0.5743616893307041,
+      "workPersonSeconds": 165.3689144736842,
+      "walkPersonSeconds": 199.30531798245613,
+      "idlePersonSeconds": 115.32576754385966,
+      "workCapacityPercent": 34.45185718201754,
+      "pooledMeanDeliveredSeconds": 38.68380162491537,
+      "pooledP95DeliveredSeconds": 62.0,
+      "pooledNotDeliveredFraction": 0.6260286112166097
+    },
+    {
+      "profile": "variant-2",
+      "n": 1824,
+      "complete": 1824,
+      "invalid": 0,
+      "goalRate": 0.28728070175438597,
+      "delivered": 6.362938596491228,
+      "lost": 10.957236842105264,
+      "missed": 1.1008771929824561,
+      "money": 292.93530701754383,
+      "meanDeliveredSeconds": 44.10494151162266,
+      "p95DeliveredSeconds": 55.383869179600886,
+      "notDeliveredAcceptedFraction": 0.5814996873502148,
+      "workPersonSeconds": 167.27231359649122,
+      "walkPersonSeconds": 197.94972587719298,
+      "idlePersonSeconds": 114.7779605263158,
+      "workCapacityPercent": 34.848398665935676,
+      "pooledMeanDeliveredSeconds": 39.08777356539721,
+      "pooledP95DeliveredSeconds": 61.6,
+      "pooledNotDeliveredFraction": 0.6326285135477336
+    },
+    {
+      "profile": "variant-3",
+      "n": 1824,
+      "complete": 1824,
+      "invalid": 0,
+      "goalRate": 0.3157894736842105,
+      "delivered": 6.7319078947368425,
+      "lost": 10.586074561403509,
+      "missed": 1.1030701754385965,
+      "money": 301.6929824561403,
+      "meanDeliveredSeconds": 44.450624964390684,
+      "p95DeliveredSeconds": 55.54616228070176,
+      "notDeliveredAcceptedFraction": 0.5571783870763166,
+      "workPersonSeconds": 171.1531798245614,
+      "walkPersonSeconds": 197.1500548245614,
+      "idlePersonSeconds": 111.69676535087719,
+      "workCapacityPercent": 35.65691246345029,
+      "pooledMeanDeliveredSeconds": 39.61286749735321,
+      "pooledP95DeliveredSeconds": 62.0,
+      "pooledNotDeliveredFraction": 0.6112764340888945
+    }
+  ],
+  "campaigns": [
+    {
+      "profile": "baseline",
+      "legal": 60,
+      "complete": 8,
+      "statuses": {
+        "FAILED_GOAL": 48,
+        "NOT_RUN": 120,
+        "INVALID_START": 4,
+        "COMPLETE": 8
+      },
+      "meanCompletedMoney": 262
+    },
+    {
+      "profile": "variant-1",
+      "legal": 60,
+      "complete": 8,
+      "statuses": {
+        "FAILED_GOAL": 48,
+        "NOT_RUN": 120,
+        "INVALID_START": 4,
+        "COMPLETE": 8
+      },
+      "meanCompletedMoney": 278
+    },
+    {
+      "profile": "variant-2",
+      "legal": 60,
+      "complete": 8,
+      "statuses": {
+        "FAILED_GOAL": 48,
+        "NOT_RUN": 120,
+        "INVALID_START": 4,
+        "COMPLETE": 8
+      },
+      "meanCompletedMoney": 288.5
+    },
+    {
+      "profile": "variant-3",
+      "legal": 60,
+      "complete": 0,
+      "statuses": {
+        "FAILED_GOAL": 60,
+        "NOT_RUN": 120
+      },
+      "meanCompletedMoney": null
+    }
+  ],
+  "statuses": {
+    "COMPLETE": 7452,
+    "INVALID_START": 468
+  },
+  "commonInputs": 1824,
+  "newlyValid": {
+    "baseline": 0,
+    "variant-1": 0,
+    "variant-2": 0,
+    "variant-3": 156
+  },
+  "sensitivity": {
+    "layout": {
+      "n": 3648,
+      "changed": 3648,
+      "meanAbsDelivered": 7.347861842105263,
+      "maxAbsDelivered": 16
+    },
+    "assignment": {
+      "n": 3552,
+      "changed": 887,
+      "meanAbsDelivered": 0.32629504504504503,
+      "maxAbsDelivered": 5
+    },
+    "identityFixedRolePositions": {
+      "n": 2178,
+      "changed": 11,
+      "maxDeliveredRange": 1
+    },
+    "seed": {
+      "n": 2432,
+      "changed": 1902,
+      "meanRange": 1.9901315789473684,
+      "maxRange": 6
+    }
+  },
+  "pairedOverall": [
+    {
+      "profile": "variant-1",
+      "delivered": 0.11732456140350878,
+      "lost": -0.11732456140350878,
+      "missed": 0,
+      "money": 2.558114035087719,
+      "meanDeliveredSeconds": -0.4655590248338386,
+      "p95DeliveredSeconds": -0.32627494456762696,
+      "notDeliveredAcceptedFraction": -0.007317237447365157,
+      "workPersonSeconds": -2.4262061403508777,
+      "walkPersonSeconds": 1.6559210526315788,
+      "idlePersonSeconds": 0.7702850877192977,
+      "workCapacityPercent": -0.5054596125730996
+    },
+    {
+      "profile": "variant-2",
+      "delivered": 0.0021929824561403508,
+      "lost": -0.0043859649122807015,
+      "missed": 0.0021929824561403508,
+      "money": 0.4309210526315789,
+      "meanDeliveredSeconds": -0.23056895532260718,
+      "p95DeliveredSeconds": -0.32405764966740563,
+      "notDeliveredAcceptedFraction": -0.00017923942785438667,
+      "workPersonSeconds": -0.52280701754386,
+      "walkPersonSeconds": 0.3003289473684202,
+      "idlePersonSeconds": 0.2224780701754384,
+      "workCapacityPercent": -0.10891812865497086
+    },
+    {
+      "profile": "variant-3",
+      "delivered": 0.3711622807017544,
+      "lost": -0.3755482456140351,
+      "missed": 0.0043859649122807015,
+      "money": 9.18859649122807,
+      "meanDeliveredSeconds": -0.08875883997818884,
+      "p95DeliveredSeconds": -0.24262749445676263,
+      "notDeliveredAcceptedFraction": -0.024500539701752633,
+      "workPersonSeconds": 3.3580592105263154,
+      "walkPersonSeconds": -0.49934210526315836,
+      "idlePersonSeconds": -2.858717105263158,
+      "workCapacityPercent": 0.699595668859649
+    }
+  ]
+}

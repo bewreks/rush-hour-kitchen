@@ -1,0 +1,3629 @@
+[
+  {
+    "id": "campaign-anya\u002Btimur-reference-ordinal-seed1-shift1",
+    "scenario": "official-shift-1",
+    "kind": "independent-official-campaign-snapshot",
+    "room": "A",
+    "layout": "reference",
+    "assignment": "ordinal",
+    "seed": 1,
+    "shift": 1,
+    "goal": 6,
+    "completedShifts": 0,
+    "money": 220,
+    "width": 10,
+    "height": 8,
+    "geometricTransportCost": 0,
+    "upgrades": 0,
+    "menu": [
+      "burger",
+      "salad",
+      "soup"
+    ],
+    "zones": [
+      {
+        "id": "kitchen",
+        "entrance": {
+          "x": 2,
+          "y": 0
+        },
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": 0
+          },
+          {
+            "x": 7,
+            "y": 0
+          },
+          {
+            "x": 8,
+            "y": 0
+          },
+          {
+            "x": 9,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 6,
+            "y": 1
+          },
+          {
+            "x": 7,
+            "y": 1
+          },
+          {
+            "x": 8,
+            "y": 1
+          },
+          {
+            "x": 9,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 6,
+            "y": 2
+          },
+          {
+            "x": 7,
+            "y": 2
+          },
+          {
+            "x": 8,
+            "y": 2
+          },
+          {
+            "x": 9,
+            "y": 2
+          },
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 5,
+            "y": 3
+          },
+          {
+            "x": 6,
+            "y": 3
+          },
+          {
+            "x": 7,
+            "y": 3
+          },
+          {
+            "x": 8,
+            "y": 3
+          },
+          {
+            "x": 9,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 5,
+            "y": 4
+          },
+          {
+            "x": 6,
+            "y": 4
+          },
+          {
+            "x": 7,
+            "y": 4
+          },
+          {
+            "x": 8,
+            "y": 4
+          },
+          {
+            "x": 9,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 5
+          },
+          {
+            "x": 5,
+            "y": 5
+          },
+          {
+            "x": 6,
+            "y": 5
+          },
+          {
+            "x": 7,
+            "y": 5
+          },
+          {
+            "x": 8,
+            "y": 5
+          },
+          {
+            "x": 9,
+            "y": 5
+          },
+          {
+            "x": 0,
+            "y": 6
+          },
+          {
+            "x": 1,
+            "y": 6
+          },
+          {
+            "x": 2,
+            "y": 6
+          },
+          {
+            "x": 3,
+            "y": 6
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 5,
+            "y": 6
+          },
+          {
+            "x": 6,
+            "y": 6
+          },
+          {
+            "x": 7,
+            "y": 6
+          },
+          {
+            "x": 8,
+            "y": 6
+          },
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 0,
+            "y": 7
+          },
+          {
+            "x": 1,
+            "y": 7
+          },
+          {
+            "x": 2,
+            "y": 7
+          },
+          {
+            "x": 3,
+            "y": 7
+          },
+          {
+            "x": 4,
+            "y": 7
+          },
+          {
+            "x": 5,
+            "y": 7
+          },
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 7,
+            "y": 7
+          },
+          {
+            "x": 8,
+            "y": 7
+          },
+          {
+            "x": 9,
+            "y": 7
+          }
+        ]
+      }
+    ],
+    "blocked": [],
+    "stations": [
+      {
+        "id": "equipment-1",
+        "zone": "kitchen",
+        "kind": 0,
+        "x": 0,
+        "y": 5,
+        "rotation": 1
+      },
+      {
+        "id": "equipment-2",
+        "zone": "kitchen",
+        "kind": 1,
+        "x": 2,
+        "y": 5,
+        "rotation": 1
+      },
+      {
+        "id": "equipment-3",
+        "zone": "kitchen",
+        "kind": 2,
+        "x": 4,
+        "y": 5,
+        "rotation": 2
+      },
+      {
+        "id": "equipment-4",
+        "zone": "kitchen",
+        "kind": 3,
+        "x": 6,
+        "y": 4,
+        "rotation": 2
+      },
+      {
+        "id": "serving-hatch",
+        "zone": "kitchen",
+        "kind": 4,
+        "x": 6,
+        "y": 8,
+        "rotation": 0
+      }
+    ],
+    "crew": [
+      {
+        "id": "anya",
+        "zone": "kitchen",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "id": "timur",
+        "zone": "kitchen",
+        "x": 3,
+        "y": 0
+      }
+    ],
+    "initialStock": [],
+    "cart": [
+      {
+        "zone": "kitchen",
+        "ingredient": "broth",
+        "quantity": 1
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "bun",
+        "quantity": 3
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "cheese",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "greens",
+        "quantity": 6
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "meat",
+        "quantity": 3
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "vegetables",
+        "quantity": 10
+      }
+    ],
+    "demand": [
+      {
+        "id": 1,
+        "tick": 138,
+        "recipe": "burger",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 2,
+        "tick": 338,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 3,
+        "tick": 562,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 4,
+        "tick": 756,
+        "recipe": "soup",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 5,
+        "tick": 918,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 6,
+        "tick": 1082,
+        "recipe": "burger",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 7,
+        "tick": 1460,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 8,
+        "tick": 1606,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 9,
+        "tick": 1836,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 10,
+        "tick": 2016,
+        "recipe": "burger",
+        "target": "serving-hatch"
+      }
+    ],
+    "owned": [
+      {
+        "Id": "equipment-1",
+        "Kind": 0
+      },
+      {
+        "Id": "equipment-2",
+        "Kind": 1
+      },
+      {
+        "Id": "equipment-3",
+        "Kind": 2
+      },
+      {
+        "Id": "equipment-4",
+        "Kind": 3
+      }
+    ]
+  },
+  {
+    "id": "campaign-anya\u002Btimur-reference-ordinal-seed1-shift2",
+    "scenario": "official-shift-2",
+    "kind": "independent-official-campaign-snapshot",
+    "room": "A",
+    "layout": "reference",
+    "assignment": "ordinal",
+    "seed": 2,
+    "shift": 2,
+    "goal": 9,
+    "completedShifts": 1,
+    "money": 279,
+    "width": 10,
+    "height": 8,
+    "geometricTransportCost": 0,
+    "upgrades": 0,
+    "menu": [
+      "burger",
+      "salad",
+      "soup"
+    ],
+    "zones": [
+      {
+        "id": "kitchen",
+        "entrance": {
+          "x": 2,
+          "y": 0
+        },
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": 0
+          },
+          {
+            "x": 7,
+            "y": 0
+          },
+          {
+            "x": 8,
+            "y": 0
+          },
+          {
+            "x": 9,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 6,
+            "y": 1
+          },
+          {
+            "x": 7,
+            "y": 1
+          },
+          {
+            "x": 8,
+            "y": 1
+          },
+          {
+            "x": 9,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 6,
+            "y": 2
+          },
+          {
+            "x": 7,
+            "y": 2
+          },
+          {
+            "x": 8,
+            "y": 2
+          },
+          {
+            "x": 9,
+            "y": 2
+          },
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 5,
+            "y": 3
+          },
+          {
+            "x": 6,
+            "y": 3
+          },
+          {
+            "x": 7,
+            "y": 3
+          },
+          {
+            "x": 8,
+            "y": 3
+          },
+          {
+            "x": 9,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 5,
+            "y": 4
+          },
+          {
+            "x": 6,
+            "y": 4
+          },
+          {
+            "x": 7,
+            "y": 4
+          },
+          {
+            "x": 8,
+            "y": 4
+          },
+          {
+            "x": 9,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 5
+          },
+          {
+            "x": 5,
+            "y": 5
+          },
+          {
+            "x": 6,
+            "y": 5
+          },
+          {
+            "x": 7,
+            "y": 5
+          },
+          {
+            "x": 8,
+            "y": 5
+          },
+          {
+            "x": 9,
+            "y": 5
+          },
+          {
+            "x": 0,
+            "y": 6
+          },
+          {
+            "x": 1,
+            "y": 6
+          },
+          {
+            "x": 2,
+            "y": 6
+          },
+          {
+            "x": 3,
+            "y": 6
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 5,
+            "y": 6
+          },
+          {
+            "x": 6,
+            "y": 6
+          },
+          {
+            "x": 7,
+            "y": 6
+          },
+          {
+            "x": 8,
+            "y": 6
+          },
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 0,
+            "y": 7
+          },
+          {
+            "x": 1,
+            "y": 7
+          },
+          {
+            "x": 2,
+            "y": 7
+          },
+          {
+            "x": 3,
+            "y": 7
+          },
+          {
+            "x": 4,
+            "y": 7
+          },
+          {
+            "x": 5,
+            "y": 7
+          },
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 7,
+            "y": 7
+          },
+          {
+            "x": 8,
+            "y": 7
+          },
+          {
+            "x": 9,
+            "y": 7
+          }
+        ]
+      }
+    ],
+    "blocked": [],
+    "stations": [
+      {
+        "id": "equipment-1",
+        "zone": "kitchen",
+        "kind": 0,
+        "x": 0,
+        "y": 5,
+        "rotation": 1
+      },
+      {
+        "id": "equipment-2",
+        "zone": "kitchen",
+        "kind": 1,
+        "x": 2,
+        "y": 5,
+        "rotation": 1
+      },
+      {
+        "id": "equipment-3",
+        "zone": "kitchen",
+        "kind": 2,
+        "x": 4,
+        "y": 5,
+        "rotation": 2
+      },
+      {
+        "id": "equipment-4",
+        "zone": "kitchen",
+        "kind": 3,
+        "x": 6,
+        "y": 4,
+        "rotation": 2
+      },
+      {
+        "id": "serving-hatch",
+        "zone": "kitchen",
+        "kind": 4,
+        "x": 6,
+        "y": 8,
+        "rotation": 0
+      }
+    ],
+    "crew": [
+      {
+        "id": "anya",
+        "zone": "kitchen",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "id": "timur",
+        "zone": "kitchen",
+        "x": 3,
+        "y": 0
+      }
+    ],
+    "initialStock": [
+      {
+        "zone": "kitchen",
+        "ingredient": "broth",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "bun",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "cheese",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "greens",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "meat",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "vegetables",
+        "quantity": 0
+      }
+    ],
+    "cart": [
+      {
+        "zone": "kitchen",
+        "ingredient": "broth",
+        "quantity": 4
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "bun",
+        "quantity": 7
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "cheese",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "greens",
+        "quantity": 3
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "meat",
+        "quantity": 7
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "vegetables",
+        "quantity": 14
+      }
+    ],
+    "demand": [
+      {
+        "id": 1,
+        "tick": 9,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 2,
+        "tick": 340,
+        "recipe": "burger",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 3,
+        "tick": 645,
+        "recipe": "soup",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 4,
+        "tick": 747,
+        "recipe": "burger",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 5,
+        "tick": 769,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 6,
+        "tick": 833,
+        "recipe": "soup",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 7,
+        "tick": 853,
+        "recipe": "burger",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 8,
+        "tick": 907,
+        "recipe": "burger",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 9,
+        "tick": 953,
+        "recipe": "burger",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 10,
+        "tick": 1045,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 11,
+        "tick": 1243,
+        "recipe": "soup",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 12,
+        "tick": 1503,
+        "recipe": "burger",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 13,
+        "tick": 1816,
+        "recipe": "soup",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 14,
+        "tick": 2086,
+        "recipe": "burger",
+        "target": "serving-hatch"
+      }
+    ],
+    "owned": [
+      {
+        "Id": "equipment-1",
+        "Kind": 0
+      },
+      {
+        "Id": "equipment-2",
+        "Kind": 1
+      },
+      {
+        "Id": "equipment-3",
+        "Kind": 2
+      },
+      {
+        "Id": "equipment-4",
+        "Kind": 3
+      }
+    ]
+  },
+  {
+    "id": "campaign-anya\u002Btimur-reference-ordinal-seed1-shift3",
+    "scenario": "official-shift-3",
+    "kind": "independent-official-campaign-snapshot",
+    "room": "B",
+    "layout": "reference",
+    "assignment": "ordinal",
+    "seed": 3,
+    "shift": 3,
+    "goal": 10,
+    "completedShifts": 2,
+    "money": 302,
+    "width": 10,
+    "height": 8,
+    "geometricTransportCost": 0,
+    "upgrades": 0,
+    "menu": [
+      "burger",
+      "salad",
+      "soup"
+    ],
+    "zones": [
+      {
+        "id": "kitchen",
+        "entrance": {
+          "x": 2,
+          "y": 0
+        },
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": 0
+          },
+          {
+            "x": 7,
+            "y": 0
+          },
+          {
+            "x": 8,
+            "y": 0
+          },
+          {
+            "x": 9,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 6,
+            "y": 1
+          },
+          {
+            "x": 7,
+            "y": 1
+          },
+          {
+            "x": 8,
+            "y": 1
+          },
+          {
+            "x": 9,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 6,
+            "y": 2
+          },
+          {
+            "x": 7,
+            "y": 2
+          },
+          {
+            "x": 8,
+            "y": 2
+          },
+          {
+            "x": 9,
+            "y": 2
+          },
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 5,
+            "y": 3
+          },
+          {
+            "x": 6,
+            "y": 3
+          },
+          {
+            "x": 7,
+            "y": 3
+          },
+          {
+            "x": 8,
+            "y": 3
+          },
+          {
+            "x": 9,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 5,
+            "y": 4
+          },
+          {
+            "x": 6,
+            "y": 4
+          },
+          {
+            "x": 7,
+            "y": 4
+          },
+          {
+            "x": 8,
+            "y": 4
+          },
+          {
+            "x": 9,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 5
+          },
+          {
+            "x": 5,
+            "y": 5
+          },
+          {
+            "x": 6,
+            "y": 5
+          },
+          {
+            "x": 7,
+            "y": 5
+          },
+          {
+            "x": 8,
+            "y": 5
+          },
+          {
+            "x": 9,
+            "y": 5
+          },
+          {
+            "x": 0,
+            "y": 6
+          },
+          {
+            "x": 1,
+            "y": 6
+          },
+          {
+            "x": 2,
+            "y": 6
+          },
+          {
+            "x": 3,
+            "y": 6
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 5,
+            "y": 6
+          },
+          {
+            "x": 6,
+            "y": 6
+          },
+          {
+            "x": 7,
+            "y": 6
+          },
+          {
+            "x": 8,
+            "y": 6
+          },
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 0,
+            "y": 7
+          },
+          {
+            "x": 1,
+            "y": 7
+          },
+          {
+            "x": 2,
+            "y": 7
+          },
+          {
+            "x": 3,
+            "y": 7
+          },
+          {
+            "x": 4,
+            "y": 7
+          },
+          {
+            "x": 5,
+            "y": 7
+          },
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 7,
+            "y": 7
+          },
+          {
+            "x": 8,
+            "y": 7
+          },
+          {
+            "x": 9,
+            "y": 7
+          }
+        ]
+      }
+    ],
+    "blocked": [
+      {
+        "x": 4,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 3
+      },
+      {
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      }
+    ],
+    "stations": [
+      {
+        "id": "equipment-1",
+        "zone": "kitchen",
+        "kind": 0,
+        "x": 6,
+        "y": 6,
+        "rotation": 2
+      },
+      {
+        "id": "equipment-2",
+        "zone": "kitchen",
+        "kind": 1,
+        "x": 3,
+        "y": 6,
+        "rotation": 3
+      },
+      {
+        "id": "equipment-3",
+        "zone": "kitchen",
+        "kind": 2,
+        "x": 3,
+        "y": 1,
+        "rotation": 2
+      },
+      {
+        "id": "equipment-4",
+        "zone": "kitchen",
+        "kind": 3,
+        "x": 0,
+        "y": 1,
+        "rotation": 2
+      },
+      {
+        "id": "serving-hatch",
+        "zone": "kitchen",
+        "kind": 4,
+        "x": 0,
+        "y": 8,
+        "rotation": 0
+      }
+    ],
+    "crew": [
+      {
+        "id": "lev",
+        "zone": "kitchen",
+        "x": 3,
+        "y": 0
+      },
+      {
+        "id": "sonya",
+        "zone": "kitchen",
+        "x": 2,
+        "y": 0
+      }
+    ],
+    "initialStock": [
+      {
+        "zone": "kitchen",
+        "ingredient": "broth",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "bun",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "cheese",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "greens",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "meat",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "vegetables",
+        "quantity": 0
+      }
+    ],
+    "cart": [
+      {
+        "zone": "kitchen",
+        "ingredient": "broth",
+        "quantity": 5
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "bun",
+        "quantity": 5
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "cheese",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "greens",
+        "quantity": 6
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "meat",
+        "quantity": 5
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "vegetables",
+        "quantity": 16
+      }
+    ],
+    "demand": [
+      {
+        "id": 1,
+        "tick": 103,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 2,
+        "tick": 229,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 3,
+        "tick": 348,
+        "recipe": "soup",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 4,
+        "tick": 421,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 5,
+        "tick": 563,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 6,
+        "tick": 774,
+        "recipe": "burger",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 7,
+        "tick": 824,
+        "recipe": "burger",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 8,
+        "tick": 922,
+        "recipe": "soup",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 9,
+        "tick": 1173,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 10,
+        "tick": 1260,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 11,
+        "tick": 1350,
+        "recipe": "soup",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 12,
+        "tick": 1507,
+        "recipe": "burger",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 13,
+        "tick": 1665,
+        "recipe": "burger",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 14,
+        "tick": 1811,
+        "recipe": "soup",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 15,
+        "tick": 1935,
+        "recipe": "soup",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 16,
+        "tick": 2080,
+        "recipe": "burger",
+        "target": "serving-hatch"
+      }
+    ],
+    "owned": [
+      {
+        "Id": "equipment-1",
+        "Kind": 0
+      },
+      {
+        "Id": "equipment-2",
+        "Kind": 1
+      },
+      {
+        "Id": "equipment-3",
+        "Kind": 2
+      },
+      {
+        "Id": "equipment-4",
+        "Kind": 3
+      }
+    ]
+  },
+  {
+    "id": "campaign-anya\u002Btimur-reference-ordinal-seed1-shift4",
+    "scenario": "official-shift-4",
+    "kind": "independent-official-campaign-snapshot",
+    "room": "B",
+    "layout": "reference",
+    "assignment": "ordinal",
+    "seed": 4,
+    "shift": 4,
+    "goal": 11,
+    "completedShifts": 3,
+    "money": 393,
+    "width": 10,
+    "height": 8,
+    "geometricTransportCost": 0,
+    "upgrades": 0,
+    "menu": [
+      "burger",
+      "salad",
+      "soup"
+    ],
+    "zones": [
+      {
+        "id": "kitchen",
+        "entrance": {
+          "x": 2,
+          "y": 0
+        },
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": 0
+          },
+          {
+            "x": 7,
+            "y": 0
+          },
+          {
+            "x": 8,
+            "y": 0
+          },
+          {
+            "x": 9,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 6,
+            "y": 1
+          },
+          {
+            "x": 7,
+            "y": 1
+          },
+          {
+            "x": 8,
+            "y": 1
+          },
+          {
+            "x": 9,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 6,
+            "y": 2
+          },
+          {
+            "x": 7,
+            "y": 2
+          },
+          {
+            "x": 8,
+            "y": 2
+          },
+          {
+            "x": 9,
+            "y": 2
+          },
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 5,
+            "y": 3
+          },
+          {
+            "x": 6,
+            "y": 3
+          },
+          {
+            "x": 7,
+            "y": 3
+          },
+          {
+            "x": 8,
+            "y": 3
+          },
+          {
+            "x": 9,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 5,
+            "y": 4
+          },
+          {
+            "x": 6,
+            "y": 4
+          },
+          {
+            "x": 7,
+            "y": 4
+          },
+          {
+            "x": 8,
+            "y": 4
+          },
+          {
+            "x": 9,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 5
+          },
+          {
+            "x": 5,
+            "y": 5
+          },
+          {
+            "x": 6,
+            "y": 5
+          },
+          {
+            "x": 7,
+            "y": 5
+          },
+          {
+            "x": 8,
+            "y": 5
+          },
+          {
+            "x": 9,
+            "y": 5
+          },
+          {
+            "x": 0,
+            "y": 6
+          },
+          {
+            "x": 1,
+            "y": 6
+          },
+          {
+            "x": 2,
+            "y": 6
+          },
+          {
+            "x": 3,
+            "y": 6
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 5,
+            "y": 6
+          },
+          {
+            "x": 6,
+            "y": 6
+          },
+          {
+            "x": 7,
+            "y": 6
+          },
+          {
+            "x": 8,
+            "y": 6
+          },
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 0,
+            "y": 7
+          },
+          {
+            "x": 1,
+            "y": 7
+          },
+          {
+            "x": 2,
+            "y": 7
+          },
+          {
+            "x": 3,
+            "y": 7
+          },
+          {
+            "x": 4,
+            "y": 7
+          },
+          {
+            "x": 5,
+            "y": 7
+          },
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 7,
+            "y": 7
+          },
+          {
+            "x": 8,
+            "y": 7
+          },
+          {
+            "x": 9,
+            "y": 7
+          }
+        ]
+      }
+    ],
+    "blocked": [
+      {
+        "x": 4,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 3
+      },
+      {
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      }
+    ],
+    "stations": [
+      {
+        "id": "equipment-1",
+        "zone": "kitchen",
+        "kind": 0,
+        "x": 6,
+        "y": 6,
+        "rotation": 2
+      },
+      {
+        "id": "equipment-2",
+        "zone": "kitchen",
+        "kind": 1,
+        "x": 3,
+        "y": 6,
+        "rotation": 3
+      },
+      {
+        "id": "equipment-3",
+        "zone": "kitchen",
+        "kind": 2,
+        "x": 3,
+        "y": 1,
+        "rotation": 2
+      },
+      {
+        "id": "equipment-4",
+        "zone": "kitchen",
+        "kind": 3,
+        "x": 0,
+        "y": 1,
+        "rotation": 2
+      },
+      {
+        "id": "serving-hatch",
+        "zone": "kitchen",
+        "kind": 4,
+        "x": 0,
+        "y": 8,
+        "rotation": 0
+      }
+    ],
+    "crew": [
+      {
+        "id": "lev",
+        "zone": "kitchen",
+        "x": 3,
+        "y": 0
+      },
+      {
+        "id": "sonya",
+        "zone": "kitchen",
+        "x": 2,
+        "y": 0
+      }
+    ],
+    "initialStock": [
+      {
+        "zone": "kitchen",
+        "ingredient": "broth",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "bun",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "cheese",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "greens",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "meat",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "vegetables",
+        "quantity": 0
+      }
+    ],
+    "cart": [
+      {
+        "zone": "kitchen",
+        "ingredient": "broth",
+        "quantity": 6
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "bun",
+        "quantity": 3
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "cheese",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "greens",
+        "quantity": 8
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "meat",
+        "quantity": 3
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "vegetables",
+        "quantity": 17
+      }
+    ],
+    "demand": [
+      {
+        "id": 1,
+        "tick": 81,
+        "recipe": "burger",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 2,
+        "tick": 164,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 3,
+        "tick": 300,
+        "recipe": "soup",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 4,
+        "tick": 427,
+        "recipe": "soup",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 5,
+        "tick": 496,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 6,
+        "tick": 730,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 7,
+        "tick": 776,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 8,
+        "tick": 937,
+        "recipe": "soup",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 9,
+        "tick": 1077,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 10,
+        "tick": 1116,
+        "recipe": "burger",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 11,
+        "tick": 1268,
+        "recipe": "soup",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 12,
+        "tick": 1399,
+        "recipe": "soup",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 13,
+        "tick": 1510,
+        "recipe": "soup",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 14,
+        "tick": 1626,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 15,
+        "tick": 1814,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 16,
+        "tick": 1917,
+        "recipe": "salad",
+        "target": "serving-hatch"
+      },
+      {
+        "id": 17,
+        "tick": 2075,
+        "recipe": "burger",
+        "target": "serving-hatch"
+      }
+    ],
+    "owned": [
+      {
+        "Id": "equipment-1",
+        "Kind": 0
+      },
+      {
+        "Id": "equipment-2",
+        "Kind": 1
+      },
+      {
+        "Id": "equipment-3",
+        "Kind": 2
+      },
+      {
+        "Id": "equipment-4",
+        "Kind": 3
+      }
+    ]
+  },
+  {
+    "id": "campaign-anya\u002Btimur-reference-ordinal-seed1-shift5",
+    "scenario": "official-shift-5",
+    "kind": "independent-official-campaign-snapshot",
+    "room": "C",
+    "layout": "reference",
+    "assignment": "ordinal",
+    "seed": 5,
+    "shift": 5,
+    "goal": 12,
+    "completedShifts": 4,
+    "money": 351,
+    "width": 10,
+    "height": 8,
+    "geometricTransportCost": 0,
+    "upgrades": 1,
+    "menu": [
+      "cheese-salad",
+      "salad",
+      "sandwich"
+    ],
+    "zones": [
+      {
+        "id": "kitchen",
+        "entrance": {
+          "x": 2,
+          "y": 0
+        },
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": 0
+          },
+          {
+            "x": 7,
+            "y": 0
+          },
+          {
+            "x": 8,
+            "y": 0
+          },
+          {
+            "x": 9,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 6,
+            "y": 1
+          },
+          {
+            "x": 7,
+            "y": 1
+          },
+          {
+            "x": 8,
+            "y": 1
+          },
+          {
+            "x": 9,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 6,
+            "y": 2
+          },
+          {
+            "x": 7,
+            "y": 2
+          },
+          {
+            "x": 8,
+            "y": 2
+          },
+          {
+            "x": 9,
+            "y": 2
+          },
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 5,
+            "y": 3
+          },
+          {
+            "x": 6,
+            "y": 3
+          },
+          {
+            "x": 7,
+            "y": 3
+          },
+          {
+            "x": 8,
+            "y": 3
+          },
+          {
+            "x": 9,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 5,
+            "y": 4
+          },
+          {
+            "x": 6,
+            "y": 4
+          },
+          {
+            "x": 7,
+            "y": 4
+          },
+          {
+            "x": 8,
+            "y": 4
+          },
+          {
+            "x": 9,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 5
+          },
+          {
+            "x": 5,
+            "y": 5
+          },
+          {
+            "x": 6,
+            "y": 5
+          },
+          {
+            "x": 7,
+            "y": 5
+          },
+          {
+            "x": 8,
+            "y": 5
+          },
+          {
+            "x": 9,
+            "y": 5
+          },
+          {
+            "x": 0,
+            "y": 6
+          },
+          {
+            "x": 1,
+            "y": 6
+          },
+          {
+            "x": 2,
+            "y": 6
+          },
+          {
+            "x": 3,
+            "y": 6
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 5,
+            "y": 6
+          },
+          {
+            "x": 6,
+            "y": 6
+          },
+          {
+            "x": 7,
+            "y": 6
+          },
+          {
+            "x": 8,
+            "y": 6
+          },
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 0,
+            "y": 7
+          },
+          {
+            "x": 1,
+            "y": 7
+          },
+          {
+            "x": 2,
+            "y": 7
+          },
+          {
+            "x": 3,
+            "y": 7
+          },
+          {
+            "x": 4,
+            "y": 7
+          },
+          {
+            "x": 5,
+            "y": 7
+          },
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 7,
+            "y": 7
+          },
+          {
+            "x": 8,
+            "y": 7
+          },
+          {
+            "x": 9,
+            "y": 7
+          }
+        ]
+      }
+    ],
+    "blocked": [
+      {
+        "x": 4,
+        "y": 5
+      },
+      {
+        "x": 5,
+        "y": 5
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 7
+      },
+      {
+        "x": 5,
+        "y": 7
+      }
+    ],
+    "stations": [
+      {
+        "id": "equipment-1",
+        "zone": "kitchen",
+        "kind": 0,
+        "x": 3,
+        "y": 2,
+        "rotation": 1
+      },
+      {
+        "id": "equipment-2",
+        "zone": "kitchen",
+        "kind": 1,
+        "x": 8,
+        "y": 2,
+        "rotation": 3
+      },
+      {
+        "id": "equipment-3",
+        "zone": "kitchen",
+        "kind": 2,
+        "x": 5,
+        "y": 2,
+        "rotation": 2
+      },
+      {
+        "id": "equipment-4",
+        "zone": "kitchen",
+        "kind": 3,
+        "x": 0,
+        "y": 1,
+        "rotation": 1
+      },
+      {
+        "id": "equipment-5",
+        "zone": "kitchen",
+        "kind": 1,
+        "x": 0,
+        "y": 4,
+        "rotation": 0
+      },
+      {
+        "id": "serving-hatch-east",
+        "zone": "kitchen",
+        "kind": 4,
+        "x": 6,
+        "y": 8,
+        "rotation": 0
+      },
+      {
+        "id": "serving-hatch-west",
+        "zone": "kitchen",
+        "kind": 4,
+        "x": 0,
+        "y": 8,
+        "rotation": 0
+      }
+    ],
+    "crew": [
+      {
+        "id": "anya",
+        "zone": "kitchen",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "id": "misha",
+        "zone": "kitchen",
+        "x": 3,
+        "y": 0
+      }
+    ],
+    "initialStock": [
+      {
+        "zone": "kitchen",
+        "ingredient": "broth",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "bun",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "cheese",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "greens",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "meat",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "vegetables",
+        "quantity": 0
+      }
+    ],
+    "cart": [
+      {
+        "zone": "kitchen",
+        "ingredient": "broth",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "bun",
+        "quantity": 2
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "cheese",
+        "quantity": 12
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "greens",
+        "quantity": 16
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "meat",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "vegetables",
+        "quantity": 16
+      }
+    ],
+    "demand": [
+      {
+        "id": 1,
+        "tick": 48,
+        "recipe": "salad",
+        "target": "serving-hatch-west"
+      },
+      {
+        "id": 2,
+        "tick": 156,
+        "recipe": "cheese-salad",
+        "target": "serving-hatch-east"
+      },
+      {
+        "id": 3,
+        "tick": 236,
+        "recipe": "cheese-salad",
+        "target": "serving-hatch-west"
+      },
+      {
+        "id": 4,
+        "tick": 420,
+        "recipe": "cheese-salad",
+        "target": "serving-hatch-east"
+      },
+      {
+        "id": 5,
+        "tick": 559,
+        "recipe": "salad",
+        "target": "serving-hatch-west"
+      },
+      {
+        "id": 6,
+        "tick": 611,
+        "recipe": "cheese-salad",
+        "target": "serving-hatch-east"
+      },
+      {
+        "id": 7,
+        "tick": 800,
+        "recipe": "cheese-salad",
+        "target": "serving-hatch-west"
+      },
+      {
+        "id": 8,
+        "tick": 858,
+        "recipe": "sandwich",
+        "target": "serving-hatch-east"
+      },
+      {
+        "id": 9,
+        "tick": 947,
+        "recipe": "cheese-salad",
+        "target": "serving-hatch-west"
+      },
+      {
+        "id": 10,
+        "tick": 1100,
+        "recipe": "salad",
+        "target": "serving-hatch-east"
+      },
+      {
+        "id": 11,
+        "tick": 1207,
+        "recipe": "cheese-salad",
+        "target": "serving-hatch-west"
+      },
+      {
+        "id": 12,
+        "tick": 1338,
+        "recipe": "cheese-salad",
+        "target": "serving-hatch-east"
+      },
+      {
+        "id": 13,
+        "tick": 1416,
+        "recipe": "salad",
+        "target": "serving-hatch-west"
+      },
+      {
+        "id": 14,
+        "tick": 1618,
+        "recipe": "salad",
+        "target": "serving-hatch-east"
+      },
+      {
+        "id": 15,
+        "tick": 1650,
+        "recipe": "salad",
+        "target": "serving-hatch-west"
+      },
+      {
+        "id": 16,
+        "tick": 1856,
+        "recipe": "cheese-salad",
+        "target": "serving-hatch-east"
+      },
+      {
+        "id": 17,
+        "tick": 1947,
+        "recipe": "sandwich",
+        "target": "serving-hatch-west"
+      },
+      {
+        "id": 18,
+        "tick": 2089,
+        "recipe": "cheese-salad",
+        "target": "serving-hatch-east"
+      }
+    ],
+    "owned": [
+      {
+        "Id": "equipment-1",
+        "Kind": 0
+      },
+      {
+        "Id": "equipment-2",
+        "Kind": 1
+      },
+      {
+        "Id": "equipment-3",
+        "Kind": 2
+      },
+      {
+        "Id": "equipment-4",
+        "Kind": 3
+      },
+      {
+        "Id": "equipment-5",
+        "Kind": 1
+      }
+    ]
+  },
+  {
+    "id": "campaign-anya\u002Btimur-reference-ordinal-seed1-shift6",
+    "scenario": "official-shift-6",
+    "kind": "independent-official-campaign-snapshot",
+    "room": "C",
+    "layout": "reference",
+    "assignment": "ordinal",
+    "seed": 6,
+    "shift": 6,
+    "goal": 14,
+    "completedShifts": 5,
+    "money": 400,
+    "width": 10,
+    "height": 8,
+    "geometricTransportCost": 0,
+    "upgrades": 9,
+    "menu": [
+      "burger",
+      "salad",
+      "sandwich"
+    ],
+    "zones": [
+      {
+        "id": "kitchen",
+        "entrance": {
+          "x": 2,
+          "y": 0
+        },
+        "cells": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": 0
+          },
+          {
+            "x": 7,
+            "y": 0
+          },
+          {
+            "x": 8,
+            "y": 0
+          },
+          {
+            "x": 9,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 6,
+            "y": 1
+          },
+          {
+            "x": 7,
+            "y": 1
+          },
+          {
+            "x": 8,
+            "y": 1
+          },
+          {
+            "x": 9,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 2
+          },
+          {
+            "x": 6,
+            "y": 2
+          },
+          {
+            "x": 7,
+            "y": 2
+          },
+          {
+            "x": 8,
+            "y": 2
+          },
+          {
+            "x": 9,
+            "y": 2
+          },
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 5,
+            "y": 3
+          },
+          {
+            "x": 6,
+            "y": 3
+          },
+          {
+            "x": 7,
+            "y": 3
+          },
+          {
+            "x": 8,
+            "y": 3
+          },
+          {
+            "x": 9,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 5,
+            "y": 4
+          },
+          {
+            "x": 6,
+            "y": 4
+          },
+          {
+            "x": 7,
+            "y": 4
+          },
+          {
+            "x": 8,
+            "y": 4
+          },
+          {
+            "x": 9,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 2,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 5
+          },
+          {
+            "x": 5,
+            "y": 5
+          },
+          {
+            "x": 6,
+            "y": 5
+          },
+          {
+            "x": 7,
+            "y": 5
+          },
+          {
+            "x": 8,
+            "y": 5
+          },
+          {
+            "x": 9,
+            "y": 5
+          },
+          {
+            "x": 0,
+            "y": 6
+          },
+          {
+            "x": 1,
+            "y": 6
+          },
+          {
+            "x": 2,
+            "y": 6
+          },
+          {
+            "x": 3,
+            "y": 6
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 5,
+            "y": 6
+          },
+          {
+            "x": 6,
+            "y": 6
+          },
+          {
+            "x": 7,
+            "y": 6
+          },
+          {
+            "x": 8,
+            "y": 6
+          },
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 0,
+            "y": 7
+          },
+          {
+            "x": 1,
+            "y": 7
+          },
+          {
+            "x": 2,
+            "y": 7
+          },
+          {
+            "x": 3,
+            "y": 7
+          },
+          {
+            "x": 4,
+            "y": 7
+          },
+          {
+            "x": 5,
+            "y": 7
+          },
+          {
+            "x": 6,
+            "y": 7
+          },
+          {
+            "x": 7,
+            "y": 7
+          },
+          {
+            "x": 8,
+            "y": 7
+          },
+          {
+            "x": 9,
+            "y": 7
+          }
+        ]
+      }
+    ],
+    "blocked": [
+      {
+        "x": 4,
+        "y": 5
+      },
+      {
+        "x": 5,
+        "y": 5
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 7
+      },
+      {
+        "x": 5,
+        "y": 7
+      }
+    ],
+    "stations": [
+      {
+        "id": "equipment-1",
+        "zone": "kitchen",
+        "kind": 0,
+        "x": 2,
+        "y": 5,
+        "rotation": 3
+      },
+      {
+        "id": "equipment-2",
+        "zone": "kitchen",
+        "kind": 1,
+        "x": 5,
+        "y": 2,
+        "rotation": 1
+      },
+      {
+        "id": "equipment-3",
+        "zone": "kitchen",
+        "kind": 2,
+        "x": 3,
+        "y": 2,
+        "rotation": 2
+      },
+      {
+        "id": "equipment-4",
+        "zone": "kitchen",
+        "kind": 3,
+        "x": 8,
+        "y": 3,
+        "rotation": 3
+      },
+      {
+        "id": "equipment-5",
+        "zone": "kitchen",
+        "kind": 1,
+        "x": 1,
+        "y": 2,
+        "rotation": 3
+      },
+      {
+        "id": "serving-hatch-east",
+        "zone": "kitchen",
+        "kind": 4,
+        "x": 6,
+        "y": 8,
+        "rotation": 0
+      },
+      {
+        "id": "serving-hatch-west",
+        "zone": "kitchen",
+        "kind": 4,
+        "x": 0,
+        "y": 8,
+        "rotation": 0
+      }
+    ],
+    "crew": [
+      {
+        "id": "anya",
+        "zone": "kitchen",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "id": "sonya",
+        "zone": "kitchen",
+        "x": 3,
+        "y": 0
+      }
+    ],
+    "initialStock": [
+      {
+        "zone": "kitchen",
+        "ingredient": "broth",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "bun",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "cheese",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "greens",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "meat",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "vegetables",
+        "quantity": 0
+      }
+    ],
+    "cart": [
+      {
+        "zone": "kitchen",
+        "ingredient": "broth",
+        "quantity": 0
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "bun",
+        "quantity": 11
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "cheese",
+        "quantity": 7
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "greens",
+        "quantity": 9
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "meat",
+        "quantity": 4
+      },
+      {
+        "zone": "kitchen",
+        "ingredient": "vegetables",
+        "quantity": 13
+      }
+    ],
+    "demand": [
+      {
+        "id": 1,
+        "tick": 50,
+        "recipe": "sandwich",
+        "target": "serving-hatch-west"
+      },
+      {
+        "id": 2,
+        "tick": 167,
+        "recipe": "sandwich",
+        "target": "serving-hatch-east"
+      },
+      {
+        "id": 3,
+        "tick": 379,
+        "recipe": "salad",
+        "target": "serving-hatch-west"
+      },
+      {
+        "id": 4,
+        "tick": 429,
+        "recipe": "salad",
+        "target": "serving-hatch-east"
+      },
+      {
+        "id": 5,
+        "tick": 471,
+        "recipe": "salad",
+        "target": "serving-hatch-west"
+      },
+      {
+        "id": 6,
+        "tick": 525,
+        "recipe": "burger",
+        "target": "serving-hatch-east"
+      },
+      {
+        "id": 7,
+        "tick": 595,
+        "recipe": "sandwich",
+        "target": "serving-hatch-west"
+      },
+      {
+        "id": 8,
+        "tick": 645,
+        "recipe": "salad",
+        "target": "serving-hatch-east"
+      },
+      {
+        "id": 9,
+        "tick": 685,
+        "recipe": "sandwich",
+        "target": "serving-hatch-west"
+      },
+      {
+        "id": 10,
+        "tick": 705,
+        "recipe": "burger",
+        "target": "serving-hatch-east"
+      },
+      {
+        "id": 11,
+        "tick": 913,
+        "recipe": "sandwich",
+        "target": "serving-hatch-west"
+      },
+      {
+        "id": 12,
+        "tick": 1123,
+        "recipe": "salad",
+        "target": "serving-hatch-east"
+      },
+      {
+        "id": 13,
+        "tick": 1203,
+        "recipe": "burger",
+        "target": "serving-hatch-west"
+      },
+      {
+        "id": 14,
+        "tick": 1251,
+        "recipe": "salad",
+        "target": "serving-hatch-east"
+      },
+      {
+        "id": 15,
+        "tick": 1339,
+        "recipe": "sandwich",
+        "target": "serving-hatch-west"
+      },
+      {
+        "id": 16,
+        "tick": 1351,
+        "recipe": "sandwich",
+        "target": "serving-hatch-east"
+      },
+      {
+        "id": 17,
+        "tick": 1431,
+        "recipe": "salad",
+        "target": "serving-hatch-west"
+      },
+      {
+        "id": 18,
+        "tick": 1451,
+        "recipe": "burger",
+        "target": "serving-hatch-east"
+      },
+      {
+        "id": 19,
+        "tick": 1501,
+        "recipe": "salad",
+        "target": "serving-hatch-west"
+      },
+      {
+        "id": 20,
+        "tick": 2071,
+        "recipe": "salad",
+        "target": "serving-hatch-east"
+      }
+    ],
+    "owned": [
+      {
+        "Id": "equipment-1",
+        "Kind": 0
+      },
+      {
+        "Id": "equipment-2",
+        "Kind": 1
+      },
+      {
+        "Id": "equipment-3",
+        "Kind": 2
+      },
+      {
+        "Id": "equipment-4",
+        "Kind": 3
+      },
+      {
+        "Id": "equipment-5",
+        "Kind": 1
+      }
+    ]
+  }
+]

@@ -1,4 +1,7 @@
 # Local generation/runtime data and prepared deliverable archives.
+/balance-lab/Runner/bin/
+/balance-lab/Runner/obj/
+/balance-lab/__pycache__/
 /.cache/
 /work/
 /outputs/*
@@ -86,6 +89,21 @@
 Thumbs.db
 
 # Credentials and local configuration are never source assets.
+!/outputs/CHEF-BALANCE-LAB/
+/outputs/CHEF-BALANCE-LAB/*
+!/outputs/CHEF-BALANCE-LAB/*.md
+!/outputs/CHEF-BALANCE-LAB/*.json
+!/outputs/CHEF-BALANCE-LAB/REQUEST.txt
+!/outputs/CHEF-BALANCE-LAB/raw-evidence.zip
+!/outputs/CHEF-BALANCE-LAB/figures/
+!/outputs/CHEF-BALANCE-LAB/figures/*.png
+!/outputs/CHEF-BALANCE-LAB/figures/*.svg
+!/outputs/CHEF-BALANCE-LAB/qa/
+/outputs/CHEF-BALANCE-LAB/qa/*
+!/outputs/CHEF-BALANCE-LAB/qa/*.json
+!/outputs/CHEF-BALANCE-LAB/qa/*.xml
+!/outputs/CHEF-BALANCE-LAB/qa/browser-*.png
+
 .env
 .env.*
 *.pfx

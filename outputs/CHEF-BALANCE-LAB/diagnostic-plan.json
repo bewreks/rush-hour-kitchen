@@ -1,0 +1,4574 @@
+{
+  "generatedAt": "2026-12-05T08:44:00.4589966+00:00",
+  "inputCount": 900,
+  "seeds": [
+    1,
+    17,
+    101
+  ],
+  "pairs": [
+    [
+      "anya",
+      "lev"
+    ],
+    [
+      "anya",
+      "misha"
+    ],
+    [
+      "anya",
+      "sonya"
+    ],
+    [
+      "anya",
+      "timur"
+    ],
+    [
+      "anya",
+      "vera"
+    ],
+    [
+      "lev",
+      "misha"
+    ],
+    [
+      "lev",
+      "sonya"
+    ],
+    [
+      "lev",
+      "timur"
+    ],
+    [
+      "lev",
+      "vera"
+    ],
+    [
+      "misha",
+      "sonya"
+    ],
+    [
+      "misha",
+      "timur"
+    ],
+    [
+      "misha",
+      "vera"
+    ],
+    [
+      "sonya",
+      "timur"
+    ],
+    [
+      "sonya",
+      "vera"
+    ],
+    [
+      "timur",
+      "vera"
+    ]
+  ],
+  "description": "Synthetic diagnostics, layouts selected by geometric route cost before measurements",
+  "inputs": [
+    {
+      "id": "cold-s1-compact-anya\u002Blev-ordinal",
+      "hash": "d831274c37f2d7a415db51289f9248c0715ecba9247ff250af6b82a3e81d845a",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-anya\u002Blev-swapped",
+      "hash": "c05c22a39d62d7e59578ed4c7618d0a36d3b5f858a88514b658ccc5134dd5bbd",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-anya\u002Bmisha-ordinal",
+      "hash": "c4804eb7fabb4663b7ca3a6c7e10808a5687bd2b21a2173cb0bac04f688f15c6",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-anya\u002Bmisha-swapped",
+      "hash": "bd87e86e6bbc3cacfbef5455d8af47353882ace32b766649bc185cfe5a49eb10",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-anya\u002Bsonya-ordinal",
+      "hash": "55775b3a7175ffea7d987f8b2868d6b3897f213502467243f258eccf25854843",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-anya\u002Bsonya-swapped",
+      "hash": "f11e19bbfa8e7e2bb297b1f91b2bd534f44ee2aaade03e8a71f9ad3417a2cf8a",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-anya\u002Btimur-ordinal",
+      "hash": "b3064b97e42ecdb95cee0a3b3de41167cc64c16a73c78442365c2043a2d15099",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-anya\u002Btimur-swapped",
+      "hash": "4c61a81f665c98c7a4cc4ec143eb00850856715e3637b5d2c4ea9167180d0426",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-anya\u002Bvera-ordinal",
+      "hash": "56c1930efd0bb58c9b3e8298b21c54676780d45fbb27fcaee5ec365f1aabaa5a",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-anya\u002Bvera-swapped",
+      "hash": "3430c9fd38045da33aa5869112198cb9305a0a68ef6f52931c9f9b4edd0f97e7",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-lev\u002Bmisha-ordinal",
+      "hash": "63809b4744c7fa4edc32a0d0862bfd6060cb90a39ae881637224ac71caf4a45f",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-lev\u002Bmisha-swapped",
+      "hash": "af708295430aa41ff3e28f1aa29f810ab86edfc0513078800670dbe46b829e16",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-lev\u002Bsonya-ordinal",
+      "hash": "b46815d4b21c25c6dc6adabe6832bb3db3de870ca7c7214618b19deea5577d1a",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-lev\u002Bsonya-swapped",
+      "hash": "7b55cf0937cfdeb271d5d094c744044d01faf1d64d905f8d50ce33de03dae63e",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-lev\u002Btimur-ordinal",
+      "hash": "8bb5852047825f0643e54e17d8968aa19efc76228bc4167b44e40e8eac01e1f0",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-lev\u002Btimur-swapped",
+      "hash": "7dcdd3b56f2fd43a06f187082d584f4667d41aade8e258f9c9e32223bacff2a2",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-lev\u002Bvera-ordinal",
+      "hash": "caf34541c5c5e29fb3f574204f1f150da76f610451b90306195d59d8df3e828e",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-lev\u002Bvera-swapped",
+      "hash": "ba40331c639c12f8cd311ee0757d06eb0e22f42daee9bbdf062f28d56eb7682c",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-misha\u002Bsonya-ordinal",
+      "hash": "c88b69ba46647ae53bc287ffea58762d97887cc5d6520f7a36b52d33b0606c7d",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-misha\u002Bsonya-swapped",
+      "hash": "dd1b68d9a9789edc4318167f002411e9e1817ce56b0ccf4f24ea4bc26543b9d1",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-misha\u002Btimur-ordinal",
+      "hash": "e6a2c03f0c00f4aa17d7c8809107a2a7468af8468866463924c7880d019efc81",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-misha\u002Btimur-swapped",
+      "hash": "ef1b567a843e930888ff78094366fdab62ceffaed09a5999b7dce73a8af9388b",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-misha\u002Bvera-ordinal",
+      "hash": "1dc8d2ef5b36e1f55acf8723754a9719a5aa56aa2d626243e4eb1af2f95baa09",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-misha\u002Bvera-swapped",
+      "hash": "bb9fc63169dd78bef901ff8ad0bfff9175159db116b7729ae0867c764076d234",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-sonya\u002Btimur-ordinal",
+      "hash": "36d8214289bb95a86fcde0bbb9d0500a37eaae493647ff1b1401b0b8bafde391",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-sonya\u002Btimur-swapped",
+      "hash": "43a5ad4bd79adb2cf09f34a9ff53a5208a3e7ac0e9bcc7363b534d702b364c18",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-sonya\u002Bvera-ordinal",
+      "hash": "ab90ca6e99322bd3bbfee5c0f6b8fca31c6b7834693defea166b64839ae7eef5",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-sonya\u002Bvera-swapped",
+      "hash": "51d092066797346cc8dfcb96fa1ee7def207608151b05b1d5beb3a618504f655",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-timur\u002Bvera-ordinal",
+      "hash": "1f7f6b6b3aba0cb33527d7d71795727a0bbf7b6120fd01fdfe6aba96499610d5",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-compact-timur\u002Bvera-swapped",
+      "hash": "e8c9fbe0d2c2f291a54f2b67ad2256aea54e3adb967b90b0b3fbd532e93e8bd1",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s1-dispersed-anya\u002Blev-ordinal",
+      "hash": "f972c937289485bf4d924d99159e796f610cd83505660a62c3cb747afad6a0b9",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-anya\u002Blev-swapped",
+      "hash": "086096c4bde6aa249c309e6d903c9d0659e6ce5948c696f7ed4893566dfc5a30",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-anya\u002Bmisha-ordinal",
+      "hash": "7d5f5c0496c97c32e2f10a3ab0635e6d3123df69ea6e4412a88104d53972871f",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-anya\u002Bmisha-swapped",
+      "hash": "962164c949edb8666528828b7fefa1ead8aaf0de07268780a87d7442fcea665e",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-anya\u002Bsonya-ordinal",
+      "hash": "ac6a3a80bce786d7b722e18d3412502d7e3f9f4f516681bc52b909a2e074f649",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-anya\u002Bsonya-swapped",
+      "hash": "dea307bf202ecf3275dd631ec78c883eb21b27ffefbce23c6b8381e1d29790b6",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-anya\u002Btimur-ordinal",
+      "hash": "82c1c40cdd96660907661154eaed08cb33b614d0c550125c4fb02ebdff1f4620",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-anya\u002Btimur-swapped",
+      "hash": "60c28058fbbc24580e1c090f8c633c48fcd40f49a39e1652d8d3c15892348bbf",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-anya\u002Bvera-ordinal",
+      "hash": "5ee344fc8c87ceecb660201cc0b6054c310f6636eb9f33e1a42a68065bc2ee50",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-anya\u002Bvera-swapped",
+      "hash": "e4516ef77d078cda2009cc8f8841c7f96bc21157a0fb0bb5d7ad9cbfae2d6b0d",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-lev\u002Bmisha-ordinal",
+      "hash": "206aab36fb51d4af02564800a386f3616a8dc246f41c818ff36f26a00eb3dcf9",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-lev\u002Bmisha-swapped",
+      "hash": "6b67d3bd3ab4135b18a4f852ed18a18bb427ddc555cc169e3189b3b071db4066",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-lev\u002Bsonya-ordinal",
+      "hash": "5f694e8777bc7af502c4a0b95c15e63ee6d1e35ddc32839095d15e705f1356ac",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-lev\u002Bsonya-swapped",
+      "hash": "3fe96085c85004e581565702ac90ee09d2590d1ac65d1bf1aeef5419b90f88b9",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-lev\u002Btimur-ordinal",
+      "hash": "9fe50645f29cea2766dfc29965492e333a8dd0633eeb3d15bc6842c19c6ccdb5",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-lev\u002Btimur-swapped",
+      "hash": "323114aa33feb6001eabab92c173b6c46d613c74b3b8d19ffa048b30b07efe11",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-lev\u002Bvera-ordinal",
+      "hash": "d52df166b5b0f23e7e837acea768625f0a5cc124916e6b602efd75fcdc26b7d6",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-lev\u002Bvera-swapped",
+      "hash": "d3ec5269f3f358a61c58a8d7477885412ddc7d04e5e26ceb12631cbff8acb1bb",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-misha\u002Bsonya-ordinal",
+      "hash": "c63feba6c7da9e6f6dbc0819dc9bb21afc147dc6a963b5b05577163e5f39189b",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-misha\u002Bsonya-swapped",
+      "hash": "a03e14fe826b3fd86966e1d3415557e622a4ae38f3dc32764476011f595ef15a",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-misha\u002Btimur-ordinal",
+      "hash": "e2a9c3236600299a1ade4eadce82bdbe1281f0d00263e9dd4fd03b66ad168ad6",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-misha\u002Btimur-swapped",
+      "hash": "2820c9d82e6dd9f1e08b6490b11012a2ac82df6a3e746c51692a85cf4e5006ea",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-misha\u002Bvera-ordinal",
+      "hash": "571a93dc7eca43fef3ead8dc9314c367a224942c5b4540521908e23c18820a60",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-misha\u002Bvera-swapped",
+      "hash": "5b73c9df9dc6bfd89f8044eb588d5cbddd3e8e9e12d886301062d094813d11b3",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-sonya\u002Btimur-ordinal",
+      "hash": "9e00e192a56fea985f418b4825429649b1ffb58d5f61b5d6e04d453d46eee184",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-sonya\u002Btimur-swapped",
+      "hash": "000ee73cfb492c0e9adc614f97a00aee49423fe21c7af8b7ac164de4e3100213",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-sonya\u002Bvera-ordinal",
+      "hash": "6b4cddd03667d73f52e3291454b97296c8ff85ae1eac144c67ef533d14f0860e",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-sonya\u002Bvera-swapped",
+      "hash": "0bd917da4775f2469dddeb101fbc02600d4f1e4c35a9d04228078951325dcee3",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-timur\u002Bvera-ordinal",
+      "hash": "5cbe0ff39ee84d7cf7a041c6148e9d622230e71079c0e9b83d2c6ba9573365a3",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s1-dispersed-timur\u002Bvera-swapped",
+      "hash": "992fc4a3abf264c1cc9b3c309890d9ed1538d508ff07ebd8add960452312d9c7",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-compact-anya\u002Blev-ordinal",
+      "hash": "73094d89a70c49dcedfafb9661bb998f6774b3dbecb9432ac4b2ab2311ba8412",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-anya\u002Blev-swapped",
+      "hash": "fa0ff8cab3927b4500647083d52c883da11e52a17fe2021b41834315965148c7",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-anya\u002Bmisha-ordinal",
+      "hash": "1e8e583d47484a83fc8055013abc8886d575c1626ada26b82bd057acb55b4125",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-anya\u002Bmisha-swapped",
+      "hash": "a80bfa1248e3d2f2a9239f7c34579c83f49f585808245c44d053f0b687553759",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-anya\u002Bsonya-ordinal",
+      "hash": "f782813838059e91f0b0c946847cffae3a8150b5085ff59d8c9aa8c51333777a",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-anya\u002Bsonya-swapped",
+      "hash": "547da5dea11c39de7a1d332e9d9f9e0a75dd967aa4879a14c32de5fddca405af",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-anya\u002Btimur-ordinal",
+      "hash": "d0dae3af84ee3a13a743fd3fff7a8ac5599bf60f385744d1d63afa0ee35a9736",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-anya\u002Btimur-swapped",
+      "hash": "217dba023700cb40dad5129133727a37bae65168db620ce851793ae45b6bcf06",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-anya\u002Bvera-ordinal",
+      "hash": "4f529d4be6d5648fb2af8848755b3b6f4b4fd2b7d476c52c6204817221e5ca20",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-anya\u002Bvera-swapped",
+      "hash": "28ab118f103387d9741abe22cefe798d8f95cc18b1508b7d4a3e583efb4a09fd",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-lev\u002Bmisha-ordinal",
+      "hash": "bda0ea351158f2b095d4f3845ca1ab5c1196693e8aeeefc1aa4bd2273d7b56bf",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-lev\u002Bmisha-swapped",
+      "hash": "73c92cb304656a2bd2f4561a26754eca0e4dccefdc3680544725f9fe13e1621e",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-lev\u002Bsonya-ordinal",
+      "hash": "9822b7cd1bce23f8ccf3a1c73502dd340af93f8dc26765dc8a8e3bdd666017f7",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-lev\u002Bsonya-swapped",
+      "hash": "24dde5e5c064c98f1656abec94d2e780bde3877e5148284482d6a7828e1d5ba8",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-lev\u002Btimur-ordinal",
+      "hash": "b9014c3a8c3d98a1187b28d25f7874c28e8644152cba98ccf104ace1627edc7a",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-lev\u002Btimur-swapped",
+      "hash": "b512af7efbaf309d41a57fa236bb6254c80a1504dc01e30d82ebc8e159ac273d",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-lev\u002Bvera-ordinal",
+      "hash": "8fbc575a8ec56738c69117fbd5ed35377ba4466ec38c76d0321b5e02932ffd3a",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-lev\u002Bvera-swapped",
+      "hash": "09929d2de57a676384e38ed637a0827987143a77b480f8b9d1442ac263fc62df",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-misha\u002Bsonya-ordinal",
+      "hash": "df7e0d242c47e7349748d7579778f9ae034bf73db01f060f1a2be148d8b000c2",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-misha\u002Bsonya-swapped",
+      "hash": "3a4a5742db733230a0200e65b497ca54c9a9fc20340d9f383e7ed436188a368a",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-misha\u002Btimur-ordinal",
+      "hash": "c2bf75dfd7a92a86820fcec9a76a0aec398da4c2c2caa62a43bdd4ac5ac04c0d",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-misha\u002Btimur-swapped",
+      "hash": "a66d2ebaddb07e3057aaaf2695ebc24c3e94e74bfe1278deef53f054fac879c5",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-misha\u002Bvera-ordinal",
+      "hash": "0f1770745f18c810cb1d49ebb208a5588df5f3a97136a009fb96ed899119f0fd",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-misha\u002Bvera-swapped",
+      "hash": "90ba79bfaf8f9c01accbd90a1b421d86b9b49f3188272ce5a6a50bbeaf789da9",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-sonya\u002Btimur-ordinal",
+      "hash": "cf09b94cb3c3b2eb312ce8d5c1623ad40f23777dddac2dea87fc3ef32fdabd78",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-sonya\u002Btimur-swapped",
+      "hash": "7192f928e2636031894cc54749b6a1bc207f51d0b192d070f9a757de6b3ee211",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-sonya\u002Bvera-ordinal",
+      "hash": "4d1e635ce4e95639e21efa84c14d23d1314dcade7b3fe3b2d93c0bfcc7f723a3",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-sonya\u002Bvera-swapped",
+      "hash": "dded19b301dc4cacf5b30c72b8a9da3320e0cfd07fd65ec97d69e4fb92ac9fdc",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-timur\u002Bvera-ordinal",
+      "hash": "82f9cf7435c6d01dd766c231e365da49c406ce6bd3c6b6b6fa348bb574fcd2d5",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-compact-timur\u002Bvera-swapped",
+      "hash": "ae5ba2ef3ec4285eb4f7feaea1c688c8ce8b6b55045bd02bb30d53171b067bbc",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s17-dispersed-anya\u002Blev-ordinal",
+      "hash": "8a5353422a99d232d75515419be4c787d85cabcbddf02b9ff7a3c9ed04191fd9",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-anya\u002Blev-swapped",
+      "hash": "e297c7d606fb0f3fe811f1bbba64bf03af04863c2ac7ddfa6c4c72fc66309f42",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-anya\u002Bmisha-ordinal",
+      "hash": "37b14d2b4aec47f960cc6a3bceb241614583bd6f5b0eb1882e615ed83fbe5493",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-anya\u002Bmisha-swapped",
+      "hash": "74e22b119ff0b2adf3c2c1a3fe7df5966c3534913ac12aa52aa31371e2594021",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-anya\u002Bsonya-ordinal",
+      "hash": "946ab024744400d0c201f56da72e8b1ba9bb4ac14e6fea426fe179f08f906a94",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-anya\u002Bsonya-swapped",
+      "hash": "d3f000b0b8710680e39195fdb2b87ea67aa929407aed1ab12c91edd82cb7d2ac",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-anya\u002Btimur-ordinal",
+      "hash": "40bd3cd5d2258411982748b888431ffc57b26e6fc7a70acc148b994aa43f87d2",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-anya\u002Btimur-swapped",
+      "hash": "65eafbf8e209f0472efa5ce38ee0a2fd819920d61c01b1f34dc07e5fe2ef0072",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-anya\u002Bvera-ordinal",
+      "hash": "61d9778c578be16c2374e0712ee00dab14140b253d7e0c61cc352d57986c8093",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-anya\u002Bvera-swapped",
+      "hash": "a04cfac5ea8bfd880c3d07b3caf9d00a836bde3a757e5c5ae17e022897d19350",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-lev\u002Bmisha-ordinal",
+      "hash": "b1d70b751c437fcccfc2061f9ba973a36bfd7cbc74aab80c295db27b738a429b",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-lev\u002Bmisha-swapped",
+      "hash": "c70b5e0d4e24032d0cd073d012ffd34cd3ac3a9931e78833c6d90da4933b7aef",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-lev\u002Bsonya-ordinal",
+      "hash": "603feff7222d46f1b06a4a78568b02e4ff1b0d2df6b12c07f39056a1be7b9e1d",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-lev\u002Bsonya-swapped",
+      "hash": "bb9d0023f2cce23665c09d19fb2dd7ab22dcd9c9a2f587c9e7763f94703492cb",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-lev\u002Btimur-ordinal",
+      "hash": "8d5de2179e2c68629d331cd1e757af489134504d844cbd970d9df1a0621f6230",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-lev\u002Btimur-swapped",
+      "hash": "9b32913ec98bf7a03128752f90c9949151fd5c88d759e46377870c75c59b3e43",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-lev\u002Bvera-ordinal",
+      "hash": "06b335d26b0edcbef0488ecb3776a8f09cb46d871e5dfab7e31cce1d28ae3729",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-lev\u002Bvera-swapped",
+      "hash": "b45f921c21263d3680c51f0632531255136fc98aac5788b9fb76a5e4016ca323",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-misha\u002Bsonya-ordinal",
+      "hash": "50b51cb357c59f0e3757e7c43da654298952a35f5139082683e7b4fa5dfd9ba3",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-misha\u002Bsonya-swapped",
+      "hash": "7a72d89d8528375c783c4d56186c92652e4d6240f93e606d802726466590a829",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-misha\u002Btimur-ordinal",
+      "hash": "3d470cc1134e4ad54dcac9f1a6d216c218db9e98fc929123d98efd1311cb0e99",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-misha\u002Btimur-swapped",
+      "hash": "43818948fdc89ba56b0a0f68a258465e894a5108d966af641d506742f511ff15",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-misha\u002Bvera-ordinal",
+      "hash": "0e22a449914a65116214814fbf2c609e5a0ca78578d5425cac8700afb3fe3afa",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-misha\u002Bvera-swapped",
+      "hash": "087fc6be45c80705e7832d3b44302f7a9160e9377761e899e19872d6001e263b",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-sonya\u002Btimur-ordinal",
+      "hash": "0e6ad8fe2ed70f66d274b73272689b1121b9380020fcaabe391b522988a05173",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-sonya\u002Btimur-swapped",
+      "hash": "eb834fb808770ceb2bff3ba03ca0ccf331cacb4a557793cb121efd0a2ac41137",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-sonya\u002Bvera-ordinal",
+      "hash": "916d8476659afcd192531be74f262e65f3a9a2500c3c02356518d39c31fa34a2",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-sonya\u002Bvera-swapped",
+      "hash": "1e9e2fe6e3558d3fb23ed6a10de7d589b856430fe4308ce535353fc729be398c",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-timur\u002Bvera-ordinal",
+      "hash": "fde5781279ae60d4bf8197624cf5126ba547ee6a5811e8b82997958b77d68c00",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s17-dispersed-timur\u002Bvera-swapped",
+      "hash": "07b14295bba4deff417324ffe58dc094bd041e8bef716271395231fb039d3cda",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-compact-anya\u002Blev-ordinal",
+      "hash": "a0ffa908f5a8bd5b7e8c5bed5f5ccbfc7a84ac55d2b8374deaed5f653d4ac5d8",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-anya\u002Blev-swapped",
+      "hash": "632faff7f3a5585d9c32fc7fb31fd3d6ffbcf011a75ae389f00532a100916238",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-anya\u002Bmisha-ordinal",
+      "hash": "965bcfb5f32df42bbce5332510d89cfa4d1a6c73552926bcd056509c239cfaf6",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-anya\u002Bmisha-swapped",
+      "hash": "c851a6e78120519523ab8ebc41b3a5632ab98e6e1830a9690e378d2adcec5a15",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-anya\u002Bsonya-ordinal",
+      "hash": "f8c5489d748f461286b29754afef157a555a677062462a2b29e7ff6bb8404661",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-anya\u002Bsonya-swapped",
+      "hash": "bbb410c6b87285bdd87a6ae3b895fc5c6ee8f8c36643e1625974b9f9b976a5f4",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-anya\u002Btimur-ordinal",
+      "hash": "44ef5ca585f08fe092a72ff8fa54f66548fedd2d27fc7ba6984277afdd3017da",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-anya\u002Btimur-swapped",
+      "hash": "957e748ea149a8fa6dde9f9a8b4e86b3b29fa8cc3ad64341f40ec811fa886d8c",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-anya\u002Bvera-ordinal",
+      "hash": "381eaad8721bc31c7c3c7ed9f646ad9f2671ebb4a181c174b7175fe31c8c4239",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-anya\u002Bvera-swapped",
+      "hash": "504f88c639f3ea1b89e54949c5fa342f878ea7e09da7c415ee3431dd187a1466",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-lev\u002Bmisha-ordinal",
+      "hash": "69f737ecd8f3bed182216ab7c5b6e5270ea2bca06ac14f56410e56b9d7e797f0",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-lev\u002Bmisha-swapped",
+      "hash": "ff9cab9b7cc6b0cf57e4dbd32ee956770bf35bb7b8d7baa55de7046a28cff52f",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-lev\u002Bsonya-ordinal",
+      "hash": "bee1e0e06af7399ee068dfa2c871fba4b35e4f5d71ca458b7c41ab1dafd8c22a",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-lev\u002Bsonya-swapped",
+      "hash": "d945f211c7d8b69209f2798cc4491f38a823c2355e63c58b52f20f8404e309c2",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-lev\u002Btimur-ordinal",
+      "hash": "95d141016f3b5037778d87fdc4d0bc0f52e84a76b7faf4fb3852976e41e25795",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-lev\u002Btimur-swapped",
+      "hash": "5e00b652c2167da78017dbb1dfc24dbd080081bf25fecd4dfbbe2530923a36c6",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-lev\u002Bvera-ordinal",
+      "hash": "8ea8c840aef0563c1bed46aa586b7498d9d382c3983b3f0765291e01f19d53b7",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-lev\u002Bvera-swapped",
+      "hash": "eaf61ede37e2c7cd66d718349175bd2250597694587073c229b4ab5f9cca8737",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-misha\u002Bsonya-ordinal",
+      "hash": "5b7bd09fd474d04c584bad544a8295207f6ef52119c4374aef29d79ce38e62e0",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-misha\u002Bsonya-swapped",
+      "hash": "19406d2393c55684167b222e24b3be981efc73f95ba239747e3275d0c13aa15f",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-misha\u002Btimur-ordinal",
+      "hash": "e6e6ec07a2cda9dc3f1a03f6954bd72fc2a2f8ee5885930600d5dbaa8b6d611a",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-misha\u002Btimur-swapped",
+      "hash": "c2c1651fab4c9f8d95ed0b9524bbf4aef6bcefc93dc9ce8000adfcdd23f49e12",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-misha\u002Bvera-ordinal",
+      "hash": "ff11b697a5b09dd879cd49b8c436d26805a95a863d58503c9f33c1c80c3f57d4",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-misha\u002Bvera-swapped",
+      "hash": "24ea24f398f3675cda77bae781d9e5c31d9bb3e02f44b0036eeba786be420b19",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-sonya\u002Btimur-ordinal",
+      "hash": "1f5e2788505746b43bff06a4e1c6343b56426d8a0d4036fe4d44bba94f1c30fd",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-sonya\u002Btimur-swapped",
+      "hash": "002c074b2aa9c66b6633f2ba8528284a70d70f850f6d08ade3b15aaccfb5c15e",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-sonya\u002Bvera-ordinal",
+      "hash": "366fcb0781522db54b9a94193264a39f93911d445fd5963b942c1d49a0dfa2f4",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-sonya\u002Bvera-swapped",
+      "hash": "b3765467b5ed6e84633abb333840694e4d494f98e2cf5e003e8ed3411bfffda8",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-timur\u002Bvera-ordinal",
+      "hash": "fe1146f3d1603ad1c0e645a6e777bce65ebd47d14d15e5ac507261fb506bc9ef",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-compact-timur\u002Bvera-swapped",
+      "hash": "4b60866fe74662b92606aa520a75c9a46a94251f3ccd3a353dfaf1444d8281fd",
+      "geometricTransportCost": 60
+    },
+    {
+      "id": "cold-s101-dispersed-anya\u002Blev-ordinal",
+      "hash": "a1a62dac4326a62e5f47344ddfc7c349702ecd3517906c9c0d91ae7795d912e7",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-anya\u002Blev-swapped",
+      "hash": "b36699e5936b4f7f998430db22d52d14d7e3b0483c41add7825d1d2598192bf3",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-anya\u002Bmisha-ordinal",
+      "hash": "e5f7daf54f0d8088dbdb44ad36ae075f5a9e83fe484aaeb88a6eb0fab46bcad1",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-anya\u002Bmisha-swapped",
+      "hash": "a8de46b138ea39f55aba3ff2c7b292772fcc2f5bb631fd66cd85f8d15552697c",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-anya\u002Bsonya-ordinal",
+      "hash": "9b5a0278a55cb5f59697a08409d85800b08d66e8e49a4d86ef3b5981a6619e55",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-anya\u002Bsonya-swapped",
+      "hash": "518d471d38d5bd34284ef3e855348c58e670cd035a99f8ac36090c3b188a76cf",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-anya\u002Btimur-ordinal",
+      "hash": "3c9fc04375adb7511ee4a322fcb0c13ea0b2521beb6059e0c9baf771464c5ee2",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-anya\u002Btimur-swapped",
+      "hash": "c913d5e4d037e1ecf20e76cbb9bb996f05aff4e45fe143ee451eae887fbcc418",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-anya\u002Bvera-ordinal",
+      "hash": "54b661de1b65b4028a9138b5778c1a62233209ae595f12b1e971c3383a415ec6",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-anya\u002Bvera-swapped",
+      "hash": "c31abc757ff27dc0f513f2465efddce117cd29c9187a015bf86255261cc019ba",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-lev\u002Bmisha-ordinal",
+      "hash": "ce5710a6234fbd609b7b479143ccbe981a7f59d3d37a27df965f2d63ad759ceb",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-lev\u002Bmisha-swapped",
+      "hash": "c39317c7ec67f98c9358290975ce5e16ba5bc0ca192583fc94a36337a2a20217",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-lev\u002Bsonya-ordinal",
+      "hash": "7c3b75105b2e5f415c761322ac3191f3d4b6de85e502181bf08dfbfafb4d4e53",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-lev\u002Bsonya-swapped",
+      "hash": "c4fa802fd9d97f08c6788679c79df7400eb09b454711d9132df6a1ddeb234b77",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-lev\u002Btimur-ordinal",
+      "hash": "b24cfe62045ce55e3efc4838e8d706caa44d2b06f0ea463bf8e60fe74d5aa5e2",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-lev\u002Btimur-swapped",
+      "hash": "cc361a8799ff4e2b0cd98fe807f246046b017e9d268b4f4b69357806b0fb110a",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-lev\u002Bvera-ordinal",
+      "hash": "6845a1ea4773d78e84f3673a02b7df25ce00095e82b463599b97aebdbd17ea20",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-lev\u002Bvera-swapped",
+      "hash": "0836b66c135ef77ec1d4c3909d4a379981b23018491f043baa39cd914e73923d",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-misha\u002Bsonya-ordinal",
+      "hash": "41bb3a0b81fc138ce1967864d9652292b6e370f7111243d53bdfa41cacae192a",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-misha\u002Bsonya-swapped",
+      "hash": "4e1e37c558b2d8c7f53b246e1bccce832e4d2677425b5e8083193db66f15fdab",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-misha\u002Btimur-ordinal",
+      "hash": "02a35f16cd043e99bcb14f768b7c0671207d0907c044ff04a9c8bf84cd0a93da",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-misha\u002Btimur-swapped",
+      "hash": "a4da090cad71e019c1c8558bf2780426d7ad338e253446562024a6992119dd77",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-misha\u002Bvera-ordinal",
+      "hash": "653e12bf347071f2a2784146b6fc3124f246916987b131e9307db7648f33fcee",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-misha\u002Bvera-swapped",
+      "hash": "e094912c20782e73c530d109d02adf2b85ce28329dd25e99ad58326758f9f82d",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-sonya\u002Btimur-ordinal",
+      "hash": "79e7b364ed3167f0f76620e8337bc623d4e5d2af1ae0331baaf41b048ad72334",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-sonya\u002Btimur-swapped",
+      "hash": "0b8e298e60fcc54acb2f6fb508e226b190e2c71fb36e9bf34d5ae798d60561a8",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-sonya\u002Bvera-ordinal",
+      "hash": "c0866bd3db778a9ddaaac29221a99a47870969d0cd51cc51b1f92cfb69bab653",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-sonya\u002Bvera-swapped",
+      "hash": "76b9b5e4e6616d204ba02cab4f40ab96aa854b9a705880fb993de4448e4f58ea",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-timur\u002Bvera-ordinal",
+      "hash": "f541f1a31d53767a3c9e916f4b4dda984f2cdcf4cd5114135a4c16bd6e74fdc5",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "cold-s101-dispersed-timur\u002Bvera-swapped",
+      "hash": "274a9d244ec4c233bb93177464645a37dab48c11a0e68843ee627c9c8f07cf4d",
+      "geometricTransportCost": 220
+    },
+    {
+      "id": "hot-s1-compact-anya\u002Blev-ordinal",
+      "hash": "7927e98f4ceb3039fff96e6373b5ff6c47bca40158da90b54347b7e887969a2f",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-anya\u002Blev-swapped",
+      "hash": "f2a8bd1aa3824bf6357361561f54f08a6979587563cfe6421855cb7c53f5c71f",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-anya\u002Bmisha-ordinal",
+      "hash": "e689d7eec1481e204afbb903c46e2aee887254ab4968982a02ce6467d8bb9037",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-anya\u002Bmisha-swapped",
+      "hash": "f1dc5e6b9185d76e41ff9e6677468ab3f0c8637ff701f07e46d12b6a7bd2d752",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-anya\u002Bsonya-ordinal",
+      "hash": "f1695c81c5a97b6492a1196647ec5ac1ade23387ce2711d497abb39b962d3912",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-anya\u002Bsonya-swapped",
+      "hash": "fba05a7054979b32e097f6e9b9ed4f8ce8fac6ca496b46716a53ebd43773f721",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-anya\u002Btimur-ordinal",
+      "hash": "f97726aa8f8a8904e3138b20b7084868454b3fd54f0d779e453ef5c7065a169f",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-anya\u002Btimur-swapped",
+      "hash": "7ee72bd71ab37ed7bc98161d5bdfe71716d6d2498b3c5d48a65286123cc7429c",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-anya\u002Bvera-ordinal",
+      "hash": "0e0e1b5c23db4c92574b38cffe45cfa8aa07f0e8e5760379bc0ef88c7d52513f",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-anya\u002Bvera-swapped",
+      "hash": "3f0c50255c7cadb25d422636e9bdfedebc248a2abf4eba2036681e66b3641e78",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-lev\u002Bmisha-ordinal",
+      "hash": "a8b5840a9cbf3109d31c427e26d044b24a99e8879591e87fc973f21ca122d374",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-lev\u002Bmisha-swapped",
+      "hash": "675ede1fc90525d214be0c8a1f0693419e7b6926c17ccc8d8705a9a0cd2dfe97",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-lev\u002Bsonya-ordinal",
+      "hash": "3e775220a64ce4458c919fe3ee834635d324c2f83570a46c39f095dab498dcca",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-lev\u002Bsonya-swapped",
+      "hash": "84eab25ab40462d119bb8d6238ef619a677a73fc8634eabfd619005b9901d29d",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-lev\u002Btimur-ordinal",
+      "hash": "7c269d3b7da30cc20ca276d27d88287da3857054ed35993562cf5d9c4891290c",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-lev\u002Btimur-swapped",
+      "hash": "99a8ac5dc4807e5b5315e2b72c8c48a8888b4346a0e306fd618e238bc8ce67e8",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-lev\u002Bvera-ordinal",
+      "hash": "bd6cf841efbb9c8425146a19b476b99810e4eaddf63153d45226edc9a6d39ec1",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-lev\u002Bvera-swapped",
+      "hash": "3321a45ab53423084b6f47228fd07cc5fb425918fe87fe7a672f112bcba1e31b",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-misha\u002Bsonya-ordinal",
+      "hash": "6baa0d1e416c8211817191b326b1b2c7133fdfb53030409928853bb5bf034e74",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-misha\u002Bsonya-swapped",
+      "hash": "afe7a44d4614c664a4881cd07aa3a99b8cd797269d7ad35f435fa1756595039e",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-misha\u002Btimur-ordinal",
+      "hash": "b5e9d4913f189d0565c6766e3ba99d3a6e1040941c8ef2d2b2e79cfb018ab70f",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-misha\u002Btimur-swapped",
+      "hash": "d568e480d5a41351dd527943db2c3e64cc9a00950694918320faf671a68abf1c",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-misha\u002Bvera-ordinal",
+      "hash": "8a4213712f5297d23e83b466b13782f7e471effc5698d5e5006d8a740b363143",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-misha\u002Bvera-swapped",
+      "hash": "a29ddd5eab91d69fe2e3ca8f7a81f560c56fb2386189d8b645e901dcdaa69875",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-sonya\u002Btimur-ordinal",
+      "hash": "af48cc0a2d292e88d13788878f44312a24c4aa94c49e05f1275ee44d7874dd6e",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-sonya\u002Btimur-swapped",
+      "hash": "4159b3a18f524fac9556bb116e2d0e99eb0c31af534f194dbb424781f4106275",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-sonya\u002Bvera-ordinal",
+      "hash": "89109c9585d1c0e614e10bd5c90b80d616a0b3ea5b97f2c2356214154ffc0632",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-sonya\u002Bvera-swapped",
+      "hash": "2e2e82325d2ba7ad9bd44270a405d9686f80121afbfc25ce882c03afcf9718ad",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-timur\u002Bvera-ordinal",
+      "hash": "b39b75a7a44bc43949f0238b5b8d6d0326f2558ff25248d728cbf00ce5a4c395",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-compact-timur\u002Bvera-swapped",
+      "hash": "652c6015e6e7922b1b290df8c4a00764c8d971d426b6f48cc3e4dc2a6aa567cb",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s1-dispersed-anya\u002Blev-ordinal",
+      "hash": "f73505c6121f58562cb2765284ea319fbbdcc8aca9cc1e9843cf086336c1fcc2",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-anya\u002Blev-swapped",
+      "hash": "d0d344df7c150f3d54d77bb1b5f547c41dd99bc462e2ca5390cde2b0f1893a50",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-anya\u002Bmisha-ordinal",
+      "hash": "d0cf7134d6bdfd59689a135c4ad446c7fb108f3f8a5db87c7f26afae17dfa67d",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-anya\u002Bmisha-swapped",
+      "hash": "9d736d23fbae6b3f2c173f4d7611cd8194c3cc8a6162448346262afcd78c0d10",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-anya\u002Bsonya-ordinal",
+      "hash": "9655268d35b154439a3c49119bb2c7697f2a6584ff8be2b59abfdb617fdd0e34",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-anya\u002Bsonya-swapped",
+      "hash": "9d8a226be94f0dc9123b84ff0a9ff9b6a48f822378e18c625dade8d882b21edd",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-anya\u002Btimur-ordinal",
+      "hash": "b06f46295f1523f1691d90d7aad2f67e8000791d9673aaf066709433908ada6d",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-anya\u002Btimur-swapped",
+      "hash": "9467aca76290ac6b0bef1387ef5f102e17ed5fa50828404dfefe9fe08dccc107",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-anya\u002Bvera-ordinal",
+      "hash": "d4b18670be464a01d34641f306baec75be317e560bacf53db804bdb7c90849ea",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-anya\u002Bvera-swapped",
+      "hash": "59e0e7eb4514838aa3e0cea3878808690cb0ddeb67c2e454e3ac11a364917e42",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-lev\u002Bmisha-ordinal",
+      "hash": "f99eae24ab12f6784c25d4c79931580c613566c56a99ee653a829e9383a515b7",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-lev\u002Bmisha-swapped",
+      "hash": "32ddf5ad62f04edc59c265191238e2498ddb5c1db76553334f4d84dc76fda201",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-lev\u002Bsonya-ordinal",
+      "hash": "720430cb42de6e310da7d09012774d32ab75f233798026dbb82f9af26e1848c5",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-lev\u002Bsonya-swapped",
+      "hash": "0688da53839ee38fe04828976d4cc7a5be8b7c434bb638690fe34b15da67ce71",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-lev\u002Btimur-ordinal",
+      "hash": "04957318526145cfe0f4c0fd392fe1e7def511097781198d25934892042b8684",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-lev\u002Btimur-swapped",
+      "hash": "c90cf48f65161ae9f0c8e798af3f0f7be74a672f58ebacd19a70590774647a42",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-lev\u002Bvera-ordinal",
+      "hash": "54ce0ce205221956a77f48389d66dd7602ddbafad166fb0f6e35be18cdcf611d",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-lev\u002Bvera-swapped",
+      "hash": "d2c8834d30b234a119055a2eafff4b2d2dfac306b51f58340710f5dae83aaf12",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-misha\u002Bsonya-ordinal",
+      "hash": "102d18312b045ecf83928b44241be4834b2df2be074cc96b85511b921b1157c6",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-misha\u002Bsonya-swapped",
+      "hash": "38121ebe97050d97116cc81105b3d898d5881e00b4052f0eca3097cf62427d2a",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-misha\u002Btimur-ordinal",
+      "hash": "f8a53916fb528a53ef88248188da57957eb4698e8689dbf7487eeb19bf5a576f",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-misha\u002Btimur-swapped",
+      "hash": "7a5ca7fe51bca029b4e7c125315dced9ceb5b8becff366ebf11129e14f27411b",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-misha\u002Bvera-ordinal",
+      "hash": "15ba308e66d99c4e43f7224d0eded7ac9c125e6fe150fdea681f74f1753520b1",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-misha\u002Bvera-swapped",
+      "hash": "3979b77cf69fc72aa44bd5577d51d3ae1e7f0aabbb482b264d83f8294850cae2",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-sonya\u002Btimur-ordinal",
+      "hash": "e2d60ba7737631173430405cf5c5d5d1bdaecab46612fccda93523cfdb93c849",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-sonya\u002Btimur-swapped",
+      "hash": "f3e6e1a78776ce9c785b4c10297f61090ce2a51dd7e603ebb65ee92fad91939f",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-sonya\u002Bvera-ordinal",
+      "hash": "039e7a5f8a8e34f40c5b06f9febb0585f146c4bd90a20f05b58a1f09826bebd4",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-sonya\u002Bvera-swapped",
+      "hash": "965f83b267d26693637cae17d336bf3e0ea3ab18218b3754a732fd74c81c5fcf",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-timur\u002Bvera-ordinal",
+      "hash": "f9044309043caf8c0007ccca720d9d5a748025134726e8476598c27f83368aca",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s1-dispersed-timur\u002Bvera-swapped",
+      "hash": "c89b611031f548e779ea3e229a8c22833f927ec8c7015d5dde056f7a7ba26b0a",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-compact-anya\u002Blev-ordinal",
+      "hash": "42e2ddf30aa823a4f1bdbf9066d74b8d91640ed96f6753aec663c35a18c045a0",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-anya\u002Blev-swapped",
+      "hash": "7770af1f8bde8fe26a1995ebe2e478b496abbccb1042fc62b34e4297afcf1cf6",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-anya\u002Bmisha-ordinal",
+      "hash": "f622d0c19da4d7f6d40f725f098a13234b04ce25ec1bc34a28b7b3d61686bb00",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-anya\u002Bmisha-swapped",
+      "hash": "83a144bbf8d0d88d44fcb0fa4aa32519cf3069738a9676a3dd253cde66f0fe0c",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-anya\u002Bsonya-ordinal",
+      "hash": "391848835c4c8f6a7efd0e80ff096e31567f5c89ab78c1457e7edbe6b0ffd4ad",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-anya\u002Bsonya-swapped",
+      "hash": "37141b1befe40184767136cff3996a40c2145e6662ee150a2765d8e9df978507",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-anya\u002Btimur-ordinal",
+      "hash": "4f516885fc3becb9a90f7489f4e9890eb0b460787b8d963a9ab938fbaf38b976",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-anya\u002Btimur-swapped",
+      "hash": "34fc42de372e95d0eb70bafed18a89ce83852154d00a843a943a38b5eda86c3a",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-anya\u002Bvera-ordinal",
+      "hash": "96d15ba210663396483a5cf6c81e112c39a7a61c4c1bedcc8b50180d7d392577",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-anya\u002Bvera-swapped",
+      "hash": "6b45f6e66bbdc08cb79111089473f6f91360681dd57bb6294934b605435dee32",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-lev\u002Bmisha-ordinal",
+      "hash": "bd4247354d9f2c538086144390e2547bf311aed838b624f2eea2a200af47fe50",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-lev\u002Bmisha-swapped",
+      "hash": "957b162ea23267c0e22a812aea0aad9f18d4a799a73ab5416d89fd9570446db2",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-lev\u002Bsonya-ordinal",
+      "hash": "b1f974e53470a8a3b60208e1de34d10eef7a195faa1fcf8ae5646825e03f9a47",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-lev\u002Bsonya-swapped",
+      "hash": "dc424742dba80dca715bc56332daefe11337c6057b3f670362df46fdebcb7028",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-lev\u002Btimur-ordinal",
+      "hash": "05e20b7908dc06d4b2c5ec20ee6691c84435aaca23d80f5bbdb82f43b1875283",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-lev\u002Btimur-swapped",
+      "hash": "ce2e9e9356b8c35b467b4e92564b1d9454ec3c43a7950cb609da6c9480343b35",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-lev\u002Bvera-ordinal",
+      "hash": "1e231cfc1117226bbb3830124efc99e4a6e7c9eab734f743758f7aceb97e1358",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-lev\u002Bvera-swapped",
+      "hash": "ced08ebd11cd385c606f6d87b35e5d9b89a0e10de3c851ea6b9b640dbe7799d6",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-misha\u002Bsonya-ordinal",
+      "hash": "8f4eebd7eb99d2b38b02332eda0b44c0a1d234e108c328f611a8f4b751e4272b",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-misha\u002Bsonya-swapped",
+      "hash": "807be7cdfc3d034528e2335dfd7519699baf3ac172a66180dba6062e46f1a8d5",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-misha\u002Btimur-ordinal",
+      "hash": "c86a68354245b075aada9c22d0011fff660424d37ce9b9a8c4eba865d55ad4a4",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-misha\u002Btimur-swapped",
+      "hash": "238d9b5db31c4751c9ad3eb82ec129bb050b9e6afb94255f7d9111a6ab1e83bb",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-misha\u002Bvera-ordinal",
+      "hash": "c60b8d0cf6a2a28d1cb224ae4b12693870483644c56dfdfa44f9bcf9a16cc8b9",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-misha\u002Bvera-swapped",
+      "hash": "b18bfb6fb815119214b67a5abdc21f976527898ecdd08fc959d57f5c61ed66d2",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-sonya\u002Btimur-ordinal",
+      "hash": "1fbe90fcc51c7f6d75d01996157e6431a669797801568f3630d19fca4710af00",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-sonya\u002Btimur-swapped",
+      "hash": "7f9a09fe7ade562554f3361132a800aca63566b9be0c08813df4eeb495277ca8",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-sonya\u002Bvera-ordinal",
+      "hash": "ba083e94de3c833ab1d77907b1f6ffe572bc4c456977b731e227e1afa7e4f090",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-sonya\u002Bvera-swapped",
+      "hash": "0d55e1f60f6f91a3eb048b9dd90d20d098e550363dba5c4cd9388dd33a9b5892",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-timur\u002Bvera-ordinal",
+      "hash": "18b3085c17724165fc04a5df95b0ccd0ea86a5f22b4aa0bf0f0ebf85e779ec00",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-compact-timur\u002Bvera-swapped",
+      "hash": "81f44e1bfaf3a167c0754e0cdd9c272686500eea74017a7af1a83181d6ffda97",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s17-dispersed-anya\u002Blev-ordinal",
+      "hash": "fe774d068ec5d6d7c096be855ba141d922b2f4bdce030ebb9c42edd7815a6ea6",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-anya\u002Blev-swapped",
+      "hash": "0cf9d40f2a618e58a2146fe72831cf90d891bfd60d43321617063240daef67d8",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-anya\u002Bmisha-ordinal",
+      "hash": "6b9d9c3e7a4df9d85af2e1bc97f592fb9aacb98b838554ac7a9ad029f719cf27",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-anya\u002Bmisha-swapped",
+      "hash": "9992e423216c6fd6613360f0d99784d7c1df3ca8c9737bcd06f49f6b869ccf2b",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-anya\u002Bsonya-ordinal",
+      "hash": "0f8a35f55bc8880e721de8e7147a62b717ef498e7808fb10acf7529cb0ae04e4",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-anya\u002Bsonya-swapped",
+      "hash": "fa42fc41776699c68915e8d02a542ddc373d298e3cbf41cdcca8267e2009f92b",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-anya\u002Btimur-ordinal",
+      "hash": "add6cec0a782f6510b361ae00a8875aaba8817adc341eb6e6980ea1706c3b37c",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-anya\u002Btimur-swapped",
+      "hash": "67455efa6bdb37805eefeb84332fb9af6e6ba271aad7a2a1b03feecd16077755",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-anya\u002Bvera-ordinal",
+      "hash": "1cef098ecba49088c0d89f3d7654193f92b96bc2ba7551da261636de4c543a91",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-anya\u002Bvera-swapped",
+      "hash": "17a6f3d4162beab75ddf0daac10c9dd800c70af7d75a87196d0669b36a2abf3d",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-lev\u002Bmisha-ordinal",
+      "hash": "90331e6a88a5d32f8e77d4005f3e80958038ce5e131a4ca84a9cdc108db667db",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-lev\u002Bmisha-swapped",
+      "hash": "2a33e70f1739e87036c0710eee46d0951a956f34752a84e98b7cd16a831adadf",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-lev\u002Bsonya-ordinal",
+      "hash": "18e5cb04e4670317806f8320d0341178360b87892bfd976063195d955c4b8751",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-lev\u002Bsonya-swapped",
+      "hash": "a4f84ae61de24e3cc1abfe1bea32ab7edb69cc9c33507b092f99ca40857ded39",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-lev\u002Btimur-ordinal",
+      "hash": "bd4997413ea8a3250e89ed3173f63b4992b4de263346a2afb0625327f9464283",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-lev\u002Btimur-swapped",
+      "hash": "7de53e56b4dbe5a07d24fb70c71edc49b16790c052d3a111e4dcaf2ec7a62a37",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-lev\u002Bvera-ordinal",
+      "hash": "35e052b0384052309fa1a9dd059e119030c5cad47dce3e3a98b777c12d1346f8",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-lev\u002Bvera-swapped",
+      "hash": "518f6a49c0a68411a317e81e4e02a966e17ae06206f00dde4b771bbaa5f0f305",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-misha\u002Bsonya-ordinal",
+      "hash": "6b85fa6bbe3de6c62d190746a96d7175c638693d29e3c0eefa78e9af7a2a9675",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-misha\u002Bsonya-swapped",
+      "hash": "5b9f5cc74ca7942ca4e433d8e5233f8728573467d1dec358eee0f7e501e7031c",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-misha\u002Btimur-ordinal",
+      "hash": "5ecb14562c2faf1da9f6781df4a0fe4427d08da0c31745fd958460306c160694",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-misha\u002Btimur-swapped",
+      "hash": "f1e2cc0fe20a3b42149e3af0c502e5750ec0ce5b43f4706976dc87e293e36001",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-misha\u002Bvera-ordinal",
+      "hash": "04f3c18a5da7d596c98f62a9eb74fd4bc73e081864ab74c9b7e4397b282867c9",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-misha\u002Bvera-swapped",
+      "hash": "7243120b6edf6f9801f10e176c23a71ee74522ed525c455ff170ec8ff4d00f8a",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-sonya\u002Btimur-ordinal",
+      "hash": "27c2d8327f38be85702438a32b96fc1114ea0084d850c8d4f15258888c4e96b5",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-sonya\u002Btimur-swapped",
+      "hash": "304bebe2a1656646bd0c3d55320bb45399a2aa767d4acefb6368d31e6b2e8ec1",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-sonya\u002Bvera-ordinal",
+      "hash": "150a4ab4b023963e7e1fce5c9e34f2a39f6e1e14f1a0e35b061c51f7b83f6ed5",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-sonya\u002Bvera-swapped",
+      "hash": "d6d9f52e8fc3ee38027c45956d0bf1b577c12275dc2f62e3a69195e00abc214a",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-timur\u002Bvera-ordinal",
+      "hash": "fc52a64531e541fb8cb9c60b646a67fd8b2e2d9fc7947a65333fe4963efa7dd3",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s17-dispersed-timur\u002Bvera-swapped",
+      "hash": "cfb7339ae363653cb5328dc9bdd9e321361a3cdcee6ecace5eacbc58535fced7",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-compact-anya\u002Blev-ordinal",
+      "hash": "6df27fd96b61c3cf41abd240d7aeab6d5ff45945af096100e0dc41c585eb3426",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-anya\u002Blev-swapped",
+      "hash": "0ce43a5f3b069e8f778f9b4d2449924b78f0155c640c7c15ce54a062b1360939",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-anya\u002Bmisha-ordinal",
+      "hash": "2cb850d1ac3306e241ddb43cecd8aa7fc2a2ab8894e5e08a2145066d8bb3b003",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-anya\u002Bmisha-swapped",
+      "hash": "207bff49a08bb3e2a708d2eb150fedeb5b98f426f00a5502eaf117a79b1f9141",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-anya\u002Bsonya-ordinal",
+      "hash": "252b3d00df4d855c58eb7148955628ccb9a8af64fb5b5b5cb39d627f1d5f41bd",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-anya\u002Bsonya-swapped",
+      "hash": "70643ff6071e4e730180608a33df1248c7c53e83b26c82b11742ce6826df936a",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-anya\u002Btimur-ordinal",
+      "hash": "f1936222323f2a24ceebd68271abad84234160ba9e18212cdacf0cb38c5a3e8d",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-anya\u002Btimur-swapped",
+      "hash": "c8b91237ea5736540adde7104729e0a2e807c679af5ef02c1f2e3bf5fa49f405",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-anya\u002Bvera-ordinal",
+      "hash": "7f208c5ddccb23e97e4c0b09664f13de8f0ed904b756a57e64f902fcbdfd89c0",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-anya\u002Bvera-swapped",
+      "hash": "766f0fe94211746527be67b6075bc030102f6f13b04949439030822102a5c592",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-lev\u002Bmisha-ordinal",
+      "hash": "c9e566bc10e53e545cb9c1a42278e1d4e3469796f66ae174a3e59d5b983e27f1",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-lev\u002Bmisha-swapped",
+      "hash": "c94e4df76a0408f5c0f57be00ea3bb9b308c66456e301024b7f0fee257b89055",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-lev\u002Bsonya-ordinal",
+      "hash": "bfd5c878295f1371379f2efd269c7526c9cf6f54f053b8c2c17f472697bbb431",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-lev\u002Bsonya-swapped",
+      "hash": "c2eb17ca9c9fab250ffcb817249a37003747c4e6d15c717c4288e2df6384fac9",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-lev\u002Btimur-ordinal",
+      "hash": "994d47fcd0195abb9f7922964ea77bf2bf7550a789bbfdb6f5bfcdaeb1dd002d",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-lev\u002Btimur-swapped",
+      "hash": "57d1a445037b01008048d3055c58091f84915b8db98bcfdfa945bf40b628c259",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-lev\u002Bvera-ordinal",
+      "hash": "2ecafc53045b65c142f6c64f810da378aa7f927b6b66ea3ac7f497a63c846246",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-lev\u002Bvera-swapped",
+      "hash": "2b407f1780bd9f26ae880aec50e5a28bd3c6673fdefc3fb904adac879b1d4b2d",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-misha\u002Bsonya-ordinal",
+      "hash": "335b02879539f7c385ba6238d423075582bbc48e35b937a9e0999475ca50c861",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-misha\u002Bsonya-swapped",
+      "hash": "cb6be65ead68c4a23edbde9bd0f71d567bfa537e3fdec17037c860f921dab66c",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-misha\u002Btimur-ordinal",
+      "hash": "cc1adc68bf8e2219640667d8b02a54d77179d56800901b00a7368d6d1ccb9bdb",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-misha\u002Btimur-swapped",
+      "hash": "1ec79b0de2724f177cf702003ea34b85ec42a16766dbe2c53359c743a92c8d97",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-misha\u002Bvera-ordinal",
+      "hash": "4932ca422b4c52e32705779b4564fdd79b33854633094c90ba0d3ad85d3e47dc",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-misha\u002Bvera-swapped",
+      "hash": "8dd1c063e931f4fcd34d9f79e7070bf8250faff1aad32c095abf0895e0b71290",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-sonya\u002Btimur-ordinal",
+      "hash": "e64c7728e25c52b55f0f23ce690c6829f631dd3337008a52e415877bd5b9b1e9",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-sonya\u002Btimur-swapped",
+      "hash": "71086f3941ed6ec832a45b451a0feb8516e6bd5c5af9228aceee8fff6c5f753c",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-sonya\u002Bvera-ordinal",
+      "hash": "efb8f194831381a0bf313ab43a257de54ab2f72f33bc0185ab8db35c2785fdcc",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-sonya\u002Bvera-swapped",
+      "hash": "0e1e34a7b3c8fd1ef8c7a543807483db7f7273a6c5b183485659a45c836800e6",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-timur\u002Bvera-ordinal",
+      "hash": "4b474f7527bc61ede310d7ac2ccde15d11cd8adcac9be277cfab4638713f278a",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-compact-timur\u002Bvera-swapped",
+      "hash": "893c0e199a101e2f7347a1757102c71fde54bd513e7b873a4b056453d7cc5494",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-s101-dispersed-anya\u002Blev-ordinal",
+      "hash": "d723b5cb243a3a475b2d12dd0d208e43732de61afb448e82298ae6ac6bb5d8b9",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-anya\u002Blev-swapped",
+      "hash": "1b93fa8fa086b524d0d78f6d14309097fb0781099dfe7a3db330c9f060f80078",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-anya\u002Bmisha-ordinal",
+      "hash": "16a9a64983f218fbb4c8430b5ede5c582bfed61fb8904f6b82ad71d7e7ae7329",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-anya\u002Bmisha-swapped",
+      "hash": "23fcd8dd74414315c5036ec4b490ca163e6c62b265abefa86e944ed682ed521e",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-anya\u002Bsonya-ordinal",
+      "hash": "b1a529a79fd870b4ff8d771d12a682843424e98944baed9615b6c5a35e9f6614",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-anya\u002Bsonya-swapped",
+      "hash": "38b4e468701ffc5215086fb4df1c71f9b7e8bc08dabb411d619ae27366c426ee",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-anya\u002Btimur-ordinal",
+      "hash": "cd3bb8ef1218f6170ee14b48e5fad7de84c6c39286edf69a1f766d65f5b30daf",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-anya\u002Btimur-swapped",
+      "hash": "528fde751cb6d2faabd702bf1043f2bd878782afb4fb027112ee33f5b17d72dd",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-anya\u002Bvera-ordinal",
+      "hash": "9c7a505f288d0fae0400dbb0dc152b2a6be3ce8fcb08dc2e83d9d37da434d1a1",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-anya\u002Bvera-swapped",
+      "hash": "370be762b117c34cf7013cf24a37d68aaa4eca7cb8be4606ffb9d46c8fd1af55",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-lev\u002Bmisha-ordinal",
+      "hash": "63c5b51968320a54e85b043e85a6130dc1038d698281fe26c3eecde94c192510",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-lev\u002Bmisha-swapped",
+      "hash": "7b1951f0aba963993e0cd4a13392e349ed88971c10e32248d3c8337fdba1f4bb",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-lev\u002Bsonya-ordinal",
+      "hash": "70a69cce70889ba673c3621f1cb9f0213ce61e742ab7c1886e4289b8c43c385a",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-lev\u002Bsonya-swapped",
+      "hash": "dc5a7167f596452d2673650518d0892da69d8e86e6b6dca74205cf19741c3d74",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-lev\u002Btimur-ordinal",
+      "hash": "37bfa627fcb454dead38715f7d7054afbac8684af8b11b713cafb35c750531d9",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-lev\u002Btimur-swapped",
+      "hash": "72fecac35a31ff353363c47adf20f27894083ed5ef84a910c7840dae677e8d2a",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-lev\u002Bvera-ordinal",
+      "hash": "b5b5a92f64afca9be3e90f68887d1e7d85f8a9646b82e6530d238e205e33afbf",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-lev\u002Bvera-swapped",
+      "hash": "1de64804e864ce625f251e5c80b2c356bd84c862e493a6fd79101de08b1f441e",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-misha\u002Bsonya-ordinal",
+      "hash": "2e092f650583cc23ad0403db3f3cf52548d6dcdaa8835723e0c1f3cf63bbcfb2",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-misha\u002Bsonya-swapped",
+      "hash": "d530d4d08c9ef377f79076506a91b79d4ae0d8d5fb8c81e7b1639bbd5d16d722",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-misha\u002Btimur-ordinal",
+      "hash": "37254e02b7000f8d70fe7f9b0f8e7c3688589a99cbddad9064ed2faf0f100a4f",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-misha\u002Btimur-swapped",
+      "hash": "67260690cb00942bb4bb39794d670a2e4ed4726f1ff41ce49632a836a782f01b",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-misha\u002Bvera-ordinal",
+      "hash": "d8fe2bd6c52f08567bf86470d2dfa11f0ebf006dd0e94d65ae83d2f380db78a7",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-misha\u002Bvera-swapped",
+      "hash": "652fd2eda46f64b10b9ab0c4981dc8a43d11324027e6c8162a49a08ac6e00cc2",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-sonya\u002Btimur-ordinal",
+      "hash": "383373df63c9c0811ede9f365f70e426c43489b14275ccedd70c540f10b0e628",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-sonya\u002Btimur-swapped",
+      "hash": "d3431f41a97eb5901809aa04295af272e858fd79e136aeeb14aa8bc3e00a3b85",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-sonya\u002Bvera-ordinal",
+      "hash": "459c70cf2548b266fc7c429f326b739cf80cb355f60471bf91ee3e199634b9b4",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-sonya\u002Bvera-swapped",
+      "hash": "f1058eabd7e48b7ac15bc40beee9ac259fbf1c608864583cbd00306e776a200a",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-timur\u002Bvera-ordinal",
+      "hash": "4a28506b7439ef5bffe8787737267e55aac6f3804ccda2c4a477adb185aa9954",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-s101-dispersed-timur\u002Bvera-swapped",
+      "hash": "a46f1de91e21a44d431e82a78168d708f98dd482c4cee9d5aca0af0e29220e78",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "mixed-s1-compact-anya\u002Blev-ordinal",
+      "hash": "6a2bf987bfe19b26f03577d55a2d0d8c8bd12e4acbbfffc48fa926b2b01776f3",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-anya\u002Blev-swapped",
+      "hash": "1faa7df636cfb96990c27dc29bd077a0e7809bc1e87d0d7a582f17ac33fa22b6",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-anya\u002Bmisha-ordinal",
+      "hash": "169f24d574cff47402255165a9cdedeeb971afc4e94855b1989c39bd4f7b6a2e",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-anya\u002Bmisha-swapped",
+      "hash": "30273a02011369ccca509619df0d8c2ee412621413cf61bb9659fdf378cf97ae",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-anya\u002Bsonya-ordinal",
+      "hash": "ff6dc87b6ec600222dbb93da7cdaf84b1c79724274caef6fd439b76ef14a1944",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-anya\u002Bsonya-swapped",
+      "hash": "3586d336b304df064843ea4a01d42d1dd18efc27b4abc30601f11253d248e357",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-anya\u002Btimur-ordinal",
+      "hash": "5ac825639cd7c9a22bae98dd060753fa48158976be603935bc1979743fbc3072",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-anya\u002Btimur-swapped",
+      "hash": "81ef30e3017dd3c4f5965c51a34fb7ec39c2427542d268585d2a77aca6d1dc0e",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-anya\u002Bvera-ordinal",
+      "hash": "c62ba44fe53602f40b11b2c626356a97071b9472a4b28c1741370969a40fb393",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-anya\u002Bvera-swapped",
+      "hash": "14da0598b35a2e8e35a54762412244ef4e67aaa39b021402ef2d8dd218ec4112",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-lev\u002Bmisha-ordinal",
+      "hash": "0bd502b1d599b1996ca8a909116d78233ea441cdf32330e7fd81b5fe40a954c6",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-lev\u002Bmisha-swapped",
+      "hash": "060915fef31f159b245b6d392e52e16d37c87409c5eaae6270a0e71508ebb465",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-lev\u002Bsonya-ordinal",
+      "hash": "d7edc64cede5f02d321cc2b10551d658b7183f7de39e798f24530bd5f3c75295",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-lev\u002Bsonya-swapped",
+      "hash": "54f4246341d748cfec3631a7d88aa9b179370b26c88af0cfb5eb97a3f202fb25",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-lev\u002Btimur-ordinal",
+      "hash": "eca10184baa3300540a51b9aaa91c53487c78785c532ddb0f8552aa19a247026",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-lev\u002Btimur-swapped",
+      "hash": "d98db7720562176ac6245ad7e1e2fcb1652779ada9ae6eceecc0bad890d5fdaa",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-lev\u002Bvera-ordinal",
+      "hash": "33ffad4d160bbb30716341bb457194f36893b096a99654244d17aece9a4867c4",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-lev\u002Bvera-swapped",
+      "hash": "05e697bea3e6c1698d1afa7a72f000ced2c55a0def46154ba3fd7ce7e800f4dd",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-misha\u002Bsonya-ordinal",
+      "hash": "7bccdc76d4f5662b3c70556b1e9f553d7bbb6382a978d8aa70408a7532f6bb10",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-misha\u002Bsonya-swapped",
+      "hash": "7126fef4123a4c0bdf78fb34453de18d7554a4387a87bd343e20e86cead7b581",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-misha\u002Btimur-ordinal",
+      "hash": "1ec216a03312977747fd5fd099b3e100dc619ddea0d90c230f9f55ff86750af6",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-misha\u002Btimur-swapped",
+      "hash": "51c7de4cc08660be2ca88b8d7c208a84e9854e21de781f253a686d293ec818da",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-misha\u002Bvera-ordinal",
+      "hash": "69912f61dbdbb87ae61612053fb449b277e223fe29e889d0c4d950f38de36713",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-misha\u002Bvera-swapped",
+      "hash": "5c046aedaa6407a44b9dc344d592c11c824a77293c2e0e91069e6bca27edcf48",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-sonya\u002Btimur-ordinal",
+      "hash": "c5ad5e0fc060c4a999bcb94c1ccf8d6290988e7518d313373a31cb575b00fd45",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-sonya\u002Btimur-swapped",
+      "hash": "19c68450733cfa9346c0dbcb03208cd296b893765071709596d39703181ceb33",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-sonya\u002Bvera-ordinal",
+      "hash": "ee24ef368c33137a6f9214ab45c33632d113a6259d626bcae72be2e84f2bbbdc",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-sonya\u002Bvera-swapped",
+      "hash": "f5632bb423786ebdd9acd5ace094d03a0289d75bc296f7accfad29c5779d21b8",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-timur\u002Bvera-ordinal",
+      "hash": "4a42669839d036a4ef0bf877bc054c8213a64359d2b82f98b2f5d66dc212c60d",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-compact-timur\u002Bvera-swapped",
+      "hash": "0f31c8c2232ad1ca48973b92b952b6e5d283d02ddec5c6fe20f4f4c08c023490",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s1-dispersed-anya\u002Blev-ordinal",
+      "hash": "37115288cab1d8eec12435186143f7dc3a74f598b852765648e2d6f4a59b9c3e",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-anya\u002Blev-swapped",
+      "hash": "befeffa3bf950b738e1e9c86bd0bd2afaaa2f73bfb055d0feaca2ae0839fc066",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-anya\u002Bmisha-ordinal",
+      "hash": "275502fb71e13deb71016532a2ee8e8013fd74d3885cc5d72c83e1ddc61fc047",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-anya\u002Bmisha-swapped",
+      "hash": "aeae74b7926866de9623c174224228b58fb08a294d24d5fd2a83c228d4441ef5",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-anya\u002Bsonya-ordinal",
+      "hash": "e59f544eb9d31c3487a2d9640ec07a01a159ef186798c32a30692bf4bd77ee4d",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-anya\u002Bsonya-swapped",
+      "hash": "2f16832d737087b013997ae385d758cf5801c63bf3b7a4a9dbe2b1959d16d719",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-anya\u002Btimur-ordinal",
+      "hash": "0644663f025809afc7a5f94b3f80e48fcd809b44c4f9a2f1e839a26522542a90",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-anya\u002Btimur-swapped",
+      "hash": "211db03c4c66a9b3586b851286c7eb44067d27e0cadcefb18c051cd1e2db7400",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-anya\u002Bvera-ordinal",
+      "hash": "a1152264d66110107d0d4150b82d8d77d503ed94684329ec8bdf28df13bfd872",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-anya\u002Bvera-swapped",
+      "hash": "4f04cd15ff6b86421e8429a2883596f890c896933a0cfaff707698a5b2c14c89",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-lev\u002Bmisha-ordinal",
+      "hash": "9f67ab21b063c89e8008b8c80e584d21b680789ff1560d30881d0c5b91b31781",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-lev\u002Bmisha-swapped",
+      "hash": "82c4e7b13f6f1969b70f508ee54ea7acc51d676220a8bf1cd1dd66b404dd1b4b",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-lev\u002Bsonya-ordinal",
+      "hash": "4c34dd79a7d6d8fbc0caaa8c031796dbbe435184867bc2a4b153b2204870fa1d",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-lev\u002Bsonya-swapped",
+      "hash": "44e161cc8643922662213fa93a4129661293d5360ef6042e3e51f360a3d7caae",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-lev\u002Btimur-ordinal",
+      "hash": "6f7c4a447a4744780d8aa6f2978db4b6bc636c01616b9aa6ad53bd24f97fe786",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-lev\u002Btimur-swapped",
+      "hash": "386a8ce68eb34bbd05f71bda786a4bf4561be944afea237c088af8611c94439f",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-lev\u002Bvera-ordinal",
+      "hash": "4c66e23925337b222adbf0f5be2d102c499bb15b4f9db058aa137c90eb27ad42",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-lev\u002Bvera-swapped",
+      "hash": "7ee1709637995f3cfd5d251b59b048f95b8a98c07c092bc5e18cbe96e6100c6e",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-misha\u002Bsonya-ordinal",
+      "hash": "64b33631ac66e0f13f192d4568aa9ad5c87ff82a8b0159fbe7c51c79c71a2699",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-misha\u002Bsonya-swapped",
+      "hash": "6668cdcd603681aa597c4360c689eb6889ed8d07dde8a9312cc92177be74815a",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-misha\u002Btimur-ordinal",
+      "hash": "16848e0b29b8072b0e6816a27f8514c6bc50adbd30206e199064d313b7ff2aa5",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-misha\u002Btimur-swapped",
+      "hash": "2c96143369b59622cc3e6a82222ca1db949302a76ad94c1d1a823e4b24f97d43",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-misha\u002Bvera-ordinal",
+      "hash": "0c2e09b926f81a92978e19744ebc2c43bad28c68a78a9503b445b146c55afa5c",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-misha\u002Bvera-swapped",
+      "hash": "6d74da79231961ee8ba2ff66d22186fa5cf1b28985f98d28b78e8769cfbc592f",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-sonya\u002Btimur-ordinal",
+      "hash": "3c7358a725fb10a7b456e23306dc6212e7a18320cdadb096a3d6bf34f7fe0ce8",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-sonya\u002Btimur-swapped",
+      "hash": "5a127ec0065595dfbf5709d5be21c8aa26cd6d91f3b4b8cfc0c89624b2719845",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-sonya\u002Bvera-ordinal",
+      "hash": "b72e606a0640c330a157d25ea672644d3ddc23708e4d8a26c951e68cfe90f1cc",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-sonya\u002Bvera-swapped",
+      "hash": "b2f1fa573fb8f1f88266dd709d86aa62ab468a4364ba8da9c8e9ad8157705c98",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-timur\u002Bvera-ordinal",
+      "hash": "14db5e0f8443e759f6cd91fbb845f0e2722cb9355fdb8e6c7fcb9e3b2ef4ef80",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s1-dispersed-timur\u002Bvera-swapped",
+      "hash": "998dcda6de093cbe69ec2b65e883b818d9dbd80836fa5d09ddc7758f22b9bc5f",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-compact-anya\u002Blev-ordinal",
+      "hash": "4758326e55eec1135c6166b4082061dc15a26c8e25b29b07e8909bd7a9ec5eec",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-anya\u002Blev-swapped",
+      "hash": "dea2b9cd0e9758cf101caa170e0f240d8d752bb4e66f9c5ba1cfd5f1a75eaf68",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-anya\u002Bmisha-ordinal",
+      "hash": "50307633ff1e86b6191a19a2d4ecfeab75ee7a0a5fd47c1e4d8617e9b57b9c45",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-anya\u002Bmisha-swapped",
+      "hash": "45032e0e03be73034744f66d83047b4a357cff49f4c77189fa874ce9b89af7db",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-anya\u002Bsonya-ordinal",
+      "hash": "f9d7a691092f78db0510a297d9663aa7f0f8fb1b24f0588c98a48e3a5d116d35",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-anya\u002Bsonya-swapped",
+      "hash": "c960cfe3e49f78946b73ff8f79c29c9f6d4ec11249e584e03251207ebf6db004",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-anya\u002Btimur-ordinal",
+      "hash": "98725102ed8533a4aa4f1202461169a04e0f02ad593c9dab71a12af1aef038bd",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-anya\u002Btimur-swapped",
+      "hash": "06d95d76d19683de30c0791d1a9972d3876d6bfc4dea2294f3b13672af9f49da",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-anya\u002Bvera-ordinal",
+      "hash": "5eb7867a0097132aacb5fe95730e626e9300dbb7cd26fe6d7d43fe4c1e90c503",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-anya\u002Bvera-swapped",
+      "hash": "7c6a27195c442fd616e08867b252bcdc91c6e64b5119c110665c90e73fa3b978",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-lev\u002Bmisha-ordinal",
+      "hash": "a60d0e2f890a2aeca37a2af36d492757c448b3a6ee3e5986539be333cb015467",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-lev\u002Bmisha-swapped",
+      "hash": "b3a8ec73615afcefb0761f0ef1b45a0eeb14d5c3ea0441485060cc642764b0ea",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-lev\u002Bsonya-ordinal",
+      "hash": "ebe1c5afd3e5b2db5e75497e0f07ff5c9d0e183cdecda3fe009cb6cdf9ca2a37",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-lev\u002Bsonya-swapped",
+      "hash": "0489298a7f608710ba0db4100d54ded9d40a4cc60e36acaf474aac92238fbb93",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-lev\u002Btimur-ordinal",
+      "hash": "bd2e2aba52e8db77733d159cb1d65513713ee53e63a48a196ceef0644ab11201",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-lev\u002Btimur-swapped",
+      "hash": "fb02d44ac32dd191acd8a547183a128b10c60d41e101658da9390802dc1caa5c",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-lev\u002Bvera-ordinal",
+      "hash": "a076a6243c0bc135b1601168c3a48a4bce10c7f0f5c0ba60eca02f102b6a9572",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-lev\u002Bvera-swapped",
+      "hash": "196d5eb583151244ff56ab25865a9ff648c7664cb81e4c5fc10eba71e236f40e",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-misha\u002Bsonya-ordinal",
+      "hash": "cd765c7c4f55fa1084970aef5b1d538342f402baeb5c6d106712a1c0373fe98e",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-misha\u002Bsonya-swapped",
+      "hash": "ffb5d9ff72111d4e72f9067413f1b7a34138218d087c6e655291d9813f70112c",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-misha\u002Btimur-ordinal",
+      "hash": "89ed4546589b92b345060271821783da938a59736f8df3c4c9ee9d6d4ef6084f",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-misha\u002Btimur-swapped",
+      "hash": "393becbcc6cf87a4c6a0db4dce19c0ed2656ca58ac841158aee9cb4d7189c7ce",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-misha\u002Bvera-ordinal",
+      "hash": "af011895a4e96f30791e2eb5d021d052c7375a3170618ed29c1239a2e29c35a4",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-misha\u002Bvera-swapped",
+      "hash": "90a0459c5a261cf2dac0e6f2cd15cb2f8027cf85569f39bdd9e21fb77a2df061",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-sonya\u002Btimur-ordinal",
+      "hash": "f26012e08c42ec425439e9b8aa291e4e631c53f3119f7d6135253ed861963de2",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-sonya\u002Btimur-swapped",
+      "hash": "291461db395565adbd8a7cdf39c9372e8459713c59caa08b98fca999d353aba7",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-sonya\u002Bvera-ordinal",
+      "hash": "f12ac4f59f2d3ad2dd5d2b3ca701431c4c4ae3fb1a8f7eb8591449ce80d9df82",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-sonya\u002Bvera-swapped",
+      "hash": "6ae041ca07e19b22478e294df5052f1a7f12a62229c85024358e1895028e8bb5",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-timur\u002Bvera-ordinal",
+      "hash": "0cd487fa27a19a8a8ca1790bdb39a0d674a756e166705ec74cc66944b881006a",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-compact-timur\u002Bvera-swapped",
+      "hash": "df6705265e36fe7ec6c3b7e5865bb9f6a5bfc1351b9d5cbabd1b66936e450237",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s17-dispersed-anya\u002Blev-ordinal",
+      "hash": "4e9276fc457ecd39ea2f984eba59a33f68d70865f4ae036b8939bb0644e191b7",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-anya\u002Blev-swapped",
+      "hash": "6ad09afc0632f643f1dc473ab10c84787d44b8d3fb90baab09178cd3765a8798",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-anya\u002Bmisha-ordinal",
+      "hash": "5c50028faab7279a8498ca6549fb8c2cabe431c4ae04a1430959364f62534ab1",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-anya\u002Bmisha-swapped",
+      "hash": "03e25ccd2bcc29c12f877db33f56b7e6f194efd3e751c72cff50d97cb159f535",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-anya\u002Bsonya-ordinal",
+      "hash": "1eeeb494d77f3cb4a56c57f8db1ba01f6788b180d220ced83d06dc0276e01e93",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-anya\u002Bsonya-swapped",
+      "hash": "e6c2d65918478bcd9c7c6f0b3bf50078c77dfe8561d43d405659b2cd79b94b0e",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-anya\u002Btimur-ordinal",
+      "hash": "c7a57062bae34e80d6b5a8df1d036215ecf54743ea5c83ab449c964f00dd5290",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-anya\u002Btimur-swapped",
+      "hash": "4e866c7695bdb382239f4417ac374e20bee08b8535747cc2f16a04425d987b50",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-anya\u002Bvera-ordinal",
+      "hash": "2b56641e74af854b1c1a7318f16b527ebb78b5901028527da667999722a6042e",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-anya\u002Bvera-swapped",
+      "hash": "de7e4913391909e96344b51a3f676953d2703c0459243f915319cd6123975e0f",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-lev\u002Bmisha-ordinal",
+      "hash": "d781bfeb58e977f2cb14eee97e842b683df79594172d56cf2d4aaa6caaa6907b",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-lev\u002Bmisha-swapped",
+      "hash": "38a118df20cc7f91aa87477d3f330f4fab791d16d3a18063e6e38b062dc6d426",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-lev\u002Bsonya-ordinal",
+      "hash": "c5acbb5b16f25a0e5ad86705a821b1f78b86406b8082aeecd54711dfa4f54802",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-lev\u002Bsonya-swapped",
+      "hash": "412bd59ee3d8e199942f5acbc9a3a58d497dcef51e41e4f95ac54b631cd55d2c",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-lev\u002Btimur-ordinal",
+      "hash": "8be4b311f3828b1684455105c7fe01ec8198660539474077c0dc689064540816",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-lev\u002Btimur-swapped",
+      "hash": "cccb11c6ed753a9de4ca4f993f00eb284ab82cdbcd6ac0dad3224da94e3c618f",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-lev\u002Bvera-ordinal",
+      "hash": "b1fecb10582e45952e540d7833f5a8cf0a54ce3a9710e433c1df2192e8a4ab00",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-lev\u002Bvera-swapped",
+      "hash": "83d94232efbb72274f562fd2a1effdc3ae97ca1553cd70396ea744e8d279fca1",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-misha\u002Bsonya-ordinal",
+      "hash": "3de891da97e23dcc270026788263b7c9f732e09327b14bcc9bb58840fa7d93ab",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-misha\u002Bsonya-swapped",
+      "hash": "ba93779763d896819b4cdbfa6a55418a5bbbfc11925be42edb5bbc9dc3e3e8f8",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-misha\u002Btimur-ordinal",
+      "hash": "0148d83a5961929479aec36169272e72d454fbfce5472d870e895b70a037465c",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-misha\u002Btimur-swapped",
+      "hash": "187282b126480365441255e7d241c7d86d1420d0d0b069a24cbe74b7242101f7",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-misha\u002Bvera-ordinal",
+      "hash": "404b6512bc1ed9d8e3ec6a67de4c33520b3a8ab764d7392755e1258bff454542",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-misha\u002Bvera-swapped",
+      "hash": "e1452a27d7fdfd5a10f65d28df9658895eb2ec076a3d077942bc94668fec9d84",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-sonya\u002Btimur-ordinal",
+      "hash": "741a6d5179a6ae8c21d3b86eab129b5f8c845198aa32f89a6b0b96125a46bb20",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-sonya\u002Btimur-swapped",
+      "hash": "b9835e0e3eb4b0333a27fe520c15d29f373cd13dfaf1af1b2b78e71d210f67da",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-sonya\u002Bvera-ordinal",
+      "hash": "90027270fac7fdd714d2f8f15cb6174994303660cfb55088b2ed5c22fa44a141",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-sonya\u002Bvera-swapped",
+      "hash": "31a69803e350524dcd2a0926917021ea5d73865559a230bb6fd7baa0c61a17aa",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-timur\u002Bvera-ordinal",
+      "hash": "fc8d377cfbdc09c3c35f08916f439ffd97cc4b69af43bfb078fdfa9913884a79",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s17-dispersed-timur\u002Bvera-swapped",
+      "hash": "b570ea5564141fa0ed1cb3be40e1773a7e18d218583972f2dafcce13e48f9194",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-compact-anya\u002Blev-ordinal",
+      "hash": "4d21e812eb85720b7a044428ee4f62ef2633f9855a39d80e4325843931390fc1",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-anya\u002Blev-swapped",
+      "hash": "25248a18a6786ba9a17bac8843b04eeaff412c54a6b8869952b8f312d2a30a9e",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-anya\u002Bmisha-ordinal",
+      "hash": "1a1663443f3e0f07a36a27021de63887e096578ea37fc13c4c85eb3a9748c504",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-anya\u002Bmisha-swapped",
+      "hash": "0734a9eccd323e3931872b7822667d425ef4a7062aec851f49c14f1dd0d7389f",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-anya\u002Bsonya-ordinal",
+      "hash": "828b04d8b695ae242e360eda5cb91e765cfb1baaf09fb0fd152b4a66f0927351",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-anya\u002Bsonya-swapped",
+      "hash": "50991a9ff912f156a1e337ac2984d3913e847c592d6e7c008c00be86d1b72cc2",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-anya\u002Btimur-ordinal",
+      "hash": "f601047dde6809b0030a2f1666f6b56b6522f03741620659d72cbcafe14d8f7e",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-anya\u002Btimur-swapped",
+      "hash": "1c624a51f14ce36bb21866d575c4d313cbd7277317b836661031411bef852743",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-anya\u002Bvera-ordinal",
+      "hash": "10486367a1a3d10371723f7dc20f21c49809ac73abd0be82b0bece6337bcb689",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-anya\u002Bvera-swapped",
+      "hash": "c14001c0b188a9cc594e1f099de8352025ffc2732163532424bae664c66bd61f",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-lev\u002Bmisha-ordinal",
+      "hash": "b07bb259c17757b09e6bdb55fb70471c07da06326f9f880e842d4b6c8d1e0d58",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-lev\u002Bmisha-swapped",
+      "hash": "10e8c28aa5ff9d4a44b9977d295bbccac1b0471bd05a45da177d23600000807c",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-lev\u002Bsonya-ordinal",
+      "hash": "e1086b56e70fa765bdc37a2d011816e0f19f4818d1e9d078079a6402ce02d835",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-lev\u002Bsonya-swapped",
+      "hash": "cf3b3c95eceb26bbd647ff6fc8235cbc2a20db82f9d3335b24578ab8379384ba",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-lev\u002Btimur-ordinal",
+      "hash": "cb0742a0b553e5d8ba22283ff1082ceeb06432e6c024aab4ca1ea385e989847a",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-lev\u002Btimur-swapped",
+      "hash": "d6235c6d3fc865ad85851ceca5b3760922ddd88450e959fdce49a110924f2cc9",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-lev\u002Bvera-ordinal",
+      "hash": "45b03b4b24e5162facd3dc2a26f04c5eae3ce6ade40cc1f3c7aab1f4e4e6e5bd",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-lev\u002Bvera-swapped",
+      "hash": "669a14e42d2d62b668f37c5453de69cef38f8adc0e3550dc7aba8855a85fb685",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-misha\u002Bsonya-ordinal",
+      "hash": "c55c8c367733aa1ced54da44847b6e0557873b89a92b2967a407ecd9eebc1dbf",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-misha\u002Bsonya-swapped",
+      "hash": "95c6160e3ee1f408986cee7b4ce5f763ce4a117ca380b43d04508d09a4af1b20",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-misha\u002Btimur-ordinal",
+      "hash": "310024891a86df2e81d9f329760601c5f08432165d75a43adfefd808cc3d172f",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-misha\u002Btimur-swapped",
+      "hash": "141ae5080a77addf8aa284923f467ece61384081a92ee417f927f29747679102",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-misha\u002Bvera-ordinal",
+      "hash": "22ce4702c7b3fa556f5c3fbb9afe92fb3d766053ce5014fcf6af3ed63750ae96",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-misha\u002Bvera-swapped",
+      "hash": "64652ef5ccf661f07ffe76bbc34104e4d51844cb04bcd7096e51e29688a21b96",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-sonya\u002Btimur-ordinal",
+      "hash": "e0296d242e30f44d0308d53e1e7bcd9f3c63ec587bbd17f2a2e7df8f297574ac",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-sonya\u002Btimur-swapped",
+      "hash": "389f4baeb164ff85bb152bc8fadafe5fc52b52acc2b9f0e2ffe097f3866b22dd",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-sonya\u002Bvera-ordinal",
+      "hash": "d0eb554a422194490b1d7df033b70a62413582ffcc8da7786c3b2a4591e7f1ce",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-sonya\u002Bvera-swapped",
+      "hash": "d0699ce3e090124a1ab1d77a6b024809a09e7effd484d845726d12baee749268",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-timur\u002Bvera-ordinal",
+      "hash": "dcfa3f1f4d1efff5c1461f7e1961f1646bf25d1c20514f7386d7b8b4c3bb9023",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-compact-timur\u002Bvera-swapped",
+      "hash": "68275fe26c67572984b39179ed5218c4c1ed52a1e3d92647ea6c18b5b580dcc2",
+      "geometricTransportCost": 20
+    },
+    {
+      "id": "mixed-s101-dispersed-anya\u002Blev-ordinal",
+      "hash": "2409444fa1ae5b55757ee86d27a8ecf52b29db41448882a6e52bfd928b3f1b9f",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-anya\u002Blev-swapped",
+      "hash": "6c8c14e67118ed111d9abdc5923f6be83fdd5f1a1c064ff28e894394540f9ccf",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-anya\u002Bmisha-ordinal",
+      "hash": "b6f8e98359c330b2a3bd7072abe723a0d7d9a8c9887bbb4fe3ee97f73b1f5d47",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-anya\u002Bmisha-swapped",
+      "hash": "10156b7884fe96de48b5714525f515b0ed6916a00e10e88973c4ece875dd135f",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-anya\u002Bsonya-ordinal",
+      "hash": "55c341d7caf8a7e09c376d13d698f86a0866a45b4d80f0d850e493c9456e94d7",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-anya\u002Bsonya-swapped",
+      "hash": "407efee9e19afd9d08a22ac458dbcec8ce562ecc5e9c41bef843b0341124be48",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-anya\u002Btimur-ordinal",
+      "hash": "f4f1572a0295c2aab741cf689f67e0e9ade4adfc208605408dc84e4edeb4079e",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-anya\u002Btimur-swapped",
+      "hash": "4ea14141062ddab3e5e06f1dfcaeacbcca8d3b7bd9d7b32ccc21bb1d82898746",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-anya\u002Bvera-ordinal",
+      "hash": "0ee8ab424e6adec32797ba4d69b654a549906be6a86150d8f986a214c8f6a4bf",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-anya\u002Bvera-swapped",
+      "hash": "a0d17b1453ef64798c7443bff42c86f4706acf0737eccc00e37e0a769e7c5290",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-lev\u002Bmisha-ordinal",
+      "hash": "2c6108e5ec76ce9d825dbc39fb2ae28319e5b6e1136b5cf08e4d85074d93075a",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-lev\u002Bmisha-swapped",
+      "hash": "8dcb7da695fb7e4759a4af51ed00d7734e6cca9bb1ee0ddf67957ac16bd06aa6",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-lev\u002Bsonya-ordinal",
+      "hash": "d66886a27cc0b5cd262bd6142afdb0a1580e634e730c4356b05e4690d344b6f8",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-lev\u002Bsonya-swapped",
+      "hash": "1b84d3beeeabb18c37202c4b4abc0b4149f6dc55d6b81d079518896ffeb26f44",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-lev\u002Btimur-ordinal",
+      "hash": "cc15b328b0c4407e892868c7564efc1167a640499d1bfcf89f8455ae0180b548",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-lev\u002Btimur-swapped",
+      "hash": "b3486c79a2ff7786fabb743ec3cb9ac70e8daed7799e8ceb89e6e29ed7e5fd77",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-lev\u002Bvera-ordinal",
+      "hash": "df844a1c4cc07e81e9b3ef928fce6db5013f5e2cefcf1eca70dedcc0218456e9",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-lev\u002Bvera-swapped",
+      "hash": "9eeaa3d63fd06c830def64244e5a1a38ecb1710c82ef584489847dff71ba40d0",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-misha\u002Bsonya-ordinal",
+      "hash": "45db3657b6566a2097982a55c5aeb8f37443c024e386df8083fa4b797ccd77ee",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-misha\u002Bsonya-swapped",
+      "hash": "8ab8dd57c42d0deeb0c45b67ed12dc7f1b4bbb6ae65827deb6fd7a97809f3b84",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-misha\u002Btimur-ordinal",
+      "hash": "0fe59840c0a6de42151a8e08b96fb546d0995c5cb580b5209689ef08f044587f",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-misha\u002Btimur-swapped",
+      "hash": "3281af69ace730aa9b008a4eb559d7ef6b9ecd25426bddd10d546e73782935eb",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-misha\u002Bvera-ordinal",
+      "hash": "7a6132e868215690f2067db2890bbca76c099d11fab4341dcd5c81d2becb884a",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-misha\u002Bvera-swapped",
+      "hash": "a3c24c4e40e3eae82fc9efb591b032354c3c3ec7a3dafdff2f627b71fb34bc3e",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-sonya\u002Btimur-ordinal",
+      "hash": "861b3bb14e7a2e5ad80ed01d8b0f98004e52b929ebd186f40edc8a58b41c3586",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-sonya\u002Btimur-swapped",
+      "hash": "4f1a61233d3cda449c5aa799161263d8f0e40161249da0c127eb19d9fbc64d5c",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-sonya\u002Bvera-ordinal",
+      "hash": "956101cd493c5bcf1a84ce19195537f27fc98217341ecc4bedf3aadd75131dbd",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-sonya\u002Bvera-swapped",
+      "hash": "7a154503bfa9ee9c852a0d869996892e95f7af2aeceb38be723513ec263c6970",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-timur\u002Bvera-ordinal",
+      "hash": "488ff577ea953b4f4747eb573efa19fb970b2ea07f7ac54ea9121bc9ed97ceca",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "mixed-s101-dispersed-timur\u002Bvera-swapped",
+      "hash": "f3b626a0791ff1440989671cb4964614d5b2eceefac95eeaa171e4cac0646f2b",
+      "geometricTransportCost": 98
+    },
+    {
+      "id": "hot-rush-s1-compact-anya\u002Blev-ordinal",
+      "hash": "62151a969b6623d4ce09d2317c02c56729c7ef55407ba8d0d0001d17dbad0bd6",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-anya\u002Blev-swapped",
+      "hash": "b084543c89330096a200cbda3ae4164e99d0e4f641e9e1705fe9a96380a27312",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-anya\u002Bmisha-ordinal",
+      "hash": "30af3576aa87d8dc132a1044a78a01098298790d602d1b9240a9bd0e3d749489",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-anya\u002Bmisha-swapped",
+      "hash": "5a0de570b0a9a30f7d82613d1a1eadc4be27bcff75b0c56469246ecb087eab06",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-anya\u002Bsonya-ordinal",
+      "hash": "0197d8a691ea0134cdff045f2e30a20e0dbe8a133bf0dafa9dc886d37e202efc",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-anya\u002Bsonya-swapped",
+      "hash": "509d7bb8a971c9b8ab0972baeb9c61b0dfbfc4eec2a5047f49413d7fdc0941b3",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-anya\u002Btimur-ordinal",
+      "hash": "162ae6ba05ac36059ae4557c2fae4c402808ed69ceb8662347ea1367b7de465d",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-anya\u002Btimur-swapped",
+      "hash": "2524ded04fd7552334cfd247095401a6d4455ae6c6054fc80dffd244a48954b1",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-anya\u002Bvera-ordinal",
+      "hash": "be78eb2014fad49bdc3879a0e17550ac56eabba5051b00252e2fb8c6cca5c205",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-anya\u002Bvera-swapped",
+      "hash": "ba9f66d846487434780dc2915154b54ffcf79f9fe0d5d9cd0288be6581a9db44",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-lev\u002Bmisha-ordinal",
+      "hash": "626db8269cf2c5e4e42192ac1eaf046eee84f2b62bcc20e5d4e60178e3fedb3f",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-lev\u002Bmisha-swapped",
+      "hash": "f27426494d5e52cbf4639949272afed3489b9855991f2f101bb5c056c0b6bf41",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-lev\u002Bsonya-ordinal",
+      "hash": "cf122d02151d51270faacb90082ffc2140b091dee892b9879c476f62219e033f",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-lev\u002Bsonya-swapped",
+      "hash": "1ec4122cba80cc5e572437de2820cea07aff095fa1b09190d43780b18057d9de",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-lev\u002Btimur-ordinal",
+      "hash": "5f2315ade086279129555e2a1f67fd90ac41eeae6caca63dc59600b8a7f9ea0c",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-lev\u002Btimur-swapped",
+      "hash": "e51ac6666155d2ca763f61beb23ce710c9d55d162bbe36ee3a49ad49904cc128",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-lev\u002Bvera-ordinal",
+      "hash": "118b7b01afa6bf13814b6611f6361f8d1070e4f2063845d46169b93e9496582d",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-lev\u002Bvera-swapped",
+      "hash": "e1c9a474184af95421a6d7000f44c3c43afa1e5403a098c41b16bf3d94514e89",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-misha\u002Bsonya-ordinal",
+      "hash": "bc3cbe2dc4a1ca5ad770fff2acad9642d1b13deaedf5dcd47a930a8d76cc1385",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-misha\u002Bsonya-swapped",
+      "hash": "322c8e4c2fe12f41a4531a7b1f4e5f7db6eafef8cae13cd43a1597dbbeaaf587",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-misha\u002Btimur-ordinal",
+      "hash": "8e5510699d9382967f7a370bae8b3afd4e77fb181ae80a72bf2cfe42831e40bc",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-misha\u002Btimur-swapped",
+      "hash": "be4095c412ad4140d120b94534269bfc4555236719e1b25133a0d303fe8d82c7",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-misha\u002Bvera-ordinal",
+      "hash": "c76ccea2c6c585d330e459858b214fd3e9cd024710261fb308df360fc8f80fe3",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-misha\u002Bvera-swapped",
+      "hash": "0b93b9ca2445070c948fa5b55964852a275fdc9b0332ad87bc74da5c9f5fd8c1",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-sonya\u002Btimur-ordinal",
+      "hash": "81fe689d56668fa2b3e8cf92416e32ec802e670fde2bef88016c8eeb3cdf3c70",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-sonya\u002Btimur-swapped",
+      "hash": "8a95647d69ec3d99365f1e32b72457c12847bcba17979ad4853966a4d1bf3337",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-sonya\u002Bvera-ordinal",
+      "hash": "a03b3b4885a8c6b1d112c76e99ecd04844c0b725ed1fa54aecf6f31b825a519d",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-sonya\u002Bvera-swapped",
+      "hash": "3ec4071b40223aba79016d634b266973d4f6acd6546af31d3a55b53e8478cc41",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-timur\u002Bvera-ordinal",
+      "hash": "d31314d28ac3494c8a2a380109c0bb73348f3dea3c9f5d7a48e4e120b16671f0",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-compact-timur\u002Bvera-swapped",
+      "hash": "d297d9e3da49c0974969819184ea25049c3c6c1592930a062994ebff4a363a38",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s1-dispersed-anya\u002Blev-ordinal",
+      "hash": "82960365063db64098cf9937aea5ef3666449116a948ca4957253998e3564881",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-anya\u002Blev-swapped",
+      "hash": "3315842e8d57fe3e1d1c39e54f175a2453ca384eed211d1d971512382a4bdbe3",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-anya\u002Bmisha-ordinal",
+      "hash": "fcf7a558c38c81a74d01631e4f5d4d3135cd617a0d267eb8aa38b2ed68bcdaac",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-anya\u002Bmisha-swapped",
+      "hash": "1e40f8a53c8ad0ab64c9c7b266252ea5d250d8fc1d2e396930110c7b5af6f60c",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-anya\u002Bsonya-ordinal",
+      "hash": "ce23083ce708eed3aa3b6d70e8f13c1b8c4733ebc49cd82dbf08517fdf9294e8",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-anya\u002Bsonya-swapped",
+      "hash": "08b8d0896dbea88e3703a53c1cd961c1e812a6450a98a3844d840eec31d2c17e",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-anya\u002Btimur-ordinal",
+      "hash": "3088c37ff449ca57cc67dbb4f2d4709ba2fc13401850f040a0ecd8cb992f1d5b",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-anya\u002Btimur-swapped",
+      "hash": "ae24b484e4b47c8cc83c0f0fc30b683e2dfa35ec975c6b08872aaed47787ac83",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-anya\u002Bvera-ordinal",
+      "hash": "2eac20e6e35d6688d3caf7dcc1f71c32d3af97abe7e3dd788065b64031685322",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-anya\u002Bvera-swapped",
+      "hash": "c840a4aeff4a421edebe137be6727145a2c32fbf420ce0983793e7b3b1884acd",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-lev\u002Bmisha-ordinal",
+      "hash": "717fabe56c3312567ed56862376c522195026dd586987902f0b9f3fee650995e",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-lev\u002Bmisha-swapped",
+      "hash": "3a2e45ab19893752f61fd066fd368bb695be21d9a9752173d19b21b9f0060fe5",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-lev\u002Bsonya-ordinal",
+      "hash": "94b92288c3161dfd08c7db0075d47bf4aeff07f607d4a607d3836c2899017575",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-lev\u002Bsonya-swapped",
+      "hash": "8a6ba985a52d85fc08d9db339da1e3f8ac714563f10877876975292dc2edf680",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-lev\u002Btimur-ordinal",
+      "hash": "b7e6c70d87df8f8b2e05eb54017ec621a3c5924c0022f98460b05d329873e608",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-lev\u002Btimur-swapped",
+      "hash": "a2105428e09a6c26ed3fda344b89236b95426dd8d9520501c561d0b669114b01",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-lev\u002Bvera-ordinal",
+      "hash": "514afdc82730d111dc49dc4ba9218cc7b2a9c37fcd3d8253b562828641d4cc7c",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-lev\u002Bvera-swapped",
+      "hash": "2819c5912a1f4b4969bd4d5f48deb80a26227768a112b7c087296163ac332c74",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-misha\u002Bsonya-ordinal",
+      "hash": "b10d307a6ae633628b560c68084d0c17085101daef3a50bb75966ee4064cf0a1",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-misha\u002Bsonya-swapped",
+      "hash": "242f8ebcf2d3a084862c8e2432ac0b8e6ebb65d09f0a3a172416dda017101f8a",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-misha\u002Btimur-ordinal",
+      "hash": "63297b25c5c5b5291748d31825a716a0bd3b8471882f254a5a5652c19c0c7fda",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-misha\u002Btimur-swapped",
+      "hash": "50ff55708ce825b50b1077381fa914a14bb2e22ea6927813bd983f3b154182f2",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-misha\u002Bvera-ordinal",
+      "hash": "741d742f7beefcc28cc82f770052e2aa2b195cbd8a431889e2bd8f8a392a32d9",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-misha\u002Bvera-swapped",
+      "hash": "2b82c9cbf03ac2ac02822f4b30143502498e29b99f1740afdd22e1ca511f4f28",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-sonya\u002Btimur-ordinal",
+      "hash": "8270325fb97828ab88e3cc1b9bb4e457e1ff94667621c5b61f26773e71fee1a0",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-sonya\u002Btimur-swapped",
+      "hash": "2e6c798687fce0f16c4b0c02606c2e672147a1e0d2727f007b09dce66dc78140",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-sonya\u002Bvera-ordinal",
+      "hash": "26377bf41f73f5a37d52e4cd4963fa66f0c5c9395a0af3268ef1dbb27d522bfa",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-sonya\u002Bvera-swapped",
+      "hash": "684bd6c38b63590ba7116f9b9719be615d617806d0f4b2d0a14634a0378cf1b5",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-timur\u002Bvera-ordinal",
+      "hash": "7101f14074a6840853e981942fb4dd7f9f30b74e42ec6ef6757657a8bed43180",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s1-dispersed-timur\u002Bvera-swapped",
+      "hash": "b81e39fc2e22f4c18c5f8c663a53df5cc8cb350c6834a5da36ae1442b19ba803",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-compact-anya\u002Blev-ordinal",
+      "hash": "f2d5fe05f1a8e685742c17b7ca2aa5bb632491bcc9fc796b739316604b9ea6b8",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-anya\u002Blev-swapped",
+      "hash": "2049ce7420a1d7d659c64f383121f2128818523ef520fcce8fed42d5b74b927c",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-anya\u002Bmisha-ordinal",
+      "hash": "e7a8e591f70483689d3db2160ba744154a40e381661bcb4396e9ed2845342aef",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-anya\u002Bmisha-swapped",
+      "hash": "63c61b4307baf6799110159bfda68ae5ca5917243f21bd2c35251233bc167f84",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-anya\u002Bsonya-ordinal",
+      "hash": "e277344293106aaa32fcc18066e82020e1ac25bdd7b7ee2a6fee75f25946b9de",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-anya\u002Bsonya-swapped",
+      "hash": "31773e6c68f057a4aa03723844c6a2fb906f31d6478af3ad91396659ed13e246",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-anya\u002Btimur-ordinal",
+      "hash": "d93d3a4290772914a2921640603580d4b316af965da5968bb189726b99b2762d",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-anya\u002Btimur-swapped",
+      "hash": "06a572defd78beb3fa4ad3ec7f5583f08938344f20cb1ce1fbf2ae753db90e4e",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-anya\u002Bvera-ordinal",
+      "hash": "9c06bfaa2d673f4dbe8908961c384ef69d7ca164e3b67901ea9291813884e244",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-anya\u002Bvera-swapped",
+      "hash": "94659e7d14de7775fc6451ff0c624ef6fb49ea8de40d4b9987d45c2527d94545",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-lev\u002Bmisha-ordinal",
+      "hash": "1ce6eb61115b64555ecdf3f0a8879accb82966f90d9bbe8053e8f4d52519d6ab",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-lev\u002Bmisha-swapped",
+      "hash": "862b6cc08e55c2fec7725bea7dd475bd614ccbdc69c0cb5b6cfd1d6dcba299c8",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-lev\u002Bsonya-ordinal",
+      "hash": "ef2404a774a5e58b74b46f2f69d2c6983c7210b2dcfcb22437e1323ee2f34d2c",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-lev\u002Bsonya-swapped",
+      "hash": "b791a81dc353bb40f645a87c16a433a61828c6eba1f9558e485a57e3bd1e52a5",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-lev\u002Btimur-ordinal",
+      "hash": "94783fa77f98f4bf2e2c89ae75a0192c4a02a7e64b959404ec306a3a33dc83c2",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-lev\u002Btimur-swapped",
+      "hash": "ebba31bb42bdb734d5c63848464d9826c791deae7fda3c4d73c6306c08a735f4",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-lev\u002Bvera-ordinal",
+      "hash": "b4c0f85ee0ff92efeab04e89ced3f608e0b3e1f36de94c433fe70e2267308c64",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-lev\u002Bvera-swapped",
+      "hash": "072bae87e50d3cd990f3ba7aad95f223a73339b6305fb7986e28aa0ca1c6a3a6",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-misha\u002Bsonya-ordinal",
+      "hash": "2a6f81cb5cd7f4af91f7caf0ac25dae34de48fc7eaaccde5dd8165cf657eb0df",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-misha\u002Bsonya-swapped",
+      "hash": "0b67dbe6ce6ae017ad363d3fa0a4bda253071b17a49df1972b5f8da951d22913",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-misha\u002Btimur-ordinal",
+      "hash": "13821029b14887e6b2f32d07c062ba9739e11dceb9647b7565f152131d19882c",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-misha\u002Btimur-swapped",
+      "hash": "2bc0b5addf7c54a9b2c449292f2db1a65ce4741fa4f85ed8446124929643be98",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-misha\u002Bvera-ordinal",
+      "hash": "1aaf7f40f155976ad53e5ea001f46bc85fbfc46474ce798ea4b8c59b5989e2f1",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-misha\u002Bvera-swapped",
+      "hash": "cf84bab123ef3cc42e3aef93a8bdfc06e82a092f411b5729e55c901a5919ee83",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-sonya\u002Btimur-ordinal",
+      "hash": "bdcf75e886410904310f7e30161fa4a0653661a625feb40622a0abe2afd6e8b4",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-sonya\u002Btimur-swapped",
+      "hash": "8371ce9acbd6ab731b11936e41cd5f58b34072274d701b34365c43652edf93dd",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-sonya\u002Bvera-ordinal",
+      "hash": "b322b1e05367e0c1d8b181e1af8432ee21600e15cb058961b59aedf85a41e430",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-sonya\u002Bvera-swapped",
+      "hash": "7eedd8cbf0d156495e2e3a65340be145545ddcd000573c05fc0368f7b5b027bd",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-timur\u002Bvera-ordinal",
+      "hash": "7db19e86be3c05d17bdb4d00ce9160901d171e8d3b6a0ad5156631543a18c168",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-compact-timur\u002Bvera-swapped",
+      "hash": "c8ed4b7bac48a9d0ad5b0aaea82f2e8024bc1229800f154497d7bdbfbbcdf1ec",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s17-dispersed-anya\u002Blev-ordinal",
+      "hash": "f6f8304259fe03204351a2552024910b2a3b08cdff541a49f3a1b17eb15eefe3",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-anya\u002Blev-swapped",
+      "hash": "630afe299e697261d8b5f5b4b4a7e1c1acff49af9e627b4b73295fb0c1498031",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-anya\u002Bmisha-ordinal",
+      "hash": "784763a8eb06a6f43f263fc6060a41e8a11e96d48201e42357e41803a989429f",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-anya\u002Bmisha-swapped",
+      "hash": "481ae57132f202d2881f75dbd1d36bcff5656f97cf36d15a6fb6c98e560056ca",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-anya\u002Bsonya-ordinal",
+      "hash": "6d482cca24cad6e681243d3ffaf1050c89a5b2abaa0a3dafb2eba887e824bae2",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-anya\u002Bsonya-swapped",
+      "hash": "52cbf1138e6301bf0e9ba2197dc0f7b28f928b94d96df64cb53276af49b87c07",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-anya\u002Btimur-ordinal",
+      "hash": "756d924c0f96a73fb5342d12a726074aa047c0aba4b63cec7fa58c9a72ff796d",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-anya\u002Btimur-swapped",
+      "hash": "402b54a8ad50a9ff2fafc4d052e69c9506a57b7f0152e06454f7adf8df981caf",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-anya\u002Bvera-ordinal",
+      "hash": "cf7f6df6e555243251dddf28b11ca21426376ed1ff245ef72d4683bd870e9999",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-anya\u002Bvera-swapped",
+      "hash": "08ce1ac1f4ef1dc00c34ae7c741623c786340a6db9e5dba0e74c7e7901208870",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-lev\u002Bmisha-ordinal",
+      "hash": "b67d486c00f7b8088f304b80b19b53fe4d8a248c5883716b252965aa9a62d71b",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-lev\u002Bmisha-swapped",
+      "hash": "d2954ac0efee4c66645a1feb9affca5e520e8e19b03c11540d1dc61a5f7aa85a",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-lev\u002Bsonya-ordinal",
+      "hash": "5b3e24f227df789b8e53a79a6d1f233fac5e210d3d2086ab55ebe531b94c3581",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-lev\u002Bsonya-swapped",
+      "hash": "623f83be683998add879c9a2f9f89553442d634abbf1ed962b5f2876848ff51c",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-lev\u002Btimur-ordinal",
+      "hash": "89b6031574a5ec1654565d86ea86cd9426618ad1ba327cd8abcaffde7cb08f5c",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-lev\u002Btimur-swapped",
+      "hash": "3c6b91c9f30f57fbbad61c08dfb95035cd2391e006abf592cc78f1e9ec48030a",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-lev\u002Bvera-ordinal",
+      "hash": "39a955d1f9da031de8c31c47a1ef5f910cf131da6b32897f7223d7f352e14811",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-lev\u002Bvera-swapped",
+      "hash": "13ed02be920188d2909c44b917ad46bfa0887a7177ee2bdf4e41af963f5de42a",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-misha\u002Bsonya-ordinal",
+      "hash": "015f7ad0e176fa0711324a1109ff1a79f3897f3a5c7db0ac2ce9ca0febec5654",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-misha\u002Bsonya-swapped",
+      "hash": "4a0f02fda23a6b36f16076a415ddbce9604dbac658815256d265f74c5660b16d",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-misha\u002Btimur-ordinal",
+      "hash": "d88eb1a6652e7d8ee291f032da3cda4ee81e73379ba300a3702803b4b2aa8751",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-misha\u002Btimur-swapped",
+      "hash": "318f48e651d57f19eb0ca78949bfa09d29b0d9ab38eea43b843e18be1d5ccab0",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-misha\u002Bvera-ordinal",
+      "hash": "fb082905a71346fd9822c3114d9f8ecf4fff8ff3299e04707b46ada625ecf937",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-misha\u002Bvera-swapped",
+      "hash": "4ef7bba0f6fe575f366eb6980ef67381bce120b87a25c1cfde62bd47ffd57742",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-sonya\u002Btimur-ordinal",
+      "hash": "6d1d6529899f41919539a18abd85291686d675fc4baaf39dbd1578ee38ca49e5",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-sonya\u002Btimur-swapped",
+      "hash": "c790ca7d40a5a946209a604bcea3492bf55203637696295818a091a9f8c137b7",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-sonya\u002Bvera-ordinal",
+      "hash": "79051b15c7c3bfde64d25090bcef6c9c94bcba6b6bffcc5b16c5902e784eb58a",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-sonya\u002Bvera-swapped",
+      "hash": "c26d5cb9b04023f55989cd2c39a678e14afaaaf79f53232756b019bccb63bcf3",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-timur\u002Bvera-ordinal",
+      "hash": "b681c1ac7665412fe57530ec39eb039878720d767fc8e0c416aaed16a1375f66",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s17-dispersed-timur\u002Bvera-swapped",
+      "hash": "faa6f57aa3cbf242b48030edf7ad68d0fba6c5cf037678d3740d60349c4539a6",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-compact-anya\u002Blev-ordinal",
+      "hash": "a83bdd52430f3135228a7e0e4e2f9d82b93134e77d36b4d62701caa3b3dfdcbd",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-anya\u002Blev-swapped",
+      "hash": "7006dee6cda232040fb6eb51a8ff6b9bc77ef23521091b1175b537bd0fb6c4ae",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-anya\u002Bmisha-ordinal",
+      "hash": "c04112f69e0ae9339fc4c958d95b023dd7a735e16a30c2f9204a0b4fb3c727ea",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-anya\u002Bmisha-swapped",
+      "hash": "2e032bbd3a8ea3bea5faf37d9806b4e7e059ff06065e7252a0840fe0ad1e70aa",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-anya\u002Bsonya-ordinal",
+      "hash": "c2427f9117c0d7ae9c567d8d2da9a04cf35e5589115dba55d18c88f9d3161398",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-anya\u002Bsonya-swapped",
+      "hash": "0be547189eb0064e32b572dc64fb290d022082282aa8d7ea16273b3fd33e3bf9",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-anya\u002Btimur-ordinal",
+      "hash": "4ad99af292ca0168016db9e9014601eba05cf49b0c3d7d78baec462274b70ee1",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-anya\u002Btimur-swapped",
+      "hash": "73d1b6dc86e9c56919dbcbbf957f90bf22b6253f1b7316fb22cbe7e284fadd55",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-anya\u002Bvera-ordinal",
+      "hash": "9e4bec3e8dacde5cd9602ffc8d858dfa66f2fc6fd30042573827064dd3a6b8be",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-anya\u002Bvera-swapped",
+      "hash": "dd3795ce383c854ea2ee72cd16c8b4145194cb3793f51688758505d44495e113",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-lev\u002Bmisha-ordinal",
+      "hash": "d7cee54ac30585b75a2ea15b63d9201fd6feeaac8fae0757e4677fcaa928cef4",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-lev\u002Bmisha-swapped",
+      "hash": "1ee09af3fc9b6f924019cb60b13ad4b82d57caefadbe1a8034ce7e57d86a0f5c",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-lev\u002Bsonya-ordinal",
+      "hash": "41f4af62416043bab83e57f90aea8f81df440f46c594f717559d4243e13e1fa8",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-lev\u002Bsonya-swapped",
+      "hash": "e8bc26c3308a3c79b9e873a6cfee7862bbe439a3cf82e582eca30630886b7452",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-lev\u002Btimur-ordinal",
+      "hash": "bf22235021077062adb45b929910b30c838aa36844d417a81e52a3de8113e671",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-lev\u002Btimur-swapped",
+      "hash": "b853d13987c218fdc208ef10307742e26e0d7e1161b90454967aefddd9b1d38d",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-lev\u002Bvera-ordinal",
+      "hash": "80be417950576b91582dc3a3826785ef198cbfb53e89ed2ce93ac14c81d93829",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-lev\u002Bvera-swapped",
+      "hash": "fa30db2c9e5a7cf180eea192339f921fffff8299fc69ab6fc3c8d840dabef67c",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-misha\u002Bsonya-ordinal",
+      "hash": "da3c5dd2d6c252d1bbb8755f0d9054757f27bc48f14bdf4a36667469f77dffa8",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-misha\u002Bsonya-swapped",
+      "hash": "709b9cd25d93b7e8581fde9bce5ce4c2a4407ab0caae77ae46c9513841d6e860",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-misha\u002Btimur-ordinal",
+      "hash": "8424e3fff8950eb09812e13f4b3d3c8c1e7c23dc8478be564c5a7a520b115ac1",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-misha\u002Btimur-swapped",
+      "hash": "75c033e6801a27eeab9cfc860fe58cd3a799e1ab3a9d98717502d43bb64ffa91",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-misha\u002Bvera-ordinal",
+      "hash": "c8e58d4fce3d42166400e03309e7115279a75aaf671d0082d08dc5aaf25cb216",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-misha\u002Bvera-swapped",
+      "hash": "693c48549ceeaca7d2667835777cb7b27e95f478a9ea218e5258fe9ee546c6a9",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-sonya\u002Btimur-ordinal",
+      "hash": "7887ce8a861155c88f44397a9a21cf829010b9d56c290cddd534531e6735d598",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-sonya\u002Btimur-swapped",
+      "hash": "58dcb0e44448dc866cd22a6f88f9dae0075d2d086500f6510a2d6f7b003431bc",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-sonya\u002Bvera-ordinal",
+      "hash": "78c5a61a61d69e98ae64c4be2e13588e60f0f3400dca252d7aff744629eceff4",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-sonya\u002Bvera-swapped",
+      "hash": "ce0d75b0e6368d85fb83c79c8d86576e87aeb9038ca6d59e313cb10369837e23",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-timur\u002Bvera-ordinal",
+      "hash": "cf7273bac808603853b475693bf84cc3188c63b5a77b5deddb707031824a9b8a",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-compact-timur\u002Bvera-swapped",
+      "hash": "907109ec62b1c3c6e0beb3b56db8832d428abb74588b229c7e812db9cdfac3aa",
+      "geometricTransportCost": 30
+    },
+    {
+      "id": "hot-rush-s101-dispersed-anya\u002Blev-ordinal",
+      "hash": "0ab016dd783dc81281228ae0c7043d9180ce1b5ffd566ababf0007be2ec1728c",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-anya\u002Blev-swapped",
+      "hash": "920afdc64de5bc96bd9b6d2bbe0a62147e750722b80b9ab7e43ff3b34fd9afb0",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-anya\u002Bmisha-ordinal",
+      "hash": "09c68ef4b608ac5cf101c05a09fb3b84c46e37bb12754d881fed7be1a259b5e9",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-anya\u002Bmisha-swapped",
+      "hash": "dff23ba743ad9d4b32d3688f3ed439c4b55af2fab4e09d6ba007296929f56649",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-anya\u002Bsonya-ordinal",
+      "hash": "445cf1a38e4012020024aaf03a7dfed284272914d3304dfda693de9f75311b7f",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-anya\u002Bsonya-swapped",
+      "hash": "95a5ac5e8f968c0a532fde6f29262a952a0c5774f5a36a5409326c0b70bf81fc",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-anya\u002Btimur-ordinal",
+      "hash": "e13b5767d691b9c00a809cef64805b5d801aece23a8abbd129d2ab2e7aa493e4",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-anya\u002Btimur-swapped",
+      "hash": "ac7b6834e42e403fa4fae5e929702dcf8c98872a6a05302ac05164ec9e6cc93f",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-anya\u002Bvera-ordinal",
+      "hash": "219f0264c115762d8715fbc95fa7720b7f9b70369b6fa335711354c4ecc58ef2",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-anya\u002Bvera-swapped",
+      "hash": "0337c81d07163abfb4d32df93f70584201f27a0ad30679294ea643c55bc23f6d",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-lev\u002Bmisha-ordinal",
+      "hash": "3c440993d50a89cb597739953a8342c34e96af13a34330e7a401897d44d0f65d",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-lev\u002Bmisha-swapped",
+      "hash": "54a9c805a898d26285be4ca9bdcc39f567a1f51ba8ef86b0b6830d61cf533f9b",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-lev\u002Bsonya-ordinal",
+      "hash": "a1ed4ab0079fcb89e9281bc7b535fc8d68ee3452965c1bd866108eecffd4b404",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-lev\u002Bsonya-swapped",
+      "hash": "3e39ab5165b42ca36167014b27082d523c4ab9c941e6397dc0b4c345224f54fa",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-lev\u002Btimur-ordinal",
+      "hash": "116df650832da4193083519556d591000f8a0da5337a943f9f8be202d7e6b71e",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-lev\u002Btimur-swapped",
+      "hash": "2ed81271214ef1cac0264eebd41bcd6e5798ad597618d0b13331c63f7f02a2c5",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-lev\u002Bvera-ordinal",
+      "hash": "3816184f1fa6c0e1672301baef03ec54f5260b32b1e58be730f2f71b5b871352",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-lev\u002Bvera-swapped",
+      "hash": "f307fd8499e462c577e59fd0d687279b70654b66a69d2ebef268bcbad281d67b",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-misha\u002Bsonya-ordinal",
+      "hash": "52408475f82eb7a687be7a5f7ab2915ffd60f55ffbea7f184396f147c925f2d1",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-misha\u002Bsonya-swapped",
+      "hash": "a78ef22c51d253d049b5de5e3fc560c2e7f856a76a68b8360298b003c4224adf",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-misha\u002Btimur-ordinal",
+      "hash": "41332735e33c951d82a9bb06eb223e7e9ee5d602f871cfcbf137d2c0b690cad1",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-misha\u002Btimur-swapped",
+      "hash": "7e0c7b91267d52937a4b07dbec3ec30007c5493e45dec87dff45621f076aa190",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-misha\u002Bvera-ordinal",
+      "hash": "5a027ba9d8cd7424b83a846d67ac9283cb101ea0829e781846e781f78d449449",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-misha\u002Bvera-swapped",
+      "hash": "cdf2406b10dcf12f0fa30c7077614881a75078c5aabcc478da9f2bec0d77ff61",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-sonya\u002Btimur-ordinal",
+      "hash": "1820aadd121414dcf16c7723ed0af9f65228bb6f0d2d278e3bb5953ba261c9ab",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-sonya\u002Btimur-swapped",
+      "hash": "ca653970f6a6e2f60492889a41871baf6fea5e6dbeeff137027a761538810c0e",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-sonya\u002Bvera-ordinal",
+      "hash": "facae34c6396c9bb199996a4bc654d8bf158ebaa4047773d51122da658eb3da9",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-sonya\u002Bvera-swapped",
+      "hash": "e1d071d1dbcf1d45e398d2694854fe6ec615926b2ae7b8575465c3299447317b",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-timur\u002Bvera-ordinal",
+      "hash": "f9504c0a7c6449304862051ddb9e86f25b844ff8ac34875181ecba9c9e6ca5ca",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "hot-rush-s101-dispersed-timur\u002Bvera-swapped",
+      "hash": "d6cbbb4f5493b95bbb377a592fed119a5464c8b6ba097c16def59ad5c7c8aca6",
+      "geometricTransportCost": 102
+    },
+    {
+      "id": "split-s1-compact-anya\u002Blev-ordinal",
+      "hash": "ae69489dc9f737ad1c69fb2d9033a8376e945216cf828b717e90985b7dac2969",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-anya\u002Blev-swapped",
+      "hash": "9e6439c36ab8ce1e1309023a91c31b18b07ab70a893373826531b39e2f8d039f",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-anya\u002Bmisha-ordinal",
+      "hash": "434fc6be2a243d5ba3e6617f436eab8f784f6a76345b7cb5b3c6b5871e7b2e3c",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-anya\u002Bmisha-swapped",
+      "hash": "700b5f3011420532a340c3b95145c900b4e10dde16b1615dea8a3f7ed36bdbc8",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-anya\u002Bsonya-ordinal",
+      "hash": "a2eb85668dbaeca6c5dc73d78328522a8fc45df5e07b9005237aefa4f6528689",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-anya\u002Bsonya-swapped",
+      "hash": "a406dfdd19d931fb9ded60b020e260ddc71dee288b4762cf06aa92343f11aa8a",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-anya\u002Btimur-ordinal",
+      "hash": "6f0f27456ea9e372750243db87e8611c59b22fbae91a5bb6c450f207729b874a",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-anya\u002Btimur-swapped",
+      "hash": "3c02de63cd5b77405a1ee1ff862f41edb9aef496079034b2117533a1a640773b",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-anya\u002Bvera-ordinal",
+      "hash": "26fbee99579cbcf03ef1bee3c17b27e528e7722fa8dd3d4b6db49842bce3aeac",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-anya\u002Bvera-swapped",
+      "hash": "1a73500eaa193f11c280e314c4bd7fa58f335b39ca14cd36d9dd0ad1f24fec7b",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-lev\u002Bmisha-ordinal",
+      "hash": "91e7e3cde0ac73ea1cda4c28f5fd43ac1d5d227159bcfd5f332c7a4301360c6c",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-lev\u002Bmisha-swapped",
+      "hash": "863b40925a402abaab41f01f7d901095add73250895e41f7f3ac558d31ef9b6a",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-lev\u002Bsonya-ordinal",
+      "hash": "852ab7009b5ba46a90aae5981e73dd178b3cd3c1610f425f8fd0851870f5bc58",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-lev\u002Bsonya-swapped",
+      "hash": "33b04e24215617ddc7f0c5516e8a6de51bd45b2515eb17bb7285b10435ab6216",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-lev\u002Btimur-ordinal",
+      "hash": "7f39a9c6470a04ff0db0a6af6d9e90aa08d4242e475c5fcb49498d1a7bb0e252",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-lev\u002Btimur-swapped",
+      "hash": "a68ecae953d240ddd46280ccec40bc198efa6d283a05b3ddb20fe4d840d377a9",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-lev\u002Bvera-ordinal",
+      "hash": "abc10972462fb00299ca7af45295f7bbd0a60ccf8d244e07d364ed73090079d2",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-lev\u002Bvera-swapped",
+      "hash": "15235bdcb3070956145bd0bf68343d355eb553738849ab9d8932692256c3ce3b",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-misha\u002Bsonya-ordinal",
+      "hash": "39df019ad25128410958bc693e9cab4fb50b8d73374cec20ea4b5ac5b988d90e",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-misha\u002Bsonya-swapped",
+      "hash": "2965153d3dca32a15ffaaa45b2d20c74d3ff768d82798211189792c78b8c8787",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-misha\u002Btimur-ordinal",
+      "hash": "a577a7e8ca9c7037d25ea3ebbce3dcba3e7ebbc7fcd12cac0c804c40e337997f",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-misha\u002Btimur-swapped",
+      "hash": "ced8e73b26cb7b849331ffc3949406f9ecb2a45711c10f6c786d1554d7045ea4",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-misha\u002Bvera-ordinal",
+      "hash": "4ab30c0221f80a677368ab03985a1575251c2124eb58c3d4203167353926ea98",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-misha\u002Bvera-swapped",
+      "hash": "af0ce45202dbc4948bc2b8a64f79a85c27c04a88e35650dcb86e9007a15a7d06",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-sonya\u002Btimur-ordinal",
+      "hash": "050aaa068efee3bb7813b94e034579da76fa36c74c00ab40f3b0154347696b65",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-sonya\u002Btimur-swapped",
+      "hash": "fc14eaed3e8c2cf1832fced8a99b3c09ae3b542efabf7d6b24f68ac779286890",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-sonya\u002Bvera-ordinal",
+      "hash": "91a43400b93d6249be2f6ca65473071cf6d2a77b43d8ae30bb64f894c8fb2d5d",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-sonya\u002Bvera-swapped",
+      "hash": "69c4835d61cf3a3423121332413cd50729eb96acad372d11e1e667ad89273b1d",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-timur\u002Bvera-ordinal",
+      "hash": "4b9783cd9fbb6d5278d41d2bbc65ecb7b3953b400933deac34b5ca7d114bd4c6",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-compact-timur\u002Bvera-swapped",
+      "hash": "6d3c12791d861e7de57685cbe1b7f3f21e9e187bf5ef5a5b713cb6ef3656daba",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s1-dispersed-anya\u002Blev-ordinal",
+      "hash": "a498bdcb1b571e9b028111022e0fa19c01c5a0908aa297d08deff1b9c0c30b27",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-anya\u002Blev-swapped",
+      "hash": "ae45c4a3381be4cc3d16a5fcddca9ce1bc4f131a0005d5cf9ffca122c6db9d74",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-anya\u002Bmisha-ordinal",
+      "hash": "52bd4400832f509952e50dc7b695256db628795971f9cbb64925622217a1b442",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-anya\u002Bmisha-swapped",
+      "hash": "f91e7e89561360b1f0c91ef670ff4f34f30b2078006e27051dc1482446a582ac",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-anya\u002Bsonya-ordinal",
+      "hash": "ad09589cbb40f8809921abcbb872e6cf0e596153f86724907c50850b5f758b06",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-anya\u002Bsonya-swapped",
+      "hash": "97c430358e12f60fe80b87de8895e98d3f46b9f93c06e09d65b5d1bbcc1603c7",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-anya\u002Btimur-ordinal",
+      "hash": "4e86ae0a0f21545ece97613f1c22d873cb68c7764f1bd0644d158a35d0b9fb51",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-anya\u002Btimur-swapped",
+      "hash": "5c359c755441f179cbc3d4079fb0be40f8fe69a8390feb2117e8a334d08dc089",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-anya\u002Bvera-ordinal",
+      "hash": "7244960af5539bdcc05b3f513993332f82fe22d93715deff0e0ed77da7c1d33f",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-anya\u002Bvera-swapped",
+      "hash": "174862d5f9fde77d31eca1a2f2cab800fa9035dc1ebaf9691334d37bbcf08d4a",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-lev\u002Bmisha-ordinal",
+      "hash": "02de9f8d82a9866264a883ba1b54d47e0a3d170bffd77961b9f8856f9c0e6cb5",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-lev\u002Bmisha-swapped",
+      "hash": "564f95638057da10526b1e5364980b162ed431c7d8cd832db6e096eb35ca7980",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-lev\u002Bsonya-ordinal",
+      "hash": "ab856746302964afcfabc59a1f909c1416e8b5d8c3f92151db21d7cf38204cb6",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-lev\u002Bsonya-swapped",
+      "hash": "a54dd71e6316034c79dc38b6a9dc6b275ad80386276e063bece09662891ccb6d",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-lev\u002Btimur-ordinal",
+      "hash": "9c814c075c540d2c6221193af60bcd0b10c48069f2d892aea8ae7d780123b9c3",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-lev\u002Btimur-swapped",
+      "hash": "e962f0908127414a2604139481953ffc97f59c904b163f7bf480a6defee66f0b",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-lev\u002Bvera-ordinal",
+      "hash": "7dc786482cf2ec694d43663ecca5e0312ac8e9b6527317fe228ea4595a9cc908",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-lev\u002Bvera-swapped",
+      "hash": "eb36b2148554c449434004f433eedc988e0c117a04af54ed4fafec60e131bc16",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-misha\u002Bsonya-ordinal",
+      "hash": "40161da6650cce57fb4bc0b1aa1cf090a4f6d17ae86de0249b77f2fdd8ca7852",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-misha\u002Bsonya-swapped",
+      "hash": "770a62632c3fd8c0524d2245014cfe0f37ad24776e13f55b1b369a695f9c76a0",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-misha\u002Btimur-ordinal",
+      "hash": "ff8f337584e4d40b0b2fad2fb44242ba89a0f98b339f7ecb45f8985e7f34a3b4",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-misha\u002Btimur-swapped",
+      "hash": "9f45d7f0e5fd3f194ff5dd16570a8f7d55c940fa218d08ee106008738e47bc44",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-misha\u002Bvera-ordinal",
+      "hash": "bdb810ddc83e6c6c13d5e0575771a2f00c7a25c3708deb4e19c4b4acf373936d",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-misha\u002Bvera-swapped",
+      "hash": "a95c6e6193e8f552b49d363cbca2378a0db37aae781a1777c739b577e9e02b9f",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-sonya\u002Btimur-ordinal",
+      "hash": "ba341f46463a55381d8f464247ac7b8f3db5f6afabf34df55045803f6f568c98",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-sonya\u002Btimur-swapped",
+      "hash": "7d4cd5bfd297bdf03d531498458d8af04cc25329650fe73acc7570d0800b9476",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-sonya\u002Bvera-ordinal",
+      "hash": "82696d7fc525f09894cefc17b7b306a9e3014d8fbd04e99cc179c3575d50599e",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-sonya\u002Bvera-swapped",
+      "hash": "7d81b39a636fa1ea59c7bcd8d7b934e95055cc01a2757f803699c0b6401b6378",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-timur\u002Bvera-ordinal",
+      "hash": "1929c3e4a711b40cadffa71c39baf65dd9a3828f60734bfa3b9b1caaf78a8cf9",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s1-dispersed-timur\u002Bvera-swapped",
+      "hash": "6454c2a8dbf06f604f0330a7fef9e88c1c440745a9e2e5aab5c88ef8391ae0af",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-compact-anya\u002Blev-ordinal",
+      "hash": "9540c457c4e71d6a8a7a0464f1dcda39666d0ac6ec7291c7d5d39be2ccef80e6",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-anya\u002Blev-swapped",
+      "hash": "25b47a43636bee02b1cde63a99929119e4e26f335981b6b78684c9ec5eff0b55",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-anya\u002Bmisha-ordinal",
+      "hash": "776fcf1f1d7675915f9f5068dbb245d81ef06270997d9d3f9c95644292380217",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-anya\u002Bmisha-swapped",
+      "hash": "4f7619b3a7ae4cf61f27260834144c6e559f4678ea900e63bbbd7e4494b11602",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-anya\u002Bsonya-ordinal",
+      "hash": "3062f41d5315c3213274f122b5f7a31f4684d1bab1d3461ae77c0a834bdbbc72",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-anya\u002Bsonya-swapped",
+      "hash": "0f375966b24b3ce944d59f38c24b8c658d95dd4230a46953f5e8a6d5439bfb73",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-anya\u002Btimur-ordinal",
+      "hash": "e88d7e2666f27ab5ad458e30a4dd8abad43e4e2872b1d5e7c13650f16784a911",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-anya\u002Btimur-swapped",
+      "hash": "f90b2cf741d296fc968d741c6be6836f56fa6ef9721896470f41104495963afe",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-anya\u002Bvera-ordinal",
+      "hash": "1084fe9c0b9cd7c59d5ca6b86bcdebce2aacbc076a3cc01e4a4f668131d9f098",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-anya\u002Bvera-swapped",
+      "hash": "04be1243a2ce888a53bba32e9a56aae333da74231157bb864e7239d3dd470b80",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-lev\u002Bmisha-ordinal",
+      "hash": "53b12bcb4bd8a22546aef142a71e987452867ff8ade4e429f8a4b6fa09822e1e",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-lev\u002Bmisha-swapped",
+      "hash": "e08320f2aa1b93e9c9221a29ecfd2fb4b72dd220f9701ffc6ed96149054c2622",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-lev\u002Bsonya-ordinal",
+      "hash": "2cf041eb230d2757a20cef06ea62b87ca431554d0d333fa886684985144fb5f3",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-lev\u002Bsonya-swapped",
+      "hash": "585037fd5de203f8fe6da9793f44194e10bc4d319feedf0cc2984df525aff1fa",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-lev\u002Btimur-ordinal",
+      "hash": "4d494276edfcd1b4ad113c42cb5cf883e6b24cf7676ba96f4dcbf2490bff5fab",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-lev\u002Btimur-swapped",
+      "hash": "6dafd19582b70956acc271f052d482d6b7ff76a3cb47853a45e44c212b31f72f",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-lev\u002Bvera-ordinal",
+      "hash": "556d0cc64f7be7dc91aeb93b7bdb67d15f7e78f45b099ab8e2d5192871b34595",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-lev\u002Bvera-swapped",
+      "hash": "9d0ab62fd062fec95e697b517134cdeec806f5e679965e3b3fda39070c9ee6ec",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-misha\u002Bsonya-ordinal",
+      "hash": "d763fa60717b323f057af6af473e1f175e32e9ad850082f01a459e7d20bf1f67",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-misha\u002Bsonya-swapped",
+      "hash": "a4a38d064743d0e2fbdafdfb336bd31a284bbc57eec8abf12e814714eadced71",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-misha\u002Btimur-ordinal",
+      "hash": "69b5bbeb13310501f483b1ff73b034a9d38d2928e55815fc01a7f0db8e8ccd9e",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-misha\u002Btimur-swapped",
+      "hash": "a6e56a81a8bf00862493a2e26a1093212c27edffdf36f919c7c40f19c8ca8abb",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-misha\u002Bvera-ordinal",
+      "hash": "80f370365515b4fade78d0850bcd7e046eec0a19064862eb51286ab655237132",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-misha\u002Bvera-swapped",
+      "hash": "7442cb11db2c7b4235ccbddc04f0734bc428867a3e2d75ea457080eace97ff5b",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-sonya\u002Btimur-ordinal",
+      "hash": "1624468dc8c59401d7c35450ded68c5334be55bedec0e669d8b8620f2283c8f3",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-sonya\u002Btimur-swapped",
+      "hash": "44d995f19aafedd326954df30d864ed6adea2921f3d3fad97cf4cb4c1ace201a",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-sonya\u002Bvera-ordinal",
+      "hash": "eaca2f6142ecbc0ea2fd39198b28acefcd8cb5a74278607f0ec7b344327a635e",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-sonya\u002Bvera-swapped",
+      "hash": "bf8f7a9124666f0379653ceb402f56432047889caa8123e8e1d84b051dbdba33",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-timur\u002Bvera-ordinal",
+      "hash": "9056379165b95a1609e2a9bae692b12a979a30ac8c23138f56f5805cc5c3adcf",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-compact-timur\u002Bvera-swapped",
+      "hash": "806da2fff1a292041423e22123007212354d557753e31d85b4521b65da870dbb",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s17-dispersed-anya\u002Blev-ordinal",
+      "hash": "a1b2e052c462520f517fa528612363a8b096113147af9a7d7bd5c9c3a325fc36",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-anya\u002Blev-swapped",
+      "hash": "0de6885a433feb2340956cf06fecbe05aec743b25087ee753227d967e06f1227",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-anya\u002Bmisha-ordinal",
+      "hash": "91c52f0d018cf5bd1a6eafb55f508ebf82103409064f7a9c27e6f28f31b2344f",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-anya\u002Bmisha-swapped",
+      "hash": "72ba76d846b36c808135abc314d38e9975645986b187a0bb27983eb31115c0e1",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-anya\u002Bsonya-ordinal",
+      "hash": "b55016c18f92805aa1a59a582fc2ba295c7141f488b58efccc1e3cb24873886d",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-anya\u002Bsonya-swapped",
+      "hash": "27df639f2d69d1a83b5094f4ef57ab2270661c53e939b75a75f4368ba6579717",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-anya\u002Btimur-ordinal",
+      "hash": "551a81b1f88928d8368fab6feaf5c24625984b4c59bcc11709e4833d17e07245",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-anya\u002Btimur-swapped",
+      "hash": "de8ecfae11f1da2c75a6fde5db3a33a5d62da050ba4c9e83c5af9919b5af062f",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-anya\u002Bvera-ordinal",
+      "hash": "4ea0abeb8f5af6e835e88321b1be764e78d9ada838186948a42f21b71cc4f13e",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-anya\u002Bvera-swapped",
+      "hash": "848f5f6c25f5bc637fbf4d3fa48e67c25adce84ab20bf219e9b737c8b65fe90a",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-lev\u002Bmisha-ordinal",
+      "hash": "00f43a3f3fde1205a242062c877322bd73925ff190ab3ba542910b8961d23f6e",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-lev\u002Bmisha-swapped",
+      "hash": "c1463507a083ab4a895262dd74a22939d677a513f62866ddaea1c26cb75731d9",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-lev\u002Bsonya-ordinal",
+      "hash": "6cf62cb301549867f17bc1af71a648efcfb6b451ee8a629b3ebbd249e8f8569b",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-lev\u002Bsonya-swapped",
+      "hash": "207b8ac222fad7005f837d40151e5cf30c63ca0e28f038d4caca7ef5332e2b41",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-lev\u002Btimur-ordinal",
+      "hash": "1a36cfa53332f46beb8bd5b9754821cc2a5a13cc2ce05a7b16a86a2a9ee889a4",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-lev\u002Btimur-swapped",
+      "hash": "4937ed3a75f2c80c64c348648fcbfea1490c9ca7c86d64a721cb863ee8e8516b",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-lev\u002Bvera-ordinal",
+      "hash": "4db135ce796511ad06d9eaa431f90c9879109af61ca783ae7191126b5fa2b725",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-lev\u002Bvera-swapped",
+      "hash": "50f7d46e64b54eecbca369620425a45081b99eee0663b63957351cacf379d3ef",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-misha\u002Bsonya-ordinal",
+      "hash": "4fff8c8cd5a2fcdce46c94279db4b3198dc2459bd0b4772d586159cd3555548e",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-misha\u002Bsonya-swapped",
+      "hash": "5fff4e239a9b5f302ee0939437551c013fcfc79b5dbeb36e8f8fcf3e24106101",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-misha\u002Btimur-ordinal",
+      "hash": "92e064d4e537bc4c4a313a224e74e6118a5e5c224111aef0bf870fd101fb45be",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-misha\u002Btimur-swapped",
+      "hash": "82642e6b4cd805d0872af8989aec516c7c5bc7dd19698152cac5a4a5359a0ca4",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-misha\u002Bvera-ordinal",
+      "hash": "5cbd5208503bcd6e31de1a486300e1660710b5f6b04265ad531af7a8c6279ec5",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-misha\u002Bvera-swapped",
+      "hash": "f6027d8dc9c8e7b6468bcae9bb49d9c364546c33052340b15af0c2debddae0e6",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-sonya\u002Btimur-ordinal",
+      "hash": "fe0dc8a05b5f94f3310311dcea95cdece655a7065ef64db17ff19374952470dd",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-sonya\u002Btimur-swapped",
+      "hash": "f1db8c03573c9d7c772d5559715dd60b3dfef35672005e01add16dec8be0f621",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-sonya\u002Bvera-ordinal",
+      "hash": "f54549d47bd9b6793b42810a5196f4b51c101014b5fed36f7ccf53e03569ef00",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-sonya\u002Bvera-swapped",
+      "hash": "47785cd96d21da06abb5418631f253c4753456c7e2fe3a4b5a74bb282c50735f",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-timur\u002Bvera-ordinal",
+      "hash": "fc46c6fcd479362bc13b963cf90da6da271e08cb55f5257be8022f0ac4022fb9",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s17-dispersed-timur\u002Bvera-swapped",
+      "hash": "a64d2d4980217ebf031cd91aca3d323f0e45a34883f98595f6cef138dd43d58b",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-compact-anya\u002Blev-ordinal",
+      "hash": "2857c59a036b74a351bb10290b7b2adff06ade811426e16c5360ec36be049c2b",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-anya\u002Blev-swapped",
+      "hash": "1b48557165a0dc64ca587957e2b9516a98a22f97522b93cd905ebbce06a9051a",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-anya\u002Bmisha-ordinal",
+      "hash": "63c56c1db8437d7e9a76c54f7b301dc108e57e20d2b3b415eb9193e7c5de2466",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-anya\u002Bmisha-swapped",
+      "hash": "a47c3eda643638da09bf51f8d64e806d45c5582d5d6be6a201edf3339bc40923",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-anya\u002Bsonya-ordinal",
+      "hash": "799446dce3a7f99dc90a94ac052d6034634fe3ab74ce82d55421905c9f98fc03",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-anya\u002Bsonya-swapped",
+      "hash": "6129b01b156c5d99a88a6c03942196e6c172cb5347e47da979aff71e4e7f14e2",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-anya\u002Btimur-ordinal",
+      "hash": "df2abfddb83f219cb136b8289a996e8f5d0f8a6d04eb85247d023fb8d530f882",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-anya\u002Btimur-swapped",
+      "hash": "a884a954b299a4e14ca6dc4696046fa7f7504da1c8cceaf1cab2f5e589e82e38",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-anya\u002Bvera-ordinal",
+      "hash": "1ae98fab28b91e99f8264cee1bb5dfc78c6337ce40471f2b1f488be284b314f9",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-anya\u002Bvera-swapped",
+      "hash": "25e5d46b6ecd4581e1c48e96ac99d8d8e067a6d45cc1c28faff2010b759cae79",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-lev\u002Bmisha-ordinal",
+      "hash": "23231ceb74ad523151168a64faddfaaf7c027f9477f5a4be7eebd5584a523392",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-lev\u002Bmisha-swapped",
+      "hash": "94d06ca56c62d303ed2f59d6a94f2b010f41f0aa866ad9b29302fda65b347a13",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-lev\u002Bsonya-ordinal",
+      "hash": "ad3cdf6831e3a0cec8e04f8edaa40e70cf5a650faf85f6c91208121b981e9e55",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-lev\u002Bsonya-swapped",
+      "hash": "e0057e250f6eb501a5849783d4a520e2145174066db94b5166d3a64dfac41b71",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-lev\u002Btimur-ordinal",
+      "hash": "4416361053037c4e00b5ba06dcb114ddaeaa6737bf85b5592a861088e2301ad5",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-lev\u002Btimur-swapped",
+      "hash": "4f5e88188b55b6892d4bd623b76776bd1feb7551e3e875ee79f88802521b5897",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-lev\u002Bvera-ordinal",
+      "hash": "db22d2277252fa39a6eeaeebedc4ce744b5ed28228f19c67c8b88bddb0ba4d30",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-lev\u002Bvera-swapped",
+      "hash": "cca1e8148578948d76f6eaca714a1c557a4b2e7e0143baa5cd7704f977ff0fc9",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-misha\u002Bsonya-ordinal",
+      "hash": "0dd63e42a39c4a8c99f2af06fa75ec91bbe7361839f7240a400687915aa132fd",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-misha\u002Bsonya-swapped",
+      "hash": "33f77ce385c887653d151fc5a7289789d1877c29441fc7523583260784cf6b2e",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-misha\u002Btimur-ordinal",
+      "hash": "499547212e70db1a375ff6803cede89f7bca7105afa35b822319931f1d5dc7f7",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-misha\u002Btimur-swapped",
+      "hash": "a613f4423eb1fd49ec3878f97c0687f9bc795db57fc6baf5de88f657ae73fe8f",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-misha\u002Bvera-ordinal",
+      "hash": "1aa4b9fe1353c063bf60ddfe7527c0ed7b2f9f6b4ac98719e950168dba9faab2",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-misha\u002Bvera-swapped",
+      "hash": "8adb4be23eacbe900193906450ad0c1dbe7058ef03b1a5ccd5ab329c77cc5944",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-sonya\u002Btimur-ordinal",
+      "hash": "8d03d52871fa2d63ac317ba6ffdad7841c4492d175627fe0777db082edb216c4",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-sonya\u002Btimur-swapped",
+      "hash": "db19e7c4307ea8714e7f0dbf81271e1d88595a3b9426581c9f412e00c0e6cd60",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-sonya\u002Bvera-ordinal",
+      "hash": "cd120ee2c152032eeb343a06acded7b2e0236d44ad1a2cc2a28701f6304d354d",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-sonya\u002Bvera-swapped",
+      "hash": "a9f9a469616a91d048fd27688ce5c08a3a5137e13a161081efb8c31348dbd8f3",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-timur\u002Bvera-ordinal",
+      "hash": "f604a984d2149d5eb16629dc69d0f7f118c604cc10307df5dba5ba5fb2ba7eb0",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-compact-timur\u002Bvera-swapped",
+      "hash": "932fd0b66ff3bb38c6229b68df3fc356dc66aa9d2e771502407a995503ed54cb",
+      "geometricTransportCost": 70
+    },
+    {
+      "id": "split-s101-dispersed-anya\u002Blev-ordinal",
+      "hash": "0eb805c5c3019adedb998095e80047f111d1648f5a6e1affc1c9f4552bf9255a",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-anya\u002Blev-swapped",
+      "hash": "ef38630367ce51ca6fb17724a00bab71d6f355243e23a087c9daa5def7e9e8c3",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-anya\u002Bmisha-ordinal",
+      "hash": "fb39ab27954500acdc5f6ebfb3d3a3fe34f4c4090b2590919bfd45b318d99f48",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-anya\u002Bmisha-swapped",
+      "hash": "a3964111bc0ba1f2d829770a259aa038ff4fb29ac4f0115acc17bd6f78146854",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-anya\u002Bsonya-ordinal",
+      "hash": "e4ecddd8992fbefe4d7446cc6a7027253d6de34b59af152e7a6403c68ca95424",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-anya\u002Bsonya-swapped",
+      "hash": "9a8dd10c4ebcef929225caedf5b53d2d9f5a5efbe6b769157e1fb081baf937d9",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-anya\u002Btimur-ordinal",
+      "hash": "8d1738661ac54a22deb010e198921f7a421cbf8e944e9024d78078bde560ce79",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-anya\u002Btimur-swapped",
+      "hash": "cc9f442c0ed6571916f6d69cc16830e2d2903a11aea5495bd7384e9415df6c87",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-anya\u002Bvera-ordinal",
+      "hash": "be59a62e9581842b52eb743156a932291e2d8e0b49aa63ae5f3c1ccbef8fa050",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-anya\u002Bvera-swapped",
+      "hash": "158c809ef5909187c60a5d30df5e630cb18cf9aa2de0f7bb3e03318f9280c949",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-lev\u002Bmisha-ordinal",
+      "hash": "cfe9dc4cf217ff4efb02e7c49b16cf23a6e2250e6a27a0b20aa1b526d1ee3983",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-lev\u002Bmisha-swapped",
+      "hash": "3783b4d26eef1850852d4ef930e2a3a72baacf6943353f704e9df1d95d484159",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-lev\u002Bsonya-ordinal",
+      "hash": "3afc958b99ed28a46facba1ba65dbe0f572eeb38e6f2192f9af221559a1028ee",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-lev\u002Bsonya-swapped",
+      "hash": "c3d82a2e34faabadb658246aea1920a0f3b87f8947d4a1dd46a970f38de0d5b1",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-lev\u002Btimur-ordinal",
+      "hash": "7c7ecd20f88d9956aea9dd7c4ec48c5f1ad0d5bb9dbc5c1aea35bb52f9dd5ab5",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-lev\u002Btimur-swapped",
+      "hash": "7e24e4938465aa8e8604dc1a8edbca3b25d1fd60353c60f7086f0dd4fe1ed487",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-lev\u002Bvera-ordinal",
+      "hash": "501b82b1aa01676cb5332253228815a643621500c09857a18c8788b0c29a60ee",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-lev\u002Bvera-swapped",
+      "hash": "0903f5cb4d545a7da867a8e207aec7bba0e341639ac1bf99f740dcbfc4c851cd",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-misha\u002Bsonya-ordinal",
+      "hash": "64d6e470f56a6bc2e72a2fa69151243f18d4a0c582008771d47ea21179994521",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-misha\u002Bsonya-swapped",
+      "hash": "627350dca868bb606c5365033ab3fbe5863be6ac823e57e71f0478dd692b2a35",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-misha\u002Btimur-ordinal",
+      "hash": "0cad8e00e6d465448ecedbcefded00ac53bb5c4043ecbca2811b428897eb0ef0",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-misha\u002Btimur-swapped",
+      "hash": "2f594d8857e435352b4ca34b4ea675bac7bfdaa37c3d3a18745aaa7bc986aad0",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-misha\u002Bvera-ordinal",
+      "hash": "a30d992b589503e37328fd02cb143b502d469e186b04c9ee99e004b6ba69cea2",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-misha\u002Bvera-swapped",
+      "hash": "97dad9bbfbc6c74fb411f791e9968f4bb9f4320d4c85e0d5543b6bdd4c532925",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-sonya\u002Btimur-ordinal",
+      "hash": "157be14d55146e6a72b773e939677a1254a57b646d5f2a93da2d76cbaeb28434",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-sonya\u002Btimur-swapped",
+      "hash": "a4058df6bc7d10806d00d34ae58e51e8891508db29dd1556b9cd5a4841e4b349",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-sonya\u002Bvera-ordinal",
+      "hash": "c9156076375899ca01120e6b40ddb2f2e7597ab1fcb71c8cf4c6f4f67e5022d7",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-sonya\u002Bvera-swapped",
+      "hash": "4d3e9b9994ad3002dfa6cdd9e385a55a4700cc1127ae0a893c4af4c281dc9d72",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-timur\u002Bvera-ordinal",
+      "hash": "532ae5935161531268b595e0d7566c9c3ed6e604bf55c1df7f1bbeae8d5aeb1c",
+      "geometricTransportCost": 140
+    },
+    {
+      "id": "split-s101-dispersed-timur\u002Bvera-swapped",
+      "hash": "81d3b32f5bc91d2f2e5f2925eaf01b34ebdcc713e3f48d0f1783f6986d39a7ab",
+      "geometricTransportCost": 140
+    }
+  ]
+}

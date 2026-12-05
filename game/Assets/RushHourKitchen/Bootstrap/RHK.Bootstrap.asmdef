@@ -18,7 +18,11 @@
     "Unity.InputSystem",
     "Unity.Cinemachine",
     "RHK.Localization",
-    "RHK.Localization.Unity"
+    "RHK.Localization.Unity",
+    "RHK.Staff.Contracts",
+    "RHK.Staff",
+    "RHK.BalanceLab",
+    "RHK.BalanceLab.Unity"
   ],
   "autoReferenced": true,
   "noEngineReferences": false

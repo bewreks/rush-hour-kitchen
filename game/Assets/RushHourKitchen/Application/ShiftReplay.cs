@@ -6,9 +6,9 @@ namespace RHK.Application
 {
     public static class ShiftReplay
     {
-        public static ShiftSimulation Run(ShiftSetup setup,IEnumerable<RecordedShiftCommand> trace,int untilTick)
+        public static ShiftSimulation Run(ShiftSetup setup,IEnumerable<RecordedShiftCommand> trace,int untilTick,RHK.Staff.Contracts.IChefWorkPolicy workPolicy=null)
         {
-            var simulation=new ShiftSimulation(setup);
+            var simulation=new ShiftSimulation(setup,workPolicy);
             try
             {
                 foreach(var record in trace)

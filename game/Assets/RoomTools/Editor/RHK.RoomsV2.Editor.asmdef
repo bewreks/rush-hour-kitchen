@@ -8,7 +8,8 @@
     "RHK.Core",
     "RHK.Economy.Contracts",
     "RHK.Kitchen.Contracts",
-    "RHK.Persistence"
+    "RHK.Persistence",
+    "RHK.Staff.Contracts"
   ],
   "includePlatforms": [
     "Editor"

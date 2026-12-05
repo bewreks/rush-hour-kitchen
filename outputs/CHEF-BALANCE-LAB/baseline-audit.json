@@ -1,0 +1,77 @@
+{
+  "baselineCommit": "a89c27945cb9cf591258889351094248c1bec3bd",
+  "gameSourceCommit": "503038fe5d0f67375daf8f9b88f9da063a7ea55a",
+  "dirty": "",
+  "observedRules": {
+    "cold": {
+      "prep": 10,
+      "stove": null,
+      "assembly": 10
+    },
+    "hot": {
+      "prep": 11,
+      "stove": 10,
+      "assembly": 14
+    },
+    "universal": {
+      "prep": 12,
+      "stove": 12,
+      "assembly": 12
+    },
+    "unit": "duration tenths",
+    "pickupTicks": 10,
+    "deliveryTicks": 5,
+    "bufferPickupTicks": 0,
+    "tickMs": 100,
+    "walkingUnitsPerTick": 20,
+    "trainedWalkingUnitsPerTick": 23,
+    "upgradedTimeRatio": [
+      4,
+      5
+    ],
+    "rounding": "single ceiling after all multipliers"
+  },
+  "diffFromExpected": null,
+  "files": [
+    {
+      "path": "game/Assets/RushHourKitchen/Staff/StaffRoster.cs",
+      "sha256": "0e597aaabfbf3bf44389a9f79694240847207d79a0f3ee9437e3b5f3ed411781"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Staff/RouteMotion.cs",
+      "sha256": "a7e7ec6eacd6ae5192bcb68d427ab6fd7075fc8d48772fdb3c16be788b46b0e3"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application/ShiftSimulation.cs",
+      "sha256": "eaf5380f666033aefc53a96f157d31e8fa4183a70b78701c87b27f2774307854"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application.Contracts/ShiftContracts.cs",
+      "sha256": "43067f4f5e9adf1cfe59e2a18202f3690eec3a3f13c508388f8ffaa28e5a086e"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application/PlayableSession.cs",
+      "sha256": "16eaabb6464eb560bbe593c1f8ec53ba1bb37b3bd2f6196fb4da1b8c4902c8aa"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application/CampaignController.cs",
+      "sha256": "3c10e730beacb9f4c5460ec308267b5cb94810651ac1f2d6fe1ebbb3c53be449"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application/CampaignSession.cs",
+      "sha256": "f4c246568828261a40e17638f9c48677d0628ff5b611fad868d9c07a5c5a6c2c"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs",
+      "sha256": "10ee378d8da21b354dfc1c5d3e5c0c013b580d5c4a4ff80a5ed94acdc7e1ef78"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Orders/PlanningRecipes.cs",
+      "sha256": "4fcdd87d1532de371bcbae6aa05761a799102c50d91d8a08e4084912d5a946eb"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application/CampaignKitchenConfigurations.cs",
+      "sha256": "8a718131531959e8977d8f3b2571ce3c75e677184c9242646bfb8d02a657a7c7"
+    }
+  ]
+}
