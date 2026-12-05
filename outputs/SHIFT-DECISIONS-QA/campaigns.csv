@@ -1,0 +1,65 @@
+﻿stage,tactic,pair,layout,status,reached,completed,finalMoney,failure
+baseline-final,reactive,anya+timur,compact,FAILED_GOAL,2,1,260,"Shift 2: 8/9, money=260"
+baseline-final,earliest,anya+timur,compact,COMPLETE,6,6,284,
+baseline-final,none,anya+timur,compact,COMPLETE,6,6,284,
+baseline-final,close-hot,anya+timur,compact,FAILED_GOAL,2,1,103,"Shift 2: 3/9, money=103"
+baseline-final,close-hot,timur+sonya,compact,FAILED_GOAL,2,1,103,"Shift 2: 3/9, money=103"
+baseline-final,reactive,timur+sonya,compact,FAILED_GOAL,2,1,266,"Shift 2: 8/9, money=266"
+baseline-final,earliest,timur+sonya,compact,FAILED_GOAL,2,1,238,"Shift 2: 7/9, money=238"
+baseline-final,close-hot,sonya+lev,dispersed,FAILED_GOAL,2,1,103,"Shift 2: 3/9, money=103"
+baseline-final,reactive,sonya+lev,dispersed,FAILED_GOAL,2,1,260,"Shift 2: 8/9, money=260"
+baseline-final,earliest,sonya+lev,dispersed,FAILED_GOAL,2,1,194,"Shift 2: 5/9, money=194"
+baseline-final,none,sonya+lev,dispersed,FAILED_GOAL,2,1,194,"Shift 2: 5/9, money=194"
+baseline-final,close-hot,timur+sonya,dispersed,FAILED_GOAL,2,1,103,"Shift 2: 3/9, money=103"
+baseline-final,reactive,timur+sonya,dispersed,FAILED_GOAL,2,1,244,"Shift 2: 7/9, money=244"
+baseline-final,earliest,timur+sonya,dispersed,FAILED_GOAL,2,1,194,"Shift 2: 5/9, money=194"
+baseline-final,none,timur+sonya,dispersed,FAILED_GOAL,2,1,194,"Shift 2: 5/9, money=194"
+baseline-final,close-hot,anya+sonya,dispersed,FAILED_GOAL,2,1,103,"Shift 2: 3/9, money=103"
+baseline-final,reactive,anya+sonya,dispersed,FAILED_GOAL,2,1,244,"Shift 2: 7/9, money=244"
+baseline-final,earliest,anya+sonya,dispersed,FAILED_GOAL,2,1,194,"Shift 2: 5/9, money=194"
+baseline-final,none,anya+sonya,dispersed,FAILED_GOAL,2,1,194,"Shift 2: 5/9, money=194"
+baseline-final,close-hot,anya+timur,dispersed,FAILED_GOAL,2,1,103,"Shift 2: 3/9, money=103"
+baseline-final,reactive,anya+timur,dispersed,FAILED_GOAL,2,1,244,"Shift 2: 7/9, money=244"
+baseline-final,earliest,anya+timur,dispersed,FAILED_GOAL,2,1,242,"Shift 2: 7/9, money=242"
+baseline-final,none,anya+timur,dispersed,FAILED_GOAL,2,1,242,"Shift 2: 7/9, money=242"
+baseline-final,close-hot,anya+sonya,compact,FAILED_GOAL,2,1,103,"Shift 2: 3/9, money=103"
+baseline-final,reactive,anya+sonya,compact,FAILED_GOAL,2,1,260,"Shift 2: 8/9, money=260"
+baseline-final,earliest,anya+sonya,compact,FAILED_GOAL,2,1,210,"Shift 2: 6/9, money=210"
+baseline-final,none,anya+sonya,compact,FAILED_GOAL,2,1,210,"Shift 2: 6/9, money=210"
+baseline-final,close-hot,sonya+lev,compact,FAILED_GOAL,2,1,103,"Shift 2: 3/9, money=103"
+baseline-final,reactive,sonya+lev,compact,FAILED_GOAL,2,1,260,"Shift 2: 8/9, money=260"
+baseline-final,earliest,sonya+lev,compact,FAILED_GOAL,2,1,258,"Shift 2: 8/9, money=258"
+baseline-final,none,sonya+lev,compact,FAILED_GOAL,2,1,258,"Shift 2: 8/9, money=258"
+baseline-final,none,timur+sonya,compact,FAILED_GOAL,2,1,238,"Shift 2: 7/9, money=238"
+final,reactive,timur+sonya,dispersed,FAILED_GOAL,3,2,370,"Shift 3: 9/10, money=370"
+final,earliest,timur+sonya,dispersed,FAILED_GOAL,4,3,378,"Shift 4: 10/11, money=378"
+final,reactive,timur+sonya,compact,COMPLETE,6,6,502,
+final,earliest,timur+sonya,compact,COMPLETE,6,6,464,
+final,none,timur+sonya,compact,COMPLETE,6,6,464,
+final,reactive,sonya+lev,compact,COMPLETE,6,6,486,
+final,earliest,sonya+lev,compact,COMPLETE,6,6,434,
+final,none,sonya+lev,compact,COMPLETE,6,6,434,
+final,reactive,anya+timur,compact,COMPLETE,6,6,412,
+final,earliest,anya+timur,compact,COMPLETE,6,6,375,
+final,none,anya+timur,compact,COMPLETE,6,6,375,
+final,close-hot,anya+sonya,compact,FAILED_GOAL,2,1,103,"Shift 2: 3/9, money=103"
+final,close-hot,anya+timur,dispersed,FAILED_GOAL,2,1,103,"Shift 2: 3/9, money=103"
+final,reactive,anya+sonya,dispersed,FAILED_GOAL,3,2,338,"Shift 3: 9/10, money=338"
+final,earliest,anya+sonya,dispersed,FAILED_GOAL,3,2,316,"Shift 3: 9/10, money=316"
+final,close-hot,timur+sonya,dispersed,FAILED_GOAL,2,1,103,"Shift 2: 3/9, money=103"
+final,close-hot,timur+sonya,compact,FAILED_GOAL,2,1,103,"Shift 2: 3/9, money=103"
+final,close-hot,anya+sonya,dispersed,FAILED_GOAL,2,1,103,"Shift 2: 3/9, money=103"
+final,none,anya+sonya,compact,COMPLETE,6,6,356,
+final,reactive,anya+sonya,compact,COMPLETE,6,6,396,
+final,earliest,anya+sonya,compact,COMPLETE,6,6,356,
+final,none,timur+sonya,dispersed,FAILED_GOAL,4,3,378,"Shift 4: 10/11, money=378"
+final,close-hot,anya+timur,compact,FAILED_GOAL,2,1,103,"Shift 2: 3/9, money=103"
+final,close-hot,sonya+lev,dispersed,FAILED_GOAL,2,1,103,"Shift 2: 3/9, money=103"
+final,reactive,sonya+lev,dispersed,FAILED_GOAL,3,2,344,"Shift 3: 9/10, money=344"
+final,earliest,sonya+lev,dispersed,FAILED_GOAL,3,2,326,"Shift 3: 9/10, money=326"
+final,none,sonya+lev,dispersed,FAILED_GOAL,3,2,326,"Shift 3: 9/10, money=326"
+final,close-hot,sonya+lev,compact,FAILED_GOAL,2,1,103,"Shift 2: 3/9, money=103"
+final,reactive,anya+timur,dispersed,FAILED_GOAL,3,2,314,"Shift 3: 9/10, money=314"
+final,earliest,anya+timur,dispersed,FAILED_GOAL,3,2,301,"Shift 3: 9/10, money=301"
+final,none,anya+timur,dispersed,FAILED_GOAL,3,2,301,"Shift 3: 9/10, money=301"
+final,none,anya+sonya,dispersed,FAILED_GOAL,3,2,316,"Shift 3: 9/10, money=316"

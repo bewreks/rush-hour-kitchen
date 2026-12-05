@@ -22,11 +22,12 @@ public sealed class StationMeasurement
     public double? utilization=>observedTicks==0?null:(double)workTicks/observedTicks;
     public double? meanSharedTypeBacklog=>observedTicks==0?null:(double)readyBacklogSum/observedTicks;
 }
+public sealed class QueuePoint {public int tick,active,unclaimed;public int? deadlineDoomed;}
 public sealed class RunResult
 {
     public string inputId,inputHash,scenario,kind,room,layout,assignment,pair,pairRoles,profile,profileVersion,configHash,status,failure;
     public uint seed;
-    public int shift,initialMoney,goal;
+    public int shift,initialMoney,goal,stopListDeclined,otherMissed;
     public int? delivered,lost,missed,accepted,notDeliveredAccepted,potentialDemand,revenue,purchaseCost,fixedCosts,fines,money,consumedIngredientCost,durationTicks;
     public bool? goalReached;
     public double? meanDeliveredSeconds,p95DeliveredSeconds,notDeliveredAcceptedFraction,unfulfilledDemandFraction;
@@ -34,10 +35,12 @@ public sealed class RunResult
     public StationMeasurement[] stations;
     public string finalStateHash,eventHash,commandsHash;
     public int[] deliveredLatencyTicks;
+    public QueuePoint[] queue;
     public bool zoneViolation;
 }
 public sealed class Observation
 {
+    public readonly List<QueuePoint> Queue=new();
     private readonly Dictionary<string,ChefMeasurement> chefs;
     private readonly Dictionary<string,StationMeasurement> stations;
     private readonly Dictionary<long,TaskSnapshot> taskHistory=new();
@@ -56,6 +59,14 @@ public sealed class Observation
     }
     public void Interval(ShiftSnapshot snapshot)
     {
+        if(snapshot.Tick%50==0){var active=snapshot.Orders.Where(o=>o.Status==OrderStatus.Active).ToArray();Queue.Add(new QueuePoint{tick=snapshot.Tick,active=active.Length,unclaimed=active.Count(o=>!snapshot.Tasks.Any(t=>t.OrderId==o.Id)),
+#if BASELINE
+            deadlineDoomed=null
+#else
+            deadlineDoomed=active.Count(o=>o.WaitReason==OrderWaitReason.Deadline)
+#endif
+        });}
+
         foreach(var chef in snapshot.Chefs)
         {
             var data=chefs[chef.Id];data.observedTicks++;
@@ -150,6 +161,7 @@ public static class Measurements
     public static void Fill(RunResult r,ShiftSnapshot final,ShiftReport report,Observation observation)
     {
         observation.Finish(final);if(final.Phase!=ShiftPhase.Closed)throw new InvalidOperationException("Incomplete run.");
+        r.stopListDeclined=final.Events.Count(e=>e.Kind.ToString()=="StopListDeclined"||e.Kind.ToString()=="Missed"&&e.EntityId=="closed-recipe");r.otherMissed=final.Missed-r.stopListDeclined;
         r.status="COMPLETE";r.delivered=final.Delivered;r.lost=final.Lost;r.missed=final.Missed;r.accepted=final.Orders.Count;r.notDeliveredAccepted=final.Orders.Count(o=>o.Status!=OrderStatus.Delivered);r.potentialDemand=final.PotentialDemand;
         r.revenue=final.Revenue;r.purchaseCost=final.PurchaseCost;r.fixedCosts=final.FixedCosts;r.fines=final.Fines;r.money=final.Money;r.consumedIngredientCost=report.ConsumedIngredientCost;r.durationTicks=final.Tick;r.goalReached=final.GoalReached;
         var latency=final.Orders.Where(o=>o.Status==OrderStatus.Delivered).Select(o=>(o.CompletedTick-o.ArrivalTick)/10d).OrderBy(x=>x).ToArray();
@@ -157,7 +169,7 @@ public static class Measurements
         r.meanDeliveredSeconds=latency.Length==0?null:latency.Average();r.p95DeliveredSeconds=latency.Length==0?null:latency[(int)Math.Ceiling(latency.Length*.95)-1];
         r.notDeliveredAcceptedFraction=r.accepted==0?null:(double)r.notDeliveredAccepted.Value/r.accepted.Value;
         r.unfulfilledDemandFraction=final.PotentialDemand==0?null:(double)(final.PotentialDemand-final.Delivered)/final.PotentialDemand;
-        r.chefs=observation.Chefs;r.stations=observation.Stations;r.zoneViolation=observation.ZoneViolation;
+        r.queue=observation.Queue.ToArray();r.chefs=observation.Chefs;r.stations=observation.Stations;r.zoneViolation=observation.ZoneViolation;
         r.finalStateHash=DataJson.Hash(final.ToCanonicalString());r.eventHash=DataJson.Hash(DataJson.Write(final.Events));
         if(r.zoneViolation)throw new InvalidOperationException("Chef crossed a zone boundary.");
         if(final.Money!=r.initialMoney-final.PurchaseCost+final.Revenue-final.FixedCosts-final.Fines)throw new InvalidOperationException("Money ledger does not reconcile.");

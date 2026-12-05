@@ -1,0 +1,668 @@
+{
+  "version": "decision-experiment-final-v7-minimal-recovery",
+  "baselineCommit": "bdfc60fdf288623b70792159b5ba8398456c0d96",
+  "chefBalance": "recipe-specialization-v1",
+  "scenario": "campaign-waves-v1",
+  "dispatch": "completion-bound-v1",
+  "tacticSha256": "63d130b194ca3b8cb38edf441299cbc389ad4298355bf38c0386226201c13c9a",
+  "domainSourceSha256": {
+    "game/Assets/RushHourKitchen/Application/CampaignController.cs": "033c98362c5cf78de142dbe85108aae2352cc7a9ebe030cf744088a2c009b7c3",
+    "game/Assets/RushHourKitchen/Application/CampaignKitchenConfigurations.cs": "8a718131531959e8977d8f3b2571ce3c75e677184c9242646bfb8d02a657a7c7",
+    "game/Assets/RushHourKitchen/Application/CampaignRules.cs": "a8ccae94b491040ce44aa17bafd6847da479a12de8dace65bef1bc2914a979e3",
+    "game/Assets/RushHourKitchen/Application/CampaignSaveValidator.cs": "fc12ed840e2e0e4fa5feac5349c7b499f1bcdebc21c9b0b475fcac3c2a20fee1",
+    "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs": "5f35172f9eabc459acae63730f535fd3efaf42bb753407ba3dbb61b1be58c731",
+    "game/Assets/RushHourKitchen/Application/CampaignSession.cs": "fd185bd44a3cd4483f70ee095135334b162c9483ccce3b254a68a0b6388a853a",
+    "game/Assets/RushHourKitchen/Application/EquipmentRules.cs": "fa715d8385bb0929e25438b4005276d67529e0538b3e5acd3c2a125a402225a7",
+    "game/Assets/RushHourKitchen/Application/FixedStepRunner.cs": "eca91fb26ac96ad21890fc93892ea68d8a4d4819d98db6ad10650a9d96d65192",
+    "game/Assets/RushHourKitchen/Application/HarnessSession.cs": "a13ca972b2e22122e1f23c31c1e8c7551463a52f7941c5a5aee1010673dece18",
+    "game/Assets/RushHourKitchen/Application/PlayableSession.cs": "844de383b8521ad670d37548b244cf1e6da9cc2d8066423278aecd4ddebe149f",
+    "game/Assets/RushHourKitchen/Application/ShiftDemandProfiles.cs": "c7a761cb7bf13db21c6450e524deed624b6237240e6e4eb77a1f199226f2e319",
+    "game/Assets/RushHourKitchen/Application/ShiftReplay.cs": "67120df62ea0f8d76ed3b77ffdea8092fdcd1a5423eade4eda0d77fe13974c6c",
+    "game/Assets/RushHourKitchen/Application/ShiftSimulation.cs": "3293ffe4ba822125ced8d3fe0cf251c0f2a4b79655b9ff7025f8fe50b05b5a5b",
+    "game/Assets/RushHourKitchen/Application.Contracts/AccessibilityPreferences.cs": "aaa4f14a61c3851319beca0d771aea880ec1553203fa17d05d6f131df64e44da",
+    "game/Assets/RushHourKitchen/Application.Contracts/CampaignContracts.cs": "7fddbfc3df58e1eab640131e32e5c997d904e53b3b130ba8891baa9546f90443",
+    "game/Assets/RushHourKitchen/Application.Contracts/DemandOutlook.cs": "7c3b3ac756d8be7809bace7d200468304a04116ddc0f4dca154ea60918dce333",
+    "game/Assets/RushHourKitchen/Application.Contracts/EquipmentSnapshot.cs": "869ff1ad76f3bb269f885d595cf28ab515381f5445941def9ab780500e3fd7a4",
+    "game/Assets/RushHourKitchen/Application.Contracts/GameAudioContracts.cs": "e9765de0cb52822569ac59542bfc9fed62dd3c901c181e3119b97d485092233d",
+    "game/Assets/RushHourKitchen/Application.Contracts/GameContracts.cs": "3bdc46673815b3544668dced99c6f0ec1f8031b5504d6cb4abfbba3016086c64",
+    "game/Assets/RushHourKitchen/Application.Contracts/HarnessContracts.cs": "6a0aa543807165eeb0f1b02d8c2e00f1a6bed335ea760701734a94c607fe05aa",
+    "game/Assets/RushHourKitchen/Application.Contracts/ShiftContracts.cs": "57ed9b4809dfcbb384211091b768d6dd88548ed5a362788e7a895a7931bf7667",
+    "game/Assets/RushHourKitchen/Application.Contracts/ShiftReport.cs": "4d1e8c2c9b106b3d6a81ee382e8002f88e0f9f9b7d342850166c5f92d7a2cbb3",
+    "game/Assets/RushHourKitchen/Campaign/CampaignProgression.cs": "5c5da52929abc10b235478a647ffb5e1039a8529b0c509cba166f6c06f9662e0",
+    "game/Assets/RushHourKitchen/Campaign.Contracts/AttemptCheckpoint.cs": "a3a4b049e7d688db7ffc32cd86ed092f74eb1ac8034baaf0c24451098fdb0fd5",
+    "game/Assets/RushHourKitchen/Campaign.Contracts/CampaignSave.cs": "742a6dc9d2a5427d04fcb61093bf1bde00b757b17a85f3657f2fc35739c4a6a9",
+    "game/Assets/RushHourKitchen/Campaign.Contracts/CampaignSaveCopy.cs": "87693dd5c97aa9d94eb9cf5f5603bda1e1b5dda698797a59b2a0b57c4b806d3d",
+    "game/Assets/RushHourKitchen/Core/Cell.cs": "b15863b334557cf003e96bcd9cd6a09e1dd7e61a9033b8aff2fe9f7785e5d20c",
+    "game/Assets/RushHourKitchen/Core/SimulationClock.cs": "8aa752c3605f61daba78bb7359ad937a9c979853bc88dfc2848cd9c7917d4db1",
+    "game/Assets/RushHourKitchen/Economy/EconomyRules.cs": "73c3e31cedbe31261ffcf51e7c80edc69f7459b02f20980a0c45dfe49034e76b",
+    "game/Assets/RushHourKitchen/Economy.Contracts/EconomyDefinitions.cs": "5c989b4413bd4a07a7b965835513c550c01079cd2bcaf0908e26fd49f9aa2d0c",
+    "game/Assets/RushHourKitchen/Kitchen/BaselineKitchen.cs": "2e826949c6c360bf741f46dac42c57be955430b74280c2936a2c51869bbaf5f8",
+    "game/Assets/RushHourKitchen/Kitchen/KitchenNavigation.cs": "a49200cc09b01e4f9d0e50f5d4d9af578ddc6a28a36ed2f44484cd652ee93e38",
+    "game/Assets/RushHourKitchen/Kitchen/PlacementRules.cs": "28a7ad7c471d11e322b6958d4106fb6ee213ee5867b47c1032f88802c17efb53",
+    "game/Assets/RushHourKitchen/Kitchen/StockLedger.cs": "1a255e62566147f0d7d71448f851ec3786efc0f7580fe1007744c6f8e0134659",
+    "game/Assets/RushHourKitchen/Kitchen.Contracts/KitchenDefinitions.cs": "d8b9b82b35e32c1b13bff4a236acfe77f80165a8eb6bf62c17772e219ac5d926",
+    "game/Assets/RushHourKitchen/Orders/BaselineRecipes.cs": "ccd7c3873d258514c932b96bd597784fcb2279c871cb50c250be1969a736e6e0",
+    "game/Assets/RushHourKitchen/Orders/DemandSchedule.cs": "005871aa0069d5c7a9a6578c5ce33b8b191e71b9206c5a8f3dafae79acd6193a",
+    "game/Assets/RushHourKitchen/Orders/OrderBook.cs": "ecda0f231e484da43c821c7691e5848d9de40169e195633b94d9d26d82d2234e",
+    "game/Assets/RushHourKitchen/Orders/PlanningRecipes.cs": "4fcdd87d1532de371bcbae6aa05761a799102c50d91d8a08e4084912d5a946eb",
+    "game/Assets/RushHourKitchen/Orders.Contracts/DemandPhase.cs": "b2236767707cd2f39babdfc8de8dea7506cf65609385de28a181a56de7995b34",
+    "game/Assets/RushHourKitchen/Orders.Contracts/OrderDefinitions.cs": "1eb518beee2ed8018038d8e9a1e12bd096ce28c443269d5a71053e954992e1ad",
+    "game/Assets/RushHourKitchen/Staff/ChefAgent.cs": "a76c9940aabf0bd81dfcf466e81cbb051baa8e2c8a549a6a69596a3cdee8de51",
+    "game/Assets/RushHourKitchen/Staff/ChefWorkPolicy.cs": "0df5a2f5680cd783cdc3c27b763ced05aa68e3328a865132f52992d3c923df4c",
+    "game/Assets/RushHourKitchen/Staff/RouteMotion.cs": "a7e7ec6eacd6ae5192bcb68d427ab6fd7075fc8d48772fdb3c16be788b46b0e3",
+    "game/Assets/RushHourKitchen/Staff/StaffRoster.cs": "8558e04c513f242dc78d5df1b7d29e62541623ce898502c26823adc8fd608f43",
+    "game/Assets/RushHourKitchen/Staff.Contracts/IChefWorkPolicy.cs": "d97a662914087a9572ef1d7061b5d2646e53d028a4d0fdd7c34c8c3740bcc9e2",
+    "game/Assets/RushHourKitchen/Staff.Contracts/StaffDefinitions.cs": "924a23c8f642d25f620a64cb37e4e79ad7b8712ed2f3ba635fbb1f7a906a9781"
+  },
+  "frozenInputs": [
+    {
+      "file": "official-shift-1-s1-compact-anya+sonya-ordinal.json",
+      "sha256": "1bd7d387b8e9ed4e1d587d7e5409eb3935d0fe01c832bd43c4910225618f0b97"
+    },
+    {
+      "file": "official-shift-1-s1-compact-anya+timur-ordinal.json",
+      "sha256": "098986568e8c4e2ae40ace305df0ff56dff755095e46e21d73f28b9bbbfd8beb"
+    },
+    {
+      "file": "official-shift-1-s1-compact-lev+sonya-ordinal.json",
+      "sha256": "ecf7ea2b3011cc3dc70bbf71638ec85982e819d5cd5d2f4baecde7bf5a7a4c80"
+    },
+    {
+      "file": "official-shift-1-s1-compact-sonya+timur-ordinal.json",
+      "sha256": "abc802b109ac0ff3f82997ad2a4dccb6f26c8ce8794b252c9e5c37802883f485"
+    },
+    {
+      "file": "official-shift-1-s1-dispersed-anya+sonya-ordinal.json",
+      "sha256": "042e5caf896356ece7dbef046ce64f41ccdef300bf52cbac1b15d319b9a6ac58"
+    },
+    {
+      "file": "official-shift-1-s1-dispersed-anya+timur-ordinal.json",
+      "sha256": "cd1fb8c57d1c912fcdb76fc37da95bedd62d278b443aea0a1e45c6f36c255648"
+    },
+    {
+      "file": "official-shift-1-s1-dispersed-lev+sonya-ordinal.json",
+      "sha256": "02045a53d70f8876ae842dbcb08828f83529c89f1e2a9b66d1f77ee7de1b8715"
+    },
+    {
+      "file": "official-shift-1-s1-dispersed-sonya+timur-ordinal.json",
+      "sha256": "57048ec550ed4e2bfeca1020c15fd06d8fd4cdfd1eeaecb81a45f186477fd4f9"
+    },
+    {
+      "file": "official-shift-1-s101-compact-anya+sonya-ordinal.json",
+      "sha256": "47b52803d85d8f2fc0ab9e0b2b997ee06d11bdbd337fd40bafb3bfcf71c4505d"
+    },
+    {
+      "file": "official-shift-1-s101-compact-anya+timur-ordinal.json",
+      "sha256": "b4a7bcd5a58d7c9fcf5b7975cb1cbd086796fd3333ea216e3aad732733de0ee6"
+    },
+    {
+      "file": "official-shift-1-s101-compact-lev+sonya-ordinal.json",
+      "sha256": "6c7af1eda882ce553c862326b3ffc483a43f187b9c8ff302e9e02429d6d6d0f5"
+    },
+    {
+      "file": "official-shift-1-s101-compact-sonya+timur-ordinal.json",
+      "sha256": "4f1ee351867a94e90f01fa12b0aa2e33d0434c7d6f5bb72f672472789dabd0b0"
+    },
+    {
+      "file": "official-shift-1-s101-dispersed-anya+sonya-ordinal.json",
+      "sha256": "eaca4f75b1d94d61604e27f9e70baed798e5e4f688908840d8e5938f48a790b9"
+    },
+    {
+      "file": "official-shift-1-s101-dispersed-anya+timur-ordinal.json",
+      "sha256": "35d7ac928b8df1bf6363708d9909d33db5af26bffbb1fce296a97184fa317ee5"
+    },
+    {
+      "file": "official-shift-1-s101-dispersed-lev+sonya-ordinal.json",
+      "sha256": "c0d6912fc0ef6f69f1f2f246c87995411e243d97fc1519b55f3547d7c9beb5ea"
+    },
+    {
+      "file": "official-shift-1-s101-dispersed-sonya+timur-ordinal.json",
+      "sha256": "b3332396589cae43e7e0a2f4e3b55592763e17a160e33948827e9915b233d007"
+    },
+    {
+      "file": "official-shift-1-s17-compact-anya+sonya-ordinal.json",
+      "sha256": "e88ee0e8e3bc1baf453ba8a2612847a0a67629e4535393fa4969535e452bb457"
+    },
+    {
+      "file": "official-shift-1-s17-compact-anya+timur-ordinal.json",
+      "sha256": "37de517224092671549eba31db30b160306629706fdd590f1d44f5b430faee1e"
+    },
+    {
+      "file": "official-shift-1-s17-compact-lev+sonya-ordinal.json",
+      "sha256": "52b60625111bda161d66b928d8638ba15f0c435e573910886aaca08b15fde5a0"
+    },
+    {
+      "file": "official-shift-1-s17-compact-sonya+timur-ordinal.json",
+      "sha256": "d2716ed842f0825bb4524e59cc1bda2587c1bd75f425c23eac8d9183b96054f2"
+    },
+    {
+      "file": "official-shift-1-s17-dispersed-anya+sonya-ordinal.json",
+      "sha256": "766ff88c49152f868f0e54d18a53d70908b90b8279c8984e3e71271f7a9e9bd6"
+    },
+    {
+      "file": "official-shift-1-s17-dispersed-anya+timur-ordinal.json",
+      "sha256": "4a3046e4b3ba5ab73b2e8c5ed11c5f3356b9ea42ffb00580a9bf0bc95a7d05a6"
+    },
+    {
+      "file": "official-shift-1-s17-dispersed-lev+sonya-ordinal.json",
+      "sha256": "680f5859790998cdbd76ef74abae9c860bddc56b0767376b2c548218e7b17d3c"
+    },
+    {
+      "file": "official-shift-1-s17-dispersed-sonya+timur-ordinal.json",
+      "sha256": "52f1f1ac7ff017fea00ddab6779c73ca4ca522a1389ae5c930924aa3d6d290c0"
+    },
+    {
+      "file": "official-shift-2-s102-compact-anya+sonya-ordinal.json",
+      "sha256": "a8d74a48ef334338520d20c83b6a43b7560e99bc94c8c7e52e04a745d1f512a9"
+    },
+    {
+      "file": "official-shift-2-s102-compact-anya+timur-ordinal.json",
+      "sha256": "01febfe68fe1f97dea1795eb868bc896b98106d0043b43c84f7aae5683266449"
+    },
+    {
+      "file": "official-shift-2-s102-compact-lev+sonya-ordinal.json",
+      "sha256": "caf4937f01c4236b5af7a559c95c1f5004072426b4ea4c94c732a295ee126f18"
+    },
+    {
+      "file": "official-shift-2-s102-compact-sonya+timur-ordinal.json",
+      "sha256": "fc61295a4a129cac7f25df9d581f07ec3750301291a3d08160893596835571f2"
+    },
+    {
+      "file": "official-shift-2-s102-dispersed-anya+sonya-ordinal.json",
+      "sha256": "bea2a9ca4cf7985e710e5b97b144495daa322bbd0b8b328ea4ecf70ec3058be0"
+    },
+    {
+      "file": "official-shift-2-s102-dispersed-anya+timur-ordinal.json",
+      "sha256": "56d586b77a8c92714361d86d4f6a183724b233cf38ce9cca80bdce58ba21e798"
+    },
+    {
+      "file": "official-shift-2-s102-dispersed-lev+sonya-ordinal.json",
+      "sha256": "d2273bbce18f33cff83e61b9885bd077cc232c95b65c14de34f73d0d345a3bad"
+    },
+    {
+      "file": "official-shift-2-s102-dispersed-sonya+timur-ordinal.json",
+      "sha256": "b140b842569a6e9ac760b0c690300009103355244b2ef9fce214aa6dddf1fef0"
+    },
+    {
+      "file": "official-shift-2-s18-compact-anya+sonya-ordinal.json",
+      "sha256": "7bbe1b9c294989a333df32750abb97a7b10275cf5709b99eb455c02eda87bc3b"
+    },
+    {
+      "file": "official-shift-2-s18-compact-anya+timur-ordinal.json",
+      "sha256": "0a6d5846526ea8870cc192f1ef3b2f95f4254bf7d87f74091a5e8f3e9974961b"
+    },
+    {
+      "file": "official-shift-2-s18-compact-lev+sonya-ordinal.json",
+      "sha256": "ef23f4bec65297a966fb04aabbe50ea967f34e8b8a27430b5487daf562a8e301"
+    },
+    {
+      "file": "official-shift-2-s18-compact-sonya+timur-ordinal.json",
+      "sha256": "db81143d61f7ece59be03649a765f9a7e73413c3890f60448d23e7403a900984"
+    },
+    {
+      "file": "official-shift-2-s18-dispersed-anya+sonya-ordinal.json",
+      "sha256": "9bf583fb85941492acb94c2744b5da5844137461b0f40b113e670d40ec06234e"
+    },
+    {
+      "file": "official-shift-2-s18-dispersed-anya+timur-ordinal.json",
+      "sha256": "df7cdcef7f4944d5930139d089171b61d9880a6b005f2cc770449f32c664dcd4"
+    },
+    {
+      "file": "official-shift-2-s18-dispersed-lev+sonya-ordinal.json",
+      "sha256": "1cf08c445cc12540ea51757f5b10628fa0dc0e05f0deb4c3a2aae47339c175bc"
+    },
+    {
+      "file": "official-shift-2-s18-dispersed-sonya+timur-ordinal.json",
+      "sha256": "b550d679d984a155ba12a0e1e86e5ab2606d8c86cf6f1bb7158223a580c363ae"
+    },
+    {
+      "file": "official-shift-2-s2-compact-anya+sonya-ordinal.json",
+      "sha256": "b670fe75541b307d4919e0f70b53622bae0d8aafed2f2e6928a7de184894a9b8"
+    },
+    {
+      "file": "official-shift-2-s2-compact-anya+timur-ordinal.json",
+      "sha256": "bd73deb75445a59d390ba7b2dd3f57dc5be7c74fa21689ae0fd10445fe3ba8c1"
+    },
+    {
+      "file": "official-shift-2-s2-compact-lev+sonya-ordinal.json",
+      "sha256": "9cd2be4a402cb49e66b4a3bb31f005061bcc9176f72350dfb2e0c922e24e5c04"
+    },
+    {
+      "file": "official-shift-2-s2-compact-sonya+timur-ordinal.json",
+      "sha256": "6cc5e6762d1fdd7fab89f47848f64f54f09df09cc21af1009fa63de8aecbf4aa"
+    },
+    {
+      "file": "official-shift-2-s2-dispersed-anya+sonya-ordinal.json",
+      "sha256": "c188dcb0235b9b11f3859948042d9869863a80e207fa83a468de07f852d22f42"
+    },
+    {
+      "file": "official-shift-2-s2-dispersed-anya+timur-ordinal.json",
+      "sha256": "fb7a22aed338349249a948959e76c3027cac21a329fa7875a487bb27d80d1d20"
+    },
+    {
+      "file": "official-shift-2-s2-dispersed-lev+sonya-ordinal.json",
+      "sha256": "295f3aa90201fc0d2516e40218b5772010a513744b975890c0e65eb8908eb6c0"
+    },
+    {
+      "file": "official-shift-2-s2-dispersed-sonya+timur-ordinal.json",
+      "sha256": "e6398ee405425f0384e7bd7f01e5bd7dc253235bfafc686624ff0dc16699f088"
+    },
+    {
+      "file": "official-shift-3-s103-compact-anya+sonya-ordinal.json",
+      "sha256": "05110fc712b80c568810dae18f09fcabf6e0902d832f54defec824be9abef171"
+    },
+    {
+      "file": "official-shift-3-s103-compact-anya+timur-ordinal.json",
+      "sha256": "5dbe69ee11d92b0ebbed01bf09f6fb978da3952ab46fa2b7879edd14e270e948"
+    },
+    {
+      "file": "official-shift-3-s103-compact-lev+sonya-ordinal.json",
+      "sha256": "1b45b11e5d90a30642b269af97f91a31eac86717fe5e396a2513a12132ef46a1"
+    },
+    {
+      "file": "official-shift-3-s103-compact-sonya+timur-ordinal.json",
+      "sha256": "4f7b21e1d2551db8fccf377d23a3a697296286c2d6bf87529a7ccb52c37cb0b0"
+    },
+    {
+      "file": "official-shift-3-s103-dispersed-anya+sonya-ordinal.json",
+      "sha256": "46992438cac85b2d04907ca5facf62bd5abe34334171e9e7511dbf6403019fb3"
+    },
+    {
+      "file": "official-shift-3-s103-dispersed-anya+timur-ordinal.json",
+      "sha256": "1836215dc2591a176dbf6206a55a913da2072a446df7f8b86084ef609491f6fe"
+    },
+    {
+      "file": "official-shift-3-s103-dispersed-lev+sonya-ordinal.json",
+      "sha256": "365321d5a9da1582298abd073419df3cb4ba1c5d48a36b4d29ff1d510058d20a"
+    },
+    {
+      "file": "official-shift-3-s103-dispersed-sonya+timur-ordinal.json",
+      "sha256": "7a06760d094ae8c983d2e7bedfd2c930bcc172612a2719a42a9eddf2096235fe"
+    },
+    {
+      "file": "official-shift-3-s19-compact-anya+sonya-ordinal.json",
+      "sha256": "6a51d95adbc2294710bd057b98db2349dc2e76aafbd2221b0c59174dc5eb08af"
+    },
+    {
+      "file": "official-shift-3-s19-compact-anya+timur-ordinal.json",
+      "sha256": "ed2816e1862bf66a101cb28e8efab419570f40b09c8ddd2e9da3c9e1989cc0c3"
+    },
+    {
+      "file": "official-shift-3-s19-compact-lev+sonya-ordinal.json",
+      "sha256": "9513ab79e0a73ed884864def16a16c79fede7799c058b0eeabb051c5d2282f6b"
+    },
+    {
+      "file": "official-shift-3-s19-compact-sonya+timur-ordinal.json",
+      "sha256": "933f2039d4c21df94f59e5a0cecd6f02f15754ea6be3ecc0bf360276aaa7c531"
+    },
+    {
+      "file": "official-shift-3-s19-dispersed-anya+sonya-ordinal.json",
+      "sha256": "ecb240eaabba8a8c636fb981eade65921d1228dede3751de4d4fc984d60c7c48"
+    },
+    {
+      "file": "official-shift-3-s19-dispersed-anya+timur-ordinal.json",
+      "sha256": "65f1d2783aef96d10b4460e8572a3bda676ff4aeb538acd41f021b86801011fc"
+    },
+    {
+      "file": "official-shift-3-s19-dispersed-lev+sonya-ordinal.json",
+      "sha256": "8569ebf580a7ece30fcf7e6ee392956a2134860bbc79fbbeeac1c02b3f1819f6"
+    },
+    {
+      "file": "official-shift-3-s19-dispersed-sonya+timur-ordinal.json",
+      "sha256": "115b051abf57cc5315e0bdd3fa0a5f1993cc3054a60253d23ae3e71048719fae"
+    },
+    {
+      "file": "official-shift-3-s3-compact-anya+sonya-ordinal.json",
+      "sha256": "6d61eecb2b6574c6ade63b6bad8701308eb816cbad80f55e10f394085dafcd58"
+    },
+    {
+      "file": "official-shift-3-s3-compact-anya+timur-ordinal.json",
+      "sha256": "1503d6afac93b8adb6c08a8e872c51ec52c24347d77894d04f73844e76a32e1e"
+    },
+    {
+      "file": "official-shift-3-s3-compact-lev+sonya-ordinal.json",
+      "sha256": "8faf4067d5afd85d72a1284ba5571409823aa924a73babf33b88a9d48c16ce1d"
+    },
+    {
+      "file": "official-shift-3-s3-compact-sonya+timur-ordinal.json",
+      "sha256": "bc345ca4dbae0240bc791b5f3df1265dc095d2a5a97ec31291b26ed72c0272e5"
+    },
+    {
+      "file": "official-shift-3-s3-dispersed-anya+sonya-ordinal.json",
+      "sha256": "b2896521704b7a023994db1ce6a8632ead11cbd028dcca9e42cee65efb346612"
+    },
+    {
+      "file": "official-shift-3-s3-dispersed-anya+timur-ordinal.json",
+      "sha256": "2b3e76416a40c374bbe94d8cce2211688dad9eb8c04d5b14bf921c0f90fd9f0c"
+    },
+    {
+      "file": "official-shift-3-s3-dispersed-lev+sonya-ordinal.json",
+      "sha256": "3d5e9cb287522d3f916e2aa4cc2722fbe8e97d61fa465919fafa8d821c6367bb"
+    },
+    {
+      "file": "official-shift-3-s3-dispersed-sonya+timur-ordinal.json",
+      "sha256": "ebc12436562c8ac572b1352d646ca9cf19bcd1713e38cd9a6a7665ee90750b5c"
+    },
+    {
+      "file": "official-shift-4-s104-compact-anya+sonya-ordinal.json",
+      "sha256": "e8d3354f44ceb3541409b3210f893e71e8eb3cdce34561f51cdda8b693929805"
+    },
+    {
+      "file": "official-shift-4-s104-compact-anya+timur-ordinal.json",
+      "sha256": "aa23459904c3e52d9ffe3ef264a46610e05316646a58429abe6f9cfb2d8e8e68"
+    },
+    {
+      "file": "official-shift-4-s104-compact-lev+sonya-ordinal.json",
+      "sha256": "10fa3484e6ae65922e5227eeea8c98b576313f3ac4c7a6d28a931415872043a0"
+    },
+    {
+      "file": "official-shift-4-s104-compact-sonya+timur-ordinal.json",
+      "sha256": "00ca02fe0b6344b0632d2851a7ac447ed5cc3afc188b6456e576ff045a61a463"
+    },
+    {
+      "file": "official-shift-4-s104-dispersed-anya+sonya-ordinal.json",
+      "sha256": "0c3caa89c7b598ad5eb1059e56f0c348542ac83cd64f60dbdf5c89a8f3dacd89"
+    },
+    {
+      "file": "official-shift-4-s104-dispersed-anya+timur-ordinal.json",
+      "sha256": "1629e530fd6ff6e8091d46b8b80f77daab90829c9c7f7a3650c4eb47f249e044"
+    },
+    {
+      "file": "official-shift-4-s104-dispersed-lev+sonya-ordinal.json",
+      "sha256": "2f4a6d7299f26ec22e1152ad5ce02723a64777c5a7c2d741f53c1f59a11058e3"
+    },
+    {
+      "file": "official-shift-4-s104-dispersed-sonya+timur-ordinal.json",
+      "sha256": "f74fda936df8206133ccdd10ed4e09e2456add17798973533ab52a7091db710f"
+    },
+    {
+      "file": "official-shift-4-s20-compact-anya+sonya-ordinal.json",
+      "sha256": "435536d58878c7d4034818c1c6f529122e441fd51743273ca757e58831a5471d"
+    },
+    {
+      "file": "official-shift-4-s20-compact-anya+timur-ordinal.json",
+      "sha256": "b1f0fe74b54597c65602251ca08d83b8874c4f7b2d61c19a7db68a2927b323fc"
+    },
+    {
+      "file": "official-shift-4-s20-compact-lev+sonya-ordinal.json",
+      "sha256": "59589cc719d76387770ebb91fe336630c81fbb6da4007be2d1cfc1cd0cc36e32"
+    },
+    {
+      "file": "official-shift-4-s20-compact-sonya+timur-ordinal.json",
+      "sha256": "3db41c5e0565b200c234d9347ca5ed6a3bff15d4ffa65fff13da22297bcbbeb9"
+    },
+    {
+      "file": "official-shift-4-s20-dispersed-anya+sonya-ordinal.json",
+      "sha256": "0aa3e02b16db6268013d424bbfac1246413a2c204f91c5d11cbd0826ea928495"
+    },
+    {
+      "file": "official-shift-4-s20-dispersed-anya+timur-ordinal.json",
+      "sha256": "efc690adc65d8a367e3c71077ec353e690be0f4db5037a5c4af81a708d50105a"
+    },
+    {
+      "file": "official-shift-4-s20-dispersed-lev+sonya-ordinal.json",
+      "sha256": "c87ca420e730312b9c552def68f3c5e5f22ea8bef270656df020e9cfa2ceae92"
+    },
+    {
+      "file": "official-shift-4-s20-dispersed-sonya+timur-ordinal.json",
+      "sha256": "2cd40002275fb1fb282ddefedc317cd491a7a2d0be225204d360e71cb67039c9"
+    },
+    {
+      "file": "official-shift-4-s4-compact-anya+sonya-ordinal.json",
+      "sha256": "25af7afa7077effbd878b59744c5eac545cffb38f8d90c62f36ff3f01d1c353c"
+    },
+    {
+      "file": "official-shift-4-s4-compact-anya+timur-ordinal.json",
+      "sha256": "f7f8493698c0f07418149c1057825c12282b8c9510d278abb01da666caa9b3f7"
+    },
+    {
+      "file": "official-shift-4-s4-compact-lev+sonya-ordinal.json",
+      "sha256": "bda1921179110d9c3e02768f3a86d7f41b82d32ddaf46016158207c60b8b5a4e"
+    },
+    {
+      "file": "official-shift-4-s4-compact-sonya+timur-ordinal.json",
+      "sha256": "9581a20608e5b7d6179bcab5ebf61b29e8f6f9b08eb1ff4fe4d252a4fe2d4993"
+    },
+    {
+      "file": "official-shift-4-s4-dispersed-anya+sonya-ordinal.json",
+      "sha256": "fdfc843f1c48c755ce2dd71eb87d9cfa26de4e32d0608927e2af65acc584b7ed"
+    },
+    {
+      "file": "official-shift-4-s4-dispersed-anya+timur-ordinal.json",
+      "sha256": "2787633b73f182cfb338e87abbc7866d5c2a8717b5c49065f1e38a9065398fcd"
+    },
+    {
+      "file": "official-shift-4-s4-dispersed-lev+sonya-ordinal.json",
+      "sha256": "1f934ff9ad4fb6807728996f9d401049afe970a1cb8f081f330f714eb8f69584"
+    },
+    {
+      "file": "official-shift-4-s4-dispersed-sonya+timur-ordinal.json",
+      "sha256": "abee39f01b5fc61390279251e5630cbbbf52f18bd326c6fb2247b9a4dff3a370"
+    },
+    {
+      "file": "official-shift-5-s105-compact-anya+sonya-ordinal.json",
+      "sha256": "2a9c3eb05e52dcad02e475a70e9e80d8de8709668712aeca59906af76e091062"
+    },
+    {
+      "file": "official-shift-5-s105-compact-anya+timur-ordinal.json",
+      "sha256": "7c49f5a4649dc3057ca40fe9cd74c1b34fcf99d9a95383494b27c3a4453858b7"
+    },
+    {
+      "file": "official-shift-5-s105-compact-lev+sonya-ordinal.json",
+      "sha256": "195455c9b826b7a7606b20b08745dbfdbefda59be7e933690f61ff3708645bfe"
+    },
+    {
+      "file": "official-shift-5-s105-compact-sonya+timur-ordinal.json",
+      "sha256": "ad327d6438bf93d09c796c2e42c6fa46ce18d7deade687ff90bdfd36442812e1"
+    },
+    {
+      "file": "official-shift-5-s105-dispersed-anya+sonya-ordinal.json",
+      "sha256": "aeaf3598aafd33f9783bd738a8ffc988b0d498edfee003a9e67517ea915e4e82"
+    },
+    {
+      "file": "official-shift-5-s105-dispersed-anya+timur-ordinal.json",
+      "sha256": "012b27b67d5b678348b45b13734672637f6c9330548338115cd72aa3192946b7"
+    },
+    {
+      "file": "official-shift-5-s105-dispersed-lev+sonya-ordinal.json",
+      "sha256": "01663f2342fd19e663f653cffb870ed76dd71ef343e3cb2d7d1094d045b7865e"
+    },
+    {
+      "file": "official-shift-5-s105-dispersed-sonya+timur-ordinal.json",
+      "sha256": "0e6aeb3ef0f289825208d60f5598165a148f19355a15a3087302cd757bd3e897"
+    },
+    {
+      "file": "official-shift-5-s21-compact-anya+sonya-ordinal.json",
+      "sha256": "33903685f681b695a24058be125e69cb326fc6a53a87438301c3327ac9f9bcf6"
+    },
+    {
+      "file": "official-shift-5-s21-compact-anya+timur-ordinal.json",
+      "sha256": "f1825c168ca3b3c9bd89f74cd6609f111f62dcc7e9b5fe8bd1327bc678437d14"
+    },
+    {
+      "file": "official-shift-5-s21-compact-lev+sonya-ordinal.json",
+      "sha256": "406332a14a42ee14676f74c86af4f92870d8b4329716877d0e30811f6e35e756"
+    },
+    {
+      "file": "official-shift-5-s21-compact-sonya+timur-ordinal.json",
+      "sha256": "8fd0015f29295b2fef75fbd52e281008ac88b93e0cabe0f8c7fd978a5f34070b"
+    },
+    {
+      "file": "official-shift-5-s21-dispersed-anya+sonya-ordinal.json",
+      "sha256": "a1e70bf38efcdc14a8fa8552f11c61a338a3bbb5795975efd7ec8ca5a4e4f8cf"
+    },
+    {
+      "file": "official-shift-5-s21-dispersed-anya+timur-ordinal.json",
+      "sha256": "d620d8b3e72cbf644efdf60a33fe11488d5bf44f386c3b0417571c7a5da7e75f"
+    },
+    {
+      "file": "official-shift-5-s21-dispersed-lev+sonya-ordinal.json",
+      "sha256": "38cf992e02d9197930955355346ae93e7f9e92b188cfb9f5f0ebbfb6d5f4e6a0"
+    },
+    {
+      "file": "official-shift-5-s21-dispersed-sonya+timur-ordinal.json",
+      "sha256": "f1953aa2f98d1218a24cb462a270da9fed839a69dc35a09cdae28829def6a8cc"
+    },
+    {
+      "file": "official-shift-5-s5-compact-anya+sonya-ordinal.json",
+      "sha256": "abb41f4fbb301c64fcaf07479c815d71f1e38fcec9f9d9a6b17c5fbe95f6b166"
+    },
+    {
+      "file": "official-shift-5-s5-compact-anya+timur-ordinal.json",
+      "sha256": "a7488255e2a9853c54fc5525bf1739bc4ca51dce030a6dcafda00010dc324484"
+    },
+    {
+      "file": "official-shift-5-s5-compact-lev+sonya-ordinal.json",
+      "sha256": "c4844ca63781f177603882c93aa3fdd455784fae3675e6bfe6ccbfbf4c6aeda8"
+    },
+    {
+      "file": "official-shift-5-s5-compact-sonya+timur-ordinal.json",
+      "sha256": "a82e695a8294c9ece66bb506e1760e0fcbb90d64f32aec69ff0c33b1dacb9766"
+    },
+    {
+      "file": "official-shift-5-s5-dispersed-anya+sonya-ordinal.json",
+      "sha256": "68cea64ced86b38f2c0ec4167683a318aa358ecc0e3db5a89ff1ac7d49fe71ec"
+    },
+    {
+      "file": "official-shift-5-s5-dispersed-anya+timur-ordinal.json",
+      "sha256": "9b157398ac4488c55819c8b0c4127267d5697a5c1d64d6fea637eafd0ca1d0b4"
+    },
+    {
+      "file": "official-shift-5-s5-dispersed-lev+sonya-ordinal.json",
+      "sha256": "fa3493e40731f670fe10d5129595e6e9d2b9b530ff29ce882f28e1d2f66f3eb6"
+    },
+    {
+      "file": "official-shift-5-s5-dispersed-sonya+timur-ordinal.json",
+      "sha256": "578b0106a2a14447c41fee2b1f974d8ab128e427bbf997dcf615e1a8f6a1f459"
+    },
+    {
+      "file": "official-shift-6-s106-compact-anya+sonya-ordinal.json",
+      "sha256": "72058df47b833260413b9c8a29d5d0132b8615585a31d92b142debb62531bc68"
+    },
+    {
+      "file": "official-shift-6-s106-compact-anya+timur-ordinal.json",
+      "sha256": "a1d0d6c1413f6248ef867ec42e5d7b5329c1013e124d56595d3fc503ca8ad5ec"
+    },
+    {
+      "file": "official-shift-6-s106-compact-lev+sonya-ordinal.json",
+      "sha256": "2c3108ce551c31bd256b6391325f1ae07f48ea7b9ecdaf4d8788f9881d482b70"
+    },
+    {
+      "file": "official-shift-6-s106-compact-sonya+timur-ordinal.json",
+      "sha256": "cb050e09905dba573d8f2fb78a48f3fe1e61aa11601e4ad94f1175a280ed9b33"
+    },
+    {
+      "file": "official-shift-6-s106-dispersed-anya+sonya-ordinal.json",
+      "sha256": "2b1491297c5732bfa6eb5c83ae1744771737836e4422716737fec985085e47f6"
+    },
+    {
+      "file": "official-shift-6-s106-dispersed-anya+timur-ordinal.json",
+      "sha256": "f1a114cb59e71c15bbec146967142c4992436c20dbc46b167168025278201531"
+    },
+    {
+      "file": "official-shift-6-s106-dispersed-lev+sonya-ordinal.json",
+      "sha256": "63f60945f61b990732f5e9246645df0ba619d47080ac5e97b962b9022c87af1a"
+    },
+    {
+      "file": "official-shift-6-s106-dispersed-sonya+timur-ordinal.json",
+      "sha256": "03711df535dfda0e78b5f3e1eb12ef29cd74a615789706c34b8cfffb42d07576"
+    },
+    {
+      "file": "official-shift-6-s22-compact-anya+sonya-ordinal.json",
+      "sha256": "947e6a452d6729fdf662c086ea2bd53994548dc7caf63b4cbb51fd4bceee2646"
+    },
+    {
+      "file": "official-shift-6-s22-compact-anya+timur-ordinal.json",
+      "sha256": "ca80217182f908dab7c18b935edbff125e80112cb2afb9db83b2b2bfb1f1f1b4"
+    },
+    {
+      "file": "official-shift-6-s22-compact-lev+sonya-ordinal.json",
+      "sha256": "f46ccb122abfb10e1fd3e7cf03cf1f7be181be444977cff066b60d4a3d9473a4"
+    },
+    {
+      "file": "official-shift-6-s22-compact-sonya+timur-ordinal.json",
+      "sha256": "d4d9fc7310d0004191ac292ea572ccb9574af68fa524aa6b50cd889777ee4ad7"
+    },
+    {
+      "file": "official-shift-6-s22-dispersed-anya+sonya-ordinal.json",
+      "sha256": "9a2037eac2365993592f283ec811161b291fcb4e63d04dc1c19244df9c043bd9"
+    },
+    {
+      "file": "official-shift-6-s22-dispersed-anya+timur-ordinal.json",
+      "sha256": "3cf97002f06c55ce2eb5bc4c8e79242d6143b69d05e7aa6a46ec45e12e91b0f6"
+    },
+    {
+      "file": "official-shift-6-s22-dispersed-lev+sonya-ordinal.json",
+      "sha256": "843a125e3c81038aa690bf815ba7db9310ca2e1dce7b831fec3efff1cefadd1b"
+    },
+    {
+      "file": "official-shift-6-s22-dispersed-sonya+timur-ordinal.json",
+      "sha256": "4cfe43475935e968a8d44a18adda8af38d5290b4792179c30e8631a173145f2c"
+    },
+    {
+      "file": "official-shift-6-s6-compact-anya+sonya-ordinal.json",
+      "sha256": "b026ff43a1c29436473273678a1f39c0c7e572032594cfd2e268ffbd7be78524"
+    },
+    {
+      "file": "official-shift-6-s6-compact-anya+timur-ordinal.json",
+      "sha256": "06d0313681b48fde7d23f34dcae5c7f04a174faa1ed83b8fcdf26b0ba424f559"
+    },
+    {
+      "file": "official-shift-6-s6-compact-lev+sonya-ordinal.json",
+      "sha256": "0e37dddc45ddf49b91515d14977cb576d6b7691bca8d68019824f319b499684f"
+    },
+    {
+      "file": "official-shift-6-s6-compact-sonya+timur-ordinal.json",
+      "sha256": "b7c2f1e9204f882fdd2b742f4189a202f8e2ff7227c9f898e8a3d5a8fa228672"
+    },
+    {
+      "file": "official-shift-6-s6-dispersed-anya+sonya-ordinal.json",
+      "sha256": "fb3cdbb3adb5b387f1b62ba2542891a23b803380c0c789e6adf5ff65d4ce6aa8"
+    },
+    {
+      "file": "official-shift-6-s6-dispersed-anya+timur-ordinal.json",
+      "sha256": "e4fd6f363b87f0dc5f684f7e9fb0c5d1c106d733de9b66099db3d0bca2e39c76"
+    },
+    {
+      "file": "official-shift-6-s6-dispersed-lev+sonya-ordinal.json",
+      "sha256": "e2352d2dcb7a753b2d1d31964d32a95a4e71d2a5cacc3c33e4eea2294240a173"
+    },
+    {
+      "file": "official-shift-6-s6-dispersed-sonya+timur-ordinal.json",
+      "sha256": "5582e2a0d66eb7ef2854166846f0c2fc21498b7ded6e26cae6ccc031198d7cc7"
+    }
+  ],
+  "teams": [
+    "anya+timur",
+    "anya+sonya",
+    "sonya+timur",
+    "lev+sonya"
+  ],
+  "layouts": "fixed geometric minimum and25th percentile from100 seeded connected layouts",
+  "independentSeeds": "authored seed n,n+16,n+100; 144 cases per tactic",
+  "campaignSeeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "campaignCountPerTactic": 8,
+  "tacticInformation": "Public active order stages/deadlines, task occupancy, recipes, skills, prices, remaining stock, reported refusals and coarse public wave outlook. No future request access. Baseline lacks public outlook/refusal read model.",
+  "changes": "v1 poor late-stage heuristic; v2 protects goal; v3 ignores visibly doomed orders; v4 pure-cold autonomy and actual coarse bias; v5 earlier reopening rejected; v6 shorter remaining work priority; v7 reopen in announced breather, prevent reclose in same breather. Algorithm frozen before final/baseline-final runs. Exact earlier raw runs retained.; Empty breather trials for3/4/6 and tacticsv8/v9 rejected after recovery and outcome comparisons. Final small fourth-shift correction only: [2,5,1,6,3,0]. Final tactic remains frozenv7.",
+  "notAnInGameFeature": "CLI tactics do not run in shipped game; only the player commands do.",
+  "runtimeSourceCommit": "35fb318497074c01e8ed53709d9d0bd780fbfb96",
+  "gameTree": "5e74f29023b66934d7050b52762d969f5d3333a4",
+  "runnerSha256": {
+    "shift-decisions/Runner/CampaignStrategy.cs": "1afe574fee9de7aa314e1518d76e581ba071045e6f9138a0ca53f32d3ec3c69a",
+    "shift-decisions/Runner/DecisionExamples.cs": "9766e046cb24aac9eb19da50d16e8fb9e4e79bc23235d763e2faaa5633219f24",
+    "shift-decisions/Runner/DecisionTraces.cs": "432ba840e4af77004ebef2769275567a1dae6ef278325bbd17d23471f1f2124d",
+    "shift-decisions/Runner/Inputs.cs": "6b4f468d2f50fd82a0b634a77b46158cd43100d346e9fa49c7c74197f29d1ef0",
+    "shift-decisions/Runner/Measurements.cs": "2d2b10762f460e27b4198a1e3f769d41ead0254f05a5462fcd567ec72ee57998",
+    "shift-decisions/Runner/MeatDiagnostics.cs": "fba005ef86f55567c43ab988385c58dba78bbaf062900a93117ee7e55e08d71b",
+    "shift-decisions/Runner/Program.cs": "6ee63e55719f1b0dfe507a21b02ef1c876d62b59eb920225d4a47a6f99c0870c",
+    "shift-decisions/Runner/Tactic.cs": "63d130b194ca3b8cb38edf441299cbc389ad4298355bf38c0386226201c13c9a",
+    "shift-decisions/Runner/VerifyExamples.cs": "b2fd6d6273026c91d043e43e532eea5bd016ae66b58a0a36cda6a4883ab7436d"
+  }
+}

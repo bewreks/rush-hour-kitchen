@@ -21,6 +21,12 @@ if(args[0]=="prepare")
  File.WriteAllText(output+"/plan.json",DataJson.Write(new{version="decisions-experiment-v1",inputs=inputs.Select(i=>new{i.id,hash=i.Fingerprint()}),tactics,tacticCodeHash=DataJson.Hash(File.ReadAllText("shift-decisions/Runner/Tactic.cs")),layouts="Predeclared geometry: minimum vs 25th percentile of 100 connected samples, before outcome measurement.",campaignSeeds="Only actual authored vector1..6; additional seeds are independent snapshots, not legal campaign saves.",procurement="Frozen same forecast-based cart across tactics; prior legitimate preparation snapshots; no per-tactic grants.",rules="none: no commands. earliest: pin earliest deadline every5s when changed. reactive: finish late-stage orders, close worst contribution per bottleneck tick at queue4 / queue3 with public warning; reopen at queue<=1. close-hot: permanently close all hot menu items after start. No hidden demand access."}));
  Console.WriteLine("INPUTS "+inputs.Count);return;
 }
+#if !BASELINE
+if(args[0]=="verify"){VerifyExamples.Run(output);return;}
+if(args[0]=="traces"){DecisionTraces.Run(output);return;}
+if(args[0]=="meat"){MeatDiagnostics.Run(output);return;}
+if(args[0]=="examples"){DecisionExamples.Run(output,args.Length>1?args[1]:null);return;}
+#endif
 string stage=args.Length>1?args[1]:"baseline";
 if(args[0]=="campaigns")
 {

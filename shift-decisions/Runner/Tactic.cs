@@ -35,13 +35,15 @@ public sealed class Tactic
      }
      var viable=active.Where(Viable).ToArray();
      var first=viable.OrderBy(o=>o.DeadlineTick).ThenBy(o=>o.Id).FirstOrDefault();
-     chosen=s.PriorityOrderId==0?viable.Where(o=>o.Id!=first?.Id&&o.Stage>=PlanningRecipes.All.Single(r=>r.Id==o.RecipeId).Steps.Count-1&&o.DeadlineTick-s.Tick<=250&&!s.Tasks.Any(t=>t.OrderId==o.Id)).OrderBy(o=>o.DeadlineTick).ThenBy(o=>o.Id).FirstOrDefault():null;
-     bool warning=false,admitting=true;ObservedBias bias=ObservedBias.Balanced;int observedMissed=0;
+     int Remaining(OrderSnapshot o)=>PlanningRecipes.All.Single(r=>r.Id==o.RecipeId).Steps.Skip(Math.Max(0,o.Stage)).Sum(step=>step.BaseTicks)+(o.Stage<0?10:0)+5;
+     var shortOrder=viable.Where(o=>!s.Tasks.Any(t=>t.OrderId==o.Id)).OrderBy(Remaining).ThenBy(o=>o.DeadlineTick).ThenBy(o=>o.Id).FirstOrDefault();
+     chosen=s.PriorityOrderId==0&&shortOrder!=null&&first!=null&&shortOrder.Id!=first.Id&&Remaining(first)-Remaining(shortOrder)>=80?shortOrder:null;
+     bool warning=false,admitting=true,breather=false;ObservedBias bias=ObservedBias.Balanced;int observedMissed=0;
 #if !BASELINE
-     var outlook=shift>0?CampaignScenarios.Outlook(shift,s.Seed,s.Menu,s.Tick):null;warning=outlook?.IsWarning==true;bias=outlook==null?ObservedBias.Balanced:(ObservedBias)(int)(warning?outlook.NextBias:outlook.Bias);admitting=outlook==null||s.Tick<outlook.LastArrivalTick;observedMissed=s.Missed;
+     var outlook=shift>0?CampaignScenarios.Outlook(shift,s.Seed,s.Menu,s.Tick):null;warning=outlook?.IsWarning==true;bias=outlook==null?ObservedBias.Balanced:(ObservedBias)(int)(warning?outlook.NextBias:outlook.Bias);admitting=outlook==null||s.Tick<outlook.LastArrivalTick;breather=outlook!=null&&!outlook.IsBurst&&!outlook.IsWarning&&!outlook.IsFinishing&&outlook.FromTick>0;observedMissed=s.Missed;
 #endif
      int slack=s.PotentialDemand-s.Goal-s.Lost-observedMissed-(active.Length-viable.Length);
-     if(admitting&&slack>1&&(viable.Length>=4||(warning&&viable.Length>=3)))
+     if(admitting&&!breather&&slack>1&&(viable.Length>=4||(warning&&viable.Length>=3)))
      {
        var bottleneck=s.Stations.Where(st=>st.Kind==StationKind.Stove||st.Kind==StationKind.Prep).Select(st=>new{st.Kind,n=viable.Count(o=>o.Stage<PlanningRecipes.All.Single(r=>r.Id==o.RecipeId).Steps.Count&&PlanningRecipes.All.Single(r=>r.Id==o.RecipeId).Steps.Skip(Math.Max(0,o.Stage)).Any(step=>step.Station==st.Kind))}).OrderByDescending(x=>x.n).FirstOrDefault();
        if(bottleneck!=null&&bottleneck.n>=3)
@@ -50,7 +52,7 @@ public sealed class Tactic
           if(close!=null&&s.ClosedRecipes.Count==0)Send(ShiftCommandKind.SetRecipeClosed,close.Id,true);
        }
      }
-     if(viable.Length<=1||slack<=1)foreach(var id in s.ClosedRecipes)Send(ShiftCommandKind.SetRecipeClosed,id,false);
+     if(viable.Length<=1||slack<=1||breather)foreach(var id in s.ClosedRecipes)Send(ShiftCommandKind.SetRecipeClosed,id,false);
    }
    if(chosen!=null&&chosen.Id!=s.PriorityOrderId)Send(ShiftCommandKind.TogglePriority,chosen.Id.ToString());
  }

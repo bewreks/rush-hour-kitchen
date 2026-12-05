@@ -1,0 +1,14 @@
+{
+  "editor": "6000.3.24f1",
+  "result": "Succeeded",
+  "path": "E:\\Work\\rush-hour-kitchen\\work\\shift-decisions-release\\work\\ui-fidelity-web",
+  "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+  "bytes": 92689237,
+  "seconds": 79.2352319,
+  "errors": 0,
+  "warnings": 0,
+  "isolatedStorageFailureHarness": false,
+  "developmentBuild": false,
+  "runtimeSourceCommit": "35fb318497074c01e8ed53709d9d0bd780fbfb96",
+  "gameTree": "5e74f29023b66934d7050b52762d969f5d3333a4"
+}

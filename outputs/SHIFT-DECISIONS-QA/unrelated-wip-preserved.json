@@ -1,0 +1,8 @@
+{
+  "checked": 76,
+  "changed": [],
+  "method": "SHA256 at isolated release start vs after tests; no staging of these files",
+  "integratedAfterUserConfirmed": true,
+  "geometryCommit": "4383317",
+  "newModelsGenerated": false
+}
