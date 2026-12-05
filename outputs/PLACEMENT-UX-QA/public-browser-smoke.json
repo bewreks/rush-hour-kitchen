@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "url": "https://bewreks.github.io/rush-hour-kitchen/",
+  "pagesCommit": "ba15fc66c3a56edf8775d0c6f37eb54e2058bdf0",
+  "viewport": [
+    713,
+    718
+  ],
+  "path": [
+    "Home",
+    "Continue",
+    "Menu",
+    "Kitchen",
+    "Updated tutorial",
+    "Escape closes tutorial"
+  ],
+  "money": 500,
+  "equipmentPurchased": false,
+  "consoleWarningsAndErrors": []
+}
