@@ -255,7 +255,7 @@ namespace RHK.UI
                 row.Q<Label>("order-title").text=state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId;
                 row.Q<Label>("order-stage").text=ExpectedStation(state,order)==StationKind.Hatch?localization.Text("text.5bdbced1ba78"):StationName(ExpectedStation(state,order));
                 row.Q<Label>("order-time").text=localization.Text("text.4e3722729b4f", remaining/10f);
-                row.Q<Label>("order-note").text=OrderWaitingText(order);if(dense)row.Q<Label>("order-stage").text+="\n"+OrderWaitingText(order);row.tooltip=OrderWaitingText(order);
+                row.Q<Label>("order-note").text=OrderWaitingText(order);if(dense)row.Q<Label>("order-stage").text+=" · "+OrderWaitingText(order);row.tooltip=OrderWaitingText(order);
                 bool priority=state.Shift.PriorityOrderId==order.Id;var priorityButton=row.Q<Button>();priorityButton.text=priority?localization.Text("text.9bc6e4a80208"):localization.Text("text.0e5ac36d3f46");priorityButton.EnableInClassList("selected",priority);
                 row.Q<ProgressBar>().value=100f*remaining/Math.Max(1,order.DeadlineTick-order.ArrivalTick);
                 row.EnableInClassList("urgent",remaining<100);row.EnableInClassList("warning",remaining>=100&&remaining<200);row.style.width=Length.Percent(100);
