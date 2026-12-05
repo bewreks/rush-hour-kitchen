@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using NUnit.Framework;
+using RHK.Application;
 using RHK.Campaign.Contracts;
 using RHK.Persistence;
 using UnityEngine;
