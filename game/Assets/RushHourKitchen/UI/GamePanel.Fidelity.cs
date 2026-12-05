@@ -59,7 +59,7 @@ namespace RHK.UI
             }
             var stageTop=new VisualElement();stageTop.AddToClassList("stage-toolbar");worldArea.Insert(0,stageTop);var roomLabel=Text(stageTop,"Кухня 5 × 4 м","stage-meta");roomLabel.name="kitchen-configuration";Text(stageTop,"Плитка и шаг 0,5 м","stage-meta");
             screen.Q<Label>("world-hint").text="Мышь — перенос · Стрелки — шаг · R / Shift+R — поворот · ПКМ — камера · Колесо — масштаб";
-            BuildReferenceCrew(state,false);
+            BuildLayoutDemand(state);BuildReferenceCrew(state,false);
             var condition=screen.Q("shift-condition");if(condition!=null)crewBar.Add(condition);
             var footer=screen.Q(className:"game-footer");var previous=screen.Q<Button>("prep-shopping");previous.text="К закупке";footer.Insert(0,previous);screen.Q<Button>("prep-menu").style.display=DisplayStyle.None;
         }
@@ -116,7 +116,7 @@ namespace RHK.UI
                 var store=screen.Q<Button>("store-selected-equipment");if(store!=null){bool canStore=state.Equipment?.Owned.Any(i=>i.Id==state.SelectedStationId&&i.CanStore)==true;store.style.display=canStore?DisplayStyle.Flex:DisplayStyle.None;}
                 var reset=screen.Q<Button>("reset-layout");if(reset!=null&&state.Equipment!=null)reset.text="Всё на склад";
                 var roomLabel=screen.Q<Label>("kitchen-configuration");if(roomLabel!=null)roomLabel.text=(state.KitchenConfigurationName??"Кухня")+" · 5 × 4 м";
-                bool blocked=state.Issues.Any(i=>i.BlocksStart);placementStatus.text=dragging?"Перенос: допустимость показывает контур":blocked?"! Проверьте доступность станций":"✓ Положение допустимо";placementStatus.EnableInClassList("invalid",blocked&&!dragging);
+                RefreshPlacementStatus(state);RefreshLayoutDemand(state);
                 serviceStatus.style.display=state.Issues.Count>0?DisplayStyle.Flex:DisplayStyle.None;
             }
             if(tagLayer!=null)tagLayer.style.display=DisplayStyle.None;

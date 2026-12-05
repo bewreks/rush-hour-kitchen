@@ -462,7 +462,7 @@ namespace RHK.Tests.G4
                 CollectionAssert.AreEquivalent(new[]{"salad","sandwich","cheese-salad"},source.Snapshot.DraftMenu);
                 string menuAdvice=Root.Q<Label>("feedback").text.ToLowerInvariant();
                 Assert.That(menuAdvice,Does.Not.Contain("бургер"));Assert.That(menuAdvice,Does.Not.Contain("суп"));
-                Assert.That(menuAdvice,Does.Contain("горяч"));Assert.That(menuAdvice,Does.Contain("станц"),"The advice must explain the shared hot-work resource without inventing selected dishes.");
+                Assert.That(menuAdvice,Does.Contain("горяч"));Assert.That(menuAdvice,Does.Contain("операц"),"Explain total hot work without inventing a fixed station count.");Assert.That(menuAdvice,Does.Not.Contain("делят одну"));
                 source.Publish(Data(GamePage.Shopping,richFixture:true,shiftMoney:220));yield return null;
                 foreach(string id in new[]{"vegetables","greens","bun","meat","broth","cheese"})Assert.That(Root.Q<Image>("ingredient-art-"+id).sprite,Is.SameAs(artwork.GetSprite("ingredient."+id)));
                 int cartCost=source.Snapshot.CartCost;Assert.That(Root.Q<Label>("shopping-total").text,Is.EqualTo(cartCost.ToString()));Assert.That(Root.Q<Label>("shopping-total-title").text,Is.EqualTo("К оплате"));
@@ -583,12 +583,12 @@ namespace RHK.Tests.G4
             AssertEquipmentWindow("equipment-deploy-equipment-1","equipment-store-equipment-2");
             Assert.That(Root.Q("equipment-owned-equipment-1"),Is.Not.Null);Assert.That(Root.Q("equipment-owned-equipment-2"),Is.Not.Null);
             Submit(Root.Q<Button>("equipment-deploy-equipment-1"));for(int i=0;i<4;i++)yield return null;
-            Assert.That(flow.Actions.Count,Is.EqualTo(1));Assert.That(flow.Actions[0].Kind,Is.EqualTo(GameActionKind.DeployEquipment));Assert.That(flow.Actions[0].TargetId,Is.EqualTo("equipment-1"));
+            Assert.That(flow.Actions,Is.Empty,"Warehouse selection only starts a preview; it cannot deploy before a world click.");Assert.That(panel.EquipmentToPlaceId,Is.EqualTo("equipment-1"));Assert.That(panel.IsModalOpen,Is.False);panel.EndEquipmentPlacement();
             // Re-open if a successful transaction intentionally closed its modal.
             if(Root.Q("equipment-window")==null){Submit(Root.Q<Button>("equipment-open"));yield return null;Submit(Root.Q<Button>("equipment-tab-owned"));yield return null;}
             AssertEquipmentWindow("equipment-store-equipment-2");
             Submit(Root.Q<Button>("equipment-store-equipment-2"));for(int i=0;i<4;i++)yield return null;
-            Assert.That(flow.Actions.Count,Is.EqualTo(2));Assert.That(flow.Actions[1].Kind,Is.EqualTo(GameActionKind.StoreEquipment));Assert.That(flow.Actions[1].TargetId,Is.EqualTo("equipment-2"));
+            Assert.That(flow.Actions.Count,Is.EqualTo(1));Assert.That(flow.Actions[0].Kind,Is.EqualTo(GameActionKind.StoreEquipment));Assert.That(flow.Actions[0].TargetId,Is.EqualTo("equipment-2"));
             Assert.That(flow.Actions.Any(a=>a.Kind==GameActionKind.BuyEquipment),Is.False);
         }
         [UnityTest] public IEnumerator V2_UI_003_WarehousePaginationKeepsAllOwnedItemsAvailableWithoutScrolling()
@@ -734,6 +734,42 @@ namespace RHK.Tests.G4
             viewportScale.SetPreferred(.9f);Assert.That(settings.scale,Is.EqualTo(.9f).Within(.00001f));
         }
 
+        [UnityTest] public IEnumerator PurchaseBeginsPlacementOnlyAfterDurableSuccessAndCancellationKeepsOwnership()
+        {
+            EquipmentViewport();var offers=new[]{new EquipmentOffer(StationKind.Prep,"Стол разделки",60,true)};
+            source.Publish(Data(GamePage.Kitchen,shiftMoney:500,equipment:new EquipmentSnapshot(offers,Array.Empty<EquipmentItem>(),302,true)));flow.Hold=true;Create();yield return null;var selectedArtwork=Root.Q<Image>("station-preview").sprite;Assert.That(selectedArtwork,Is.Not.Null);
+            Submit(Root.Q<Button>("equipment-open"));yield return null;Submit(Root.Q<Button>("equipment-buy-1"));yield return null;
+            Assert.That(panel.EquipmentToPlaceId,Is.Null);Assert.That(panel.Loading.IsVisible,Is.True);
+            source.Publish(Data(GamePage.Kitchen,shiftMoney:440,equipment:new EquipmentSnapshot(offers,new[]{new EquipmentItem("equipment-17",StationKind.Prep,"Стол разделки",false,true,false)},242,true)));
+            flow.Pending.SetResult(new CommandResult(FailureCode.None));for(int frame=0;frame<4;frame++)yield return null;
+            Assert.That(panel.EquipmentToPlaceId,Is.EqualTo("equipment-17"));Assert.That(panel.IsModalOpen,Is.False);Assert.That(flow.Actions.Count,Is.EqualTo(1));
+            panel.EndEquipmentPlacement();Assert.That(Root.Q<Image>("station-preview").sprite,Is.SameAs(selectedArtwork),"Cancelling restores the selected station artwork.");Assert.That(source.Snapshot.Equipment.Owned.Single().Id,Is.EqualTo("equipment-17"));Assert.That(source.Snapshot.Shift.Money,Is.EqualTo(440));Assert.That(flow.Actions.Any(a=>a.Kind==GameActionKind.DeployEquipment||a.Kind==GameActionKind.StoreEquipment),Is.False);
+        }
+        [UnityTest] public IEnumerator LayoutShowsActualSelectedDishesAndDemandOutsideTheCameraAtNarrowAndDesktopSizes()
+        {
+            foreach(var size in new[]{new Vector2Int(713,718),new Vector2Int(1280,720),new Vector2Int(1920,1080)})
+            {
+                panel?.Dispose();panel=null;settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;
+                var fit=new ViewportUiScale(settings);source.Publish(Data(GamePage.Kitchen,richFixture:true));panel=new GamePanel(Root,source,new Audio(),()=>{},()=>{},applyScale:fit.SetPreferred,campaignActions:flow);
+                yield return null;yield return null;yield return null;
+                var summary=Root.Q("layout-demand-summary");RequireVisibleGeometry(summary,"selected menu and demand");Contained(summary.worldBound,Root.worldBound,"demand ribbon");
+                Assert.That(Root.Q("world-area").worldBound.yMax,Is.LessThanOrEqualTo(summary.worldBound.yMin+.5f),"Read-only summary cannot cover kitchen interaction or camera.");
+                foreach(var pair in new[]{("salad",4),("burger",3),("soup",3)}){var count=Root.Q<Label>("layout-demand-count-"+pair.Item1);RequireVisibleGeometry(count,"demand "+pair.Item1);Assert.That(count.text,Is.EqualTo("Спрос: "+pair.Item2));Contained(count.worldBound,summary.worldBound,"count inside ribbon");}
+                Assert.That(Root.Q<Label>("layout-demand-total").text,Is.EqualTo("10 · цель 6"));
+            }
+        }
+
+        [UnityTest] public IEnumerator MissingShiftResourcesDoNotMislabelAValidStationPositionAndWarningsStayVisible()
+        {
+            EquipmentViewport();var equipment=new EquipmentSnapshot(Array.Empty<EquipmentOffer>(),Array.Empty<EquipmentItem>(),0,true);
+            source.Publish(Data(GamePage.Kitchen,equipment:equipment,preparationIssues:new[]{new PreparationIssue(FailureCode.InsufficientStock,"stock",true),new PreparationIssue(FailureCode.Unreachable,"salad",true)}));Create();yield return null;yield return null;
+            var status=Root.Q<Label>(className:"placement-status");Assert.That(status.ClassListContains("invalid"),Is.False);Assert.That(status.text,Does.Contain("свободны"));
+            var issues=Root.Q<Label>(className:"placement-issues");RequireVisibleGeometry(issues,"shift readiness warnings");Assert.That(issues.text,Does.Contain("До смены:"));Assert.That(issues.text,Does.Contain("продукты"));Contained(issues.worldBound,Root.Q(className:"game-inspector").worldBound,"readiness warnings inside inspector");
+            var original=source.Snapshot.Shift.Stations.First(s=>s.Id=="fridge");panel.SetDragState(true);panel.ShowPlacementPreview(new PlacementPreview(original,false,"Рабочий подход перекрыт"));
+            Assert.That(status.ClassListContains("invalid"),Is.True);Assert.That(status.text,Does.Contain("Рабочий подход перекрыт"));Assert.That(flow.Actions,Is.Empty);
+            panel.ShowPlacementPreview(new PlacementPreview(original,true));Assert.That(status.ClassListContains("invalid"),Is.False);Assert.That(issues.text,Does.Contain("продукты"));
+        }
+
         private void AssertPlanningInformation(VisualElement screen,GamePage page,string context)
         {
             if(page!=GamePage.Menu&&page!=GamePage.Shopping)return;
@@ -775,7 +811,7 @@ namespace RHK.Tests.G4
         private string Text()=>string.Join("\n",Root.Query<Label>().ToList().Select(label=>label.text));
         private static void Submit(VisualElement element)
         {Assert.That(element,Is.Not.Null);using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=element;element.SendEvent(submit);}}
-        private static GameSnapshot Data(GamePage page,CampaignSaveStatus status=CampaignSaveStatus.Ready,UpgradeFlags selected=UpgradeFlags.None,UpgradeFlags owned=UpgradeFlags.None,bool allowed=true,bool hasBackup=false,bool complete=false,TutorialStep tutorial=TutorialStep.Complete,bool tutorialVisible=false,PauseReason pause=PauseReason.None,bool includeResult=true,bool volatileMode=false,string campaignTitle=null,string campaignCondition=null,bool richFixture=false,string selectedStation="fridge",int shiftMoney=74,int activeCount=3,bool cartPaid=false,string[] draftMenu=null,EquipmentSnapshot equipment=null)
+        private static GameSnapshot Data(GamePage page,CampaignSaveStatus status=CampaignSaveStatus.Ready,UpgradeFlags selected=UpgradeFlags.None,UpgradeFlags owned=UpgradeFlags.None,bool allowed=true,bool hasBackup=false,bool complete=false,TutorialStep tutorial=TutorialStep.Complete,bool tutorialVisible=false,PauseReason pause=PauseReason.None,bool includeResult=true,bool volatileMode=false,string campaignTitle=null,string campaignCondition=null,bool richFixture=false,string selectedStation="fridge",int shiftMoney=74,int activeCount=3,bool cartPaid=false,string[] draftMenu=null,EquipmentSnapshot equipment=null,IEnumerable<PreparationIssue> preparationIssues=null)
         {
             var plan=CampaignPlans.Default();var stations=plan.Stations.Select(s=>new StationPlacement(s.Id,s.ZoneId,(StationKind)s.Kind,new Cell(s.X,s.Y),s.Rotation)).ToArray();
             var cells=Enumerable.Range(0,8).SelectMany(y=>Enumerable.Range(0,10).Select(x=>new Cell(x,y)));var layout=new KitchenLayout(10,8,new[]{new ZoneDefinition("kitchen",cells,new Cell(2,0))},stations);
@@ -806,7 +842,7 @@ namespace RHK.Tests.G4
             var result=includeResult&&activeCount<=3?new CampaignResultView(new ResultSave{ShiftNumber=complete?6:1,Delivered=complete?14:6,Missed=4,PotentialDemand=complete?20:10,Money=74,Stars=1,GoalReached=true,Revenue=84,FixedCosts=50}):null;
             var previous=richFixture&&page==GamePage.Results?new CampaignResultView(new ResultSave{ShiftNumber=1,AttemptId=1,Seed=1,Delivered=6,Missed=4,PotentialDemand=10,Revenue=84,PurchaseCost=30,FixedCosts=50,Money=224,Stars=1,GoalReached=true,DeliveredElapsedTicks=3000,ConsumedIngredientCost=30}):null;
             var campaign=new CampaignSnapshot(complete||activeCount>3?6:1,campaignTitle??(richFixture?"Ограниченная поставка":"QA вечер"),campaignCondition??(richFixture?"Можно купить не более 5 единиц мяса за подготовку. Остатки прошлой смены доступны.":"QA условие"),potential,goal,isComplete:complete,canReplayCompleted:true,canAdvance:allowed,selectedUpgrade:selected,ownedUpgrades:owned,upgradeQuote:new ResourceQuote(14,60,allowed?14:13,Array.Empty<StockItem>()),saveStatus:status,saveMessage:"Тестовый режим сохранения",tutorial:tutorial,tutorialVisible:tutorialVisible,currentResult:result,hasValidBackup:hasBackup,previousAttempt:previous,isVolatile:volatileMode,shifts:ShiftDefinition.Baseline.Select(d=>new CampaignShiftView(d.Number,d.DemandCount,d.Goal)));
-            return new GameSnapshot(page,shift,layout,recipes,people,richFixture?new[]{new CartLine("vegetables","Овощи",3,4,0),new CartLine("greens","Зелень",2,3,0),new CartLine("bun","Булочка",2,3,0),new CartLine("meat","Мясо",5,3,0),new CartLine("broth","Бульон",4,4,0),new CartLine("cheese","Сыр",4,3,0)}:new[]{new CartLine("vegetables","Овощи",3,0,0)},orderRecipes,new[]{"anya","timur"},selectedStationId:selectedStation,selectedChefId:"anya",hasCampaign:true,canStart:true,cartPaid:cartPaid,campaign:campaign,equipment:equipment);
+            return new GameSnapshot(page,shift,layout,recipes,people,richFixture?new[]{new CartLine("vegetables","Овощи",3,4,0),new CartLine("greens","Зелень",2,3,0),new CartLine("bun","Булочка",2,3,0),new CartLine("meat","Мясо",5,3,0),new CartLine("broth","Бульон",4,4,0),new CartLine("cheese","Сыр",4,3,0)}:new[]{new CartLine("vegetables","Овощи",3,0,0)},orderRecipes,new[]{"anya","timur"},issues:preparationIssues,selectedStationId:selectedStation,selectedChefId:"anya",hasCampaign:true,canStart:true,cartPaid:cartPaid,campaign:campaign,equipment:equipment);
         }
         private sealed class ArtworkSpy : IUiArtwork
         {

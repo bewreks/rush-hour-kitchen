@@ -43,7 +43,9 @@ namespace RHK.Presentation
         private GameSnapshot current;
         private string gridKey;
         private StationPlacement previewStation;
-        private bool previewAllowed;
+        private bool previewAllowed,previewTransient;
+        private readonly Dictionary<Renderer,MaterialPropertyBlock> previewOriginalBlocks=new Dictionary<Renderer,MaterialPropertyBlock>();
+        private readonly MaterialPropertyBlock deniedTint=new MaterialPropertyBlock();
         private bool disposed;
         public Transform Root=>root.transform;
         public PlayableKitchenView(Transform owner,Camera camera,IPlayableSession session,PlayableSceneAssets assets)
@@ -98,7 +100,7 @@ namespace RHK.Presentation
         }
         private void ReconcileStations(GameSnapshot snapshot)
         {
-            foreach(var id in stations.Keys.Where(id=>!snapshot.Shift.Stations.Any(s=>s.Id==id&&s.Kind==stationKinds[id])).ToArray())
+            foreach(var id in stations.Keys.Where(id=>!snapshot.Shift.Stations.Any(s=>s.Id==id&&s.Kind==stationKinds[id])&&!(previewTransient&&previewStation?.Id==id&&snapshot.Equipment?.Owned.Any(i=>i.Id==id)==true)).ToArray())
             {
                 if(previewStation?.Id==id)ClearPreview();stations[id].SetActive(false);UnityEngine.Object.Destroy(stations[id]);stations.Remove(id);stationKinds.Remove(id);
                 accessMarkers[id].SetActive(false);UnityEngine.Object.Destroy(accessMarkers[id]);accessMarkers.Remove(id);var mesh=arrowHeads[id];ownedMeshes.Remove(mesh);UnityEngine.Object.Destroy(mesh);arrowHeads.Remove(id);gridKey=null;
@@ -126,7 +128,7 @@ namespace RHK.Presentation
             if(disposed)return;current=snapshot;EnsureRoom(snapshot);ReconcileStations(snapshot);
             foreach(var id in products.Keys.Where(id=>renderedAttempt!=snapshot.Shift.AttemptId||!snapshot.Shift.Products.Any(p=>p.OrderId==id)).ToArray())
             {products[id].SetActive(false);UnityEngine.Object.Destroy(products[id]);products.Remove(id);}
-            if(previewStation!=null&&(snapshot.Page!=GamePage.Kitchen||snapshot.SelectedStationId!=previewStation.Id||renderedAttempt!=snapshot.Shift.AttemptId))ClearPreview();
+            if(previewStation!=null&&(snapshot.Page!=GamePage.Kitchen||!previewTransient&&snapshot.SelectedStationId!=previewStation.Id||renderedAttempt!=snapshot.Shift.AttemptId))ClearPreview();
             bool visible=snapshot.Page==GamePage.Kitchen||snapshot.Page==GamePage.Service;root.SetActive(visible);if(!visible)return;
             bool newTick=renderedTick!=snapshot.Shift.Tick||renderedAttempt!=snapshot.Shift.AttemptId;
             if(newTick){foreach(var pair in chefs)previousPositions[pair.Key]=pair.Value.transform.position;renderedTick=snapshot.Shift.Tick;renderedAttempt=snapshot.Shift.AttemptId;interpolationClock=0;}
@@ -137,6 +139,7 @@ namespace RHK.Presentation
                 var rendered=previewStation?.Id==station.Id?previewStation:station;
                 RenderStation(rendered,snapshot.Page==GamePage.Kitchen);
             }
+            if(previewTransient&&previewStation!=null)RenderStation(previewStation,true);
             var selectedStation=snapshot.Shift.Stations.FirstOrDefault(s=>s.Id==snapshot.SelectedStationId);selectionOutline.gameObject.SetActive(selectedStation!=null&&previewStation==null);if(selectedStation!=null)selectionOutline.SetPositions(Outline(selectedStation));
             string key=previewStation?.Anchor.ToString()+"/"+previewStation?.Rotation+"/"+snapshot.Page+"/"+snapshot.SelectedStationId+"/"+string.Join(";",snapshot.Shift.Stations.Select(s=>s.Id+s.Anchor+s.Rotation))+"/"+string.Join(";",snapshot.Layout.Blocked);
             if(key!=gridKey)
@@ -210,8 +213,20 @@ namespace RHK.Presentation
         {var result=new Dictionary<string,Vector2>();if(current!=null)foreach(var station in current.Shift.Stations){var p=camera.WorldToScreenPoint(KitchenCoordinateMapper.StationPosition(station)+Vector3.up*1.1f);if(p.z>0)result[station.Id]=new Vector2(p.x,p.y);}return result;}
         public void ShowPreview(PlacementPreview preview)
         {
-            if(disposed||current?.Page!=GamePage.Kitchen||preview?.Station==null||preview.Station.IsFixed||!stations.ContainsKey(preview.Station.Id))return;var s=preview.Station;previewStation=s;previewAllowed=preview.Allowed;RenderStation(s,true);selectionOutline.gameObject.SetActive(false);var line=previewObject.GetComponent<LineRenderer>();line.sharedMaterial=preview.Allowed?green:red;
-            line.SetPositions(Outline(s));previewObject.SetActive(true);
+            if(disposed||current?.Page!=GamePage.Kitchen||preview?.Station==null||preview.Station.IsFixed)return;
+            var s=preview.Station;if(previewStation!=null&&previewStation.Id!=s.Id)ClearPreview();
+            if(!stations.ContainsKey(s.Id))
+            {
+                if(current.Equipment?.Owned.Any(i=>i.Id==s.Id&&!i.IsDeployed)!=true)return;
+                AddStation(s);previewTransient=true;
+            }
+            RestorePreviewTint();if(!preview.Allowed)
+            {
+                deniedTint.Clear();deniedTint.SetColor("_Color",new Color(1,.2f,.17f,1));
+                foreach(var renderer in stations[s.Id].GetComponentsInChildren<Renderer>(true)){var original=new MaterialPropertyBlock();renderer.GetPropertyBlock(original);previewOriginalBlocks.Add(renderer,original);renderer.SetPropertyBlock(deniedTint);}
+            }
+            previewStation=s;previewAllowed=preview.Allowed;RenderStation(s,true);selectionOutline.gameObject.SetActive(false);var line=previewObject.GetComponent<LineRenderer>();line.sharedMaterial=preview.Allowed?green:red;
+            line.widthMultiplier=.065f;line.SetPositions(Outline(s));previewObject.SetActive(true);
         }
         private void RenderStation(StationPlacement station,bool showAccess)
         {
@@ -230,10 +245,16 @@ namespace RHK.Presentation
         {Vector3 Corner(float x,float y)=>new Vector3(2.5f-x*.5f,.06f,2-y*.5f);return new[]{Corner(s.Anchor.X,s.Anchor.Y),Corner(s.Anchor.X+s.Width,s.Anchor.Y),Corner(s.Anchor.X+s.Width,s.Anchor.Y+s.Height),Corner(s.Anchor.X,s.Anchor.Y+s.Height)};}
         public void ClearPreview()
         {
-            if(disposed)return;var id=previewStation?.Id;previewStation=null;gridKey=null;previewObject.SetActive(false);
+            if(disposed)return;var id=previewStation?.Id;RestorePreviewTint();bool transient=previewTransient;previewStation=null;previewTransient=false;gridKey=null;previewObject.SetActive(false);
+            if(transient&&id!=null&&!session.Snapshot.Shift.Stations.Any(s=>s.Id==id)&&stations.ContainsKey(id))
+            {
+                stations[id].SetActive(false);UnityEngine.Object.Destroy(stations[id]);stations.Remove(id);stationKinds.Remove(id);
+                accessMarkers[id].SetActive(false);UnityEngine.Object.Destroy(accessMarkers[id]);accessMarkers.Remove(id);var mesh=arrowHeads[id];ownedMeshes.Remove(mesh);UnityEngine.Object.Destroy(mesh);arrowHeads.Remove(id);
+            }
             var committed=current?.Shift.Stations.FirstOrDefault(s=>s.Id==id);if(committed!=null)RenderStation(committed,current.Page==GamePage.Kitchen);
             var selected=current?.Shift.Stations.FirstOrDefault(s=>s.Id==current.SelectedStationId);selectionOutline.gameObject.SetActive(selected!=null);if(selected!=null)selectionOutline.SetPositions(Outline(selected));
         }
-        public void Dispose(){if(disposed)return;disposed=true;root.SetActive(false);UnityEngine.Object.Destroy(root);foreach(var material in materials)UnityEngine.Object.Destroy(material);foreach(var texture in textures)UnityEngine.Object.Destroy(texture);foreach(var mesh in ownedMeshes)UnityEngine.Object.Destroy(mesh);}
+        private void RestorePreviewTint(){foreach(var pair in previewOriginalBlocks)if(pair.Key!=null)pair.Key.SetPropertyBlock(pair.Value);previewOriginalBlocks.Clear();}
+        public void Dispose(){if(disposed)return;RestorePreviewTint();disposed=true;root.SetActive(false);UnityEngine.Object.Destroy(root);foreach(var material in materials)UnityEngine.Object.Destroy(material);foreach(var texture in textures)UnityEngine.Object.Destroy(texture);foreach(var mesh in ownedMeshes)UnityEngine.Object.Destroy(mesh);}
     }
 }

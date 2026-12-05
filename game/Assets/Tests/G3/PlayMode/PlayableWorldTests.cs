@@ -246,6 +246,19 @@ namespace RHK.Tests.G3
             yield return null;
             Assert.That(view.Root.GetComponentsInChildren<Transform>().Any(t=>t.name=="Order product 7"&&t.gameObject.activeInHierarchy),Is.False);
         }
+        [UnityTest] public IEnumerator WarehouseGhostIsVisualOnlyAndDeniedTintRestoresWithoutLeakingAModel()
+        {
+            var original=State();var equipment=new EquipmentSnapshot(Array.Empty<EquipmentOffer>(),new[]{new EquipmentItem("stored-prep",StationKind.Prep,"Разделка",false,true,false)},0,true);
+            var state=new GameSnapshot(GamePage.Kitchen,original.Shift,original.Layout,original.Recipes,original.Crew,selectedStationId:"fridge",equipment:equipment);
+            source.Current=state;view.Render(state);var candidate=new StationPlacement("stored-prep","kitchen",StationKind.Prep,new Cell(6,3));
+            view.ShowPreview(new PlacementPreview(candidate,false,"Fixture denial"));var ghost=view.Root.Find("stored-prep");Assert.That(ghost,Is.Not.Null);view.Render(state);Assert.That(ghost.gameObject.activeSelf,Is.True);
+            var renderer=ghost.GetComponentInChildren<Renderer>();var block=new MaterialPropertyBlock();renderer.GetPropertyBlock(block);var tint=block.GetColor("_Color");Assert.That(tint.r,Is.GreaterThan(tint.g*2),"The model itself must visibly signal an invalid position.");
+            Assert.That(state.Shift.Stations.Any(st=>st.Id=="stored-prep"),Is.False);Assert.That(state.Equipment.Owned.Single().IsDeployed,Is.False);
+            view.ShowPreview(new PlacementPreview(candidate,true));renderer.GetPropertyBlock(block);Assert.That(block.isEmpty,Is.True,"A valid preview restores the original material properties.");
+            view.ClearPreview();Assert.That(ghost.gameObject.activeSelf,Is.False);yield return null;Assert.That(view.Root.Find("stored-prep"),Is.Null);
+            Assert.That(state.Shift.Money,Is.EqualTo(220));Assert.That(state.Equipment.Owned.Count,Is.EqualTo(1));
+        }
+
         private static GameSnapshot State(int rotation = 0, TaskSnapshot[] tasks = null,ProductSnapshot[] products=null,long attempt=1,string room="A")
         {
             var b = GamePanelTests.Data(GamePage.Kitchen); var s = b.Shift;
@@ -257,9 +270,10 @@ namespace RHK.Tests.G3
         }
         private sealed class ReadOnlySource : IPlayableSession
         {
-            public GameSnapshot Snapshot => GamePanelTests.Data(GamePage.Kitchen);
+            public GameSnapshot Current;
+            public GameSnapshot Snapshot => Current??GamePanelTests.Data(GamePage.Kitchen);
             public event Action<GameSnapshot> Changed { add { } remove { } }
-            public PlacementPreview PreviewPlacement(string id, Cell anchor, int rotation) => new PlacementPreview(Snapshot.Shift.Stations.First(s => s.Id == id).WithAnchor(anchor).Rotate(rotation), true);
+            public PlacementPreview PreviewPlacement(string id, Cell anchor, int rotation) => new PlacementPreview(new StationPlacement(id,"kitchen",Snapshot.Shift.Stations.FirstOrDefault(s=>s.Id==id)?.Kind??Snapshot.Equipment.Owned.Single(e=>e.Id==id).Kind,anchor,rotation), true);
             public CommandResult Execute(GameAction command) => throw new InvalidOperationException("Rendering must not issue commands.");
             public int AdvanceElapsedMilliseconds(long elapsed) => throw new InvalidOperationException("Rendering must not advance simulation.");
             public IPlayableSession CreateRetry() => throw new InvalidOperationException();

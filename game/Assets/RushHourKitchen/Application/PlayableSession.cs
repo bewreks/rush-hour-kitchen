@@ -229,7 +229,7 @@ namespace RHK.Application
         public IPlayableSession CreateRetryCandidate()
         {if(disposed)throw new ObjectDisposedException(nameof(PlayableSession));return new PlayableSession(this,true);}
         public void Dispose() {if(disposed)return;disposed=true;Changed=null;runner.Dispose();simulation.Dispose();}
-        private static string Explain(FailureCode failure,string detail)
+        internal static string Explain(FailureCode failure,string detail)
         {
             switch(failure){case FailureCode.InvalidMenu:return "Выберите ровно три открытых блюда";case FailureCode.InvalidCrew:return "Выберите ровно двух разных поваров";case FailureCode.MissingSkill:return "В команде не хватает навыка";case FailureCode.InsufficientStock:return "Нужны продукты минимум на одну порцию каждого блюда";case FailureCode.InsufficientMoney:return "Недостаточно денег";case FailureCode.InvalidPlacement:return detail!=null&&detail.Contains("AccessBlocked")?"Рабочий подход перекрыт":detail!=null&&detail.Contains("OutsideFloor")?"Корпус должен находиться в кухне":detail!=null&&detail.Contains("FixedStation")?"Окно выдачи закреплено в стене":"Место занято или перекрывает рабочий подход";case FailureCode.Unreachable:return "Нет пути к обязательной станции. Проверьте проходы и состав команды";case FailureCode.LockedRecipe:return "Блюдо откроется в кампании; здесь первый вечер";case FailureCode.InvalidPhase:return "Действие недоступно на этом этапе";default:return "Проверьте выбранные данные и повторите действие";}
         }

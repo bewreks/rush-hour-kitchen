@@ -44,6 +44,15 @@ namespace RHK.Application
             var items=save.Checkpoint.Equipment.Select(e=>{bool deployed=source.Layout.Stations.Any(s=>s.Id==e.Id);return new EquipmentItem(e.Id,(StationKind)e.Kind,Name((StationKind)e.Kind),deployed,editable&&!deployed,editable&&deployed);});
             return new EquipmentSnapshot(offers,items,reserve,canPurchase&&completeMenu,completeMenu?"Оборудование остаётся в кампании. Размещение и склад бесплатны. Резерв: "+reserve+".":"Меню не завершено: выберите три блюда. Резерв "+reserve+" рассчитан по последнему подтверждённому меню.");
         }
+        public static PlacementPreview PreviewDeployment(CampaignSave save,GameSnapshot source,string id,Cell anchor,int rotation)
+        {
+            if(source.Page!=GamePage.Kitchen||source.Shift.Phase!=ShiftPhase.Preparation)return new PlacementPreview(null,false,"Расстановка доступна при подготовке кухни");
+            var owned=save.Checkpoint.Equipment.FirstOrDefault(e=>e.Id==id);
+            if(owned==null||rotation<0||rotation>3||source.Layout.Stations.Any(s=>s.Id==id))return new PlacementPreview(null,false,"Станция недоступна на складе");
+            var candidate=new StationPlacement(id,"kitchen",(StationKind)owned.Kind,anchor,rotation);
+            var verdict=PlacementRules.Validate(source.Layout,candidate);
+            return new PlacementPreview(candidate,verdict.Allowed,verdict.Allowed?null:PlayableSession.Explain(FailureCode.InvalidPlacement,verdict.Failure.ToString()));
+        }
         public static CommandResult Apply(CampaignSave save,GameSnapshot source,GameAction action,int shiftNumber,PlanSave plan)
         {
             if(action.Kind==GameActionKind.BuyEquipment)
@@ -79,7 +88,7 @@ namespace RHK.Application
                     selected=candidate;
                 }
             }
-            else {var candidate=new StationPlacement(owned.Id,"kitchen",(StationKind)owned.Kind,action.Anchor,action.Value);if(PlacementRules.Validate(layout,candidate).Allowed)selected=candidate;}
+            else {var preview=PreviewDeployment(save,source,owned.Id,action.Anchor,action.Value);if(preview.Allowed)selected=preview.Station;}
             if(selected==null)return new CommandResult(FailureCode.InvalidPlacement,"Нет свободного места с доступным рабочим подходом");
             plan.Stations=plan.Stations.Concat(new[]{CampaignKitchenConfigurations.ToSave(selected)}).ToArray();return new CommandResult(FailureCode.None);
         }

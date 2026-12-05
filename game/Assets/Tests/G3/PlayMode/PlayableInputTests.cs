@@ -73,10 +73,13 @@ namespace RHK.Tests.G3
                 world.Cell = new Cell(9, 7);
                 session.PreviewAllowed = invalid != 0; gate.OverUI = invalid == 1; world.Inside = invalid != 2;
                 MouseFrame(false, false, new Vector2(140, 110));
-                Assert.That(session.Actions.Count(action => action.Kind == GameActionKind.PlaceStation), Is.EqualTo(invalid == 0 ? 1 : 0));
+                Assert.That(session.Actions.Count(action => action.Kind == GameActionKind.PlaceStation), Is.Zero);
                 if (invalid == 0)
                 {
-                    Assert.That(session.LastResult.Failure, Is.EqualTo(FailureCode.InvalidPlacement));
+                    Assert.That(session.LastResult.Failure, Is.EqualTo(FailureCode.None),"No invalid mutation was submitted.");
+                    Assert.That(router.IsDragging&&world.Preview,Is.True);
+                    Assert.That(gate.LastPreview.Allowed,Is.False);
+                    KeyboardFrame(Key.Escape);KeyboardFrame();
                     Assert.That(session.Snapshot.Shift.Stations.Single().Anchor, Is.EqualTo(new Cell(3, 3)));
                     Assert.That(session.Snapshot.Shift.Money, Is.EqualTo(220));
                     Assert.That(audio.Cues.Count(c => c == "ui-denied"), Is.EqualTo(1));
@@ -170,6 +173,31 @@ namespace RHK.Tests.G3
             Assert.That(gate.Dragging || world.Preview, Is.False);
         }
 
+        [Test] public void InvalidDropKeepsRedPreviewUntilCorrectedAndConfirmedOrEscaped()
+        {
+            world.Cell=new Cell(4,4);world.Picked="prep";MouseFrame(true,false,new Vector2(100,100));
+            session.PreviewAllowed=false;world.Cell=new Cell(9,7);MouseFrame(true,false,new Vector2(140,110));
+            Assert.That(gate.LastPreview.Allowed,Is.False,"Denial is visible before releasing the button.");
+            MouseFrame(false,false,new Vector2(140,110));Assert.That(router.IsDragging,Is.True);Assert.That(session.Actions.Count(a=>a.Kind==GameActionKind.PlaceStation),Is.Zero);
+            session.PreviewAllowed=true;world.Cell=new Cell(6,4);MouseFrame(false,false,new Vector2(150,100));
+            Assert.That(gate.LastPreview.Allowed,Is.True);MouseFrame(true,false,new Vector2(150,100));
+            var action=session.Actions.Single(a=>a.Kind==GameActionKind.PlaceStation);Assert.That(action.Anchor,Is.EqualTo(new Cell(5,3)));Assert.That(router.IsDragging,Is.False);
+        }
+        [Test] public void WarehousePlacementFollowsCursorRotatesAndCommitsOnlyOnAnAllowedClick()
+        {
+            session.Stored=true;gate.EquipmentToPlaceId="stored-prep";world.Cell=new Cell(5,5);
+            MouseFrame(false,false,new Vector2(120,100));Assert.That(world.Preview,Is.True);Assert.That(session.Actions,Is.Empty);
+            KeyboardFrame(Key.R);Assert.That(world.LastPreview.Station.Rotation,Is.EqualTo(1));
+            session.PreviewAllowed=false;MouseFrame(true,false,new Vector2(120,100));Assert.That(session.Actions,Is.Empty);Assert.That(router.IsDragging,Is.True);
+            MouseFrame(false,false,new Vector2(120,100));session.PreviewAllowed=true;world.Cell=new Cell(6,5);MouseFrame(true,false,new Vector2(130,100));
+            var action=session.Actions.Single();Assert.That(action.Kind,Is.EqualTo(GameActionKind.DeployEquipment));Assert.That(action.TargetId,Is.EqualTo("stored-prep"));Assert.That(action.Anchor,Is.EqualTo(new Cell(5,4)));Assert.That(action.Value,Is.EqualTo(1));Assert.That(action.Flag,Is.False,"The clicked location is explicit; never auto-place somewhere else.");Assert.That(gate.EquipmentToPlaceId,Is.Null);
+        }
+        [Test] public void EscapeLeavesAnOwnedWarehouseItemUnchangedWithoutADeploymentOrRefund()
+        {
+            session.Stored=true;gate.EquipmentToPlaceId="stored-prep";MouseFrame(false,false,new Vector2(100,100));KeyboardFrame(Key.Escape);
+            Assert.That(gate.EquipmentToPlaceId,Is.Null);Assert.That(router.IsDragging||world.Preview,Is.False);Assert.That(session.Actions,Is.Empty);Assert.That(session.Snapshot.Equipment.Owned.Single().IsDeployed,Is.False);Assert.That(session.Snapshot.Shift.Money,Is.EqualTo(220));
+        }
+
         private void MouseFrame(bool left, bool right, Vector2 position, Vector2 delta = default, float wheel = 0)
         {
             var state = new MouseState { position = position, delta = delta, scroll = new Vector2(0, wheel) };
@@ -182,6 +210,7 @@ namespace RHK.Tests.G3
         {
             public readonly List<GameAction> Actions = new List<GameAction>();
             public bool PreviewAllowed = true;
+            public bool Stored;
             public CommandResult LastResult;
             public GamePage Page = GamePage.Kitchen;
             public event Action<GameSnapshot> Changed { add { } remove { } }
@@ -195,7 +224,7 @@ namespace RHK.Tests.G3
                         PauseReason.None, 220, 0, 0, 0, 0, 0, 0, 0, Array.Empty<OrderSnapshot>(), Array.Empty<ProductSnapshot>(),
                         Array.Empty<ChefSnapshot>(), Array.Empty<TaskSnapshot>(), Array.Empty<StockBalance>(), stations,
                         Array.Empty<SimulationEvent>(), 6, crew: crew);
-                    return new GameSnapshot(Page, shift, selectedStationId: "prep");
+                    return new GameSnapshot(Page, shift, selectedStationId: "prep",equipment:Stored?new EquipmentSnapshot(Array.Empty<EquipmentOffer>(),new[]{new EquipmentItem("stored-prep",StationKind.Prep,"Разделка",false,true,false)},0,true):null);
                 }
             }
             public CommandResult Execute(GameAction action)
@@ -209,9 +238,13 @@ namespace RHK.Tests.G3
             public IPlayableSession CreateRetry() => throw new InvalidOperationException();
             public void Dispose() { }
         }
-        private sealed class FakeGate : IPlayableInputGate
+        private sealed class FakeGate : IPlayableInputGate,IStationPlacementUi
         {
             public bool OverUI, Modal, KeyboardCaptured, Dragging;
+            public string EquipmentToPlaceId {get;set;}
+            public PlacementPreview LastPreview;
+            public void EndEquipmentPlacement(){EquipmentToPlaceId=null;}
+            public void ShowPlacementPreview(PlacementPreview preview){LastPreview=preview;}
             public bool IsModalOpen => Modal;
             public bool IsStationDragging => Dragging;
             public bool IsKeyboardCaptured => KeyboardCaptured;

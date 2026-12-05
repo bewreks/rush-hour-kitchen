@@ -13,7 +13,7 @@ using UnityEngine.UIElements;
 
 namespace RHK.UI
 {
-    public sealed partial class GamePanel : IPlayableInputGate,IDisposable
+    public sealed partial class GamePanel : IPlayableInputGate,IStationPlacementUi,IDisposable
     {
         private readonly VisualElement root;
         private readonly IPlayableSession session;
@@ -93,16 +93,17 @@ namespace RHK.UI
                     await campaignActions.ExecuteAsync(new GameAction(GameActionKind.InitializeCampaign),ct);
             });
         }
-        private async System.Threading.Tasks.Task RunCampaignActionAsync(GameAction action,GamePage? navigateAfter=null)
+        private async System.Threading.Tasks.Task<CommandResult> RunCampaignActionAsync(GameAction action,GamePage? navigateAfter=null)
         {
             loadingCompleted=null;
             long attempt=session.Snapshot.Shift.AttemptId;var sourcePage=session.Snapshot.Page;
             CommandResult result=new CommandResult(FailureCode.None);
             var loading=await Loading.RunAsync(LoadingTitle("Сохраняем изменения"),async(ct,progress)=>{result=await campaignActions.ExecuteAsync(action,ct);});
-            if(disposed)return;
+            if(disposed)return new CommandResult(FailureCode.Disposed);
             if(loading.Outcome==LoadOutcome.Success)audio.Play(result.Succeeded?"ui-confirm":"ui-denied");
             Render(session.Snapshot);
             if(loading.Outcome==LoadOutcome.Success)FinishShoppingNavigation(navigateAfter,sourcePage,attempt,result);
+            return loading.Outcome==LoadOutcome.Success?result:new CommandResult(FailureCode.InvalidData);
         }
         private void Build(GameSnapshot state)
         {
@@ -199,10 +200,10 @@ namespace RHK.UI
         }
         private void Render(GameSnapshot state)
         {
-            if(disposed)return;current=state;if(renderedPage!=state.Page||state.Page==GamePage.Results&&state.Campaign!=null&&builtCampaignResult!=(state.Campaign.CurrentResult!=null))Build(state);if(renderedPage!=state.Page)return;
+            if(disposed)return;if(!dragging)placementPreview=null;current=state;if(state.Page!=GamePage.Kitchen)EquipmentToPlaceId=null;if(renderedPage!=state.Page||state.Page==GamePage.Results&&state.Campaign!=null&&builtCampaignResult!=(state.Campaign.CurrentResult!=null))Build(state);if(renderedPage!=state.Page)return;
             hud.text=state.Page==GamePage.Service?$"{Math.Max(0,2400-state.Shift.Tick)/10f:0} с · {state.Shift.Money} ◉ · ✓{state.Shift.Delivered}/{state.Shift.Goal} · ×{state.Shift.Lost}":state.Shift.Money+" ◉";
             feedback.text=state.Error??(state.Page==GamePage.Shopping?"К оплате: "+state.CartCost+(state.CartPaid?" · закупка оплачена. Изменение корзины отменит эту оплату.":" · оставьте продукты на все три блюда."):state.Page==GamePage.Menu?"Выбрано "+state.DraftMenu.Count+" из 3 · ожидается "+state.Shift.PotentialDemand+" заказов.":state.Page==GamePage.Service?(state.Shift.PauseReasons==PauseReason.None?"Активная смена. Приоритет доступен и на паузе.":PauseText(state.Shift.PauseReasons)):"Изменяйте план между сменами. Каждый свободный проход сокращает путь повара.");
-            if(state.Error==null&&state.Page==GamePage.Menu&&state.DraftMenu.Count==3)feedback.text+=$" Общая плита: {state.ForecastStoveTicks/10f:0.#} с базовой работы по прогнозу. Блюда с горячим этапом делят одну станцию.";
+            if(state.Error==null&&state.Page==GamePage.Menu&&state.DraftMenu.Count==3)feedback.text+=$" Горячие операции: {state.ForecastStoveTicks/10f:0.#} с базовой работы по прогнозу.";
             if(state.Error==null&&state.Page==GamePage.Service&&state.Shift.Tick>=2100)feedback.text="Закрытие через "+Math.Max(0,2400-state.Shift.Tick)/10f+" с: новых заявок больше нет, заканчиваем принятые. "+(state.Shift.PauseReasons==PauseReason.None?"":PauseText(state.Shift.PauseReasons));
             foreach(var pair in recipeCards){pair.Value.EnableInClassList("selected",state.DraftMenu.Contains(pair.Key));pair.Value.Q<Button>().text=state.DraftMenu.Contains(pair.Key)?"✓ Выбрано":"Выбрать";var option=state.Recipes.First(r=>r.Id==pair.Key);pair.Value.Q<Label>("card-detail").text=(option.Operations.Count>0?$"Продукты: {option.Cost} ◉\n":$"Цена {option.Price} · продукты {option.Cost}\n{option.Steps}\n")+(option.Unlocked?(option.ForecastCount<0?"Выберите три блюда для прогноза":"Ожидается заказов: "+option.ForecastCount):"Откроется в кампании");}
             var forecastButton=screen.Q<Button>("forecast-cart");if(forecastButton!=null)forecastButton.SetEnabled(state.DraftMenu.Count==3);
@@ -214,7 +215,7 @@ namespace RHK.UI
                 UpdateStationPicker(state);
                 foreach(var pair in crewButtons)pair.Value.EnableInClassList("selected",state.DraftCrew.Contains(pair.Key));
                 var selected=state.Shift.Stations.FirstOrDefault(s=>s.Id==state.SelectedStationId);if(selected!=null){stationInfo.text=StationDisplayName(state,selected)+$"\n{selected.Width}×{selected.Height} клеток · {selected.Rotation*90}°\n"+(selected.IsFixed?"Выдача встроена в стену. Не переносится.":"Подход — синяя клетка перед станцией.");screen.Q<Button>("rotate-station").SetEnabled(!selected.IsFixed);}
-                serviceStatus.text=state.Equipment!=null?string.Join("\n",state.Issues.Take(4).GroupBy(i=>i.Failure).Select(group=>{
+                serviceStatus.text=state.Equipment!=null?"До смены: "+string.Join("\n",state.Issues.Take(4).GroupBy(i=>i.Failure).Select(group=>{
                     var texts=group.Select(i=>IssueText(i,state)).Distinct().ToArray();int colon=texts[0].IndexOf(':');
                     return "! "+(colon<0?texts[0]:texts[0].Substring(0,colon+1)+" "+string.Join(", ",texts.Select(t=>t.Substring(t.IndexOf(':')+1).Trim()).Distinct()));
                 })):state.DraftCrew.Count+" из 2 поваров\n"+string.Join("\n",state.Issues.Take(4).Select(i=>(i.BlocksStart?"! ":"△ ")+IssueText(i,state)));screen.Q<Button>("start-shift").SetEnabled(state.Campaign?.IsEditingNextPlan==true||state.CanStart);

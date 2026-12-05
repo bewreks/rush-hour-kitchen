@@ -117,6 +117,12 @@ namespace RHK.Application.Contracts
         void ShowPreview(PlacementPreview preview);
         void ClearPreview();
     }
+    public interface IStationPlacementUi
+    {
+        string EquipmentToPlaceId { get; }
+        void EndEquipmentPlacement();
+        void ShowPlacementPreview(PlacementPreview preview);
+    }
     public interface IPlayableInputGate : IInputGate
     {
         void FocusWorld();

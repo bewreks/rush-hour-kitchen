@@ -278,7 +278,7 @@ namespace RHK.UI
             {
                 list.Clear();foreach(var recipe in state.Recipes.Where(r=>state.DraftMenu.Contains(r.Id)))
                 {var row=new VisualElement();row.AddToClassList("forecast-row");list.Add(row);Text(row,recipe.Name+" · "+Math.Max(0,recipe.ForecastCount),"card-detail");var bar=new ProgressBar {lowValue=0,highValue=100,value=state.Shift.PotentialDemand>0?100f*Math.Max(0,recipe.ForecastCount)/state.Shift.PotentialDemand:0};bar.AddToClassList("forecast-bar");row.Add(bar);}
-                var notice=screen.Q<Label>("shared-stove-notice");if(notice!=null)notice.text=state.DraftMenu.Count==3?$"Общая плита: {state.ForecastStoveTicks/10f:0.#} с базовой работы. Блюда с горячим этапом делят одну станцию.":"Выберите ровно три блюда для прогноза.";
+                var notice=screen.Q<Label>("shared-stove-notice");if(notice!=null)notice.text=state.DraftMenu.Count==3?$"Горячие операции: {state.ForecastStoveTicks/10f:0.#} с базовой работы.":"Выберите ровно три блюда для прогноза.";
             }
             var total=screen.Q<Label>("shopping-total");if(total!=null)total.text=state.CartCost.ToString();var totalTitle=screen.Q<Label>("shopping-total-title");if(totalTitle!=null)totalTitle.text=state.CartPaid?"Оплачено":"К оплате";
             var remaining=screen.Q<Label>("shopping-remaining");if(remaining!=null)remaining.text=(state.Shift.Money-(state.CartPaid?0:state.CartCost)).ToString();

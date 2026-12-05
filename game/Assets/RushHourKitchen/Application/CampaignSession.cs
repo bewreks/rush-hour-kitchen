@@ -146,7 +146,12 @@ namespace RHK.Application
             if(disposed||ownedPage!=null||editor!=null)return 0;int count=active.AdvanceElapsedMilliseconds(milliseconds);
             if(active.Snapshot.Shift.Phase==ShiftPhase.Closed)owner.ObserveClosed(this);return count;
         }
-        public PlacementPreview PreviewPlacement(string stationId,Cell anchor,int rotation)=>Core.PreviewPlacement(stationId,anchor,rotation);
+        public PlacementPreview PreviewPlacement(string stationId,Cell anchor,int rotation)
+        {
+            if(Snapshot.Page!=GamePage.Kitchen)return new PlacementPreview(null,false,"Откройте расстановку кухни");
+            if(Core.Snapshot.Layout.Stations.Any(s=>s.Id==stationId))return Core.PreviewPlacement(stationId,anchor,rotation);
+            return EquipmentRules.PreviewDeployment(context,Snapshot,stationId,anchor,rotation);
+        }
         public IPlayableSession CreateRetry()=>throw new InvalidOperationException("Campaign retry must use the persistent campaign transaction port.");
         public IPlayableSession CreateRetryCandidate()=>throw new InvalidOperationException("Campaign retry must use the persistent campaign transaction port.");
         private static CommandResult Ok()=>new CommandResult(FailureCode.None);

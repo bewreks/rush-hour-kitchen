@@ -287,6 +287,28 @@ namespace RHK.Tests.G4
                 Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(money));
             }
         }
+        [TestCase(0)] [TestCase(2)] [TestCase(4)]
+        public async Task PlacementPreviewAndDurableCommitAgreeForEveryTileRotationAndOwnedStation(int completed)
+        {
+            var state=completed==0?CampaignFixtures.Initial():ClosedFixture(completed);var repository=new MemoryCampaignRepository{Primary=new JsonCampaignSaveCodec().Encode(state)};
+            using(var controller=new CampaignController(repository,new JsonCampaignSaveCodec()))
+            {
+                await Act(controller,new GameAction(GameActionKind.InitializeCampaign));if(completed==0)await Act(controller,new GameAction(GameActionKind.Navigate,page:GamePage.Menu));
+                await Act(controller,new GameAction(GameActionKind.Navigate,page:GamePage.Kitchen));await Act(controller,new GameAction(GameActionKind.ResetLayout));
+                int money=controller.CurrentSession.Snapshot.Shift.Money;var ids=controller.CurrentSession.Snapshot.Equipment.Owned.Select(e=>e.Id).ToArray();
+                foreach(var id in ids)for(int rotation=0;rotation<4;rotation++)for(int y=0;y<8;y++)for(int x=0;x<10;x++)
+                {
+                    var before=controller.Export();var preview=controller.CurrentSession.PreviewPlacement(id,new Cell(x,y),rotation);
+                    Assert.That(controller.Export().Revision,Is.EqualTo(before.Revision),"Preview is read-only.");
+                    bool deployed=controller.CurrentSession.Snapshot.Shift.Stations.Any(st=>st.Id==id);
+                    var result=await controller.ExecuteAsync(new GameAction(deployed?GameActionKind.PlaceStation:GameActionKind.DeployEquipment,id,value:rotation,anchor:new Cell(x,y)),None);
+                    Assert.That(result.Succeeded,Is.EqualTo(preview.Allowed),"room="+controller.CurrentSession.Snapshot.KitchenConfigurationId+" id="+id+" cell="+x+","+y+" rotation="+rotation+" preview="+preview.Reason+" commit="+result.Failure+":"+result.Detail);
+                    Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(money));CollectionAssert.AreEquivalent(ids,controller.CurrentSession.Snapshot.Equipment.Owned.Select(e=>e.Id));
+                    if(!preview.Allowed)Assert.That(controller.Export().Revision,Is.EqualTo(before.Revision),"Denied placement cannot commit a save.");
+                }
+            }
+        }
+
         private static CampaignSave ClosedFixture(int count)
         {
             var state=CampaignFixtures.Initial();

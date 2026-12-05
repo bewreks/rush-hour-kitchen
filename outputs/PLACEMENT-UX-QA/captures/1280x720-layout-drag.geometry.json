@@ -1,0 +1,3671 @@
+{
+    "id": "layout-drag",
+    "scope": "Controlled readmodel, production GamePanel/UXML/USS and PlayableKitchenView; not a played campaign or visual acceptance PASS",
+    "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+    "pairedWithHtml": true,
+    "width": 1280,
+    "height": 720,
+    "actualScreenWidth": 640,
+    "actualScreenHeight": 480,
+    "stationCount": 5,
+    "chefCount": 2,
+    "orderCount": 0,
+    "uiScale": 1.0,
+    "logicalRoot": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1280.0,
+        "height": 720.0
+    },
+    "worldViewport": {
+        "serializedVersion": "2",
+        "x": 0.01406249962747097,
+        "y": 0.39444443583488467,
+        "width": 0.7437499761581421,
+        "height": 0.49444442987442019
+    },
+    "alphaComposite": "Premultiplied UI RT over camera RT; both raw layers also saved",
+    "elements": [
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container",
+            "name": "Production UI controlled capture-container",
+            "type": "UIDocumentRootElement",
+            "text": "",
+            "classes": "unity-ui-document__root",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root",
+            "name": "game-root",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-root",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer",
+            "name": "screens-layer",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "ui-layer",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen",
+            "name": "game-screen",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-screen page-kitchen compact",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 10.0,
+                "width": 1244.0,
+                "height": 700.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/ReferencePaperSurface#reference-paper-surface",
+            "name": "reference-paper-surface",
+            "type": "ReferencePaperSurface",
+            "text": "",
+            "classes": "",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/ReferencePaperSurface#reference-paper-surface/HtmlPaperBackground#html-paper-background",
+            "name": "html-paper-background",
+            "type": "HtmlPaperBackground",
+            "text": "",
+            "classes": "",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/ReferencePaperSurface#reference-paper-surface",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell",
+            "name": "game-shell",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-shell",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 10.0,
+                "width": 1244.0,
+                "height": 700.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 10.0,
+                "width": 1244.0,
+                "height": 700.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-header input-blocker",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 10.0,
+                "width": 1244.0,
+                "height": 58.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 10.0,
+                "width": 1244.0,
+                "height": 58.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/Button#home",
+            "name": "home",
+            "type": "Button",
+            "text": "Главное меню",
+            "classes": "unity-text-element unity-button html-button-surface reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 16.0,
+                "width": 122.0,
+                "height": 46.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 33.0,
+                "y": 25.0,
+                "width": 92.0,
+                "height": 28.0
+            },
+            "fontSize": 13.600000381469727,
+            "requiredTextWidth": 92.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "header-titles",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 156.0,
+                "y": 10.0,
+                "width": 590.0,
+                "height": 58.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 156.0,
+                "y": 10.0,
+                "width": 590.0,
+                "height": 58.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#/Label#eyebrow",
+            "name": "eyebrow",
+            "type": "Label",
+            "text": "СМЕНА 1 · ПОДГОТОВКА",
+            "classes": "unity-text-element unity-label eyebrow reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 156.0,
+                "y": 10.0,
+                "width": 590.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 156.0,
+                "y": 10.0,
+                "width": 590.0,
+                "height": 16.0
+            },
+            "fontSize": 12.319999694824219,
+            "requiredTextWidth": 590.0,
+            "requiredTextHeight": 16.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#/Label#page-title",
+            "name": "page-title",
+            "type": "Label",
+            "text": "Расстановка кухни",
+            "classes": "unity-text-element unity-label page-title reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 156.0,
+                "y": 26.0,
+                "width": 590.0,
+                "height": 42.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 156.0,
+                "y": 26.0,
+                "width": 590.0,
+                "height": 42.0
+            },
+            "fontSize": 30.720001220703126,
+            "requiredTextWidth": 590.0,
+            "requiredTextHeight": 42.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#preparation-tabs",
+            "name": "preparation-tabs",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "preparation-tabs",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 766.0,
+                "y": 18.0,
+                "width": 337.0,
+                "height": 42.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 766.0,
+                "y": 18.0,
+                "width": 337.0,
+                "height": 42.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#preparation-tabs/Button#step-Menu",
+            "name": "step-Menu",
+            "type": "Button",
+            "text": "",
+            "classes": "unity-text-element unity-button step-tab reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#preparation-tabs",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 773.0,
+                "y": 18.0,
+                "width": 99.0,
+                "height": 42.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 789.0,
+                "y": 28.0,
+                "width": 67.0,
+                "height": 22.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 67.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#preparation-tabs/Button#step-Menu/Label#step-Menu-number",
+            "name": "step-Menu-number",
+            "type": "Label",
+            "text": "1",
+            "classes": "unity-text-element unity-label step-number reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#preparation-tabs/Button#step-Menu",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 789.0,
+                "y": 28.0,
+                "width": 22.0,
+                "height": 22.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 790.0,
+                "y": 29.0,
+                "width": 20.0,
+                "height": 20.0
+            },
+            "fontSize": 11.199999809265137,
+            "requiredTextWidth": 20.0,
+            "requiredTextHeight": 15.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#preparation-tabs/Button#step-Menu/Label#step-Menu-label",
+            "name": "step-Menu-label",
+            "type": "Label",
+            "text": "Меню",
+            "classes": "unity-text-element unity-label step-label reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#preparation-tabs/Button#step-Menu",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 819.0,
+                "y": 30.0,
+                "width": 37.0,
+                "height": 19.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 819.0,
+                "y": 30.0,
+                "width": 37.0,
+                "height": 19.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 37.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#preparation-tabs/Button#step-Shopping",
+            "name": "step-Shopping",
+            "type": "Button",
+            "text": "",
+            "classes": "unity-text-element unity-button step-tab reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#preparation-tabs",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 879.0,
+                "y": 18.0,
+                "width": 116.0,
+                "height": 42.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 895.0,
+                "y": 28.0,
+                "width": 84.0,
+                "height": 22.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 84.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#preparation-tabs/Button#step-Shopping/Label#step-Shopping-number",
+            "name": "step-Shopping-number",
+            "type": "Label",
+            "text": "2",
+            "classes": "unity-text-element unity-label step-number reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#preparation-tabs/Button#step-Shopping",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 895.0,
+                "y": 28.0,
+                "width": 22.0,
+                "height": 22.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 896.0,
+                "y": 29.0,
+                "width": 20.0,
+                "height": 20.0
+            },
+            "fontSize": 11.199999809265137,
+            "requiredTextWidth": 20.0,
+            "requiredTextHeight": 15.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#preparation-tabs/Button#step-Shopping/Label#step-Shopping-label",
+            "name": "step-Shopping-label",
+            "type": "Label",
+            "text": "Закупка",
+            "classes": "unity-text-element unity-label step-label reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#preparation-tabs/Button#step-Shopping",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 925.0,
+                "y": 30.0,
+                "width": 54.0,
+                "height": 19.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 925.0,
+                "y": 30.0,
+                "width": 54.0,
+                "height": 19.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 54.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#preparation-tabs/Button#step-Kitchen",
+            "name": "step-Kitchen",
+            "type": "Button",
+            "text": "",
+            "classes": "unity-text-element unity-button step-tab active reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#preparation-tabs",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1002.0,
+                "y": 18.0,
+                "width": 101.0,
+                "height": 42.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1018.0,
+                "y": 28.0,
+                "width": 69.0,
+                "height": 22.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 69.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#preparation-tabs/Button#step-Kitchen/Label#step-Kitchen-number",
+            "name": "step-Kitchen-number",
+            "type": "Label",
+            "text": "3",
+            "classes": "unity-text-element unity-label step-number reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#preparation-tabs/Button#step-Kitchen",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1018.0,
+                "y": 28.0,
+                "width": 22.0,
+                "height": 22.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1019.0,
+                "y": 29.0,
+                "width": 20.0,
+                "height": 20.0
+            },
+            "fontSize": 11.199999809265137,
+            "requiredTextWidth": 20.0,
+            "requiredTextHeight": 15.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#preparation-tabs/Button#step-Kitchen/Label#step-Kitchen-label",
+            "name": "step-Kitchen-label",
+            "type": "Label",
+            "text": "Кухня",
+            "classes": "unity-text-element unity-label step-label reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#preparation-tabs/Button#step-Kitchen",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1048.0,
+                "y": 30.0,
+                "width": 39.0,
+                "height": 19.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1048.0,
+                "y": 30.0,
+                "width": 39.0,
+                "height": 19.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 39.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/Label#hud",
+            "name": "hud",
+            "type": "Label",
+            "text": "153",
+            "classes": "unity-text-element unity-label hud illustrated-hud reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1115.0,
+                "y": 15.0,
+                "width": 91.0,
+                "height": 48.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1156.0,
+                "y": 25.0,
+                "width": 34.0,
+                "height": 28.0
+            },
+            "fontSize": 21.0,
+            "requiredTextWidth": 34.0,
+            "requiredTextHeight": 28.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/Button#settings",
+            "name": "settings",
+            "type": "Button",
+            "text": "Настройки",
+            "classes": "unity-text-element unity-button illustrated-button reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1218.0,
+                "y": 16.0,
+                "width": 44.0,
+                "height": 46.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1219.0,
+                "y": 17.0,
+                "width": 42.0,
+                "height": 42.0
+            },
+            "fontSize": 0.0,
+            "requiredTextWidth": 42.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/Label#save-status",
+            "name": "save-status",
+            "type": "Label",
+            "text": "",
+            "classes": "unity-text-element unity-label save-status reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1262.0,
+                "y": 39.0,
+                "width": 0.0,
+                "height": 0.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1262.0,
+                "y": 39.0,
+                "width": 0.0,
+                "height": 0.0
+            },
+            "fontSize": 11.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-body",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 80.0,
+                "width": 1244.0,
+                "height": 428.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 80.0,
+                "width": 1244.0,
+                "height": 428.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column",
+            "name": "kitchen-main-column",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "kitchen-main-column",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 80.0,
+                "width": 952.0,
+                "height": 428.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 80.0,
+                "width": 952.0,
+                "height": 428.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#world-area",
+            "name": "world-area",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "world-area",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 80.0,
+                "width": 952.0,
+                "height": 356.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 19.0,
+                "y": 81.0,
+                "width": 950.0,
+                "height": 354.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#world-area/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "stage-toolbar",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#world-area",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 95.0,
+                "width": 906.0,
+                "height": 18.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 95.0,
+                "width": 906.0,
+                "height": 18.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#world-area/VisualElement#/Label#kitchen-configuration",
+            "name": "kitchen-configuration",
+            "type": "Label",
+            "text": "Кухня · 5 × 4 м",
+            "classes": "unity-text-element unity-label stage-meta reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#world-area/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 95.0,
+                "width": 78.0,
+                "height": 18.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 95.0,
+                "width": 78.0,
+                "height": 18.0
+            },
+            "fontSize": 13.0,
+            "requiredTextWidth": 78.0,
+            "requiredTextHeight": 18.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#world-area/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Плитка и шаг 0,5 м",
+            "classes": "unity-text-element unity-label stage-meta reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#world-area/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 841.0,
+                "y": 95.0,
+                "width": 106.0,
+                "height": 18.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 841.0,
+                "y": 95.0,
+                "width": 106.0,
+                "height": 18.0
+            },
+            "fontSize": 13.0,
+            "requiredTextWidth": 106.0,
+            "requiredTextHeight": 18.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#world-area/Label#world-hint",
+            "name": "world-hint",
+            "type": "Label",
+            "text": "ЛКМ — поставить · Esc — отменить · R / Shift+R — поворот · Стрелки — шаг",
+            "classes": "unity-text-element unity-label world-hint reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#world-area",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 31.0,
+                "y": 411.0,
+                "width": 926.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 31.0,
+                "y": 411.0,
+                "width": 926.0,
+                "height": 16.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 926.0,
+            "requiredTextHeight": 16.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary",
+            "name": "layout-demand-summary",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "layout-demand-summary",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 444.0,
+                "width": 952.0,
+                "height": 64.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 452.0,
+                "width": 928.0,
+                "height": 48.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#html-paper-shadow",
+            "name": "html-paper-shadow",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 456.0,
+                "width": 952.0,
+                "height": 64.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 456.0,
+                "width": 952.0,
+                "height": 64.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#html-paper-face",
+            "name": "html-paper-face",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 444.0,
+                "width": 952.0,
+                "height": 64.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 444.0,
+                "width": 952.0,
+                "height": 64.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "layout-demand-heading",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 461.0,
+                "width": 98.0,
+                "height": 30.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 461.0,
+                "width": 98.0,
+                "height": 30.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "МЕНЮ · СПРОС",
+            "classes": "unity-text-element unity-label eyebrow reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 461.0,
+                "width": 98.0,
+                "height": 14.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 461.0,
+                "width": 98.0,
+                "height": 14.0
+            },
+            "fontSize": 10.0,
+            "requiredTextWidth": 98.0,
+            "requiredTextHeight": 14.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#/Label#layout-demand-total",
+            "name": "layout-demand-total",
+            "type": "Label",
+            "text": "10 · цель 6",
+            "classes": "unity-text-element unity-label layout-demand-total reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 475.0,
+                "width": 98.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 30.0,
+                "y": 475.0,
+                "width": 98.0,
+                "height": 16.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 98.0,
+            "requiredTextHeight": 16.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-salad",
+            "name": "layout-demand-salad",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "layout-demand-chip",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 138.0,
+                "y": 461.0,
+                "width": 265.0,
+                "height": 31.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 138.0,
+                "y": 461.0,
+                "width": 265.0,
+                "height": 31.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-salad/Image#layout-demand-art-salad",
+            "name": "layout-demand-art-salad",
+            "type": "Image",
+            "text": "",
+            "classes": "unity-image reference-art layout-demand-art",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-salad",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 138.0,
+                "y": 461.0,
+                "width": 30.0,
+                "height": 30.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 138.0,
+                "y": 461.0,
+                "width": 30.0,
+                "height": 30.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-salad/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "layout-demand-copy",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-salad",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 175.0,
+                "y": 461.0,
+                "width": 228.0,
+                "height": 31.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 175.0,
+                "y": 461.0,
+                "width": 228.0,
+                "height": 31.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-salad/VisualElement#/Label#layout-demand-name-salad",
+            "name": "layout-demand-name-salad",
+            "type": "Label",
+            "text": "Салат",
+            "classes": "unity-text-element unity-label layout-demand-name reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-salad/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 175.0,
+                "y": 461.0,
+                "width": 228.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 175.0,
+                "y": 461.0,
+                "width": 228.0,
+                "height": 16.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 228.0,
+            "requiredTextHeight": 16.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-salad/VisualElement#/Label#layout-demand-count-salad",
+            "name": "layout-demand-count-salad",
+            "type": "Label",
+            "text": "Спрос: 4",
+            "classes": "unity-text-element unity-label layout-demand-count reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-salad/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 175.0,
+                "y": 477.0,
+                "width": 228.0,
+                "height": 15.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 175.0,
+                "y": 477.0,
+                "width": 228.0,
+                "height": 15.0
+            },
+            "fontSize": 11.0,
+            "requiredTextWidth": 228.0,
+            "requiredTextHeight": 15.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-burger",
+            "name": "layout-demand-burger",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "layout-demand-chip",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 411.0,
+                "y": 461.0,
+                "width": 266.0,
+                "height": 31.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 411.0,
+                "y": 461.0,
+                "width": 266.0,
+                "height": 31.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-burger/Image#layout-demand-art-burger",
+            "name": "layout-demand-art-burger",
+            "type": "Image",
+            "text": "",
+            "classes": "unity-image reference-art layout-demand-art",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-burger",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 411.0,
+                "y": 461.0,
+                "width": 30.0,
+                "height": 30.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 411.0,
+                "y": 461.0,
+                "width": 30.0,
+                "height": 30.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-burger/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "layout-demand-copy",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-burger",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 448.0,
+                "y": 461.0,
+                "width": 229.0,
+                "height": 31.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 448.0,
+                "y": 461.0,
+                "width": 229.0,
+                "height": 31.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-burger/VisualElement#/Label#layout-demand-name-burger",
+            "name": "layout-demand-name-burger",
+            "type": "Label",
+            "text": "Бургер",
+            "classes": "unity-text-element unity-label layout-demand-name reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-burger/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 448.0,
+                "y": 461.0,
+                "width": 229.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 448.0,
+                "y": 461.0,
+                "width": 229.0,
+                "height": 16.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 229.0,
+            "requiredTextHeight": 16.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-burger/VisualElement#/Label#layout-demand-count-burger",
+            "name": "layout-demand-count-burger",
+            "type": "Label",
+            "text": "Спрос: 3",
+            "classes": "unity-text-element unity-label layout-demand-count reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-burger/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 448.0,
+                "y": 477.0,
+                "width": 229.0,
+                "height": 15.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 448.0,
+                "y": 477.0,
+                "width": 229.0,
+                "height": 15.0
+            },
+            "fontSize": 11.0,
+            "requiredTextWidth": 229.0,
+            "requiredTextHeight": 15.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-soup",
+            "name": "layout-demand-soup",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "layout-demand-chip",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 685.0,
+                "y": 461.0,
+                "width": 265.0,
+                "height": 31.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 685.0,
+                "y": 461.0,
+                "width": 265.0,
+                "height": 31.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-soup/Image#layout-demand-art-soup",
+            "name": "layout-demand-art-soup",
+            "type": "Image",
+            "text": "",
+            "classes": "unity-image reference-art layout-demand-art",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-soup",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 685.0,
+                "y": 461.0,
+                "width": 30.0,
+                "height": 30.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 685.0,
+                "y": 461.0,
+                "width": 30.0,
+                "height": 30.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-soup/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "layout-demand-copy",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-soup",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 722.0,
+                "y": 461.0,
+                "width": 228.0,
+                "height": 31.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 722.0,
+                "y": 461.0,
+                "width": 228.0,
+                "height": 31.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-soup/VisualElement#/Label#layout-demand-name-soup",
+            "name": "layout-demand-name-soup",
+            "type": "Label",
+            "text": "Суп",
+            "classes": "unity-text-element unity-label layout-demand-name reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-soup/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 722.0,
+                "y": 461.0,
+                "width": 228.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 722.0,
+                "y": 461.0,
+                "width": 228.0,
+                "height": 16.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 228.0,
+            "requiredTextHeight": 16.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-soup/VisualElement#/Label#layout-demand-count-soup",
+            "name": "layout-demand-count-soup",
+            "type": "Label",
+            "text": "Спрос: 3",
+            "classes": "unity-text-element unity-label layout-demand-count reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#kitchen-main-column/VisualElement#layout-demand-summary/VisualElement#layout-demand-soup/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 722.0,
+                "y": 477.0,
+                "width": 228.0,
+                "height": 15.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 722.0,
+                "y": 477.0,
+                "width": 228.0,
+                "height": 15.0
+            },
+            "fontSize": 11.0,
+            "requiredTextWidth": 228.0,
+            "requiredTextHeight": 15.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop",
+            "name": "inspector-backdrop",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "inspector-backdrop input-blocker html-paper-bound",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 982.0,
+                "y": 80.0,
+                "width": 280.0,
+                "height": 428.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 982.0,
+                "y": 80.0,
+                "width": 280.0,
+                "height": 428.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#html-paper-shadow",
+            "name": "html-paper-shadow",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 982.0,
+                "y": 92.0,
+                "width": 280.0,
+                "height": 428.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 982.0,
+                "y": 92.0,
+                "width": 280.0,
+                "height": 428.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#html-paper-face",
+            "name": "html-paper-face",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 982.0,
+                "y": 80.0,
+                "width": 280.0,
+                "height": 428.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 982.0,
+                "y": 80.0,
+                "width": 280.0,
+                "height": 428.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector",
+            "name": "inspector",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-inspector input-blocker",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 982.0,
+                "y": 80.0,
+                "width": 280.0,
+                "height": 428.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 94.0,
+                "width": 252.0,
+                "height": 400.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#station-heading",
+            "name": "station-heading",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "inspector-heading",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 94.0,
+                "width": 252.0,
+                "height": 65.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 94.0,
+                "width": 252.0,
+                "height": 65.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#station-heading/Image#station-preview",
+            "name": "station-preview",
+            "type": "Image",
+            "text": "",
+            "classes": "unity-image reference-art",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#station-heading",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 94.0,
+                "width": 82.0,
+                "height": 65.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 94.0,
+                "width": 82.0,
+                "height": 65.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#station-heading/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "station-heading-copy",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#station-heading",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1078.0,
+                "y": 96.0,
+                "width": 170.0,
+                "height": 61.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1078.0,
+                "y": 96.0,
+                "width": 170.0,
+                "height": 61.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#station-heading/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "СБОРКА",
+            "classes": "unity-text-element unity-label eyebrow reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#station-heading/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1078.0,
+                "y": 96.0,
+                "width": 170.0,
+                "height": 14.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1078.0,
+                "y": 96.0,
+                "width": 170.0,
+                "height": 14.0
+            },
+            "fontSize": 10.399999618530274,
+            "requiredTextWidth": 170.0,
+            "requiredTextHeight": 14.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#station-heading/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Сборка",
+            "classes": "unity-text-element unity-label card-title reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#station-heading/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1078.0,
+                "y": 114.0,
+                "width": 170.0,
+                "height": 23.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1078.0,
+                "y": 114.0,
+                "width": 170.0,
+                "height": 23.0
+            },
+            "fontSize": 16.639999389648439,
+            "requiredTextWidth": 170.0,
+            "requiredTextHeight": 23.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#station-heading/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "3 × 2 клетки",
+            "classes": "unity-text-element unity-label inspector-meta reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#station-heading/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1078.0,
+                "y": 141.0,
+                "width": 170.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1078.0,
+                "y": 141.0,
+                "width": 170.0,
+                "height": 16.0
+            },
+            "fontSize": 12.15999984741211,
+            "requiredTextWidth": 170.0,
+            "requiredTextHeight": 16.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Поворот 0°",
+            "classes": "unity-text-element unity-label rotation-label reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 168.0,
+                "width": 252.0,
+                "height": 18.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 168.0,
+                "width": 252.0,
+                "height": 18.0
+            },
+            "fontSize": 12.800000190734864,
+            "requiredTextWidth": 252.0,
+            "requiredTextHeight": 18.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Выберите допустимую позицию",
+            "classes": "unity-text-element unity-label placement-status reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 201.0,
+                "width": 252.0,
+                "height": 38.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1007.0,
+                "y": 211.0,
+                "width": 230.0,
+                "height": 18.0
+            },
+            "fontSize": 12.800000190734864,
+            "requiredTextWidth": 230.0,
+            "requiredTextHeight": 18.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#placement-legend",
+            "name": "placement-legend",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "placement-legend",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 248.0,
+                "width": 252.0,
+                "height": 69.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 248.0,
+                "width": 252.0,
+                "height": 69.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#placement-legend/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "legend-row",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#placement-legend",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 248.0,
+                "width": 252.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 248.0,
+                "width": 252.0,
+                "height": 16.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#placement-legend/VisualElement#/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "swatch valid",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#placement-legend/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 250.0,
+                "width": 13.0,
+                "height": 13.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 997.0,
+                "y": 251.0,
+                "width": 11.0,
+                "height": 11.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#placement-legend/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Можно установить",
+            "classes": "unity-text-element unity-label legend-text reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#placement-legend/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1017.0,
+                "y": 248.0,
+                "width": 100.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1017.0,
+                "y": 248.0,
+                "width": 100.0,
+                "height": 16.0
+            },
+            "fontSize": 12.479999542236329,
+            "requiredTextWidth": 100.0,
+            "requiredTextHeight": 16.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#placement-legend/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "legend-row",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#placement-legend",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 271.0,
+                "width": 252.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 271.0,
+                "width": 252.0,
+                "height": 16.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#placement-legend/VisualElement#/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "swatch invalid",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#placement-legend/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 273.0,
+                "width": 13.0,
+                "height": 13.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 997.0,
+                "y": 274.0,
+                "width": 11.0,
+                "height": 11.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#placement-legend/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Установка запрещена",
+            "classes": "unity-text-element unity-label legend-text reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#placement-legend/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1017.0,
+                "y": 271.0,
+                "width": 116.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1017.0,
+                "y": 271.0,
+                "width": 116.0,
+                "height": 16.0
+            },
+            "fontSize": 12.479999542236329,
+            "requiredTextWidth": 116.0,
+            "requiredTextHeight": 16.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#placement-legend/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "legend-row",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#placement-legend",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 294.0,
+                "width": 252.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 294.0,
+                "width": 252.0,
+                "height": 16.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#placement-legend/VisualElement#/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "swatch access",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#placement-legend/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 296.0,
+                "width": 13.0,
+                "height": 13.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 997.0,
+                "y": 297.0,
+                "width": 11.0,
+                "height": 11.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#placement-legend/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Подход повара · 1 клетка",
+            "classes": "unity-text-element unity-label legend-text reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/VisualElement#placement-legend/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1017.0,
+                "y": 294.0,
+                "width": 132.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1017.0,
+                "y": 294.0,
+                "width": 132.0,
+                "height": 16.0
+            },
+            "fontSize": 12.479999542236329,
+            "requiredTextWidth": 132.0,
+            "requiredTextHeight": 16.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/Button#reset-layout",
+            "name": "reset-layout",
+            "type": "Button",
+            "text": "Сбросить план",
+            "classes": "unity-text-element unity-button illustrated-button html-button-surface reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 326.0,
+                "width": 252.0,
+                "height": 40.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1037.0,
+                "y": 335.0,
+                "width": 198.0,
+                "height": 22.0
+            },
+            "fontSize": 13.600000381469727,
+            "requiredTextWidth": 198.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Нажмите зелёную клетку или перетащите станцию. Синий подход должен оставаться свободным.",
+            "classes": "unity-text-element unity-label inspector-hint reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#inspector-backdrop/VisualElement#inspector",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 446.0,
+                "width": 252.0,
+                "height": 48.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 996.0,
+                "y": 446.0,
+                "width": 252.0,
+                "height": 48.0
+            },
+            "fontSize": 12.15999984741211,
+            "requiredTextWidth": 252.0,
+            "requiredTextHeight": 48.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar",
+            "name": "crew-bar",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "crew-bar input-blocker",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 520.0,
+                "width": 1244.0,
+                "height": 132.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 520.0,
+                "width": 1244.0,
+                "height": 132.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "crew-heading",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 520.0,
+                "width": 1244.0,
+                "height": 22.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 520.0,
+                "width": 1244.0,
+                "height": 22.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Команда на смену",
+            "classes": "unity-text-element unity-label crew-heading-title reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 520.0,
+                "width": 133.0,
+                "height": 22.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 520.0,
+                "width": 133.0,
+                "height": 22.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 133.0,
+            "requiredTextHeight": 22.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "2 из 2",
+            "classes": "unity-text-element unity-label crew-count reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 163.0,
+                "y": 522.0,
+                "width": 34.0,
+                "height": 19.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 163.0,
+                "y": 522.0,
+                "width": 34.0,
+                "height": 19.0
+            },
+            "fontSize": 13.600000381469727,
+            "requiredTextWidth": 34.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Для замены снимите выбор с одного повара",
+            "classes": "unity-text-element unity-label crew-replace-hint reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1027.0,
+                "y": 523.0,
+                "width": 235.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1027.0,
+                "y": 523.0,
+                "width": 235.0,
+                "height": 16.0
+            },
+            "fontSize": 12.15999984741211,
+            "requiredTextWidth": 235.0,
+            "requiredTextHeight": 16.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards",
+            "name": "crew-cards",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "crew-cards",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 550.0,
+                "width": 1244.0,
+                "height": 59.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 550.0,
+                "width": 1244.0,
+                "height": 59.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-anya",
+            "name": "chef-anya",
+            "type": "Button",
+            "text": "",
+            "classes": "unity-text-element unity-button crew-card reference-crew-card selected reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 550.0,
+                "width": 200.0,
+                "height": 59.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 28.0,
+                "y": 560.0,
+                "width": 180.0,
+                "height": 39.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 180.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-anya/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "skill-badge cold",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-anya",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 28.0,
+                "y": 566.0,
+                "width": 28.0,
+                "height": 28.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 28.0,
+                "y": 566.0,
+                "width": 28.0,
+                "height": 28.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-anya/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "crew-person",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-anya",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 64.0,
+                "y": 560.0,
+                "width": 118.0,
+                "height": 39.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 64.0,
+                "y": 560.0,
+                "width": 118.0,
+                "height": 39.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-anya/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Аня",
+            "classes": "unity-text-element unity-label crew-person-name reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-anya/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 64.0,
+                "y": 560.0,
+                "width": 118.0,
+                "height": 19.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 64.0,
+                "y": 560.0,
+                "width": 118.0,
+                "height": 19.0
+            },
+            "fontSize": 14.399999618530274,
+            "requiredTextWidth": 118.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-anya/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Холодный цех",
+            "classes": "unity-text-element unity-label crew-person-role reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-anya/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 64.0,
+                "y": 583.0,
+                "width": 118.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 64.0,
+                "y": 583.0,
+                "width": 118.0,
+                "height": 16.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 118.0,
+            "requiredTextHeight": 16.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-anya/Label#crew-check-anya",
+            "name": "crew-check-anya",
+            "type": "Label",
+            "text": "✓",
+            "classes": "unity-text-element unity-label crew-check reference-font-applied checked",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-anya",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 188.0,
+                "y": 570.0,
+                "width": 20.0,
+                "height": 20.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 189.0,
+                "y": 571.0,
+                "width": 18.0,
+                "height": 18.0
+            },
+            "fontSize": 10.0,
+            "requiredTextWidth": 18.0,
+            "requiredTextHeight": 14.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-misha",
+            "name": "chef-misha",
+            "type": "Button",
+            "text": "",
+            "classes": "unity-text-element unity-button crew-card reference-crew-card reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 228.0,
+                "y": 550.0,
+                "width": 199.0,
+                "height": 59.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 237.0,
+                "y": 559.0,
+                "width": 181.0,
+                "height": 41.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 181.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-misha/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "skill-badge cold",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-misha",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 237.0,
+                "y": 566.0,
+                "width": 28.0,
+                "height": 28.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 237.0,
+                "y": 566.0,
+                "width": 28.0,
+                "height": 28.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-misha/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "crew-person",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-misha",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 273.0,
+                "y": 560.0,
+                "width": 119.0,
+                "height": 39.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 273.0,
+                "y": 560.0,
+                "width": 119.0,
+                "height": 39.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-misha/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Миша",
+            "classes": "unity-text-element unity-label crew-person-name reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-misha/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 273.0,
+                "y": 560.0,
+                "width": 119.0,
+                "height": 19.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 273.0,
+                "y": 560.0,
+                "width": 119.0,
+                "height": 19.0
+            },
+            "fontSize": 14.399999618530274,
+            "requiredTextWidth": 119.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-misha/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Холодный цех",
+            "classes": "unity-text-element unity-label crew-person-role reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-misha/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 273.0,
+                "y": 583.0,
+                "width": 119.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 273.0,
+                "y": 583.0,
+                "width": 119.0,
+                "height": 16.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 119.0,
+            "requiredTextHeight": 16.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-misha/Label#crew-check-misha",
+            "name": "crew-check-misha",
+            "type": "Label",
+            "text": "",
+            "classes": "unity-text-element unity-label crew-check reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-misha",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 398.0,
+                "y": 570.0,
+                "width": 20.0,
+                "height": 20.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 399.0,
+                "y": 571.0,
+                "width": 18.0,
+                "height": 18.0
+            },
+            "fontSize": 10.0,
+            "requiredTextWidth": 18.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-timur",
+            "name": "chef-timur",
+            "type": "Button",
+            "text": "",
+            "classes": "unity-text-element unity-button crew-card reference-crew-card selected reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 437.0,
+                "y": 550.0,
+                "width": 200.0,
+                "height": 59.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 447.0,
+                "y": 560.0,
+                "width": 180.0,
+                "height": 39.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 180.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-timur/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "skill-badge hot",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-timur",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 447.0,
+                "y": 566.0,
+                "width": 28.0,
+                "height": 28.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 447.0,
+                "y": 566.0,
+                "width": 28.0,
+                "height": 28.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-timur/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "crew-person",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-timur",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 483.0,
+                "y": 560.0,
+                "width": 118.0,
+                "height": 39.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 483.0,
+                "y": 560.0,
+                "width": 118.0,
+                "height": 39.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-timur/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Тимур",
+            "classes": "unity-text-element unity-label crew-person-name reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-timur/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 483.0,
+                "y": 560.0,
+                "width": 118.0,
+                "height": 19.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 483.0,
+                "y": 560.0,
+                "width": 118.0,
+                "height": 19.0
+            },
+            "fontSize": 14.399999618530274,
+            "requiredTextWidth": 118.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-timur/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Горячий цех",
+            "classes": "unity-text-element unity-label crew-person-role reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-timur/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 483.0,
+                "y": 583.0,
+                "width": 118.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 483.0,
+                "y": 583.0,
+                "width": 118.0,
+                "height": 16.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 118.0,
+            "requiredTextHeight": 16.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-timur/Label#crew-check-timur",
+            "name": "crew-check-timur",
+            "type": "Label",
+            "text": "✓",
+            "classes": "unity-text-element unity-label crew-check reference-font-applied checked",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-timur",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 607.0,
+                "y": 570.0,
+                "width": 20.0,
+                "height": 20.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 608.0,
+                "y": 571.0,
+                "width": 18.0,
+                "height": 18.0
+            },
+            "fontSize": 10.0,
+            "requiredTextWidth": 18.0,
+            "requiredTextHeight": 14.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-vera",
+            "name": "chef-vera",
+            "type": "Button",
+            "text": "",
+            "classes": "unity-text-element unity-button crew-card reference-crew-card reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 647.0,
+                "y": 550.0,
+                "width": 198.0,
+                "height": 59.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 656.0,
+                "y": 559.0,
+                "width": 180.0,
+                "height": 41.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 180.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-vera/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "skill-badge hot",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-vera",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 656.0,
+                "y": 566.0,
+                "width": 28.0,
+                "height": 28.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 656.0,
+                "y": 566.0,
+                "width": 28.0,
+                "height": 28.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-vera/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "crew-person",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-vera",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 692.0,
+                "y": 560.0,
+                "width": 118.0,
+                "height": 39.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 692.0,
+                "y": 560.0,
+                "width": 118.0,
+                "height": 39.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-vera/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Вера",
+            "classes": "unity-text-element unity-label crew-person-name reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-vera/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 692.0,
+                "y": 560.0,
+                "width": 118.0,
+                "height": 19.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 692.0,
+                "y": 560.0,
+                "width": 118.0,
+                "height": 19.0
+            },
+            "fontSize": 14.399999618530274,
+            "requiredTextWidth": 118.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-vera/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Горячий цех",
+            "classes": "unity-text-element unity-label crew-person-role reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-vera/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 692.0,
+                "y": 583.0,
+                "width": 118.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 692.0,
+                "y": 583.0,
+                "width": 118.0,
+                "height": 16.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 118.0,
+            "requiredTextHeight": 16.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-vera/Label#crew-check-vera",
+            "name": "crew-check-vera",
+            "type": "Label",
+            "text": "",
+            "classes": "unity-text-element unity-label crew-check reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-vera",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 816.0,
+                "y": 570.0,
+                "width": 20.0,
+                "height": 20.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 817.0,
+                "y": 571.0,
+                "width": 18.0,
+                "height": 18.0
+            },
+            "fontSize": 10.0,
+            "requiredTextWidth": 18.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-sonya",
+            "name": "chef-sonya",
+            "type": "Button",
+            "text": "",
+            "classes": "unity-text-element unity-button crew-card reference-crew-card reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 855.0,
+                "y": 550.0,
+                "width": 199.0,
+                "height": 59.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 864.0,
+                "y": 559.0,
+                "width": 181.0,
+                "height": 41.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 181.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-sonya/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "skill-badge all",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-sonya",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 864.0,
+                "y": 566.0,
+                "width": 28.0,
+                "height": 28.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 864.0,
+                "y": 566.0,
+                "width": 28.0,
+                "height": 28.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-sonya/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "crew-person",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-sonya",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 900.0,
+                "y": 560.0,
+                "width": 119.0,
+                "height": 39.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 900.0,
+                "y": 560.0,
+                "width": 119.0,
+                "height": 39.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-sonya/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Соня",
+            "classes": "unity-text-element unity-label crew-person-name reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-sonya/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 900.0,
+                "y": 560.0,
+                "width": 119.0,
+                "height": 19.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 900.0,
+                "y": 560.0,
+                "width": 119.0,
+                "height": 19.0
+            },
+            "fontSize": 14.399999618530274,
+            "requiredTextWidth": 119.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-sonya/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Универсал",
+            "classes": "unity-text-element unity-label crew-person-role reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-sonya/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 900.0,
+                "y": 583.0,
+                "width": 119.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 900.0,
+                "y": 583.0,
+                "width": 119.0,
+                "height": 16.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 119.0,
+            "requiredTextHeight": 16.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-sonya/Label#crew-check-sonya",
+            "name": "crew-check-sonya",
+            "type": "Label",
+            "text": "",
+            "classes": "unity-text-element unity-label crew-check reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-sonya",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1025.0,
+                "y": 570.0,
+                "width": 20.0,
+                "height": 20.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1026.0,
+                "y": 571.0,
+                "width": 18.0,
+                "height": 18.0
+            },
+            "fontSize": 10.0,
+            "requiredTextWidth": 18.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-lev",
+            "name": "chef-lev",
+            "type": "Button",
+            "text": "",
+            "classes": "unity-text-element unity-button crew-card reference-crew-card crew-card-last reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1064.0,
+                "y": 550.0,
+                "width": 198.0,
+                "height": 59.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1073.0,
+                "y": 559.0,
+                "width": 180.0,
+                "height": 41.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 180.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-lev/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "skill-badge all",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-lev",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1073.0,
+                "y": 566.0,
+                "width": 28.0,
+                "height": 28.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1073.0,
+                "y": 566.0,
+                "width": 28.0,
+                "height": 28.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-lev/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "crew-person",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-lev",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1109.0,
+                "y": 560.0,
+                "width": 118.0,
+                "height": 39.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1109.0,
+                "y": 560.0,
+                "width": 118.0,
+                "height": 39.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-lev/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Лев",
+            "classes": "unity-text-element unity-label crew-person-name reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-lev/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1109.0,
+                "y": 560.0,
+                "width": 118.0,
+                "height": 19.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1109.0,
+                "y": 560.0,
+                "width": 118.0,
+                "height": 19.0
+            },
+            "fontSize": 14.399999618530274,
+            "requiredTextWidth": 118.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-lev/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Универсал",
+            "classes": "unity-text-element unity-label crew-person-role reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-lev/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1109.0,
+                "y": 583.0,
+                "width": 118.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1109.0,
+                "y": 583.0,
+                "width": 118.0,
+                "height": 16.0
+            },
+            "fontSize": 12.0,
+            "requiredTextWidth": 118.0,
+            "requiredTextHeight": 16.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-lev/Label#crew-check-lev",
+            "name": "crew-check-lev",
+            "type": "Label",
+            "text": "",
+            "classes": "unity-text-element unity-label crew-check reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/VisualElement#crew-cards/Button#chef-lev",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1233.0,
+                "y": 570.0,
+                "width": 20.0,
+                "height": 20.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1234.0,
+                "y": 571.0,
+                "width": 18.0,
+                "height": 18.0
+            },
+            "fontSize": 10.0,
+            "requiredTextWidth": 18.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Холодный: разделка, сборка     Горячий: плита     Универсал: всё, время ×1,2",
+            "classes": "unity-text-element unity-label crew-skills reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 617.0,
+                "width": 1244.0,
+                "height": 16.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 617.0,
+                "width": 1244.0,
+                "height": 16.0
+            },
+            "fontSize": 12.15999984741211,
+            "requiredTextWidth": 1244.0,
+            "requiredTextHeight": 16.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar/Label#shift-condition",
+            "name": "shift-condition",
+            "type": "Label",
+            "text": "Можно купить не более 5 единиц мяса за подготовку. Остатки прошлой смены доступны.",
+            "classes": "unity-text-element unity-label shift-condition reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 637.0,
+                "width": 1244.0,
+                "height": 15.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 637.0,
+                "width": 1244.0,
+                "height": 15.0
+            },
+            "fontSize": 11.0,
+            "requiredTextWidth": 1244.0,
+            "requiredTextHeight": 15.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-footer input-blocker",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 664.0,
+                "width": 1244.0,
+                "height": 46.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 664.0,
+                "width": 1244.0,
+                "height": 46.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/Button#prep-shopping",
+            "name": "prep-shopping",
+            "type": "Button",
+            "text": "К закупке",
+            "classes": "unity-text-element unity-button html-button-surface reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 18.0,
+                "y": 664.0,
+                "width": 121.0,
+                "height": 46.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 42.0,
+                "y": 675.0,
+                "width": 73.0,
+                "height": 24.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 73.0,
+            "requiredTextHeight": 22.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/Label#feedback",
+            "name": "feedback",
+            "type": "Label",
+            "text": "План готов к запуску",
+            "classes": "unity-text-element unity-label feedback reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 151.0,
+                "y": 678.0,
+                "width": 936.0,
+                "height": 18.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 151.0,
+                "y": 678.0,
+                "width": 936.0,
+                "height": 18.0
+            },
+            "fontSize": 13.0,
+            "requiredTextWidth": 936.0,
+            "requiredTextHeight": 18.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#actions",
+            "name": "actions",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-actions",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1099.0,
+                "y": 664.0,
+                "width": 163.0,
+                "height": 46.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1099.0,
+                "y": 664.0,
+                "width": 163.0,
+                "height": 46.0
+            },
+            "fontSize": 16.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#actions/Button#start-shift",
+            "name": "start-shift",
+            "type": "Button",
+            "text": "Начать смену",
+            "classes": "unity-text-element unity-button primary illustrated-button html-button-surface reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#actions",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 1109.0,
+                "y": 664.0,
+                "width": 153.0,
+                "height": 46.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 1150.0,
+                "y": 675.0,
+                "width": 88.0,
+                "height": 24.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 88.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#transients-layer",
+            "name": "transients-layer",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "ui-layer",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#windows-layer",
+            "name": "windows-layer",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "ui-layer",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#popups-layer",
+            "name": "popups-layer",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "ui-layer",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#loading-layer",
+            "name": "loading-layer",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "ui-layer",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 1280.0,
+                "height": 720.0
+            },
+            "fontSize": 14.0,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        }
+    ]
+}

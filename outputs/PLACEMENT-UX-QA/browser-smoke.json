@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "origin": "http://127.0.0.1:8805/",
+  "viewport": [
+    1280,
+    720
+  ],
+  "publicSaveChanged": false,
+  "observed": [
+    "buy prep 500→440; placement waits for click",
+    "rotate R; Escape keeps owned item in warehouse",
+    "warehouse retrieval uses same item; valid click without charge",
+    "invalid drag retains red ghost and reason; Escape restores saved pose",
+    "latest build reload restores prep and money440",
+    "buy fridge 440→360; Escape restores prep artwork",
+    "invalid drag; valid corrective click commits displayed pose without charge",
+    "menu and actual demand visible throughout"
+  ],
+  "consoleWarningsAndErrors": []
+}

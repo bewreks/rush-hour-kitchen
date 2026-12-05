@@ -116,10 +116,10 @@ namespace RHK.UIFidelity.Captures
                     world=new PlayableKitchenView(owner.transform,camera,source,assets);world.Render(snapshot);
                     yield return null;yield return null;yield return null;
                     Task<LoadResult> captureLoad=null;
-                    if(id=="equipment-shop"||id=="equipment-warehouse")
+                    if(id=="equipment-shop"||id=="equipment-warehouse"||id=="equipment-placement")
                     {
                         var open=root.Q<Button>("equipment-open");using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=open;open.SendEvent(submit);}yield return null;yield return null;
-                        if(id=="equipment-warehouse"){var tab=root.Q<Button>("equipment-tab-owned");using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=tab;tab.SendEvent(submit);}yield return null;yield return null;}
+                        if(id=="equipment-warehouse"||id=="equipment-placement"){var tab=root.Q<Button>("equipment-tab-owned");using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=tab;tab.SendEvent(submit);}yield return null;yield return null;}
                     }
                     if(id=="settings"||id=="settings-dropdown"||id=="new-campaign-confirm")
                     {
@@ -142,6 +142,10 @@ namespace RHK.UIFidelity.Captures
                         yield return null;yield return null;
                         Assert.That(panel.Loading.IsVisible&&!panel.Loading.IsRunning,Is.True,"Actual production loader must keep an explicit retry/dismiss error.");
                     }
+                    if(id=="equipment-placement")
+                    {
+                        var place=root.Q<Button>("equipment-deploy-spare-prep");Assert.That(place,Is.Not.Null);using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=place;place.SendEvent(submit);}yield return null;
+                    }
                     if(id=="new-campaign-confirm")Assert.That(root.Q<Button>("new-game-confirm"),Is.Not.Null);
                     if(id=="settings-dropdown")
                     {
@@ -151,6 +155,9 @@ namespace RHK.UIFidelity.Captures
                     if(id=="no-save-consent")Assert.That(root.Q<Button>("volatile-confirm"),Is.Not.Null);
                     contactShading.enabled=world.Root.gameObject.activeSelf&&id!="layout-no-ao";modalBlur.SetVisible(panel.IsModalOpen,1,ToolkitUiHost.BackdropBlurPixels);camera.rect=panel.WorldViewport;camera.aspect=width*camera.rect.width/(height*camera.rect.height);world.Render(snapshot);foreach(var child in world.Root.GetComponentsInChildren<Transform>(true))child.gameObject.layer=31;// WorldToScreenPoint uses RT.height; production presenter flips via Screen.height.
                     if(id=="layout-drag"){var candidate=source.PreviewPlacement("assembly-counter",new Cell(6,3),1);world.ShowPreview(candidate);panel.SetDragState(true);world.Render(snapshot);}
+                    if(id=="layout-denied"){var denied=source.PreviewPlacement("assembly-counter",new Cell(0,6),0);Assert.That(denied.Allowed,Is.False);world.ShowPreview(denied);panel.SetDragState(true);panel.ShowPlacementPreview(denied);world.Render(snapshot);}
+                    if(id=="equipment-placement"){var pending=source.PreviewPlacement("spare-prep",new Cell(7,3),1);world.ShowPreview(pending);panel.SetDragState(true);panel.ShowPlacementPreview(pending);world.Render(snapshot);}
+                    foreach(var child in world.Root.GetComponentsInChildren<Transform>(true))child.gameObject.layer=31;
                     // Translate only that Y origin for offscreen capture; with a real matching GameView this is identity.
                     var tagPositions=world.StationScreenPositions().ToDictionary(pair=>pair.Key,pair=>new Vector2(pair.Value.x,pair.Value.y+Screen.height-height));
                     panel.PositionStationLabels(tagPositions);yield return null;yield return null;
@@ -185,7 +192,7 @@ namespace RHK.UIFidelity.Captures
         }
         private static GamePage Page(string id)
         {
-            switch(id){case "home":case "home-empty":return GamePage.MainMenu;case "menu":return GamePage.Menu;case "shopping":return GamePage.Shopping;case "kitchen-empty":case "kitchen-b":case "kitchen-c":case "equipment-shop":case "equipment-warehouse":case "layout":case "layout-drag":case "layout-no-ao":case "tutorial":return GamePage.Kitchen;case "shift":case "pause":return GamePage.Service;case "results":return GamePage.Results;case "upgrades":return GamePage.Upgrades;case "campaign":case "campaign-active":return GamePage.Campaign;case "settings":case "settings-dropdown":return GamePage.Service;case "recovery":return GamePage.Recovery;case "loading":case "loading-error":return GamePage.Menu;case "new-campaign-confirm":case "no-save-consent":return GamePage.MainMenu;default:throw new ArgumentException("Unknown fidelity screen "+id);}
+            switch(id){case "home":case "home-empty":return GamePage.MainMenu;case "menu":return GamePage.Menu;case "shopping":return GamePage.Shopping;case "layout-denied":case "equipment-placement":case "kitchen-empty":case "kitchen-b":case "kitchen-c":case "equipment-shop":case "equipment-warehouse":case "layout":case "layout-drag":case "layout-no-ao":case "tutorial":return GamePage.Kitchen;case "shift":case "pause":return GamePage.Service;case "results":return GamePage.Results;case "upgrades":return GamePage.Upgrades;case "campaign":case "campaign-active":return GamePage.Campaign;case "settings":case "settings-dropdown":return GamePage.Service;case "recovery":return GamePage.Recovery;case "loading":case "loading-error":return GamePage.Menu;case "new-campaign-confirm":case "no-save-consent":return GamePage.MainMenu;default:throw new ArgumentException("Unknown fidelity screen "+id);}
         }
         private static GameSnapshot WithPreparationChefs(GameSnapshot s)
         {
@@ -223,7 +230,7 @@ namespace RHK.UIFidelity.Captures
             public Task<CommandResult> ExecuteAsync(GameAction action,CancellationToken token)=>Task.FromResult(Execute(action));
             public Task<CommandResult> WaitForPendingAsync(CancellationToken token)=>Task.FromResult(new CommandResult(FailureCode.None));
             public int AdvanceElapsedMilliseconds(long elapsed)=>throw new InvalidOperationException("Capture cannot drive simulation.");
-            public PlacementPreview PreviewPlacement(string id,Cell anchor,int rotation){var old=Snapshot.Layout.Stations.Single(s=>s.Id==id);var next=new StationPlacement(old.Id,old.ZoneId,old.Kind,anchor,rotation);var allowed=PlacementRules.Validate(Snapshot.Layout,next);return new PlacementPreview(next,allowed.Allowed,allowed.Failure.ToString());}
+            public PlacementPreview PreviewPlacement(string id,Cell anchor,int rotation){var old=Snapshot.Layout.Stations.FirstOrDefault(s=>s.Id==id)??new StationPlacement(id,"kitchen",Snapshot.Equipment.Owned.Single(i=>i.Id==id).Kind,anchor,rotation);var next=new StationPlacement(old.Id,old.ZoneId,old.Kind,anchor,rotation);var allowed=PlacementRules.Validate(Snapshot.Layout,next);return new PlacementPreview(next,allowed.Allowed,allowed.Failure.ToString());}
             public IPlayableSession CreateRetry()=>throw new InvalidOperationException("Capture cannot retry.");public void Dispose(){changed=null;}
         }
         private sealed class SilentAudio:IGameAudio

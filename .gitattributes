@@ -42,3 +42,8 @@ outputs/PLANNING-V2-QA/*.xml -text whitespace=blank-at-eol,blank-at-eof,space-be
 outputs/NARROW-VIEWPORT-QA/*.xml -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 outputs/NARROW-VIEWPORT-QA/**/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 outputs/NARROW-VIEWPORT-QA/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Preserve placement interaction release evidence.
+outputs/PLACEMENT-UX-QA/*.xml -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+outputs/PLACEMENT-UX-QA/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+outputs/PLACEMENT-UX-QA/**/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
