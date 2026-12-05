@@ -66,9 +66,9 @@ namespace RHK.UI
         private void ReferenceService(GameSnapshot state)
         {
             screen.AddToClassList("service-screen");BuildReferenceCrew(state,true);
-            var callout=new VisualElement{name="station-callout",pickingMode=PickingMode.Ignore};callout.AddToClassList("station-callout");worldArea.Add(callout);
+            var callout=new VisualElement{name="station-callout",pickingMode=PickingMode.Ignore};callout.AddToClassList("station-progress-layer");worldArea.Add(callout);
             stationInfo.style.display=DisplayStyle.None;
-            callout.Add(operationProgress);operationProgress.AddToClassList("station-callout-progress");
+
             screen.Q<Label>("page-title").text=state.Campaign!=null?"Смена "+state.Campaign.ShiftNumber:"Вечерняя смена";
             var body=screen.Q(className:"game-body");var left=new VisualElement {name="service-kitchen-column"};left.AddToClassList("service-kitchen-column");body.Insert(0,left);left.Add(worldArea);left.Add(crewBar);left.Add(screen.Q(className:"game-footer"));
             var condition=screen.Q("shift-condition");if(condition!=null)screen.Q(className:"game-footer").Insert(0,condition);
@@ -124,6 +124,23 @@ namespace RHK.UI
             }
             if(tagLayer!=null)tagLayer.style.display=DisplayStyle.None;
 
+        }
+        private void RefreshStationProgress(GameSnapshot state)
+        {
+            var layer=screen.Q("station-callout");if(layer==null)return;
+            var working=state.Shift.Tasks.Where(t=>t.Phase==TaskPhase.Working).GroupBy(t=>t.StationId).Select(g=>g.First()).ToArray();
+            foreach(var id in stationProgressBars.Keys.Where(id=>!working.Any(t=>t.StationId==id)).ToArray())
+            {stationProgressBars[id].RemoveFromHierarchy();stationProgressBars.Remove(id);}
+            foreach(var task in working)
+            {
+                if(!stationProgressBars.TryGetValue(task.StationId,out var wrap))
+                {
+                    wrap=new VisualElement{pickingMode=PickingMode.Ignore};wrap.AddToClassList("station-callout");
+                    var bar=new ProgressBar{name=stationProgressBars.Count==0?"station-progress":"station-progress-"+task.StationId,title="",lowValue=0,highValue=100,pickingMode=PickingMode.Ignore};bar.AddToClassList("station-callout-progress");wrap.Add(bar);layer.Add(wrap);stationProgressBars.Add(task.StationId,wrap);
+                }
+                wrap.Q<ProgressBar>().value=100f*(state.Shift.Tick-task.StartTick)/Math.Max(1,task.EndTick-task.StartTick);
+            }
+            layer.style.display=working.Length>0?DisplayStyle.Flex:DisplayStyle.None;
         }
         private static string ChefActivity(GameSnapshot state,string id)
         {

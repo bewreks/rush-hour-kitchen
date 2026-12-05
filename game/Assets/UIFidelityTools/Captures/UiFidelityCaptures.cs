@@ -108,7 +108,7 @@ namespace RHK.UIFidelity.Captures
                         selected:page==GamePage.Upgrades?UpgradeFlags.SharpKnife:UpgradeFlags.None,
                         selectedStation:page==GamePage.Kitchen?"assembly-counter":"fridge",
                         status:id=="recovery"?CampaignSaveStatus.RecoveryOffered:id=="no-save-consent"?CampaignSaveStatus.WriteBlocked:CampaignSaveStatus.Ready,
-                        hasBackup:id=="recovery",hasCampaign:id!="home-empty");
+                        hasBackup:id=="recovery",hasCampaign:id!="home-empty",simultaneousWork:id=="shift");
                     if(id.StartsWith("equipment-",StringComparison.Ordinal)||id.StartsWith("kitchen-",StringComparison.Ordinal))snapshot=FidelityReadModels.Planning(id=="kitchen-b"?3:id=="kitchen-c"?5:1,id=="kitchen-empty"||id=="equipment-shop");
                     // Kitchen has visible assigned chefs before the clock starts. All positions are explicit controlled inputs.
                     if(page==GamePage.Kitchen)snapshot=WithPreparationChefs(snapshot);
@@ -119,7 +119,6 @@ namespace RHK.UIFidelity.Captures
                     if(id=="equipment-shop"||id=="equipment-warehouse"||id=="equipment-placement")
                     {
                         var open=root.Q<Button>("equipment-open");using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=open;open.SendEvent(submit);}yield return null;yield return null;
-                        if(id=="equipment-warehouse"||id=="equipment-placement"){var tab=root.Q<Button>("equipment-tab-owned");using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=tab;tab.SendEvent(submit);}yield return null;yield return null;}
                     }
                     if(id=="settings"||id=="settings-dropdown"||id=="new-campaign-confirm")
                     {

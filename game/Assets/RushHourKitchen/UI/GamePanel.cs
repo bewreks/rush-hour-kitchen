@@ -34,7 +34,7 @@ namespace RHK.UI
         private readonly Dictionary<string,IntegerField> quantities=new Dictionary<string,IntegerField>();
         private VisualElement screen,content,worldArea,inspector,crewBar,actions,tagLayer,inputPanelRoot;
         private Label hud,feedback,stationInfo,serviceStatus;
-        private ProgressBar operationProgress;
+        private readonly Dictionary<string,VisualElement> stationProgressBars=new Dictionary<string,VisualElement>();
         private Bindings bindings;
         private GameSnapshot current;
         private GamePage? renderedPage;
@@ -110,7 +110,7 @@ namespace RHK.UI
             var candidate=UiTemplates.Clone("GameScreen","game-screen");var owned=new Bindings();
             var screenId="game."+state.Page+(state.Page==GamePage.Results&&state.Campaign!=null?(state.Campaign.CurrentResult==null?".saving":".saved"):"");
             if(!Navigation.ShowScreen(screenId,()=>new ToolkitUiView(screenId,candidate,host.Screens,owned.Dispose))){owned.Dispose();return;}
-            builtCampaignResult=state.Campaign?.CurrentResult!=null;screen=candidate;bindings=owned;renderedPage=state.Page;orderRows.Clear();orderBindings.Clear();recipeCards.Clear();crewButtons.Clear();quantities.Clear();
+            builtCampaignResult=state.Campaign?.CurrentResult!=null;screen=candidate;bindings=owned;renderedPage=state.Page;orderRows.Clear();orderBindings.Clear();recipeCards.Clear();crewButtons.Clear();quantities.Clear();stationProgressBars.Clear();
             content=screen.Q("content");worldArea=screen.Q("world-area");inspector=screen.Q("inspector");crewBar=screen.Q("crew-bar");actions=screen.Q("actions");tagLayer=screen.Q("station-tags");hud=screen.Q<Label>("hud");feedback=screen.Q<Label>("feedback");
             ConfigureReferenceShell(state);
             owned.Click(screen.Q<Button>("home"),()=>Send(new GameAction(GameActionKind.Navigate,page:GamePage.MainMenu)));
@@ -173,7 +173,7 @@ namespace RHK.UI
             else if(state.Page==GamePage.Service)
             {
                 var orderHeading=new VisualElement();orderHeading.AddToClassList("order-heading");inspector.Add(orderHeading);Text(orderHeading,"Заказы","card-title");var orderCount=Text(orderHeading,"","order-count");orderCount.name="order-count";var queue=new VisualElement {name="order-list"};inspector.Add(queue);
-                stationInfo=Text(inspector,"","card-detail");operationProgress=new ProgressBar{name="station-progress",title="",lowValue=0,highValue=100,pickingMode=PickingMode.Ignore};inspector.Add(operationProgress);
+                stationInfo=Text(inspector,"","card-detail");
                 foreach(var id in state.DraftCrew){var button=AddButton(crewBar,"select-"+id,"",()=>Send(new GameAction(GameActionKind.SelectChef,id)));button.AddToClassList("crew-card");crewButtons.Add(id,button);}
                 foreach(var id in state.DraftMenu)AddButton(actions,"close-recipe-"+id,"",()=>Send(new GameAction(GameActionKind.SetRecipeClosed,id,flag:!current.Shift.ClosedRecipes.Contains(id))));
                 AddButton(actions,"pause-shift","Пауза · Пробел",()=>Send(new GameAction(GameActionKind.TogglePause)));
@@ -226,7 +226,7 @@ namespace RHK.UI
                 foreach(var pair in crewButtons){var chef=state.Shift.Chefs.FirstOrDefault(c=>c.Id==pair.Key);var option=state.Crew.FirstOrDefault(c=>c.Id==pair.Key);pair.Value.text=(option?.Name??"Повар")+" · "+(chef?.TaskId>0?"Работает":IdleText(chef?.IdleReason??IdleReason.NoAcceptedOrder))+"\n"+option?.Skills;pair.Value.EnableInClassList("selected",state.SelectedChefId==pair.Key);}
                 foreach(var id in state.DraftMenu){var recipe=state.Recipes.FirstOrDefault(r=>r.Id==id);screen.Q<Button>("close-recipe-"+id).text=(recipe?.Name??id)+(state.Shift.ClosedRecipes.Contains(id)?"\nВ стоп-листе":"\nПринимаем заказы");}
                 screen.Q<Button>("pause-shift").text=state.Shift.PauseReasons==PauseReason.None?"Пауза · Пробел":"Продолжить · Пробел";
-                var selected=state.Shift.Stations.FirstOrDefault(s=>s.Id==state.SelectedStationId);if(selected!=null){var task=state.Shift.Tasks.FirstOrDefault(t=>t.StationId==selected.Id);stationInfo.text="<b>"+StationDisplayName(state,selected)+"</b>\n"+(task==null?"Свободна":task.Phase==TaskPhase.Working?"Работает "+(state.Crew.FirstOrDefault(c=>c.Id==task.ChefId)?.Name??"повар"):"Повар идёт к станции")+" · ждут этап: "+QueueFor(state,selected.Kind);operationProgress.value=task?.Phase==TaskPhase.Working?100f*(state.Shift.Tick-task.StartTick)/Math.Max(1,task.EndTick-task.StartTick):0;var icon=screen.Q<Image>("station-callout-icon");if(icon!=null)icon.sprite=artwork.GetSprite("icon."+(selected.Kind==StationKind.Fridge?"box":selected.Kind==StationKind.Prep?"knife":selected.Kind==StationKind.Stove?"pot":selected.Kind==StationKind.Assembly?"plate":"bell"));operationProgress.style.display=task?.Phase==TaskPhase.Working?DisplayStyle.Flex:DisplayStyle.None;var callout=screen.Q("station-callout");if(callout!=null)callout.style.display=task?.Phase==TaskPhase.Working?DisplayStyle.Flex:DisplayStyle.None;}
+                RefreshStationProgress(state);
             }
             if(state.Campaign!=null)RenderCampaign(state);UpdateReferencePresentation(state);UpdateFidelityPresentation(state);
         }
@@ -427,11 +427,16 @@ namespace RHK.UI
         public void PositionStationLabels(IReadOnlyDictionary<string,Vector2> positions)
         {
             if(disposed||root.panel==null||worldArea==null)return;
-            var callout=screen.Q("station-callout");if(callout==null||current==null||!positions.TryGetValue(current.SelectedStationId,out var position))return;
-            var point=RuntimePanelUtils.ScreenToPanel(root.panel,new Vector2(position.x,Screen.height-position.y));var local=worldArea.WorldToLocal(point);
-            float w=callout.resolvedStyle.width,h=callout.resolvedStyle.height;
-            callout.style.left=Mathf.Clamp(local.x+12,8,Mathf.Max(8,worldArea.layout.width-w-8));
-            callout.style.top=Mathf.Clamp(local.y-36,8,Mathf.Max(8,worldArea.layout.height-h-8));
+            foreach(var pair in stationProgressBars)
+            {
+                var callout=pair.Value;
+                if(!positions.TryGetValue(pair.Key,out var position)){callout.style.display=DisplayStyle.None;continue;}
+                callout.style.display=DisplayStyle.Flex;
+                var point=RuntimePanelUtils.ScreenToPanel(root.panel,new Vector2(position.x,Screen.height-position.y));var local=worldArea.WorldToLocal(point);
+                float w=96,h=12;
+                callout.style.left=Mathf.Clamp(local.x-w/2,8,Mathf.Max(8,worldArea.layout.width-w-8));
+                callout.style.top=Mathf.Clamp(local.y-36,8,Mathf.Max(8,worldArea.layout.height-h-8));
+            }
         }
         public void Dispose(){if(disposed)return;disposed=true;session.Changed-=Render;ConfigurePanelInput(false);ConfigureInputDiagnostics(false);root.UnregisterCallback<NavigationMoveEvent>(WorldNavigationMove,TrickleDown.TrickleDown);root.UnregisterCallback<NavigationSubmitEvent>(NavigationSubmit,TrickleDown.TrickleDown);root.UnregisterCallback<KeyDownEvent>(KeyDown);root.UnregisterCallback<PointerDownEvent>(PointerDown,TrickleDown.TrickleDown);root.UnregisterCallback<WheelEvent>(Wheel,TrickleDown.TrickleDown);Loading.Changed-=LoadingChanged;Navigation.Changed-=RefreshBackdrop;Loading.Dispose();Navigation.Dispose();host.Dispose();if(ownsArtwork)artwork.Dispose();}
         private VisualElement Card(string title,string detail){var card=UiTemplates.Clone("GameCard","card-root");card.Q<Label>("card-title").text=title;card.Q<Label>("card-detail").text=detail;return card;}

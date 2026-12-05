@@ -352,3 +352,5 @@
 
 /* Keep report explanations and actions visible at 720p without clipping text. */
 .compact.page-results .finance-row, .tight.page-results .finance-row { padding-top: 2px; padding-bottom: 3px; }
+
+.page-service .station-progress-layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }

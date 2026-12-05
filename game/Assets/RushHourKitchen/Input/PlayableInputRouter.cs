@@ -81,7 +81,7 @@ namespace RHK.Input
             {
                 if((point-pressPoint).sqrMagnitude>16)moved=true;
                 if(inside&&!overUI){previewAnchor=new Cell(cell.X-offset.X,cell.Y-offset.Y);ShowPreview(session.PreviewPlacement(dragStation,previewAnchor,previewRotation));}
-                else {world.ClearPreview();lastPreview=null;placementUi?.ShowPlacementPreview(new PlacementPreview(null,false,"Переместите курсор в кухню"));}
+                else {world.ClearPreview();lastPreview=null;placementUi?.ShowPlacementPreview(new PlacementPreview(null,false,"Переместите курсор на кухню"));}
                 if(left.WasReleasedThisFrame())
                 {
                     if(moved&&inside&&!overUI&&lastPreview?.Allowed==false)
@@ -148,7 +148,7 @@ namespace RHK.Input
                     else audio?.Play("ui-denied");
                 }
             }
-            else {world.ClearPreview();lastPreview=null;placementUi?.ShowPlacementPreview(new PlacementPreview(null,false,"Выберите место в кухне · Esc отменить"));}
+            else {world.ClearPreview();lastPreview=null;placementUi?.ShowPlacementPreview(new PlacementPreview(null,false,"Выберите место на кухне · Esc отменить"));}
         }
         public void CancelGesture(bool keepPreview=false)
         {

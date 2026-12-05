@@ -579,28 +579,21 @@ namespace RHK.Tests.G4
                 new EquipmentItem("equipment-2",StationKind.Prep,"Стол разделки",true,false,true)},22,true);
             source.Publish(Data(GamePage.Kitchen,equipment:equipment));Create();yield return null;
             Submit(Root.Q<Button>("equipment-open"));yield return null;
-            Submit(Root.Q<Button>("equipment-tab-owned"));yield return null;
             AssertEquipmentWindow("equipment-deploy-equipment-1");
-            Assert.That(Root.Q("equipment-owned-equipment-1"),Is.Not.Null);Assert.That(Root.Q("equipment-owned-equipment-2"),Is.Null);Assert.That(Root.Q<Button>("equipment-tab-owned").text,Is.EqualTo("Склад · 1"));
+            Assert.That(Root.Query(className:"equipment-card").ToList().Count,Is.EqualTo(1));Assert.That(Text(),Does.Contain("На складе: 1 · На кухне: 1"));Assert.That(Root.Q("equipment-buy-1"),Is.Null);
             Submit(Root.Q<Button>("equipment-deploy-equipment-1"));for(int i=0;i<4;i++)yield return null;
             Assert.That(flow.Actions,Is.Empty,"Warehouse selection only starts a preview; it cannot deploy before a world click.");Assert.That(panel.EquipmentToPlaceId,Is.EqualTo("equipment-1"));Assert.That(panel.IsModalOpen,Is.False);panel.EndEquipmentPlacement();
             Assert.That(flow.Actions.Any(a=>a.Kind==GameActionKind.BuyEquipment||a.Kind==GameActionKind.StoreEquipment),Is.False);
 
         }
-        [UnityTest] public IEnumerator V2_UI_003_WarehousePaginationKeepsAllOwnedItemsAvailableWithoutScrolling()
+        [UnityTest] public IEnumerator V2_UI_003_StoredCopiesCollapseIntoOneCardWithoutTabsOrPagination()
         {
-            EquipmentViewport();
-            var owned=Enumerable.Range(1,6).Select(n=>new EquipmentItem("equipment-"+n,StationKind.Prep,"Стол разделки",false,true,false));
-            source.Publish(Data(GamePage.Kitchen,equipment:new EquipmentSnapshot(Array.Empty<EquipmentOffer>(),owned,22,true)));Create();yield return null;
-            Submit(Root.Q<Button>("equipment-open"));yield return null;Submit(Root.Q<Button>("equipment-tab-owned"));yield return null;
-            var window=AssertEquipmentWindow("equipment-deploy-equipment-1","equipment-deploy-equipment-2","equipment-deploy-equipment-3","equipment-deploy-equipment-4","equipment-prev","equipment-next");Assert.That(window.Query<ScrollView>().ToList(),Is.Empty);
-            Assert.That(window.Q("equipment-owned-equipment-1"),Is.Not.Null);Assert.That(window.Q("equipment-owned-equipment-4"),Is.Not.Null);
-            Assert.That(window.Q("equipment-owned-equipment-5"),Is.Null);
-            Submit(window.Q<Button>("equipment-next"));yield return null;
-            window=AssertEquipmentWindow("equipment-deploy-equipment-5","equipment-deploy-equipment-6","equipment-prev","equipment-next");Assert.That(window.Q("equipment-owned-equipment-5"),Is.Not.Null);Assert.That(window.Q("equipment-owned-equipment-6"),Is.Not.Null);
-            Assert.That(window.Q("equipment-owned-equipment-1"),Is.Null);Assert.That(window.Q<Button>("equipment-next").enabledInHierarchy,Is.False);
-            Submit(window.Q<Button>("equipment-prev"));yield return null;Assert.That(Root.Q("equipment-owned-equipment-1"),Is.Not.Null);
-            Submit(Root.Q<Button>("equipment-close"));yield return null;Assert.That(panel.IsModalOpen,Is.False);
+            EquipmentViewport();var owned=Enumerable.Range(1,6).Select(n=>new EquipmentItem("equipment-"+n,StationKind.Prep,"Стол разделки",false,true,false));
+            source.Publish(Data(GamePage.Kitchen,equipment:new EquipmentSnapshot(new[]{new EquipmentOffer(StationKind.Prep,"Разделка",60,false,"Нет денег")},owned,22,true)));Create();yield return null;
+            Submit(Root.Q<Button>("equipment-open"));yield return null;
+            var window=AssertEquipmentWindow("equipment-deploy-equipment-1");Assert.That(window.Q<Button>("equipment-deploy-equipment-1").text,Is.EqualTo("Поставить"));Assert.That(window.Q<Button>("equipment-deploy-equipment-1").enabledInHierarchy,Is.True,"Owned deployment does not require funds for a new purchase.");
+            Assert.That(window.Query(className:"equipment-card").ToList().Count,Is.EqualTo(1));Assert.That(Text(),Does.Contain("На складе: 6 · На кухне: 0"));Assert.That(window.Q("equipment-next"),Is.Null);Assert.That(window.Q("equipment-tab-owned"),Is.Null);Assert.That(window.Query<ScrollView>().ToList(),Is.Empty);
+            Submit(window.Q<Button>("equipment-deploy-equipment-1"));yield return null;Assert.That(panel.EquipmentToPlaceId,Is.EqualTo("equipment-1"));Assert.That(flow.Actions,Is.Empty);
         }
 
         [UnityTest] public IEnumerator V2_UI_004_EquipmentActionsAndReserveFitTheMinimumViewportAt105Percent()
@@ -615,21 +608,15 @@ namespace RHK.Tests.G4
             var window=AssertEquipmentWindow("equipment-buy-0","equipment-buy-1","equipment-buy-2","equipment-buy-3");var card=window.Q("shell-card");var viewport=Root.panel.visualTree.worldBound;
             AssertEquipmentGrid(window,4);
             Contained(card.worldBound,viewport,"equipment modal minimum viewport");
-            foreach(string name in new[]{"equipment-buy-0","equipment-buy-1","equipment-buy-2","equipment-buy-3","equipment-tab-catalog","equipment-tab-owned","equipment-close"})Contained(window.Q(name).worldBound,card.worldBound,"equipment action "+name);
+            foreach(string name in new[]{"equipment-buy-0","equipment-buy-1","equipment-buy-2","equipment-buy-3","equipment-close"})Contained(window.Q(name).worldBound,card.worldBound,"equipment action "+name);
             foreach(string name in new[]{"equipment-wallet","equipment-reserve","equipment-message"})Contained(window.Q(name).worldBound,card.worldBound,"equipment information "+name);
             Assert.That(window.Query<ScrollView>().ToList(),Is.Empty);
             var owned=Enumerable.Range(1,6).Select(n=>new EquipmentItem("equipment-"+n,StationKind.Prep,"Стол разделки",false,true,false));
             source.Publish(Data(GamePage.Kitchen,shiftMoney:140,equipment:new EquipmentSnapshot(offers,owned,22,true,"Оборудование остаётся в кампании. Размещение и склад бесплатны.")));yield return null;
-            Submit(Root.Q<Button>("equipment-tab-owned"));yield return null;yield return null;
-            window=AssertEquipmentWindow("equipment-deploy-equipment-1","equipment-deploy-equipment-2","equipment-deploy-equipment-3","equipment-deploy-equipment-4","equipment-prev","equipment-next");
-            AssertEquipmentGrid(window,4);
-            foreach(string name in new[]{"equipment-owned-equipment-1","equipment-owned-equipment-2","equipment-owned-equipment-3","equipment-owned-equipment-4","equipment-page"})RequireVisibleGeometry(window.Q(name),"105% warehouse "+name);
-            var pager=window.Q("equipment-page").parent;RequireVisibleGeometry(pager,"105% warehouse pager");
-            Assert.That(pager.worldBound.Overlaps(window.Q<Button>("equipment-close").worldBound),Is.False,"Pager and close must not overlap.");
-            Contained(pager.worldBound,window.Q("shell-card").worldBound,"105% pager inside modal");
-            Submit(window.Q<Button>("equipment-next"));yield return null;yield return null;
-            window=AssertEquipmentWindow("equipment-deploy-equipment-5","equipment-deploy-equipment-6","equipment-prev","equipment-next");
-            AssertEquipmentGrid(window,2);
+            yield return null;yield return null;
+            window=AssertEquipmentWindow("equipment-buy-0","equipment-deploy-equipment-1","equipment-buy-2","equipment-buy-3");AssertEquipmentGrid(window,4);
+            Assert.That(window.Q("equipment-prev"),Is.Null);Assert.That(window.Q("equipment-tab-catalog"),Is.Null);
+
         }
         [UnityTest] public IEnumerator V2_UI_005_PlanningInspectorEquipmentAndStorageActionsStayVisibleWithoutOverlapAt105Percent()
         {
@@ -662,9 +649,9 @@ namespace RHK.Tests.G4
             }
             for(int i=0;i<cards.Count;i++)for(int j=i+1;j<cards.Count;j++)
                 Assert.That(Overlaps(cards[i],cards[j]),Is.False,Box(cards[i])+" overlaps "+Box(cards[j]));
-            foreach(var sibling in new[]{window.Q("equipment-message"),window.Q("equipment-page").parent,window.Q("equipment-close")})
+            foreach(var sibling in new[]{window.Q("equipment-message"),window.Q("equipment-close")})
             {
-                if(!Displayed(sibling))continue; // Catalog intentionally has no pager.
+                if(!Displayed(sibling))continue; // Skip hidden status elements.
                 RequireVisibleGeometry(sibling,"equipment grid sibling "+sibling.name);
                 Debug.Log("RHK_EQUIPMENT_GRID "+Box(grid)+"; "+Box(sibling)+"; vertical gap="+(sibling.worldBound.yMin-grid.worldBound.yMax));
                 Assert.That(Overlaps(grid,sibling),Is.False,"Equipment grid overlaps sibling; "+Box(grid)+"; "+Box(sibling)+"; vertical gap="+(sibling.worldBound.yMin-grid.worldBound.yMax)+"; parent "+Box(grid.parent));
@@ -683,7 +670,7 @@ namespace RHK.Tests.G4
             var card=window.Q("shell-card");RequireVisibleGeometry(card,"equipment card");
             Assert.That(card.worldBound.width,Is.GreaterThan(500));Assert.That(card.worldBound.height,Is.GreaterThan(300));
             Contained(card.worldBound,Root.panel.visualTree.worldBound,"equipment visible viewport");
-            foreach(string name in new[]{"equipment-tab-catalog","equipment-tab-owned","equipment-close","equipment-wallet","equipment-reserve","equipment-message"}.Concat(actions))
+            foreach(string name in new[]{"equipment-close","equipment-wallet","equipment-reserve","equipment-message"}.Concat(actions))
             {
                 var element=window.Q(name);RequireVisibleGeometry(element,name);
                 Contained(element.worldBound,card.worldBound,name+" inside visible card");
@@ -808,9 +795,8 @@ namespace RHK.Tests.G4
         {
             EquipmentViewport();source.Publish(Data(GamePage.Kitchen,equipment:new EquipmentSnapshot(Array.Empty<EquipmentOffer>(),new[]{new EquipmentItem("installed",StationKind.Prep,"Разделка",true,false,true)},0,true)));Create();yield return null;
             Assert.That(Root.Q<Button>("equipment-open").text,Is.EqualTo("Установить оборудование"));
-            Submit(Root.Q<Button>("equipment-open"));yield return null;Submit(Root.Q<Button>("equipment-tab-owned"));yield return null;
-            Assert.That(Root.Q<Button>("equipment-tab-owned").text,Is.EqualTo("Склад · 0"));Assert.That(Root.Query(className:"equipment-card").ToList(),Is.Empty);
-            Assert.That(Root.Q<Label>(className:"equipment-empty").text,Does.Contain("Склад пуст"));
+            Submit(Root.Q<Button>("equipment-open"));yield return null;
+            Assert.That(Root.Q("equipment-deploy-installed"),Is.Null);Assert.That(Root.Q("equipment-store-installed"),Is.Null);Assert.That(Text(),Does.Contain("На складе: 0 · На кухне: 1"));
         }
         [UnityTest] public IEnumerator ServiceExplainsObservationAndNewOrderStopListWithoutIdlePopup()
         {
@@ -832,10 +818,24 @@ namespace RHK.Tests.G4
             }
         }
 
+        [UnityTest] public IEnumerator WorkProgressIsVisibleEvenWhenAnotherIdleStationIsSelected()
+        {
+            EquipmentViewport();source.Publish(Data(GamePage.Service,richFixture:true,selectedStation:"assembly-counter"));Create();yield return null;yield return null;
+            var bar=Root.Q<ProgressBar>("station-progress");Assert.That(bar,Is.Not.Null);Assert.That(Displayed(bar),Is.True);Assert.That(bar.value,Is.EqualTo(50));
+            source.Publish(Data(GamePage.Service,richFixture:false));yield return null;Assert.That(Root.Query<ProgressBar>(className:"station-callout-progress").ToList(),Is.Empty,"Finished operations remove their bars.");
+        }
+
+        [UnityTest] public IEnumerator EveryWorkingStationGetsItsOwnProgressAndFinishedBarsAreRemoved()
+        {
+            EquipmentViewport();source.Publish(Data(GamePage.Service,richFixture:true,selectedStation:"assembly-counter",simultaneousWork:true));Create();yield return null;yield return null;
+            var bars=Root.Query<ProgressBar>(className:"station-callout-progress").ToList();Assert.That(bars.Count,Is.EqualTo(2));CollectionAssert.AreEquivalent(new[]{25f,50f},bars.Select(b=>b.value));foreach(var bar in bars)Assert.That(Displayed(bar),Is.True);
+            source.Publish(Data(GamePage.Service,richFixture:true,selectedStation:"assembly-counter"));yield return null;Assert.That(Root.Query<ProgressBar>(className:"station-callout-progress").ToList().Count,Is.EqualTo(1));
+        }
+
         private string Text()=>string.Join("\n",Root.Query<Label>().ToList().Select(label=>label.text));
         private static void Submit(VisualElement element)
         {Assert.That(element,Is.Not.Null);using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=element;element.SendEvent(submit);}}
-        private static GameSnapshot Data(GamePage page,CampaignSaveStatus status=CampaignSaveStatus.Ready,UpgradeFlags selected=UpgradeFlags.None,UpgradeFlags owned=UpgradeFlags.None,bool allowed=true,bool hasBackup=false,bool complete=false,TutorialStep tutorial=TutorialStep.Complete,bool tutorialVisible=false,PauseReason pause=PauseReason.None,bool includeResult=true,bool volatileMode=false,string campaignTitle=null,string campaignCondition=null,bool richFixture=false,string selectedStation="fridge",int shiftMoney=74,int activeCount=3,bool cartPaid=false,string[] draftMenu=null,EquipmentSnapshot equipment=null,IEnumerable<PreparationIssue> preparationIssues=null)
+        private static GameSnapshot Data(GamePage page,CampaignSaveStatus status=CampaignSaveStatus.Ready,UpgradeFlags selected=UpgradeFlags.None,UpgradeFlags owned=UpgradeFlags.None,bool allowed=true,bool hasBackup=false,bool complete=false,TutorialStep tutorial=TutorialStep.Complete,bool tutorialVisible=false,PauseReason pause=PauseReason.None,bool includeResult=true,bool volatileMode=false,string campaignTitle=null,string campaignCondition=null,bool richFixture=false,string selectedStation="fridge",int shiftMoney=74,int activeCount=3,bool cartPaid=false,string[] draftMenu=null,EquipmentSnapshot equipment=null,IEnumerable<PreparationIssue> preparationIssues=null,bool simultaneousWork=false)
         {
             var plan=CampaignPlans.Default();var stations=plan.Stations.Select(s=>new StationPlacement(s.Id,s.ZoneId,(StationKind)s.Kind,new Cell(s.X,s.Y),s.Rotation)).ToArray();
             var cells=Enumerable.Range(0,8).SelectMany(y=>Enumerable.Range(0,10).Select(x=>new Cell(x,y)));var layout=new KitchenLayout(10,8,new[]{new ZoneDefinition("kitchen",cells,new Cell(2,0))},stations);
@@ -845,6 +845,7 @@ namespace RHK.Tests.G4
             var orderViews=richFixture&&page==GamePage.Service?Enumerable.Range(0,activeCount).Select(index=>new OrderSnapshot(index+1,orderRecipes[index%3],"kitchen",index*50,650+index*50,0,0,OrderStatus.Active)).ToArray():Array.Empty<OrderSnapshot>();
             int sampleTick=activeCount>3?600:100;int goal=complete||activeCount>3?14:6;int potential=complete||activeCount>3?20:10;
             var taskViews=richFixture&&page==GamePage.Service?new[]{new TaskSnapshot(1,1,"anya","fridge",TaskKind.Pickup,TaskPhase.Working,sampleTick-5,sampleTick+5,50,0,new[]{stations.Single(station=>station.Id=="fridge").Access})}:Array.Empty<TaskSnapshot>();
+            if(simultaneousWork)taskViews=taskViews.Concat(new[]{new TaskSnapshot(2,2,"timur","prep-counter",TaskKind.Work,TaskPhase.Working,sampleTick-10,sampleTick+30,0,0,new[]{stations.Single(station=>station.Id=="prep-counter").Access})}).ToArray();
             var chefViews=taskViews.Length>0?new[]{new ChefSnapshot("anya","kitchen",stations.Single(station=>station.Id=="fridge").Access,1,IdleReason.None),new ChefSnapshot("timur","kitchen",new Cell(4,5),0,IdleReason.NoCompatibleSkill)}:Array.Empty<ChefSnapshot>();
             var shift=new ShiftSnapshot(1,"qa-independent-campaign-presenter",sampleTick,phase,pause,shiftMoney,0,0,0,0,0,richFixture?potential:0,0,orderViews,Array.Empty<ProductSnapshot>(),chefViews,taskViews,Array.Empty<StockBalance>(),stations,Array.Empty<SimulationEvent>(),goal,crew:crew);
             var recipes=new[]{new RecipeOption("salad","Салат",14,5,true,"Разделка и сборка"),new RecipeOption("burger","Бургер",24,10,true,"Плита и сборка"),new RecipeOption("soup","Суп",20,7,true,"Плита и сборка"),new RecipeOption("sandwich","Холодный сэндвич",16,6,true,"Разделка и сборка"),new RecipeOption("stew","Овощное рагу",22,7,true,"Плита"),new RecipeOption("cheese-salad","Сырный салат",19,9,true,"Сборка")};
