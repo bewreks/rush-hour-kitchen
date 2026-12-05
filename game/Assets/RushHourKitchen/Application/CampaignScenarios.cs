@@ -16,7 +16,9 @@ namespace RHK.Application
         public static RHK.Application.Contracts.DemandOutlook Outlook(int shift,int tick)=>ShiftDemandProfiles.Outlook(shift,tick);
         public static RHK.Application.Contracts.DemandOutlook Outlook(int shift,uint seed,IEnumerable<string> menu,int tick)
         {
-            var view=Outlook(shift,tick);var potential=Generate(shift,seed,menu);var hot=PlanningRecipes.All.Where(r=>r.Steps.Any(s=>s.Station==StationKind.Stove)).Select(r=>r.Id).ToHashSet(StringComparer.Ordinal);
+            var view=Outlook(shift,tick);var selected=menu?.ToArray();
+            if(selected==null||selected.Length!=3||selected.Distinct(StringComparer.Ordinal).Count()!=3||selected.Any(id=>!PlanningRecipes.All.Any(r=>r.Id==id)))return view;
+            var potential=Generate(shift,seed,selected);var hot=PlanningRecipes.All.Where(r=>r.Steps.Any(s=>s.Station==StationKind.Stove)).Select(r=>r.Id).ToHashSet(StringComparer.Ordinal);
             DemandBias Bias(int from,int until)
             {var requests=potential.Where(r=>r.AtTick>=from&&r.AtTick<until).ToArray();int n=requests.Count(r=>hot.Contains(r.RecipeId));return requests.Length==0?DemandBias.Balanced:n*3>=requests.Length*2?DemandBias.Hot:(requests.Length-n)*3>=requests.Length*2?DemandBias.Cold:DemandBias.Balanced;}
             int nextEnd=2400;if(view.NextBurstTick.HasValue){var phases=ShiftDemandProfiles.Phases(shift).Where(p=>p.FromTick>=view.NextBurstTick.Value).SkipWhile(p=>p.FromTick!=view.NextBurstTick.Value).TakeWhile(p=>p.IsBurst).ToArray();nextEnd=phases.Last().UntilTick;}
