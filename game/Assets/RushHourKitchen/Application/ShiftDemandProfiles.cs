@@ -12,7 +12,7 @@ namespace RHK.Application
   public const int WarningLeadTicks=250;
   public const int MeatLimitShift5=3;
   private static readonly int[] Boundaries={0,400,800,1100,1500,1700,2400};
-  private static readonly int[][] Counts={new[]{2,2,1,3,2,0},new[]{2,5,1,4,2,0},new[]{2,4,1,6,3,0},new[]{2,4,2,6,3,0},new[]{2,5,2,6,3,0},new[]{2,6,2,7,3,0}};
+  private static readonly int[][] Counts={new[]{2,2,1,3,2,0},new[]{2,5,1,4,2,0},new[]{2,5,0,6,3,0},new[]{3,5,0,6,3,0},new[]{2,5,2,6,3,0},new[]{3,7,0,7,3,0}};
   public static IReadOnlyList<DemandPhase> Phases(int shift)
   {
    if(shift<1||shift>6)throw new ArgumentOutOfRangeException(nameof(shift));
@@ -23,7 +23,7 @@ namespace RHK.Application
   {
    var phases=Phases(shift);var current=phases.LastOrDefault(p=>p.FromTick<=tick)??phases[0];var next=phases.Where((p,i)=>p.IsBurst&&(i==0||!phases[i-1].IsBurst)&&p.FromTick>tick).FirstOrDefault();
    int lead=shift==1?150:WarningLeadTicks;
-   return new DemandOutlook(current.FromTick,current.UntilTick,current.IsBurst,current.Count==0,current.Bias,next?.FromTick,next?.Bias??DemandBias.Balanced,lead,tick,phases.Last(p=>p.Count>0).UntilTick);
+   return new DemandOutlook(current.FromTick,current.UntilTick,current.IsBurst,current.FromTick>=phases.Last(p=>p.Count>0).UntilTick,current.Bias,next?.FromTick,next?.Bias??DemandBias.Balanced,lead,tick,phases.Last(p=>p.Count>0).UntilTick);
   }
  }
 }

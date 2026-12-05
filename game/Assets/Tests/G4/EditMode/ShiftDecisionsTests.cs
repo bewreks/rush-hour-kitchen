@@ -22,6 +22,8 @@ namespace RHK.Tests.G4
    Assert.That(CampaignScenarios.Outlook(6,1699).IsFinishing,Is.False);Assert.That(CampaignScenarios.Outlook(6,1700).IsFinishing,Is.True);
    Assert.That(CampaignScenarios.Outlook(6,2400).NextBurstTick,Is.Null);
   }
+  [TestCase(3)] [TestCase(4)] [TestCase(6)] public void EmptyRecoveryPhaseIsABreatherAndNotTheEndOfAdmission(int shift)
+  {var d=CampaignScenarios.Outlook(shift,800);Assert.That(ShiftDemandProfiles.Phases(shift).Single(p=>p.FromTick==800).Count,Is.Zero);Assert.That(d.IsFinishing,Is.False);Assert.That(d.IsBurst,Is.False);Assert.That(d.NextBurstTick,Is.EqualTo(1100));Assert.That(CampaignScenarios.Outlook(shift,1700).IsFinishing,Is.True);}
   [Test] public void GeneratorRejectsDiscontinuousPhases()
   {Assert.Throws<ArgumentException>(()=>DemandSchedule.GeneratePhased(1,new[]{"salad","burger","soup"},new[]{new DemandPhase(0,100,1),new DemandPhase(101,200,1)},new System.Collections.Generic.HashSet<string>{"burger","soup"}));}
   [Test] public void EditingAnIncompleteMenuKeepsThePublicOutlookAvailableWithoutInventingADishForecast()
