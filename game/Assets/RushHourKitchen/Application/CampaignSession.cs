@@ -148,7 +148,7 @@ namespace RHK.Application
         }
         public PlacementPreview PreviewPlacement(string stationId,Cell anchor,int rotation)
         {
-            if(Snapshot.Page!=GamePage.Kitchen)return new PlacementPreview(null,false,"Откройте расстановку кухни");
+            if(Snapshot.Page!=GamePage.Kitchen)return new PlacementPreview(null,false,RHK.Localization.DefaultText.Text("text.f5ed30fbe793"));
             if(Core.Snapshot.Layout.Stations.Any(s=>s.Id==stationId))return Core.PreviewPlacement(stationId,anchor,rotation);
             return EquipmentRules.PreviewDeployment(context,Snapshot,stationId,anchor,rotation);
         }

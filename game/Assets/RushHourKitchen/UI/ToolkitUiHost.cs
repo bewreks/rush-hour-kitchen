@@ -78,6 +78,7 @@ namespace RHK.UI
 
     public sealed class ToolkitLoadingView : IUiLoadingView
     {
+        private readonly RHK.Localization.ILocalization localization;
         private readonly VisualElement overlay;
         private readonly Label title, state, error;
         private readonly ProgressBar progress;
@@ -87,10 +88,11 @@ namespace RHK.UI
         private bool visible, disposed;
         private readonly Controls.HtmlPaperSurface paper;
         private readonly Controls.HtmlButtonSurface cancelSurface,retrySurface,dismissSurface;
-        public ToolkitLoadingView(VisualElement layer, Action cancelAction, Action retryAction, Action dismissAction)
+        public ToolkitLoadingView(VisualElement layer, Action cancelAction, Action retryAction, Action dismissAction,RHK.Localization.ILocalization localization=null)
         {
+            this.localization=localization??RHK.Localization.LocalizationCatalog.Russian();
             this.cancelAction = cancelAction; this.retryAction = retryAction; this.dismissAction = dismissAction;
-            overlay = UiTemplates.Clone("LoadingShell", "loading-overlay");
+            overlay = UiTemplates.Clone("LoadingShell", "loading-overlay",this.localization);
             title = overlay.Q<Label>("loading-title"); state = overlay.Q<Label>("loading-state");
             progress = overlay.Q<ProgressBar>("loading-progress"); error = overlay.Q<Label>("loading-error");
             cancel = overlay.Q<Button>("loading-cancel"); retry = overlay.Q<Button>("loading-retry"); dismiss = overlay.Q<Button>("loading-dismiss");
@@ -106,8 +108,8 @@ namespace RHK.UI
             bool wasVisible = visible; visible = snapshot.IsVisible;
             overlay.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
             title.text = snapshot.Title;
-            state.text = snapshot.IsCancelling ? "Отмена запрошена; ждём завершения операции…" : snapshot.IsRunning
-                ? (snapshot.Progress.HasValue ? "Прогресс операции" : "Операция выполняется; доля неизвестна…") : "Операция завершилась ошибкой";
+            state.text = snapshot.IsCancelling ? localization.Text("text.c86d89b1586d") : snapshot.IsRunning
+                ? (snapshot.Progress.HasValue ? localization.Text("text.7a56686e2cc3") : localization.Text("text.babbcdd538d1")) : localization.Text("text.da92bab0df46");
             error.text = snapshot.Error ?? "";
             progress.style.display = snapshot.Progress.HasValue && snapshot.IsRunning ? DisplayStyle.Flex : DisplayStyle.None;
             if (snapshot.Progress.HasValue) progress.value = snapshot.Progress.Value * 100;

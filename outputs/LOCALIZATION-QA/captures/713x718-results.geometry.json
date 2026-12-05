@@ -1,0 +1,2551 @@
+{
+    "id": "results",
+    "scope": "Controlled readmodel, production GamePanel/UXML/USS and PlayableKitchenView; not a played campaign or visual acceptance PASS",
+    "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+    "pairedWithHtml": true,
+    "width": 713,
+    "height": 718,
+    "actualScreenWidth": 640,
+    "actualScreenHeight": 480,
+    "stationCount": 5,
+    "chefCount": 0,
+    "orderCount": 0,
+    "uiScale": 1.0,
+    "logicalRoot": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 975.2381591796875,
+        "height": 982.0771484375
+    },
+    "worldViewport": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0
+    },
+    "alphaComposite": "Premultiplied UI RT over camera RT; both raw layers also saved",
+    "elements": [
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container",
+            "name": "Production UI controlled capture-container",
+            "type": "UIDocumentRootElement",
+            "text": "",
+            "classes": "unity-ui-document__root",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 713.0,
+                "height": 718.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 713.0,
+                "height": 718.0
+            },
+            "fontSize": 10.235448837280274,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root",
+            "name": "game-root",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-root",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 713.0,
+                "height": 718.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 713.0,
+                "height": 718.0
+            },
+            "fontSize": 10.235448837280274,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer",
+            "name": "screens-layer",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "ui-layer",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 713.0,
+                "height": 718.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 713.0,
+                "height": 718.0
+            },
+            "fontSize": 10.235448837280274,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen",
+            "name": "game-screen",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-screen page-results compact narrow",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 713.0,
+                "height": 718.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 22.0,
+                "y": 16.0,
+                "width": 669.0,
+                "height": 684.0
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/ReferencePaperSurface#reference-paper-surface",
+            "name": "reference-paper-surface",
+            "type": "ReferencePaperSurface",
+            "text": "",
+            "classes": "",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 713.0,
+                "height": 718.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 713.0,
+                "height": 718.0
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/ReferencePaperSurface#reference-paper-surface/HtmlPaperBackground#html-paper-background",
+            "name": "html-paper-background",
+            "type": "HtmlPaperBackground",
+            "text": "",
+            "classes": "",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/ReferencePaperSurface#reference-paper-surface",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 713.0,
+                "height": 718.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 713.0,
+                "height": 718.0
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell",
+            "name": "game-shell",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-shell",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 22.0,
+                "y": 16.0,
+                "width": 669.0,
+                "height": 684.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 22.0,
+                "y": 16.0,
+                "width": 669.0,
+                "height": 684.0
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-header input-blocker",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 22.0,
+                "y": 16.0,
+                "width": 669.0,
+                "height": 39.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 22.0,
+                "y": 16.0,
+                "width": 669.0,
+                "height": 39.0
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/Button#home",
+            "name": "home",
+            "type": "Button",
+            "text": "Главное меню",
+            "classes": "unity-text-element unity-button html-button-surface reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 22.0,
+                "y": 19.0,
+                "width": 88.0,
+                "height": 33.999996185302737
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 33.0,
+                "y": 26.0,
+                "width": 65.99999237060547,
+                "height": 19.999996185302736
+            },
+            "fontSize": 9.943007469177246,
+            "requiredTextWidth": 67.0,
+            "requiredTextHeight": 13.999999046325684,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "header-titles",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 116.99998474121094,
+                "y": 16.0,
+                "width": 469.0000305175781,
+                "height": 39.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 116.99998474121094,
+                "y": 16.0,
+                "width": 469.0000305175781,
+                "height": 39.0
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#/Label#eyebrow",
+            "name": "eyebrow",
+            "type": "Label",
+            "text": "ВЕЧЕР ЗАКОНЧЕН",
+            "classes": "unity-text-element unity-label eyebrow reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 116.99998474121094,
+                "y": 16.0,
+                "width": 469.0000305175781,
+                "height": 11.999999046325684
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 116.99998474121094,
+                "y": 16.0,
+                "width": 469.0000305175781,
+                "height": 11.999999046325684
+            },
+            "fontSize": 9.007194519042969,
+            "requiredTextWidth": 469.9999694824219,
+            "requiredTextHeight": 12.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#/Label#page-title",
+            "name": "page-title",
+            "type": "Label",
+            "text": "Итоги смены",
+            "classes": "unity-text-element unity-label page-title reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 116.99998474121094,
+                "y": 27.999998092651368,
+                "width": 469.0000305175781,
+                "height": 27.000001907348634
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 116.99998474121094,
+                "y": 27.999998092651368,
+                "width": 469.0000305175781,
+                "height": 27.000001907348634
+            },
+            "fontSize": 19.886014938354493,
+            "requiredTextWidth": 469.9999694824219,
+            "requiredTextHeight": 27.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/Label#hud",
+            "name": "hud",
+            "type": "Label",
+            "text": "74",
+            "classes": "unity-text-element unity-label hud illustrated-hud reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 592.0,
+                "y": 18.0,
+                "width": 57.999969482421878,
+                "height": 36.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 622.0,
+                "y": 26.0,
+                "width": 15.99993896484375,
+                "height": 20.000001907348634
+            },
+            "fontSize": 15.353172302246094,
+            "requiredTextWidth": 16.0,
+            "requiredTextHeight": 20.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/Button#settings",
+            "name": "settings",
+            "type": "Button",
+            "text": "Настройки",
+            "classes": "unity-text-element unity-button illustrated-button reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 659.0,
+                "y": 19.0,
+                "width": 32.0000114440918,
+                "height": 33.999996185302737
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 660.0,
+                "y": 20.0,
+                "width": 30.00000762939453,
+                "height": 30.999998092651368
+            },
+            "fontSize": 0.0,
+            "requiredTextWidth": 30.999998092651368,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/Label#save-status",
+            "name": "save-status",
+            "type": "Label",
+            "text": "",
+            "classes": "unity-text-element unity-label save-status reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 691.0,
+                "y": 36.0,
+                "width": 0.0,
+                "height": 0.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 691.0,
+                "y": 36.0,
+                "width": 0.0,
+                "height": 0.0
+            },
+            "fontSize": 8.04213809967041,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-body",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 22.0,
+                "y": 70.0,
+                "width": 669.0,
+                "height": 621.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 22.0,
+                "y": 70.0,
+                "width": 669.0,
+                "height": 621.0
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content",
+            "name": "content",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-content input-blocker",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 22.0,
+                "y": 70.0,
+                "width": 669.0,
+                "height": 621.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 22.0,
+                "y": 70.0,
+                "width": 669.0,
+                "height": 621.0
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout",
+            "name": "result-reference-layout",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "result-reference-layout html-paper-bound",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 22.0,
+                "y": 70.0,
+                "width": 669.0,
+                "height": 437.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 80.99999237060547,
+                "width": 631.0,
+                "height": 415.0
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#html-paper-shadow",
+            "name": "html-paper-shadow",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 22.0,
+                "y": 79.0,
+                "width": 669.0,
+                "height": 437.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 22.0,
+                "y": 79.0,
+                "width": 669.0,
+                "height": 437.0
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#html-paper-face",
+            "name": "html-paper-face",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 22.0,
+                "y": 70.0,
+                "width": 669.0,
+                "height": 437.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 22.0,
+                "y": 70.0,
+                "width": 669.0,
+                "height": 437.0
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-hero",
+            "name": "result-hero",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "result-hero",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 80.99999237060547,
+                "width": 631.0,
+                "height": 96.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 80.99999237060547,
+                "width": 631.0,
+                "height": 96.0
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-hero/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "СМЕНА 1",
+            "classes": "unity-text-element unity-label eyebrow reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-hero",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 80.99999237060547,
+                "width": 631.0,
+                "height": 11.00000286102295
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 80.99999237060547,
+                "width": 631.0,
+                "height": 11.00000286102295
+            },
+            "fontSize": 8.04213809967041,
+            "requiredTextWidth": 631.0,
+            "requiredTextHeight": 11.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-hero/Label#result-headline",
+            "name": "result-headline",
+            "type": "Label",
+            "text": "Хорошая работа, шеф!",
+            "classes": "unity-text-element unity-label card-title reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-hero",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 97.99999237060547,
+                "width": 631.0,
+                "height": 27.000001907348634
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 97.99999237060547,
+                "width": 631.0,
+                "height": 27.000001907348634
+            },
+            "fontSize": 20.470897674560548,
+            "requiredTextWidth": 631.0,
+            "requiredTextHeight": 27.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-hero/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "result-stars",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-hero",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 300.0,
+                "y": 131.0,
+                "width": 113.0000228881836,
+                "height": 30.999998092651368
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 300.0,
+                "y": 131.0,
+                "width": 113.0000228881836,
+                "height": 30.999998092651368
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-hero/VisualElement#/Image#result-star-0",
+            "name": "result-star-0",
+            "type": "Image",
+            "text": "",
+            "classes": "unity-image reference-art",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-hero/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 300.0,
+                "y": 131.0,
+                "width": 31.000009536743165,
+                "height": 30.999998092651368
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 300.0,
+                "y": 131.0,
+                "width": 31.000009536743165,
+                "height": 30.999998092651368
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-hero/VisualElement#/Image#result-star-1",
+            "name": "result-star-1",
+            "type": "Image",
+            "text": "",
+            "classes": "unity-image reference-art",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-hero/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 338.0,
+                "y": 131.0,
+                "width": 30.00000762939453,
+                "height": 30.999998092651368
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 338.0,
+                "y": 131.0,
+                "width": 30.00000762939453,
+                "height": 30.999998092651368
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-hero/VisualElement#/Image#result-star-2",
+            "name": "result-star-2",
+            "type": "Image",
+            "text": "",
+            "classes": "unity-image reference-art",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-hero/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 375.0,
+                "y": 131.0,
+                "width": 31.000009536743165,
+                "height": 30.999998092651368
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 375.0,
+                "y": 131.0,
+                "width": 31.000009536743165,
+                "height": 30.999998092651368
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-hero/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Выдано 6 заказов · цель 6",
+            "classes": "unity-text-element unity-label result-summary reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-hero",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 165.0,
+                "width": 631.0,
+                "height": 11.999999046325684
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 165.0,
+                "width": 631.0,
+                "height": 11.999999046325684
+            },
+            "fontSize": 9.358124732971192,
+            "requiredTextWidth": 631.0,
+            "requiredTextHeight": 12.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns",
+            "name": "result-columns",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "result-columns",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 183.0,
+                "width": 631.0,
+                "height": 271.9999694824219
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 183.0,
+                "width": 631.0,
+                "height": 271.9999694824219
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "report-column finance-column",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 183.0,
+                "width": 300.0,
+                "height": 271.9999694824219
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 183.0,
+                "width": 300.0,
+                "height": 271.9999694824219
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Деньги смены",
+            "classes": "unity-text-element unity-label card-title reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 183.0,
+                "width": 300.0,
+                "height": 19.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 183.0,
+                "width": 300.0,
+                "height": 19.0
+            },
+            "fontSize": 14.037186622619629,
+            "requiredTextWidth": 300.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-delivered",
+            "name": "result-delivered",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "finance-row",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 211.99998474121095,
+                "width": 300.0,
+                "height": 22.999996185302736
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 212.99998474121095,
+                "width": 300.0,
+                "height": 18.999988555908204
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-delivered/Image#finance-icon-delivered",
+            "name": "finance-icon-delivered",
+            "type": "Image",
+            "text": "",
+            "classes": "unity-image reference-art",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-delivered",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 215.0,
+                "width": 14.999998092651368,
+                "height": 15.000003814697266
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 215.0,
+                "width": 14.999998092651368,
+                "height": 15.000003814697266
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-delivered/Label#finance-name",
+            "name": "finance-name",
+            "type": "Label",
+            "text": "Выдано заказов",
+            "classes": "unity-text-element unity-label finance-name reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-delivered",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 55.999996185302737,
+                "y": 215.0,
+                "width": 237.00001525878907,
+                "height": 15.000003814697266
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 55.999996185302737,
+                "y": 215.0,
+                "width": 237.00001525878907,
+                "height": 15.000003814697266
+            },
+            "fontSize": 10.527889251708985,
+            "requiredTextWidth": 238.0,
+            "requiredTextHeight": 15.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-delivered/Label#finance-value",
+            "name": "finance-value",
+            "type": "Label",
+            "text": "6 / 6",
+            "classes": "unity-text-element unity-label finance-value reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-delivered",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 293.0,
+                "y": 212.99998474121095,
+                "width": 47.999996185302737,
+                "height": 19.000011444091798
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 293.0,
+                "y": 212.99998474121095,
+                "width": 47.999996185302737,
+                "height": 19.000011444091798
+            },
+            "fontSize": 14.037186622619629,
+            "requiredTextWidth": 48.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-lost",
+            "name": "result-lost",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "finance-row",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 234.99998474121095,
+                "width": 300.0,
+                "height": 23.000017166137697
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 235.99998474121095,
+                "width": 300.0,
+                "height": 19.000011444091798
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-lost/Image#finance-icon-lost",
+            "name": "finance-icon-lost",
+            "type": "Image",
+            "text": "",
+            "classes": "unity-image reference-art",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-lost",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 237.99998474121095,
+                "width": 14.999998092651368,
+                "height": 15.000003814697266
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 237.99998474121095,
+                "width": 14.999998092651368,
+                "height": 15.000003814697266
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-lost/Label#finance-name",
+            "name": "finance-name",
+            "type": "Label",
+            "text": "Не выдано в срок",
+            "classes": "unity-text-element unity-label finance-name reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-lost",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 55.999996185302737,
+                "y": 237.99998474121095,
+                "width": 237.00001525878907,
+                "height": 15.000003814697266
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 55.999996185302737,
+                "y": 237.99998474121095,
+                "width": 237.00001525878907,
+                "height": 15.000003814697266
+            },
+            "fontSize": 10.527889251708985,
+            "requiredTextWidth": 238.0,
+            "requiredTextHeight": 15.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-lost/Label#finance-value",
+            "name": "finance-value",
+            "type": "Label",
+            "text": "0",
+            "classes": "unity-text-element unity-label finance-value reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-lost",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 293.0,
+                "y": 235.99998474121095,
+                "width": 47.999996185302737,
+                "height": 19.000011444091798
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 293.0,
+                "y": 235.99998474121095,
+                "width": 47.999996185302737,
+                "height": 19.000011444091798
+            },
+            "fontSize": 14.037186622619629,
+            "requiredTextWidth": 48.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-missed",
+            "name": "result-missed",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "finance-row",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 258.0,
+                "width": 300.0,
+                "height": 22.999996185302736
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 259.0,
+                "width": 300.0,
+                "height": 18.999988555908204
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-missed/Image#finance-icon-missed",
+            "name": "finance-icon-missed",
+            "type": "Image",
+            "text": "",
+            "classes": "unity-image reference-art",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-missed",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 261.0,
+                "width": 14.999998092651368,
+                "height": 15.000003814697266
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 261.0,
+                "width": 14.999998092651368,
+                "height": 15.000003814697266
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-missed/Label#finance-name",
+            "name": "finance-name",
+            "type": "Label",
+            "text": "Не принято заявок",
+            "classes": "unity-text-element unity-label finance-name reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-missed",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 55.999996185302737,
+                "y": 261.0,
+                "width": 237.00001525878907,
+                "height": 15.000003814697266
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 55.999996185302737,
+                "y": 261.0,
+                "width": 237.00001525878907,
+                "height": 15.000003814697266
+            },
+            "fontSize": 10.527889251708985,
+            "requiredTextWidth": 238.0,
+            "requiredTextHeight": 15.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-missed/Label#finance-value",
+            "name": "finance-value",
+            "type": "Label",
+            "text": "4",
+            "classes": "unity-text-element unity-label finance-value reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-missed",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 293.0,
+                "y": 258.9999694824219,
+                "width": 47.999996185302737,
+                "height": 19.000011444091798
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 293.0,
+                "y": 258.9999694824219,
+                "width": 47.999996185302737,
+                "height": 19.000011444091798
+            },
+            "fontSize": 14.037186622619629,
+            "requiredTextWidth": 48.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-revenue",
+            "name": "result-revenue",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "finance-row",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 281.0,
+                "width": 300.0,
+                "height": 22.999996185302736
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 282.0,
+                "width": 300.0,
+                "height": 18.999988555908204
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-revenue/Image#finance-icon-revenue",
+            "name": "finance-icon-revenue",
+            "type": "Image",
+            "text": "",
+            "classes": "unity-image reference-art",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-revenue",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 283.9999694824219,
+                "width": 14.999998092651368,
+                "height": 15.000003814697266
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 283.9999694824219,
+                "width": 14.999998092651368,
+                "height": 15.000003814697266
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-revenue/Label#finance-name",
+            "name": "finance-name",
+            "type": "Label",
+            "text": "Выручка за блюда",
+            "classes": "unity-text-element unity-label finance-name reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-revenue",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 55.999996185302737,
+                "y": 283.9999694824219,
+                "width": 237.00001525878907,
+                "height": 15.000003814697266
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 55.999996185302737,
+                "y": 283.9999694824219,
+                "width": 237.00001525878907,
+                "height": 15.000003814697266
+            },
+            "fontSize": 10.527889251708985,
+            "requiredTextWidth": 238.0,
+            "requiredTextHeight": 15.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-revenue/Label#finance-value",
+            "name": "finance-value",
+            "type": "Label",
+            "text": "+84",
+            "classes": "unity-text-element unity-label finance-value reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-revenue",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 293.0,
+                "y": 282.0,
+                "width": 47.999996185302737,
+                "height": 18.999988555908204
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 293.0,
+                "y": 282.0,
+                "width": 47.999996185302737,
+                "height": 18.999988555908204
+            },
+            "fontSize": 14.037186622619629,
+            "requiredTextWidth": 48.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-purchase",
+            "name": "result-purchase",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "finance-row",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 304.0,
+                "width": 300.0,
+                "height": 22.999996185302736
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 305.0,
+                "width": 300.0,
+                "height": 18.999988555908204
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-purchase/Image#finance-icon-purchase",
+            "name": "finance-icon-purchase",
+            "type": "Image",
+            "text": "",
+            "classes": "unity-image reference-art",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-purchase",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 307.0,
+                "width": 14.999998092651368,
+                "height": 14.999981880187989
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 307.0,
+                "width": 14.999998092651368,
+                "height": 14.999981880187989
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-purchase/Label#finance-name",
+            "name": "finance-name",
+            "type": "Label",
+            "text": "Закупка продуктов",
+            "classes": "unity-text-element unity-label finance-name reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-purchase",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 55.999996185302737,
+                "y": 307.0,
+                "width": 237.00001525878907,
+                "height": 14.999981880187989
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 55.999996185302737,
+                "y": 307.0,
+                "width": 237.00001525878907,
+                "height": 14.999981880187989
+            },
+            "fontSize": 10.527889251708985,
+            "requiredTextWidth": 238.0,
+            "requiredTextHeight": 15.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-purchase/Label#finance-value",
+            "name": "finance-value",
+            "type": "Label",
+            "text": "−0",
+            "classes": "unity-text-element unity-label finance-value reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-purchase",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 293.0,
+                "y": 305.0,
+                "width": 47.999996185302737,
+                "height": 18.999988555908204
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 293.0,
+                "y": 305.0,
+                "width": 47.999996185302737,
+                "height": 18.999988555908204
+            },
+            "fontSize": 14.037186622619629,
+            "requiredTextWidth": 48.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-fixed",
+            "name": "result-fixed",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "finance-row",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 327.0,
+                "width": 300.0,
+                "height": 22.999996185302736
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 328.0,
+                "width": 300.0,
+                "height": 18.999988555908204
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-fixed/Image#finance-icon-fixed",
+            "name": "finance-icon-fixed",
+            "type": "Image",
+            "text": "",
+            "classes": "unity-image reference-art",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-fixed",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 330.0,
+                "width": 14.999998092651368,
+                "height": 15.000003814697266
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 330.0,
+                "width": 14.999998092651368,
+                "height": 15.000003814697266
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-fixed/Label#finance-name",
+            "name": "finance-name",
+            "type": "Label",
+            "text": "Зарплата и расходы",
+            "classes": "unity-text-element unity-label finance-name reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-fixed",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 55.999996185302737,
+                "y": 330.0,
+                "width": 237.00001525878907,
+                "height": 15.000003814697266
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 55.999996185302737,
+                "y": 330.0,
+                "width": 237.00001525878907,
+                "height": 15.000003814697266
+            },
+            "fontSize": 10.527889251708985,
+            "requiredTextWidth": 238.0,
+            "requiredTextHeight": 15.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-fixed/Label#finance-value",
+            "name": "finance-value",
+            "type": "Label",
+            "text": "−50",
+            "classes": "unity-text-element unity-label finance-value reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-fixed",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 293.0,
+                "y": 328.0,
+                "width": 47.999996185302737,
+                "height": 18.999988555908204
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 293.0,
+                "y": 328.0,
+                "width": 47.999996185302737,
+                "height": 18.999988555908204
+            },
+            "fontSize": 14.037186622619629,
+            "requiredTextWidth": 48.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-fines",
+            "name": "result-fines",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "finance-row",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 349.9999694824219,
+                "width": 300.0,
+                "height": 22.999996185302736
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 351.0,
+                "width": 300.0,
+                "height": 18.999988555908204
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-fines/Image#finance-icon-fines",
+            "name": "finance-icon-fines",
+            "type": "Image",
+            "text": "",
+            "classes": "unity-image reference-art",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-fines",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 353.0,
+                "width": 14.999998092651368,
+                "height": 15.000003814697266
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 353.0,
+                "width": 14.999998092651368,
+                "height": 15.000003814697266
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-fines/Label#finance-name",
+            "name": "finance-name",
+            "type": "Label",
+            "text": "Штрафы за потери",
+            "classes": "unity-text-element unity-label finance-name reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-fines",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 55.999996185302737,
+                "y": 353.0,
+                "width": 237.00001525878907,
+                "height": 15.000003814697266
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 55.999996185302737,
+                "y": 353.0,
+                "width": 237.00001525878907,
+                "height": 15.000003814697266
+            },
+            "fontSize": 10.527889251708985,
+            "requiredTextWidth": 238.0,
+            "requiredTextHeight": 15.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-fines/Label#finance-value",
+            "name": "finance-value",
+            "type": "Label",
+            "text": "−0",
+            "classes": "unity-text-element unity-label finance-value reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-fines",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 293.0,
+                "y": 351.0,
+                "width": 47.999996185302737,
+                "height": 19.000011444091798
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 293.0,
+                "y": 351.0,
+                "width": 47.999996185302737,
+                "height": 19.000011444091798
+            },
+            "fontSize": 14.037186622619629,
+            "requiredTextWidth": 48.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-money",
+            "name": "result-money",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "finance-row finance-total",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 377.0,
+                "width": 300.0,
+                "height": 32.0000114440918
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 379.0,
+                "width": 300.0,
+                "height": 27.000001907348634
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-money/Image#finance-icon-money",
+            "name": "finance-icon-money",
+            "type": "Image",
+            "text": "",
+            "classes": "unity-image reference-art",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-money",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 385.0,
+                "width": 14.999998092651368,
+                "height": 14.999981880187989
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 385.0,
+                "width": 14.999998092651368,
+                "height": 14.999981880187989
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-money/Label#finance-name",
+            "name": "finance-name",
+            "type": "Label",
+            "text": "Деньги после смены",
+            "classes": "unity-text-element unity-label finance-name reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-money",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 55.999996185302737,
+                "y": 385.0,
+                "width": 237.00001525878907,
+                "height": 14.999981880187989
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 55.999996185302737,
+                "y": 385.0,
+                "width": 237.00001525878907,
+                "height": 14.999981880187989
+            },
+            "fontSize": 10.527889251708985,
+            "requiredTextWidth": 238.0,
+            "requiredTextHeight": 15.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-money/Label#finance-value",
+            "name": "finance-value",
+            "type": "Label",
+            "text": "74 ◉",
+            "classes": "unity-text-element unity-label finance-value reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/VisualElement#result-money",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 293.0,
+                "y": 379.0,
+                "width": 47.999996185302737,
+                "height": 27.000001907348634
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 293.0,
+                "y": 379.0,
+                "width": 47.999996185302737,
+                "height": 27.000001907348634
+            },
+            "fontSize": 19.886014938354493,
+            "requiredTextWidth": 48.0,
+            "requiredTextHeight": 27.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Потери — принятые заказы без выдачи. Не принято — отказ в новой заявке.\nРасход сырья: 0 — уже входит в закупку.",
+            "classes": "unity-text-element unity-label card-detail reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 414.0,
+                "width": 300.0,
+                "height": 35.99997329711914
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 414.0,
+                "width": 300.0,
+                "height": 35.99997329711914
+            },
+            "fontSize": 9.358124732971192,
+            "requiredTextWidth": 300.0,
+            "requiredTextHeight": 36.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "report-column",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 183.0,
+                "width": 299.9999694824219,
+                "height": 257.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 183.0,
+                "width": 299.9999694824219,
+                "height": 257.0
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Где терялось время",
+            "classes": "unity-text-element unity-label card-title reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 183.0,
+                "width": 299.9999694824219,
+                "height": 19.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 183.0,
+                "width": 299.9999694824219,
+                "height": 19.0
+            },
+            "fontSize": 14.037186622619629,
+            "requiredTextWidth": 300.0,
+            "requiredTextHeight": 19.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Ждали занятую станцию · 0 с",
+            "classes": "unity-text-element unity-label card-detail reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 217.0,
+                "width": 299.9999694824219,
+                "height": 11.999999046325684
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 217.0,
+                "width": 299.9999694824219,
+                "height": 11.999999046325684
+            },
+            "fontSize": 9.358124732971192,
+            "requiredTextWidth": 300.0,
+            "requiredTextHeight": 12.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/ProgressBar#",
+            "name": "",
+            "type": "ProgressBar",
+            "text": "",
+            "classes": "unity-progress-bar forecast-bar",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 233.99998474121095,
+                "width": 299.9999694824219,
+                "height": 7.000012397766113
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 233.99998474121095,
+                "width": 299.9999694824219,
+                "height": 7.000012397766113
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/ProgressBar#/VisualElement#unity-progress-bar",
+            "name": "unity-progress-bar",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "unity-progress-bar__container",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/ProgressBar#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 233.99998474121095,
+                "width": 299.9999694824219,
+                "height": 7.000012397766113
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 233.99998474121095,
+                "width": 299.9999694824219,
+                "height": 7.000012397766113
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Ждали свободного повара · 0 с",
+            "classes": "unity-text-element unity-label card-detail reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 249.99998474121095,
+                "width": 299.9999694824219,
+                "height": 11.999999046325684
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 249.99998474121095,
+                "width": 299.9999694824219,
+                "height": 11.999999046325684
+            },
+            "fontSize": 9.358124732971192,
+            "requiredTextWidth": 300.0,
+            "requiredTextHeight": 12.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/ProgressBar#",
+            "name": "",
+            "type": "ProgressBar",
+            "text": "",
+            "classes": "unity-progress-bar forecast-bar",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 267.0,
+                "width": 299.9999694824219,
+                "height": 7.999991416931152
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 267.0,
+                "width": 299.9999694824219,
+                "height": 7.999991416931152
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/ProgressBar#/VisualElement#unity-progress-bar",
+            "name": "unity-progress-bar",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "unity-progress-bar__container",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/ProgressBar#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 267.0,
+                "width": 299.9999694824219,
+                "height": 7.999991416931152
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 267.0,
+                "width": 299.9999694824219,
+                "height": 7.999991416931152
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Ходьба и перенос продуктов · 0 с",
+            "classes": "unity-text-element unity-label card-detail reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 283.9999694824219,
+                "width": 299.9999694824219,
+                "height": 12.000020980834961
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 283.9999694824219,
+                "width": 299.9999694824219,
+                "height": 12.000020980834961
+            },
+            "fontSize": 9.358124732971192,
+            "requiredTextWidth": 300.0,
+            "requiredTextHeight": 12.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/ProgressBar#",
+            "name": "",
+            "type": "ProgressBar",
+            "text": "",
+            "classes": "unity-progress-bar forecast-bar",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 301.0,
+                "width": 299.9999694824219,
+                "height": 7.000012397766113
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 301.0,
+                "width": 299.9999694824219,
+                "height": 7.000012397766113
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/ProgressBar#/VisualElement#unity-progress-bar",
+            "name": "unity-progress-bar",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "unity-progress-bar__container",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/ProgressBar#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 301.0,
+                "width": 299.9999694824219,
+                "height": 7.000012397766113
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 301.0,
+                "width": 299.9999694824219,
+                "height": 7.000012397766113
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Операции у станций · 0 с",
+            "classes": "unity-text-element unity-label card-detail reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 317.0,
+                "width": 299.9999694824219,
+                "height": 11.999999046325684
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 317.0,
+                "width": 299.9999694824219,
+                "height": 11.999999046325684
+            },
+            "fontSize": 9.358124732971192,
+            "requiredTextWidth": 300.0,
+            "requiredTextHeight": 12.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/ProgressBar#",
+            "name": "",
+            "type": "ProgressBar",
+            "text": "",
+            "classes": "unity-progress-bar forecast-bar",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 334.0,
+                "width": 299.9999694824219,
+                "height": 6.999989986419678
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 334.0,
+                "width": 299.9999694824219,
+                "height": 6.999989986419678
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/ProgressBar#/VisualElement#unity-progress-bar",
+            "name": "unity-progress-bar",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "unity-progress-bar__container",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/ProgressBar#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 334.0,
+                "width": 299.9999694824219,
+                "height": 6.999989986419678
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 334.0,
+                "width": 299.9999694824219,
+                "height": 6.999989986419678
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Сумма по принятым заказам может быть больше длительности смены. Внутри заказа двойного учёта нет.",
+            "classes": "unity-text-element unity-label card-detail reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 349.9999694824219,
+                "width": 299.9999694824219,
+                "height": 23.999998092651368
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 349.9999694824219,
+                "width": 299.9999694824219,
+                "height": 23.999998092651368
+            },
+            "fontSize": 9.358124732971192,
+            "requiredTextWidth": 300.0,
+            "requiredTextHeight": 24.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Прошлая попытка: 6 выдано, остаток 224 ◉.",
+            "classes": "unity-text-element unity-label notice reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 383.0,
+                "width": 299.9999694824219,
+                "height": 20.99999237060547
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 377.0,
+                "y": 388.0,
+                "width": 290.0000305175781,
+                "height": 10.999974250793457
+            },
+            "fontSize": 8.407690048217774,
+            "requiredTextWidth": 290.0,
+            "requiredTextHeight": 11.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#/Label#",
+            "name": "",
+            "type": "Label",
+            "text": "Сравните очереди и переходы. Измените меню, команду или путь к рабочим станциям перед повтором.",
+            "classes": "unity-text-element unity-label notice reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#result-columns/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 372.0,
+                "y": 408.0,
+                "width": 299.9999694824219,
+                "height": 32.0000114440918
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 377.0,
+                "y": 413.0,
+                "width": 290.0000305175781,
+                "height": 21.9999942779541
+            },
+            "fontSize": 8.407690048217774,
+            "requiredTextWidth": 290.0,
+            "requiredTextHeight": 22.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#",
+            "name": "",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "reference-footer",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 461.0,
+                "width": 631.0,
+                "height": 34.99997329711914
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 461.0,
+                "width": 631.0,
+                "height": 34.99997329711914
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#/VisualElement#actions",
+            "name": "actions",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "game-actions",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 461.0,
+                "width": 631.0,
+                "height": 34.99997329711914
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 461.0,
+                "width": 631.0,
+                "height": 34.99997329711914
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#/VisualElement#actions/Button#retry-shift",
+            "name": "retry-shift",
+            "type": "Button",
+            "text": "Изменить план и повторить",
+            "classes": "unity-text-element unity-button footer-back illustrated-button html-button-surface reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#/VisualElement#actions",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 41.0,
+                "y": 461.0,
+                "width": 156.99998474121095,
+                "height": 33.999969482421878
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 73.99999237060547,
+                "y": 468.0,
+                "width": 115.9999771118164,
+                "height": 19.99994468688965
+            },
+            "fontSize": 8.77324104309082,
+            "requiredTextWidth": 116.0,
+            "requiredTextHeight": 24.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#/VisualElement#actions/Button#open-upgrades",
+            "name": "open-upgrades",
+            "type": "Button",
+            "text": "Выбрать улучшение",
+            "classes": "unity-text-element unity-button primary html-button-surface reference-font-applied",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#/VisualElement#content/VisualElement#result-reference-layout/VisualElement#/VisualElement#actions",
+            "fontAsset": "SourceSans3-Bold-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 571.0,
+                "y": 461.0,
+                "width": 101.0,
+                "height": 33.999969482421878
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 579.0,
+                "y": 468.0,
+                "width": 84.99996948242188,
+                "height": 19.99994468688965
+            },
+            "fontSize": 8.77324104309082,
+            "requiredTextWidth": 85.0,
+            "requiredTextHeight": 24.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell/VisualElement#crew-bar",
+            "name": "crew-bar",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "crew-bar input-blocker",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#screens-layer/VisualElement#game-screen/VisualElement#game-shell",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 22.0,
+                "y": 699.9999389648438,
+                "width": 669.0,
+                "height": 0.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 22.0,
+                "y": 699.9999389648438,
+                "width": 669.0,
+                "height": 0.0
+            },
+            "fontSize": 11.69765567779541,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#transients-layer",
+            "name": "transients-layer",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "ui-layer",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 713.0,
+                "height": 718.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 713.0,
+                "height": 718.0
+            },
+            "fontSize": 10.235448837280274,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#windows-layer",
+            "name": "windows-layer",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "ui-layer",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 713.0,
+                "height": 718.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 713.0,
+                "height": 718.0
+            },
+            "fontSize": 10.235448837280274,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#popups-layer",
+            "name": "popups-layer",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "ui-layer",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 713.0,
+                "height": 718.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 713.0,
+                "height": 718.0
+            },
+            "fontSize": 10.235448837280274,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        },
+        {
+            "path": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root/VisualElement#loading-layer",
+            "name": "loading-layer",
+            "type": "VisualElement",
+            "text": "",
+            "classes": "ui-layer",
+            "parent": "PanelRootElement#GamePanelSettings(Clone)/UIDocumentRootElement#Production UI controlled capture-container/VisualElement#game-root",
+            "fontAsset": "SourceSans3-Regular-SDF",
+            "pixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 713.0,
+                "height": 718.0
+            },
+            "contentPixels": {
+                "serializedVersion": "2",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 713.0,
+                "height": 718.0
+            },
+            "fontSize": 10.235448837280274,
+            "requiredTextWidth": 0.0,
+            "requiredTextHeight": 0.0,
+            "enabled": true,
+            "visible": true
+        }
+    ]
+}

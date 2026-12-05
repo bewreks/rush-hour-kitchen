@@ -11,6 +11,7 @@ namespace RHK.Input
     public sealed class PlayableInputRouter : IDisposable
     {
         private readonly IPlayableSession session;
+        private readonly RHK.Localization.ILocalization localization;
         private readonly IPlayableInputGate gate;
         private readonly IPlayfieldInteraction world;
         private readonly ICameraNavigation camera;
@@ -31,8 +32,9 @@ namespace RHK.Input
         private string dragStation;
         public bool IsDragging=>dragging;
         public bool IsCommitPending=>commitPending;
-        public PlayableInputRouter(IPlayableSession session,IPlayableInputGate gate,IPlayfieldInteraction world,ICameraNavigation camera,IGameAudio audio=null,ICampaignActions campaignActions=null)
+        public PlayableInputRouter(IPlayableSession session,IPlayableInputGate gate,IPlayfieldInteraction world,ICameraNavigation camera,IGameAudio audio=null,ICampaignActions campaignActions=null,RHK.Localization.ILocalization localization=null)
         {
+            this.localization=localization??RHK.Localization.LocalizationCatalog.Russian();
             this.session=session;this.gate=gate;this.world=world;this.camera=camera;this.audio=audio;this.campaignActions=campaignActions;placementUi=gate as IStationPlacementUi;
             pointer=map.AddAction("Pointer",InputActionType.PassThrough,"<Pointer>/position");left=Button("Select","<Mouse>/leftButton");right=Button("Pan","<Mouse>/rightButton");
             delta=map.AddAction("Delta",InputActionType.PassThrough,"<Pointer>/delta");zoom=map.AddAction("Zoom",InputActionType.PassThrough,"<Mouse>/scroll/y");
@@ -81,7 +83,7 @@ namespace RHK.Input
             {
                 if((point-pressPoint).sqrMagnitude>16)moved=true;
                 if(inside&&!overUI){previewAnchor=new Cell(cell.X-offset.X,cell.Y-offset.Y);ShowPreview(session.PreviewPlacement(dragStation,previewAnchor,previewRotation));}
-                else {world.ClearPreview();lastPreview=null;placementUi?.ShowPlacementPreview(new PlacementPreview(null,false,"Переместите курсор на кухню"));}
+                else {world.ClearPreview();lastPreview=null;placementUi?.ShowPlacementPreview(new PlacementPreview(null,false,localization.Text("text.65987ecb6d6f")));}
                 if(left.WasReleasedThisFrame())
                 {
                     if(moved&&inside&&!overUI&&lastPreview?.Allowed==false)
@@ -148,7 +150,7 @@ namespace RHK.Input
                     else audio?.Play("ui-denied");
                 }
             }
-            else {world.ClearPreview();lastPreview=null;placementUi?.ShowPlacementPreview(new PlacementPreview(null,false,"Выберите место на кухне · Esc отменить"));}
+            else {world.ClearPreview();lastPreview=null;placementUi?.ShowPlacementPreview(new PlacementPreview(null,false,localization.Text("text.beed916e0d44")));}
         }
         public void CancelGesture(bool keepPreview=false)
         {

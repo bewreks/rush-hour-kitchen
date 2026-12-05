@@ -1,0 +1,8 @@
+{
+  "name": "RHK.Localization.Unity",
+  "rootNamespace": "RHK.Localization.Unity",
+  "references": [
+    "RHK.Localization"
+  ],
+  "autoReferenced": true
+}

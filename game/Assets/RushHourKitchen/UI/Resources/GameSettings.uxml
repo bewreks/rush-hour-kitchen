@@ -2,15 +2,15 @@
     <Style src="GameScreen.uss" />
     <ui:VisualElement name="game-settings" class="game-modal input-blocker">
         <ui:VisualElement class="settings-card">
-            <ui:Label text="ЗВУК И ИНТЕРФЕЙС" class="eyebrow"/>
-            <ui:Label text="Настройки" class="page-title"/>
-            <ui:VisualElement class="range-heading"><ui:Label text="Музыка"/><ui:Label name="music-value"/></ui:VisualElement>
+            <ui:Label text="loc:text.a412d802e984" class="eyebrow"/>
+            <ui:Label text="loc:text.985b5e0f2ccf" class="page-title"/>
+            <ui:VisualElement class="range-heading"><ui:Label text="loc:text.26d99df6eab5"/><ui:Label name="music-value"/></ui:VisualElement>
             <ui:Slider name="music-level" low-value="0" high-value="1"/>
-            <ui:VisualElement class="range-heading"><ui:Label text="Эффекты"/><ui:Label name="sfx-value"/></ui:VisualElement>
+            <ui:VisualElement class="range-heading"><ui:Label text="loc:text.4a767f2aa26a"/><ui:Label name="sfx-value"/></ui:VisualElement>
             <ui:Slider name="sfx-level" low-value="0" high-value="1"/>
-            <ui:VisualElement class="settings-scale-row"><ui:Label text="Масштаб интерфейса"/><ui:DropdownField name="ui-scale"/></ui:VisualElement>
-            <ui:Button name="settings-close" text="Готово" class="primary"/>
-            <ui:Button name="settings-home" text="В главное меню" class="text-button"/>
+            <ui:VisualElement class="settings-scale-row"><ui:Label text="loc:text.be517dba6cd0"/><ui:DropdownField name="ui-scale"/></ui:VisualElement>
+            <ui:Button name="settings-close" text="loc:text.ef05d57959cf" class="primary"/>
+            <ui:Button name="settings-home" text="loc:text.172b0bc2ff3a" class="text-button"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

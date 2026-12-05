@@ -8,7 +8,8 @@
     "RHK.Application.Contracts",
     "RHK.Kitchen.Contracts",
     "RHK.Orders.Contracts",
-    "RHK.Staff.Contracts"
+    "RHK.Staff.Contracts",
+    "RHK.Localization"
   ],
   "autoReferenced": true,
   "noEngineReferences": false

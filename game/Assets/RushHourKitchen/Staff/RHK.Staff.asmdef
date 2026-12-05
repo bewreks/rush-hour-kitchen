@@ -3,7 +3,8 @@
   "rootNamespace": "RHK.Staff",
   "references": [
     "RHK.Core",
-    "RHK.Staff.Contracts"
+    "RHK.Staff.Contracts",
+    "RHK.Localization"
   ],
   "autoReferenced": true,
   "noEngineReferences": true

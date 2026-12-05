@@ -16,7 +16,9 @@
     "RHK.Persistence",
     "VContainer",
     "Unity.InputSystem",
-    "Unity.Cinemachine"
+    "Unity.Cinemachine",
+    "RHK.Localization",
+    "RHK.Localization.Unity"
   ],
   "autoReferenced": true,
   "noEngineReferences": false

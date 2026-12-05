@@ -1,0 +1,11 @@
+{
+  "name": "RHK.Localization.Editor",
+  "rootNamespace": "RHK.Localization.Editor",
+  "references": [
+    "RHK.Localization"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}

@@ -32,7 +32,7 @@ namespace RHK.Application
         private readonly CampaignSave campaignContext;
         private System.Collections.Generic.IReadOnlyList<Orders.Contracts.RecipeDefinition> Catalog=>campaignScenario?PlanningRecipes.All:BaselineRecipes.All;
         public event Action<GameSnapshot> Changed;
-        private static readonly Dictionary<string,string> IngredientNames=new Dictionary<string,string> { ["vegetables"]="Овощи",["greens"]="Зелень",["bun"]="Булка",["meat"]="Мясо",["broth"]="Бульон",["cheese"]="Сыр" };
+        private static readonly Dictionary<string,string> IngredientNames=new Dictionary<string,string> { ["vegetables"]=RHK.Localization.DefaultText.Text("text.c2c61722545d"),["greens"]=RHK.Localization.DefaultText.Text("text.0d5ef063e817"),["bun"]=RHK.Localization.DefaultText.Text("text.273a47e69ca2"),["meat"]=RHK.Localization.DefaultText.Text("text.1b1b0252905c"),["broth"]=RHK.Localization.DefaultText.Text("text.d3f330963c6a"),["cheese"]=RHK.Localization.DefaultText.Text("text.83771ced7d0c") };
         public PlayableSession(GamePage initialPage=GamePage.MainMenu)
         {
             baseLayout=BaselineKitchen.CreateLayout();page=initialPage;hasCampaign=initialPage!=GamePage.MainMenu;
@@ -107,13 +107,13 @@ namespace RHK.Application
                 if(cached!=null)return cached;
                 var state=simulation.Snapshot;
                 var issues=state.Phase==ShiftPhase.Preparation?simulation.ValidatePreparation().ToList():new List<PreparationIssue>();
-                if(draftCrew.Count!=2)issues.Add(new PreparationIssue(FailureCode.InvalidCrew,"Выберите двух поваров",true));
-                if(draftMenu.Count!=3)issues.Add(new PreparationIssue(FailureCode.InvalidMenu,"Выберите три блюда",true));
+                if(draftCrew.Count!=2)issues.Add(new PreparationIssue(FailureCode.InvalidCrew,RHK.Localization.DefaultText.Text("text.b357922e80a8"),true));
+                if(draftMenu.Count!=3)issues.Add(new PreparationIssue(FailureCode.InvalidMenu,RHK.Localization.DefaultText.Text("text.dfccb65ce5e7"),true));
                 else if(campaignScenario&&!CampaignScenarios.MenuAllowed(definition.Number,draftMenu))issues.Add(new PreparationIssue(FailureCode.InvalidMenu,CampaignScenarios.MenuRequirement(definition.Number),true));
                 var forecast=draftMenu.Count==3?Prediction(draftMenu).GroupBy(d=>d.RecipeId).ToDictionary(g=>g.Key,g=>g.Count(),StringComparer.Ordinal):null;
                 var recipes=Catalog.Select(r=>new RecipeOption(r.Id,r.Name,r.Price,r.Ingredients.Sum(i=>i.Quantity*EconomyRules.Prices[i.IngredientId]),r.UnlockedAfterShift<=completedShifts,
-                    string.Join(" · ",r.Steps.Select(s=>(s.Station==StationKind.Prep?"Разделка":s.Station==StationKind.Stove?"Плита":"Сборка")+" "+s.BaseTicks/10+"с")),r.Steps.Select(s=>s.Station),forecast==null?-1:forecast.TryGetValue(r.Id,out var expected)?expected:0,r.Steps.Select(step=>new RecipeOperationView(step.Station,step.BaseTicks))));
-                var roster=StaffRoster.All.Select(c=>new CrewOption(c.Id,c.Name,c.DefinitionLabel(),c.Skills==Staff.Contracts.ChefSkill.Stove?"chef-cook":"chef-prep"));
+                    string.Join(" · ",r.Steps.Select(s=>RHK.Localization.DefaultText.Text("text.28d3b635cfa2", (s.Station==StationKind.Prep?RHK.Localization.DefaultText.Text("text.3fdf7bc304ae"):s.Station==StationKind.Stove?RHK.Localization.DefaultText.Text("text.ceca0b6fe220"):RHK.Localization.DefaultText.Text("text.8c39bb691b95")), s.BaseTicks/10))),r.Steps.Select(s=>s.Station),forecast==null?-1:forecast.TryGetValue(r.Id,out var expected)?expected:0,r.Steps.Select(step=>new RecipeOperationView(step.Station,step.BaseTicks))));
+                var roster=StaffRoster.All.Select(c=>new CrewOption(c.Id,c.Name,c.DefinitionLabel(),c.Skills==Staff.Contracts.ChefSkill.Stove?"chef-cook":"chef-prep",c.Skills));
                 var lines=EconomyRules.Prices.OrderBy(p=>p.Key,StringComparer.Ordinal).Select(p=>new CartLine(p.Key,IngredientNames[p.Key],p.Value,cart[p.Key],state.Stock.Where(s=>s.ZoneId=="kitchen"&&s.IngredientId==p.Key).Sum(s=>s.Available)));
                 return cached=new GameSnapshot(page,state,CurrentLayout,recipes,roster,lines,draftMenu.OrderBy(s=>s,StringComparer.Ordinal),draftCrew,issues,selectedStation,selectedChef,error,hasCampaign,continuePage,
                     state.Phase==ShiftPhase.Preparation&&draftCrew.Count==2&&draftMenu.Count==3&&!issues.Any(i=>i.BlocksStart),state.PurchaseCost>0,previousAttempt,simulation.Report,
@@ -212,10 +212,10 @@ namespace RHK.Application
         }
         public PlacementPreview PreviewPlacement(string stationId,Cell anchor,int rotation)
         {
-            if(disposed)return new PlacementPreview(null,false,"Смена завершена");
-            if(page!=GamePage.Kitchen||simulation.Phase!=ShiftPhase.Preparation)return new PlacementPreview(null,false,"Расстановка доступна только при подготовке кухни");
+            if(disposed)return new PlacementPreview(null,false,RHK.Localization.DefaultText.Text("text.1dac6a3a804f"));
+            if(page!=GamePage.Kitchen||simulation.Phase!=ShiftPhase.Preparation)return new PlacementPreview(null,false,RHK.Localization.DefaultText.Text("text.e6e93c98804e"));
             var original=simulation.Snapshot.Stations.FirstOrDefault(s=>s.Id==stationId);
-            if(original==null||original.IsFixed||rotation<0||rotation>3)return new PlacementPreview(original,false,"Фиксированная станция");
+            if(original==null||original.IsFixed||rotation<0||rotation>3)return new PlacementPreview(original,false,RHK.Localization.DefaultText.Text("text.9392bfa0d787"));
             var proposed=new StationPlacement(original.Id,original.ZoneId,original.Kind,anchor,rotation);var verdict=PlacementRules.Validate(CurrentLayout,proposed);
             return new PlacementPreview(proposed,verdict.Allowed,verdict.Allowed?null:Explain(FailureCode.InvalidPlacement,verdict.Failure.ToString()));
         }
@@ -231,11 +231,11 @@ namespace RHK.Application
         public void Dispose() {if(disposed)return;disposed=true;Changed=null;runner.Dispose();simulation.Dispose();}
         internal static string Explain(FailureCode failure,string detail)
         {
-            switch(failure){case FailureCode.InvalidMenu:return "Выберите ровно три открытых блюда";case FailureCode.InvalidCrew:return "Выберите ровно двух разных поваров";case FailureCode.MissingSkill:return "В команде не хватает навыка";case FailureCode.InsufficientStock:return "Нужны продукты минимум на одну порцию каждого блюда";case FailureCode.InsufficientMoney:return "Недостаточно денег";case FailureCode.InvalidPlacement:return detail!=null&&detail.Contains("AccessBlocked")?"Рабочий подход перекрыт":detail!=null&&detail.Contains("OutsideFloor")?"Корпус должен находиться на кухне":detail!=null&&detail.Contains("FixedStation")?"Окно выдачи закреплено в стене":"Место занято или перекрывает рабочий подход";case FailureCode.Unreachable:return "Нет пути к обязательной станции. Проверьте проходы и состав команды";case FailureCode.LockedRecipe:return "Блюдо откроется в кампании; здесь первый вечер";case FailureCode.InvalidPhase:return "Действие недоступно на этом этапе";default:return "Проверьте выбранные данные и повторите действие";}
+            switch(failure){case FailureCode.InvalidMenu:return RHK.Localization.DefaultText.Text("text.88aeb2f37db3");case FailureCode.InvalidCrew:return RHK.Localization.DefaultText.Text("text.e3cf1a7962b4");case FailureCode.MissingSkill:return RHK.Localization.DefaultText.Text("text.2a308faacf5e");case FailureCode.InsufficientStock:return RHK.Localization.DefaultText.Text("text.ae4d981ef0e4");case FailureCode.InsufficientMoney:return RHK.Localization.DefaultText.Text("text.c956ca6786d9");case FailureCode.InvalidPlacement:return detail!=null&&detail.Contains("AccessBlocked")?RHK.Localization.DefaultText.Text("text.c8c2a410933f"):detail!=null&&detail.Contains("OutsideFloor")?RHK.Localization.DefaultText.Text("text.6f16e2b8fbec"):detail!=null&&detail.Contains("FixedStation")?RHK.Localization.DefaultText.Text("text.ecf35336b62c"):RHK.Localization.DefaultText.Text("text.d04269187100");case FailureCode.Unreachable:return RHK.Localization.DefaultText.Text("text.e18d0be44cfb");case FailureCode.LockedRecipe:return RHK.Localization.DefaultText.Text("text.74327a573bb4");case FailureCode.InvalidPhase:return RHK.Localization.DefaultText.Text("text.a64f9e3cf84d");default:return RHK.Localization.DefaultText.Text("text.de90cb6daabb");}
         }
     }
     internal static class ChefDisplay
     {
-        public static string DefinitionLabel(this Staff.Contracts.ChefDefinition chef)=>chef.IsUniversal?"Универсал · работа ×1,2":chef.Skills==Staff.Contracts.ChefSkill.Stove?"Горячий · плита ×1; разделка ×1,1, сборка ×1,4":"Холодный · разделка, сборка";
+        public static string DefinitionLabel(this Staff.Contracts.ChefDefinition chef)=>chef.IsUniversal?RHK.Localization.DefaultText.Text("text.788a116475e4"):chef.Skills==Staff.Contracts.ChefSkill.Stove?RHK.Localization.DefaultText.Text("text.1a2d72b2bd73"):RHK.Localization.DefaultText.Text("text.b3636274d19b");
     }
 }

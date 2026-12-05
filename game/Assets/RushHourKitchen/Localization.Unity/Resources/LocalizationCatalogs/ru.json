@@ -1,0 +1,3346 @@
+{
+  "locale": "ru",
+  "strings": [
+    {
+      "key": "text.00656dab4550",
+      "value": "Кампания завершена!",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:57",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:247"
+      ]
+    },
+    {
+      "key": "text.00d0f8b49686",
+      "value": "Изменить план и повторить",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:63",
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:197"
+      ]
+    },
+    {
+      "key": "text.00de144c292a",
+      "value": "Выберите допустимую позицию",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:21"
+      ]
+    },
+    {
+      "key": "text.00e9ad0bb1c3",
+      "value": "Подсказка остановила смену. Закройте её, чтобы продолжить.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:450"
+      ]
+    },
+    {
+      "key": "text.015c0316e05e",
+      "value": "Без сохранения: перезагрузка страницы потеряет прогресс. {0}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:70"
+      ]
+    },
+    {
+      "key": "text.01db92cda173",
+      "value": "На складе · Esc — отмена",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:28"
+      ]
+    },
+    {
+      "key": "text.01f8c8776e08",
+      "value": "Основное сохранение повреждено. Доступна проверенная резервная копия.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignController.cs:209"
+      ]
+    },
+    {
+      "key": "text.021ded1636d2",
+      "value": "Шеф смены",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:445"
+      ]
+    },
+    {
+      "key": "text.0232a305412b",
+      "value": "Работает",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:226"
+      ]
+    },
+    {
+      "key": "text.0260ba4f8d76",
+      "value": "Мощная конфорка",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:121"
+      ]
+    },
+    {
+      "key": "text.0275fa8145d2",
+      "value": "Ходьба и перенос продуктов",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:262"
+      ]
+    },
+    {
+      "key": "text.030b5c1d9065",
+      "value": "Без плиты",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:156"
+      ]
+    },
+    {
+      "key": "text.0378589c5992",
+      "value": "Второй диагностический экран",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/SecondaryScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.03f22e576c82",
+      "value": "Обучение команды",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:121"
+      ]
+    },
+    {
+      "key": "text.05c9f2b86f47",
+      "value": "Где терялось время",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:261"
+      ]
+    },
+    {
+      "key": "text.0642753d8b27",
+      "value": "Готовиться к смене",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:33"
+      ]
+    },
+    {
+      "key": "text.0807109fe68b",
+      "value": "Диагностическое задание · не загрузка ассетов",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/HarnessPanel.cs:148"
+      ]
+    },
+    {
+      "key": "text.08fe07850dd9",
+      "value": "Познакомьтесь со своей кухней",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:204"
+      ]
+    },
+    {
+      "key": "text.0943061ffecf",
+      "value": "Сейчас доступен первый вечер. Измените план и попробуйте обслужить больше гостей.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:196"
+      ]
+    },
+    {
+      "key": "text.0982a82c3fae",
+      "value": "Выдача · восток",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:49"
+      ]
+    },
+    {
+      "key": "text.0a02756f3eef",
+      "value": "Выдано {0} / цель {1} · потеряно {2}\nУпущенный спрос: {3}\nЗвёзды: {4}\n\nВыручка: +{5}\nЗакупка: −{6}\nЗарплата и накладные: −{7}\nШтрафы: −{8}\nОстаток: {9}\nСтоимость расхода продуктов: {10} (уже в закупке)",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:58",
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:192"
+      ]
+    },
+    {
+      "key": "text.0a99640799c4",
+      "value": "✓ Выбрано",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:208"
+      ]
+    },
+    {
+      "key": "text.0aa6b765f067",
+      "value": "Лев",
+      "sources": [
+        "game/Assets/RushHourKitchen/Staff/StaffRoster.cs:12"
+      ]
+    },
+    {
+      "key": "text.0ab1049d9bbe",
+      "value": "Можно установить",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:48"
+      ]
+    },
+    {
+      "key": "text.0b29a3640f4c",
+      "value": "Установлено",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:193"
+      ]
+    },
+    {
+      "key": "text.0bb520049506",
+      "value": "Контент",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.0bcf21e621b5",
+      "value": "Ошибка видима; доступен повтор",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/HarnessPanel.cs:172"
+      ]
+    },
+    {
+      "key": "text.0d16c631f778",
+      "value": "Выберите двух поваров. Холодный быстрее режет и собирает. Горячий готовит на плите, а режет и собирает медленнее. Универсал умеет всё со временем ×1,2.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:112"
+      ]
+    },
+    {
+      "key": "text.0d5ef063e817",
+      "value": "Зелень",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:35"
+      ]
+    },
+    {
+      "key": "text.0d6e4b6e1f09",
+      "value": "СОВЕТ ШЕФА · {0} ИЗ 5",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:111"
+      ]
+    },
+    {
+      "key": "text.0d9534f67dfc",
+      "value": "Без сохранения: перезагрузка потеряет прогресс. ",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:272"
+      ]
+    },
+    {
+      "key": "text.0e5ac36d3f46",
+      "value": "Приоритет",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:255"
+      ]
+    },
+    {
+      "key": "text.0e67e2e8a0dc",
+      "value": " Горячие операции: {0:0.#} с базовой работы по прогнозу.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:206"
+      ]
+    },
+    {
+      "key": "text.0e78d68d5fc8",
+      "value": "Выберите минимум два горячих блюда",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs:41"
+      ]
+    },
+    {
+      "key": "text.0f7b7dcb7cc9",
+      "value": "Без доли / отмена",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.0f932b64a3f0",
+      "value": "Сначала исправьте план следующего вечера: меню, команда и полный путь должны быть доступны.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:82"
+      ]
+    },
+    {
+      "key": "text.112d08f999c0",
+      "value": "СМЕНА {0} · ПОДГОТОВКА",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:271"
+      ]
+    },
+    {
+      "key": "text.11b6f165f349",
+      "value": "{0} · {1} с",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:263"
+      ]
+    },
+    {
+      "key": "text.122f71765026",
+      "value": "Меню",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:152",
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:168",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:131"
+      ]
+    },
+    {
+      "key": "text.153ca6558f7b",
+      "value": "Меню на вечер",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:445"
+      ]
+    },
+    {
+      "key": "text.1619a51fe1dc",
+      "value": "Купите и поставьте станции",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:117"
+      ]
+    },
+    {
+      "key": "text.172b0bc2ff3a",
+      "value": "В главное меню",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/GameSettings.uxml:text"
+      ]
+    },
+    {
+      "key": "text.1990841fbcb9",
+      "value": "Неделя на кухне",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:445"
+      ]
+    },
+    {
+      "key": "text.19a69242c707",
+      "value": "Стол разделки",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/EquipmentRules.cs:21"
+      ]
+    },
+    {
+      "key": "text.1a2d72b2bd73",
+      "value": "Горячий · плита ×1; разделка ×1,1, сборка ×1,4",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:239"
+      ]
+    },
+    {
+      "key": "text.1a3cc6cdef6e",
+      "value": "Уведомление",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.1ae8916dd31c",
+      "value": "Найдите баланс нагрузки на плиту",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:204"
+      ]
+    },
+    {
+      "key": "text.1b1b0252905c",
+      "value": "Мясо",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:35"
+      ]
+    },
+    {
+      "key": "text.1c42287fd1c3",
+      "value": "Оплачено",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:284"
+      ]
+    },
+    {
+      "key": "text.1c60988604ee",
+      "value": "Scope #{0} · ticks {1}\nКоманды: {2} · пауза: {3}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/HarnessPanel.cs:193"
+      ]
+    },
+    {
+      "key": "text.1cf564817e28",
+      "value": "Выберите три холодных блюда",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs:41"
+      ]
+    },
+    {
+      "key": "text.1d210c721df5",
+      "value": "Не выдано в срок",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:258"
+      ]
+    },
+    {
+      "key": "text.1d304e871f2f",
+      "value": "Зелёный/красный — варианты опорной клетки. Контур — корпус. Синий квадрат и стрелка — подход; не занимать.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:164"
+      ]
+    },
+    {
+      "key": "text.1d471cdfa42c",
+      "value": "Другой экран",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.1dac6a3a804f",
+      "value": "Смена завершена",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:215"
+      ]
+    },
+    {
+      "key": "text.1e55eb59f640",
+      "value": "Выберите ровно три доступных блюда.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignController.cs:85"
+      ]
+    },
+    {
+      "key": "text.1f6d85221fd2",
+      "value": "Горячий цех",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:89"
+      ]
+    },
+    {
+      "key": "text.1fd54b926781",
+      "value": "{0} · {1}\n{2}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:226"
+      ]
+    },
+    {
+      "key": "text.200feb9bf60a",
+      "value": "Операция отменена.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignController.cs:166"
+      ]
+    },
+    {
+      "key": "text.21190f0d1e76",
+      "value": "Рабочая сторона станции",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:110"
+      ]
+    },
+    {
+      "key": "text.21391816d995",
+      "value": "Пауза · Пробел",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:179",
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:228"
+      ]
+    },
+    {
+      "key": "text.21434f5be789",
+      "value": "Соня",
+      "sources": [
+        "game/Assets/RushHourKitchen/Staff/StaffRoster.cs:12"
+      ]
+    },
+    {
+      "key": "text.2265ba9d4662",
+      "value": "Выберите способ продолжения. Исходные данные не изменяются автоматически.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:43"
+      ]
+    },
+    {
+      "key": "text.22ff31063012",
+      "value": "Смена пройдена",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:57",
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:191"
+      ]
+    },
+    {
+      "key": "text.2328d6747ed1",
+      "value": "Всё на склад",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:120"
+      ]
+    },
+    {
+      "key": "text.238906c1e0a7",
+      "value": "МЕНЮ · СПРОС",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.LayoutDemand.cs:15"
+      ]
+    },
+    {
+      "key": "text.23cf4891e4f0",
+      "value": "Текущий игровой прогресс будет сброшен. Настройки сохранятся.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:268"
+      ]
+    },
+    {
+      "key": "text.25aa90b57cd5",
+      "value": "Одна смена · 4 минуты · цель: {0} заказов и деньги ≥ 0. Прогресс этого среза хранится только до перезагрузки страницы.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:127"
+      ]
+    },
+    {
+      "key": "text.25d6e39cc3d4",
+      "value": "Движение быстрее на 15%",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:123"
+      ]
+    },
+    {
+      "key": "text.26d99df6eab5",
+      "value": "Музыка",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/GameSettings.uxml:text"
+      ]
+    },
+    {
+      "key": "text.273a47e69ca2",
+      "value": "Булка",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:35"
+      ]
+    },
+    {
+      "key": "text.27afa8173e61",
+      "value": "Закройте подсказку и включите паузу. Время остановится, а приоритет заказа можно изменить без окна настроек.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:112"
+      ]
+    },
+    {
+      "key": "text.27b2a7a377d7",
+      "value": "Открытая кухня",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignKitchenConfigurations.cs:13"
+      ]
+    },
+    {
+      "key": "text.2803e4574ad7",
+      "value": "СМЕНА 1 · ПЕРВЫЙ ВЕЧЕР",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:120"
+      ]
+    },
+    {
+      "key": "text.28d3b635cfa2",
+      "value": "{0} {1}с",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:115"
+      ]
+    },
+    {
+      "key": "text.2a308faacf5e",
+      "value": "В команде не хватает навыка",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:234"
+      ]
+    },
+    {
+      "key": "text.2c7315b1ca3b",
+      "value": "План следующего вечера: меню, команда и расстановка. Покупки и переход подтвердятся только на экране улучшений.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:85"
+      ]
+    },
+    {
+      "key": "text.2df4ed0ecb25",
+      "value": "Изменяйте план между сменами. Каждый свободный проход сокращает путь повара.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:205"
+      ]
+    },
+    {
+      "key": "text.2eaffea79355",
+      "value": "Поставить",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:104"
+      ]
+    },
+    {
+      "key": "text.2edcf2c90b7c",
+      "value": "Оборудование уже на складе",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/EquipmentRules.cs:74"
+      ]
+    },
+    {
+      "key": "text.2f6f7db605c2",
+      "value": "Повернуть 90° · R",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:161"
+      ]
+    },
+    {
+      "key": "text.3027f1702e34",
+      "value": "Выдача встроена в стену. Не переносится.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:217"
+      ]
+    },
+    {
+      "key": "text.30ff3485420b",
+      "value": "Шесть вечеров, три блюда в меню, два повара. Сохраняются прогресс и план. После перезагрузки незаконченная смена возвращается к подготовке: корзину нужно оплатить заново.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:127"
+      ]
+    },
+    {
+      "key": "text.33553e882759",
+      "value": "Ждали свободного повара",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:262"
+      ]
+    },
+    {
+      "key": "text.339678c45706",
+      "value": "Согласен, без сохранения",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:103"
+      ]
+    },
+    {
+      "key": "text.33c944637b4b",
+      "value": "На полный ориентир не хватает. Можно продолжить, но победа не гарантирована.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:82"
+      ]
+    },
+    {
+      "key": "text.33c9f7fa804f",
+      "value": "Попап экрана",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/HarnessPanel.cs:112"
+      ]
+    },
+    {
+      "key": "text.3504011e3284",
+      "value": "Ожидается {0} заказов · цель {1}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:274"
+      ]
+    },
+    {
+      "key": "text.368814c62f70",
+      "value": "Готовим главное меню",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:89"
+      ]
+    },
+    {
+      "key": "text.36f0bec8876d",
+      "value": "Нет свободного места с доступным рабочим подходом",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/EquipmentRules.cs:92"
+      ]
+    },
+    {
+      "key": "text.376f99cc5f16",
+      "value": "Экран заменён. Shift session и его счётчики сохранились.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/SecondaryScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.382aa9ec78b5",
+      "value": "Сохранение отменено. Повторите запись или разрешите игру без сохранения.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignController.cs:262"
+      ]
+    },
+    {
+      "key": "text.38aa0ac1ffe1",
+      "value": "Выбрать",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:137",
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:208"
+      ]
+    },
+    {
+      "key": "text.3c083b174fd7",
+      "value": "{0} · цена {1}\nНа складе: {2}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:145",
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:211"
+      ]
+    },
+    {
+      "key": "text.3c14304c475e",
+      "value": "ПЕРЕД СЛЕДУЮЩЕЙ СМЕНОЙ",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:271"
+      ]
+    },
+    {
+      "key": "text.3c320d7fe3f0",
+      "value": "Повторить сохранение",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:89"
+      ]
+    },
+    {
+      "key": "text.3c9002f00a1e",
+      "value": "Кухня 5 × 4 м",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:60"
+      ]
+    },
+    {
+      "key": "text.3ded0a7004f5",
+      "value": "Стол сборки",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/EquipmentRules.cs:21"
+      ]
+    },
+    {
+      "key": "text.3eb0517cca54",
+      "value": "Прогноз спроса",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:141"
+      ]
+    },
+    {
+      "key": "text.3ef40716c408",
+      "value": "Первый вечер",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs:17",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:203"
+      ]
+    },
+    {
+      "key": "text.3f76c27ed05e",
+      "value": "Не удалось сохранить обучение. Повторите сохранение или разрешите игру без сохранения.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignController.cs:263"
+      ]
+    },
+    {
+      "key": "text.3fdf7bc304ae",
+      "value": "Разделка",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:115",
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:446"
+      ]
+    },
+    {
+      "key": "text.404f769402b9",
+      "value": "Попап",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.410c4c2e57c9",
+      "value": "Хранилище недоступно. Разрешите игру без сохранения или повторите загрузку.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignController.cs:202"
+      ]
+    },
+    {
+      "key": "text.412722909a60",
+      "value": " · {0} выдано · {1} ◉",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:39"
+      ]
+    },
+    {
+      "key": "text.4134fd77a363",
+      "value": "Подход повара · 1 клетка",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:48"
+      ]
+    },
+    {
+      "key": "text.41477f2aa594",
+      "value": "Вечерняя смена",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:445",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:72"
+      ]
+    },
+    {
+      "key": "text.41aaa3c95b44",
+      "value": "Цена {0} · продукты {1}\n{2}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:136"
+      ]
+    },
+    {
+      "key": "text.41ab56601581",
+      "value": "Повтор вернёт деньги и запасы к началу подготовки. Подтверждённое улучшение останется.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:62"
+      ]
+    },
+    {
+      "key": "text.43bb8c36f208",
+      "value": "Текущая смена",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:39"
+      ]
+    },
+    {
+      "key": "text.43df17c2895a",
+      "value": "Установить оборудование",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:162"
+      ]
+    },
+    {
+      "key": "text.45edefaafc78",
+      "value": "Сначала выберите три блюда меню",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/EquipmentRules.cs:42"
+      ]
+    },
+    {
+      "key": "text.45f10eadb017",
+      "value": "Выберите три доступных блюда",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs:41"
+      ]
+    },
+    {
+      "key": "text.46851501c97e",
+      "value": "Мало места",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs:17",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:203"
+      ]
+    },
+    {
+      "key": "text.46a0edbb5895",
+      "value": "Сумма",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:166"
+      ]
+    },
+    {
+      "key": "text.46b364435752",
+      "value": "Не хватает навыка: {0}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:454"
+      ]
+    },
+    {
+      "key": "text.4723ee096921",
+      "value": "Подтверждение запрещено: не останется на минимальную закупку.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:82"
+      ]
+    },
+    {
+      "key": "text.479326c91ee0",
+      "value": "Закупка",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:169",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:131"
+      ]
+    },
+    {
+      "key": "text.484ebffbcb1e",
+      "value": "Играть без сохранения",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:48"
+      ]
+    },
+    {
+      "key": "text.48c4a555744f",
+      "value": "Рабочая станция",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:157"
+      ]
+    },
+    {
+      "key": "text.49e94329806c",
+      "value": "Ручная пауза. Приоритеты доступны; нажмите «Продолжить».",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:450"
+      ]
+    },
+    {
+      "key": "text.4a767f2aa26a",
+      "value": "Эффекты",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/GameSettings.uxml:text"
+      ]
+    },
+    {
+      "key": "text.4aba2bfbbb42",
+      "value": "После предыдущей смены",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:216"
+      ]
+    },
+    {
+      "key": "text.4b6cebf90b07",
+      "value": "БЕЗ ЛИШНИХ ЗАПАСОВ",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:168"
+      ]
+    },
+    {
+      "key": "text.4c6baced4b05",
+      "value": "Вера",
+      "sources": [
+        "game/Assets/RushHourKitchen/Staff/StaffRoster.cs:11"
+      ]
+    },
+    {
+      "key": "text.4c87274224c6",
+      "value": "{0} из 2 поваров\n{1}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:221"
+      ]
+    },
+    {
+      "key": "text.4cd351229fd1",
+      "value": "Меню не завершено: выберите три блюда. Резерв {0} рассчитан по последнему подтверждённому меню.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/EquipmentRules.cs:45"
+      ]
+    },
+    {
+      "key": "text.4d1c8e1c6d1c",
+      "value": "Активная пауза",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:110"
+      ]
+    },
+    {
+      "key": "text.4d4048d003f3",
+      "value": "{0}После перезагрузки подготовка возвращает бюджет и склад до закупки; меню, команда, расстановка и корзина сохраняются.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:272"
+      ]
+    },
+    {
+      "key": "text.4dbcc48a42f0",
+      "value": "Без сохранения: перезагрузка страницы потеряет прогресс этого сеанса.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignController.cs:97"
+      ]
+    },
+    {
+      "key": "text.4e3722729b4f",
+      "value": "{0} с",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:253",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:156"
+      ]
+    },
+    {
+      "key": "text.4e4ed7e0985d",
+      "value": "Аня",
+      "sources": [
+        "game/Assets/RushHourKitchen/Staff/StaffRoster.cs:10"
+      ]
+    },
+    {
+      "key": "text.4ec1f254706b",
+      "value": "Задание завершено",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/HarnessPanel.cs:172"
+      ]
+    },
+    {
+      "key": "text.5015ae1e745d",
+      "value": "Сохраняем итог смены…",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:55"
+      ]
+    },
+    {
+      "key": "text.50d55cc0f492",
+      "value": "Убрать выбранную станцию на постоянный склад",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:57"
+      ]
+    },
+    {
+      "key": "text.50d5856c5475",
+      "value": "Начать смену",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:170"
+      ]
+    },
+    {
+      "key": "text.50e552c997cd",
+      "value": "Деньги после смены",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:259"
+      ]
+    },
+    {
+      "key": "text.5189135a6110",
+      "value": "Повторить",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/LoadingShell.uxml:text"
+      ]
+    },
+    {
+      "key": "text.51f8af72ee0f",
+      "value": "Async-задания: доля = выполненные шаги, не загрузка ассетов",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.52f881e3e965",
+      "value": "Пробел — активная пауза · 1 / 2 — выбор повара · ПКМ — камера · Колесо — масштаб",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:75"
+      ]
+    },
+    {
+      "key": "text.5300f7137d26",
+      "value": "Сохраняем изменения",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:101"
+      ]
+    },
+    {
+      "key": "text.535971f5724e",
+      "value": "Кухня",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:153",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:121",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:131"
+      ]
+    },
+    {
+      "key": "text.537dbc601138",
+      "value": "Итоги смены",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:445"
+      ]
+    },
+    {
+      "key": "text.53a90d3d8727",
+      "value": "Холодный цех",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:89"
+      ]
+    },
+    {
+      "key": "text.555c81c6ded8",
+      "value": "Останется",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:171"
+      ]
+    },
+    {
+      "key": "text.55b71745e429",
+      "value": "Равномерный поток. Освойте роли, подходы и очередь.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs:19"
+      ]
+    },
+    {
+      "key": "text.55f1530cf1c2",
+      "value": "Что будем готовить?",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:138"
+      ]
+    },
+    {
+      "key": "text.56344896ea5b",
+      "value": "Активная смена. Приоритет доступен и на паузе.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:205"
+      ]
+    },
+    {
+      "key": "text.5697a8c2aac9",
+      "value": "Горячее меню",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs:17",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:203"
+      ]
+    },
+    {
+      "key": "text.5703ebfbe022",
+      "value": "Выручка за блюда",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:259"
+      ]
+    },
+    {
+      "key": "text.571b7a06a63c",
+      "value": " · оставьте продукты на все три блюда.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:205"
+      ]
+    },
+    {
+      "key": "text.57518e7baa6a",
+      "value": "Без сохранения · {0}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:14"
+      ]
+    },
+    {
+      "key": "text.576077460ea8",
+      "value": "Подсказка",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.57819a0d704d",
+      "value": "Выбрать улучшение",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:64"
+      ]
+    },
+    {
+      "key": "text.5892d9e36351",
+      "value": "Проверка отдельной причины паузы Settings",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.58bccb5fda54",
+      "value": "Продукты: {0} ◉\n",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:208"
+      ]
+    },
+    {
+      "key": "text.590453817510",
+      "value": "ЛКМ — выбор/перенос; стрелки — шаг 0,5 м; R/Shift+R — поворот. ПКМ — камера; колесо — масштаб.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:171"
+      ]
+    },
+    {
+      "key": "text.59381a211fa2",
+      "value": "Закрытие не снимает Manual или Focus. В G1 здесь проверяется жизненный цикл UI, а не готовые настройки игры.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.59539c7b88c6",
+      "value": "ГОРЯЧИЙ ЦЕХ",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:113"
+      ]
+    },
+    {
+      "key": "text.59bc66f1856c",
+      "value": "Ожидание станций: {0:0.0} заказо-с\nОжидание поваров: {1:0.0} заказо-с\nПеренос: {2:0.0} заказо-с\nРабота: {3:0.0} заказо-с\nПричины не пересекаются внутри одного заказа.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:60",
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:194"
+      ]
+    },
+    {
+      "key": "text.59e00066b6fa",
+      "value": "ШЕФ СМЕНЫ · ТВОЯ КОМАНДА. ТВОЯ КУХНЯ.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:120"
+      ]
+    },
+    {
+      "key": "text.5a72adf8499b",
+      "value": "Нужны продукты на одну порцию каждого блюда",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:454"
+      ]
+    },
+    {
+      "key": "text.5b1d42386b6d",
+      "value": "Заказы",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:175"
+      ]
+    },
+    {
+      "key": "text.5b3170ee9530",
+      "value": "Попап настроек",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.5b40bb4a7de4",
+      "value": "Без нового улучшения · 0",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:192"
+      ]
+    },
+    {
+      "key": "text.5d31dd9dd4c8",
+      "value": "На склад",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:162"
+      ]
+    },
+    {
+      "key": "text.5e53fd636ad5",
+      "value": "Подобрать продукты",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:169"
+      ]
+    },
+    {
+      "key": "text.5e6aed76c6e3",
+      "value": "Ожидается заказов: {0}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:208"
+      ]
+    },
+    {
+      "key": "text.5f35c6069294",
+      "value": "Укажите количество продуктов на предстоящую смену.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:165"
+      ]
+    },
+    {
+      "key": "text.5fc67b99c7a0",
+      "value": "Готовим кухню",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:261"
+      ]
+    },
+    {
+      "key": "text.6060f2420b12",
+      "value": "Закрывает новые заказы. Принятые продолжаем готовить.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:76"
+      ]
+    },
+    {
+      "key": "text.60c439406844",
+      "value": "Не хватает продуктов минимум на одну порцию каждого блюда.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignController.cs:85"
+      ]
+    },
+    {
+      "key": "text.6326585b8a55",
+      "value": "Нет полного пути. Измените план следующей смены.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignController.cs:85"
+      ]
+    },
+    {
+      "key": "text.63f5af6f98e9",
+      "value": "Работа станции",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:110"
+      ]
+    },
+    {
+      "key": "text.64c137793b8f",
+      "value": "Три блюда определяют нагрузку всей кухни.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:159"
+      ]
+    },
+    {
+      "key": "text.65530fd463ea",
+      "value": "Пауза",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/HarnessPanel.cs:194",
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.65987ecb6d6f",
+      "value": "Переместите курсор на кухню",
+      "sources": [
+        "game/Assets/RushHourKitchen/Input/PlayableInputRouter.cs:84"
+      ]
+    },
+    {
+      "key": "text.65c4627dc5bd",
+      "value": "Хорошая работа, шеф!",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:247"
+      ]
+    },
+    {
+      "key": "text.673218bd2d53",
+      "value": "Прошлая попытка: {0} выдано, остаток {1}. Повтор заменяет результат; выручка не суммируется.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:195"
+      ]
+    },
+    {
+      "key": "text.677687513a64",
+      "value": "Готовим повтор смены",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:265"
+      ]
+    },
+    {
+      "key": "text.683ca8ff2140",
+      "value": "Закрытие через {0} с: новых заявок больше нет, заканчиваем принятые. {1}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:207"
+      ]
+    },
+    {
+      "key": "text.6906c20162d9",
+      "value": "Нажмите зелёную клетку или перетащите станцию. Синий подход должен оставаться свободным.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:51"
+      ]
+    },
+    {
+      "key": "text.69242d3c35cf",
+      "value": "Результат не удалось сохранить. Выберите повтор или режим без сохранения.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignController.cs:276"
+      ]
+    },
+    {
+      "key": "text.6a478ff90e4b",
+      "value": "Тимур",
+      "sources": [
+        "game/Assets/RushHourKitchen/Staff/StaffRoster.cs:11"
+      ]
+    },
+    {
+      "key": "text.6b212f8bf09c",
+      "value": "Не удалось завершить действие. Проверьте данные и повторите.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignController.cs:73"
+      ]
+    },
+    {
+      "key": "text.6b51dbbd0d50",
+      "value": "Плита быстрее на 20%",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:123"
+      ]
+    },
+    {
+      "key": "text.6c079bd1d6b6",
+      "value": "Команда на вечер",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:110"
+      ]
+    },
+    {
+      "key": "text.6c8d1b1316c2",
+      "value": "Преднамеренный сбой задания. Повтор выполнит его заново.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/HarnessPanel.cs:160"
+      ]
+    },
+    {
+      "key": "text.6d2184c7d86c",
+      "value": "Esc закрывает верхний слой. Настройки остаются под ним.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/HarnessPanel.cs:92"
+      ]
+    },
+    {
+      "key": "text.6d95de33fbde",
+      "value": "К меню",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:181"
+      ]
+    },
+    {
+      "key": "text.6e6de5b0081a",
+      "value": "Попап этого окна",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/HarnessPanel.cs:94"
+      ]
+    },
+    {
+      "key": "text.6f16e2b8fbec",
+      "value": "Корпус должен находиться на кухне",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:234"
+      ]
+    },
+    {
+      "key": "text.6f7120a639d3",
+      "value": "Новая игра",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:128"
+      ]
+    },
+    {
+      "key": "text.6f9b56549e2d",
+      "value": "Остров занимает центр кухни. Меню: минимум два горячих блюда. Найдите обходные маршруты.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs:22"
+      ]
+    },
+    {
+      "key": "text.7188791af402",
+      "value": "Восстановление прогресса",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:445"
+      ]
+    },
+    {
+      "key": "text.719da05bf914",
+      "value": "Откроется в кампании",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:208"
+      ]
+    },
+    {
+      "key": "text.731bfe4e428e",
+      "value": "Справьтесь с первым наплывом",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:204"
+      ]
+    },
+    {
+      "key": "text.737f7561bd7f",
+      "value": "Количество",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:166"
+      ]
+    },
+    {
+      "key": "text.74327a573bb4",
+      "value": "Блюдо откроется в кампании; здесь первый вечер",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:234"
+      ]
+    },
+    {
+      "key": "text.74d6f3924fbd",
+      "value": "Успех → экран",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.758944d74b3e",
+      "value": "Главное меню",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:197",
+        "game/Assets/RushHourKitchen/UI/Resources/GameScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.766736ad9f6f",
+      "value": "Оборудование остаётся в кампании. Размещение и склад бесплатны. Резерв: {0}.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/EquipmentRules.cs:45"
+      ]
+    },
+    {
+      "key": "text.76f7f37026c6",
+      "value": "Повар",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:226",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:89"
+      ]
+    },
+    {
+      "key": "text.7782842464c8",
+      "value": "Пауза: переключить",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/HarnessPanel.cs:194"
+      ]
+    },
+    {
+      "key": "text.77c76462c64b",
+      "value": "Прошлая попытка: {0} выдано, остаток {1} ◉.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:61",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:265"
+      ]
+    },
+    {
+      "key": "text.77d74be43edd",
+      "value": "Проверьте корпус и подход: {0}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:454"
+      ]
+    },
+    {
+      "key": "text.788a116475e4",
+      "value": "Универсал · работа ×1,2",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:239"
+      ]
+    },
+    {
+      "key": "text.78a3af4159d5",
+      "value": "Горячий сэндвич",
+      "sources": [
+        "game/Assets/RushHourKitchen/Orders/BaselineRecipes.cs:16"
+      ]
+    },
+    {
+      "key": "text.796e516119ca",
+      "value": " · закупка оплачена. Изменение корзины отменит эту оплату.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:205"
+      ]
+    },
+    {
+      "key": "text.7a56686e2cc3",
+      "value": "Прогресс операции",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/ToolkitUiHost.cs:110"
+      ]
+    },
+    {
+      "key": "text.7be356f03f08",
+      "value": "Свободная станция устанавливается бесплатно. Установленные можно вернуть на склад из кухни.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:91"
+      ]
+    },
+    {
+      "key": "text.7c3d7b2ebbb7",
+      "value": "Для замены снимите выбор с одного повара",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:82"
+      ]
+    },
+    {
+      "key": "text.7c47f7292ba4",
+      "value": "Отменить",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/LoadingShell.uxml:text"
+      ]
+    },
+    {
+      "key": "text.7d33ed765772",
+      "value": "Горячие операции: {0:0.#} с базовой работы.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:282"
+      ]
+    },
+    {
+      "key": "text.7e2a632d0153",
+      "value": "Сравните очереди и переходы. Измените меню, команду или путь к рабочим станциям перед повтором.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:266"
+      ]
+    },
+    {
+      "key": "text.7f1b1af5392e",
+      "value": "Оборудование",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:66"
+      ]
+    },
+    {
+      "key": "text.7f6c348d02f9",
+      "value": "Сумма по принятым заказам может быть больше длительности смены. Внутри заказа двойного учёта нет.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:264"
+      ]
+    },
+    {
+      "key": "text.7f842f79590a",
+      "value": "Плитка и шаг 0,5 м",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:60"
+      ]
+    },
+    {
+      "key": "text.7f8c61a0fb35",
+      "value": "Команда на смену",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:82"
+      ]
+    },
+    {
+      "key": "text.7fce3839c7b8",
+      "value": "СМЕНА {0} ИЗ 6 · {1}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:122"
+      ]
+    },
+    {
+      "key": "text.801cf08b4961",
+      "value": "Выберите минимум одно холодное и одно горячее блюдо",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs:41"
+      ]
+    },
+    {
+      "key": "text.810da896d58c",
+      "value": "Запасы переходят между сменами. Общие ингредиенты пригодятся для нескольких блюд.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:172",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:286"
+      ]
+    },
+    {
+      "key": "text.8126dfdb799d",
+      "value": "Работает: {0}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:151"
+      ]
+    },
+    {
+      "key": "text.8146d59dbf10",
+      "value": "Закрыть ошибку",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/LoadingShell.uxml:text"
+      ]
+    },
+    {
+      "key": "text.8281992fadab",
+      "value": "{0} · Выбрать",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:28"
+      ]
+    },
+    {
+      "key": "text.82f90475ec2b",
+      "value": "Продолжить · Пробел",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:228"
+      ]
+    },
+    {
+      "key": "text.8362a488dfec",
+      "value": "Перестройте тесную кухню",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:204"
+      ]
+    },
+    {
+      "key": "text.83771ced7d0c",
+      "value": "Сыр",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:35"
+      ]
+    },
+    {
+      "key": "text.8391da809dd9",
+      "value": "{0}{1}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:39",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:82",
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:136"
+      ]
+    },
+    {
+      "key": "text.8412c91f42ed",
+      "value": "{0:0} с · {1} ◉ · ✓{2}/{3} · ×{4}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:204"
+      ]
+    },
+    {
+      "key": "text.84a23979f7e7",
+      "value": "Холодный: разделка и сборка ×1 · Горячий: плита ×1, разделка ×1,1, сборка ×1,4 · Универсал: всё ×1,2",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:94"
+      ]
+    },
+    {
+      "key": "text.853941b68979",
+      "value": "Кампания завершена. Все шесть вечеров позади!",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:37"
+      ]
+    },
+    {
+      "key": "text.856c08873af6",
+      "value": "Штрафы за потери",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:259"
+      ]
+    },
+    {
+      "key": "text.8577dc67d7fb",
+      "value": "Space — активная пауза; срочно — приоритет заказа; 1/2 — выбор повара. ПКМ/колесо — камера. Расстановка в смене недоступна.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:180"
+      ]
+    },
+    {
+      "key": "text.868be5f33764",
+      "value": "Действие сейчас недоступно. Проверьте план и повторите.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignController.cs:85"
+      ]
+    },
+    {
+      "key": "text.86a8f26ca109",
+      "value": "Продолжить текущую смену",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:220"
+      ]
+    },
+    {
+      "key": "text.86cc613553e9",
+      "value": "✓ Корпус и рабочая сторона свободны",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:21"
+      ]
+    },
+    {
+      "key": "text.872d9134befa",
+      "value": "Кухня пуста",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:117"
+      ]
+    },
+    {
+      "key": "text.8779b3ccbd8b",
+      "value": "Расстановка кухни",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:445"
+      ]
+    },
+    {
+      "key": "text.87c9e3d56df0",
+      "value": "\nПринимаем заказы",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:227"
+      ]
+    },
+    {
+      "key": "text.883dfa0613ec",
+      "value": "Поворот {0}° · R / Shift+R",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:29",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:33"
+      ]
+    },
+    {
+      "key": "text.886970a27c75",
+      "value": "ВЕЧЕР ЗАКОНЧЕН",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:271"
+      ]
+    },
+    {
+      "key": "text.887ca0c3bc85",
+      "value": "Покупка или выбор со склада — размещение под курсором. Esc оставит станцию на складе.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:66"
+      ]
+    },
+    {
+      "key": "text.88aeb2f37db3",
+      "value": "Выберите ровно три открытых блюда",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:234"
+      ]
+    },
+    {
+      "key": "text.88b801930504",
+      "value": "Сохранение и резервная копия не прошли проверку. Исходные данные не изменены.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignController.cs:210"
+      ]
+    },
+    {
+      "key": "text.88c76aeb3dd0",
+      "value": "Первая линия кухни",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:112"
+      ]
+    },
+    {
+      "key": "text.89454a252e28",
+      "value": "Купить · {0}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:104"
+      ]
+    },
+    {
+      "key": "text.89655d15c0c4",
+      "value": "Выберите три блюда для прогноза",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:208"
+      ]
+    },
+    {
+      "key": "text.8a40dd0bee15",
+      "value": "Команда смены",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:82"
+      ]
+    },
+    {
+      "key": "text.8a5eecd5fa51",
+      "value": "Бургер",
+      "sources": [
+        "game/Assets/RushHourKitchen/Orders/BaselineRecipes.cs:14"
+      ]
+    },
+    {
+      "key": "text.8b372c12c268",
+      "value": "Команда",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.8b6b37bf97b3",
+      "value": "Выберите повара: занятие и маршрут",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:82"
+      ]
+    },
+    {
+      "key": "text.8b82815dc5d1",
+      "value": "Уведомление · повторное нажатие скроет",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/HarnessPanel.cs:120"
+      ]
+    },
+    {
+      "key": "text.8ba7761ad684",
+      "value": "К закупке",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:139",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:64"
+      ]
+    },
+    {
+      "key": "text.8c39bb691b95",
+      "value": "Сборка",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:115",
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:446"
+      ]
+    },
+    {
+      "key": "text.8c575f05f7f8",
+      "value": "К расстановке",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:212"
+      ]
+    },
+    {
+      "key": "text.8cae42cc793a",
+      "value": "Удобная сборка",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:121"
+      ]
+    },
+    {
+      "key": "text.8db64e1b1cb1",
+      "value": "Новая кампания",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:47"
+      ]
+    },
+    {
+      "key": "text.8edfbfbacdcf",
+      "value": "Впереди",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:39"
+      ]
+    },
+    {
+      "key": "text.8f4ca65e2077",
+      "value": "Установка запрещена",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:48"
+      ]
+    },
+    {
+      "key": "text.8fbe9b75cbdf",
+      "value": "Отмена",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:103",
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:269"
+      ]
+    },
+    {
+      "key": "text.8fe6704575ee",
+      "value": "Что задерживало заказы",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:59",
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:193"
+      ]
+    },
+    {
+      "key": "text.8ff9d54d2d9d",
+      "value": "Не больше одного нового улучшения между сменами. Выберите вариант или откажитесь. Оплата — только после «Готовиться к смене».",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:23"
+      ]
+    },
+    {
+      "key": "text.906890aa10c0",
+      "value": "ХОРОШИЙ ВЕЧЕР НАЧИНАЕТСЯ С ПЛАНА",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:99"
+      ]
+    },
+    {
+      "key": "text.9285a1435290",
+      "value": "Закупка по прогнозу",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:168"
+      ]
+    },
+    {
+      "key": "text.92bec875e11b",
+      "value": "Деньги смены",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:254"
+      ]
+    },
+    {
+      "key": "text.9315a16783c9",
+      "value": "К оплате",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:170",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:284"
+      ]
+    },
+    {
+      "key": "text.9392bfa0d787",
+      "value": "Фиксированная станция",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:218",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:115"
+      ]
+    },
+    {
+      "key": "text.93d8aae664e5",
+      "value": "Гость ждёт",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:254"
+      ]
+    },
+    {
+      "key": "text.9460bb6affcb",
+      "value": "Проведите идеальный вечер",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:204"
+      ]
+    },
+    {
+      "key": "text.951d33c59292",
+      "value": "Сохранить больше денег на продукты",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:123"
+      ]
+    },
+    {
+      "key": "text.953ca7405c65",
+      "value": "СМЕНА {0}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:245"
+      ]
+    },
+    {
+      "key": "text.95840751bfdd",
+      "value": "Контекстный попап",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/HarnessPanel.cs:101"
+      ]
+    },
+    {
+      "key": "text.968ca3b9d820",
+      "value": "Нужен продукт",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:448"
+      ]
+    },
+    {
+      "key": "text.9711c94cb9aa",
+      "value": "Выбрано {0} из 3 · ожидается {1} заказов.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:205"
+      ]
+    },
+    {
+      "key": "text.97426fc18a85",
+      "value": "Это место занято или перекрывает рабочий подход.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignController.cs:85"
+      ]
+    },
+    {
+      "key": "text.97f4a055a3c8",
+      "value": "Попробуем другой план",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:57",
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:191",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:247"
+      ]
+    },
+    {
+      "key": "text.983511be9951",
+      "value": "Проверьте подготовку",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:110"
+      ]
+    },
+    {
+      "key": "text.98385d8363f8",
+      "value": "Сохранение результата отменено. Повторите запись или разрешите игру без сохранения.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignController.cs:290"
+      ]
+    },
+    {
+      "key": "text.984c5d57e170",
+      "value": "{0} из 2",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:101"
+      ]
+    },
+    {
+      "key": "text.985b5e0f2ccf",
+      "value": "Настройки",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:104",
+        "game/Assets/RushHourKitchen/UI/Resources/GameScreen.uxml:text",
+        "game/Assets/RushHourKitchen/UI/Resources/GameSettings.uxml:text",
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.98e43981f301",
+      "value": "Выдача закреплена в стене",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:21"
+      ]
+    },
+    {
+      "key": "text.98ef8ed90f74",
+      "value": "Цена {0} · продукты {1}\n{2}\n",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:208"
+      ]
+    },
+    {
+      "key": "text.996d33152c52",
+      "value": "Нет задач",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:448"
+      ]
+    },
+    {
+      "key": "text.997ab0d1c656",
+      "value": "{0} · цель {1}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.LayoutDemand.cs:26"
+      ]
+    },
+    {
+      "key": "text.9a885083e026",
+      "value": "Начать заново",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:269"
+      ]
+    },
+    {
+      "key": "text.9ac26d16d02d",
+      "value": "Холодильник",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/EquipmentRules.cs:21",
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:446"
+      ]
+    },
+    {
+      "key": "text.9bb577c878e9",
+      "value": "Без покупки",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:28"
+      ]
+    },
+    {
+      "key": "text.9bc6e4a80208",
+      "value": "В приоритете",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:255"
+      ]
+    },
+    {
+      "key": "text.9bded379cae6",
+      "value": "Только холодные блюда. Два окна выдачи; заказы закреплены за своим окном.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs:23"
+      ]
+    },
+    {
+      "key": "text.9c27c381dd8b",
+      "value": "Сохраняем…",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:69"
+      ]
+    },
+    {
+      "key": "text.9c7dd4f17cbe",
+      "value": "Нет доступного пути: {0}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:454"
+      ]
+    },
+    {
+      "key": "text.9cc99f70f514",
+      "value": "{0} заказов",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:225"
+      ]
+    },
+    {
+      "key": "text.9e1aadbee820",
+      "value": "Выберите ровно три блюда для прогноза.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:282"
+      ]
+    },
+    {
+      "key": "text.9e3d0f3ffdd6",
+      "value": "<line-height=23.56px>Выберите меню, распределите работу и превратите маленькую кухню в слаженную команду.</line-height>",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:100"
+      ]
+    },
+    {
+      "key": "text.9e4d256050a3",
+      "value": "Пропустить обучение",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:116"
+      ]
+    },
+    {
+      "key": "text.9f023910f405",
+      "value": "\nВ стоп-листе",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:227"
+      ]
+    },
+    {
+      "key": "text.a08cbcbf0e76",
+      "value": "НЕ СОХРАНЕНО",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:69"
+      ]
+    },
+    {
+      "key": "text.a12608d41a6d",
+      "value": "Расстановка доступна при подготовке кухни",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/EquipmentRules.cs:49"
+      ]
+    },
+    {
+      "key": "text.a18f6672c98c",
+      "value": "Шесть вечеров. Новые рецепты открываются после успешных смен 2, 3 и 4. Звёзды не блокируют продолжение.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:37"
+      ]
+    },
+    {
+      "key": "text.a1a3329346ab",
+      "value": "Сборка быстрее на 20%",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:123"
+      ]
+    },
+    {
+      "key": "text.a1bc0047d8fe",
+      "value": "Стоп-лист",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:76"
+      ]
+    },
+    {
+      "key": "text.a2011a92f0f1",
+      "value": "Миша",
+      "sources": [
+        "game/Assets/RushHourKitchen/Staff/StaffRoster.cs:10"
+      ]
+    },
+    {
+      "key": "text.a266e61f56a0",
+      "value": "Деньги: {0}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:90"
+      ]
+    },
+    {
+      "key": "text.a2d14b7f3a41",
+      "value": "До смены: {0}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:218"
+      ]
+    },
+    {
+      "key": "text.a37e07c843c5",
+      "value": "Нужно оставить деньги на продукты и обязательное оборудование",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/EquipmentRules.cs:42"
+      ]
+    },
+    {
+      "key": "text.a38c68d9248b",
+      "value": "ЛКМ — поставить · Esc — отменить · R / Shift+R — поворот · Стрелки — шаг",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:40"
+      ]
+    },
+    {
+      "key": "text.a3e80cfdedaa",
+      "value": "Нужно восстановить данные или подтвердить режим без сохранения.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignController.cs:108"
+      ]
+    },
+    {
+      "key": "text.a412d802e984",
+      "value": "ЗВУК И ИНТЕРФЕЙС",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/GameSettings.uxml:text"
+      ]
+    },
+    {
+      "key": "text.a42aee58d60a",
+      "value": "Продолжить",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:129",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:219",
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.a47b88680fed",
+      "value": "Выдано {0} заказов · цель {1}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:247"
+      ]
+    },
+    {
+      "key": "text.a4a216f4941f",
+      "value": "Общая UI-система · демонстрация",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.a5e565d34592",
+      "value": "КАМПАНИЯ · ШЕСТЬ СМЕН",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:271"
+      ]
+    },
+    {
+      "key": "text.a64f9e3cf84d",
+      "value": "Действие недоступно на этом этапе",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:234"
+      ]
+    },
+    {
+      "key": "text.a89f6ab6aaf0",
+      "value": "Недостаточно денег: сохраните минимум на продукты.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignController.cs:85"
+      ]
+    },
+    {
+      "key": "text.a8b545dcea3f",
+      "value": "Гость скоро уйдёт",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:254"
+      ]
+    },
+    {
+      "key": "text.a939ae104bb0",
+      "value": "продукт",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:150"
+      ]
+    },
+    {
+      "key": "text.a9c87413e02f",
+      "value": "Оплатить и к расстановке",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:151",
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:212"
+      ]
+    },
+    {
+      "key": "text.aa12c6fb81d2",
+      "value": "Холодный вечер",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs:17",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:203"
+      ]
+    },
+    {
+      "key": "text.ab08ff2cb152",
+      "value": "Закупить по прогнозу",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:150"
+      ]
+    },
+    {
+      "key": "text.ab43ceb5a1a9",
+      "value": "Выберите двух разных поваров.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignController.cs:85"
+      ]
+    },
+    {
+      "key": "text.abad8eaafef2",
+      "value": "Холодный сэндвич",
+      "sources": [
+        "game/Assets/RushHourKitchen/Orders/PlanningRecipes.cs:13"
+      ]
+    },
+    {
+      "key": "text.ae4d981ef0e4",
+      "value": "Нужны продукты минимум на одну порцию каждого блюда",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:234"
+      ]
+    },
+    {
+      "key": "text.af30f432b657",
+      "value": "Нет нужного навыка",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:448"
+      ]
+    },
+    {
+      "key": "text.b0e6bb40dbdb",
+      "value": "{0} × {1} клетки",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:114"
+      ]
+    },
+    {
+      "key": "text.b1a673b16c02",
+      "value": "До подтверждения следующей подготовки можно переиграть этот вечер: новый результат заменит прежний, выручка не суммируется.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:62"
+      ]
+    },
+    {
+      "key": "text.b21f4b69b58e",
+      "value": "Смена {0}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:39",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:72"
+      ]
+    },
+    {
+      "key": "text.b29165de787d",
+      "value": "Изменить план",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:31"
+      ]
+    },
+    {
+      "key": "text.b357922e80a8",
+      "value": "Выберите двух поваров",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:110",
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:454"
+      ]
+    },
+    {
+      "key": "text.b3636274d19b",
+      "value": "Холодный · разделка, сборка",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:239"
+      ]
+    },
+    {
+      "key": "text.b3fbdbaa0a76",
+      "value": "Спрос: {0}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.LayoutDemand.cs:30"
+      ]
+    },
+    {
+      "key": "text.b4200088228f",
+      "value": "Подберём ингредиенты для четырёх порций каждого выбранного блюда. Количества можно изменить.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:168"
+      ]
+    },
+    {
+      "key": "text.b459ff8f254e",
+      "value": "Завершено",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:216"
+      ]
+    },
+    {
+      "key": "text.b5438138d294",
+      "value": "Прогресс этого сеанса может потеряться при перезагрузке. Исходное сохранение не будет автоматически перезаписано. Вы можете отменить и повторить сохранение позже.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:102"
+      ]
+    },
+    {
+      "key": "text.b54bffa1cfd8",
+      "value": "На складе: {0}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:287"
+      ]
+    },
+    {
+      "key": "text.b7eddaef578c",
+      "value": "Идёт: {0}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:151"
+      ]
+    },
+    {
+      "key": "text.b8ba32951d03",
+      "value": "Закрыть верхнее окно",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/HarnessPanel.cs:93"
+      ]
+    },
+    {
+      "key": "text.b988f822814a",
+      "value": "Минимум два горячих блюда. Остров разделяет маршруты; следите за очередью у плиты.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs:21"
+      ]
+    },
+    {
+      "key": "text.ba5616c97284",
+      "value": "Станция занята",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:448"
+      ]
+    },
+    {
+      "key": "text.ba92736a21d1",
+      "value": "Ждали занятую станцию",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:262"
+      ]
+    },
+    {
+      "key": "text.baa89aa284ae",
+      "value": "Наблюдать за поваром: занятие и маршрут. Задания назначаются автоматически.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:106"
+      ]
+    },
+    {
+      "key": "text.babbcdd538d1",
+      "value": "Операция выполняется; доля неизвестна…",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/ToolkitUiHost.cs:110"
+      ]
+    },
+    {
+      "key": "text.bb120f6fa2c2",
+      "value": "Проблема сохранения",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:87"
+      ]
+    },
+    {
+      "key": "text.bbec594f0f4a",
+      "value": "Соберите холодные линии к двум выдачам",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:204"
+      ]
+    },
+    {
+      "key": "text.bccd7c534913",
+      "value": "Откройте «Установить оборудование»: покупка сразу включает размещение под курсором. ЛКМ — поставить, R — повернуть, Esc — оставить на складе. Синий подход должен оставаться свободным.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:112"
+      ]
+    },
+    {
+      "key": "text.be0e705ced81",
+      "value": "Цена",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:166"
+      ]
+    },
+    {
+      "key": "text.be0fdd0fd8c2",
+      "value": "Установить свободный экземпляр со склада без оплаты",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:105"
+      ]
+    },
+    {
+      "key": "text.be517dba6cd0",
+      "value": "Масштаб интерфейса",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/GameSettings.uxml:text"
+      ]
+    },
+    {
+      "key": "text.beed916e0d44",
+      "value": "Выберите место на кухне · Esc отменить",
+      "sources": [
+        "game/Assets/RushHourKitchen/Input/PlayableInputRouter.cs:151"
+      ]
+    },
+    {
+      "key": "text.bf36cd229a66",
+      "value": "Начать новую кампанию?",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:268"
+      ]
+    },
+    {
+      "key": "text.bf381e8cb717",
+      "value": "Подход — синяя клетка перед станцией.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:217"
+      ]
+    },
+    {
+      "key": "text.bf83b3e8daff",
+      "value": "Проверьте выбранный план",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:454"
+      ]
+    },
+    {
+      "key": "text.c0e0022177a6",
+      "value": "Один наплыв заказов. Срочный приоритет помогает выбрать следующий заказ.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs:20"
+      ]
+    },
+    {
+      "key": "text.c12efef5b65c",
+      "value": "Суп",
+      "sources": [
+        "game/Assets/RushHourKitchen/Orders/BaselineRecipes.cs:15"
+      ]
+    },
+    {
+      "key": "text.c1f8c554a694",
+      "value": "Два наплыва и два окна выдачи. Выберите холодные и горячие блюда.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs:24"
+      ]
+    },
+    {
+      "key": "text.c21f5d99a335",
+      "value": "Минимум для запуска: {0}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:90"
+      ]
+    },
+    {
+      "key": "text.c2c61722545d",
+      "value": "Овощи",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:35"
+      ]
+    },
+    {
+      "key": "text.c33691a3ee09",
+      "value": "Архитектурный стенд, не игровая смена",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.c3f068111f7a",
+      "value": "Станция недоступна на складе",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/EquipmentRules.cs:51"
+      ]
+    },
+    {
+      "key": "text.c530faf11d71",
+      "value": "Новый scope",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.c5a2ccac7fd2",
+      "value": "Назад к стенду",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/HarnessPanel.cs:111"
+      ]
+    },
+    {
+      "key": "text.c86d89b1586d",
+      "value": "Отмена запрошена; ждём завершения операции…",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/ToolkitUiHost.cs:109"
+      ]
+    },
+    {
+      "key": "text.c8c2a410933f",
+      "value": "Рабочий подход перекрыт",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:234"
+      ]
+    },
+    {
+      "key": "text.c91be5960b82",
+      "value": "К улучшениям",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:170"
+      ]
+    },
+    {
+      "key": "text.c956ca6786d9",
+      "value": "Недостаточно денег",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:234"
+      ]
+    },
+    {
+      "key": "text.ca97188d1b65",
+      "value": "{0} · 5 × 4 м",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:121"
+      ]
+    },
+    {
+      "key": "text.cabbf870c24d",
+      "value": "Проверьте продукты и проходы, затем начните смену. Подсказки можно пропустить — решения остаются за вами.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:112"
+      ]
+    },
+    {
+      "key": "text.cb2a66f60fcc",
+      "value": "Зарплата и расходы",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:259"
+      ]
+    },
+    {
+      "key": "text.cb3772d2c979",
+      "value": "Когда у станции появится работа, выберите её. Инспектор показывает занятость, очередь и причину ожидания.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:112"
+      ]
+    },
+    {
+      "key": "text.cb5e79ff2775",
+      "value": "РАЗМЕЩЕНИЕ",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:28"
+      ]
+    },
+    {
+      "key": "text.cd59c9f2b374",
+      "value": "Без нового улучшения",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:121"
+      ]
+    },
+    {
+      "key": "text.ce417885d126",
+      "value": "{0} в работе",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:239"
+      ]
+    },
+    {
+      "key": "text.ce4fdfcc8fb9",
+      "value": "После выбора останется {0} ◉. Минимум на недостающие продукты: {1} ◉.\nОриентир на четыре порции каждого блюда: {2} ◉. ",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:82"
+      ]
+    },
+    {
+      "key": "text.ce59d7f89d45",
+      "value": "ХРАНЕНИЕ",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:113"
+      ]
+    },
+    {
+      "key": "text.ce5f75bb0ac9",
+      "value": "Выдано {0} / {1}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Controls/ServiceHud.cs:30"
+      ]
+    },
+    {
+      "key": "text.cebe5b8d9390",
+      "value": "Переиграть завершённую",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:32"
+      ]
+    },
+    {
+      "key": "text.ceca0b6fe220",
+      "value": "Плита",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/EquipmentRules.cs:21",
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:115",
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:446"
+      ]
+    },
+    {
+      "key": "text.cf14263e5662",
+      "value": "Владелец — верхнее окно или экран. Esc сначала закрывает попап.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/HarnessPanel.cs:101"
+      ]
+    },
+    {
+      "key": "text.cf3c91cee3bf",
+      "value": "Вечер открытия",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs:17",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:203"
+      ]
+    },
+    {
+      "key": "text.d04269187100",
+      "value": "Место занято или перекрывает рабочий подход",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:234"
+      ]
+    },
+    {
+      "key": "text.d04cfd9e2bb5",
+      "value": "Улучшения кухни",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:445"
+      ]
+    },
+    {
+      "key": "text.d0c68441253c",
+      "value": "Одиночная игра · Активная пауза",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:104"
+      ]
+    },
+    {
+      "key": "text.d11f55d19b11",
+      "value": "БЕЗ СОХРАНЕНИЯ",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:69"
+      ]
+    },
+    {
+      "key": "text.d2743c632270",
+      "value": "ПКМ — камера; колесо — масштаб. Пробел — пауза без фокуса UI. Esc — верхний слой.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.d2f0074cf682",
+      "value": "Подсказка: колесо над кухней меняет масштаб",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/HarnessPanel.cs:120"
+      ]
+    },
+    {
+      "key": "text.d3f330963c6a",
+      "value": "Бульон",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:35"
+      ]
+    },
+    {
+      "key": "text.d4372b5d65c1",
+      "value": "ВЫДАЧА",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:113"
+      ]
+    },
+    {
+      "key": "text.d468d25b0de5",
+      "value": "Разделка быстрее на 20%",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:123"
+      ]
+    },
+    {
+      "key": "text.d4952f742304",
+      "value": "Загрузка контента",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/HarnessPanel.cs:168"
+      ]
+    },
+    {
+      "key": "text.d59bce3eec34",
+      "value": "Операции у станций",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:262"
+      ]
+    },
+    {
+      "key": "text.d5aad85a1e9b",
+      "value": "\nОткроется в кампании",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:136"
+      ]
+    },
+    {
+      "key": "text.d67b5585e188",
+      "value": "Станция",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:453"
+      ]
+    },
+    {
+      "key": "text.d75fb54de011",
+      "value": "Выдача · запад",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:49"
+      ]
+    },
+    {
+      "key": "text.d831c030e3c6",
+      "value": "Пауза после ухода из вкладки. Нажмите «Продолжить».",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:450"
+      ]
+    },
+    {
+      "key": "text.d8a8223e131d",
+      "value": "Поставьте или поверните стол. Синий подход должен оставаться свободным: сюда придёт повар.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:112"
+      ]
+    },
+    {
+      "key": "text.d9117ac8a8c2",
+      "value": "Закрыть попап",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/HarnessPanel.cs:102"
+      ]
+    },
+    {
+      "key": "text.d927f2a519f7",
+      "value": "Два окна выдачи",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignKitchenConfigurations.cs:13"
+      ]
+    },
+    {
+      "key": "text.d96eef0fb248",
+      "value": "Проверьте продукты, состав команды и доступность станций",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:110"
+      ]
+    },
+    {
+      "key": "text.da92bab0df46",
+      "value": "Операция завершилась ошибкой",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/ToolkitUiHost.cs:110"
+      ]
+    },
+    {
+      "key": "text.db5b1cf78ad4",
+      "value": "\n{0}×{1} клеток · {2}°\n",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:217"
+      ]
+    },
+    {
+      "key": "text.dbf991d8de5f",
+      "value": "Ингредиент",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:166"
+      ]
+    },
+    {
+      "key": "text.ddfd1a32b411",
+      "value": "На складе: {0} · На кухне: {1}{2}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:103"
+      ]
+    },
+    {
+      "key": "text.de3bd43d68b8",
+      "value": "Сохраняем прогресс",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:96"
+      ]
+    },
+    {
+      "key": "text.de90cb6daabb",
+      "value": "Проверьте выбранные данные и повторите действие",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:234"
+      ]
+    },
+    {
+      "key": "text.df2195d8be81",
+      "value": "Покупка недоступна",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:97"
+      ]
+    },
+    {
+      "key": "text.dfccb65ce5e7",
+      "value": "Выберите три блюда",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:111",
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:454"
+      ]
+    },
+    {
+      "key": "text.e06279aff66f",
+      "value": "Потеряно {0}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Controls/ServiceHud.cs:30"
+      ]
+    },
+    {
+      "key": "text.e18d0be44cfb",
+      "value": "Нет пути к обязательной станции. Проверьте проходы и состав команды",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:234"
+      ]
+    },
+    {
+      "key": "text.e2ce86b38fd5",
+      "value": "Понятно",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:116"
+      ]
+    },
+    {
+      "key": "text.e32d31faf37a",
+      "value": "Кухня с островом",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignKitchenConfigurations.cs:13"
+      ]
+    },
+    {
+      "key": "text.e3cf1a7962b4",
+      "value": "Выберите ровно двух разных поваров",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:234"
+      ]
+    },
+    {
+      "key": "text.e40cdaf20123",
+      "value": "Убрать все переносимые станции на постоянный склад",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:58"
+      ]
+    },
+    {
+      "key": "text.e43b5bcb915f",
+      "value": "Сбросить план",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:163"
+      ]
+    },
+    {
+      "key": "text.e49c08aefd69",
+      "value": "Выберите место · ЛКМ поставить · Esc отменить",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:21"
+      ]
+    },
+    {
+      "key": "text.e5c1f599952c",
+      "value": "План готов к запуску",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:110"
+      ]
+    },
+    {
+      "key": "text.e5cea8e600c9",
+      "value": "СБОРКА",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:113"
+      ]
+    },
+    {
+      "key": "text.e6106ff91714",
+      "value": "ОБОРУДОВАНИЕ",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:117"
+      ]
+    },
+    {
+      "key": "text.e666a1f5f6f7",
+      "value": "Не удалось сохранить. Продолжение возможно только после согласия на режим без сохранения.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignController.cs:225"
+      ]
+    },
+    {
+      "key": "text.e66b945a2d41",
+      "value": "Открыты настройки. Закройте их, чтобы продолжить.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:450"
+      ]
+    },
+    {
+      "key": "text.e6742a31c4c1",
+      "value": "Отменено; экран сохранён",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/HarnessPanel.cs:172"
+      ]
+    },
+    {
+      "key": "text.e68b34b08a0a",
+      "value": "✓ Можно поставить · ЛКМ подтвердить",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:20"
+      ]
+    },
+    {
+      "key": "text.e6be02acc133",
+      "value": "Кампания",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:130"
+      ]
+    },
+    {
+      "key": "text.e6e93c98804e",
+      "value": "Расстановка доступна только при подготовке кухни",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:216"
+      ]
+    },
+    {
+      "key": "text.e77433d1adbd",
+      "value": "Сырьё {0}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Controls/RecipeEconomics.cs:24"
+      ]
+    },
+    {
+      "key": "text.e7d5e0d9b1d3",
+      "value": "Потери — принятые заказы без выдачи. Не принято — отказ в новой заявке.\nРасход сырья: {0} — уже входит в закупку.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:260"
+      ]
+    },
+    {
+      "key": "text.e842ab577fdd",
+      "value": "Нельзя установить здесь",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:20"
+      ]
+    },
+    {
+      "key": "text.e89bf001e30a",
+      "value": "Поворот {0}°",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:115"
+      ]
+    },
+    {
+      "key": "text.e8a25ca57953",
+      "value": "Восстановление использует только проверенную копию. Режим без сохранения может потерять прогресс при перезагрузке.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:44"
+      ]
+    },
+    {
+      "key": "text.ea4361602090",
+      "value": "Закрыть настройки",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.eb5bda980973",
+      "value": "Обеденный поток",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs:17",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:203"
+      ]
+    },
+    {
+      "key": "text.eb764d9b9dc8",
+      "value": "Мышь — перенос · Стрелки — шаг · R / Shift+R — поворот · ПКМ — камера · Колесо — масштаб",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:40",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:61"
+      ]
+    },
+    {
+      "key": "text.eb9946b15efd",
+      "value": "Повторить чтение",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:46"
+      ]
+    },
+    {
+      "key": "text.eba0254cb6ac",
+      "value": "Выдача",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/EquipmentRules.cs:21",
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:446"
+      ]
+    },
+    {
+      "key": "text.ebceb83c15cd",
+      "value": "Склад заполнен",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/EquipmentRules.cs:42"
+      ]
+    },
+    {
+      "key": "text.ec1e87c85f71",
+      "value": "Недостаточно денег. Уменьшите количество продуктов или измените меню.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:286"
+      ]
+    },
+    {
+      "key": "text.ecbce39c7432",
+      "value": "Встроено в стену",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:114"
+      ]
+    },
+    {
+      "key": "text.ecf35336b62c",
+      "value": "Окно выдачи закреплено в стене",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/PlayableSession.cs:234"
+      ]
+    },
+    {
+      "key": "text.ecfbc3496ac4",
+      "value": "Салат",
+      "sources": [
+        "game/Assets/RushHourKitchen/Orders/BaselineRecipes.cs:13"
+      ]
+    },
+    {
+      "key": "text.ed575c68375e",
+      "value": "Выбор смены",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:103"
+      ]
+    },
+    {
+      "key": "text.edf5551cefee",
+      "value": "Вложенное окно",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/HarnessPanel.cs:92",
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.ef05d57959cf",
+      "value": "Готово",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:72",
+        "game/Assets/RushHourKitchen/UI/Resources/GameSettings.uxml:text"
+      ]
+    },
+    {
+      "key": "text.ef6f31ba424c",
+      "value": "Закупка продуктов",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:445",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:259"
+      ]
+    },
+    {
+      "key": "text.efd2896ec635",
+      "value": "Выбери меню. Организуй кухню. Справься с вечерним потоком.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:126"
+      ]
+    },
+    {
+      "key": "text.efe46aad89e5",
+      "value": "ПОДГОТОВКА",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:113"
+      ]
+    },
+    {
+      "key": "text.eff051ee7437",
+      "value": "Выдано заказов",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:258"
+      ]
+    },
+    {
+      "key": "text.f029f720f887",
+      "value": "Восстановить резервную копию",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:45"
+      ]
+    },
+    {
+      "key": "text.f02c13c4e4af",
+      "value": "Горячий",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:87"
+      ]
+    },
+    {
+      "key": "text.f0509dc7a30e",
+      "value": "Нет пути",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:448"
+      ]
+    },
+    {
+      "key": "text.f0c48e57eef5",
+      "value": "Покупки доступны при подготовке текущей смены",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/EquipmentRules.cs:42"
+      ]
+    },
+    {
+      "key": "text.f11831f7e816",
+      "value": "! {0}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Equipment.cs:20"
+      ]
+    },
+    {
+      "key": "text.f25b2ceba8a5",
+      "value": "{0}{1}{2}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:217"
+      ]
+    },
+    {
+      "key": "text.f56a7166d5fe",
+      "value": "К оплате: {0}{1}",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.cs:205"
+      ]
+    },
+    {
+      "key": "text.f5d824c77847",
+      "value": "Универсал",
+      "sources": [
+        "game/Assets/RushHourKitchen/Presentation/PlayableKitchenView.cs:157",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:87",
+        "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:89"
+      ]
+    },
+    {
+      "key": "text.f5ed30fbe793",
+      "value": "Откройте расстановку кухни",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignSession.cs:151"
+      ]
+    },
+    {
+      "key": "text.f7672879bdef",
+      "value": "Резерв достаточен; стоимость спишется при подтверждении.",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:82"
+      ]
+    },
+    {
+      "key": "text.f9e62848b45d",
+      "value": "Овощное рагу",
+      "sources": [
+        "game/Assets/RushHourKitchen/Orders/BaselineRecipes.cs:17"
+      ]
+    },
+    {
+      "key": "text.fadec38270d9",
+      "value": "Выбрано {0} из 3",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:273"
+      ]
+    },
+    {
+      "key": "text.fba7e14c8c45",
+      "value": "Сырный салат",
+      "sources": [
+        "game/Assets/RushHourKitchen/Orders/BaselineRecipes.cs:18"
+      ]
+    },
+    {
+      "key": "text.fbdf6a77f237",
+      "value": "Сбой / повтор",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/Resources/HarnessScreen.uxml:text"
+      ]
+    },
+    {
+      "key": "text.fca34a89f1cb",
+      "value": "Не принято заявок",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:258"
+      ]
+    },
+    {
+      "key": "text.fd328402539c",
+      "value": "Продолжить без сохранения?",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:102"
+      ]
+    },
+    {
+      "key": "text.feffaaff8c42",
+      "value": "Острый инструмент",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:121"
+      ]
+    },
+    {
+      "key": "text.ffcd776d97ea",
+      "value": "Прогресс требует внимания",
+      "sources": [
+        "game/Assets/RushHourKitchen/UI/GamePanel.Campaign.cs:44"
+      ]
+    },
+    {
+      "key": "text.c9bbdd70b346",
+      "value": "Rush Hour Kitchen — управление кухней",
+      "sources": [
+        "WebGLTemplates/G4/index.html"
+      ]
+    },
+    {
+      "key": "text.46364f1d29de",
+      "value": "Загрузка кухни…",
+      "sources": [
+        "WebGLTemplates/G4/index.html"
+      ]
+    },
+    {
+      "key": "text.884ec7a9522d",
+      "value": "Не удалось запустить игру.\n",
+      "sources": [
+        "WebGLTemplates/G4/index.html"
+      ]
+    },
+    {
+      "key": "text.0932dbade1d9",
+      "value": "Не загружен Unity loader. Проверьте адрес и файлы сборки.",
+      "sources": [
+        "WebGLTemplates/G4/index.html"
+      ]
+    },
+    {
+      "key": "text.b2401e83de35",
+      "value": "Загрузка кухни: {0}%",
+      "sources": [
+        "WebGLTemplates/G4/index.html"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "locale": "ru",
+      "profile": "default",
+      "slot": "logo",
+      "resourcePath": "UIReference/TitleWordmark"
+    }
+  ]
+}

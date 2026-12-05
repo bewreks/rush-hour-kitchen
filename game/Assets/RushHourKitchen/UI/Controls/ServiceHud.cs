@@ -7,9 +7,11 @@ namespace RHK.UI.Controls
     /// <summary>Source shift header values, kept separate for layout and readable counters.</summary>
     public sealed class ServiceHud:VisualElement
     {
+        private readonly RHK.Localization.ILocalization localization;
         private readonly Label money,time,delivered,lost;
-        public ServiceHud(Func<string,Sprite> icon)
+        public ServiceHud(Func<string,Sprite> icon,RHK.Localization.ILocalization localization=null)
         {
+            this.localization=localization??RHK.Localization.LocalizationCatalog.Russian();
             name="service-hud";AddToClassList("service-hud");
             var values=new VisualElement();values.AddToClassList("service-hud-values");Add(values);
             money=Value(values,"service-money","service-hud-value",icon("icon.coin"));
@@ -27,7 +29,7 @@ namespace RHK.UI.Controls
         public void SetValues(int budget,int seconds,int served,int goal,int failed)
         {
             money.text=budget.ToString();time.text=(seconds/60).ToString("00")+":"+(seconds%60).ToString("00");
-            delivered.text="Выдано "+served+" / "+goal;lost.text="Потеряно "+failed;
+            delivered.text=localization.Text("text.ce5f75bb0ac9", served, goal);lost.text=localization.Text("text.e06279aff66f", failed);
         }
     }
 }

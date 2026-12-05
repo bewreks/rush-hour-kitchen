@@ -154,7 +154,7 @@ namespace RHK.Presentation
             foreach(var assignment in snapshot.Shift.CrewAssignments)
             {
                 var option=snapshot.Crew.First(c=>c.Id==assignment.ChefId);string modelId=option.ModelId;
-                if(option.Skills.StartsWith("Универсал")&&assignment.ChefId==snapshot.Shift.CrewAssignments.Last().ChefId)modelId="chef-cook";
+                if(option.Specialization==RHK.Staff.Contracts.ChefSkill.Universal&&assignment.ChefId==snapshot.Shift.CrewAssignments.Last().ChefId)modelId="chef-cook";
                 if(!chefs.TryGetValue(assignment.ChefId,out var instance)||chefModels[assignment.ChefId]!=modelId)
                 {
                     if(instance!=null)UnityEngine.Object.Destroy(instance);

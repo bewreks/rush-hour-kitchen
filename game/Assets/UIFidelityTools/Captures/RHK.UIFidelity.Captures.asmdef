@@ -14,7 +14,8 @@
     "RHK.UI",
     "RHK.UI.Navigation",
     "RHK.Presentation",
-    "RHK.Persistence"
+    "RHK.Persistence",
+    "RHK.Localization"
   ],
   "optionalUnityReferences": [
     "TestAssemblies"

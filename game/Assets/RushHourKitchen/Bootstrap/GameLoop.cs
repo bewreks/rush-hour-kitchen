@@ -23,6 +23,7 @@ namespace RHK.Bootstrap
         private readonly Camera camera;
         private readonly PlayableSceneAssets assets;
         private readonly IUiArtwork artwork;
+        private readonly RHK.Localization.ILocalization localization;
         private readonly GameAudioObserver audioObserver;
         private readonly GamePerformanceSampler sampler=new GamePerformanceSampler();
         private GameObject uiObject;
@@ -39,8 +40,8 @@ namespace RHK.Bootstrap
         private bool disposed,prepared,active;
         public GamePanel Ui=>panel;
         public PlayableKitchenView World=>world;
-        public GameLoop(GameShiftLifetimeScope owner,GameCampaignLifetimeScope campaign,GameAppLifetimeScope app,IPlayableSession session,IGameAudio audio,ISettingsRepository preferences,ICameraNavigation navigation,Camera camera,PlayableSceneAssets assets,IAccessibilitySettingsRepository accessibility,IUiArtwork artwork=null)
-        {this.artwork=artwork;this.owner=owner;this.campaign=campaign;this.app=app;this.session=session;this.audio=audio;this.preferences=preferences;this.navigation=navigation;this.camera=camera;this.assets=assets;this.accessibility=accessibility;audioObserver=new GameAudioObserver(audio);}
+        public GameLoop(GameShiftLifetimeScope owner,GameCampaignLifetimeScope campaign,GameAppLifetimeScope app,IPlayableSession session,IGameAudio audio,ISettingsRepository preferences,ICameraNavigation navigation,Camera camera,PlayableSceneAssets assets,IAccessibilitySettingsRepository accessibility,IUiArtwork artwork=null,RHK.Localization.ILocalization localization=null)
+        {this.localization=localization??RHK.Localization.LocalizationCatalog.Russian();this.artwork=artwork;this.owner=owner;this.campaign=campaign;this.app=app;this.session=session;this.audio=audio;this.preferences=preferences;this.navigation=navigation;this.camera=camera;this.assets=assets;this.accessibility=accessibility;audioObserver=new GameAudioObserver(audio);}
         public void Start()=>Prepare();
         public void Prepare()
         {
@@ -56,8 +57,8 @@ namespace RHK.Bootstrap
             var document=uiObject.AddComponent<UIDocument>();settings=UnityEngine.Object.Instantiate(Resources.Load<PanelSettings>("GamePanelSettings"));document.panelSettings=settings;document.visualTreeAsset=Resources.Load<VisualTreeAsset>("GameRoot");
             document.rootVisualElement.style.display=DisplayStyle.None;
             viewportScale=new ViewportUiScale(settings);
-            panel=new GamePanel(document.rootVisualElement,session,audio,()=>app.NewCampaign(),()=>campaign.Retry(),preferences,viewportScale.SetPreferred,accessibility,true,campaign.Controller,artwork);
-            input=new PlayableInputRouter(session,panel,world,navigation,audio,campaign.Controller);prepared=true;
+            panel=new GamePanel(document.rootVisualElement,session,audio,()=>app.NewCampaign(),()=>campaign.Retry(),preferences,viewportScale.SetPreferred,accessibility,true,campaign.Controller,artwork,localization);
+            input=new PlayableInputRouter(session,panel,world,navigation,audio,campaign.Controller,localization);prepared=true;
             // Validate the initial view before replacement is committed. It stays
             // hidden and its reader never polls until Activate.
             world.Render(state);world.Root.gameObject.SetActive(false);

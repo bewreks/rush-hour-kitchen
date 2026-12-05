@@ -6,7 +6,8 @@
     "RHK.Application.Contracts",
     "Unity.InputSystem",
     "RHK.Kitchen.Contracts",
-    "RHK.Staff.Contracts"
+    "RHK.Staff.Contracts",
+    "RHK.Localization"
   ],
   "autoReferenced": true,
   "noEngineReferences": false

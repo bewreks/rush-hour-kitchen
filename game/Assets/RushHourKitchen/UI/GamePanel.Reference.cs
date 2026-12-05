@@ -96,18 +96,18 @@ namespace RHK.UI
             var old=content.Q(className:"center-card");if(old==null)return;
             var buttons=old.Query<Button>().ToList();old.Clear();old.RemoveFromClassList("center-card");old.AddToClassList("home-layout");
             var copy=new VisualElement();copy.AddToClassList("home-copy");old.Add(copy);
-            Text(copy,"ХОРОШИЙ ВЕЧЕР НАЧИНАЕТСЯ С ПЛАНА","eyebrow");var logoWrap=new VisualElement();logoWrap.AddToClassList("home-logo-wrap");copy.Add(logoWrap);logoWrap.Add(Art("logo","home-logo",326,165));
-            Text(copy,"<line-height=23.56px>Выберите меню, распределите работу и превратите маленькую кухню в слаженную команду.</line-height>","home-intro");
+            Text(copy,localization.Text("text.906890aa10c0"),"eyebrow");var logoWrap=new VisualElement();logoWrap.AddToClassList("home-logo-wrap");copy.Add(logoWrap);logoWrap.Add(Art("logo","home-logo",326,165));
+            Text(copy,localization.Text("text.9e3d0f3ffdd6"),"home-intro");
             var homeActions=new VisualElement();homeActions.AddToClassList("home-actions");copy.Add(homeActions);
             var continuation=buttons.FirstOrDefault(b=>b.name=="continue-game");if(continuation!=null)homeActions.Add(continuation);
-            foreach(var button in buttons.Where(b=>b!=continuation)){if(button.name=="campaign-progress")button.text="Выбор смены";homeActions.Add(button);}
-            AddButton(homeActions,"home-settings","Настройки",OpenSettings).style.marginBottom=0;var meta=Text(copy,"Одиночная игра · Активная пауза","home-meta");IconBackground(meta,"icon.leaf",15,0);meta.style.paddingLeft=22;
+            foreach(var button in buttons.Where(b=>b!=continuation)){if(button.name=="campaign-progress")button.text=localization.Text("text.ed575c68375e");homeActions.Add(button);}
+            AddButton(homeActions,"home-settings",localization.Text("text.985b5e0f2ccf"),OpenSettings).style.marginBottom=0;var meta=Text(copy,localization.Text("text.d0c68441253c"),"home-meta");IconBackground(meta,"icon.leaf",15,0);meta.style.paddingLeft=22;
             var scene=new VisualElement();scene.AddToClassList("home-scene");old.Add(scene);var image=Art("home","home-diorama",600,480);image.style.width=Length.Percent(100);image.style.height=Length.Percent(100);scene.Add(image);
             LocalFooter(copy);Responsive(old,()=>{bool wide=screen.resolvedStyle.width>=1600;copy.style.width=wide?370:340;var logo=copy.Q<Image>("home-logo");logo.style.width=wide?356:326;logo.style.height=wide?180:165;});
         }
         private VisualElement ReferencePaper(VisualElement parent,string name)
         {var paper=new VisualElement{name=name};paper.AddToClassList("reference-paper");parent.Add(paper);return paper;}
-        private static void ApplyPaperSurfaces(VisualElement scope,Bindings owned)
+        private void ApplyPaperSurfaces(VisualElement scope,Bindings owned)
         {
             foreach(var target in scope.Query<VisualElement>().ToList())
             {
@@ -128,17 +128,17 @@ namespace RHK.UI
         private void ReferenceSteps(GameSnapshot state)
         {
             var tabs=new VisualElement {name="preparation-tabs"};tabs.AddToClassList("preparation-tabs");var header=screen.Q(className:"game-header");header.Insert(header.IndexOf(hud),tabs);
-            var pages=new[]{GamePage.Menu,GamePage.Shopping,GamePage.Kitchen};var names=new[]{"Меню","Закупка","Кухня"};
+            var pages=new[]{GamePage.Menu,GamePage.Shopping,GamePage.Kitchen};var names=new[]{localization.Text("text.122f71765026"),localization.Text("text.479326c91ee0"),localization.Text("text.535971f5724e")};
             for(int i=0;i<pages.Length;i++){var page=pages[i];var button=Controls.PreparationStep.Create("step-"+page,i+1,names[i]);bindings.Click(button,()=>Send(new GameAction(GameActionKind.Navigate,page:page)));tabs.Add(button);button.EnableInClassList("active",state.Page==page);}
         }
         private void ReferenceMenu(GameSnapshot state)
         {
             var frame=new VisualElement();frame.AddToClassList("reference-planning");content.Add(frame);
             var paper=ReferencePaper(frame,"menu-paper");paper.AddToClassList("menu-paper");
-            var heading=new VisualElement();heading.AddToClassList("section-heading");paper.Add(heading);Text(heading,"Что будем готовить?","card-title");var selected=Text(heading,"","selection-pill");selected.name="menu-selection-count";IconBackground(selected,"icon.check",16,10);selected.style.paddingLeft=31;
+            var heading=new VisualElement();heading.AddToClassList("section-heading");paper.Add(heading);Text(heading,localization.Text("text.55f1530cf1c2"),"card-title");var selected=Text(heading,"","selection-pill");selected.name="menu-selection-count";IconBackground(selected,"icon.check",16,10);selected.style.paddingLeft=31;
             var grid=new VisualElement();grid.AddToClassList("reference-grid");paper.Add(grid);
             var sidebar=new VisualElement();sidebar.AddToClassList("reference-side-column");frame.Add(sidebar);var side=ReferencePaper(sidebar,"menu-forecast");side.AddToClassList("reference-sidebar");
-            Text(side,"Прогноз спроса","card-title");var list=new VisualElement{name="forecast-list"};side.Add(list);var forecastTotal=Text(side,"","card-detail");forecastTotal.name="forecast-total";forecastTotal.AddToClassList("forecast-total");var warning=Text(sidebar,"","notice");warning.name="shared-stove-notice";
+            Text(side,localization.Text("text.3eb0517cca54"),"card-title");var list=new VisualElement{name="forecast-list"};side.Add(list);var forecastTotal=Text(side,"","card-detail");forecastTotal.name="forecast-total";forecastTotal.AddToClassList("forecast-total");var warning=Text(sidebar,"","notice");warning.name="shared-stove-notice";
             foreach(var recipe in state.Recipes)
             {
                 if(!recipeCards.TryGetValue(recipe.Id,out var card))continue;grid.Add(card);card.AddToClassList("recipe-card");
@@ -148,28 +148,28 @@ namespace RHK.UI
                 EventCallback<FocusInEvent> enter=evt=>card.AddToClassList("has-focus");EventCallback<FocusOutEvent> leave=evt=>card.RemoveFromClassList("has-focus");button.RegisterCallback(enter);button.RegisterCallback(leave);bindings.Own(()=>{button.UnregisterCallback(enter);button.UnregisterCallback(leave);});
                 var top=new VisualElement();top.AddToClassList("recipe-art-row");card.Insert(0,top);
                 var dishArt=Art("dish."+recipe.Id,"recipe-art-"+recipe.Id,125,125);dishArt.style.width=StyleKeyword.Null;dishArt.style.height=StyleKeyword.Null;top.Add(dishArt);
-                var economics=new Controls.RecipeEconomics(recipe.Id,artwork.GetSprite("icon.coin"));economics.SetAmounts(recipe.Price,recipe.Cost);top.Add(economics);
+                var economics=new Controls.RecipeEconomics(recipe.Id,artwork.GetSprite("icon.coin"),localization);economics.SetAmounts(recipe.Price,recipe.Cost);top.Add(economics);
                 var mark=new VisualElement{name="recipe-mark-"+recipe.Id,pickingMode=PickingMode.Ignore};mark.AddToClassList("selection-mark");card.Add(mark);
                 var tick=Art("icon.check","recipe-check-"+recipe.Id,18,18);tick.tintColor=new Color32(255,248,226,255);mark.Add(tick);
                 var operations=new VisualElement{name="recipe-operations-"+recipe.Id};operations.AddToClassList("recipe-stats");card.Insert(card.IndexOf(button),operations);
                 foreach(var kind in new[]{StationKind.Prep,StationKind.Stove,StationKind.Assembly})
-                {var cell=new VisualElement();cell.AddToClassList("recipe-stat");if(kind==StationKind.Assembly)cell.AddToClassList("last-stat");operations.Add(cell);cell.Add(Art("icon."+(kind==StationKind.Prep?"knife":kind==StationKind.Stove?"pot":"plate"),"operation-icon",14,14));var operation=recipe.Operations.FirstOrDefault(o=>o.Station==kind);Text(cell,operation==null?(kind==StationKind.Stove?"Без плиты":"—"):operation.BaseTicks/10f+" с","stat-value");}
+                {var cell=new VisualElement();cell.AddToClassList("recipe-stat");if(kind==StationKind.Assembly)cell.AddToClassList("last-stat");operations.Add(cell);cell.Add(Art("icon."+(kind==StationKind.Prep?"knife":kind==StationKind.Stove?"pot":"plate"),"operation-icon",14,14));var operation=recipe.Operations.FirstOrDefault(o=>o.Station==kind);Text(cell,operation==null?(kind==StationKind.Stove?localization.Text("text.030b5c1d9065"):"—"):localization.Text("text.4e3722729b4f", operation.BaseTicks/10f),"stat-value");}
                 card.Q("card-content").style.display=DisplayStyle.None;
             }
-            ReferenceColumns(grid,3,16);LocalFooter(paper);var summary=Text(actions,"Три блюда определяют нагрузку всей кухни.","menu-summary");actions.Insert(0,summary);
+            ReferenceColumns(grid,3,16);LocalFooter(paper);var summary=Text(actions,localization.Text("text.64c137793b8f"),"menu-summary");actions.Insert(0,summary);
         }
 
         private void ReferenceShopping(GameSnapshot state)
         {
             var rows=content.Children().Where(e=>e.ClassListContains("shopping-row")).ToArray();var frame=new VisualElement();frame.AddToClassList("reference-planning");content.Add(frame);
-            var table=ReferencePaper(frame,"shopping-table");table.AddToClassList("shopping-table");Text(table,"Укажите количество продуктов на предстоящую смену.","table-caption");
-            var headings=new VisualElement();headings.AddToClassList("shopping-table-head");table.Add(headings);Text(headings,"Ингредиент","ingredient-heading");Text(headings,"Цена","unit-price");Text(headings,"Количество","quantity-heading");Text(headings,"Сумма","line-total");foreach(var label in headings.Children())label.AddToClassList("table-heading");
+            var table=ReferencePaper(frame,"shopping-table");table.AddToClassList("shopping-table");Text(table,localization.Text("text.5f35c6069294"),"table-caption");
+            var headings=new VisualElement();headings.AddToClassList("shopping-table-head");table.Add(headings);Text(headings,localization.Text("text.dbf991d8de5f"),"ingredient-heading");Text(headings,localization.Text("text.be0e705ced81"),"unit-price");Text(headings,localization.Text("text.737f7561bd7f"),"quantity-heading");Text(headings,localization.Text("text.46a0edbb5895"),"line-total");foreach(var label in headings.Children())label.AddToClassList("table-heading");
             var sidebar=new VisualElement();sidebar.AddToClassList("reference-side-column");frame.Add(sidebar);var side=ReferencePaper(sidebar,"shopping-forecast");side.AddToClassList("reference-sidebar");
-            Text(side,"БЕЗ ЛИШНИХ ЗАПАСОВ","eyebrow");Text(side,"Закупка по прогнозу","card-title");Text(side,"Подберём ингредиенты для четырёх порций каждого выбранного блюда. Количества можно изменить.","shopping-hint");
-            var forecast=screen.Q<Button>("forecast-cart");if(forecast!=null){forecast.text="Подобрать продукты";side.Add(forecast);}
-            var totalRow=new VisualElement();totalRow.AddToClassList("shopping-money-row");totalRow.AddToClassList("shopping-money-total");side.Add(totalRow);var totalTitle=Text(totalRow,"К оплате","shopping-money-title");totalTitle.name="shopping-total-title";var total=Text(totalRow,"","shopping-total");total.name="shopping-total";
-            var remainderRow=new VisualElement();remainderRow.AddToClassList("shopping-money-row");side.Add(remainderRow);Text(remainderRow,"Останется","shopping-money-title");var remaining=Text(remainderRow,"","shopping-balance");remaining.name="shopping-remaining";
-            var notice=Text(sidebar,"Запасы переходят между сменами. Общие ингредиенты пригодятся для нескольких блюд.","notice");notice.name="shopping-carry-notice";notice.AddToClassList("shopping-carry-notice");
+            Text(side,localization.Text("text.4b6cebf90b07"),"eyebrow");Text(side,localization.Text("text.9285a1435290"),"card-title");Text(side,localization.Text("text.b4200088228f"),"shopping-hint");
+            var forecast=screen.Q<Button>("forecast-cart");if(forecast!=null){forecast.text=localization.Text("text.5e53fd636ad5");side.Add(forecast);}
+            var totalRow=new VisualElement();totalRow.AddToClassList("shopping-money-row");totalRow.AddToClassList("shopping-money-total");side.Add(totalRow);var totalTitle=Text(totalRow,localization.Text("text.9315a16783c9"),"shopping-money-title");totalTitle.name="shopping-total-title";var total=Text(totalRow,"","shopping-total");total.name="shopping-total";
+            var remainderRow=new VisualElement();remainderRow.AddToClassList("shopping-money-row");side.Add(remainderRow);Text(remainderRow,localization.Text("text.555c81c6ded8"),"shopping-money-title");var remaining=Text(remainderRow,"","shopping-balance");remaining.name="shopping-remaining";
+            var notice=Text(sidebar,localization.Text("text.810da896d58c"),"notice");notice.name="shopping-carry-notice";notice.AddToClassList("shopping-carry-notice");
             string[] order={"vegetables","greens","bun","meat","broth","cheese"};
             foreach(var row in rows.OrderBy(r=>Array.IndexOf(order,r.Q<IntegerField>().name.Substring(4))))
             {
@@ -178,7 +178,7 @@ namespace RHK.UI
                 var price=Text(row,line.Price.ToString(),"unit-price");row.Insert(1,price);
                 var quantityCell=new VisualElement();quantityCell.AddToClassList("quantity-cell");row.Add(quantityCell);var stepper=new VisualElement();stepper.AddToClassList("quantity-stepper");quantityCell.Add(stepper);stepper.Add(row.Q<Button>("minus-"+id));stepper.Add(field);stepper.Add(row.Q<Button>("plus-"+id));var sum=Text(row,"","line-total");sum.name="line-total-"+id;
             }
-            LocalFooter(content);actions.AddToClassList("source-foot-actions");var back=screen.Q<Button>("to-menu");back.text="К меню";back.AddToClassList("footer-back");actions.Insert(0,back);screen.Q<Button>("to-kitchen").style.display=DisplayStyle.None;
+            LocalFooter(content);actions.AddToClassList("source-foot-actions");var back=screen.Q<Button>("to-menu");back.text=localization.Text("text.6d95de33fbde");back.AddToClassList("footer-back");actions.Insert(0,back);screen.Q<Button>("to-kitchen").style.display=DisplayStyle.None;
         }
 
         private void ReferenceUpgrades(GameSnapshot state)
@@ -189,8 +189,8 @@ namespace RHK.UI
                 var radio=screen.Q<RadioButton>("upgrade-"+(int)flag);if(radio==null)continue;var card=radio.parent;
                 while(card!=null&&!card.ClassListContains("game-card"))card=card.parent;if(card==null)continue;
                 var choice=new Controls.HtmlRadioSurface(radio,card);bindings.Own(choice.Dispose);
-                if(flag==UpgradeFlags.None){card.AddToClassList("skip-upgrade-card");radio.label="Без нового улучшения · 0";var parent=card.parent.parent;card.RemoveFromHierarchy();var checkout=parent.Q("campaign-detail");if(checkout!=null)parent.Insert(parent.IndexOf(checkout),card);else parent.Add(card);continue;}
-                if((state.Campaign.OwnedUpgrades&flag)!=0){card.AddToClassList("bought");radio.label="Установлено";}
+                if(flag==UpgradeFlags.None){card.AddToClassList("skip-upgrade-card");radio.label=localization.Text("text.5b40bb4a7de4");var parent=card.parent.parent;card.RemoveFromHierarchy();var checkout=parent.Q("campaign-detail");if(checkout!=null)parent.Insert(parent.IndexOf(checkout),card);else parent.Add(card);continue;}
+                if((state.Campaign.OwnedUpgrades&flag)!=0){card.AddToClassList("bought");radio.label=localization.Text("text.0b29a3640f4c");}
                 var info=new VisualElement();info.AddToClassList("upgrade-info");foreach(var child in card.Children().ToArray())info.Add(child);card.Add(info);
                 string key=flag==UpgradeFlags.SharpKnife?"knife":flag==UpgradeFlags.PowerfulBurner?"burner":flag==UpgradeFlags.Assembly?"assembly":"training";
                 card.Insert(0,Art("upgrade."+key,"upgrade-art-"+(int)flag,120,120));card.AddToClassList("illustrated-upgrade");
@@ -200,8 +200,8 @@ namespace RHK.UI
         private void ReferenceCampaign(GameSnapshot state)
         {
             var summary=content.Q("campaign-summary");if(summary!=null)summary.style.display=state.Campaign?.IsComplete==true?DisplayStyle.Flex:DisplayStyle.None;
-            string[] titles={"Первый вечер","Обеденный поток","Горячее меню","Мало места","Холодный вечер","Вечер открытия"};
-            string[] descriptions={"Познакомьтесь со своей кухней","Справьтесь с первым наплывом","Найдите баланс нагрузки на плиту","Перестройте тесную кухню","Соберите холодные линии к двум выдачам","Проведите идеальный вечер"};
+            string[] titles={localization.Text("text.3ef40716c408"),localization.Text("text.eb5bda980973"),localization.Text("text.5697a8c2aac9"),localization.Text("text.46851501c97e"),localization.Text("text.aa12c6fb81d2"),localization.Text("text.cf3c91cee3bf")};
+            string[] descriptions={localization.Text("text.08fe07850dd9"),localization.Text("text.731bfe4e428e"),localization.Text("text.1ae8916dd31c"),localization.Text("text.8362a488dfec"),localization.Text("text.bbec594f0f4a"),localization.Text("text.9460bb6affcb")};
             int number=0;foreach(var card in content.Query<VisualElement>(className:"game-card").ToList())
             {
                 number++;card.AddToClassList("illustrated-campaign");
@@ -213,16 +213,16 @@ namespace RHK.UI
                 card.Q<Label>("card-title").text=titles[number-1];
                 var description=Text(body,descriptions[number-1],"campaign-description");body.Insert(1,description);
                 var detail=card.Q<Label>("card-detail");
-                if(locked)detail.text="После предыдущей смены";else if(result?.GoalReached==true)detail.text="Завершено";
+                if(locked)detail.text=localization.Text("text.4aba2bfbbb42");else if(result?.GoalReached==true)detail.text=localization.Text("text.b459ff8f254e");
                 if(active)
                 {
-                    detail.text="Продолжить";
-                    var resume=new Button {name="campaign-continue-"+number,tooltip="Продолжить текущую смену"};resume.AddToClassList("recipe-hit");resume.AddToClassList("campaign-hit");
+                    detail.text=localization.Text("text.a42aee58d60a");
+                    var resume=new Button {name="campaign-continue-"+number,tooltip=localization.Text("text.86a8f26ca109")};resume.AddToClassList("recipe-hit");resume.AddToClassList("campaign-hit");
                     bindings.Click(resume,()=>Send(new GameAction(GameActionKind.Navigate,page:current.Campaign?.CurrentResult!=null?GamePage.Results:current.ContinuePage)));card.Add(resume);
                 }
                 var statusRow=new VisualElement();statusRow.AddToClassList("campaign-status-row");body.Insert(body.IndexOf(detail),statusRow);statusRow.Add(detail);
                 var definition=state.Campaign?.Shifts.FirstOrDefault(d=>d.Number==number);
-                if(definition!=null)Text(statusRow,definition.DemandCount+" заказов","campaign-count");
+                if(definition!=null)Text(statusRow,localization.Text("text.9cc99f70f514", definition.DemandCount),"campaign-count");
                 detail.AddToClassList("campaign-status");
                 if(result?.GoalReached==true)
                 {
@@ -242,49 +242,49 @@ namespace RHK.UI
         }
         private void ReferenceResultHero(GameSnapshot state)
         {
-            var hero=new VisualElement {name="result-hero"};hero.AddToClassList("result-hero");content.Insert(0,hero);Text(hero,"СМЕНА "+(state.Campaign?.CurrentResult?.ShiftNumber??1),"eyebrow");var result=state.Campaign?.CurrentResult;int stars=result?.Stars??state.Shift.Stars;
+            var hero=new VisualElement {name="result-hero"};hero.AddToClassList("result-hero");content.Insert(0,hero);Text(hero,localization.Text("text.953ca7405c65", (state.Campaign?.CurrentResult?.ShiftNumber??1)),"eyebrow");var result=state.Campaign?.CurrentResult;int stars=result?.Stars??state.Shift.Stars;
             var row=new VisualElement();row.AddToClassList("result-stars");hero.Add(row);for(int i=0;i<3;i++){var image=Art("icon.star","result-star-"+i,42,42);image.tintColor=new Color32(196,141,43,255);image.style.opacity=i<stars?1:.22f;row.Add(image);}
-            var headline=Text(hero,state.Campaign?.IsComplete==true?"Кампания завершена!":(result?.GoalReached??state.Shift.GoalReached)?"Хорошая работа, шеф!":"Попробуем другой план","card-title");headline.name="result-headline";hero.Insert(1,headline);Text(hero,"Выдано "+(result?.Delivered??state.Shift.Delivered)+" заказов · цель "+(state.Campaign?.Goal??state.Shift.Goal),"result-summary");
+            var headline=Text(hero,state.Campaign?.IsComplete==true?localization.Text("text.00656dab4550"):(result?.GoalReached??state.Shift.GoalReached)?localization.Text("text.65c4627dc5bd"):localization.Text("text.97f4a055a3c8"),"card-title");headline.name="result-headline";hero.Insert(1,headline);Text(hero,localization.Text("text.a47b88680fed", (result?.Delivered??state.Shift.Delivered), (state.Campaign?.Goal??state.Shift.Goal)),"result-summary");
             var columns=content.Children().Where(e=>e.ClassListContains("report-column")).ToArray();if(columns.Length<2)return;
             var finance=columns[0];var analysis=columns[1];finance.AddToClassList("finance-column");
             // Explicit vertical hero + non-wrapping column row avoids intrinsic
             // flex-wrap placing a report below the full-height hero line.
             var layout=new VisualElement {name="result-reference-layout"};layout.AddToClassList("result-reference-layout");content.Add(layout);layout.Add(hero);
             var columnRow=new VisualElement {name="result-columns"};columnRow.AddToClassList("result-columns");layout.Add(columnRow);columnRow.Add(finance);columnRow.Add(analysis);
-            finance.Clear();analysis.Clear();Text(finance,"Деньги смены","card-title");
+            finance.Clear();analysis.Clear();Text(finance,localization.Text("text.92bec875e11b"),"card-title");
             int delivered=result?.Delivered??state.Shift.Delivered,lost=result?.Lost??state.Shift.Lost,missed=result?.Missed??state.Shift.Missed;
             void MoneyRow(string id,string key,string title,string value,bool total=false)
             {var line=new VisualElement {name="result-"+id};line.AddToClassList("finance-row");if(total)line.AddToClassList("finance-total");finance.Add(line);line.Add(Art("icon."+key,"finance-icon-"+id,21,21));var nameLabel=Text(line,title,"finance-name");nameLabel.name="finance-name";var valueLabel=Text(line,value,"finance-value");valueLabel.name="finance-value";}
-            MoneyRow("delivered","bell","Выдано заказов",delivered+" / "+(state.Campaign?.Goal??state.Shift.Goal));MoneyRow("lost","close","Не выдано в срок",lost.ToString());MoneyRow("missed","warning","Не принято заявок",missed.ToString());
-            MoneyRow("revenue","coin","Выручка за блюда","+"+(result?.Revenue??state.Shift.Revenue));MoneyRow("purchase","plate","Закупка продуктов","−"+(result?.PurchaseCost??state.Shift.PurchaseCost));MoneyRow("fixed","gear","Зарплата и расходы","−"+(result?.FixedCosts??state.Shift.FixedCosts));MoneyRow("fines","warning","Штрафы за потери","−"+(result?.Fines??state.Shift.Fines));MoneyRow("money","coin","Деньги после смены",(result?.Money??state.Shift.Money)+" ◉",true);
-            Text(finance,"Потери — принятые заказы без выдачи. Не принято — отказ в новой заявке.\nРасход сырья: "+(result?.ConsumedIngredientCost??state.Report?.ConsumedIngredientCost??0)+" — уже входит в закупку.","card-detail");
-            Text(analysis,"Где терялось время","card-title");long station=result?.WaitingStationTicks??state.Report?.OrderDelays.Sum(x=>x.WaitingStationTicks)??0,chef=result?.WaitingChefTicks??state.Report?.OrderDelays.Sum(x=>x.WaitingChefTicks)??0,transport=result?.TransportTicks??state.Report?.OrderDelays.Sum(x=>x.TransportTicks)??0,work=result?.WorkingTicks??state.Report?.OrderDelays.Sum(x=>x.WorkingTicks)??0;long sum=station+chef+transport+work;
-            foreach(var metric in new[]{("Ждали занятую станцию",station),("Ждали свободного повара",chef),("Ходьба и перенос продуктов",transport),("Операции у станций",work)})
-            {Text(analysis,metric.Item1+" · "+metric.Item2/10f+" с","card-detail");var bar=new ProgressBar {lowValue=0,highValue=100,value=sum>0?100f*metric.Item2/sum:0};bar.AddToClassList("forecast-bar");analysis.Add(bar);}
-            Text(analysis,"Сумма по принятым заказам может быть больше длительности смены. Внутри заказа двойного учёта нет.","card-detail");
-            var previous=state.Campaign?.PreviousAttempt;if(previous!=null)Text(analysis,$"Прошлая попытка: {previous.Delivered} выдано, остаток {previous.Money} ◉.","notice");else if(state.PreviousAttempt!=null)Text(analysis,$"Прошлая попытка: {state.PreviousAttempt.Delivered} выдано, остаток {state.PreviousAttempt.Money} ◉.","notice");
-            Text(analysis,"Сравните очереди и переходы. Измените меню, команду или путь к рабочим станциям перед повтором.","notice");LocalFooter(layout);var retry=actions.Q<Button>("retry-shift");if(retry!=null)retry.AddToClassList("footer-back");
+            MoneyRow("delivered","bell",localization.Text("text.eff051ee7437"),delivered+" / "+(state.Campaign?.Goal??state.Shift.Goal));MoneyRow("lost","close",localization.Text("text.1d210c721df5"),lost.ToString());MoneyRow("missed","warning",localization.Text("text.fca34a89f1cb"),missed.ToString());
+            MoneyRow("revenue","coin",localization.Text("text.5703ebfbe022"),"+"+(result?.Revenue??state.Shift.Revenue));MoneyRow("purchase","plate",localization.Text("text.ef6f31ba424c"),"−"+(result?.PurchaseCost??state.Shift.PurchaseCost));MoneyRow("fixed","gear",localization.Text("text.cb2a66f60fcc"),"−"+(result?.FixedCosts??state.Shift.FixedCosts));MoneyRow("fines","warning",localization.Text("text.856c08873af6"),"−"+(result?.Fines??state.Shift.Fines));MoneyRow("money","coin",localization.Text("text.50e552c997cd"),(result?.Money??state.Shift.Money)+" ◉",true);
+            Text(finance,localization.Text("text.e7d5e0d9b1d3", (result?.ConsumedIngredientCost??state.Report?.ConsumedIngredientCost??0)),"card-detail");
+            Text(analysis,localization.Text("text.05c9f2b86f47"),"card-title");long station=result?.WaitingStationTicks??state.Report?.OrderDelays.Sum(x=>x.WaitingStationTicks)??0,chef=result?.WaitingChefTicks??state.Report?.OrderDelays.Sum(x=>x.WaitingChefTicks)??0,transport=result?.TransportTicks??state.Report?.OrderDelays.Sum(x=>x.TransportTicks)??0,work=result?.WorkingTicks??state.Report?.OrderDelays.Sum(x=>x.WorkingTicks)??0;long sum=station+chef+transport+work;
+            foreach(var metric in new[]{(localization.Text("text.ba92736a21d1"),station),(localization.Text("text.33553e882759"),chef),(localization.Text("text.0275fa8145d2"),transport),(localization.Text("text.d59bce3eec34"),work)})
+            {Text(analysis,localization.Text("text.11b6f165f349", metric.Item1, metric.Item2/10f),"card-detail");var bar=new ProgressBar {lowValue=0,highValue=100,value=sum>0?100f*metric.Item2/sum:0};bar.AddToClassList("forecast-bar");analysis.Add(bar);}
+            Text(analysis,localization.Text("text.7f6c348d02f9"),"card-detail");
+            var previous=state.Campaign?.PreviousAttempt;if(previous!=null)Text(analysis,localization.Text("text.77c76462c64b", previous.Delivered, previous.Money),"notice");else if(state.PreviousAttempt!=null)Text(analysis,localization.Text("text.77c76462c64b", state.PreviousAttempt.Delivered, state.PreviousAttempt.Money),"notice");
+            Text(analysis,localization.Text("text.7e2a632d0153"),"notice");LocalFooter(layout);var retry=actions.Q<Button>("retry-shift");if(retry!=null)retry.AddToClassList("footer-back");
         }
         private void UpdateReferencePresentation(GameSnapshot state)
         {
             var continuation=screen.Q<Button>("continue-game");if(continuation!=null){continuation.SetEnabled(state.HasCampaign);continuation.style.display=state.HasCampaign?DisplayStyle.Flex:DisplayStyle.None;}
-            var phase=screen.Q<Label>("eyebrow");if(phase!=null){if(state.Page==GamePage.Campaign)phase.text="КАМПАНИЯ · ШЕСТЬ СМЕН";else if(state.Page==GamePage.Upgrades)phase.text="ПЕРЕД СЛЕДУЮЩЕЙ СМЕНОЙ";else if(state.Page==GamePage.Results)phase.text="ВЕЧЕР ЗАКОНЧЕН";else if(state.Page==GamePage.Menu||state.Page==GamePage.Shopping||state.Page==GamePage.Kitchen)phase.text="СМЕНА "+(state.Campaign?.ShiftNumber??1)+" · ПОДГОТОВКА";}
-            if(state.Page==GamePage.MainMenu&&state.Campaign!=null&&state.Error==null&&(state.Campaign.SaveStatus==CampaignSaveStatus.Ready||state.Campaign.IsVolatile))feedback.text=(state.Campaign.IsVolatile?"Без сохранения: перезагрузка потеряет прогресс. ":"")+"После перезагрузки подготовка возвращает бюджет и склад до закупки; меню, команда, расстановка и корзина сохраняются.";
-            var count=screen.Q<Label>("menu-selection-count");if(count!=null){count.text="Выбрано "+state.DraftMenu.Count+" из 3";count.EnableInClassList("positive",state.DraftMenu.Count==3);}
-            var forecastTotal=screen.Q<Label>("forecast-total");if(forecastTotal!=null)forecastTotal.text="Ожидается "+state.Shift.PotentialDemand+" заказов · цель "+(state.Campaign?.Goal??state.Shift.Goal);
+            var phase=screen.Q<Label>("eyebrow");if(phase!=null){if(state.Page==GamePage.Campaign)phase.text=localization.Text("text.a5e565d34592");else if(state.Page==GamePage.Upgrades)phase.text=localization.Text("text.3c14304c475e");else if(state.Page==GamePage.Results)phase.text=localization.Text("text.886970a27c75");else if(state.Page==GamePage.Menu||state.Page==GamePage.Shopping||state.Page==GamePage.Kitchen)phase.text=localization.Text("text.112d08f999c0", (state.Campaign?.ShiftNumber??1));}
+            if(state.Page==GamePage.MainMenu&&state.Campaign!=null&&state.Error==null&&(state.Campaign.SaveStatus==CampaignSaveStatus.Ready||state.Campaign.IsVolatile))feedback.text=localization.Text("text.4d4048d003f3", (state.Campaign.IsVolatile?localization.Text("text.0d9534f67dfc"):""));
+            var count=screen.Q<Label>("menu-selection-count");if(count!=null){count.text=localization.Text("text.fadec38270d9", state.DraftMenu.Count);count.EnableInClassList("positive",state.DraftMenu.Count==3);}
+            var forecastTotal=screen.Q<Label>("forecast-total");if(forecastTotal!=null)forecastTotal.text=localization.Text("text.3504011e3284", state.Shift.PotentialDemand, (state.Campaign?.Goal??state.Shift.Goal));
             foreach(var recipe in state.Recipes){var tick=screen.Q("recipe-check-"+recipe.Id);if(tick!=null)tick.style.display=state.DraftMenu.Contains(recipe.Id)?DisplayStyle.Flex:DisplayStyle.None;screen.Q<Controls.RecipeEconomics>("recipe-economics-"+recipe.Id)?.SetAmounts(recipe.Price,recipe.Cost);}
             if(state.Page!=GamePage.Kitchen&&state.Page!=GamePage.Service)feedback.style.display=state.Error!=null||state.Campaign?.IsVolatile==true||state.Campaign?.SaveStatus==CampaignSaveStatus.WriteBlocked?DisplayStyle.Flex:DisplayStyle.None;
             if(inspectorArt!=null){var station=state.Shift.Stations.FirstOrDefault(s=>s.Id==state.SelectedStationId);if(station!=null)inspectorArt.sprite=artwork.GetSprite("station."+station.Kind.ToString().ToLowerInvariant()+"."+station.Rotation);}
             var list=screen.Q("forecast-list");if(list!=null)
             {
                 list.Clear();foreach(var recipe in state.Recipes.Where(r=>state.DraftMenu.Contains(r.Id)))
-                {var row=new VisualElement();row.AddToClassList("forecast-row");list.Add(row);Text(row,recipe.Name+" · "+Math.Max(0,recipe.ForecastCount),"card-detail");var bar=new ProgressBar {lowValue=0,highValue=100,value=state.Shift.PotentialDemand>0?100f*Math.Max(0,recipe.ForecastCount)/state.Shift.PotentialDemand:0};bar.AddToClassList("forecast-bar");row.Add(bar);}
-                var notice=screen.Q<Label>("shared-stove-notice");if(notice!=null)notice.text=state.DraftMenu.Count==3?$"Горячие операции: {state.ForecastStoveTicks/10f:0.#} с базовой работы.":"Выберите ровно три блюда для прогноза.";
+                {var row=new VisualElement();row.AddToClassList("forecast-row");list.Add(row);Text(row,localization.Known(recipe.Name)+" · "+Math.Max(0,recipe.ForecastCount),"card-detail");var bar=new ProgressBar {lowValue=0,highValue=100,value=state.Shift.PotentialDemand>0?100f*Math.Max(0,recipe.ForecastCount)/state.Shift.PotentialDemand:0};bar.AddToClassList("forecast-bar");row.Add(bar);}
+                var notice=screen.Q<Label>("shared-stove-notice");if(notice!=null)notice.text=state.DraftMenu.Count==3?localization.Text("text.7d33ed765772", state.ForecastStoveTicks/10f):localization.Text("text.9e1aadbee820");
             }
-            var total=screen.Q<Label>("shopping-total");if(total!=null)total.text=state.CartCost.ToString();var totalTitle=screen.Q<Label>("shopping-total-title");if(totalTitle!=null)totalTitle.text=state.CartPaid?"Оплачено":"К оплате";
+            var total=screen.Q<Label>("shopping-total");if(total!=null)total.text=state.CartCost.ToString();var totalTitle=screen.Q<Label>("shopping-total-title");if(totalTitle!=null)totalTitle.text=state.CartPaid?localization.Text("text.1c42287fd1c3"):localization.Text("text.9315a16783c9");
             var remaining=screen.Q<Label>("shopping-remaining");if(remaining!=null)remaining.text=(state.Shift.Money-(state.CartPaid?0:state.CartCost)).ToString();
-            var carry=screen.Q<Label>("shopping-carry-notice");if(carry!=null){bool enough=state.CartPaid||state.CartCost<=state.Shift.Money;carry.EnableInClassList("success",enough);carry.text=enough?"Запасы переходят между сменами. Общие ингредиенты пригодятся для нескольких блюд.":"Недостаточно денег. Уменьшите количество продуктов или измените меню.";}
-            foreach(var line in state.Cart){var label=screen.Q<Label>("line-total-"+line.IngredientId);if(label!=null)label.text=(line.Quantity*line.Price).ToString();if(state.Page==GamePage.Shopping){var name=screen.Q<Label>("stock-"+line.IngredientId);if(name!=null)name.text=line.Name;var stock=screen.Q<Label>("available-"+line.IngredientId);if(stock!=null)stock.text="На складе: "+line.Available;}}
+            var carry=screen.Q<Label>("shopping-carry-notice");if(carry!=null){bool enough=state.CartPaid||state.CartCost<=state.Shift.Money;carry.EnableInClassList("success",enough);carry.text=enough?localization.Text("text.810da896d58c"):localization.Text("text.ec1e87c85f71");}
+            foreach(var line in state.Cart){var label=screen.Q<Label>("line-total-"+line.IngredientId);if(label!=null)label.text=(line.Quantity*line.Price).ToString();if(state.Page==GamePage.Shopping){var name=screen.Q<Label>("stock-"+line.IngredientId);if(name!=null)name.text=localization.Known(line.Name);var stock=screen.Q<Label>("available-"+line.IngredientId);if(stock!=null)stock.text=localization.Text("text.b54bffa1cfd8", line.Available);}}
             foreach(var page in new[]{GamePage.Menu,GamePage.Shopping,GamePage.Kitchen}){var button=screen.Q<Button>("step-"+page);if(button!=null){button.EnableInClassList("active",state.Page==page);button.SetEnabled(page==GamePage.Menu||state.DraftMenu.Count==3);}}
         }
     }

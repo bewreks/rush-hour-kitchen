@@ -56,3 +56,7 @@ outputs/SERVICE-CLARITY-QA/**/*.json -text whitespace=blank-at-eol,blank-at-eof,
 outputs/UNIFIED-EQUIPMENT-QA/*.xml -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 outputs/UNIFIED-EQUIPMENT-QA/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 outputs/UNIFIED-EQUIPMENT-QA/**/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+outputs/LOCALIZATION-QA/*.xml -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+outputs/LOCALIZATION-QA/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+outputs/LOCALIZATION-QA/**/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

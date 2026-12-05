@@ -44,7 +44,8 @@ namespace RHK.Application.Contracts
         public string Name { get; }
         public string Skills { get; }
         public string ModelId { get; }
-        public CrewOption(string id,string name,string skills,string modelId) {Id=id;Name=name;Skills=skills;ModelId=modelId;}
+        public RHK.Staff.Contracts.ChefSkill Specialization {get;}
+        public CrewOption(string id,string name,string skills,string modelId,RHK.Staff.Contracts.ChefSkill specialization=RHK.Staff.Contracts.ChefSkill.None) {Id=id;Name=name;Skills=skills;ModelId=modelId;Specialization=specialization;}
     }
     public sealed class CartLine
     {

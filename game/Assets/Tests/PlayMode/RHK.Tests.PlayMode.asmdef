@@ -1,8 +1,28 @@
 {
   "name": "RHK.Tests.PlayMode",
   "rootNamespace": "RHK.Tests.PlayMode",
-  "references": ["RHK.Core", "RHK.Application.Contracts", "RHK.Application", "RHK.Input", "RHK.UI", "RHK.UI.Navigation", "RHK.Content.Contracts", "RHK.Content", "Unity.Addressables", "Unity.ResourceManager", "RHK.Bootstrap", "RHK.Presentation", "Unity.Cinemachine", "VContainer", "Unity.InputSystem", "Unity.InputSystem.TestFramework"],
-  "optionalUnityReferences": ["TestAssemblies"],
+  "references": [
+    "RHK.Core",
+    "RHK.Application.Contracts",
+    "RHK.Application",
+    "RHK.Input",
+    "RHK.UI",
+    "RHK.UI.Navigation",
+    "RHK.Content.Contracts",
+    "RHK.Content",
+    "Unity.Addressables",
+    "Unity.ResourceManager",
+    "RHK.Bootstrap",
+    "RHK.Presentation",
+    "Unity.Cinemachine",
+    "VContainer",
+    "Unity.InputSystem",
+    "Unity.InputSystem.TestFramework",
+    "RHK.Localization"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
   "autoReferenced": false,
   "noEngineReferences": false
 }

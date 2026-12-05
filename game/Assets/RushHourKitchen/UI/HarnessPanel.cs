@@ -89,17 +89,17 @@ namespace RHK.UI
         {
             if (disposed || Loading.IsVisible) return;
             var bindings = new OwnedButtons();
-            var overlay = Overlay("WindowShell", "Вложенное окно", "Esc закрывает верхний слой. Настройки остаются под ним.", out var card);
-            bindings.Add(card, "nested-close", "Закрыть верхнее окно", () => { if (!disposed && Navigation.TopWindowId == "nested") Navigation.CloseTopWindow(); });
-            bindings.Add(card, "nested-popup", "Попап этого окна", OpenPopup);
+            var overlay = Overlay("WindowShell", RHK.Localization.DefaultText.Text("text.edf5551cefee"), RHK.Localization.DefaultText.Text("text.6d2184c7d86c"), out var card);
+            bindings.Add(card, "nested-close", RHK.Localization.DefaultText.Text("text.b8ba32951d03"), () => { if (!disposed && Navigation.TopWindowId == "nested") Navigation.CloseTopWindow(); });
+            bindings.Add(card, "nested-popup", RHK.Localization.DefaultText.Text("text.6e6de5b0081a"), OpenPopup);
             if (!Navigation.PushWindow("nested", () => new ToolkitUiView("nested", overlay, host.Windows, bindings.Dispose))) bindings.Dispose();
         }
         private void OpenPopup()
         {
             if (disposed || Loading.IsVisible) return;
             var bindings = new OwnedButtons();
-            var overlay = Overlay("PopupShell", "Контекстный попап", "Владелец — верхнее окно или экран. Esc сначала закрывает попап.", out var card);
-            bindings.Add(card, "popup-close", "Закрыть попап", () => { if (!disposed) Navigation.ClosePopup(); });
+            var overlay = Overlay("PopupShell", RHK.Localization.DefaultText.Text("text.95840751bfdd"), RHK.Localization.DefaultText.Text("text.cf14263e5662"), out var card);
+            bindings.Add(card, "popup-close", RHK.Localization.DefaultText.Text("text.d9117ac8a8c2"), () => { if (!disposed) Navigation.ClosePopup(); });
             if (!Navigation.ShowPopup("context", () => new ToolkitUiView("context", overlay, host.Popups, bindings.Dispose))) bindings.Dispose();
         }
         private void ShowSecondScreen()
@@ -108,8 +108,8 @@ namespace RHK.UI
             var bindings = new OwnedButtons();
             var screen = UiTemplates.Clone("SecondaryScreen", "secondary-screen");
             var content = screen.Q("secondary-content");
-            bindings.Add(content, "back-screen", "Назад к стенду", () => { if (!disposed) Navigation.ShowScreen("main", () => new ToolkitUiView("main", background, host.Screens)); });
-            bindings.Add(content, "second-popup", "Попап экрана", OpenPopup);
+            bindings.Add(content, "back-screen", RHK.Localization.DefaultText.Text("text.c5a2ccac7fd2"), () => { if (!disposed) Navigation.ShowScreen("main", () => new ToolkitUiView("main", background, host.Screens)); });
+            bindings.Add(content, "second-popup", RHK.Localization.DefaultText.Text("text.33c9f7fa804f"), OpenPopup);
             if (!Navigation.ShowScreen("second", () => new ToolkitUiView("second", screen, host.Screens, bindings.Dispose))) bindings.Dispose();
         }
         private void ToggleTransient(UiTransientKind kind)
@@ -117,7 +117,7 @@ namespace RHK.UI
             if (Navigation.DismissTransient(kind)) return;
             string id = kind.ToString();
             var label = (Label)UiTemplates.Clone("TransientShell", "transient-text");
-            label.text = kind == UiTransientKind.Notification ? "Уведомление · повторное нажатие скроет" : "Подсказка: колесо над кухней меняет масштаб";
+            label.text = kind == UiTransientKind.Notification ? RHK.Localization.DefaultText.Text("text.8b82815dc5d1") : RHK.Localization.DefaultText.Text("text.d2f0074cf682");
             label.name = "diagnostic-" + id; label.AddToClassList(kind == UiTransientKind.Notification ? "notification" : "tooltip"); label.pickingMode = PickingMode.Ignore;
             Navigation.ShowTransient(kind, id, () => new ToolkitUiView(id, label, host.Transients));
         }
@@ -145,7 +145,7 @@ namespace RHK.UI
         {
             if (!CanUseMain) return;
             int attempt = 0;
-            var result = await Loading.RunAsync("Диагностическое задание · не загрузка ассетов", async (token, reports) =>
+            var result = await Loading.RunAsync(RHK.Localization.DefaultText.Text("text.0807109fe68b"), async (token, reports) =>
             {
                 ++attempt;
                 for (int step = 0; step < 4; step++)
@@ -157,7 +157,7 @@ namespace RHK.UI
                         await Awaitable.NextFrameAsync(token);
                     token.ThrowIfCancellationRequested();
                     if (failFirst || transitionOnSuccess) reports.Report(new LoadProgress((step + 1) / 4f));
-                    if (failFirst && attempt == 1 && step == 1) throw new InvalidOperationException("Преднамеренный сбой задания. Повтор выполнит его заново.");
+                    if (failFirst && attempt == 1 && step == 1) throw new InvalidOperationException(RHK.Localization.DefaultText.Text("text.6c8d1b1316c2"));
                 }
             });
             Completed(result, transitionOnSuccess);
@@ -165,11 +165,11 @@ namespace RHK.UI
         private async void RetryLoading()
         { if (!disposed) Completed(await Loading.RetryAsync(), false); }
         private async void BeginContentLoad(Func<CancellationToken, IProgress<LoadProgress>, Task> operation)
-        { if (CanUseMain && operation != null) Completed(await Loading.RunAsync("Загрузка контента", operation), false); }
+        { if (CanUseMain && operation != null) Completed(await Loading.RunAsync(RHK.Localization.DefaultText.Text("text.d4952f742304"), operation), false); }
         private void Completed(LoadResult result, bool transition)
         {
             if (disposed || result.Outcome == LoadOutcome.Rejected) return;
-            resultLabel.text = result.Outcome == LoadOutcome.Success ? "Задание завершено" : result.Outcome == LoadOutcome.Cancelled ? "Отменено; экран сохранён" : "Ошибка видима; доступен повтор";
+            resultLabel.text = result.Outcome == LoadOutcome.Success ? RHK.Localization.DefaultText.Text("text.4ec1f254706b") : result.Outcome == LoadOutcome.Cancelled ? RHK.Localization.DefaultText.Text("text.e6742a31c4c1") : RHK.Localization.DefaultText.Text("text.0bcf21e621b5");
             // RunAsync's finally has hidden the loader before committing the new screen.
             if (result.Outcome == LoadOutcome.Success && transition) ShowSecondScreen();
         }
@@ -190,8 +190,8 @@ namespace RHK.UI
         private void Render(HarnessSnapshot snapshot)
         {
             if (disposed) return;
-            status.text = $"Scope #{snapshot.Generation} · ticks {snapshot.Ticks}\nКоманды: {snapshot.InteractionCount} · пауза: {snapshot.PauseReasons}";
-            pause.text = snapshot.IsPaused ? "Пауза: переключить" : "Пауза";
+            status.text = RHK.Localization.DefaultText.Text("text.1c60988604ee", snapshot.Generation, snapshot.Ticks, snapshot.InteractionCount, snapshot.PauseReasons);
+            pause.text = snapshot.IsPaused ? RHK.Localization.DefaultText.Text("text.7782842464c8") : RHK.Localization.DefaultText.Text("text.65530fd463ea");
             if (Navigation.IsMutating) return;
             if ((snapshot.PauseReasons & RHK.Core.PauseReason.Settings) != 0) ShowSettings();
             else if (Navigation.WindowCount > 0)

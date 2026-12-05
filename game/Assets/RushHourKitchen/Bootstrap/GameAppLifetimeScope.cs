@@ -32,6 +32,7 @@ namespace RHK.Bootstrap
         public GameCampaignLifetimeScope CurrentCampaign {get;private set;}
         protected override void Configure(IContainerBuilder builder)
         {
+            builder.RegisterInstance<RHK.Localization.ILocalization>(RHK.Localization.Unity.LocalizationRuntime.Create());
             builder.RegisterInstance(assets);builder.RegisterInstance(sceneCamera);
             if(SaveRepositoryOverride!=null)builder.RegisterInstance<ISaveRepository>(SaveRepositoryOverride);else builder.Register<ISaveRepository>(_=>CampaignPersistence.CreateDefault(),Lifetime.Singleton);
             if(SaveCodecOverride!=null)builder.RegisterInstance<ICampaignSaveCodec>(SaveCodecOverride);else builder.Register<ICampaignSaveCodec,JsonCampaignSaveCodec>(Lifetime.Singleton);
@@ -115,7 +116,7 @@ namespace RHK.Bootstrap
         public IPlayableSession Session=>Container.Resolve<IPlayableSession>();
         protected override void Configure(IContainerBuilder builder)
         {
-            builder.Register<ReferenceArtwork>(Lifetime.Scoped).As<IUiArtwork>();
+            builder.Register<IUiArtwork>(r=>new ReferenceArtwork(r.Resolve<RHK.Localization.ILocalization>()),Lifetime.Scoped);
             builder.RegisterEntryPoint<GameLoop>(Lifetime.Scoped).AsSelf();
         }
     }

@@ -832,6 +832,23 @@ namespace RHK.Tests.G4
             source.Publish(Data(GamePage.Service,richFixture:true,selectedStation:"assembly-counter"));yield return null;Assert.That(Root.Query<ProgressBar>(className:"station-callout-progress").ToList().Count,Is.EqualTo(1));
         }
 
+        [UnityTest] public IEnumerator InjectedLocaleChangesTextWithoutChangingTheScreenOrActions()
+        {
+            source.Publish(Data(GamePage.MainMenu));var baseline=RHK.Localization.DefaultText.Entries;
+            string key=baseline.Single(p=>p.Value=="Новая игра").Key;
+            var locale=new RHK.Localization.LocalizationCatalog("en",baseline,new Dictionary<string,string>{{key,"New game"}});
+            panel=new GamePanel(Root,source,new Audio(),()=>{},()=>{},campaignActions:flow,localization:locale);yield return null;yield return null;
+            Assert.That(Root.Q<Button>("new-game").text,Is.EqualTo("New game"));Assert.That(source.Snapshot.Page,Is.EqualTo(GamePage.MainMenu));Assert.That(source.Actions,Is.Empty);Assert.That(flow.Actions,Is.Empty);
+        }
+        [UnityTest] public IEnumerator LocalizedArtworkUsesMappedTextureAndReleasesOnlyOwnedSprites()
+        {
+            var expected=Resources.Load<Texture2D>("UIReference/LineIcons/gear");Assert.That(expected,Is.Not.Null);
+            var locale=new RHK.Localization.LocalizationCatalog("en",RHK.Localization.DefaultText.Entries,images:new[]{new RHK.Localization.LocalizedImage("en","default","logo","UIReference/LineIcons/gear")});
+            var art=new ReferenceArtwork(locale);var first=art.GetSprite("logo");Assert.That(first.texture,Is.SameAs(expected));Assert.That(art.GetSprite("logo"),Is.SameAs(first));art.Dispose();yield return null;
+            Assert.That(first==null,Is.True);Assert.That(expected!=null,Is.True,"Borrowed Resources texture must remain alive.");Assert.Throws<ObjectDisposedException>(()=>art.GetSprite("logo"));
+            using(var ru=new ReferenceArtwork())Assert.That(ru.GetSprite("logo").texture,Is.SameAs(Resources.Load<Texture2D>("UIReference/TitleWordmark")));
+        }
+
         private string Text()=>string.Join("\n",Root.Query<Label>().ToList().Select(label=>label.text));
         private static void Submit(VisualElement element)
         {Assert.That(element,Is.Not.Null);using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=element;element.SendEvent(submit);}}
@@ -863,7 +880,7 @@ namespace RHK.Tests.G4
                 };
                 recipes=recipes.Select(r=>new RecipeOption(r.Id,r.Name,r.Price,r.Cost,r.Unlocked,r.Steps,forecastCount:r.Id=="salad"?4:r.Id=="burger"?3:r.Id=="soup"?3:0,operations:operations[r.Id])).ToArray();
             }
-            var people=new[]{new CrewOption("anya","Аня","Холодный · разделка, сборка","chef-prep"),new CrewOption("misha","Миша","Холодный · разделка, сборка","chef-prep"),new CrewOption("timur","Тимур","Горячий · плита","chef-cook"),new CrewOption("vera","Вера","Горячий · плита","chef-cook"),new CrewOption("sonya","Соня","Универсал · работа ×1,2","chef-prep"),new CrewOption("lev","Лев","Универсал · работа ×1,2","chef-cook")};
+            var people=new[]{new CrewOption("anya","Аня","Холодный · разделка, сборка","chef-prep",RHK.Staff.Contracts.ChefSkill.Cold),new CrewOption("misha","Миша","Холодный · разделка, сборка","chef-prep",RHK.Staff.Contracts.ChefSkill.Cold),new CrewOption("timur","Тимур","Горячий · плита","chef-cook",RHK.Staff.Contracts.ChefSkill.Stove),new CrewOption("vera","Вера","Горячий · плита","chef-cook",RHK.Staff.Contracts.ChefSkill.Stove),new CrewOption("sonya","Соня","Универсал · работа ×1,2","chef-prep",RHK.Staff.Contracts.ChefSkill.Universal),new CrewOption("lev","Лев","Универсал · работа ×1,2","chef-cook",RHK.Staff.Contracts.ChefSkill.Universal)};
             var result=includeResult&&activeCount<=3?new CampaignResultView(new ResultSave{ShiftNumber=complete?6:1,Delivered=complete?14:6,Missed=4,PotentialDemand=complete?20:10,Money=74,Stars=1,GoalReached=true,Revenue=84,FixedCosts=50}):null;
             var previous=richFixture&&page==GamePage.Results?new CampaignResultView(new ResultSave{ShiftNumber=1,AttemptId=1,Seed=1,Delivered=6,Missed=4,PotentialDemand=10,Revenue=84,PurchaseCost=30,FixedCosts=50,Money=224,Stars=1,GoalReached=true,DeliveredElapsedTicks=3000,ConsumedIngredientCost=30}):null;
             var campaign=new CampaignSnapshot(complete||activeCount>3?6:1,campaignTitle??(richFixture?"Ограниченная поставка":"QA вечер"),campaignCondition??(richFixture?"Можно купить не более 5 единиц мяса за подготовку. Остатки прошлой смены доступны.":"QA условие"),potential,goal,isComplete:complete,canReplayCompleted:true,canAdvance:allowed,selectedUpgrade:selected,ownedUpgrades:owned,upgradeQuote:new ResourceQuote(14,60,allowed?14:13,Array.Empty<StockItem>()),saveStatus:status,saveMessage:"Тестовый режим сохранения",tutorial:tutorial,tutorialVisible:tutorialVisible,currentResult:result,hasValidBackup:hasBackup,previousAttempt:previous,isVolatile:volatileMode,shifts:ShiftDefinition.Baseline.Select(d=>new CampaignShiftView(d.Number,d.DemandCount,d.Goal)));

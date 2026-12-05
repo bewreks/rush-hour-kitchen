@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{{ PRODUCT_NAME }}} · Шеф смены</title>
+  <title>{{{ PRODUCT_NAME }}} · @@RHK_HTML:text.021ded1636d2@@</title>
   <style>
     html,body{margin:0;width:100%;height:100%;background:#ddd5bf;color:#3d3026;font:16px system-ui}
     body{height:100dvh}
@@ -14,8 +14,8 @@
   </style>
 </head>
 <body>
-  <canvas id="unity-canvas" tabindex="-1" aria-label="Rush Hour Kitchen — управление кухней"></canvas>
-  <section id="load-status" aria-live="polite"><h1>Шеф смены</h1><p id="load-message">Загрузка кухни…</p></section>
+  <canvas id="unity-canvas" tabindex="-1" aria-label="@@RHK_HTML:text.c9bbdd70b346@@"></canvas>
+  <section id="load-status" aria-live="polite"><h1>@@RHK_HTML:text.021ded1636d2@@</h1><p id="load-message">@@RHK_HTML:text.46364f1d29de@@</p></section>
   <script>
     const canvas = document.querySelector('#unity-canvas');
     const status = document.querySelector('#load-status');
@@ -25,10 +25,10 @@
     script.src = build + '{{{ LOADER_FILENAME }}}';
     const fail = error => {
       status.hidden = false;
-      message.textContent = 'Не удалось запустить игру.\n' + String(error);
+      message.textContent = @@RHK_JS:text.884ec7a9522d@@ + String(error);
       console.error(error);
     };
-    script.onerror = () => fail('Не загружен Unity loader. Проверьте адрес и файлы сборки.');
+    script.onerror = () => fail(@@RHK_JS:text.0932dbade1d9@@);
     script.onload = () => createUnityInstance(canvas, {
       dataUrl: build + '{{{ DATA_FILENAME }}}',
       frameworkUrl: build + '{{{ FRAMEWORK_FILENAME }}}',
@@ -40,7 +40,7 @@
       matchWebGLToCanvasSize: true,
       devicePixelRatio: 1
     }, progress => {
-      message.textContent = 'Загрузка кухни: ' + Math.round(progress * 100) + '%';
+      message.textContent = @@RHK_JS:text.b2401e83de35@@.replace('{0}', String(Math.round(progress * 100)));
     }).then(instance => {
       window.unityInstance = instance;
       status.hidden = true;

@@ -10,7 +10,7 @@ namespace RHK.Application
     {
         private static void Check(int n){if(n<1||n>6)throw new ArgumentOutOfRangeException(nameof(n));}
         public static string Id(int n){Check(n);return n<=2?"A":n<=4?"B":"C";}
-        public static string Name(int n)=>Id(n)=="A"?"Открытая кухня":Id(n)=="B"?"Кухня с островом":"Два окна выдачи";
+        public static string Name(int n)=>Id(n)=="A"?RHK.Localization.DefaultText.Text("text.27b2a7a377d7"):Id(n)=="B"?RHK.Localization.DefaultText.Text("text.e32d31faf37a"):RHK.Localization.DefaultText.Text("text.d927f2a519f7");
         public static KitchenLayout CreateLayout(int shiftNumber,IEnumerable<StationPlacement> deployed=null)
         {
             var id=Id(shiftNumber);var cells=Enumerable.Range(0,8).SelectMany(y=>Enumerable.Range(0,10).Select(x=>new Cell(x,y))).ToArray();

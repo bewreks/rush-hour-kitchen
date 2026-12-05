@@ -70,7 +70,7 @@ namespace RHK.Application
                 LastOperationError=exception;result=new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidData,exception.Message);
                 // Authoring/prepare errors do not imply a failed storage acknowledgement.
                 // Preserve the existing save mode so repairing the asset permits retry.
-                if(!disposed){current.LastError="Не удалось завершить действие. Проверьте данные и повторите.";Notify();}
+                if(!disposed){current.LastError=RHK.Localization.DefaultText.Text("text.6b212f8bf09c");Notify();}
             }
             completion.TrySetResult(result);
         }
@@ -82,7 +82,7 @@ namespace RHK.Application
         }
         private static string FailureMessage(CommandResult result)
         {
-            switch(result.Failure){case FailureCode.InsufficientMoney:return "Недостаточно денег: сохраните минимум на продукты.";case FailureCode.InvalidPlacement:return "Это место занято или перекрывает рабочий подход.";case FailureCode.InvalidMenu:return "Выберите ровно три доступных блюда.";case FailureCode.InvalidCrew:return "Выберите двух разных поваров.";case FailureCode.InsufficientStock:return "Не хватает продуктов минимум на одну порцию каждого блюда.";case FailureCode.Unreachable:return "Нет полного пути. Измените план следующей смены.";default:return result.Detail!=null&&result.Detail.Any(c=>c>='А'&&c<='я')?result.Detail:"Действие сейчас недоступно. Проверьте план и повторите.";}
+            switch(result.Failure){case FailureCode.InsufficientMoney:return RHK.Localization.DefaultText.Text("text.a89f6ab6aaf0");case FailureCode.InvalidPlacement:return RHK.Localization.DefaultText.Text("text.97426fc18a85");case FailureCode.InvalidMenu:return RHK.Localization.DefaultText.Text("text.1e55eb59f640");case FailureCode.InvalidCrew:return RHK.Localization.DefaultText.Text("text.ab43ceb5a1a9");case FailureCode.InsufficientStock:return RHK.Localization.DefaultText.Text("text.60c439406844");case FailureCode.Unreachable:return RHK.Localization.DefaultText.Text("text.6326585b8a55");default:return result.Detail!=null&&result.Detail.Any(c=>c>='А'&&c<='я')?result.Detail:RHK.Localization.DefaultText.Text("text.868be5f33764");}
         }
         private async Task<CommandResult> RunAsync(GameAction action,CancellationToken token,bool retrying)
         {
@@ -94,7 +94,7 @@ namespace RHK.Application
                 if(!loaded)return new CommandResult(FailureCode.InvalidPhase);
                 if(action.Kind==GameActionKind.AcceptNoSave)
                 {
-                    volatileMode=true;status=CampaignSaveStatus.Volatile;message="Без сохранения: перезагрузка страницы потеряет прогресс этого сеанса.";
+                    volatileMode=true;status=CampaignSaveStatus.Volatile;message=RHK.Localization.DefaultText.Text("text.4dbcc48a42f0");
                     if(current.ActiveCore.Snapshot.Shift.Phase==ShiftPhase.Closed&&!state.ResultPending)
                     {var closed=CampaignRules.RecordResult(Export(),current.ActiveCore.Snapshot.Shift,current.ActiveCore.CurrentReport);if(!closed.Succeeded)return closed.Result;state=closed.Candidate;current.UpdateContext(state);}
                     if(current.OwnedPage==GamePage.Recovery&&backup==null)current.ShowOwned(GamePage.MainMenu);return Ok();
@@ -105,7 +105,7 @@ namespace RHK.Application
                     return await ReplaceAsync(CampaignSaveCopy.Clone(backup),GamePage.MainMenu,ct,true);
                 }
                 if(action.Kind==GameActionKind.NewCampaign)return await ReplaceAsync(CampaignRules.NewCampaign(Guid.NewGuid().ToString("N")),GamePage.Menu,ct);
-                if(status==CampaignSaveStatus.RecoveryOffered||status==CampaignSaveStatus.InvalidData||status==CampaignSaveStatus.WriteBlocked&&!retrying)return new CommandResult(FailureCode.InvalidPhase,"Нужно восстановить данные или подтвердить режим без сохранения.");
+                if(status==CampaignSaveStatus.RecoveryOffered||status==CampaignSaveStatus.InvalidData||status==CampaignSaveStatus.WriteBlocked&&!retrying)return new CommandResult(FailureCode.InvalidPhase,RHK.Localization.DefaultText.Text("text.a3e80cfdedaa"));
                 if(action.Kind==GameActionKind.RetrySave)
                 {
                     var candidateSave=Export();
@@ -163,7 +163,7 @@ namespace RHK.Application
                 }
                 return current.ExecuteDirect(action);
             }
-            catch(OperationCanceledException) when(linked.IsCancellationRequested){return new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidPhase,"Операция отменена.");}
+            catch(OperationCanceledException) when(linked.IsCancellationRequested){return new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidPhase,RHK.Localization.DefaultText.Text("text.200feb9bf60a"));}
             finally{EndOperation(linked);}
         }
         private static bool IsEquipmentAction(GameActionKind kind)=>kind==GameActionKind.BuyEquipment||kind==GameActionKind.DeployEquipment||kind==GameActionKind.StoreEquipment||kind==GameActionKind.ResetLayout;
@@ -199,15 +199,15 @@ namespace RHK.Application
         {
             if(loaded&&(status==CampaignSaveStatus.Ready||status==CampaignSaveStatus.Volatile))return Ok();
             var read=await repository.ReadAsync(ct);if(disposed)return new CommandResult(FailureCode.Disposed);ct.ThrowIfCancellationRequested();loaded=true;
-            if(!read.Succeeded){status=CampaignSaveStatus.WriteBlocked;message="Хранилище недоступно. Разрешите игру без сохранения или повторите загрузку.";current.ShowOwned(GamePage.Recovery);return new CommandResult(FailureCode.InvalidData,read.Error);}
+            if(!read.Succeeded){status=CampaignSaveStatus.WriteBlocked;message=RHK.Localization.DefaultText.Text("text.410c4c2e57c9");current.ShowOwned(GamePage.Recovery);return new CommandResult(FailureCode.InvalidData,read.Error);}
             if(string.IsNullOrEmpty(read.Primary)&&string.IsNullOrEmpty(read.Backup)){status=CampaignSaveStatus.Ready;return Ok();}
             if(TryRead(read.Primary,out var primary))
             {
                 validatedPrimary=read.Primary;primary.Plan.CartPaid=false;primary.Phase=primary.ResultPending?2:0;
                 Adopt(primary,GamePage.MainMenu);status=CampaignSaveStatus.Ready;return Ok();
             }
-            if(TryRead(read.Backup,out var validBackup)){backup=validBackup;status=CampaignSaveStatus.RecoveryOffered;message="Основное сохранение повреждено. Доступна проверенная резервная копия.";}
-            else {status=CampaignSaveStatus.InvalidData;message="Сохранение и резервная копия не прошли проверку. Исходные данные не изменены.";}
+            if(TryRead(read.Backup,out var validBackup)){backup=validBackup;status=CampaignSaveStatus.RecoveryOffered;message=RHK.Localization.DefaultText.Text("text.01f8c8776e08");}
+            else {status=CampaignSaveStatus.InvalidData;message=RHK.Localization.DefaultText.Text("text.88b801930504");}
             current.ShowOwned(GamePage.Recovery);return new CommandResult(FailureCode.InvalidData,message);
         }
         private bool TryRead(string wire,out CampaignSave save)
@@ -222,7 +222,7 @@ namespace RHK.Application
             string wire=codec.Encode(CampaignSaveCopy.Clone(candidate));
             var write=await repository.WriteAsync(wire,restoring?null:validatedPrimary,ct);
             if(disposed)return false;
-            if(!write.Succeeded){status=CampaignSaveStatus.WriteBlocked;message="Не удалось сохранить. Продолжение возможно только после согласия на режим без сохранения.";return false;}
+            if(!write.Succeeded){status=CampaignSaveStatus.WriteBlocked;message=RHK.Localization.DefaultText.Text("text.e666a1f5f6f7");return false;}
             validatedPrimary=wire;status=CampaignSaveStatus.Ready;message=null;return true;
         }
         private async Task<CommandResult> ReplaceAsync(CampaignSave candidate,GamePage page,CancellationToken ct,bool restoring=false)
@@ -259,8 +259,8 @@ namespace RHK.Application
                 if(await PersistAsync(candidate,operation.Token)){state=candidate;current.UpdateContext(state);result=Ok();}
                 else result=new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidData,message);
             }
-            catch(OperationCanceledException) when(operation.IsCancellationRequested){result=new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidPhase);if(!disposed){status=CampaignSaveStatus.WriteBlocked;message="Сохранение отменено. Повторите запись или разрешите игру без сохранения.";}}
-            catch(Exception exception){LastOperationError=exception;result=new CommandResult(FailureCode.InvalidData,exception.Message);if(!disposed){status=CampaignSaveStatus.WriteBlocked;message="Не удалось сохранить обучение. Повторите сохранение или разрешите игру без сохранения.";}}
+            catch(OperationCanceledException) when(operation.IsCancellationRequested){result=new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidPhase);if(!disposed){status=CampaignSaveStatus.WriteBlocked;message=RHK.Localization.DefaultText.Text("text.382aa9ec78b5");}}
+            catch(Exception exception){LastOperationError=exception;result=new CommandResult(FailureCode.InvalidData,exception.Message);if(!disposed){status=CampaignSaveStatus.WriteBlocked;message=RHK.Localization.DefaultText.Text("text.3f76c27ed05e");}}
             finally{EndOperation(operation);}
             completion.TrySetResult(result);
         }
@@ -273,7 +273,7 @@ namespace RHK.Application
         {
             CommandResult result;
             try{result=await SaveClosedAsync();}
-            catch(Exception exception){LastOperationError=exception;result=new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidData,exception.Message);if(!disposed){status=CampaignSaveStatus.WriteBlocked;message="Результат не удалось сохранить. Выберите повтор или режим без сохранения.";Notify();}}
+            catch(Exception exception){LastOperationError=exception;result=new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidData,exception.Message);if(!disposed){status=CampaignSaveStatus.WriteBlocked;message=RHK.Localization.DefaultText.Text("text.69242d3c35cf");Notify();}}
             completion.TrySetResult(result);
         }
         private async Task<CommandResult> SaveClosedAsync()
@@ -287,7 +287,7 @@ namespace RHK.Application
                 if(disposed)return new CommandResult(FailureCode.Disposed);
                 state=decision.Candidate;current.UpdateContext(state);return Ok();
             }
-            catch(OperationCanceledException) when(operation.IsCancellationRequested){if(!disposed){status=CampaignSaveStatus.WriteBlocked;message="Сохранение результата отменено. Повторите запись или разрешите игру без сохранения.";}return new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidPhase);}
+            catch(OperationCanceledException) when(operation.IsCancellationRequested){if(!disposed){status=CampaignSaveStatus.WriteBlocked;message=RHK.Localization.DefaultText.Text("text.98385d8363f8");}return new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidPhase);}
             finally{EndOperation(operation);}
         }
         internal CampaignSnapshot View(CampaignSession owner)

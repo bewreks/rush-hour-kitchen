@@ -8,7 +8,8 @@
     "RHK.Presentation",
     "Unity.InputSystem",
     "Unity.Cinemachine",
-    "VContainer"
+    "VContainer",
+    "RHK.Localization"
   ],
   "autoReferenced": true,
   "noEngineReferences": false,

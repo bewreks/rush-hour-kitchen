@@ -5,10 +5,10 @@
     <ui:VisualElement name="game-screen" class="game-screen" picking-mode="Ignore">
       <ui:VisualElement name="game-shell" class="game-shell" picking-mode="Ignore">
         <ui:VisualElement class="game-header input-blocker">
-            <ui:Button name="home" text="Главное меню" />
+            <ui:Button name="home" text="loc:text.758944d74b3e" />
             <ui:VisualElement class="header-titles"><ui:Label name="eyebrow" class="eyebrow"/><ui:Label name="page-title" class="page-title"/></ui:VisualElement>
             <ui:Label name="hud" class="hud"/>
-            <ui:Button name="settings" text="Настройки" />
+            <ui:Button name="settings" text="loc:text.985b5e0f2ccf" />
         </ui:VisualElement>
         <ui:VisualElement class="game-body" picking-mode="Ignore">
             <ui:VisualElement name="content" class="game-content input-blocker" />

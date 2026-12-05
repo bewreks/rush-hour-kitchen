@@ -134,10 +134,19 @@ namespace RHK.Tests.EditMode
                     Assert.That(reference, Does.Not.Contain("Addressables"), module.name);
         }
 
+        [Test] public void LocalizationRemainsAnEngineFreeLeafWithNoBusinessDependencies()
+        {
+            var module=ReadRuntimeDefinitions()["RHK.Localization"];
+            Assert.That(module.noEngineReferences,Is.True);Assert.That(module.references,Is.Empty);
+            var compiled=AppDomain.CurrentDomain.GetAssemblies().Single(a=>a.GetName().Name==module.name);
+            Assert.That(compiled.GetReferencedAssemblies().Any(a=>a.Name.StartsWith("Unity")||a.Name.StartsWith("RHK.")||a.Name.StartsWith("VContainer")),Is.False);
+        }
+
         // Snapshot value types remain pure ports; implementations and concrete adapters stay forbidden.
         private static string[] AdapterContracts(string name)
         {
             var common = new[] { "RHK.Core", "RHK.Application.Contracts" };
+            if(name=="RHK.UI"||name=="RHK.Input")common=common.Concat(new[]{"RHK.Localization"}).ToArray();
             if (name == "RHK.UI") return common.Concat(new[] { "RHK.UI.Navigation", "RHK.Kitchen.Contracts", "RHK.Orders.Contracts", "RHK.Staff.Contracts", "RHK.Economy.Contracts" }).ToArray();
             if (name == "RHK.Input") return common.Concat(new[] { "RHK.Kitchen.Contracts", "RHK.Staff.Contracts" }).ToArray();
             if (name == "RHK.Presentation") return common.Concat(new[] { "RHK.Kitchen.Contracts", "RHK.Orders.Contracts", "RHK.Staff.Contracts" }).ToArray();
@@ -148,7 +157,7 @@ namespace RHK.Tests.EditMode
 
         private static bool IsPure(string name)
         {
-            return name == "RHK.Core" || name == "RHK.Application" || name == "RHK.Application.Contracts" || name == "RHK.UI.Navigation"
+            return name == "RHK.Core" || name == "RHK.Localization" || name == "RHK.Application" || name == "RHK.Application.Contracts" || name == "RHK.UI.Navigation"
                 || name.EndsWith(".Contracts", StringComparison.Ordinal)
                 || new[] { "RHK.Kitchen", "RHK.Staff", "RHK.Orders", "RHK.Economy", "RHK.Campaign" }.Contains(name);
         }

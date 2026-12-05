@@ -20,7 +20,8 @@
     "Unity.InputSystem",
     "Unity.InputSystem.TestFramework",
     "RHK.Audio",
-    "RHK.Content.Contracts"
+    "RHK.Content.Contracts",
+    "RHK.Localization"
   ],
   "optionalUnityReferences": [
     "TestAssemblies"

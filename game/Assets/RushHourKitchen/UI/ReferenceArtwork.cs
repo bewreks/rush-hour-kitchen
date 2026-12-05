@@ -11,6 +11,11 @@ namespace RHK.UI
     }
     public sealed class ReferenceArtwork:IUiArtwork
     {
+        private readonly RHK.Localization.ILocalization localization;
+        private readonly string profile;
+        public ReferenceArtwork(RHK.Localization.ILocalization localization=null,string profile="default")
+        {this.localization=localization??RHK.Localization.LocalizationCatalog.Russian();this.profile=profile;}
+
         private readonly Dictionary<string,Sprite> sprites=new Dictionary<string,Sprite>(StringComparer.Ordinal);
         private readonly Dictionary<string,Texture2D> textures=new Dictionary<string,Texture2D>(StringComparer.Ordinal);
         private bool disposed;
@@ -39,6 +44,12 @@ namespace RHK.UI
             if(string.IsNullOrEmpty(key))return null;
             if(key.StartsWith("station.",StringComparison.Ordinal)&&key.IndexOf('.',8)<0)key+=".0";
             if(sprites.TryGetValue(key,out var existing))return existing;
+            var localizedPath=localization.Image(key,profile);
+            if(localizedPath!=null)
+            {
+                if(!textures.TryGetValue(localizedPath,out var localized)){localized=Resources.Load<Texture2D>(localizedPath);if(localized==null)throw new InvalidOperationException("Missing localized artwork: "+localizedPath);textures.Add(localizedPath,localized);}
+                var image=Sprite.Create(localized,new Rect(0,0,localized.width,localized.height),new Vector2(.5f,.5f),100,0,SpriteMeshType.FullRect);image.name="RHK.UI.Reference."+key;sprites.Add(key,image);return image;
+            }
             if(key.StartsWith("icon.",StringComparison.Ordinal))
             {
                 string path="UIReference/LineIcons/"+key.Substring(5);

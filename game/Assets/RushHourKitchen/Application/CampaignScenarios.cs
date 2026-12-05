@@ -14,14 +14,14 @@ namespace RHK.Application
     {
         public const string Version = "campaign-planning-v2";
         public static readonly Cell RestrictedCell = new Cell(3, 4);
-        private static readonly string[] Titles = { "Первый вечер", "Обеденный поток", "Горячее меню", "Мало места", "Холодный вечер", "Вечер открытия" };
+        private static readonly string[] Titles = { RHK.Localization.DefaultText.Text("text.3ef40716c408"), RHK.Localization.DefaultText.Text("text.eb5bda980973"), RHK.Localization.DefaultText.Text("text.5697a8c2aac9"), RHK.Localization.DefaultText.Text("text.46851501c97e"), RHK.Localization.DefaultText.Text("text.aa12c6fb81d2"), RHK.Localization.DefaultText.Text("text.cf3c91cee3bf") };
         private static readonly string[] Conditions = {
-            "Равномерный поток. Освойте роли, подходы и очередь.",
-            "Один наплыв заказов. Срочный приоритет помогает выбрать следующий заказ.",
-            "Минимум два горячих блюда. Остров разделяет маршруты; следите за очередью у плиты.",
-            "Остров занимает центр кухни. Меню: минимум два горячих блюда. Найдите обходные маршруты.",
-            "Только холодные блюда. Два окна выдачи; заказы закреплены за своим окном.",
-            "Два наплыва и два окна выдачи. Выберите холодные и горячие блюда." };
+            RHK.Localization.DefaultText.Text("text.55b71745e429"),
+            RHK.Localization.DefaultText.Text("text.c0e0022177a6"),
+            RHK.Localization.DefaultText.Text("text.b988f822814a"),
+            RHK.Localization.DefaultText.Text("text.6f9b56549e2d"),
+            RHK.Localization.DefaultText.Text("text.9bded379cae6"),
+            RHK.Localization.DefaultText.Text("text.c1f8c554a694") };
         private static ShiftDefinition Definition(int shiftNumber)
         {
             if (shiftNumber < 1 || shiftNumber > ShiftDefinition.Baseline.Count) throw new ArgumentOutOfRangeException(nameof(shiftNumber));
@@ -38,7 +38,7 @@ namespace RHK.Application
             return CampaignKitchenConfigurations.CreateLayout(shiftNumber,plan.Stations);
         }
         public static string MenuRequirement(int shiftNumber)
-        {Definition(shiftNumber);return shiftNumber==5?"Выберите три холодных блюда":shiftNumber==6?"Выберите минимум одно холодное и одно горячее блюдо":shiftNumber==3||shiftNumber==4?"Выберите минимум два горячих блюда":"Выберите три доступных блюда";}
+        {Definition(shiftNumber);return shiftNumber==5?RHK.Localization.DefaultText.Text("text.1cf564817e28"):shiftNumber==6?RHK.Localization.DefaultText.Text("text.801cf08b4961"):shiftNumber==3||shiftNumber==4?RHK.Localization.DefaultText.Text("text.0e78d68d5fc8"):RHK.Localization.DefaultText.Text("text.45f10eadb017");}
         public static bool MenuAllowed(int shiftNumber,IEnumerable<string> menu)
         {
             Definition(shiftNumber);var ids=menu.ToArray();if(ids.Length!=3||ids.Distinct().Count()!=3||ids.Any(id=>!PlanningRecipes.All.Any(r=>r.Id==id)))return false;

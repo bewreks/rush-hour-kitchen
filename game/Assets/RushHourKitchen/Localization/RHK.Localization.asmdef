@@ -1,0 +1,7 @@
+{
+  "name": "RHK.Localization",
+  "rootNamespace": "RHK.Localization",
+  "references": [],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

@@ -1,7 +1,30 @@
 {
   "name": "RHK.Tests.G4.PlayMode",
   "rootNamespace": "RHK.Tests.G4",
-  "references": ["RHK.Core", "RHK.Application.Contracts", "RHK.Application", "RHK.Campaign.Contracts", "RHK.Kitchen.Contracts", "RHK.Orders.Contracts", "RHK.Staff.Contracts", "RHK.Economy.Contracts", "RHK.Persistence", "RHK.Input", "Unity.InputSystem", "Unity.InputSystem.TestFramework", "RHK.UI", "RHK.UI.Navigation", "RHK.Bootstrap", "RHK.Presentation", "VContainer", "Unity.Cinemachine", "RHK.Content.Contracts"],
-  "optionalUnityReferences": ["TestAssemblies"],
+  "references": [
+    "RHK.Core",
+    "RHK.Application.Contracts",
+    "RHK.Application",
+    "RHK.Campaign.Contracts",
+    "RHK.Kitchen.Contracts",
+    "RHK.Orders.Contracts",
+    "RHK.Staff.Contracts",
+    "RHK.Economy.Contracts",
+    "RHK.Persistence",
+    "RHK.Input",
+    "Unity.InputSystem",
+    "Unity.InputSystem.TestFramework",
+    "RHK.UI",
+    "RHK.UI.Navigation",
+    "RHK.Bootstrap",
+    "RHK.Presentation",
+    "VContainer",
+    "Unity.Cinemachine",
+    "RHK.Content.Contracts",
+    "RHK.Localization"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
   "autoReferenced": false
 }

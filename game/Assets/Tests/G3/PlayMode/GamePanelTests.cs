@@ -294,9 +294,9 @@ namespace RHK.Tests.G3
                 new RecipeOption("burger", "Бургер", 24, 10, true, "Разделка3с · плита10с · сборка4с"),
                 new RecipeOption("soup", "Суп", 20, 7, true, "Разделка5с · плита12с · сборка2с"),
                 new RecipeOption("sandwich", "Сэндвич", 16, 6, false, "Плита7с · сборка3с") };
-            var people = new[] { new CrewOption("anya", "Аня", "Холодный", "chef-prep"), new CrewOption("misha", "Миша", "Холодный", "chef-prep"),
-                new CrewOption("timur", "Тимур", "Горячий", "chef-cook"), new CrewOption("vera", "Вера", "Горячий", "chef-cook"),
-                new CrewOption("sonya", "Соня", "Универсал", "chef-prep"), new CrewOption("lev", "Лев", "Универсал", "chef-cook") };
+            var people = new[] { new CrewOption("anya", "Аня", "Холодный", "chef-prep",RHK.Staff.Contracts.ChefSkill.Cold), new CrewOption("misha", "Миша", "Холодный", "chef-prep",RHK.Staff.Contracts.ChefSkill.Cold),
+                new CrewOption("timur", "Тимур", "Горячий", "chef-cook",RHK.Staff.Contracts.ChefSkill.Stove), new CrewOption("vera", "Вера", "Горячий", "chef-cook",RHK.Staff.Contracts.ChefSkill.Stove),
+                new CrewOption("sonya", "Соня", "Универсал", "chef-prep",RHK.Staff.Contracts.ChefSkill.Universal), new CrewOption("lev", "Лев", "Универсал", "chef-cook",RHK.Staff.Contracts.ChefSkill.Universal) };
             var cart = new[] { new CartLine("vegetables", "Овощи", 3, 0, 5), new CartLine("greens", "Зелень", 2, 0, 2) };
             return new GameSnapshot(page, shift, layout, recipes, people, cart,
                 partialMenu ? new[] { "burger", "soup" } : new[] { "salad", "burger", "soup" }, new[] { "anya", "timur" },

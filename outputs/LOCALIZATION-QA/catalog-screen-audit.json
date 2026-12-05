@@ -1,0 +1,172 @@
+{
+  "screenCount": 28,
+  "unresolvedCount": 0,
+  "screens": [
+    {
+      "file": "1920x1080-campaign.geometry.json",
+      "textCount": 35,
+      "unresolved": []
+    },
+    {
+      "file": "1920x1080-equipment-shop.geometry.json",
+      "textCount": 74,
+      "unresolved": []
+    },
+    {
+      "file": "1920x1080-equipment-warehouse.geometry.json",
+      "textCount": 76,
+      "unresolved": []
+    },
+    {
+      "file": "1920x1080-home.geometry.json",
+      "textCount": 7,
+      "unresolved": []
+    },
+    {
+      "file": "1920x1080-kitchen-empty.geometry.json",
+      "textCount": 55,
+      "unresolved": []
+    },
+    {
+      "file": "1920x1080-layout.geometry.json",
+      "textCount": 56,
+      "unresolved": []
+    },
+    {
+      "file": "1920x1080-menu.geometry.json",
+      "textCount": 64,
+      "unresolved": []
+    },
+    {
+      "file": "1920x1080-pause.geometry.json",
+      "textCount": 40,
+      "unresolved": []
+    },
+    {
+      "file": "1920x1080-results.geometry.json",
+      "textCount": 36,
+      "unresolved": []
+    },
+    {
+      "file": "1920x1080-settings.geometry.json",
+      "textCount": 50,
+      "unresolved": []
+    },
+    {
+      "file": "1920x1080-shift.geometry.json",
+      "textCount": 40,
+      "unresolved": []
+    },
+    {
+      "file": "1920x1080-shopping.geometry.json",
+      "textCount": 70,
+      "unresolved": []
+    },
+    {
+      "file": "1920x1080-tutorial.geometry.json",
+      "textCount": 62,
+      "unresolved": []
+    },
+    {
+      "file": "1920x1080-upgrades.geometry.json",
+      "textCount": 23,
+      "unresolved": []
+    },
+    {
+      "file": "713x718-campaign.geometry.json",
+      "textCount": 35,
+      "unresolved": []
+    },
+    {
+      "file": "713x718-equipment-shop.geometry.json",
+      "textCount": 74,
+      "unresolved": []
+    },
+    {
+      "file": "713x718-equipment-warehouse.geometry.json",
+      "textCount": 76,
+      "unresolved": []
+    },
+    {
+      "file": "713x718-home.geometry.json",
+      "textCount": 7,
+      "unresolved": []
+    },
+    {
+      "file": "713x718-kitchen-empty.geometry.json",
+      "textCount": 55,
+      "unresolved": []
+    },
+    {
+      "file": "713x718-layout.geometry.json",
+      "textCount": 56,
+      "unresolved": []
+    },
+    {
+      "file": "713x718-menu.geometry.json",
+      "textCount": 64,
+      "unresolved": []
+    },
+    {
+      "file": "713x718-pause.geometry.json",
+      "textCount": 40,
+      "unresolved": []
+    },
+    {
+      "file": "713x718-results.geometry.json",
+      "textCount": 36,
+      "unresolved": []
+    },
+    {
+      "file": "713x718-settings.geometry.json",
+      "textCount": 50,
+      "unresolved": []
+    },
+    {
+      "file": "713x718-shift.geometry.json",
+      "textCount": 40,
+      "unresolved": []
+    },
+    {
+      "file": "713x718-shopping.geometry.json",
+      "textCount": 70,
+      "unresolved": []
+    },
+    {
+      "file": "713x718-tutorial.geometry.json",
+      "textCount": 62,
+      "unresolved": []
+    },
+    {
+      "file": "713x718-upgrades.geometry.json",
+      "textCount": 23,
+      "unresolved": []
+    }
+  ],
+  "priorUnifiedEquipmentComparisons": [
+    {
+      "file": "1920x1080-equipment-shop.geometry.json",
+      "textAndBoundsIdentical": true
+    },
+    {
+      "file": "1920x1080-equipment-warehouse.geometry.json",
+      "textAndBoundsIdentical": true
+    },
+    {
+      "file": "1920x1080-shift.geometry.json",
+      "textAndBoundsIdentical": true
+    },
+    {
+      "file": "713x718-equipment-shop.geometry.json",
+      "textAndBoundsIdentical": true
+    },
+    {
+      "file": "713x718-equipment-warehouse.geometry.json",
+      "textAndBoundsIdentical": true
+    },
+    {
+      "file": "713x718-shift.geometry.json",
+      "textAndBoundsIdentical": true
+    }
+  ]
+}

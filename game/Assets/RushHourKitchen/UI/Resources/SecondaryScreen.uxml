@@ -1,8 +1,8 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="HarnessScreen.uss" />
     <ui:VisualElement name="secondary-screen" class="diagnostic-panel input-blocker">
-        <ui:Label name="second-screen-title" text="Второй диагностический экран" class="title" />
-        <ui:Label text="Экран заменён. Shift session и его счётчики сохранились." class="caption" />
+        <ui:Label name="second-screen-title" text="loc:text.0378589c5992" class="title" />
+        <ui:Label text="loc:text.376f99cc5f16" class="caption" />
         <ui:VisualElement name="secondary-content" />
     </ui:VisualElement>
 </ui:UXML>

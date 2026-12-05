@@ -6,9 +6,9 @@
             <ui:Label name="loading-state" class="caption" />
             <ui:ProgressBar name="loading-progress" low-value="0" high-value="100" />
             <ui:Label name="loading-error" class="caption" />
-            <ui:Button name="loading-cancel" text="Отменить" />
-            <ui:Button name="loading-retry" text="Повторить" />
-            <ui:Button name="loading-dismiss" text="Закрыть ошибку" />
+            <ui:Button name="loading-cancel" text="loc:text.7c47f7292ba4" />
+            <ui:Button name="loading-retry" text="loc:text.5189135a6110" />
+            <ui:Button name="loading-dismiss" text="loc:text.8146d59dbf10" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

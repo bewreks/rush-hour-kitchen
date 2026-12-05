@@ -98,7 +98,7 @@ namespace RHK.Tests.G4
         private sealed class Source : IPlayableSession
         {
             private readonly ShiftSimulation kernel;private readonly KitchenLayout layout;public Source(ShiftSimulation kernel,KitchenLayout layout){this.kernel=kernel;this.layout=layout;}
-            public GameSnapshot Snapshot=>new GameSnapshot(GamePage.Kitchen,kernel.Snapshot,layout,crew:new[]{new CrewOption("lev","Лев","Универсал","chef-prep"),new CrewOption("sonya","Соня","Универсал","chef-cook")});
+            public GameSnapshot Snapshot=>new GameSnapshot(GamePage.Kitchen,kernel.Snapshot,layout,crew:new[]{new CrewOption("lev","Лев","Универсал","chef-prep",RHK.Staff.Contracts.ChefSkill.Universal),new CrewOption("sonya","Соня","Универсал","chef-cook",RHK.Staff.Contracts.ChefSkill.Universal)});
             public event Action<GameSnapshot>Changed{add{}remove{}}
             public PlacementPreview PreviewPlacement(string id,Cell anchor,int rotation)=>throw new InvalidOperationException("No placement selection is made in this scene.");
             public CommandResult Execute(GameAction action)=>throw new InvalidOperationException("Rendering must not issue simulation commands.");public int AdvanceElapsedMilliseconds(long elapsed)=>throw new InvalidOperationException("Rendering must not run the clock.");

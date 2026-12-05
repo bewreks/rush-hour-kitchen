@@ -13,7 +13,8 @@
     "RHK.Economy",
     "RHK.Economy.Contracts",
     "RHK.Campaign.Contracts",
-    "RHK.Campaign"
+    "RHK.Campaign",
+    "RHK.Localization"
   ],
   "autoReferenced": true,
   "noEngineReferences": true

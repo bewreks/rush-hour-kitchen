@@ -1,0 +1,16 @@
+{
+  "name": "RHK.Tests.Localization.EditMode",
+  "rootNamespace": "RHK.Tests.Localization",
+  "references": [
+    "RHK.Localization",
+    "RHK.Localization.Editor",
+    "RHK.Localization.Unity"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}
