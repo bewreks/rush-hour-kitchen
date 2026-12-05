@@ -240,7 +240,7 @@ namespace RHK.UI
         {
             var active=state.Shift.Orders.Where(o=>o.Status==OrderStatus.Active).OrderBy(o=>o.DeadlineTick).ThenBy(o=>o.Id).ToArray();var list=screen.Q("order-list");
             var orderCount=screen.Q<Label>("order-count");if(orderCount!=null)orderCount.text=localization.Text("text.ce417885d126", active.Length);
-            bool dense=active.Length>3;list.EnableInClassList("dense-orders",dense);inspector.style.width=dense?560:280;
+            bool dense=active.Length>3;list.EnableInClassList("dense-orders",dense);inspector.style.width=dense?420:280;
             foreach(var id in orderRows.Keys.Where(id=>!active.Any(o=>o.Id==id)).ToArray()){orderBindings[id].Dispose();orderBindings.Remove(id);orderRows[id].RemoveFromHierarchy();orderRows.Remove(id);}
             foreach(var order in active)
             {
@@ -250,6 +250,7 @@ namespace RHK.UI
                     var rowOwned=new Bindings();bindings.Own(rowOwned.Dispose);var button=row.Q<Button>();IconBackground(button,"icon.star",14,7);rowOwned.Click(button,()=>Send(new GameAction(GameActionKind.TogglePriority,order.Id.ToString())));
                     list.Add(row);orderRows.Add(order.Id,row);orderBindings.Add(order.Id,rowOwned);
                 }
+                Controls.OrderTicket.SetCompact(row,dense);
                 int remaining=Math.Max(0,order.DeadlineTick-state.Shift.Tick);
                 row.Q<Label>("order-title").text=state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId;
                 row.Q<Label>("order-stage").text=ExpectedStation(state,order)==StationKind.Hatch?localization.Text("text.5bdbced1ba78"):StationName(ExpectedStation(state,order));
@@ -257,7 +258,7 @@ namespace RHK.UI
                 row.Q<Label>("order-note").text=OrderWaitingText(order);if(dense)row.Q<Label>("order-stage").text+="\n"+OrderWaitingText(order);row.tooltip=OrderWaitingText(order);
                 bool priority=state.Shift.PriorityOrderId==order.Id;var priorityButton=row.Q<Button>();priorityButton.text=priority?localization.Text("text.9bc6e4a80208"):localization.Text("text.0e5ac36d3f46");priorityButton.EnableInClassList("selected",priority);
                 row.Q<ProgressBar>().value=100f*remaining/Math.Max(1,order.DeadlineTick-order.ArrivalTick);
-                row.EnableInClassList("urgent",remaining<100);row.EnableInClassList("warning",remaining>=100&&remaining<200);row.style.width=dense?Length.Percent(31.5f):Length.Percent(100);
+                row.EnableInClassList("urgent",remaining<100);row.EnableInClassList("warning",remaining>=100&&remaining<200);row.style.width=Length.Percent(100);
             }
         }
         private async void PrepareAudio(bool newGame)

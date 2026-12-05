@@ -358,3 +358,15 @@
 
 /* New reports add a separate admission row; preserve the viewport fit without shrinking type. */
 .compact.page-results.has-demand-breakdown .finance-row, .tight.page-results.has-demand-breakdown .finance-row { padding-top: 1px; padding-bottom: 1px; }
+
+/* Four or more orders: one compact readable stack; never widen into three tiny columns. */
+.page-service #order-list.dense-orders { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+.page-service #order-list.dense-orders > .source-order-ticket { min-height: 54px; padding: 3px 6px; margin: 0 0 4px; flex-direction: column; align-items: stretch; }
+.dense-orders .ticket-pin, .dense-orders .order-footer { display: none; }
+.dense-orders .order-head { min-height: 36px; }
+.dense-orders .order-food { width: 30px; height: 30px; margin-right: 7px; }
+.dense-orders .order-title { font-size: 13px; }
+.dense-orders .order-stage { font-size: 10px; margin: 0; }
+.dense-orders .order-time { font-size: 12px; min-width: 42px; margin-left: 5px; -unity-text-align: middle-right; }
+.game-root .dense-orders .source-order-ticket Button.priority-button { min-height: 36px; width: 116px; min-width: 116px; flex-grow: 0; flex-shrink: 0; font-size: 11px; margin-left: 8px; padding: 3px 5px 3px 24px; }
+.page-service #order-list.dense-orders > .source-order-ticket > .patience-bar { margin: 3px 0 0; height: 3px; min-height: 3px; }

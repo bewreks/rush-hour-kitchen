@@ -22,5 +22,10 @@ namespace RHK.UI.Controls
             var priority=new Button{name="priority-"+id};priority.AddToClassList("priority-button");footer.Add(priority);
             return ticket;
         }
+        public static void SetCompact(VisualElement ticket,bool compact)
+        {
+            var button=ticket.Q<Button>();var owner=ticket.Q(className:compact?"order-head":"order-footer");
+            if(button.parent!=owner)owner.Add(button);
+        }
     }
 }
