@@ -487,15 +487,16 @@ namespace RHK.Tests.G4
         [UnityTest] public IEnumerator DecisionGuidanceShowsDistinctDeadlineSlackAndLoadWithoutChangingCommands()
         {
             var viewport=new ViewportUiScale(settings);
-            foreach(var size in new[]{new Vector2Int(713,718),new Vector2Int(800,600),new Vector2Int(1920,1080)})
+            foreach(int count in new[]{3,9})
+            foreach(var size in new[]{new Vector2Int(713,718),new Vector2Int(800,600),new Vector2Int(1280,720),new Vector2Int(1920,1080)})
             {
                 panel?.Dispose();settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;viewport.SetPreferred(1);
-                source.Publish(Data(GamePage.Service,richFixture:true,activeCount:9,decisionFixture:true,decisions:GuidanceForecast(9),outlook:CampaignScenarios.Outlook(6,150)));
+                source.Publish(Data(GamePage.Service,richFixture:true,activeCount:count,decisionFixture:true,decisions:GuidanceForecast(count),outlook:CampaignScenarios.Outlook(6,150)));
                 panel=new GamePanel(Root,source,new Audio(),()=>{},()=>{},applyScale:viewport.SetPreferred,campaignActions:flow);yield return null;yield return null;yield return null;
                 Assert.That(Root.Q<Label>("order-forecast-legend").text,Does.Contain("запас"));Assert.That(Root.Q<Label>("station-workloads").text,Does.Contain("≥33"));Assert.That(Root.Q<Label>("station-workloads").tooltip,Does.Contain("станций"));
-                var slack=Root.Query<Label>("order-slack").ToList();Assert.That(slack.Count,Is.EqualTo(9));Assert.That(slack[0].text,Does.Contain("−1с"));Assert.That(slack[0].ClassListContains("slack-risk"),Is.True);Assert.That(slack[1].ClassListContains("slack-tight"),Is.True);
+                var slack=Root.Query<Label>("order-slack").ToList();Assert.That(slack.Count,Is.EqualTo(count));Assert.That(slack[0].text,Does.Contain("−1с"));Assert.That(slack[0].ClassListContains("slack-risk"),Is.True);Assert.That(slack[1].ClassListContains("slack-tight"),Is.True);
                 foreach(var e in slack){RequireVisibleGeometry(e,"slack");Contained(e.worldBound,Root.worldBound,"slack");Assert.That(e.tooltip,Does.Contain("заявки"));}
-                ValidateReferenceScreen(size,1,GamePage.Service);CaptureGuidance(size,"service");
+                ValidateReferenceScreen(size,1,GamePage.Service);CaptureGuidance(size,"service-"+count);
             }
         }
         [UnityTest] public IEnumerator DecisionLessonIsInteractiveButNeverChangesLivePriorityOrStopList()

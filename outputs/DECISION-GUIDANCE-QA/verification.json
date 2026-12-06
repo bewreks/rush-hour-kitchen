@@ -67,7 +67,7 @@
     },
     {
       "path": "game/Assets/Tests/G4/PlayMode/CampaignPanelTests.cs",
-      "sha256": "25809c0a200c02d0589575d738f3cf26fa86b48603b7e6cf8256d1b2e1030387"
+      "sha256": "317750422caed3bc5c2fb49b014ec3ab6b943a266609f7ed504595f831d5c265"
     },
     {
       "path": "game/Assets/RushHourKitchen/Application.Contracts/DecisionForecast.cs",
@@ -113,5 +113,22 @@
   "mirrorsEqual": true,
   "chefPolicyRecipesKernelAndDemandUnchanged": true,
   "browserGameplayRun": false,
-  "audioRun": false
+  "audioRun": false,
+  "fullSuiteSourceCommit": "63e97da6aabfadb6748bbb1805f0ab53aa305303",
+  "additionalDensityTest": {
+    "result": "Passed",
+    "total": 1,
+    "activeOrders": [
+      3,
+      9
+    ],
+    "viewports": [
+      "713x718",
+      "800x600",
+      "1280x720",
+      "1920x1080"
+    ],
+    "report": "normal-and-dense.xml",
+    "runtimeProductChanged": false
+  }
 }
