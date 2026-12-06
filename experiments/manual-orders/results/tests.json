@@ -154,5 +154,13 @@
   {
     "name": "manual-lesson-payment-only-after-real-delivery",
     "passed": true
+  },
+  {
+    "name": "admission-one-portion-then-empty-shared-ingredient",
+    "passed": true
+  },
+  {
+    "name": "assignment-preview-read-only-real-session",
+    "passed": true
   }
 ]

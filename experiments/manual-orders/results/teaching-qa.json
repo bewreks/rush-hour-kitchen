@@ -46,5 +46,7 @@
   "previousMockupSha256": "c04bb97b5ca80eed2cc452c66fb260fda3df9200741c94ef81bf74e592f314a9",
   "mockupLayoutRevision": "kitchen-dominant-v2: room minimum height 420 instead of 245, compact chef rows, stop-list in right column",
   "mockupLayoutBrowserVerified": true,
-  "mockupInteractionScriptUnchanged": true
+  "mockupInteractionScriptUnchanged": true,
+  "historicalSnapshot": true,
+  "supersededBy": "queue-panel-qa.json"
 }

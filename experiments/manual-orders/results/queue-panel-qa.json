@@ -1,0 +1,58 @@
+{
+  "implementationCommit": "6693745461409efb9c2917cb2e19a3581e1aac23",
+  "dotNetBothPaymentVariants": {
+    "passed": 41,
+    "failed": 0
+  },
+  "unityEditModePassed": 11,
+  "unityPlayModePassed": 2,
+  "exactEvidenceReplays": 24,
+  "baselineBuild": {
+    "editor": "6000.3.24f1",
+    "result": "Succeeded",
+    "path": "E:\\Work\\rush-hour-kitchen\\work\\manual-order-assignment\\work\\manual-baseline-web",
+    "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+    "bytes": 99949806,
+    "seconds": 79.1189272,
+    "errors": 0,
+    "warnings": 0,
+    "isolatedStorageFailureHarness": false,
+    "developmentBuild": false
+  },
+  "linearBuild": {
+    "editor": "6000.3.24f1",
+    "result": "Succeeded",
+    "path": "E:\\Work\\rush-hour-kitchen\\work\\manual-order-assignment\\work\\manual-linear-web",
+    "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+    "bytes": 99949914,
+    "seconds": 78.7679259,
+    "errors": 0,
+    "warnings": 0,
+    "isolatedStorageFailureHarness": false,
+    "developmentBuild": false
+  },
+  "httpFilesVerified": 22,
+  "runtimeOrderPanelRearranged": true,
+  "orderPanel": "280px incoming + selected detail + stop-list; per-chef waiting queues below kitchen",
+  "stockSignals": {
+    "one": "Осталось на 1 блюдо",
+    "zero": "Продукты закончились",
+    "counts": "free stock, accepted reservations excluded; shared ingredients not additive",
+    "automaticStop": false
+  },
+  "nativeCaptures": [
+    "coach-admission-800x600.png",
+    "coach-admission-1280x720.png",
+    "manual-800x600.png",
+    "manual-1280x720.png",
+    "manual-1920x1080.png"
+  ],
+  "captureLimitation": "Synthetic native UI fixtures; black scene region has no gameplay renderer. Not evidence of live-shift outcomes.",
+  "kitchenMinimumHeightChecks": {
+    "800x600": 250,
+    "1280x720": 350
+  },
+  "selectedOrderHeadMinWidth": 220,
+  "selectedOrderTitleMinWidth": 55,
+  "publicReleaseChanged": false
+}

@@ -54,14 +54,16 @@
     "game/Assets/RushHourKitchen/UI/Resources/Fonts/SourceSans3-Regular-SDF.asset dynamic glyph cache"
   ],
   "publication": "local only; main and gh-pages unchanged",
-  "implementationCommit": "250349b95170e10ade2d203dc57de1bffa37524e",
-  "targetedDotNetTestsPassed": 39,
+  "implementationCommit": "6693745461409efb9c2917cb2e19a3581e1aac23",
+  "targetedDotNetTestsPassed": 41,
   "unityEditModePassed": 11,
   "unityPlayModePassed": 2,
   "evidenceNote": "Simulation outcomes precede a text-only UTF-8 rejection-message fix; FailureCode, state/event hashes and rules unchanged. Final builds include the readable messages.",
   "teachingVersion": "manual-first-shift-coach-v1",
   "admissionForecast": "arrival-now, append to best eligible queue; sampled at most 1 game second, invalidated on order/stage/assignment/stock changes; unassigned excluded visibly",
-  "orderPanelRedesign": "mockup only, experiments/manual-orders/design/order-queue-concept.html; no runtime rearrangement",
+  "orderPanelRedesign": "approved runtime kitchen-first queues with shared selected OrderTicket; right inspector remains 280px",
   "teachingAndAdmissionReport": "docs/MANUAL-TEACHING-AND-ADMISSION.md",
-  "historicalEvidenceImplementationCommit": "4b2e35bc6c93e52ed1e0223c8e6719ec03c674a7"
+  "historicalEvidenceImplementationCommit": "4b2e35bc6c93e52ed1e0223c8e6719ec03c674a7",
+  "stockScarcity": "one remaining portion / no free portions, reserved accepted stock excluded, manual stop-list",
+  "currentUiQa": "queue-panel-qa.json"
 }
