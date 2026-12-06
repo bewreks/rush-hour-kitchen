@@ -22,7 +22,7 @@
     const message = document.querySelector('#load-message');
     const build = 'Build/';
     const script = document.createElement('script');
-    script.src = build + '1a875b1821b808c80fdc168a1c034d4f.loader.js';
+    script.src = build + 'ceff475a646856ba7e8381503555797a.loader.js';
     const fail = error => {
       status.hidden = false;
       message.textContent = "Не удалось запустить игру.\n" + String(error);
@@ -30,9 +30,9 @@
     };
     script.onerror = () => fail("Не загружен Unity loader. Проверьте адрес и файлы сборки.");
     script.onload = () => createUnityInstance(canvas, {
-      dataUrl: build + '3dfc6e6cb968ffa71027b7535dba34ae.data',
-      frameworkUrl: build + 'f51f7a0993e62c3bba46fc8cd5194573.framework.js',
-      codeUrl: build + '2f5a215ec37995c04ae5a7a730f564ce.wasm',
+      dataUrl: build + '93a8a7675eb81b7dd00735cf9fc5c3ea.data',
+      frameworkUrl: build + '1650d21c48c39199bf67a39c3f93e9d8.framework.js',
+      codeUrl: build + 'e6149b50d0e41032003ad7acb42db1b2.wasm',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: "RushHourKitchen",
       productName: "Rush Hour Kitchen",
