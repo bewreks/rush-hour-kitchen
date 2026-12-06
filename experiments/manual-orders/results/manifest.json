@@ -1,0 +1,60 @@
+{
+  "sourceBranch": "main",
+  "sourceCommit": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
+  "experimentBranch": "codex/manual-order-assignment",
+  "balance": "manual-symmetric-v1",
+  "assignment": "manual-whole-order-v1",
+  "tickMilliseconds": 100,
+  "deadlineVariants": [
+    "ordinary",
+    "linear"
+  ],
+  "lateWindowTicks": [
+    200,
+    400,
+    600
+  ],
+  "liveLateWindowTicks": 400,
+  "moneyUnit": "one integer coin",
+  "rounding": "floor(price * remaining / L), signed Int64 numerator, checked Int32 result",
+  "termination": "min(deadline + L, close); serving completion first; rounded-zero allowed until limit",
+  "goalPolicies": [
+    "on-time-only (live)",
+    "late payment >= 50%, >0 (postprocessed only)"
+  ],
+  "seeds": [
+    1,
+    17,
+    101
+  ],
+  "campaignSeeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "independentRuns": 1590,
+  "sideRuns": 96,
+  "campaignRuns": 48,
+  "browserBootVerified": [
+    "http://127.0.0.1:18766/",
+    "http://127.0.0.1:18767/"
+  ],
+  "browserAudioVerified": "both music and effects 0% via settings UI",
+  "originalUncommittedExcluded": [
+    "game/Assets/AddressableAssetsData/link.xml deletion",
+    "game/Assets/AddressableAssetsData/link.xml.meta deletion"
+  ],
+  "buildGeneratedExcluded": [
+    "game/Assets/AddressableAssetsData",
+    "game/ProjectSettings/ProjectSettings.asset"
+  ],
+  "publication": "local only; main and gh-pages unchanged",
+  "implementationCommit": "4b2e35bc6c93e52ed1e0223c8e6719ec03c674a7",
+  "targetedDotNetTestsPassed": 34,
+  "unityEditModePassed": 11,
+  "unityPlayModePassed": 1,
+  "evidenceNote": "Simulation outcomes precede a text-only UTF-8 rejection-message fix; FailureCode, state/event hashes and rules unchanged. Final builds include the readable messages."
+}

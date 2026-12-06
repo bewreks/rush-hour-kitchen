@@ -1,0 +1,146 @@
+[
+  {
+    "file": "s1-seed1-anya\u002Btimur-compact-D-manual-pause-L0-r0.json",
+    "passed": true,
+    "expected": "4a91d01a056dbbfb8a0f0f75ed304ff6ba8a4185ac760ad4671a238ccb85fd90",
+    "actual": "4a91d01a056dbbfb8a0f0f75ed304ff6ba8a4185ac760ad4671a238ccb85fd90"
+  },
+  {
+    "file": "s1-seed1-anya\u002Btimur-compact-fixed-replay-L200-r0.json",
+    "passed": true,
+    "expected": "68a18fda28ac35a918c43eb98c7f49a297caa6606ea0973cfbe6c1c4d7f15a75",
+    "actual": "68a18fda28ac35a918c43eb98c7f49a297caa6606ea0973cfbe6c1c4d7f15a75"
+  },
+  {
+    "file": "s1-seed1-anya\u002Btimur-compact-fixed-replay-L400-r0.json",
+    "passed": true,
+    "expected": "a33279e6bbbc5bf17351777de161a7ad1db502f00b44439b59d4fd3b00a1fa67",
+    "actual": "a33279e6bbbc5bf17351777de161a7ad1db502f00b44439b59d4fd3b00a1fa67"
+  },
+  {
+    "file": "s1-seed1-anya\u002Btimur-compact-fixed-replay-L600-r0.json",
+    "passed": true,
+    "expected": "18a5470a6163bcfc971ec78c430dcff55c7ace2b8f28b9a6675ccac9fcd68ecb",
+    "actual": "18a5470a6163bcfc971ec78c430dcff55c7ace2b8f28b9a6675ccac9fcd68ecb"
+  },
+  {
+    "file": "s1-seed1-anya\u002Btimur-dispersed-D-manual-pause-L0-r0.json",
+    "passed": true,
+    "expected": "831973ef5c2307532b900014121439437116777fd63328ecb999cf56a2894bcb",
+    "actual": "831973ef5c2307532b900014121439437116777fd63328ecb999cf56a2894bcb"
+  },
+  {
+    "file": "s1-seed1-anya\u002Btimur-dispersed-fixed-replay-L200-r0.json",
+    "passed": true,
+    "expected": "fe68c9d52899b2b4b88b7a4ce8d316bfd832d73fa6e3f99ecb7f749fab60a3ab",
+    "actual": "fe68c9d52899b2b4b88b7a4ce8d316bfd832d73fa6e3f99ecb7f749fab60a3ab"
+  },
+  {
+    "file": "s1-seed1-anya\u002Btimur-dispersed-fixed-replay-L400-r0.json",
+    "passed": true,
+    "expected": "6c527be5189674cc04aa60b0ace4da99878ee2336f74be3543d050f2170b0673",
+    "actual": "6c527be5189674cc04aa60b0ace4da99878ee2336f74be3543d050f2170b0673"
+  },
+  {
+    "file": "s1-seed1-anya\u002Btimur-dispersed-fixed-replay-L600-r0.json",
+    "passed": true,
+    "expected": "b0d34a8e9df4ac112d6c716e99b42b477d672827664168959cf9bddfc3ed9824",
+    "actual": "b0d34a8e9df4ac112d6c716e99b42b477d672827664168959cf9bddfc3ed9824"
+  },
+  {
+    "file": "s1-seed101-anya\u002Btimur-compact-D-manual-pause-L0-r0.json",
+    "passed": true,
+    "expected": "8c6de94dcb510030ac8fc0a11033ad0a4bb4a5c6d1608bd34cb53e97a369fa59",
+    "actual": "8c6de94dcb510030ac8fc0a11033ad0a4bb4a5c6d1608bd34cb53e97a369fa59"
+  },
+  {
+    "file": "s1-seed101-anya\u002Btimur-compact-fixed-replay-L200-r0.json",
+    "passed": true,
+    "expected": "3d9c780f54ec9eb3504cc8eb60e31402f53748799b2216fc141a8e0f0973d99a",
+    "actual": "3d9c780f54ec9eb3504cc8eb60e31402f53748799b2216fc141a8e0f0973d99a"
+  },
+  {
+    "file": "s1-seed101-anya\u002Btimur-compact-fixed-replay-L400-r0.json",
+    "passed": true,
+    "expected": "7bc3ce77daac37e6f28d6b9524be7edfb6ce97a4d739df689a158d49c70112bd",
+    "actual": "7bc3ce77daac37e6f28d6b9524be7edfb6ce97a4d739df689a158d49c70112bd"
+  },
+  {
+    "file": "s1-seed101-anya\u002Btimur-compact-fixed-replay-L600-r0.json",
+    "passed": true,
+    "expected": "73621efb7043a8ea7d7a8392e6b71a180b922d91b64c36814f28bd59316fcdd5",
+    "actual": "73621efb7043a8ea7d7a8392e6b71a180b922d91b64c36814f28bd59316fcdd5"
+  },
+  {
+    "file": "s6-seed17-timur\u002Bsonya-dispersed-D-manual-pause-L0-r0.json",
+    "passed": true,
+    "expected": "9085114da0407fe82e0816243e3e6252fb7540ec3db07ee3f1183e1929ed395c",
+    "actual": "9085114da0407fe82e0816243e3e6252fb7540ec3db07ee3f1183e1929ed395c"
+  },
+  {
+    "file": "s6-seed17-timur\u002Bsonya-dispersed-fixed-replay-L200-r0.json",
+    "passed": true,
+    "expected": "616ecc2a83ad69f6b457f80c0e0218ecc429cb5d28209fd7da5d1bbdf21b9888",
+    "actual": "616ecc2a83ad69f6b457f80c0e0218ecc429cb5d28209fd7da5d1bbdf21b9888"
+  },
+  {
+    "file": "s6-seed17-timur\u002Bsonya-dispersed-fixed-replay-L400-r0.json",
+    "passed": true,
+    "expected": "580558268b9dc8e6853c6084f96fd4066cd0c683b7cf2706bdb72f6aef2acd1d",
+    "actual": "580558268b9dc8e6853c6084f96fd4066cd0c683b7cf2706bdb72f6aef2acd1d"
+  },
+  {
+    "file": "s6-seed17-timur\u002Bsonya-dispersed-fixed-replay-L600-r0.json",
+    "passed": true,
+    "expected": "30288c125feaf90f7394f4bfc469e7246c91f4a2e02eddc1974ed3b3553bddc1",
+    "actual": "30288c125feaf90f7394f4bfc469e7246c91f4a2e02eddc1974ed3b3553bddc1"
+  },
+  {
+    "file": "s6-seed17-timur\u002Bvera-compact-D-manual-pause-L0-r0.json",
+    "passed": true,
+    "expected": "90456da22c17b075e1dc3d760f37fe169de69bd09f9b0006d3b392d50077e205",
+    "actual": "90456da22c17b075e1dc3d760f37fe169de69bd09f9b0006d3b392d50077e205"
+  },
+  {
+    "file": "s6-seed17-timur\u002Bvera-compact-fixed-replay-L200-r0.json",
+    "passed": true,
+    "expected": "3e083b8ca5bb59d9a7664962da9b602e78e08bfb127ee87b35c23a60610654a9",
+    "actual": "3e083b8ca5bb59d9a7664962da9b602e78e08bfb127ee87b35c23a60610654a9"
+  },
+  {
+    "file": "s6-seed17-timur\u002Bvera-compact-fixed-replay-L400-r0.json",
+    "passed": true,
+    "expected": "8f7dd5236a8e91e1fb032554d445a910c469dfab8ef504db493fa3771081f8e9",
+    "actual": "8f7dd5236a8e91e1fb032554d445a910c469dfab8ef504db493fa3771081f8e9"
+  },
+  {
+    "file": "s6-seed17-timur\u002Bvera-compact-fixed-replay-L600-r0.json",
+    "passed": true,
+    "expected": "12e3c7d3d763269cbfc5094377c501861cf9a6ec77a260d1e20c408d0505f562",
+    "actual": "12e3c7d3d763269cbfc5094377c501861cf9a6ec77a260d1e20c408d0505f562"
+  },
+  {
+    "file": "s6-seed17-timur\u002Bvera-dispersed-D-manual-pause-L0-r0.json",
+    "passed": true,
+    "expected": "b9e934c74ae041b3f96263ef6a01231eab7381e5884b7743c170843fe52f32b0",
+    "actual": "b9e934c74ae041b3f96263ef6a01231eab7381e5884b7743c170843fe52f32b0"
+  },
+  {
+    "file": "s6-seed17-timur\u002Bvera-dispersed-fixed-replay-L200-r0.json",
+    "passed": true,
+    "expected": "4580e4ee1037eb219b6ab29824bce95013fdf9b49df9bab84ebcf2b1055049a2",
+    "actual": "4580e4ee1037eb219b6ab29824bce95013fdf9b49df9bab84ebcf2b1055049a2"
+  },
+  {
+    "file": "s6-seed17-timur\u002Bvera-dispersed-fixed-replay-L400-r0.json",
+    "passed": true,
+    "expected": "57e5a335c0d9b8917f66d45853c302fab8bf1b40f1d17da54c36decc083e5617",
+    "actual": "57e5a335c0d9b8917f66d45853c302fab8bf1b40f1d17da54c36decc083e5617"
+  },
+  {
+    "file": "s6-seed17-timur\u002Bvera-dispersed-fixed-replay-L600-r0.json",
+    "passed": true,
+    "expected": "b4a1ae712484852f15e82c52b4ac7b8e156939ceca88766d971fde07ee495948",
+    "actual": "b4a1ae712484852f15e82c52b4ac7b8e156939ceca88766d971fde07ee495948"
+  }
+]

@@ -1,0 +1,2 @@
+var folder=Path.GetFullPath(args.FirstOrDefault()??"experiments/manual-orders/results");Directory.CreateDirectory(folder);SelfTests.RunAll(folder);if(args.Contains("--study")||args.Contains("--quick"))Research.RunStudy(folder,args.Contains("--quick"));
+if(args.Contains("--campaign"))Continuous.RunAll(folder);if(args.Contains("--side"))Research.SideStudy(folder);if(args.Contains("--verify"))Research.VerifyEvidence(folder);

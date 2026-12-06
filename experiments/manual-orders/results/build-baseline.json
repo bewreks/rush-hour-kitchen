@@ -1,0 +1,12 @@
+{
+    "editor": "6000.3.24f1",
+    "result": "Succeeded",
+    "path": "E:\\Work\\rush-hour-kitchen\\work\\manual-order-assignment\\work\\manual-baseline-web",
+    "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+    "bytes": 99845244,
+    "seconds": 90.00009969999999,
+    "errors": 0,
+    "warnings": 0,
+    "isolatedStorageFailureHarness": false,
+    "developmentBuild": false
+}

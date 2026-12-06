@@ -1,0 +1,156 @@
+[
+  {
+    "variant": "baseline",
+    "path": "Build/33abf9663c41a61f58986734d6706fab.loader.js",
+    "bytes": 26983,
+    "sha256": "d0316301a0eb2153d136a4e3202abae3876efb278d342cfc73d592d8fda35290",
+    "mime": "text/javascript"
+  },
+  {
+    "variant": "baseline",
+    "path": "Build/43449d17f50336b817d04c5714210204.wasm",
+    "bytes": 41278979,
+    "sha256": "08a6822e6928c698a83d14c3bd7a6aac7fe9c4e932c3ba48da47bec2ff0afe4d",
+    "mime": "application/wasm"
+  },
+  {
+    "variant": "baseline",
+    "path": "Build/7b987642b70f7aa125e18147318f10ec.data",
+    "bytes": 44302971,
+    "sha256": "9b52279cf080ad5dd3ab814a7c37baf6ea2a44f62618ed246cda3bd827e735ff",
+    "mime": "application/octet-stream"
+  },
+  {
+    "variant": "baseline",
+    "path": "Build/d1a44ff355c126dc1f7b3d6dd0d5efd7.framework.js",
+    "bytes": 457416,
+    "sha256": "b41c428bc24be2f7ba631165a846848f8eff5319f92ecfcf471a80e7364a7586",
+    "mime": "text/javascript"
+  },
+  {
+    "variant": "baseline",
+    "path": "index.html",
+    "bytes": 2583,
+    "sha256": "10c0f4a20a5d34ae9ab77097587512349ae55996557bb0baa230cf733f6989b7",
+    "mime": "text/html"
+  },
+  {
+    "variant": "baseline",
+    "path": "StreamingAssets/aa/AddressablesLink/link.xml",
+    "bytes": 1152,
+    "sha256": "26128e6b7edcc0a06bdd2286b1d97f1222439ff9539266d428918836408f1c57",
+    "mime": "text/xml"
+  },
+  {
+    "variant": "baseline",
+    "path": "StreamingAssets/aa/catalog.bin",
+    "bytes": 10996,
+    "sha256": "3d2497fad61a7c2759ad8a786106299f75ba6fb0cd898cfd118e8bb9c252f2b3",
+    "mime": "application/octet-stream"
+  },
+  {
+    "variant": "baseline",
+    "path": "StreamingAssets/aa/catalog.hash",
+    "bytes": 32,
+    "sha256": "09180d22bdf88bce4194a283f3b64d50b0073358d2a91e670b68066f46a7da93",
+    "mime": "application/octet-stream"
+  },
+  {
+    "variant": "baseline",
+    "path": "StreamingAssets/aa/settings.json",
+    "bytes": 851,
+    "sha256": "a1bfe0ba87e3baef20762e599aafd73c162b9316f64cd8711c64590582aa35ab",
+    "mime": "application/json"
+  },
+  {
+    "variant": "baseline",
+    "path": "StreamingAssets/aa/WebGL/rhkgameaudio_assets_all_2a8d41de4347cc009c1cbfb0bb18a6a6.bundle",
+    "bytes": 13762164,
+    "sha256": "791fb8dc45e1745f33bfd2aab66defdda7a6f956e82976d72c22269af5bc1c40",
+    "mime": "application/octet-stream"
+  },
+  {
+    "variant": "baseline",
+    "path": "StreamingAssets/aa/WebGL/rhklocaleventdiagnostics_assets_all_8b524aff9888563d3d0eb43452b2cd3b.bundle",
+    "bytes": 1447,
+    "sha256": "adf3f787776c089567a8ea37063346653f07375e70417916799b4f890e8665d0",
+    "mime": "application/octet-stream"
+  },
+  {
+    "variant": "linear",
+    "path": "Build/8682196c5d45dda9c7b87f1d91510024.wasm",
+    "bytes": 41278988,
+    "sha256": "1291d37e7b8b6cfe43c301ce05c6429039a345ef724b20d0c2c7fb8103bfc6b8",
+    "mime": "application/wasm"
+  },
+  {
+    "variant": "linear",
+    "path": "Build/cfe01b779076a483ee6da73aad7e77fc.loader.js",
+    "bytes": 26983,
+    "sha256": "34f78f1baa408c9ee88765597d0dd5eab528331d0d9ca64d27cc537558d8ddc9",
+    "mime": "text/javascript"
+  },
+  {
+    "variant": "linear",
+    "path": "Build/d1a44ff355c126dc1f7b3d6dd0d5efd7.framework.js",
+    "bytes": 457416,
+    "sha256": "b41c428bc24be2f7ba631165a846848f8eff5319f92ecfcf471a80e7364a7586",
+    "mime": "text/javascript"
+  },
+  {
+    "variant": "linear",
+    "path": "Build/d740a19898f9aa15d2b40b0fdbb3b9fc.data",
+    "bytes": 44303003,
+    "sha256": "3c6b1cbd1aee0c2051ad33279e1c933cb015d6dcb6471ff35da3841d7b41f833",
+    "mime": "application/octet-stream"
+  },
+  {
+    "variant": "linear",
+    "path": "index.html",
+    "bytes": 2583,
+    "sha256": "445635b35a4f7d5758cde6ec1640ef59e7e844bd656907f62c48a84effd51f60",
+    "mime": "text/html"
+  },
+  {
+    "variant": "linear",
+    "path": "StreamingAssets/aa/AddressablesLink/link.xml",
+    "bytes": 1152,
+    "sha256": "26128e6b7edcc0a06bdd2286b1d97f1222439ff9539266d428918836408f1c57",
+    "mime": "text/xml"
+  },
+  {
+    "variant": "linear",
+    "path": "StreamingAssets/aa/catalog.bin",
+    "bytes": 10996,
+    "sha256": "3d2497fad61a7c2759ad8a786106299f75ba6fb0cd898cfd118e8bb9c252f2b3",
+    "mime": "application/octet-stream"
+  },
+  {
+    "variant": "linear",
+    "path": "StreamingAssets/aa/catalog.hash",
+    "bytes": 32,
+    "sha256": "09180d22bdf88bce4194a283f3b64d50b0073358d2a91e670b68066f46a7da93",
+    "mime": "application/octet-stream"
+  },
+  {
+    "variant": "linear",
+    "path": "StreamingAssets/aa/settings.json",
+    "bytes": 851,
+    "sha256": "a1bfe0ba87e3baef20762e599aafd73c162b9316f64cd8711c64590582aa35ab",
+    "mime": "application/json"
+  },
+  {
+    "variant": "linear",
+    "path": "StreamingAssets/aa/WebGL/rhkgameaudio_assets_all_2a8d41de4347cc009c1cbfb0bb18a6a6.bundle",
+    "bytes": 13762164,
+    "sha256": "791fb8dc45e1745f33bfd2aab66defdda7a6f956e82976d72c22269af5bc1c40",
+    "mime": "application/octet-stream"
+  },
+  {
+    "variant": "linear",
+    "path": "StreamingAssets/aa/WebGL/rhklocaleventdiagnostics_assets_all_8b524aff9888563d3d0eb43452b2cd3b.bundle",
+    "bytes": 1447,
+    "sha256": "adf3f787776c089567a8ea37063346653f07375e70417916799b4f890e8665d0",
+    "mime": "application/octet-stream"
+  }
+]

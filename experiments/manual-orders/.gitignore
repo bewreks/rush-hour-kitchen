@@ -1,0 +1,6 @@
+bin/
+obj/
+generated/
+results/raw/
+results/side/
+results/s[0-9]-*.json
