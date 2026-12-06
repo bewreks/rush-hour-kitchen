@@ -277,7 +277,8 @@ namespace RHK.UI
                 payment.text="Оплата "+rules.Payment(order.FullPrice,order.DeadlineTick,state.Shift.Tick)+" / "+order.FullPrice+" · прогноз "+(estimate.HasValue?rules.Payment(order.FullPrice,order.DeadlineTick,estimate.Value).ToString():"—")+"\n"+(state.Shift.Tick>order.DeadlineTick?"Опаздывает · ":"")+"Предел "+(order.TerminationTick/10f).ToString("0.0")+" с · поздние не в цель";
                 row.tooltip+=" · Срок "+(order.DeadlineTick/10f).ToString("0.0")+" с от старта смены. Прогноз без новых заявок.";
                 row.Q<ProgressBar>().value=100f*remaining/Math.Max(1,order.DeadlineTick-order.ArrivalTick);
-                row.EnableInClassList("urgent",remaining<100);row.EnableInClassList("warning",remaining>=100&&remaining<200);row.style.width=Length.Percent(100);row.style.marginLeft=0;row.style.marginRight=0;row.style.flexDirection=FlexDirection.Column;row.style.flexShrink=0;
+                row.EnableInClassList("urgent",remaining<100);row.EnableInClassList("warning",remaining>=100&&remaining<200);row.style.width=Length.Percent(100);row.style.marginLeft=0;row.style.marginRight=0;row.style.flexDirection=FlexDirection.Column;row.style.alignItems=Align.Stretch;row.style.flexShrink=0;
+                var patience=row.Q<ProgressBar>();patience.style.position=Position.Relative;patience.style.left=StyleKeyword.Auto;patience.style.right=StyleKeyword.Auto;patience.style.top=StyleKeyword.Auto;patience.style.bottom=StyleKeyword.Auto;patience.style.marginTop=3;patience.style.height=4;patience.style.minHeight=4;patience.style.flexShrink=0;
             }
         }
         private async void PrepareAudio(bool newGame)
