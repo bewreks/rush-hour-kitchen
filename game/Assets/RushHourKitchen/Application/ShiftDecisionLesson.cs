@@ -9,7 +9,7 @@ namespace RHK.Application
  public sealed class ShiftDecisionLesson
  {
   int phase,declinedAtClose,queueBefore,deliveredAtClose,workBefore;long orderId;string recipe;int? beforeSlack,afterSlack;
-  public bool NeedsPause=>phase==1||phase==3||phase==5||phase==7||phase==8;
+  public bool NeedsPause=>phase==1||phase==3||phase==5||phase==7;
   public DecisionLessonView View {get;private set;}
   public void Skip(){phase=9;View=null;}
   public bool Continue(){if(phase==3){phase=4;View=null;return true;}if(phase==8){Skip();return true;}return false;}
@@ -42,7 +42,7 @@ namespace RHK.Application
     if(!s.ClosedRecipes.Contains(recipe)){phase=4;}
     else if(s.StopListDeclined>declinedAtClose&&s.Delivered>deliveredAtClose&&active.Length<queueBefore&&work<=workBefore-50)phase=7;
    }
-   if(phase==7&&!s.ClosedRecipes.Contains(recipe))phase=8;
+   if(phase==7&&!s.ClosedRecipes.Contains(recipe)){Skip();return;}
    var step=phase==1?DecisionLessonStep.Priority:phase==2?DecisionLessonStep.PriorityInFlight:phase==3?DecisionLessonStep.PriorityApplied:phase==5?DecisionLessonStep.StopAdmission:phase==6?DecisionLessonStep.WatchingQueue:phase==7?DecisionLessonStep.ReopenAdmission:DecisionLessonStep.Complete;
    View=phase==0||phase==4||phase==9?null:new DecisionLessonView(step,orderId,recipe,Math.Max(0,s.StopListDeclined-declinedAtClose),queueBefore,active.Length,beforeSlack,afterSlack);
   }

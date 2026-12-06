@@ -1,0 +1,35 @@
+{
+  "files": [
+    {
+      "path": "game/Assets/RushHourKitchen/Application/ShiftDecisionLesson.cs",
+      "sha256": "d6f4a9eb965e2c94d4a1bb4bfd048818f340fe1338afc9ce64eb70c36c577f10",
+      "isolatedSha256": "d6f4a9eb965e2c94d4a1bb4bfd048818f340fe1338afc9ce64eb70c36c577f10",
+      "matches": true
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/UI/Controls/AnchoredPopup.cs",
+      "sha256": "06b2ed5e534e53be3a2727f20992f20b7c6b5454602469c5afebc6bae2dec79d",
+      "isolatedSha256": "06b2ed5e534e53be3a2727f20992f20b7c6b5454602469c5afebc6bae2dec79d",
+      "matches": true
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/UI/GamePanel.DecisionLesson.cs",
+      "sha256": "ea76c6e5714c81751a3ab2a84354087a01eb7a1a7c6080a01df34d70c7cd6a1b",
+      "isolatedSha256": "ea76c6e5714c81751a3ab2a84354087a01eb7a1a7c6080a01df34d70c7cd6a1b",
+      "matches": true
+    },
+    {
+      "path": "game/Assets/Tests/G4/EditMode/DecisionForecastTests.cs",
+      "sha256": "535b7d4f73ccea15b94690dcb7ee1f628c7aab2504a044c6bc63612f7634b7a6",
+      "isolatedSha256": "535b7d4f73ccea15b94690dcb7ee1f628c7aab2504a044c6bc63612f7634b7a6",
+      "matches": true
+    },
+    {
+      "path": "game/Assets/Tests/G4/PlayMode/CampaignPanelTests.cs",
+      "sha256": "bac252537ab0ec1b2152d503607113380dca391ad5cd0293beca0d46e9e129e0",
+      "isolatedSha256": "bac252537ab0ec1b2152d503607113380dca391ad5cd0293beca0d46e9e129e0",
+      "matches": true
+    }
+  ],
+  "allMatch": true
+}

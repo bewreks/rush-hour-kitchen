@@ -548,7 +548,7 @@ namespace RHK.Tests.G4
                     var lesson=new DecisionLessonView(step,1,"salad",0,beforeSlack:-10,afterSlack:20);source.Publish(Data(GamePage.Service,richFixture:true,lesson:lesson,pause:step==DecisionLessonStep.WatchingQueue||step==DecisionLessonStep.PriorityInFlight?PauseReason.None:PauseReason.Tutorial,decisions:GuidanceForecast(3),closedRecipes:step==DecisionLessonStep.WatchingQueue||step==DecisionLessonStep.ReopenAdmission?new[]{"salad"}:null));
                     if(panel==null)panel=new GamePanel(Root,source,new Audio(),()=>{},()=>{},applyScale:viewport.SetPreferred,campaignActions:flow);yield return null;yield return null;yield return null;
                     Assert.That(Root.Q("shell-content"),Is.Null,"No blocking lesson window.");var popup=Root.Q("decision-coach");Assert.That(popup.parent.name,Is.EqualTo("transients-layer"));Assert.That(popup.ClassListContains("input-blocker"),Is.True,"Input belongs to the popup inside its bounds, not to the camera behind it.");Assert.That(popup.resolvedStyle.position,Is.EqualTo(Position.Absolute));Assert.That(panel.Navigation.IsWorldInputBlocked,Is.False,"Real kitchen controls remain available.");ValidateReferenceScreen(size,1,GamePage.Service);
-                    var targets=Root.Query<Button>(className:"tutorial-target").ToList();bool targetStep=step==DecisionLessonStep.Priority||step==DecisionLessonStep.StopAdmission||step==DecisionLessonStep.ReopenAdmission;Assert.That(targets.Count,Is.EqualTo(targetStep?1:0));
+                    var targets=Root.Query<Button>(className:"tutorial-target").ToList();bool targetStep=step==DecisionLessonStep.Priority||step==DecisionLessonStep.StopAdmission||step==DecisionLessonStep.ReopenAdmission;Assert.That(targets.Count,Is.EqualTo(targetStep?1:0));Assert.That(Displayed(Root.Q("decision-coach-arrow")),Is.EqualTo(targetStep));Assert.That(Displayed(popup),Is.EqualTo(step!=DecisionLessonStep.PriorityInFlight&&step!=DecisionLessonStep.WatchingQueue));
                     if(targetStep)
                     {
                         var b=targets.Single();Assert.That(popup.Contains(b),Is.False);Assert.That(popup.worldBound.Overlaps(b.worldBound),Is.False,"Coach must not cover the action it teaches.");var picked=Root.panel.Pick(b.worldBound.center);Assert.That(picked==b||b.Contains(picked),Is.True);Submit(b);
@@ -557,9 +557,10 @@ namespace RHK.Tests.G4
                     else if(step==DecisionLessonStep.PriorityApplied||step==DecisionLessonStep.Complete){Submit(Root.Q<Button>("decision-coach-next"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.ContinueDecisionLesson));}
                     var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;string target="../outputs/IN-SHIFT-LESSON-QA/ui/";System.IO.Directory.CreateDirectory(target);System.IO.File.WriteAllBytes(target+step+"-"+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);
                 }
+                source.Publish(Data(GamePage.Service,richFixture:true,lesson:new DecisionLessonView(DecisionLessonStep.Priority,1,"salad")));yield return null;
                 Submit(Root.Q<Button>("decision-coach-skip"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.DismissDecisionLesson));source.Publish(Data(GamePage.Service,richFixture:true));yield return null;Assert.That(Displayed(Root.Q("decision-coach")),Is.False);Assert.That(Root.Query<Button>(className:"tutorial-target").ToList(),Is.Empty);
             }
-            source.Publish(Data(GamePage.MainMenu));yield return null;yield return null;Assert.That(Root.Q("decision-coach"),Is.Null,"Leaving the screen disposes its popup.");
+            source.Publish(Data(GamePage.MainMenu));yield return null;yield return null;Assert.That(Root.Q("decision-coach"),Is.Null,"Leaving the screen disposes its popup.");Assert.That(Root.Q("decision-coach-arrow"),Is.Null);
         }
         private void CaptureGuidance(Vector2Int size,string name)
         {

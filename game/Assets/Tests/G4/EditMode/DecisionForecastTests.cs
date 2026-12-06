@@ -87,11 +87,11 @@ namespace RHK.Tests.G4
       {
        Assert.That(game.Shift.Tick,Is.GreaterThanOrEqualTo(priorityTick+50));closedTick=game.Shift.Tick;recipe=lesson.RecipeId;var orders=game.Shift.Orders.Select(o=>o.Id).ToArray();await Act(new GameAction(GameActionKind.SetRecipeClosed,recipe,flag:true));Assert.That(c.CurrentSession.Snapshot.Shift.ClosedRecipes,Does.Contain(recipe));CollectionAssert.AreEquivalent(orders,c.CurrentSession.Snapshot.Shift.Orders.Select(o=>o.Id));Assert.That(c.CurrentSession.Snapshot.Shift.PauseReasons.HasFlag(PauseReason.Tutorial),Is.False);
       }
-      else if(lesson.Step==DecisionLessonStep.ReopenAdmission){Assert.That(lesson.Declined,Is.GreaterThan(0));Assert.That(lesson.QueueNow,Is.LessThan(lesson.QueueBefore));Assert.That(game.Shift.Tick,Is.GreaterThanOrEqualTo(closedTick+30));await Act(new GameAction(GameActionKind.SetRecipeClosed,recipe,flag:false));Assert.That(c.CurrentSession.Snapshot.Shift.ClosedRecipes,Does.Not.Contain(recipe));}
+      else if(lesson.Step==DecisionLessonStep.ReopenAdmission){Assert.That(lesson.Declined,Is.GreaterThan(0));Assert.That(lesson.QueueNow,Is.LessThan(lesson.QueueBefore));Assert.That(game.Shift.Tick,Is.GreaterThanOrEqualTo(closedTick+30));await Act(new GameAction(GameActionKind.SetRecipeClosed,recipe,flag:false));Assert.That(c.CurrentSession.Snapshot.Shift.ClosedRecipes,Does.Not.Contain(recipe));Assert.That(c.CurrentSession.Snapshot.Campaign.DecisionLesson,Is.Null);Assert.That((c.CurrentSession.Snapshot.Shift.PauseReasons&RHK.Core.PauseReason.Tutorial),Is.EqualTo(RHK.Core.PauseReason.None));}
      }
      c.CurrentSession.AdvanceElapsedMilliseconds(100);
     }
-    CollectionAssert.AreEquivalent(System.Enum.GetValues(typeof(DecisionLessonStep)),seen);Assert.That(c.CurrentSession.Snapshot.Shift.Phase,Is.EqualTo(ShiftPhase.Closed));Assert.That(c.CurrentSession.Snapshot.Campaign.DecisionLesson,Is.Null);
+    CollectionAssert.AreEquivalent(System.Enum.GetValues(typeof(DecisionLessonStep)).Cast<DecisionLessonStep>().Where(x=>x!=DecisionLessonStep.Complete),seen);Assert.That(c.CurrentSession.Snapshot.Shift.Phase,Is.EqualTo(ShiftPhase.Closed));Assert.That(c.CurrentSession.Snapshot.Campaign.DecisionLesson,Is.Null);
    }
   }
   [TestCase(false)] [TestCase(true)] public async Task SkipClearsOnlyLessonPauseAndExplicitSkipPreventsLiveLesson(bool skipAtStart)

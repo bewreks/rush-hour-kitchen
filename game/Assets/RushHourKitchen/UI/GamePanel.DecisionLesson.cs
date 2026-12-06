@@ -20,7 +20,8 @@ namespace RHK.UI
     decisionPopup=new Controls.AnchoredPopup(host.Transients,coach);var ownedPopup=decisionPopup;var ownedScreen=screen;bindings.Own(()=>{ownedPopup.Dispose();if(decisionCoachScreen==ownedScreen){decisionCoach=null;decisionPopup=null;decisionCoachScreen=null;}});
     ApplyReferenceTypography(coach);ReferenceButtons(coach);
    }
-   if(coach!=null)coach.style.display=view==null?DisplayStyle.None:DisplayStyle.Flex;
+   bool waiting=view?.Step==DecisionLessonStep.PriorityInFlight||view?.Step==DecisionLessonStep.WatchingQueue;
+   decisionPopup?.SetVisible(view!=null&&!waiting);
    string target=view?.Step==DecisionLessonStep.Priority?"priority-"+view.OrderId:view?.Step==DecisionLessonStep.StopAdmission||view?.Step==DecisionLessonStep.ReopenAdmission?"close-recipe-"+view.RecipeId:null;
    foreach(var button in screen.Query<Button>().ToList()){bool active=button.name==target;if(button.ClassListContains("tutorial-target")!=active){button.EnableInClassList("tutorial-target",active);button.MarkDirtyRepaint();}}
    screen.Q<Button>("pause-shift").SetEnabled(view==null||(state.Shift.PauseReasons&RHK.Core.PauseReason.Tutorial)==0);
@@ -29,7 +30,7 @@ namespace RHK.UI
    if(view==null)return;
    bool orderStep=view.Step==DecisionLessonStep.Priority||view.Step==DecisionLessonStep.PriorityInFlight||view.Step==DecisionLessonStep.PriorityApplied;
    VisualElement anchor=orderStep?(orderRows.TryGetValue(view.OrderId,out var row)?row:screen.Q(className:"order-heading")):screen.Q<Button>("close-recipe-"+view.RecipeId)??screen.Q("stop-list");
-   decisionPopup.SetAnchor(anchor);
+   decisionPopup.SetAnchor(target!=null?screen.Q<Button>(target):anchor,target!=null);
    var metric=coach.Q<Label>("decision-coach-metric");bool predicted=view.Step==DecisionLessonStep.Priority||view.Step==DecisionLessonStep.PriorityInFlight;metric.style.display=predicted?DisplayStyle.Flex:DisplayStyle.None;
    int? now=state.Decisions?.Orders.FirstOrDefault(e=>e.OrderId==view.OrderId)?.SlackTicks;
    metric.text=predicted?localization.Text("text.8ab31e498fff",(view.BeforeSlack??0)/10f,(view.Step==DecisionLessonStep.Priority?view.AfterSlack:now??view.AfterSlack??0)/10f):"";
