@@ -17,3 +17,10 @@
 
 
 Снимки: [9 компактных заказов](ui/compact-orders-9-1280x720.png), [приоритет у заказа](ui/priority-adjacent-1920x1080.png), [подсказка стоп-листа](ui/stop-list-adjacent-1920x1080.png). UI-тесты покрывают1280×720,1366×768,1920×1080 и дополнительные встроенные размеры, масштабы90/100/105%; для узких viewport действует общий fit. Никакого браузерного прослушивания не выполнялось.
+
+
+## Сборка и доставка
+
+Исходники `13b5686ded4dfe705017431256c66a0c16ab7022` запушены в main. Обычная Web-сборка (не development и не storage-failure harness):92 869 502байта,115,12с,0errors/0warnings. [Build report](web-build-report.json).
+
+GitHub Pages commit `dcbfa4fca269d7f25bbf620343cafa0f8bbd0a70`: [игра](https://bewreks.github.io/rush-hour-kitchen/?v=dcbfa4fc). Доставка12/12файлов подтверждена HTTP размером/SHA256/MIME, включая WASM. [Публикация](pages-publication.json), [проверка](public-delivery.json). Браузерную игровую проверку выполняет пользователь.
