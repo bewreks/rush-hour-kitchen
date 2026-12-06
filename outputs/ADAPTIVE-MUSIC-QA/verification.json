@@ -79,5 +79,6 @@
     "failed": 0,
     "editMode": 11,
     "playMode": 7
-  }
+  },
+  "addressablesCatalogHasAllAdaptiveLayers": true
 }

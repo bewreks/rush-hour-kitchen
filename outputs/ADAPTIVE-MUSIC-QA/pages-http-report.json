@@ -1,0 +1,130 @@
+{
+  "checkedUtc": "2026-12-06T11:00:58.983152+00:00",
+  "status": "PASS",
+  "url": "https://bewreks.github.io/rush-hour-kitchen/",
+  "deploymentCommit": "7c47b6b13117d5cd7bbe099cd64fc2b963c491f3",
+  "sourceCommit": "cb1f72dcb8de836a2fa30c3a495edcd76e5e0d1b",
+  "scope": "Public HTTP and byte identity of the complete Unity player and Addressables payload; not interactive or auditory browser QA.",
+  "files": [
+    {
+      "path": "Build/a239cf5f2897a41f2bc3bcbae97c1a86.framework.js",
+      "status": 200,
+      "bytes": 457173,
+      "mime": "application/javascript; charset=utf-8",
+      "contentEncoding": null,
+      "sha256": "bc38d162449d46e56b4fada107e341f43b774b335901ea0f584a530eeed20f84",
+      "matchesLocalBytes": true,
+      "passed": true
+    },
+    {
+      "path": "Build/a300e5396ab15acde794be4acec7aa4a.data",
+      "status": 200,
+      "bytes": 44295386,
+      "mime": "application/octet-stream",
+      "contentEncoding": null,
+      "sha256": "36cbfd0655f952ec74fda18cd25a3f2dca8c595057f7ab0b2e821657fd51bff8",
+      "matchesLocalBytes": true,
+      "passed": true
+    },
+    {
+      "path": "Build/bef41caebba94307b6608f2b4d8255f5.loader.js",
+      "status": 200,
+      "bytes": 26983,
+      "mime": "application/javascript; charset=utf-8",
+      "contentEncoding": null,
+      "sha256": "fa29f0556e295b6ddfaca39928dbec72a7dcce5b0dd0908727a063f788bd1efc",
+      "matchesLocalBytes": true,
+      "passed": true
+    },
+    {
+      "path": "Build/cf27b68c8121f6113abbc5bc229e9857.wasm",
+      "status": 200,
+      "bytes": 41251807,
+      "mime": "application/wasm",
+      "contentEncoding": null,
+      "sha256": "2537342d671f00da4333bf95e733f5a9285559fab318af85fc806d3410cab9a2",
+      "matchesLocalBytes": true,
+      "passed": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 2634,
+      "mime": "text/html; charset=utf-8",
+      "contentEncoding": null,
+      "sha256": "98089c07179782ec8fee9209e921d0defe08326c0a2e286179b416104aff6877",
+      "matchesLocalBytes": true,
+      "passed": true
+    },
+    {
+      "path": "release.json",
+      "status": 200,
+      "bytes": 499,
+      "mime": "application/json; charset=utf-8",
+      "contentEncoding": null,
+      "sha256": "bd04c5b31d0fe9fa0362dbb13d1648ca51d7f65c21359145cb4f41d309edcab3",
+      "matchesLocalBytes": true,
+      "passed": true
+    },
+    {
+      "path": "StreamingAssets/aa/AddressablesLink/link.xml",
+      "status": 200,
+      "bytes": 1152,
+      "mime": "application/xml",
+      "contentEncoding": null,
+      "sha256": "26128e6b7edcc0a06bdd2286b1d97f1222439ff9539266d428918836408f1c57",
+      "matchesLocalBytes": true,
+      "passed": true
+    },
+    {
+      "path": "StreamingAssets/aa/catalog.bin",
+      "status": 200,
+      "bytes": 10996,
+      "mime": "application/octet-stream",
+      "contentEncoding": null,
+      "sha256": "3d2497fad61a7c2759ad8a786106299f75ba6fb0cd898cfd118e8bb9c252f2b3",
+      "matchesLocalBytes": true,
+      "passed": true
+    },
+    {
+      "path": "StreamingAssets/aa/catalog.hash",
+      "status": 200,
+      "bytes": 32,
+      "mime": "application/octet-stream",
+      "contentEncoding": null,
+      "sha256": "09180d22bdf88bce4194a283f3b64d50b0073358d2a91e670b68066f46a7da93",
+      "matchesLocalBytes": true,
+      "passed": true
+    },
+    {
+      "path": "StreamingAssets/aa/settings.json",
+      "status": 200,
+      "bytes": 851,
+      "mime": "application/json; charset=utf-8",
+      "contentEncoding": null,
+      "sha256": "a1bfe0ba87e3baef20762e599aafd73c162b9316f64cd8711c64590582aa35ab",
+      "matchesLocalBytes": true,
+      "passed": true
+    },
+    {
+      "path": "StreamingAssets/aa/WebGL/rhkgameaudio_assets_all_2a8d41de4347cc009c1cbfb0bb18a6a6.bundle",
+      "status": 200,
+      "bytes": 13762164,
+      "mime": "application/octet-stream",
+      "contentEncoding": null,
+      "sha256": "791fb8dc45e1745f33bfd2aab66defdda7a6f956e82976d72c22269af5bc1c40",
+      "matchesLocalBytes": true,
+      "passed": true
+    },
+    {
+      "path": "StreamingAssets/aa/WebGL/rhklocaleventdiagnostics_assets_all_8b524aff9888563d3d0eb43452b2cd3b.bundle",
+      "status": 200,
+      "bytes": 1447,
+      "mime": "application/octet-stream",
+      "contentEncoding": null,
+      "sha256": "adf3f787776c089567a8ea37063346653f07375e70417916799b4f890e8665d0",
+      "matchesLocalBytes": true,
+      "passed": true
+    }
+  ]
+}
