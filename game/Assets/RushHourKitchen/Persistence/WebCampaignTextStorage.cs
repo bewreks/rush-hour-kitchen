@@ -7,7 +7,7 @@ namespace RHK.Persistence
     public sealed class WebCampaignTextStorage : ICampaignTextStorage
     {
         [Serializable] private sealed class Response { public bool ok; public string value; public string error; }
-        private const string Prefix = "rhk.campaign.v1.";
+        private static readonly string Prefix = "rhk.experiment.manual."+RHK.Application.Contracts.SimulationRules.DefaultLateWindowTicks+".v1.";
 #if UNITY_WEBGL && !UNITY_EDITOR
         [DllImport("__Internal")] private static extern string RHK_CampaignRead(string key);
         [DllImport("__Internal")] private static extern string RHK_CampaignWrite(string key, string value);
@@ -57,7 +57,7 @@ namespace RHK.Persistence
             return new CampaignSaveRepository(new WebCampaignTextStorage());
 #endif
 #else
-            return new CampaignSaveRepository(new FileCampaignTextStorage(System.IO.Path.Combine(UnityEngine.Application.persistentDataPath, "Campaign")));
+            return new CampaignSaveRepository(new FileCampaignTextStorage(System.IO.Path.Combine(UnityEngine.Application.persistentDataPath, "ManualOrders-"+RHK.Application.Contracts.SimulationRules.DefaultLateWindowTicks)));
 #endif
         }
 #if UNITY_WEBGL && !UNITY_EDITOR && RHK_QA_STORAGE_FAILURE

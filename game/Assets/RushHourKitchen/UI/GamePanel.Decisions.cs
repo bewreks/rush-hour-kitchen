@@ -39,10 +39,10 @@ namespace RHK.UI
   void UpdateOrderEstimate(UnityEngine.UIElements.VisualElement row,OrderSnapshot order,GameSnapshot state)
   {
    var label=row.Q<UnityEngine.UIElements.Label>("order-slack");var estimate=state.Decisions?.Orders.FirstOrDefault(e=>e.OrderId==order.Id);label.style.display=estimate==null?UnityEngine.UIElements.DisplayStyle.None:UnityEngine.UIElements.DisplayStyle.Flex;
-   row.Q<UnityEngine.UIElements.Button>().tooltip=localization.Text("text.9fd010b68f16");if(estimate==null)return;
+   row.Q<UnityEngine.UIElements.Button>().tooltip="Выбрать заказ, затем нажать повара. Начатый заказ переназначить нельзя.";if(estimate==null)return;
    label.EnableInClassList("slack-risk",estimate.Risk==DecisionRisk.AtRisk||estimate.Risk==DecisionRisk.Impossible||estimate.Risk==DecisionRisk.Unavailable);label.EnableInClassList("slack-tight",estimate.Risk==DecisionRisk.Tight);
    label.text=estimate.Risk==DecisionRisk.Impossible?localization.Text("text.865cff4184cd"):estimate.Risk==DecisionRisk.Unavailable?localization.Text("text.bda050585a00"):!estimate.SlackTicks.HasValue?localization.Text("text.0fd13c627925"):localization.Text("text.50ba351f0e04",estimate.SlackTicks>=0?"+":"−",(Math.Abs(estimate.SlackTicks.Value)+(estimate.SlackTicks<0?9:0))/10);
-   label.tooltip=estimate.Risk==DecisionRisk.Impossible?localization.Text("text.52bffca90364",(estimate.MinimumRemainingTicks.Value+9)/10):estimate.Risk==DecisionRisk.Unavailable?localization.Text("text.ad2f1b5a3a2c"):localization.Text("text.f8ff944813a2",Math.Max(0,(estimate.EstimatedFinishTick??state.Shift.Tick)-state.Shift.Tick)/10f,(estimate.SlackTicks??0)/10f);
+   label.tooltip=order.AssignedChefId==null?"Назначьте повара, чтобы получить прогноз выдачи. Минимум не включает ожидание команды.":estimate.Risk==DecisionRisk.Impossible?localization.Text("text.52bffca90364",(estimate.MinimumRemainingTicks.Value+9)/10):estimate.Risk==DecisionRisk.Unavailable?localization.Text("text.ad2f1b5a3a2c"):localization.Text("text.f8ff944813a2",Math.Max(0,(estimate.EstimatedFinishTick??state.Shift.Tick)-state.Shift.Tick)/10f,(estimate.SlackTicks??0)/10f);
   }
   void RenderDecisionForecast(GameSnapshot state)
   {

@@ -7,17 +7,18 @@ using RHK.Kitchen.Contracts;
 namespace RHK.Application.Contracts
 {
     public enum GamePage { MainMenu, Menu, Shopping, Kitchen, Service, Results, Campaign, Upgrades, Recovery }
-    public enum GameActionKind { Navigate, ToggleRecipe, ToggleChef, SetCartQuantity, BuyCart, ForecastCart, Start, TogglePriority, SetRecipeClosed, TogglePause, OpenSettings, CloseSettings, LoseFocus, Resume, SelectStation, PlaceStation, RotateStation, ResetLayout, SelectChef, SelectUpgrade, ConfirmAdvance, InitializeCampaign, NewCampaign, RetryCampaign, RestoreBackup, AcceptNoSave, DismissTutorial, SkipTutorial, RetrySave, BuyEquipment, DeployEquipment, StoreEquipment, DismissDecisionLesson, ContinueDecisionLesson }
+    public enum GameActionKind { Navigate, ToggleRecipe, ToggleChef, SetCartQuantity, BuyCart, ForecastCart, Start, TogglePriority, SetRecipeClosed, TogglePause, OpenSettings, CloseSettings, LoseFocus, Resume, SelectStation, PlaceStation, RotateStation, ResetLayout, SelectChef, SelectUpgrade, ConfirmAdvance, InitializeCampaign, NewCampaign, RetryCampaign, RestoreBackup, AcceptNoSave, DismissTutorial, SkipTutorial, RetrySave, BuyEquipment, DeployEquipment, StoreEquipment, DismissDecisionLesson, ContinueDecisionLesson,AssignOrder,ReturnOrder,ReorderOrder }
     public sealed class GameAction
     {
         public GameActionKind Kind { get; }
+        public string ChefId { get; }
         public string TargetId { get; }
         public int Value { get; }
         public bool Flag { get; }
         public GamePage Page { get; }
         public Cell Anchor { get; }
-        public GameAction(GameActionKind kind,string targetId=null,int value=0,bool flag=false,GamePage page=GamePage.MainMenu,Cell anchor=default)
-        { Kind=kind;TargetId=targetId;Value=value;Flag=flag;Page=page;Anchor=anchor; }
+        public GameAction(GameActionKind kind,string targetId=null,int value=0,bool flag=false,GamePage page=GamePage.MainMenu,Cell anchor=default,string chefId=null)
+        { ChefId=chefId;Kind=kind;TargetId=targetId;Value=value;Flag=flag;Page=page;Anchor=anchor; }
     }
     public sealed class RecipeOperationView
     {

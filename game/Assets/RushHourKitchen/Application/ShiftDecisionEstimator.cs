@@ -40,12 +40,12 @@ namespace RHK.Application
    int Tail(Job j,StationPlacement from,int stage)
    {
     if(stage>j.Recipe.Steps.Count)return 0;var key=(j.Original.Id,from.Id,stage);if(bounds.TryGetValue(key,out var cached))return cached;int best=Infinite;
-    var compatible=workers.Where(w=>w.Original.ZoneId==j.Original.ZoneId&&Can(w,j.Recipe,stage)).ToArray();
+    var compatible=workers.Where(w=>w.Original.ZoneId==j.Original.ZoneId&&Can(w,j.Recipe,stage)&&(j.Original.AssignedChefId==null||j.Original.AssignedChefId==w.Original.Id)).ToArray();
     if(compatible.Length>0)foreach(var st in Targets(j,stage)){int walk=Walk(Distance(j.Original.ZoneId,from.Access,st.Access));if(walk>=Infinite)continue;int rest=Tail(j,st,stage+1);best=Math.Min(best,walk+compatible.Min(w=>Work(j.Recipe,stage,w,s.Upgrades))+rest);}
     return bounds[key]=Math.Min(best,Infinite);
    }
    int Route(Worker w,Job j,StationPlacement st)=>j.Stage<0?Distance(j.Original.ZoneId,w.Position,st.Access):j.Source==null?Infinite:Math.Min(Infinite,Distance(j.Original.ZoneId,w.Position,j.Source.Access)+Distance(j.Original.ZoneId,j.Source.Access,st.Access));
-   int Minimum(Job j)=>Targets(j,j.Stage).Select(st=>{var compatible=workers.Where(w=>w.Original.ZoneId==j.Original.ZoneId&&Can(w,j.Recipe,j.Stage)).ToArray();int walk=j.Stage<0?0:j.Source==null?Infinite:Walk(Distance(j.Original.ZoneId,j.Source.Access,st.Access));return compatible.Length==0?Infinite:Math.Min(Infinite,walk+compatible.Min(w=>Work(j.Recipe,j.Stage,w,s.Upgrades))+Tail(j,st,j.Stage+1));}).DefaultIfEmpty(Infinite).Min();
+   int Minimum(Job j)=>Targets(j,j.Stage).Select(st=>{var compatible=workers.Where(w=>w.Original.ZoneId==j.Original.ZoneId&&Can(w,j.Recipe,j.Stage)&&(j.Original.AssignedChefId==null||j.Original.AssignedChefId==w.Original.Id)).ToArray();int walk=j.Stage<0?0:j.Source==null?Infinite:Walk(Distance(j.Original.ZoneId,j.Source.Access,st.Access));return compatible.Length==0?Infinite:Math.Min(Infinite,walk+compatible.Min(w=>Work(j.Recipe,j.Stage,w,s.Upgrades))+Tail(j,st,j.Stage+1));}).DefaultIfEmpty(Infinite).Min();
    var events=new List<Event>();var busyStations=new HashSet<string>();
    foreach(var task in s.Tasks)
    {
@@ -56,24 +56,30 @@ namespace RHK.Application
     if(task.Phase!=TaskPhase.Working){int units=Math.Max(0,(task.Path.Count-1)*100-task.ProgressUnits);remaining=(units+speed-1)/speed+Work(recipe,stage,w,s.Upgrades);}
     events.Add(new Event{End=s.Tick+remaining,Job=j,Worker=w,Station=st});busyStations.Add(st.Id);w.Busy=true;if(j!=null){j.Busy=true;j.Minimum=Math.Min(Infinite,remaining+Tail(j,st,j.Stage+1));}
    }
-   foreach(var j in jobs){if(!j.Minimum.HasValue)j.Minimum=Minimum(j);int limit=Math.Min(j.Original.DeadlineTick,rules.CloseTick);if(j.Minimum>=Infinite){j.Risk=DecisionRisk.Unavailable;j.Done=true;}else if(s.Tick+j.Minimum>limit){j.Risk=DecisionRisk.Impossible;j.Done=true;j.Finish=s.Tick+j.Minimum;}}
+   foreach(var j in jobs){if(!j.Minimum.HasValue)j.Minimum=Minimum(j);int limit=rules.TerminationTick(j.Original.DeadlineTick);if(j.Minimum>=Infinite){j.Risk=DecisionRisk.Unavailable;j.Done=true;}else if(s.Tick+j.Minimum>limit){j.Risk=DecisionRisk.Impossible;j.Finish=s.Tick+j.Minimum;}}
    int now=s.Tick,processed=0;
    while(processed<256&&jobs.Any(j=>!j.Done))
    {
+    foreach(var j in jobs.Where(j=>!j.Done&&rules.TerminationTick(j.Original.DeadlineTick)<=now)){j.Done=true;j.Risk=DecisionRisk.Impossible;}
     foreach(var e in events.Where(e=>e.End<=now).OrderBy(e=>e.Worker.Original.Id,StringComparer.Ordinal).ToArray())
     {events.Remove(e);busyStations.Remove(e.Station.Id);e.Worker.Busy=false;e.Worker.Position=e.Station.Access;if(e.Job!=null&&!e.Job.Done){e.Job.Busy=false;e.Job.Source=e.Station;e.Job.Stage++;if(e.Job.Stage>e.Job.Recipe.Steps.Count){e.Job.Done=true;e.Job.Finish=now;}}processed++;}
     while(workers.Any(w=>!w.Busy))
     {
      var candidates=new List<Candidate>();
-     foreach(var j in jobs.Where(j=>!j.Done&&!j.Busy))foreach(var w in workers.Where(w=>!w.Busy&&w.Original.ZoneId==j.Original.ZoneId&&Can(w,j.Recipe,j.Stage)))foreach(var st in Targets(j,j.Stage).Where(st=>!busyStations.Contains(st.Id)))
-     {int distance=Route(w,j,st);if(distance>=Infinite)continue;int duration=Walk(distance)+Work(j.Recipe,j.Stage,w,s.Upgrades);if(Tail(j,st,j.Stage+1)>=Infinite)continue;candidates.Add(new Candidate{Job=j,Worker=w,Station=st,Duration=duration,Key=new TaskPriorityKey((priorityOverride??s.PriorityOrderId)==j.Original.Id,j.Original.DeadlineTick,j.Original.ArrivalTick,distance,j.Original.Id,j.Stage,st.Id,w.Original.Id)});}
-     var onTime=candidates.Where(x=>now+x.Duration+Tail(x.Job,x.Station,x.Job.Stage+1)<=Math.Min(x.Job.Original.DeadlineTick,rules.CloseTick)).ToArray();
+     foreach(var j in jobs.Where(j=>!j.Done&&!j.Busy&&j.Original.AssignedChefId!=null&&!jobs.Any(other=>!other.Done&&other.Original.AssignedChefId==j.Original.AssignedChefId&&other.Original.QueueIndex<j.Original.QueueIndex)))foreach(var w in workers.Where(w=>!w.Busy&&w.Original.ZoneId==j.Original.ZoneId&&Can(w,j.Recipe,j.Stage)&&(j.Original.AssignedChefId==null||j.Original.AssignedChefId==w.Original.Id)))foreach(var st in Targets(j,j.Stage).Where(st=>!busyStations.Contains(st.Id)))
+     {int distance=Route(w,j,st);if(distance>=Infinite)continue;int duration=Walk(distance)+Work(j.Recipe,j.Stage,w,s.Upgrades);if(Tail(j,st,j.Stage+1)>=Infinite)continue;candidates.Add(new Candidate{Job=j,Worker=w,Station=st,Duration=duration,Key=new TaskPriorityKey(false,j.Original.DeadlineTick,j.Original.ArrivalTick,distance,j.Original.Id,j.Stage,st.Id,w.Original.Id)});}
+     var onTime=candidates.Where(x=>now+x.Duration+Tail(x.Job,x.Station,x.Job.Stage+1)<=rules.TerminationTick(x.Job.Original.DeadlineTick)).ToArray();
      if(onTime.Length==0)break;var c=onTime.OrderBy(x=>x.Key).First();
      c.Job.Busy=true;c.Worker.Busy=true;busyStations.Add(c.Station.Id);events.Add(new Event{End=now+c.Duration,Job=c.Job,Worker=c.Worker,Station=c.Station});
     }
-    if(events.Count==0){foreach(var j in jobs.Where(j=>!j.Done)){int candidate=workers.Where(w=>w.Original.ZoneId==j.Original.ZoneId&&Can(w,j.Recipe,j.Stage)).SelectMany(w=>Targets(j,j.Stage).Select(st=>Math.Min(Infinite,Walk(Route(w,j,st))+Work(j.Recipe,j.Stage,w,s.Upgrades)+Tail(j,st,j.Stage+1)))).DefaultIfEmpty(Infinite).Min();j.Finish=candidate>=Infinite?(int?)null:now+candidate;j.Risk=candidate>=Infinite?DecisionRisk.Unavailable:DecisionRisk.AtRisk;j.Done=true;}break;}now=events.Min(e=>e.End);
+    var pending=jobs.Where(j=>!j.Done&&j.Original.AssignedChefId!=null).ToArray();
+    if(pending.Length==0&&events.Count==0)break;
+    int nextExpiry=pending.Select(j=>rules.TerminationTick(j.Original.DeadlineTick)).DefaultIfEmpty(Infinite).Min();
+    now=Math.Min(events.Select(e=>e.End).DefaultIfEmpty(Infinite).Min(),nextExpiry);
+    if(now>=Infinite)break;processed++;
+
    }
-   var estimates=jobs.Select(j=>{int limit=Math.Min(j.Original.DeadlineTick,rules.CloseTick);int? slack=j.Finish.HasValue?limit-j.Finish:null;var risk=j.Risk;if(risk!=DecisionRisk.Impossible&&risk!=DecisionRisk.Unavailable)risk=!slack.HasValue||slack<0?DecisionRisk.AtRisk:slack<=100?DecisionRisk.Tight:DecisionRisk.Comfortable;return new OrderDecisionEstimate(j.Original.Id,j.Minimum<Infinite?j.Minimum:null,j.Finish,slack,risk);}).ToArray();
+   var estimates=jobs.Select(j=>{int limit=Math.Min(j.Original.DeadlineTick,rules.CloseTick);int? slack=j.Original.AssignedChefId!=null&&j.Finish.HasValue?limit-j.Finish:null;var risk=j.Risk;if(risk!=DecisionRisk.Impossible&&risk!=DecisionRisk.Unavailable)risk=!slack.HasValue||slack<0?DecisionRisk.AtRisk:slack<=100?DecisionRisk.Tight:DecisionRisk.Comfortable;return new OrderDecisionEstimate(j.Original.Id,j.Minimum<Infinite?j.Minimum:null,j.Original.AssignedChefId==null?null:j.Finish,slack,risk);}).ToArray();
    var loads=new List<StationWorkload>();
    foreach(var group in layout.Stations.GroupBy(st=>(st.ZoneId,st.Kind)))
    {
@@ -83,7 +89,7 @@ namespace RHK.Application
     {
      for(int stage=Math.Max(-1,j.Original.Stage);stage<=j.Recipe.Steps.Count;stage++)
      {
-      if(Kind(j.Recipe,stage)!=group.Key.Kind)continue;var compatible=workers.Where(w=>w.Original.ZoneId==group.Key.ZoneId&&Can(w,j.Recipe,stage)).ToArray();if(compatible.Length==0)continue;foreach(var w in compatible)eligible.Add(w.Original.Id);
+      if(Kind(j.Recipe,stage)!=group.Key.Kind)continue;var compatible=workers.Where(w=>w.Original.ZoneId==group.Key.ZoneId&&Can(w,j.Recipe,stage)&&(j.Original.AssignedChefId==null||j.Original.AssignedChefId==w.Original.Id)).ToArray();if(compatible.Length==0)continue;foreach(var w in compatible)eligible.Add(w.Original.Id);
       var owned=s.Tasks.FirstOrDefault(t=>t.OrderId==j.Original.Id&&stage==j.Original.Stage);work+=owned?.Phase==TaskPhase.Working?Math.Max(0,owned.EndTick-s.Tick):owned==null?compatible.Min(w=>Work(j.Recipe,stage,w,s.Upgrades)):Work(j.Recipe,stage,workers.Single(w=>w.Original.Id==owned.ChefId),s.Upgrades);count++;
      }
     }

@@ -11,8 +11,9 @@ namespace RHK.Staff
             if(operation!=ChefSkill.Prep&&operation!=ChefSkill.Stove&&operation!=ChefSkill.Assembly)
                 throw new System.ArgumentOutOfRangeException(nameof(operation));
             if(!CanWork(chef,operation,recipeUsesStove))throw new System.InvalidOperationException("Chef cannot perform this operation.");
-            if(chef.IsUniversal)return 12;
-            return chef.Skills==ChefSkill.Stove&&operation!=ChefSkill.Stove&&!recipeUsesStove?13:10;
+            if(chef.IsUniversal)return 11;
+            if(chef.Skills==ChefSkill.Stove)return operation==ChefSkill.Prep?11:operation==ChefSkill.Assembly?13:10;
+            return operation==ChefSkill.Stove?14:10;
         }
     }
 }

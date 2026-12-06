@@ -1,3 +1,4 @@
+using RHK.Application.Contracts;
 using System;
 using System.Linq;
 using RHK.Campaign.Contracts;
@@ -90,10 +91,11 @@ namespace RHK.Application
         }
         private static void ValidateResult(ResultSave result)
         {
-            if(result==null||result.ShiftNumber<1||result.ShiftNumber>6||result.AttemptId<=0||result.Seed!=CampaignScenarios.Seed(result.ShiftNumber)||result.Delivered<0||result.Lost<0||result.Missed<0||result.Delivered>result.PotentialDemand||result.Lost>result.PotentialDemand||result.Missed>result.PotentialDemand||result.PotentialDemand!=ShiftDefinition.Baseline[result.ShiftNumber-1].DemandCount||(long)result.Delivered+result.Lost+result.Missed!=result.PotentialDemand||result.Stars<0||result.Stars>3||result.Revenue<0||result.Revenue>24L*result.PotentialDemand||result.PurchaseCost<0||result.FixedCosts!=50||result.Fines!=checked(result.Lost*2)||result.ConsumedIngredientCost<0||result.DeliveredElapsedTicks<0||result.DeliveredElapsedTicks>(long)result.Delivered*650||result.WaitingStationTicks<0||result.WaitingChefTicks<0||result.TransportTicks<0||result.WorkingTicks<0||result.WaitingStationTicks>2400L*result.PotentialDemand||result.WaitingChefTicks>2400L*result.PotentialDemand||result.TransportTicks>2400L*result.PotentialDemand||result.WorkingTicks>2400L*result.PotentialDemand)throw new ArgumentException("Invalid result counters.");
+            if(result==null||result.ShiftNumber<1||result.ShiftNumber>6||result.AttemptId<=0||result.Seed!=CampaignScenarios.Seed(result.ShiftNumber)||result.Delivered<0||result.Lost<0||result.Missed<0||result.Delivered>result.PotentialDemand||result.Lost>result.PotentialDemand||result.Missed>result.PotentialDemand||result.PotentialDemand!=ShiftDefinition.Baseline[result.ShiftNumber-1].DemandCount||(long)result.Delivered+result.Lost+result.Missed!=result.PotentialDemand||result.Stars<0||result.Stars>3||result.Revenue<0||result.Revenue>24L*result.PotentialDemand||result.PurchaseCost<0||result.FixedCosts!=50||result.Fines!=checked(result.Lost*2)||result.ConsumedIngredientCost<0||result.DeliveredElapsedTicks<0||result.DeliveredElapsedTicks>(long)result.Delivered*(650+SimulationRules.DefaultLateWindowTicks)||result.WaitingStationTicks<0||result.WaitingChefTicks<0||result.TransportTicks<0||result.WorkingTicks<0||result.WaitingStationTicks>2400L*result.PotentialDemand||result.WaitingChefTicks>2400L*result.PotentialDemand||result.TransportTicks>2400L*result.PotentialDemand||result.WorkingTicks>2400L*result.PotentialDemand)throw new ArgumentException("Invalid result counters.");
             if(result.StopListDeclined<0||result.StopListDeclined>result.Missed||!result.HasDemandBreakdown&&result.StopListDeclined!=0||result.DemandVersion!=null&&result.DemandVersion.Length>128)throw new ArgumentException("Invalid demand breakdown");
-            bool goal=result.Delivered>=ShiftDefinition.Baseline[result.ShiftNumber-1].Goal&&result.Money>=0;
-            int stars=(goal?1:0)+((long)result.Delivered*5>=(long)result.PotentialDemand*4?1:0)+(result.Delivered>0&&result.DeliveredElapsedTicks<=400L*result.Delivered?1:0);
+            if(result.OnTimeDelivered<0||result.LateDelivered<0||result.OnTimeDelivered+result.LateDelivered!=result.Delivered||result.GoalDelivered!=result.OnTimeDelivered||result.LateWindowTicks!=SimulationRules.DefaultLateWindowTicks||result.LateDiscount<0)throw new ArgumentException("Invalid experiment result.");
+            bool goal=result.GoalDelivered>=ShiftDefinition.Baseline[result.ShiftNumber-1].Goal&&result.Money>=0;
+            int stars=(goal?1:0)+((long)result.GoalDelivered*5>=(long)result.PotentialDemand*4?1:0)+(result.Delivered>0&&result.DeliveredElapsedTicks<=400L*result.Delivered?1:0);
             if(result.GoalReached!=goal||result.Stars!=stars)throw new ArgumentException("Invalid result criteria.");
             ValidateStock(result.AvailableStock);
         }

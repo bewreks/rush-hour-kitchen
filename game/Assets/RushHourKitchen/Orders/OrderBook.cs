@@ -7,6 +7,9 @@ namespace RHK.Orders
 {
     public sealed class OrderRecord
     {
+        public string AssignedChefId { get; internal set; }
+        public int StartedTick { get; internal set; }=-1;
+        public int Paid { get; internal set; }
         public long Id { get; }
         public RecipeDefinition Recipe { get; }
         public string ZoneId { get; }
@@ -33,8 +36,10 @@ namespace RHK.Orders
         { if(orders.ContainsKey(demand.Id))return false;var order=new OrderRecord(demand,recipe,zone,patience);orders.Add(order.Id,order);return true; }
         public bool TogglePriority(long id)
         { var order=Find(id);if(order==null||order.Status!=OrderStatus.Active)return false;PriorityOrderId=PriorityOrderId==id?0:id;return true; }
-        public bool TryClaim(long id,long task)
-        { var order=Find(id);if(order==null||order.Status!=OrderStatus.Active||order.OwnerTaskId!=0||task<=0)return false;order.OwnerTaskId=task;return true; }
+        public bool AssignWholeOrder(long id,string chef)
+        {var o=Find(id);if(o==null||o.Status!=OrderStatus.Active||o.StartedTick>=0)return false;o.AssignedChefId=chef;return true;}
+        public bool TryClaim(long id,long task,int tick=-1)
+        { var order=Find(id);if(order==null||order.Status!=OrderStatus.Active||order.OwnerTaskId!=0||task<=0)return false;order.OwnerTaskId=task;if(order.StartedTick<0&&tick>=0)order.StartedTick=tick;return true; }
         public bool ReleaseClaim(long id,long task)
         { var o=Find(id);if(o==null||task==0||o.OwnerTaskId!=task)return false;o.OwnerTaskId=0;return true; }
         public bool Collect(long id,long task,string chef)
@@ -46,10 +51,10 @@ namespace RHK.Orders
         public bool CompleteWork(long id,long task,string station)
         {var o=Find(id);if(o==null||o.Status!=OrderStatus.Active||o.OwnerTaskId!=task||o.Stage<0||o.Stage>=o.Recipe.Steps.Count)return false;o.Stage++;Buffer(o,station);return true;}
         private static void Buffer(OrderRecord o,string station) {o.ProductLocation=ProductLocation.Buffer;o.BufferStationId=station;o.CarrierChefId=null;o.OwnerTaskId=0;}
-        public bool Deliver(long id,long task,int tick)
+        public bool Deliver(long id,long task,int tick,int payment=0)
         {
             var o=Find(id);if(o==null||o.Status!=OrderStatus.Active||o.OwnerTaskId!=task||o.Stage!=o.Recipe.Steps.Count)return false;
-            o.Status=OrderStatus.Delivered;o.CompletedTick=tick;o.ProductLocation=ProductLocation.Served;o.OwnerTaskId=0;o.CarrierChefId=null;o.BufferStationId=null;if(PriorityOrderId==id)PriorityOrderId=0;return true;
+            o.Status=OrderStatus.Delivered;o.Paid=payment;o.CompletedTick=tick;o.ProductLocation=ProductLocation.Served;o.OwnerTaskId=0;o.CarrierChefId=null;o.BufferStationId=null;if(PriorityOrderId==id)PriorityOrderId=0;return true;
         }
         public bool Lose(long id,int tick)
         {var o=Find(id);if(o==null||o.Status!=OrderStatus.Active)return false;o.Status=OrderStatus.Lost;o.CompletedTick=tick;if(PriorityOrderId==id)PriorityOrderId=0;return true;}

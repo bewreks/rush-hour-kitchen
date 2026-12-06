@@ -45,6 +45,22 @@ namespace RHK.Tests.G4
             if(uiObject!=null)UnityEngine.Object.Destroy(uiObject);if(settings!=null)UnityEngine.Object.Destroy(settings);yield return null;
         }
         private void Create()=>panel=new GamePanel(Root,source,new Audio(),()=>Assert.Fail("G4 must use its campaign command port."),()=>Assert.Fail("G4 retry must use its campaign port."),campaignActions:flow);
+        [UnityTest] public IEnumerator ManualExperiment_SelectOrderThenChefAndCapture()
+        {
+            foreach(var size in new[]{new Vector2Int(1280,720),new Vector2Int(1920,1080),new Vector2Int(800,600)})
+            {
+                panel?.Dispose();settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}
+                headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;
+                source.Actions.Clear();source.Publish(Data(GamePage.Service,activeCount:9,richFixture:true));Create();for(int i=0;i<5;i++)yield return null;
+                var order=Root.Q<Button>("priority-1");Assert.That(order,Is.Not.Null);Assert.That(order.text,Is.EqualTo("Выбрать"));Submit(order);yield return null;
+                var chef=Root.Q<Button>("select-anya");Assert.That(chef.enabledInHierarchy,Is.True);Submit(chef);yield return null;
+                Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.AssignOrder));Assert.That(source.Actions.Last().TargetId,Is.EqualTo("1"));Assert.That(source.Actions.Last().ChefId,Is.EqualTo("anya"));
+                source.Publish(Data(GamePage.Service,activeCount:9,richFixture:true,manualQueue:true));yield return null;Submit(Root.Q<Button>("up-2"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.ReorderOrder));Submit(Root.Q<Button>("return-2"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.ReturnOrder));Assert.That(Root.Q<Button>("priority-1").enabledInHierarchy,Is.False);
+                Assert.That(Root.Q<ScrollView>("order-scroll"),Is.Not.Null);Assert.That(Root.Q("manual-queue-help"),Is.Not.Null);
+                var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;
+                System.IO.Directory.CreateDirectory("../experiments/manual-orders/results/captures");System.IO.File.WriteAllBytes("../experiments/manual-orders/results/captures/manual-"+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);
+            }
+        }
         [UnityTest] public IEnumerator ShoppingAdvancesOnlyAfterSuccessfulPersistedPaymentAndNeverPaysTwice()
         {
             source.Publish(Data(GamePage.Shopping,richFixture:true,shiftMoney:220));flow.Hold=true;Create();yield return null;
@@ -984,14 +1000,14 @@ namespace RHK.Tests.G4
         private string Text()=>string.Join("\n",Root.Query<Label>().ToList().Select(label=>label.text));
         private static void Submit(VisualElement element)
         {Assert.That(element,Is.Not.Null);using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=element;element.SendEvent(submit);}}
-        private static GameSnapshot Data(GamePage page,CampaignSaveStatus status=CampaignSaveStatus.Ready,UpgradeFlags selected=UpgradeFlags.None,UpgradeFlags owned=UpgradeFlags.None,bool allowed=true,bool hasBackup=false,bool complete=false,TutorialStep tutorial=TutorialStep.Complete,bool tutorialVisible=false,PauseReason pause=PauseReason.None,bool includeResult=true,bool volatileMode=false,string campaignTitle=null,string campaignCondition=null,bool richFixture=false,string selectedStation="fridge",int shiftMoney=74,int activeCount=3,bool cartPaid=false,string[] draftMenu=null,EquipmentSnapshot equipment=null,IEnumerable<PreparationIssue> preparationIssues=null,bool simultaneousWork=false,IEnumerable<string> closedRecipes=null,DemandOutlook outlook=null,bool decisionFixture=false,DecisionForecast decisions=null,DecisionLessonView lesson=null,int campaignShift=0)
+        private static GameSnapshot Data(GamePage page,CampaignSaveStatus status=CampaignSaveStatus.Ready,UpgradeFlags selected=UpgradeFlags.None,UpgradeFlags owned=UpgradeFlags.None,bool allowed=true,bool hasBackup=false,bool complete=false,TutorialStep tutorial=TutorialStep.Complete,bool tutorialVisible=false,PauseReason pause=PauseReason.None,bool includeResult=true,bool volatileMode=false,string campaignTitle=null,string campaignCondition=null,bool richFixture=false,string selectedStation="fridge",int shiftMoney=74,int activeCount=3,bool cartPaid=false,string[] draftMenu=null,EquipmentSnapshot equipment=null,IEnumerable<PreparationIssue> preparationIssues=null,bool simultaneousWork=false,IEnumerable<string> closedRecipes=null,DemandOutlook outlook=null,bool decisionFixture=false,DecisionForecast decisions=null,DecisionLessonView lesson=null,int campaignShift=0,bool manualQueue=false)
         {
             var plan=CampaignPlans.Default();var stations=plan.Stations.Select(s=>new StationPlacement(s.Id,s.ZoneId,(StationKind)s.Kind,new Cell(s.X,s.Y),s.Rotation)).ToArray();
             var cells=Enumerable.Range(0,8).SelectMany(y=>Enumerable.Range(0,10).Select(x=>new Cell(x,y)));var layout=new KitchenLayout(10,8,new[]{new ZoneDefinition("kitchen",cells,new Cell(2,0))},stations);
             var crew=plan.Crew.Select(c=>new ChefAssignment(c.ChefId,c.ZoneId,new Cell(c.X,c.Y))).ToArray();
             var phase=page==GamePage.Service?ShiftPhase.Running:page==GamePage.Results?ShiftPhase.Closed:ShiftPhase.Preparation;
             var orderRecipes=draftMenu??(activeCount>3?new[]{"cheese-salad","sandwich","stew"}:new[]{"salad","burger","soup"});
-            var orderViews=richFixture&&page==GamePage.Service?Enumerable.Range(0,activeCount).Select(index=>new OrderSnapshot(index+1,orderRecipes[index%3],"kitchen",decisionFixture?index*10:index*50,650+index*50,0,0,OrderStatus.Active,waitReason:decisionFixture?OrderWaitReason.Station:OrderWaitReason.None)).ToArray():Array.Empty<OrderSnapshot>();
+            var orderViews=richFixture&&page==GamePage.Service?Enumerable.Range(0,activeCount).Select(index=>new OrderSnapshot(index+1,orderRecipes[index%3],"kitchen",decisionFixture?index*10:index*50,650+index*50,0,0,OrderStatus.Active,waitReason:decisionFixture?OrderWaitReason.Station:OrderWaitReason.None,assignedChefId:manualQueue&&index<3?"anya":null,queueIndex:manualQueue&&index<3?index:-1,startedTick:manualQueue&&index==0?0:-1)).ToArray():Array.Empty<OrderSnapshot>();
             int sampleTick=outlook?.Tick??(activeCount>3?600:100);int goal=complete||activeCount>3?14:6;int potential=complete||activeCount>3?20:10;
             var taskViews=richFixture&&page==GamePage.Service?new[]{new TaskSnapshot(1,1,"anya","fridge",TaskKind.Pickup,TaskPhase.Working,sampleTick-5,sampleTick+5,50,0,new[]{stations.Single(station=>station.Id=="fridge").Access})}:Array.Empty<TaskSnapshot>();
             if(simultaneousWork)taskViews=taskViews.Concat(new[]{new TaskSnapshot(2,2,"timur","prep-counter",TaskKind.Work,TaskPhase.Working,sampleTick-10,sampleTick+30,0,0,new[]{stations.Single(station=>station.Id=="prep-counter").Access})}).ToArray();

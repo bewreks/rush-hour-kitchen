@@ -59,7 +59,7 @@ namespace RHK.Economy
         public bool Refund(string receipt,int price)
         { if(!purchases.TryGetValue(receipt,out var original)||original!=price)return false;int next=checked(Money+original);purchases.Remove(receipt);Money=next;PurchaseCost-=original;return true; }
         public bool Deliver(long order,int price)
-        { if(order<=0||price<=0||receipts.Contains("order:"+order))return false;int money=checked(Money+price),revenue=checked(Revenue+price);receipts.Add("order:"+order);Money=money;Revenue=revenue;return true; }
+        { if(order<=0||price<0||receipts.Contains("order:"+order))return false;int money=checked(Money+price),revenue=checked(Revenue+price);receipts.Add("order:"+order);Money=money;Revenue=revenue;return true; }
         public bool Lose(long order)
         { if(order<=0||receipts.Contains("order:"+order))return false;int money=checked(Money-2),fines=checked(Fines+2);receipts.Add("order:"+order);Money=money;Fines=fines;return true; }
         public bool Close() { if(receipts.Contains("fixed"))return false;int next=checked(Money-50);receipts.Add("fixed");Money=next;FixedCosts=50;return true; }

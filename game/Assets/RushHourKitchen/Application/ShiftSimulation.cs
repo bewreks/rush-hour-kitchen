@@ -27,6 +27,39 @@ namespace RHK.Application
         private readonly WalletLedger wallet;
         private StockLedger stock;
         private readonly OrderBook orders=new OrderBook();
+        private readonly Dictionary<string,List<long>> queues=new Dictionary<string,List<long>>(StringComparer.Ordinal);
+        private List<long> Queue(string id) {if(!queues.TryGetValue(id,out var q))queues.Add(id,q=new List<long>());return q;}
+        private int QueueIndex(OrderRecord o)=>o.AssignedChefId==null?-1:Queue(o.AssignedChefId).IndexOf(o.Id);
+        private bool IsHead(OrderRecord o,ChefAgent c)=>o.AssignedChefId==c.Definition.Id&&Queue(c.Definition.Id).FirstOrDefault()==o.Id;
+        private int Limit(OrderRecord o)=>setup.Rules.TerminationTick(o.DeadlineTick);
+        private bool GoalEligible(OrderRecord o)=>o.CompletedTick<=o.DeadlineTick||setup.Rules.LateGoalPercent>0&&(long)o.Paid*100>=(long)o.Recipe.Price*setup.Rules.LateGoalPercent&&o.Paid>0;
+        private void Dequeue(OrderRecord o){if(o.AssignedChefId!=null)Queue(o.AssignedChefId).Remove(o.Id);}
+        public CommandResult CanAssign(long id,string chefId)
+        {
+            var o=orders.Find(id);if(o==null)return new CommandResult(FailureCode.UnknownId);
+            if(o.Status!=OrderStatus.Active)return new CommandResult(FailureCode.TerminalOrder);
+            if(o.StartedTick>=0)return new CommandResult(FailureCode.InvalidPhase,"Р—Р°РєР°Р· СѓР¶Рµ РЅР°С‡Р°С‚: РёСЃРїРѕР»РЅРёС‚РµР»СЊ Р·Р°РєСЂРµРїР»С‘РЅ РґРѕ РєРѕРЅС†Р°.");
+            if(!chefs.TryGetValue(chefId??"",out var chef))return new CommandResult(FailureCode.UnknownId);
+            if(chef.Assignment.ZoneId!=o.ZoneId)return new CommandResult(FailureCode.WrongZone,"Р”СЂСѓРіРѕР№ С†РµС…: РјРµСЃС‚РЅС‹Рµ Р·Р°РїР°СЃС‹ Рё РІС‹РґР°С‡Р°.");
+            if(!layout.Stations.Any(st=>st.ZoneId==o.ZoneId&&st.Kind==StationKind.Fridge&&KitchenNavigation.FindPath(layout,o.ZoneId,chef.Position,st.Access).Count>0&&RemainingBound(o.Recipe,o.ZoneId,st,0,o.ServingTargetId,chef.Definition.Id)<int.MaxValue/4))return new CommandResult(FailureCode.Unreachable,"РќРµС‚ РґРѕСЃС‚СѓРїРЅРѕР№ РїРѕР»РЅРѕР№ С†РµРїРѕС‡РєРё РґРѕ РІС‹РґР°С‡Рё.");
+            return Ok();
+        }
+        private CommandResult QueueCommand(ShiftCommand command)
+        {
+            if(Phase!=ShiftPhase.Running)return new CommandResult(FailureCode.InvalidPhase);
+            if(!long.TryParse(command.TargetId,out var id))return new CommandResult(FailureCode.UnknownId);
+            var o=orders.Find(id);if(o==null)return new CommandResult(FailureCode.UnknownId);
+            if(o.Status!=OrderStatus.Active)return new CommandResult(FailureCode.TerminalOrder);
+            if(o.StartedTick>=0)return new CommandResult(FailureCode.InvalidPhase,"Р—Р°РєР°Р· СѓР¶Рµ РЅР°С‡Р°С‚: РёСЃРїРѕР»РЅРёС‚РµР»СЊ Р·Р°РєСЂРµРїР»С‘РЅ РґРѕ РєРѕРЅС†Р°.");
+            string target=command.Kind==ShiftCommandKind.ReturnOrder?null:command.Kind==ShiftCommandKind.ReorderOrder?o.AssignedChefId:command.ChefId;
+            if(command.Kind==ShiftCommandKind.ReorderOrder&&target==null)return new CommandResult(FailureCode.InvalidData);
+            if(command.Kind==ShiftCommandKind.AssignOrder&&target==null)return new CommandResult(FailureCode.InvalidData);
+            if(target!=null){var check=CanAssign(id,target);if(!check.Succeeded)return check;}
+            if(command.QueueIndex<0)return new CommandResult(FailureCode.InvalidData);
+            Dequeue(o);if(!orders.AssignWholeOrder(id,target))throw new InvalidOperationException("Queue admission changed.");
+            if(target!=null){var q=Queue(target);int first=q.Count>0&&orders.Find(q[0]).StartedTick>=0?1:0;q.Insert(Math.Max(first,Math.Min(command.QueueIndex,q.Count)),id);}
+            Emit(command.Kind==ShiftCommandKind.ReturnOrder?SimulationEventKind.OrderReturned:command.Kind==ShiftCommandKind.ReorderOrder?SimulationEventKind.OrderReordered:SimulationEventKind.OrderAssigned,id,entity:target,amount:QueueIndex(o));return Ok();
+        }
         private readonly StationReservations stations=new StationReservations();
         private KitchenLayout layout;
         private string[] menu;
@@ -100,7 +133,7 @@ namespace RHK.Application
         }
         public ShiftSnapshot Snapshot=>new ShiftSnapshot(setup.AttemptId,setup.CatalogVersion+"/"+workPolicy.Version+"/"+setup.Rules.Signature+(setup.DemandVersion==null?"":"/"+setup.DemandVersion+"/completion-bound-v1"),Tick,Phase,clock.PauseReasons,wallet.Money,wallet.Revenue,wallet.PurchaseCost,wallet.FixedCosts,wallet.Fines,missed,
             setup.IsExplicitDemand?setup.Demand.Count(d=>d.AtTick<setup.Rules.AcceptUntilTick):setup.GeneratedDemandCount,orders.PriorityOrderId,
-            orders.All.Select(o=>new OrderSnapshot(o.Id,o.Recipe.Id,o.ZoneId,o.ArrivalTick,o.DeadlineTick,o.CompletedTick,o.Stage,o.Status,o.ServingTargetId,OrderWait(o))),
+            orders.All.Select(o=>new OrderSnapshot(o.Id,o.Recipe.Id,o.ZoneId,o.ArrivalTick,o.DeadlineTick,o.CompletedTick,o.Stage,o.Status,o.ServingTargetId,OrderWait(o),o.AssignedChefId,QueueIndex(o),o.StartedTick,o.Paid,o.Recipe.Price,Limit(o),GoalEligible(o))),
             orders.All.Select(o=>new ProductSnapshot(o.Id,o.ProductLocation,o.BufferStationId,o.CarrierChefId,o.OwnerTaskId)),
             Phase==ShiftPhase.Preparation?crew.Select(c=>new ChefSnapshot(c.ChefId,c.ZoneId,c.Spawn,0,IdleReason.None)):chefs.Values.Select(c=>new ChefSnapshot(c.Definition.Id,c.Assignment.ZoneId,c.Position,c.TaskId,ExplainIdle(c))),
             tasks.Values.Select(t=>new TaskSnapshot(t.Id,t.Order.Id,t.Chef.Definition.Id,t.Station.Id,t.Kind,t.Phase,t.Phase==TaskPhase.Working?t.WorkStartTick:t.AssignedTick,t.EndTick,t.Motion.ProgressUnits,t.SourceIndex,t.Path)),
@@ -182,11 +215,11 @@ namespace RHK.Application
                     demand=setup.IsExplicitDemand?setup.Demand:setup.GeneratedDemandCount==0?Array.Empty<DemandRequest>():DemandSchedule.Generate(setup.Seed,menu,setup.GeneratedDemandCount,setup.Rules.AcceptUntilTick);
                     foreach(var assignment in crew.OrderBy(c=>c.ChefId,StringComparer.Ordinal))chefs.Add(assignment.ChefId,new ChefAgent(StaffRoster.All.Single(c=>c.Id==assignment.ChefId),assignment));
                     Phase=ShiftPhase.Running;TimingRevision++;Emit(SimulationEventKind.Started);Arrivals();Dispatch();return Ok();
+                case ShiftCommandKind.AssignOrder:
+                case ShiftCommandKind.ReturnOrder:
+                case ShiftCommandKind.ReorderOrder:return QueueCommand(command);
                 case ShiftCommandKind.TogglePriority:
-                    if(Phase!=ShiftPhase.Running)return new CommandResult(FailureCode.InvalidPhase);
-                    if(!long.TryParse(command.TargetId,out var orderId)||orders.Find(orderId)==null)return new CommandResult(FailureCode.UnknownId);
-                    if(!orders.TogglePriority(orderId))return new CommandResult(FailureCode.TerminalOrder);
-                    Emit(SimulationEventKind.Priority,orderId,amount:orders.PriorityOrderId==0?0:1);return Ok();
+                    return new CommandResult(FailureCode.InvalidData,"РџРѕСЂСЏРґРѕРє Р·Р°РґР°С‘С‚СЃСЏ РѕС‡РµСЂРµРґСЊСЋ РїРѕРІР°СЂР°.");
                 case ShiftCommandKind.SetRecipeClosed:
                     if(Phase!=ShiftPhase.Running)return new CommandResult(FailureCode.InvalidPhase);
                     if(!menu.Contains(command.TargetId))return new CommandResult(FailureCode.UnknownId);
@@ -284,7 +317,7 @@ namespace RHK.Application
             AccumulateMetrics();clock.Step();
             foreach(var task in tasks.Values.Where(t=>t.Phase==TaskPhase.Working&&t.Kind==TaskKind.Serve&&t.EndTick<=Tick).OrderBy(t=>t.Id).ToArray())Complete(task);
             bool closing=Tick>=setup.Rules.CloseTick;
-            foreach(var order in orders.All.Where(o=>o.Status==OrderStatus.Active&&(closing||o.DeadlineTick<=Tick)).ToArray())Cancel(order,closing);
+            foreach(var order in orders.All.Where(o=>o.Status==OrderStatus.Active&&(closing||Limit(o)<=Tick)).ToArray())Cancel(order,closing);
             if(closing)
             {
                 foreach(var task in tasks.Values.OrderBy(t=>t.Id).ToArray()){orders.Discard(task.Order.Id,task.Id);Release(task);}
@@ -316,7 +349,7 @@ namespace RHK.Application
         private IEnumerable<Candidate> Candidates()
         {
             foreach(var chef in chefs.Values.Where(c=>c.TaskId==0).OrderBy(c=>c.Definition.Id,StringComparer.Ordinal))
-                foreach(var order in orders.All.Where(o=>o.Status==OrderStatus.Active&&o.OwnerTaskId==0&&o.ZoneId==chef.Assignment.ZoneId))
+                foreach(var order in orders.All.Where(o=>o.Status==OrderStatus.Active&&o.OwnerTaskId==0&&o.ZoneId==chef.Assignment.ZoneId&&IsHead(o,chef)))
                 {
                     var kind=order.Stage<0?StationKind.Fridge:order.Stage==order.Recipe.Steps.Count?StationKind.Hatch:order.Recipe.Steps[order.Stage].Station;
                     var skill=order.Stage<0||order.Stage==order.Recipe.Steps.Count?ChefSkill.None:order.Recipe.Steps[order.Stage].RequiredSkill;
@@ -339,9 +372,9 @@ namespace RHK.Application
                         }
                         if(first.Count==0)continue;
                         var path=first.Concat(second.Skip(1)).ToArray();
-                        if(setup.DemandVersion!=null&&(long)Tick+EstimatedTaskTicks(path.Length-1,order,chef,station)+(order.Stage==order.Recipe.Steps.Count?0:RemainingBound(order.Recipe,order.ZoneId,station,order.Stage+1,order.ServingTargetId))>Math.Min(order.DeadlineTick,setup.Rules.CloseTick))continue;
+                        if(setup.DemandVersion!=null&&(long)Tick+EstimatedTaskTicks(path.Length-1,order,chef,station)+(order.Stage==order.Recipe.Steps.Count?0:RemainingBound(order.Recipe,order.ZoneId,station,order.Stage+1,order.ServingTargetId,chef.Definition.Id))>Limit(order))continue;
                         yield return new Candidate {Order=order,Chef=chef,Station=station,Kind=order.Stage<0?TaskKind.Pickup:order.Stage==order.Recipe.Steps.Count?TaskKind.Serve:TaskKind.Work,Path=path,SourceIndex=sourceIndex,
-                            Key=new TaskPriorityKey(orders.PriorityOrderId==order.Id,order.DeadlineTick,order.ArrivalTick,path.Length-1,order.Id,order.Stage,station.Id,chef.Definition.Id)};
+                            Key=new TaskPriorityKey(false,order.DeadlineTick,order.ArrivalTick,path.Length-1,order.Id,order.Stage,station.Id,chef.Definition.Id)};
                     }
                 }
         }
@@ -352,23 +385,23 @@ namespace RHK.Application
                 OperationTiming.WorkTicks(order.Recipe.Steps[order.Stage].BaseTicks,workPolicy.DurationTenths(chef.Definition,order.Recipe.Steps[order.Stage].RequiredSkill,UsesStove(order.Recipe)),IsUpgraded(station.Kind));
             return checked(walk+work);
         }
-        private readonly Dictionary<(string recipe,string zone,string source,int stage,string hatch),int> remainingBounds=new Dictionary<(string,string,string,int,string),int>();
-        private int RemainingBound(RecipeDefinition recipe,string zone,StationPlacement source,int stage,string servingTargetId)
+        private readonly Dictionary<(string recipe,string zone,string source,int stage,string hatch,string chef),int> remainingBounds=new Dictionary<(string,string,string,int,string,string),int>();
+        private int RemainingBound(RecipeDefinition recipe,string zone,StationPlacement source,int stage,string servingTargetId,string chefId=null)
         {
-            var key=(recipe.Id,zone,source.Id,stage,servingTargetId);
+            var key=(recipe.Id,zone,source.Id,stage,servingTargetId,chefId);
             if(remainingBounds.TryGetValue(key,out var cached))return cached;
             int best=int.MaxValue/4;
             bool serve=stage==recipe.Steps.Count;
             var kind=serve?StationKind.Hatch:recipe.Steps[stage].Station;
             var skill=serve?ChefSkill.None:recipe.Steps[stage].RequiredSkill;
-            var workers=chefs.Values.Where(c=>c.Assignment.ZoneId==zone&&CanWork(c.Definition,skill,recipe)).ToArray();
+            var workers=chefs.Values.Where(c=>c.Assignment.ZoneId==zone&&(chefId==null||c.Definition.Id==chefId)&&CanWork(c.Definition,skill,recipe)).ToArray();
             if(workers.Length==0)return best;
             foreach(var next in layout.Stations.Where(s=>s.ZoneId==zone&&s.Kind==kind&&(!serve||servingTargetId==null||s.Id==servingTargetId)))
             {
                 var path=KitchenNavigation.FindPath(layout,zone,source.Access,next.Access);if(path.Count==0)continue;
                 int walk=((path.Count-1)*100+(Trained?22:19))/(Trained?23:20);
                 int work=serve?setup.Rules.DeliveryTicks:workers.Min(c=>OperationTiming.WorkTicks(recipe.Steps[stage].BaseTicks,workPolicy.DurationTenths(c.Definition,skill,UsesStove(recipe)),IsUpgraded(next.Kind)));
-                int remaining=serve?0:RemainingBound(recipe,zone,next,stage+1,servingTargetId);
+                int remaining=serve?0:RemainingBound(recipe,zone,next,stage+1,servingTargetId,chefId);
                 best=Math.Min(best,walk+work+remaining);
             }
             remainingBounds[key]=best;return best;
@@ -382,7 +415,7 @@ namespace RHK.Application
                 long id=nextTaskId;
                 if(!stations.TryClaim(candidate.Station.Id,id))continue;
                 if(!candidate.Chef.TryClaim(id)){stations.Release(candidate.Station.Id,id);continue;}
-                if(!orders.TryClaim(candidate.Order.Id,id)){candidate.Chef.Release(id);stations.Release(candidate.Station.Id,id);continue;}
+                if(!orders.TryClaim(candidate.Order.Id,id,Tick)){candidate.Chef.Release(id);stations.Release(candidate.Station.Id,id);continue;}
                 nextTaskId++;
                 var task=new WorkTask {Id=id,Order=candidate.Order,Chef=candidate.Chef,Station=candidate.Station,Kind=candidate.Kind,Phase=candidate.Kind!=TaskKind.Pickup&&candidate.SourceIndex>0?TaskPhase.ToSource:TaskPhase.ToStation,AssignedTick=Tick,Path=candidate.Path,SourceIndex=candidate.SourceIndex,Motion=new RouteMotion(candidate.Path,Trained)};
                 tasks.Add(id,task);Emit(SimulationEventKind.TaskAssigned,task.Order.Id,id,task.Station.Id);
@@ -416,7 +449,7 @@ namespace RHK.Application
             bool active=task.Order.Status==OrderStatus.Active;
             if(active&&task.Kind==TaskKind.Serve)
             {
-                if(orders.Deliver(task.Order.Id,task.Id,Tick)){wallet.Deliver(task.Order.Id,task.Order.Recipe.Price);Emit(SimulationEventKind.Delivered,task.Order.Id,task.Id,amount:task.Order.Recipe.Price);}
+                if(orders.Deliver(task.Order.Id,task.Id,Tick,setup.Rules.Payment(task.Order.Recipe.Price,task.Order.DeadlineTick,Tick))){wallet.Deliver(task.Order.Id,task.Order.Paid);Dequeue(task.Order);Emit(SimulationEventKind.Delivered,task.Order.Id,task.Id,amount:task.Order.Paid);}
             }
             else if(active&&task.Kind==TaskKind.Pickup)
             {
@@ -431,7 +464,7 @@ namespace RHK.Application
         private void Cancel(OrderRecord order,bool closing)
         {
             if(!orders.Lose(order.Id,Tick))return;
-            stock.Release(order.Id);wallet.Lose(order.Id);Emit(SimulationEventKind.Lost,order.Id,entity:closing?"shift-closed":"deadline",amount:2);
+            Dequeue(order);stock.Release(order.Id);wallet.Lose(order.Id);Emit(SimulationEventKind.Lost,order.Id,entity:closing?"shift-closed":setup.Rules.LateWindowTicks>0?"late-window-end":"deadline",amount:2);
             if(order.OwnerTaskId!=0&&tasks.TryGetValue(order.OwnerTaskId,out var task))
             {
                 if(closing||task.Phase!=TaskPhase.Working){orders.Discard(order.Id,task.Id);Release(task);}
@@ -443,7 +476,7 @@ namespace RHK.Application
         private IdleReason ExplainIdle(ChefAgent chef)
         {
             if(chef.TaskId!=0)return IdleReason.None;
-            var active=orders.All.Where(o=>o.Status==OrderStatus.Active&&o.ZoneId==chef.Assignment.ZoneId).ToArray();if(active.Length==0)return IdleReason.NoAcceptedOrder;
+            var active=orders.All.Where(o=>o.Status==OrderStatus.Active&&o.ZoneId==chef.Assignment.ZoneId&&IsHead(o,chef)).ToArray();if(active.Length==0)return IdleReason.NoAcceptedOrder;
             var compatible=active.Where(o=>o.Stage<0||o.Stage==o.Recipe.Steps.Count||CanWork(chef.Definition,o.Recipe.Steps[o.Stage].RequiredSkill,o.Recipe)).ToArray();
             if(compatible.Length==0)return IdleReason.NoCompatibleSkill;
             if(compatible.All(o=>o.OwnerTaskId!=0))return IdleReason.WaitingForProduct;
@@ -475,13 +508,14 @@ namespace RHK.Application
         private OrderWaitReason OrderWait(OrderRecord order)
         {
             if(order.Status!=OrderStatus.Active)return OrderWaitReason.None;
+            if(order.AssignedChefId==null)return OrderWaitReason.Chef;
             if(order.OwnerTaskId!=0&&tasks.TryGetValue(order.OwnerTaskId,out var task))return task.Phase==TaskPhase.Working?OrderWaitReason.Working:OrderWaitReason.Transport;
             if(setup.DemandVersion!=null)
             {
                 int bound;
-                if(order.Stage<0)bound=layout.Stations.Where(s=>s.ZoneId==order.ZoneId&&s.Kind==StationKind.Fridge).Select(s=>setup.Rules.PickupTicks+RemainingBound(order.Recipe,order.ZoneId,s,0,order.ServingTargetId)).DefaultIfEmpty(int.MaxValue/4).Min();
-                else {var source=layout.Stations.FirstOrDefault(s=>s.Id==order.BufferStationId);bound=source==null?int.MaxValue/4:RemainingBound(order.Recipe,order.ZoneId,source,order.Stage,order.ServingTargetId);}
-                if((long)Tick+bound>Math.Min(order.DeadlineTick,setup.Rules.CloseTick))return OrderWaitReason.Deadline;
+                if(order.Stage<0)bound=layout.Stations.Where(s=>s.ZoneId==order.ZoneId&&s.Kind==StationKind.Fridge).Select(s=>setup.Rules.PickupTicks+RemainingBound(order.Recipe,order.ZoneId,s,0,order.ServingTargetId,order.AssignedChefId)).DefaultIfEmpty(int.MaxValue/4).Min();
+                else {var source=layout.Stations.FirstOrDefault(s=>s.Id==order.BufferStationId);bound=source==null?int.MaxValue/4:RemainingBound(order.Recipe,order.ZoneId,source,order.Stage,order.ServingTargetId,order.AssignedChefId);}
+                if((long)Tick+bound>Limit(order))return OrderWaitReason.Deadline;
             }
             var matching=ReachableTargets(order).ToArray();if(matching.Length==0)return OrderWaitReason.Unavailable;
             return matching.All(s=>stations.Owner(s.Id)!=0)?OrderWaitReason.Station:OrderWaitReason.Chef;

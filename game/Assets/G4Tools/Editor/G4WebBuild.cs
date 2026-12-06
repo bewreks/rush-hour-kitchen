@@ -22,7 +22,9 @@ namespace RHK.G4.Editor
             =>BuildTo("../work/ui-fidelity-web","../outputs/UI-FIDELITY-QA/web-build-report.json",false);
         public static void BuildStorageFaultHarness()
             =>BuildTo("../work/g4-storage-fault-web","../outputs/G4-QA/storage-fault-web-build.json",true);
-        private static void BuildTo(string destinationPath,string reportPath,bool storageFaultHarness)
+        public static void BuildManualBaseline()=>BuildTo("../work/manual-baseline-web","../experiments/manual-orders/results/build-baseline.json",false);
+        public static void BuildManualLinear()=>BuildTo("../work/manual-linear-web","../experiments/manual-orders/results/build-linear.json",false,true);
+        private static void BuildTo(string destinationPath,string reportPath,bool storageFaultHarness,bool linear=false)
         {
             const string scene = "Assets/RushHourKitchen/Scenes/G4Kitchen.unity";
             if (!File.Exists(scene)) throw new InvalidOperationException("Configure the G4 scene before building.");
@@ -38,7 +40,7 @@ namespace RHK.G4.Editor
             {
                 scenes = new[] { scene }, locationPathName = destination,
                 target = BuildTarget.WebGL, options = storageFaultHarness ? BuildOptions.Development : BuildOptions.None,
-                extraScriptingDefines = storageFaultHarness ? new[] {"RHK_QA_STORAGE_FAILURE"} : Array.Empty<string>()
+                extraScriptingDefines = storageFaultHarness ? new[] {"RHK_QA_STORAGE_FAILURE"} : linear?new[]{"RHK_LINEAR_PAYMENT"}:Array.Empty<string>()
             });
             var summary = report.summary;
             var result = new Result { editor = UnityEngine.Application.unityVersion, result = summary.result.ToString(), path = destination,

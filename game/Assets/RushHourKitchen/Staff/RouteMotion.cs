@@ -25,7 +25,7 @@ namespace RHK.Staff
     {
         public static int WorkTicks(int baseTicks, bool universal, bool upgraded)
         {
-            return WorkTicks(baseTicks,universal?12:10,upgraded);
+            return WorkTicks(baseTicks,universal?11:10,upgraded);
         }
         public static int WorkTicks(int baseTicks,int durationTenths,bool upgraded)
         {

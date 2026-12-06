@@ -13,18 +13,36 @@ namespace RHK.Application.Contracts
 {
     public sealed class SimulationRules
     {
+        #if RHK_LINEAR_PAYMENT
+        public const int DefaultLateWindowTicks=400;
+#else
+        public const int DefaultLateWindowTicks=0;
+#endif
+        public int LateWindowTicks { get; }
+        public int LateGoalPercent { get; }
+        public int Payment(int price,int deadline,int atTick)
+        {
+            if(price<0)throw new ArgumentOutOfRangeException(nameof(price));
+            long late=Math.Max(0L,(long)atTick-deadline);
+            if(late==0)return price;
+            if(LateWindowTicks==0||late>=LateWindowTicks)return 0;
+            return checked((int)((long)price*(LateWindowTicks-late)/LateWindowTicks));
+        }
+        public int TerminationTick(int deadline)=>LateWindowTicks==0?Math.Min(deadline,CloseTick):(int)Math.Min((long)deadline+LateWindowTicks,CloseTick);
         public int CloseTick { get; }
         public int AcceptUntilTick { get; }
         public int PatienceTicks { get; }
         public int PickupTicks { get; }
         public int DeliveryTicks { get; }
         public int BufferPickupTicks => 0;
-        public SimulationRules(int closeTick=2400,int acceptUntilTick=2100,int patienceTicks=650,int pickupTicks=10,int deliveryTicks=5)
+        public SimulationRules(int closeTick=2400,int acceptUntilTick=2100,int patienceTicks=650,int pickupTicks=10,int deliveryTicks=5,int lateWindowTicks=DefaultLateWindowTicks,int lateGoalPercent=0)
         {
+            if(lateWindowTicks<0||lateGoalPercent<0||lateGoalPercent>100)throw new ArgumentException("Invalid payment rules.");
+            LateWindowTicks=lateWindowTicks;LateGoalPercent=lateGoalPercent;
             if(closeTick<=0||acceptUntilTick<0||acceptUntilTick>closeTick||patienceTicks<=0||pickupTicks<=0||deliveryTicks<=0)throw new ArgumentException("Invalid simulation rules.");
             CloseTick=closeTick;AcceptUntilTick=acceptUntilTick;PatienceTicks=patienceTicks;PickupTicks=pickupTicks;DeliveryTicks=deliveryTicks;
         }
-        public string Signature => $"100:{CloseTick}:{AcceptUntilTick}:{PatienceTicks}:{PickupTicks}:{DeliveryTicks}:0";
+        public string Signature => $"100:{CloseTick}:{AcceptUntilTick}:{PatienceTicks}:{PickupTicks}:{DeliveryTicks}:0:manual-whole-order-v1:{LateWindowTicks}:floor:zero-window-end:{LateGoalPercent}";
     }
     public sealed class ShiftSetup
     {
@@ -56,13 +74,15 @@ namespace RHK.Application.Contracts
         }
     }
     public enum ShiftPhase { Preparation, Running, Closed }
-    public enum ShiftCommandKind { SetMenu,SetCrew,PlaceStation,ConfirmPurchase,EditCart,Start,TogglePriority,SetRecipeClosed,SetPause,Resume,ReplaceLayout }
+    public enum ShiftCommandKind { SetMenu,SetCrew,PlaceStation,ConfirmPurchase,EditCart,Start,TogglePriority,SetRecipeClosed,SetPause,Resume,ReplaceLayout,AssignOrder,ReturnOrder,ReorderOrder }
     public enum FailureCode { None,InvalidPhase,InvalidMenu,LockedRecipe,InvalidCrew,MissingSkill,InvalidPlacement,Unreachable,WrongZone,InsufficientStock,InsufficientMoney,UnknownId,TerminalOrder,StaleContext,SequenceConflict,InvalidData,Disposed }
     public sealed class ShiftCommand
     {
         public long AttemptId { get; }
         public long Sequence { get; }
         public ShiftCommandKind Kind { get; }
+        public string ChefId { get; }
+        public int QueueIndex { get; }
         public string TargetId { get; }
         public bool Flag { get; }
         public PauseReason Pause { get; }
@@ -72,13 +92,13 @@ namespace RHK.Application.Contracts
         public IReadOnlyList<StockItem> Cart { get; }
         public IReadOnlyList<StationPlacement> Layout { get; }
         public ShiftCommand(long attemptId,long sequence,ShiftCommandKind kind,string targetId=null,bool flag=false,PauseReason pause=PauseReason.None,
-            IEnumerable<string> menu=null,IEnumerable<ChefAssignment> crew=null,StationPlacement station=null,IEnumerable<StockItem> cart=null,IEnumerable<StationPlacement> layout=null)
+            IEnumerable<string> menu=null,IEnumerable<ChefAssignment> crew=null,StationPlacement station=null,IEnumerable<StockItem> cart=null,IEnumerable<StationPlacement> layout=null,string chefId=null,int queueIndex=int.MaxValue)
         {
-            AttemptId=attemptId;Sequence=sequence;Kind=kind;TargetId=targetId;Flag=flag;Pause=pause;Station=station;
+            ChefId=chefId;QueueIndex=queueIndex;AttemptId=attemptId;Sequence=sequence;Kind=kind;TargetId=targetId;Flag=flag;Pause=pause;Station=station;
             Menu=Array.AsReadOnly((menu??Array.Empty<string>()).ToArray());Crew=Array.AsReadOnly((crew??Array.Empty<ChefAssignment>()).ToArray());Cart=Array.AsReadOnly((cart??Array.Empty<StockItem>()).ToArray());
             Layout=Array.AsReadOnly((layout??Array.Empty<StationPlacement>()).ToArray());
         }
-        public string Signature => Kind+"|"+TargetId+"|"+Flag+"|"+Pause+"|"+string.Join(",",Menu)+"|"+string.Join(";",Crew.Select(c=>c==null?"<null>":c.ChefId+":"+c.ZoneId+":"+c.Spawn))+"|"+(Station==null?"":Station.Id+":"+Station.ZoneId+":"+Station.Kind+":"+Station.Anchor+":"+Station.Rotation)+"|"+string.Join(";",Cart.Select(i=>i.ZoneId+":"+i.IngredientId+":"+i.Quantity))+"|"+string.Join(";",Layout.Select(s=>s==null?"<null>":s.Id+":"+s.ZoneId+":"+s.Kind+":"+s.Anchor+":"+s.Rotation));
+        public string Signature => Kind+"|"+ChefId+"|"+QueueIndex+"|"+TargetId+"|"+Flag+"|"+Pause+"|"+string.Join(",",Menu)+"|"+string.Join(";",Crew.Select(c=>c==null?"<null>":c.ChefId+":"+c.ZoneId+":"+c.Spawn))+"|"+(Station==null?"":Station.Id+":"+Station.ZoneId+":"+Station.Kind+":"+Station.Anchor+":"+Station.Rotation)+"|"+string.Join(";",Cart.Select(i=>i.ZoneId+":"+i.IngredientId+":"+i.Quantity))+"|"+string.Join(";",Layout.Select(s=>s==null?"<null>":s.Id+":"+s.ZoneId+":"+s.Kind+":"+s.Anchor+":"+s.Rotation));
     }
     public sealed class CommandResult
     {
@@ -132,6 +152,13 @@ namespace RHK.Application.Contracts
     public enum OrderWaitReason { None,Working,Transport,Chef,Station,Unavailable,Deadline }
     public sealed class OrderSnapshot
     {
+        public string AssignedChefId { get; }
+        public int QueueIndex { get; }
+        public int StartedTick { get; }
+        public int Paid { get; }
+        public int FullPrice { get; }
+        public int TerminationTick { get; }
+        public bool GoalEligible { get; }
         public long Id { get; }
         public string RecipeId { get; }
         public string ZoneId { get; }
@@ -142,8 +169,8 @@ namespace RHK.Application.Contracts
         public OrderStatus Status { get; }
         public string ServingTargetId {get;}
         public OrderWaitReason WaitReason {get;}
-        public OrderSnapshot(long id,string recipe,string zone,int arrival,int deadline,int completed,int stage,OrderStatus status,string servingTargetId=null,OrderWaitReason waitReason=OrderWaitReason.None)
-        { Id=id;RecipeId=recipe;ZoneId=zone;ArrivalTick=arrival;DeadlineTick=deadline;CompletedTick=completed;Stage=stage;Status=status;ServingTargetId=servingTargetId;WaitReason=waitReason; }
+        public OrderSnapshot(long id,string recipe,string zone,int arrival,int deadline,int completed,int stage,OrderStatus status,string servingTargetId=null,OrderWaitReason waitReason=OrderWaitReason.None,string assignedChefId=null,int queueIndex=-1,int startedTick=-1,int paid=0,int fullPrice=0,int terminationTick=0,bool goalEligible=true)
+        { AssignedChefId=assignedChefId;QueueIndex=queueIndex;StartedTick=startedTick;Paid=paid;FullPrice=fullPrice;TerminationTick=terminationTick;GoalEligible=goalEligible;Id=id;RecipeId=recipe;ZoneId=zone;ArrivalTick=arrival;DeadlineTick=deadline;CompletedTick=completed;Stage=stage;Status=status;ServingTargetId=servingTargetId;WaitReason=waitReason; }
     }
     public sealed class ProductSnapshot
     {
@@ -154,7 +181,7 @@ namespace RHK.Application.Contracts
         public long OwnerTaskId { get; }
         public ProductSnapshot(long order,ProductLocation location,string station,string chef,long owner) { OrderId=order;Location=location;StationId=station;ChefId=chef;OwnerTaskId=owner; }
     }
-    public enum SimulationEventKind { Started,Accepted,Missed,TaskAssigned,ProductPickedUp,OperationStarted,OperationFinished,Delivered,Lost,Closed,Purchase,Refund,Priority,RecipeClosed,PauseChanged,StopListDeclined }
+    public enum SimulationEventKind { Started,Accepted,Missed,TaskAssigned,ProductPickedUp,OperationStarted,OperationFinished,Delivered,Lost,Closed,Purchase,Refund,Priority,RecipeClosed,PauseChanged,StopListDeclined,OrderAssigned,OrderReturned,OrderReordered }
     public sealed class SimulationEvent
     {
         public long Sequence { get; }
@@ -194,6 +221,10 @@ namespace RHK.Application.Contracts
         public IReadOnlyList<StationPlacement> Stations { get; }
         public IReadOnlyList<SimulationEvent> Events { get; }
         public int Delivered => Orders.Count(o=>o.Status==OrderStatus.Delivered);
+        public int OnTimeDelivered => Orders.Count(o=>o.Status==OrderStatus.Delivered&&o.CompletedTick<=o.DeadlineTick);
+        public int LateDelivered => Delivered-OnTimeDelivered;
+        public int GoalDelivered => Orders.Count(o=>o.Status==OrderStatus.Delivered&&o.GoalEligible);
+        public int LateDiscount => Orders.Where(o=>o.Status==OrderStatus.Delivered).Sum(o=>o.FullPrice-o.Paid);
         public int Lost => Orders.Count(o=>o.Status==OrderStatus.Lost);
         public bool GoalReached { get; }
         public int Stars { get; }
@@ -218,13 +249,13 @@ namespace RHK.Application.Contracts
             Orders=Array.AsReadOnly(orders.OrderBy(o=>o.Id).ToArray());Products=Array.AsReadOnly(products.OrderBy(p=>p.OrderId).ToArray());Chefs=Array.AsReadOnly(chefs.OrderBy(c=>c.Id,StringComparer.Ordinal).ToArray());Tasks=Array.AsReadOnly(tasks.OrderBy(t=>t.Id).ToArray());Stock=Array.AsReadOnly(stock.ToArray());Stations=Array.AsReadOnly(stations.ToArray());Events=Array.AsReadOnly(events.ToArray());
             Menu=Array.AsReadOnly((menu??Array.Empty<string>()).OrderBy(s=>s,StringComparer.Ordinal).ToArray());ClosedRecipes=Array.AsReadOnly((closedRecipes??Array.Empty<string>()).OrderBy(s=>s,StringComparer.Ordinal).ToArray());CrewAssignments=Array.AsReadOnly((crew??Array.Empty<ChefAssignment>()).OrderBy(c=>c.ChefId,StringComparer.Ordinal).ToArray());Upgrades=upgrades;Seed=seed;
             OrderDelays=Array.AsReadOnly((orderDelays??Array.Empty<OrderDelaySnapshot>()).OrderBy(o=>o.OrderId).ToArray());StationUsage=Array.AsReadOnly((stationUsage??Array.Empty<StationUsageSnapshot>()).OrderBy(s=>s.StationId,StringComparer.Ordinal).ToArray());MovementPersonTicks=movementPersonTicks;WorkingPersonTicks=workingPersonTicks;
-            Goal=goal;GoalReached=phase==ShiftPhase.Closed&&Delivered>=goal&&money>=0;
-            Stars=phase!=ShiftPhase.Closed?0:(GoalReached?1:0)+(potential>0&&(long)Delivered*5>=(long)potential*4?1:0)+(Delivered>0&&Orders.Where(o=>o.Status==OrderStatus.Delivered).Sum(o=>(long)o.CompletedTick-o.ArrivalTick)<=Delivered*400L?1:0);
+            Goal=goal;GoalReached=phase==ShiftPhase.Closed&&GoalDelivered>=goal&&money>=0;
+            Stars=phase!=ShiftPhase.Closed?0:(GoalReached?1:0)+(potential>0&&(long)GoalDelivered*5>=(long)potential*4?1:0)+(Delivered>0&&Orders.Where(o=>o.Status==OrderStatus.Delivered).Sum(o=>(long)o.CompletedTick-o.ArrivalTick)<=Delivered*400L?1:0);
         }
         public string ToCanonicalString()
         {
             var b=new StringBuilder();b.Append(AttemptId).Append('|').Append(Version).Append('|').Append(Tick).Append('|').Append(Phase).Append('|').Append(PauseReasons).Append('|').Append(Money).Append('|').Append(Revenue).Append('|').Append(PurchaseCost).Append('|').Append(FixedCosts).Append('|').Append(Fines).Append('|').Append(Missed).Append('|').Append(PotentialDemand).Append('|').Append(PriorityOrderId);
-            foreach(var o in Orders){b.Append("\nO:").Append(o.Id).Append(':').Append(o.RecipeId).Append(':').Append(o.ZoneId).Append(':').Append(o.ArrivalTick).Append(':').Append(o.DeadlineTick).Append(':').Append(o.CompletedTick).Append(':').Append(o.Stage).Append(':').Append(o.Status);if(o.ServingTargetId!=null)b.Append(":Target:").Append(o.ServingTargetId);}
+            foreach(var o in Orders){b.Append("\nQ:").Append(o.AssignedChefId).Append(':').Append(o.QueueIndex).Append(':').Append(o.StartedTick).Append(':').Append(o.Paid).Append(':').Append(o.GoalEligible);b.Append("\nO:").Append(o.Id).Append(':').Append(o.RecipeId).Append(':').Append(o.ZoneId).Append(':').Append(o.ArrivalTick).Append(':').Append(o.DeadlineTick).Append(':').Append(o.CompletedTick).Append(':').Append(o.Stage).Append(':').Append(o.Status);if(o.ServingTargetId!=null)b.Append(":Target:").Append(o.ServingTargetId);}
             foreach(var p in Products)b.Append("\nP:").Append(p.OrderId).Append(':').Append(p.Location).Append(':').Append(p.StationId).Append(':').Append(p.ChefId).Append(':').Append(p.OwnerTaskId);
             foreach(var c in Chefs)b.Append("\nC:").Append(c.Id).Append(':').Append(c.ZoneId).Append(':').Append(c.Position).Append(':').Append(c.TaskId).Append(':').Append(c.IdleReason);
             foreach(var t in Tasks)b.Append("\nT:").Append(t.Id).Append(':').Append(t.OrderId).Append(':').Append(t.ChefId).Append(':').Append(t.StationId).Append(':').Append(t.Kind).Append(':').Append(t.Phase).Append(':').Append(t.StartTick).Append(':').Append(t.EndTick).Append(':').Append(t.ProgressUnits).Append(':').Append(t.SourcePathIndex).Append(':').Append(string.Join(";",t.Path));

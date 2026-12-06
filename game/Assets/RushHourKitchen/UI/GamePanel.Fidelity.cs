@@ -79,19 +79,19 @@ namespace RHK.UI
         }
         private void BuildReferenceCrew(GameSnapshot state,bool service)
         {
-            var people=crewBar.Children().ToArray();var header=new VisualElement();header.AddToClassList("crew-heading");crewBar.Add(header);Text(header,service?localization.Text("text.8a40dd0bee15"):state.Campaign?.ShiftNumber==1?localization.Text("text.0e4b204889f8") :localization.Text("text.7f8c61a0fb35"),"crew-heading-title");crewCount=Text(header,"","crew-count");Text(header,service?localization.Text("text.e98c6e5ae5f4"):state.Campaign?.ShiftNumber==1?localization.Text("text.f3ff268ce31e"):localization.Text("text.7c3d7b2ebbb7"),"crew-replace-hint");
+            var people=crewBar.Children().ToArray();var header=new VisualElement();header.AddToClassList("crew-heading");crewBar.Add(header);Text(header,service?localization.Text("text.8a40dd0bee15"):state.Campaign?.ShiftNumber==1?localization.Text("text.0e4b204889f8") :localization.Text("text.7f8c61a0fb35"),"crew-heading-title");crewCount=Text(header,"","crew-count");Text(header,service?"Выберите заказ, затем повара":state.Campaign?.ShiftNumber==1?localization.Text("text.f3ff268ce31e"):localization.Text("text.7c3d7b2ebbb7"),"crew-replace-hint");
             var row=new VisualElement {name="crew-cards"};row.AddToClassList("crew-cards");if(!service&&state.Campaign?.ShiftNumber==1)row.AddToClassList("fixed-crew-row");crewBar.Add(row);
             foreach(var button in people.OfType<Button>())
             {
                 row.Add(button);button.text="";button.Clear();button.AddToClassList("reference-crew-card");
                 string id=button.name.Substring(button.name.IndexOf('-')+1);var chef=state.Crew.FirstOrDefault(c=>c.Id==id);bool hot=chef?.Specialization==RHK.Staff.Contracts.ChefSkill.Stove,all=chef?.Specialization==RHK.Staff.Contracts.ChefSkill.Universal;
                 var badge=new VisualElement();badge.AddToClassList("skill-badge");badge.AddToClassList(hot?"hot":all?"all":"cold");IconBackground(badge,"icon."+(hot?"pot":all?"chef":"knife"),18,5);badge.style.unityBackgroundImageTintColor=new Color(.27f,.43f,.34f);button.Add(badge);
-                var info=new VisualElement();info.AddToClassList("crew-person");button.Add(info);Text(info,chef?.Name??localization.Text("text.76f7f37026c6"),"crew-person-name");Text(info,hot?localization.Text("text.1f6d85221fd2"):all?localization.Text("text.f5d824c77847"):localization.Text("text.53a90d3d8727"),"crew-person-role");
+                var info=new VisualElement();info.AddToClassList("crew-person");button.Add(info);Text(info,chef?.Name??localization.Text("text.76f7f37026c6"),"crew-person-name");Text(info,hot?"Горячий · 1,1 / 1 / 1,3":all?"Универсал · 1,1 / 1,1 / 1,1":"Холодный · 1 / 1,4 / 1","crew-person-role");
                 if(service){var activity=Text(info,"","crew-activity");activity.name="chef-activity-"+id;}
                 var check=Text(button,"","crew-check");check.name="crew-check-"+id;
             }
             row.Children().LastOrDefault()?.AddToClassList("crew-card-last");
-            if(!service)Text(crewBar,localization.Text("text.84a23979f7e7"),"crew-skills");
+            if(!service)Text(crewBar,"Все роли ведут целый заказ. Холодный: 1 / 1,4 / 1. Горячий: 1,1 / 1 / 1,3. Универсал: 1,1 / 1,1 / 1,1 (разделка / плита / сборка).","crew-skills");
         }
         private void UpdateFidelityPresentation(GameSnapshot state)
         {
@@ -103,9 +103,9 @@ namespace RHK.UI
             {
                 var check=pair.Value.Q<Label>("crew-check-"+pair.Key);if(check==null)continue;pair.Value.text="";
                 bool selected=state.Page==GamePage.Kitchen&&state.DraftCrew.Contains(pair.Key);check.text=selected?"✓":"";check.EnableInClassList("checked",selected);
-                if(state.Page==GamePage.Service){var activity=pair.Value.Q<Label>("chef-activity-"+pair.Key);if(activity!=null)activity.text=ChefActivity(state,pair.Key);pair.Value.tooltip=localization.Text("text.e98c6e5ae5f4");check.text="";}
+                if(state.Page==GamePage.Service){var activity=pair.Value.Q<Label>("chef-activity-"+pair.Key);if(activity!=null)activity.text=ChefActivity(state,pair.Key)+" · "+string.Join(" → ",state.Shift.Orders.Where(o=>o.Status==OrderStatus.Active&&o.AssignedChefId==pair.Key).OrderBy(o=>o.QueueIndex).Select(o=>"#"+o.Id));pair.Value.tooltip=state.Crew.First(c=>c.Id==pair.Key).Skills+" · Выберите заказ и нажмите повара";check.text="";}
             }
-            foreach(var pair in crewButtons){bool readOnly=state.Page==GamePage.Service||state.Campaign?.ShiftNumber==1;pair.Value.SetEnabled(!readOnly);pair.Value.EnableInClassList("crew-read-only",readOnly);if(readOnly)pair.Value.EnableInClassList("selected",state.Page==GamePage.Kitchen&&state.DraftCrew.Contains(pair.Key));}
+            foreach(var pair in crewButtons){bool readOnly=state.Page==GamePage.Kitchen&&state.Campaign?.ShiftNumber==1;pair.Value.SetEnabled(!readOnly);pair.Value.EnableInClassList("crew-read-only",readOnly);if(readOnly)pair.Value.EnableInClassList("selected",state.Page==GamePage.Kitchen&&state.DraftCrew.Contains(pair.Key));}
             RenderCrewSelectionCoach(state);
             if(state.Page==GamePage.Kitchen&&inspectorName!=null)
             {

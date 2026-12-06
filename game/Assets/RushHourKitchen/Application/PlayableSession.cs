@@ -104,8 +104,8 @@ namespace RHK.Application
         private KitchenLayout CurrentLayout {get{var state=simulation.Snapshot;return new KitchenLayout(baseLayout.Width,baseLayout.Height,baseLayout.Zones,state.Stations,baseLayout.Blocked);}}
         private Staff.Contracts.ChefAssignment[] Assignments()=>draftCrew.Select((id,i)=>new Staff.Contracts.ChefAssignment(id,"kitchen",new Cell(2+i,0))).ToArray();
         private StockItem[] CartItems()=>cart.OrderBy(p=>p.Key,StringComparer.Ordinal).Select(p=>new StockItem("kitchen",p.Key,p.Value)).ToArray();
-        private CommandResult Apply(ShiftCommandKind kind,string target=null,bool flag=false,PauseReason pause=PauseReason.None,IEnumerable<string> menu=null,IEnumerable<Staff.Contracts.ChefAssignment> crew=null,StationPlacement station=null,IEnumerable<StockItem> items=null,IEnumerable<StationPlacement> layout=null)
-            =>simulation.Execute(new ShiftCommand(simulation.Snapshot.AttemptId,++sequence,kind,target,flag,pause,menu,crew,station,items,layout));
+        private CommandResult Apply(ShiftCommandKind kind,string target=null,bool flag=false,PauseReason pause=PauseReason.None,IEnumerable<string> menu=null,IEnumerable<Staff.Contracts.ChefAssignment> crew=null,StationPlacement station=null,IEnumerable<StockItem> items=null,IEnumerable<StationPlacement> layout=null,string chefId=null,int queueIndex=int.MaxValue)
+            =>simulation.Execute(new ShiftCommand(simulation.Snapshot.AttemptId,++sequence,kind,target,flag,pause,menu,crew,station,items,layout,chefId,queueIndex));
         private ShiftDecisionEstimator decisionEstimator;
         public GameSnapshot Snapshot
         {
@@ -129,7 +129,7 @@ namespace RHK.Application
             }
         }
         private CommandResult Finish(CommandResult result)
-        {error=result.Succeeded?null:Explain(result.Failure,result.Detail);cached=null;Changed?.Invoke(Snapshot);return result;}
+        {error=result.Succeeded?null:result.Detail??Explain(result.Failure,result.Detail);cached=null;Changed?.Invoke(Snapshot);return result;}
         public CommandResult Execute(GameAction action)
         {
             if(disposed)return new CommandResult(FailureCode.Disposed);
@@ -190,6 +190,9 @@ namespace RHK.Application
                     result=Apply(ShiftCommandKind.PlaceStation,station:proposed);break;
                 case GameActionKind.ResetLayout:
                     if(!prep||page!=GamePage.Kitchen)return Finish(new CommandResult(FailureCode.InvalidPhase));result=Apply(ShiftCommandKind.ReplaceLayout,layout:baseLayout.Stations);break;
+                case GameActionKind.AssignOrder:result=Apply(ShiftCommandKind.AssignOrder,action.TargetId,chefId:action.ChefId);break;
+                case GameActionKind.ReturnOrder:result=Apply(ShiftCommandKind.ReturnOrder,action.TargetId);break;
+                case GameActionKind.ReorderOrder:result=Apply(ShiftCommandKind.ReorderOrder,action.TargetId,queueIndex:action.Value);break;
                 case GameActionKind.TogglePriority:if(page!=GamePage.Service)return Finish(new CommandResult(FailureCode.InvalidPhase));result=Apply(ShiftCommandKind.TogglePriority,action.TargetId);break;
                 case GameActionKind.SetRecipeClosed:if(page!=GamePage.Service)return Finish(new CommandResult(FailureCode.InvalidPhase));result=Apply(ShiftCommandKind.SetRecipeClosed,action.TargetId,action.Flag);break;
                 case GameActionKind.TogglePause:
@@ -246,6 +249,6 @@ namespace RHK.Application
     }
     internal static class ChefDisplay
     {
-        public static string DefinitionLabel(this Staff.Contracts.ChefDefinition chef)=>chef.IsUniversal?RHK.Localization.DefaultText.Text("text.788a116475e4"):chef.Skills==Staff.Contracts.ChefSkill.Stove?RHK.Localization.DefaultText.Text("text.1a2d72b2bd73"):RHK.Localization.DefaultText.Text("text.b3636274d19b");
+        public static string DefinitionLabel(this Staff.Contracts.ChefDefinition chef)=>chef.IsUniversal?"Универсал · все операции ×1,1":chef.Skills==Staff.Contracts.ChefSkill.Stove?"Горячий · разделка ×1,1 · плита ×1 · сборка ×1,3":"Холодный · разделка ×1 · плита ×1,4 · сборка ×1";
     }
 }

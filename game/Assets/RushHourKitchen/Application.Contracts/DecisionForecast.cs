@@ -17,7 +17,7 @@ namespace RHK.Application.Contracts
  }
  public sealed class DecisionForecast
  {
-  public const string Version="current-queue-events-v1";
+  public const string Version="manual-queue-events-v1";
   public int Tick {get;} public int EventsProcessed {get;} public IReadOnlyList<OrderDecisionEstimate> Orders {get;} public IReadOnlyList<StationWorkload> Workloads {get;}
   public DecisionForecast(int tick,IEnumerable<OrderDecisionEstimate> orders,IEnumerable<StationWorkload> loads,int eventsProcessed=0){Tick=tick;Orders=Array.AsReadOnly(orders.ToArray());Workloads=Array.AsReadOnly(loads.ToArray());EventsProcessed=eventsProcessed;}
  }
