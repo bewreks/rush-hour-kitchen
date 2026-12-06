@@ -13,7 +13,7 @@ namespace RHK.Tests.G4
         {
             var state = CampaignFixtures.Initial();
             Assert.That(state.Checkpoint.Money, Is.EqualTo(220)); Assert.That(state.ShiftNumber, Is.EqualTo(1));
-            state.Plan.Menu = new[] { "salad", "soup" }; state.Plan.Crew = new[] { state.Plan.Crew[0] };
+            state.Plan.Menu = new[] { "salad", "soup" };
             Assert.That(CampaignSaveValidator.TryValidate(state, out var reason), Is.True, reason);
             CollectionAssert.AreEquivalent(new[] { "salad", "burger", "soup" }, state.Plan.ConfirmedMenu);
             Assert.That(state.Plan.ConfirmedCrew.Length, Is.EqualTo(2));
@@ -57,7 +57,7 @@ namespace RHK.Tests.G4
             Assert.That(CampaignSaveValidator.TryValidate(state, out var reason), Is.False); Assert.That(reason, Is.Not.Null.And.Not.Empty);
             Assert.That(codec.Encode(state), Is.EqualTo(before));
         }
-        [Test] public void G4_SAVE_004_Grid3MigrationResetsOnlyPlacementAndDefensivelyCopiesEconomyCrewAndCart()
+        [Test] public void G4_SAVE_004_Grid3MigrationResetsPlacementNormalizesFirstCrewAndCopiesEconomyAndCart()
         {
             var state = CampaignFixtures.LegacyInitial(); state.GridVersion = 3; state.Checkpoint.Money = 123; state.Checkpoint.Upgrades = 1;
             state.Checkpoint.Stock = new[] { CampaignFixtures.Stock("vegetables",5), CampaignFixtures.Stock("meat",1) };
@@ -66,7 +66,7 @@ namespace RHK.Tests.G4
             Assert.That(CampaignSaveValidator.TryMigrate(state, out var migrated, out var reason), Is.True, reason);
             Assert.That(migrated.GridVersion, Is.EqualTo(6)); Assert.That(migrated.Checkpoint.Money, Is.EqualTo(123)); Assert.That(migrated.Checkpoint.Upgrades, Is.EqualTo(1));
             Assert.That(migrated.Checkpoint.Stock.Single(s => s.IngredientId == "vegetables").Quantity, Is.EqualTo(5));
-            Assert.That(migrated.Plan.Crew[0].ChefId, Is.EqualTo("lev")); Assert.That(migrated.Plan.Cart[0].Quantity, Is.EqualTo(2));
+            Assert.That(migrated.Plan.Crew[0].ChefId, Is.EqualTo("anya")); Assert.That(migrated.Plan.Cart[0].Quantity, Is.EqualTo(2));
             var fridge = migrated.Plan.Stations.Single(s => s.Id == "fridge"); Assert.That(fridge.X, Is.Zero); Assert.That(fridge.Y, Is.EqualTo(6)); Assert.That(fridge.Rotation, Is.Zero);
             migrated.Checkpoint.Stock[0].Quantity = 800; migrated.Plan.Crew[0].ChefId = "misha"; migrated.Plan.Cart[0].Quantity = 900;
             Assert.That(state.Checkpoint.Stock[0].Quantity, Is.EqualTo(5)); Assert.That(state.Plan.Crew[0].ChefId, Is.EqualTo("lev")); Assert.That(state.Plan.Cart[0].Quantity, Is.EqualTo(2));

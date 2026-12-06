@@ -40,7 +40,7 @@ namespace RHK.Application
             this.owner=owner;this.context=CampaignSaveCopy.Clone(context);nextPlan=CampaignSaveCopy.Clone(context.NextPlan);active=new PlayableSession(context,page==GamePage.MainMenu?GamePage.MainMenu:GamePage.Menu,workPolicy:owner.WorkPolicy);active.Changed+=CoreChanged;
             if(page==GamePage.MainMenu){ownedPage=GamePage.MainMenu;resumeOwnedPage=context.ResultPending?GamePage.Results:GamePage.Menu;}
             else if(context.ResultPending)ownedPage=GamePage.Results;
-            tutorialVisible=context.ShiftNumber==1&&context.TutorialCompleted<5;
+            tutorialVisible=TutorialPending;
         }
         public GameSnapshot Snapshot
         {
@@ -77,7 +77,7 @@ namespace RHK.Application
             {if(!decisionLesson.Continue())return new CommandResult(FailureCode.InvalidPhase);decisionObserved=null;ObserveDecisionLesson();return Ok();}
             if(action.Kind==GameActionKind.DismissTutorial||action.Kind==GameActionKind.SkipTutorial)
             {
-                tutorialVisible=false;if(action.Kind==GameActionKind.SkipTutorial){context.TutorialCompleted=5;decisionLesson.Skip();}Core.SetTutorialPause(decisionLesson.NeedsPause);Refresh();return Ok();
+                tutorialVisible=false;if(action.Kind==GameActionKind.SkipTutorial){context.TutorialCompleted=TutorialSkipProgress;decisionLesson.Skip();}Core.SetTutorialPause(decisionLesson.NeedsPause);Refresh();return Ok();
             }
             if(context.ResultPending&&action.Kind==GameActionKind.Navigate)
             {
@@ -107,10 +107,10 @@ namespace RHK.Application
         private void BeginEditor()
         {
             if(editor!=null)return;
-            var previous=Core.Snapshot;var preview=NextContext();editor=new PlayableSession(preview,GamePage.Kitchen,workPolicy:owner.WorkPolicy);editor.CopyPresentationSelection(previous);editor.Changed+=CoreChanged;
+            var previous=Core.Snapshot;var preview=NextContext();editor=new PlayableSession(preview,GamePage.Kitchen,workPolicy:owner.WorkPolicy);editor.CopyPresentationSelection(previous);editor.Changed+=CoreChanged;tutorialVisible=TutorialPending;
         }
         private void EndEditor()
-        {if(editor==null)return;nextPlan=editor.ExportPlan();editor.Changed-=CoreChanged;editor.Dispose();editor=null;}
+        {if(editor==null)return;nextPlan=editor.ExportPlan();editor.Changed-=CoreChanged;editor.Dispose();editor=null;tutorialVisible=TutorialPending;}
         private CampaignSave NextContext()
         {
             var next=CampaignSaveCopy.Clone(context);next.ShiftNumber++;next.Seed=CampaignScenarios.Seed(next.ShiftNumber);next.CompletedResults=context.CompletedResults.Concat(new[]{context.CurrentResult}).Select(CampaignSaveCopy.Clone).ToArray();
@@ -127,23 +127,28 @@ namespace RHK.Application
             catch(InvalidOperationException){return null;}
             catch(ArgumentException){return null;}
         }
-        internal bool TutorialVisible=>tutorialVisible&&context.ShiftNumber==1&&context.TutorialCompleted<5&&(SnapshotPage==GamePage.Kitchen||SnapshotPage==GamePage.Service);
+        internal int DisplayShift=>editor!=null?context.ShiftNumber+1:context.ShiftNumber;
+        private bool TutorialPending=>DisplayShift==1&&context.TutorialCompleted<5||DisplayShift==2&&context.TutorialCompleted<6;
+        internal int TutorialSkipProgress=>Math.Max(context.TutorialCompleted,DisplayShift==2?6:5);
+        internal TutorialStep CurrentTutorial=>DisplayShift==2&&context.TutorialCompleted<6?TutorialStep.ChooseCrew:(TutorialStep)Math.Min(5,context.TutorialCompleted==1?2:context.TutorialCompleted);
+        internal bool TutorialVisible=>tutorialVisible&&TutorialPending&&(DisplayShift==2?SnapshotPage==GamePage.Kitchen:SnapshotPage==GamePage.Kitchen||SnapshotPage==GamePage.Service);
         private GamePage SnapshotPage=>ownedPage??Core.Snapshot.Page;
         internal int NextTutorial(GameAction action,GameSnapshot prospective)
         {
             int step=context.TutorialCompleted;
-            if(context.ShiftNumber!=1)return step;
-            if(action.Kind==GameActionKind.Start&&step<3)return 3;
-            bool done=step==0&&(action.Kind==GameActionKind.PlaceStation||action.Kind==GameActionKind.RotateStation||action.Kind==GameActionKind.DeployEquipment)||step==1&&action.Kind==GameActionKind.ToggleChef&&prospective.DraftCrew.Count==2||step==3&&action.Kind==GameActionKind.SelectStation&&prospective.Shift.Tasks.Any(t=>t.StationId==action.TargetId)||step==4&&action.Kind==GameActionKind.TogglePause;
-            return done?Math.Min(5,step+1):step;
+            if(DisplayShift==2&&step<6&&action.Kind==GameActionKind.ToggleChef&&prospective.DraftCrew.Count==2&&!prospective.DraftCrew.OrderBy(x=>x).SequenceEqual(Core.Snapshot.Shift.CrewAssignments.Select(c=>c.ChefId).OrderBy(x=>x)))return 6;
+            if(DisplayShift!=1)return step;
+            if(action.Kind==GameActionKind.Start&&step<5)return 5;
+            if(step==0&&(action.Kind==GameActionKind.PlaceStation||action.Kind==GameActionKind.RotateStation||action.Kind==GameActionKind.DeployEquipment))return 2;
+            return step==1?2:step;
         }
         private void AdvanceTutorial(GameAction action)
         {
             int next=NextTutorial(action,Core.Snapshot);if(next==context.TutorialCompleted)return;
-            context.TutorialCompleted=next;tutorialVisible=next<5;Core.SetTutorialPause(tutorialVisible||decisionLesson.NeedsPause);Refresh();owner.ObserveTutorial(this);
+            context.TutorialCompleted=next;tutorialVisible=TutorialPending;Core.SetTutorialPause(TutorialVisible||decisionLesson.NeedsPause);Refresh();owner.ObserveTutorial(this);
         }
         internal void ReplaceCore(PlayableSession next,CampaignSave newContext,GameAction committedAction)
-        {active.Changed-=CoreChanged;active.Dispose();active=next;active.Changed+=CoreChanged;UpdateContext(newContext);tutorialVisible=context.ShiftNumber==1&&context.TutorialCompleted<5;if(next.Snapshot.Shift.Phase==ShiftPhase.Running)next.SetTutorialPause(tutorialVisible);}
+        {active.Changed-=CoreChanged;active.Dispose();active=next;active.Changed+=CoreChanged;UpdateContext(newContext);tutorialVisible=TutorialPending;if(next.Snapshot.Shift.Phase==ShiftPhase.Running)next.SetTutorialPause(TutorialVisible||decisionLesson.NeedsPause);}
         internal void UpdateContext(CampaignSave newContext){context=CampaignSaveCopy.Clone(newContext);Refresh();}
         internal void ShowOwned(GamePage page){ownedPage=page;Refresh();}
         private void CoreChanged(GameSnapshot ignored){Refresh();}

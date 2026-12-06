@@ -8,7 +8,7 @@ namespace RHK.Application
  /// <summary>Single versioned source for generation, forecast and public warnings. Ticks are100ms.</summary>
  public static class ShiftDemandProfiles
  {
-  public const string Version="campaign-training-v2";
+  public const string Version="campaign-roster-v3";
   public const int WarningLeadTicks=250;
   public const int MeatLimitShift5=3;
   private static readonly int[] Boundaries={0,400,800,1100,1500,1700,2400};

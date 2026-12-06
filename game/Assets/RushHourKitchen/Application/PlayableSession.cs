@@ -115,14 +115,15 @@ namespace RHK.Application
                 var state=simulation.Snapshot;
                 var issues=state.Phase==ShiftPhase.Preparation?simulation.ValidatePreparation().ToList():new List<PreparationIssue>();
                 if(draftCrew.Count!=2)issues.Add(new PreparationIssue(FailureCode.InvalidCrew,RHK.Localization.DefaultText.Text("text.b357922e80a8"),true));
+                if(campaignScenario&&definition.Number==1&&!CampaignStaffRules.ValidFirst(draftCrew))issues.Add(new PreparationIssue(FailureCode.InvalidCrew,"fixed-first-crew",true));
                 if(draftMenu.Count!=3)issues.Add(new PreparationIssue(FailureCode.InvalidMenu,RHK.Localization.DefaultText.Text("text.dfccb65ce5e7"),true));
                 else if(campaignScenario&&!CampaignScenarios.MenuAllowed(definition.Number,draftMenu))issues.Add(new PreparationIssue(FailureCode.InvalidMenu,CampaignScenarios.MenuRequirement(definition.Number),true));
                 var forecast=draftMenu.Count==3?Prediction(draftMenu).GroupBy(d=>d.RecipeId).ToDictionary(g=>g.Key,g=>g.Count(),StringComparer.Ordinal):null;
                 var recipes=Catalog.Select(r=>new RecipeOption(r.Id,r.Name,r.Price,r.Ingredients.Sum(i=>i.Quantity*EconomyRules.Prices[i.IngredientId]),r.UnlockedAfterShift<=completedShifts,
                     string.Join(" · ",r.Steps.Select(s=>RHK.Localization.DefaultText.Text("text.28d3b635cfa2", (s.Station==StationKind.Prep?RHK.Localization.DefaultText.Text("text.3fdf7bc304ae"):s.Station==StationKind.Stove?RHK.Localization.DefaultText.Text("text.ceca0b6fe220"):RHK.Localization.DefaultText.Text("text.8c39bb691b95")), s.BaseTicks/10))),r.Steps.Select(s=>s.Station),forecast==null?-1:forecast.TryGetValue(r.Id,out var expected)?expected:0,r.Steps.Select(step=>new RecipeOperationView(step.Station,step.BaseTicks))));
-                var roster=StaffRoster.All.Select(c=>new CrewOption(c.Id,c.Name,c.DefinitionLabel(),c.Skills==Staff.Contracts.ChefSkill.Stove?"chef-cook":"chef-prep",c.Skills));
+                var roster=StaffRoster.All.Where(c=>!campaignScenario||!CampaignStaffRules.Fixed(definition.Number)||CampaignStaffRules.Starter(c.Id)).Select(c=>new CrewOption(c.Id,c.Name,c.DefinitionLabel(),c.Skills==Staff.Contracts.ChefSkill.Stove?"chef-cook":"chef-prep",c.Skills));
                 var lines=EconomyRules.Prices.OrderBy(p=>p.Key,StringComparer.Ordinal).Select(p=>new CartLine(p.Key,IngredientNames[p.Key],p.Value,cart[p.Key],state.Stock.Where(s=>s.ZoneId=="kitchen"&&s.IngredientId==p.Key).Sum(s=>s.Available)));
-                return cached=new GameSnapshot(page,state,CurrentLayout,recipes,roster,lines,draftMenu.OrderBy(s=>s,StringComparer.Ordinal),draftCrew,issues,selectedStation,selectedChef,error,hasCampaign,continuePage,
+                return cached=new GameSnapshot(page,state,CurrentLayout,recipes,roster,lines,draftMenu.OrderBy(s=>s,StringComparer.Ordinal),draftCrew,issues,selectedStation,page==GamePage.Service?null:selectedChef,error,hasCampaign,continuePage,
                     state.Phase==ShiftPhase.Preparation&&draftCrew.Count==2&&draftMenu.Count==3&&!issues.Any(i=>i.BlocksStart),state.PurchaseCost>0,previousAttempt,simulation.Report,
                     forecast==null?0:Catalog.Sum(r=>(forecast.TryGetValue(r.Id,out var n)?n:0)*r.Steps.Where(s=>s.Station==StationKind.Stove).Sum(s=>s.BaseTicks)),demandOutlook:campaignScenario?CampaignScenarios.Outlook(definition.Number,state.Seed,draftMenu,state.Tick):null,decisions:state.Phase==ShiftPhase.Running?(decisionEstimator??(decisionEstimator=new ShiftDecisionEstimator(CurrentLayout,Catalog,workPolicy))).Estimate(state):null);
             }
@@ -151,6 +152,7 @@ namespace RHK.Application
                     if(state.PurchaseCost>0)Apply(ShiftCommandKind.EditCart,items:CartItems());
                     if(!draftMenu.Remove(action.TargetId))draftMenu.Add(action.TargetId);break;
                 case GameActionKind.ToggleChef:
+                    if(campaignScenario&&CampaignStaffRules.Fixed(definition.Number))return Finish(new CommandResult(FailureCode.InvalidCrew,"fixed-first-crew"));
                     if(!prep||page!=GamePage.Kitchen)return Finish(new CommandResult(FailureCode.InvalidPhase));
                     if(!StaffRoster.All.Any(c=>c.Id==action.TargetId))return Finish(new CommandResult(FailureCode.UnknownId));
                     if(draftCrew.Contains(action.TargetId))draftCrew.Remove(action.TargetId);else if(draftCrew.Count<2)draftCrew.Add(action.TargetId);else return Finish(new CommandResult(FailureCode.InvalidCrew));
@@ -175,7 +177,7 @@ namespace RHK.Application
                     result=Apply(ShiftCommandKind.ConfirmPurchase,items:CartItems());break;
                 case GameActionKind.Start:
                     if(!prep||page!=GamePage.Kitchen)return Finish(new CommandResult(FailureCode.InvalidPhase));
-                    result=CommitMenu();if(!result.Succeeded)break;if(draftCrew.Count!=2)return Finish(new CommandResult(FailureCode.InvalidCrew));
+                    result=CommitMenu();if(!result.Succeeded)break;if(campaignScenario&&definition.Number==1&&!CampaignStaffRules.ValidFirst(draftCrew))return Finish(new CommandResult(FailureCode.InvalidCrew,"fixed-first-crew"));if(draftCrew.Count!=2)return Finish(new CommandResult(FailureCode.InvalidCrew));
                     result=Apply(ShiftCommandKind.SetCrew,crew:Assignments());if(!result.Succeeded)break;result=Apply(ShiftCommandKind.Start);if(result.Succeeded)page=GamePage.Service;break;
                 case GameActionKind.SelectStation:
                     if(!state.Stations.Any(s=>s.Id==action.TargetId))return Finish(new CommandResult(FailureCode.UnknownId));selectedStation=action.TargetId;break;
@@ -198,6 +200,7 @@ namespace RHK.Application
                 case GameActionKind.LoseFocus:if(state.Phase==ShiftPhase.Running)result=Apply(ShiftCommandKind.SetPause,flag:true,pause:PauseReason.Focus);break;
                 case GameActionKind.Resume:if(page!=GamePage.Service)return Finish(new CommandResult(FailureCode.InvalidPhase));result=Apply(ShiftCommandKind.Resume);break;
                 case GameActionKind.SelectChef:
+                    if(page==GamePage.Service)return Finish(new CommandResult(FailureCode.InvalidPhase));
                     if(!draftCrew.Contains(action.TargetId))return Finish(new CommandResult(FailureCode.UnknownId));selectedChef=action.TargetId;break;
                 default:result=new CommandResult(FailureCode.InvalidData);break;
             }

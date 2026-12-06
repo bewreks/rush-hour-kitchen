@@ -112,10 +112,8 @@
 .service-screen .game-header .eyebrow, .service-screen .game-header .shift-condition { color: #ddbd91; }
 .service-screen .game-header .save-status { color: #ffd18d; }
 #order-list { flex-direction: column; }
-#order-list.dense-orders { flex-direction: row; flex-wrap: wrap; align-content: flex-start; }
 .order-row { position: relative; border-width: 1px; border-color: #c6a171; border-radius: 9px 9px 16px 7px; padding: 4px 5px 12px 5px; margin: 3px; background-color: #fff1d7; flex-shrink: 0; }
 /* Dense queues retain 62px tickets/40px controls and leave room for station inspection. */
-#order-list.dense-orders > .order-row { margin-top: 2px; margin-bottom: 2px; }
 .order-row > .reference-art { margin-right: 5px; flex-shrink: 0; }
 .order-row .order-label { font-size: 11px; }
 .order-row Button { min-height: 40px; min-width: 42px; padding: 2px 4px; font-size: 10px; margin: 0 0 0 3px; }

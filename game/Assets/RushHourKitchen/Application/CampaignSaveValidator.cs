@@ -17,9 +17,9 @@ namespace RHK.Application
             reason=null;
             try
             {
-                if(save==null||save.GridVersion!=6||!(save.SchemaVersion==1&&save.CatalogVersion==BaselineRecipes.Version&&save.ScenarioVersion=="campaign-technical-v1"||save.SchemaVersion==2&&save.CatalogVersion==PlanningRecipes.Version&&(save.ScenarioVersion==CampaignScenarios.Version||save.ScenarioVersion=="campaign-waves-v1"||save.ScenarioVersion=="campaign-planning-v2")))throw new ArgumentException("Unsupported save version.");
+                if(save==null||save.GridVersion!=6||!(save.SchemaVersion==1&&save.CatalogVersion==BaselineRecipes.Version&&save.ScenarioVersion=="campaign-technical-v1"||save.SchemaVersion==2&&save.CatalogVersion==PlanningRecipes.Version&&(save.ScenarioVersion==CampaignScenarios.Version||save.ScenarioVersion=="campaign-training-v2"||save.ScenarioVersion=="campaign-waves-v1"||save.ScenarioVersion=="campaign-planning-v2")))throw new ArgumentException("Unsupported save version.");
                 if(string.IsNullOrWhiteSpace(save.CampaignId)||save.CampaignId.Length>128||save.Revision<0||save.Revision==long.MaxValue||save.AttemptId<=0||save.NextAttemptId<=save.AttemptId||save.NextAttemptId==long.MaxValue||save.ShiftNumber<1||save.ShiftNumber>6||save.Phase<0||save.Phase>2||save.Seed!=CampaignScenarios.Seed(save.ShiftNumber))throw new ArgumentException("Invalid campaign context.");
-                if(save.Checkpoint==null||save.Checkpoint.Money<0||save.Checkpoint.Money>1000000||save.Checkpoint.Upgrades<0||save.Checkpoint.Upgrades>15||!save.Checkpoint.IntershiftChoiceCommitted||save.TutorialCompleted<0||save.TutorialCompleted>5)throw new ArgumentException("Invalid checkpoint.");
+                if(save.Checkpoint==null||save.Checkpoint.Money<0||save.Checkpoint.Money>1000000||save.Checkpoint.Upgrades<0||save.Checkpoint.Upgrades>15||!save.Checkpoint.IntershiftChoiceCommitted||save.TutorialCompleted<0||save.TutorialCompleted>6)throw new ArgumentException("Invalid checkpoint.");
                 ValidateStock(save.Checkpoint.Stock);
                 if(save.SchemaVersion==2)
                 {
@@ -75,6 +75,7 @@ namespace RHK.Application
                 if(migrated.ShiftNumber==4)CapMeat(migrated.NextPlan);
             }
             if(migrated.SchemaVersion==2&&migrated.ScenarioVersion=="campaign-waves-v1")migrated.ScenarioVersion=CampaignScenarios.Version;
+            if(migrated.SchemaVersion==2){if(migrated.ShiftNumber==1){CampaignStaffRules.NormalizeFirst(migrated.Plan);if(migrated.TutorialCompleted==1)migrated.TutorialCompleted=2;}migrated.ScenarioVersion=CampaignScenarios.Version;}
             if(TryValidate(migrated,out reason))return true;
             migrated=null;return false;
         }
@@ -105,6 +106,7 @@ namespace RHK.Application
             {
                 if(group.Any(c=>c==null||!StaffRoster.All.Any(x=>x.Id==c.ChefId)||c.ZoneId!="kitchen"||c.X<0||c.X>=10||c.Y<0||c.Y>=8)||group.Select(c=>c.ChefId).Distinct().Count()!=group.Length)throw new ArgumentException("Unknown crew assignment.");
             }
+            if(save.ScenarioVersion==CampaignScenarios.Version&&shift==1&&(!CampaignStaffRules.ValidFirst(plan.Crew.Select(c=>c.ChefId))||!CampaignStaffRules.ValidFirst(plan.ConfirmedCrew.Select(c=>c.ChefId))))throw new ArgumentException("First shift crew is fixed.");
             ValidateStock(plan.Cart);
             var baseline=save.SchemaVersion==1?BaselineKitchen.CreateLayout():CampaignKitchenConfigurations.CreateLayout(shift);
             if(plan.Stations==null||plan.Stations.Length>(save.SchemaVersion==1?baseline.Stations.Count:save.Checkpoint.Equipment.Length+baseline.Stations.Count)||plan.Stations.Any(s=>s==null)||plan.Stations.Select(s=>s.Id).Distinct().Count()!=plan.Stations.Length)throw new ArgumentException("Invalid station identity set.");

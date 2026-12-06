@@ -130,7 +130,7 @@ namespace RHK.Application
                 }
                 if(action.Kind==GameActionKind.DismissTutorial||action.Kind==GameActionKind.SkipTutorial)
                 {
-                    var candidateSave=Export();if(action.Kind==GameActionKind.SkipTutorial)candidateSave.TutorialCompleted=5;candidateSave.Revision=checked(state.Revision+1);
+                    var candidateSave=Export();if(action.Kind==GameActionKind.SkipTutorial)candidateSave.TutorialCompleted=current.TutorialSkipProgress;candidateSave.Revision=checked(state.Revision+1);
                     if(!await PersistAsync(candidateSave,ct))return new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidData,message);
                     if(disposed)return new CommandResult(FailureCode.Disposed);state=CampaignSaveCopy.Clone(candidateSave);current.UpdateContext(state);return current.ExecuteDirect(action);
                 }
@@ -141,7 +141,7 @@ namespace RHK.Application
                     var editor=current.CreateEditorCandidate();try
                     {
                         var result=editor.Execute(action);if(!result.Succeeded)return result;
-                        var candidateSave=Export();candidateSave.NextPlan=editor.ExportPlan();candidateSave.NextPlan.CartPaid=false;candidateSave.Revision=checked(state.Revision+1);
+                        var candidateSave=Export();candidateSave.NextPlan=editor.ExportPlan();candidateSave.TutorialCompleted=current.NextTutorial(action,editor.Snapshot);candidateSave.NextPlan.CartPaid=false;candidateSave.Revision=checked(state.Revision+1);
                         if(!await PersistAsync(candidateSave,ct))return new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidData,message);
                         if(disposed)return new CommandResult(FailureCode.Disposed);
                         state=CampaignSaveCopy.Clone(candidateSave);current.ReplaceEditor(editor,state);editor=null;return Ok();
@@ -297,7 +297,7 @@ namespace RHK.Application
             var context=owner.Context;var quote=owner.QuoteUpgrade();var result=context.CurrentResult;int displayShift=owner.IsEditingNextPlan?context.ShiftNumber+1:context.ShiftNumber;
             return new CampaignSnapshot(displayShift,CampaignScenarios.Title(displayShift),CampaignScenarios.Condition(displayShift),ShiftDefinition.Baseline[displayShift-1].DemandCount,ShiftDefinition.Baseline[displayShift-1].Goal,
                 context.CampaignComplete,CampaignProgression.CanReplay(context),CampaignProgression.CanAdvance(context)&&quote?.Allowed==true,owner.SelectedUpgrade,(UpgradeFlags)context.Checkpoint.Upgrades,quote,
-                busy?CampaignSaveStatus.Busy:status,message,(TutorialStep)Math.Min(5,context.TutorialCompleted),owner.TutorialVisible,context.CompletedResults.Select(r=>new CampaignResultView(r)),result==null?null:new CampaignResultView(result),owner.IsEditingNextPlan,backup!=null,context.PreviousAttempts.Length==0?null:new CampaignResultView(context.PreviousAttempts[0]),volatileMode,ShiftDefinition.Baseline.Select(d=>new CampaignShiftView(d.Number,d.DemandCount,d.Goal,CampaignKitchenConfigurations.Id(d.Number),CampaignKitchenConfigurations.Name(d.Number))),owner.DecisionLesson);
+                busy?CampaignSaveStatus.Busy:status,message,owner.CurrentTutorial,owner.TutorialVisible,context.CompletedResults.Select(r=>new CampaignResultView(r)),result==null?null:new CampaignResultView(result),owner.IsEditingNextPlan,backup!=null,context.PreviousAttempts.Length==0?null:new CampaignResultView(context.PreviousAttempts[0]),volatileMode,ShiftDefinition.Baseline.Select(d=>new CampaignShiftView(d.Number,d.DemandCount,d.Goal,CampaignKitchenConfigurations.Id(d.Number),CampaignKitchenConfigurations.Name(d.Number))),owner.DecisionLesson);
         }
         internal bool HasCampaign=>hasCampaign;
         internal bool NeedsAsync(GameActionKind kind)=>IsEquipmentAction(kind)||NeedsPersistentPreparation(kind)||kind==GameActionKind.InitializeCampaign||kind==GameActionKind.NewCampaign||kind==GameActionKind.RetryCampaign||kind==GameActionKind.ConfirmAdvance||kind==GameActionKind.RestoreBackup||kind==GameActionKind.AcceptNoSave||kind==GameActionKind.DismissTutorial||kind==GameActionKind.SkipTutorial||kind==GameActionKind.RetrySave;

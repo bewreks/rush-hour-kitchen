@@ -991,7 +991,7 @@
     },
     {
       "key": "text.52f881e3e965",
-      "value": "Пробел — активная пауза · 1 / 2 — выбор повара · ПКМ — камера · Колесо — масштаб",
+      "value": "Пробел — активная пауза · ПКМ — камера · Колесо — масштаб",
       "sources": [
         "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs:75"
       ]
@@ -3672,14 +3672,14 @@
     },
     {
       "key": "text.81dda1559937",
-      "value": "1/3 · Заказ под риском — дай ему приоритет.",
+      "value": "1/3 · Заказ под риском. Нажми его звёздочку.",
       "sources": [
         "UI/GamePanel.DecisionLesson.cs"
       ]
     },
     {
       "key": "text.042af5e3efbe",
-      "value": "Срочный заказ готовится. Следи за выдачей!",
+      "value": "Сначала готовим этот заказ. Дождись выдачи.",
       "sources": [
         "UI/GamePanel.DecisionLesson.cs"
       ]
@@ -3710,6 +3710,69 @@
       "value": "3/3 · Очередь разгрузилась. Открой приём: {0}.",
       "sources": [
         "UI/GamePanel.DecisionLesson.cs"
+      ]
+    },
+    {
+      "key": "text.0e4b204889f8",
+      "value": "Команда первой смены",
+      "sources": [
+        "UI/GamePanel.Fidelity.cs"
+      ]
+    },
+    {
+      "key": "text.f3ff268ce31e",
+      "value": "Выбор команды — со второй смены.",
+      "sources": [
+        "UI/GamePanel.Fidelity.cs"
+      ]
+    },
+    {
+      "key": "text.e98c6e5ae5f4",
+      "value": "Повара работают автоматически.",
+      "sources": [
+        "UI/GamePanel.Fidelity.cs"
+      ]
+    },
+    {
+      "key": "text.ab382f8a8340",
+      "value": "Сними выбор с одного повара.",
+      "sources": [
+        "UI/GamePanel.Fidelity.cs"
+      ]
+    },
+    {
+      "key": "text.14dd8b039e5b",
+      "value": "Теперь выбери другого повара.",
+      "sources": [
+        "UI/GamePanel.Fidelity.cs"
+      ]
+    },
+    {
+      "key": "text.deda2497f554",
+      "value": "Нажми звёздочку у этого заказа: подними его приоритет.",
+      "sources": [
+        "UI/GamePanel.Fidelity.cs"
+      ]
+    },
+    {
+      "key": "text.8ab31e498fff",
+      "value": "Прогноз запаса: {0} → {1} с.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs"
+      ]
+    },
+    {
+      "key": "text.0ae78b705e82",
+      "value": "Во время смены выбор повара не нужен.",
+      "sources": [
+        "UI/GamePanel.Fidelity.cs"
+      ]
+    },
+    {
+      "key": "text.9c7e14ea1bf3",
+      "value": "В первой смене работают Аня и Тимур.",
+      "sources": [
+        "UI/GamePanel.Fidelity.cs"
       ]
     }
   ],

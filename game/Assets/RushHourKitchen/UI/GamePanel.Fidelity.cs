@@ -79,8 +79,8 @@ namespace RHK.UI
         }
         private void BuildReferenceCrew(GameSnapshot state,bool service)
         {
-            var people=crewBar.Children().ToArray();var header=new VisualElement();header.AddToClassList("crew-heading");crewBar.Add(header);Text(header,service?localization.Text("text.8a40dd0bee15"):localization.Text("text.7f8c61a0fb35"),"crew-heading-title");crewCount=Text(header,"","crew-count");Text(header,service?localization.Text("text.8b6b37bf97b3"):localization.Text("text.7c3d7b2ebbb7"),"crew-replace-hint");
-            var row=new VisualElement {name="crew-cards"};row.AddToClassList("crew-cards");crewBar.Add(row);
+            var people=crewBar.Children().ToArray();var header=new VisualElement();header.AddToClassList("crew-heading");crewBar.Add(header);Text(header,service?localization.Text("text.8a40dd0bee15"):state.Campaign?.ShiftNumber==1?localization.Text("text.0e4b204889f8") :localization.Text("text.7f8c61a0fb35"),"crew-heading-title");crewCount=Text(header,"","crew-count");Text(header,service?localization.Text("text.e98c6e5ae5f4"):state.Campaign?.ShiftNumber==1?localization.Text("text.f3ff268ce31e"):localization.Text("text.7c3d7b2ebbb7"),"crew-replace-hint");
+            var row=new VisualElement {name="crew-cards"};row.AddToClassList("crew-cards");if(!service&&state.Campaign?.ShiftNumber==1)row.AddToClassList("fixed-crew-row");crewBar.Add(row);
             foreach(var button in people.OfType<Button>())
             {
                 row.Add(button);button.text="";button.Clear();button.AddToClassList("reference-crew-card");
@@ -102,9 +102,11 @@ namespace RHK.UI
             foreach(var pair in crewButtons)
             {
                 var check=pair.Value.Q<Label>("crew-check-"+pair.Key);if(check==null)continue;pair.Value.text="";
-                bool selected=state.Page==GamePage.Kitchen?state.DraftCrew.Contains(pair.Key):state.SelectedChefId==pair.Key;check.text=selected?"✓":"";check.EnableInClassList("checked",selected);
-                if(state.Page==GamePage.Service){var activity=pair.Value.Q<Label>("chef-activity-"+pair.Key);if(activity!=null)activity.text=ChefActivity(state,pair.Key);pair.Value.tooltip=localization.Text("text.baa89aa284ae");check.text=selected?"◉":"";}
+                bool selected=state.Page==GamePage.Kitchen&&state.DraftCrew.Contains(pair.Key);check.text=selected?"✓":"";check.EnableInClassList("checked",selected);
+                if(state.Page==GamePage.Service){var activity=pair.Value.Q<Label>("chef-activity-"+pair.Key);if(activity!=null)activity.text=ChefActivity(state,pair.Key);pair.Value.tooltip=localization.Text("text.e98c6e5ae5f4");check.text="";}
             }
+            foreach(var pair in crewButtons){bool readOnly=state.Page==GamePage.Service||state.Campaign?.ShiftNumber==1;pair.Value.SetEnabled(!readOnly);pair.Value.EnableInClassList("crew-read-only",readOnly);if(readOnly)pair.Value.EnableInClassList("selected",state.Page==GamePage.Kitchen&&state.DraftCrew.Contains(pair.Key));}
+            RenderCrewSelectionCoach(state);
             if(state.Page==GamePage.Kitchen&&inspectorName!=null)
             {
                 if(state.Error==null&&state.Campaign?.IsEditingNextPlan!=true)feedback.text=state.CanStart?localization.Text("text.e5c1f599952c"):localization.Text("text.d96eef0fb248");

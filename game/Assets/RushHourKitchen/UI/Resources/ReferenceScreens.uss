@@ -215,8 +215,6 @@
 .tight.page-campaign .campaign-card-body { padding-top: 8px; padding-bottom: 8px; }
 
 /* Source order-ticket family; compact queue mode retains every priority action. */
-.page-service .source-order-ticket { min-height: 160px; padding: 18px 16px 14px; flex-direction: column; align-items: stretch; margin: 0 0 12px; background-color: #fff1d7; border-width: 1px; border-color: #c6a171; border-radius: 9px 9px 17px 7px; }
-.page-service .source-order-ticket.urgent { border-width: 2px; border-color: #d69a33; background-color: #fff0cd; }
 .ticket-pin { position: absolute; top: -5px; left: 50%; width: 14px; height: 14px; margin-left: -7px; }
 .order-head { flex-direction: row; align-items: center; min-width: 0; }
 .order-food { width: 65px; height: 65px; flex-shrink: 0; margin-right: 6px; }
@@ -224,24 +222,11 @@
 .order-title { font-size: 17.6px; white-space: normal; margin: 0; padding: 0; }
 .order-stage { font-size: 12.8px; color: #806852; white-space: normal; margin: 4px 0 0; padding: 0; }
 .order-time { font-size: 16px; margin: 0 0 0 6px; padding: 0; flex-shrink: 0; }
-.page-service .source-order-ticket > .patience-bar { position: relative; left: auto; right: auto; top: auto; bottom: auto; height: 9px; min-height: 9px; margin: 10px 0; }
 .order-footer { flex-direction: row; align-items: center; justify-content: space-between; min-width: 0; }
 .order-note { color: #806852; font-size: 12px; white-space: normal; margin: 0 4px 0 0; padding: 0; flex-shrink: 1; }
-.game-root .source-order-ticket Button.priority-button { min-width: 0; min-height: 44px; margin: 0; padding: 6px 6px 6px 26px; border-width: 1px; border-color: #d0ae7a; background-color: #f2dfbd; color: #493326; border-radius: 7px; font-size: 14px; flex-shrink: 0; }
-.game-root .source-order-ticket Button.priority-button.selected { background-color: #a65d40; border-color: #85452d; color: #fff5df; -unity-background-image-tint-color: #fff5df; }
 .compact .order-food { width: 45px; height: 45px; }
-.compact.page-service .source-order-ticket { min-height: 132px; padding: 8px 10px; margin-bottom: 8px; }
-.compact.page-service .source-order-ticket > .patience-bar { margin: 7px 0; top: auto; bottom: auto; }
 .compact .order-title { font-size: 15px; }
 .compact .order-time { font-size: 14px; }
-.page-service #order-list.dense-orders > .source-order-ticket { min-height: 110px; padding: 8px 7px 6px; flex-direction: column; align-items: stretch; margin: 2px; }
-.dense-orders .order-food { width: 30px; height: 30px; }
-.dense-orders .order-title { font-size: 12px; }
-.dense-orders .order-stage { font-size: 10px; margin-top: 0; }
-.dense-orders .order-time { font-size: 11px; }
-.page-service #order-list.dense-orders > .source-order-ticket > .patience-bar { position: relative; left: auto; right: auto; top: auto; bottom: auto; margin: 5px 0; height: 5px; min-height: 5px; }
-.dense-orders .order-note { display: none; }
-.game-root .dense-orders .source-order-ticket Button.priority-button { min-height: 32px; font-size: 11px; flex-grow: 1; }
 .page-service .game-header { background-color: #4b3529; border-width: 1px; border-color: #77523a; border-radius: 16px; }
 .page-service .game-header #home, .page-service .game-header #eyebrow, .page-service .game-header #hud { display: none; }
 .page-service .game-header .header-titles { flex-grow: 0; flex-shrink: 0; margin-left: 0; margin-right: 18px; }
@@ -312,12 +297,6 @@
 .page-service .order-count { font-size: 12.8px; color: #806852; }
 .page-service .station-tag.busy { background-color: #fff0c8; border-color: #dca247; }
 
-.compact.page-service #order-list .source-order-ticket { min-height: 170px; padding: 18px 16px 14px; }
-.compact.page-service .order-food { width: 65px; height: 65px; }
-.tight.page-service #order-list .source-order-ticket { min-height: 145px; padding: 10px; }
-.tight.page-service .order-food { width: 45px; height: 45px; }
-.page-service #order-list.dense-orders > .source-order-ticket { min-height: 110px; padding: 8px 7px 6px; }
-.page-service .dense-orders .order-food { width: 30px; height: 30px; }
 
 
 /* Screen height classes own preview sizing; avoid stale pre-layout inline sizes. */
@@ -360,27 +339,13 @@
 .compact.page-results.has-demand-breakdown .finance-row, .tight.page-results.has-demand-breakdown .finance-row { padding-top: 1px; padding-bottom: 1px; }
 
 /* Four or more orders: one compact readable stack; never widen into three tiny columns. */
-.page-service #order-list.dense-orders { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
-.page-service #order-list.dense-orders > .source-order-ticket { min-height: 52px; padding: 3px 6px; margin: 0 0 2px; flex-direction: column; align-items: stretch; }
-.dense-orders .ticket-pin, .dense-orders .order-footer { display: none; }
-.dense-orders .order-head { min-height: 36px; flex-shrink: 0; }
-.dense-orders .order-food { width: 30px; height: 30px; margin-right: 7px; }
-.dense-orders .order-title { font-size: 13px; flex-shrink: 0; }
-.dense-orders .order-stage { font-size: 10px; margin: 0; flex-shrink: 0; }
-.dense-orders .order-time { font-size: 12px; min-width: 42px; margin-left: 5px; -unity-text-align: middle-right; }
-.game-root .dense-orders .source-order-ticket Button.priority-button { min-height: 36px; width: 116px; min-width: 116px; flex-grow: 0; flex-shrink: 0; font-size: 11px; margin-left: 8px; padding: 3px 5px 3px 24px; }
-.page-service #order-list.dense-orders > .source-order-ticket > .patience-bar { margin: 3px 0 0; height: 3px; min-height: 3px; }
 
-.dense-orders .patience-bar .unity-progress-bar__container, .dense-orders .patience-bar .unity-progress-bar__background, .dense-orders .patience-bar .unity-progress-bar__progress { border-width: 0; }
 
 .order-clock { flex-shrink: 0; min-width: 46px; margin-left: 6px; align-items: flex-end; justify-content: center; }
 .order-clock .order-time { margin-left: 0; }
 .order-slack { font-size: 11px; color: #48755d; padding: 0; margin: 0; white-space: nowrap; flex-shrink: 0; }
 .order-slack.slack-tight { color: #956316; }
 .order-slack.slack-risk { color: #a44933; }
-.dense-orders .order-clock { min-width: 56px; margin-left: 5px; }
-.dense-orders .order-clock .order-time { margin-left: 0; min-width: 0; }
-.dense-orders .order-slack { font-size: 10px; }
 .decision-legend { font-size: 10px; color: #806852; margin: 3px 0 2px; padding: 0; white-space: normal; }
 .decision-loads { font-size: 11px; color: #68523e; margin: 2px 0; padding: 0; white-space: normal; }
 
@@ -390,8 +355,41 @@
 .decision-coach { flex-direction: row; align-items: center; flex-shrink: 0; padding: 5px 7px; margin: 3px 0; background-color: #fff0c8; border-width: 1px; border-color: #cf9a43; border-radius: 7px; }
 #decision-coach-text { white-space: normal; font-size: 13px; flex-grow: 1; flex-shrink: 1; margin: 0 7px 0 0; padding: 0; color: #493326; }
 .game-root .decision-coach Button { min-height: 32px; min-width: 80px; flex-shrink: 0; font-size: 12px; padding: 4px 8px; margin: 0 0 0 5px; }
-.game-root .source-order-ticket Button.tutorial-target { border-color: #d18f20; background-color: #f7dca0; }
 
 .page-service .game-footer, .page-service .stop-list, .page-service .stop-list .game-actions { flex-shrink: 0; }
 
 .page-service .stop-list .game-actions { padding-top: 2px; padding-bottom: 2px; }
+.page-service #order-list.compact-orders { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+.page-service #order-list.compact-orders > .source-order-ticket { min-height: 48px; padding: 2px 6px; margin: 0 0 2px; flex-direction: column; align-items: stretch; background-color: #fff1d7; border-width: 1px; border-color: #c6a171; border-radius: 7px; }
+.page-service .compact-orders .order-head { min-height: 30px; flex-shrink: 0; }
+.page-service .compact-orders .order-food { width: 24px; height: 24px; margin-right: 5px; }
+.page-service .compact-orders .order-title { font-size: 13px; flex-shrink: 0; }
+.page-service .compact-orders .order-stage { font-size: 10px; white-space: normal; margin: 0; flex-shrink: 0; }
+.page-service .compact-orders .order-time { font-size: 12px; min-width: 0; margin-left: 0; }
+.page-service .compact-orders .order-clock { min-width: 48px; margin-left: 5px; }
+.page-service .compact-orders .order-slack { font-size: 10px; }
+.game-root .page-service .compact-orders Button.priority-button { min-height: 32px; height: 32px; min-width: 32px; width: 32px; margin: 0 0 0 5px; padding: 0; flex-grow: 0; flex-shrink: 0; border-width: 1px; border-color: #d0ae7a; background-color: #f2dfbd; border-radius: 7px; }
+.game-root .page-service .compact-orders Button.priority-button.selected { background-color: #a65d40; border-color: #85452d; -unity-background-image-tint-color: #fff5df; }
+.game-root .page-service .compact-orders Button.priority-button.tutorial-target { border-color: #d18f20; background-color: #f7dca0; }
+.page-service #order-list.compact-orders > .source-order-ticket > .patience-bar { position: relative; left: auto; right: auto; top: auto; bottom: auto; margin: 3px 0 0; height: 4px; min-height: 4px; flex-shrink: 0; }
+.page-service .compact-orders .patience-bar .unity-progress-bar__container, .page-service .compact-orders .patience-bar .unity-progress-bar__background, .page-service .compact-orders .patience-bar .unity-progress-bar__progress { border-width: 0; }
+.game-root Button.crew-read-only:disabled { opacity: 1; }
+.crew-selection-coach { flex-direction: row; align-items: center; padding: 4px 7px; margin: 3px 0; border-width: 1px; border-color: #d18f20; border-radius: 7px; background-color: #fff0c8; }
+#crew-selection-instruction { flex-grow: 1; flex-shrink: 1; white-space: normal; font-size: 13px; }
+.game-root .crew-selection-coach Button { min-height: 32px; font-size: 12px; padding: 4px 8px; }
+.game-root Button.crew-tutorial-choice { border-color: #d18f20; }
+
+.decision-coach { flex-direction: column; align-items: stretch; align-self: stretch; padding: 6px; margin: 4px 0; }
+#decision-coach-text { font-size: 13px; white-space: normal; margin: 0; }
+#decision-coach-metric { font-size: 11px; white-space: normal; margin: 3px 0; color: #68523e; }
+#decision-coach-controls { flex-direction: row; justify-content: flex-end; margin-top: 4px; }
+.page-service #order-list.compact-orders > .source-order-ticket.tutorial-order { border-color: #d18f20; background-color: #fff0c8; }
+.fixed-crew-row > Button.reference-crew-card { flex-grow: 1; flex-basis: 0; max-width: none; }
+
+.page-service #order-list.compact-orders .patience-bar .unity-progress-bar__container,
+.page-service #order-list.compact-orders .patience-bar .unity-progress-bar__background,
+.page-service #order-list.compact-orders .patience-bar .unity-progress-bar__progress { position: absolute; top: 0; bottom: 0; height: auto; min-height: 0; margin: 0; padding: 0; border-width: 0; }
+.page-service #order-list.compact-orders .patience-bar .unity-progress-bar__title-container { display: none; }
+
+.page-service #order-list.compact-orders .patience-bar .unity-progress-bar__container,
+.page-service #order-list.compact-orders .patience-bar .unity-progress-bar__background { left: 0; right: 0; }

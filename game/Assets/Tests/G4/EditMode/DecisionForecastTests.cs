@@ -62,7 +62,7 @@ namespace RHK.Tests.G4
   {
    var save=CampaignFixtures.Initial();foreach(var st in save.Plan.Stations){if(st.Kind==0){st.X=6;st.Y=3;st.Rotation=2;}if(st.Kind==1){st.X=1;st.Y=2;st.Rotation=0;}if(st.Kind==2){st.X=8;st.Y=2;st.Rotation=3;}if(st.Kind==3){st.X=3;st.Y=5;st.Rotation=1;}}return save;
   }
-  [TestCase("anya")] [TestCase("sonya")] public async Task LessonUsesRealOrdersPriorityAndAdmissionAndFinishesWithRecipeOpen(string chef)
+  [TestCase("anya")] public async Task LessonUsesRealOrdersPriorityAndAdmissionAndFinishesWithRecipeOpen(string chef)
   {
    var save=LessonSave();save.TutorialCompleted=5;save.Plan.Crew[0].ChefId=chef;save.Plan.ConfirmedCrew[0].ChefId=chef;var codec=new JsonCampaignSaveCodec();var repo=new MemoryCampaignRepository{Primary=codec.Encode(save)};
    using(var c=new CampaignController(repo,codec))

@@ -123,19 +123,14 @@ namespace RHK.Tests.G3
         }
 
         [Test]
-        public void G3_INPUT_006_ArrowKeysUseLogicalCellsAndServiceKeysSelectOnlyTheTwoActivePeople()
+        public void G3_INPUT_006_ArrowKeysUseLogicalCellsAndServiceDigitsDoNotSelectPeople()
         {
             KeyboardFrame(Key.RightArrow);
             Assert.That(session.Actions.Last().Anchor, Is.EqualTo(new Cell(4, 3)));
             KeyboardFrame(); KeyboardFrame(Key.UpArrow);
             Assert.That(session.Actions.Last().Anchor, Is.EqualTo(new Cell(3, 4)));
-            session.Page = GamePage.Service;
-            KeyboardFrame(); KeyboardFrame(Key.Digit2);
-            Assert.That(session.Actions.Last().Kind, Is.EqualTo(GameActionKind.SelectChef));
-            Assert.That(session.Actions.Last().TargetId, Is.EqualTo("timur"));
-            KeyboardFrame(); KeyboardFrame(Key.Digit1);
-            Assert.That(session.Actions.Last().Kind, Is.EqualTo(GameActionKind.SelectChef));
-            Assert.That(session.Actions.Last().TargetId, Is.EqualTo("anya"));
+            session.Page = GamePage.Service;int beforeDigits=session.Actions.Count;
+            KeyboardFrame();KeyboardFrame(Key.Digit2);KeyboardFrame();KeyboardFrame(Key.Digit1);Assert.That(session.Actions.Count,Is.EqualTo(beforeDigits));
             KeyboardFrame(); KeyboardFrame(Key.Space);
             Assert.That(session.Actions.Last().Kind, Is.EqualTo(GameActionKind.TogglePause));
             int count = session.Actions.Count;

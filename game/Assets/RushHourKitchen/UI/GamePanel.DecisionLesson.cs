@@ -5,22 +5,32 @@ namespace RHK.UI
 {
  public sealed partial class GamePanel
  {
+  VisualElement decisionCoach,decisionCoachScreen;
   void RenderDecisionCoach(GameSnapshot state)
   {
-   var view=state.Campaign?.DecisionLesson;var coach=screen.Q("decision-coach");
+   if(decisionCoachScreen!=screen){decisionCoach=null;decisionCoachScreen=screen;}
+   var view=state.Campaign?.DecisionLesson;var coach=decisionCoach;
    if(coach==null&&view!=null)
    {
-    coach=new VisualElement{name="decision-coach"};coach.AddToClassList("decision-coach");var text=new Label{name="decision-coach-text"};coach.Add(text);
-    AddButton(coach,"decision-coach-next","",()=>Send(new GameAction(GameActionKind.ContinueDecisionLesson)));
-    AddButton(coach,"decision-coach-skip",localization.Text("text.35716d53aa28"),()=>Send(new GameAction(GameActionKind.DismissDecisionLesson)));
-    var loads=screen.Q("station-workloads");loads.parent.Insert(loads.parent.IndexOf(loads),coach);ApplyReferenceTypography(coach);ReferenceButtons(coach);
+    coach=decisionCoach=new VisualElement{name="decision-coach"};coach.AddToClassList("decision-coach");var text=new Label{name="decision-coach-text"};coach.Add(text);coach.Add(new Label{name="decision-coach-metric"});var controls=new VisualElement{name="decision-coach-controls"};coach.Add(controls);
+    AddButton(controls,"decision-coach-next","",()=>Send(new GameAction(GameActionKind.ContinueDecisionLesson)));
+    AddButton(controls,"decision-coach-skip",localization.Text("text.35716d53aa28"),()=>Send(new GameAction(GameActionKind.DismissDecisionLesson)));
+    ApplyReferenceTypography(coach);ReferenceButtons(coach);
    }
    if(coach!=null)coach.style.display=view==null?DisplayStyle.None:DisplayStyle.Flex;
    string target=view?.Step==DecisionLessonStep.Priority?"priority-"+view.OrderId:view?.Step==DecisionLessonStep.StopAdmission||view?.Step==DecisionLessonStep.ReopenAdmission?"close-recipe-"+view.RecipeId:null;
    foreach(var button in screen.Query<Button>().ToList()){bool active=button.name==target;if(button.ClassListContains("tutorial-target")!=active){button.EnableInClassList("tutorial-target",active);button.MarkDirtyRepaint();}}
    screen.Q<Button>("pause-shift").SetEnabled(view==null||(state.Shift.PauseReasons&RHK.Core.PauseReason.Tutorial)==0);
    if(view!=null&&state.Error==null&&state.Shift.PauseReasons==RHK.Core.PauseReason.Tutorial)feedback.text="";
-   if(view==null)return;string recipe=state.Recipes.FirstOrDefault(r=>r.Id==view.RecipeId)?.Name??view.RecipeId;if(recipe!=null)recipe=localization.Known(recipe);
+   if(view==null)return;
+   bool orderStep=view.Step==DecisionLessonStep.Priority||view.Step==DecisionLessonStep.PriorityInFlight||view.Step==DecisionLessonStep.PriorityApplied;
+   VisualElement owner=orderStep?(orderRows.TryGetValue(view.OrderId,out var row)?row:screen.Q("order-list")):screen.Q("stop-list");
+   if(coach.parent!=owner){coach.RemoveFromHierarchy();if(orderStep&&owner.name!="order-list")owner.Add(coach);else owner.Insert(0,coach);}
+   foreach(var ticket in orderRows.Values)ticket.EnableInClassList("tutorial-order",orderStep&&ticket.name=="order-"+view.OrderId);
+   var metric=coach.Q<Label>("decision-coach-metric");bool predicted=view.Step==DecisionLessonStep.Priority||view.Step==DecisionLessonStep.PriorityInFlight;metric.style.display=predicted?DisplayStyle.Flex:DisplayStyle.None;
+   int? now=state.Decisions?.Orders.FirstOrDefault(e=>e.OrderId==view.OrderId)?.SlackTicks;
+   metric.text=predicted?localization.Text("text.8ab31e498fff",(view.BeforeSlack??0)/10f,(view.Step==DecisionLessonStep.Priority?view.AfterSlack:now??view.AfterSlack??0)/10f):"";
+   string recipe=state.Recipes.FirstOrDefault(r=>r.Id==view.RecipeId)?.Name??view.RecipeId;if(recipe!=null)recipe=localization.Known(recipe);
    coach.Q<Label>("decision-coach-text").text=view.Step==DecisionLessonStep.Priority?localization.Text("text.81dda1559937"):view.Step==DecisionLessonStep.PriorityInFlight?localization.Text("text.042af5e3efbe"):view.Step==DecisionLessonStep.PriorityApplied?localization.Text("text.ea85dc808ae2",(view.AfterSlack??0)/10f):view.Step==DecisionLessonStep.StopAdmission?localization.Text("text.ccdf486618d6",recipe):view.Step==DecisionLessonStep.WatchingQueue?localization.Text("text.29d3992b7e5e",view.QueueBefore,view.QueueNow,view.Declined):view.Step==DecisionLessonStep.ReopenAdmission?localization.Text("text.d166144e2828",recipe):localization.Text("text.0e00671bc393");
    var next=coach.Q<Button>("decision-coach-next");next.style.display=view.Step==DecisionLessonStep.PriorityApplied||view.Step==DecisionLessonStep.Complete?DisplayStyle.Flex:DisplayStyle.None;next.text=localization.Text(view.Step==DecisionLessonStep.Complete?"text.0f89359068aa":"text.ea58bb0bc6d4");
   }

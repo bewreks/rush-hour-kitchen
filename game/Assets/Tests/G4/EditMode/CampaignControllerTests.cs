@@ -203,11 +203,11 @@ namespace RHK.Tests.G4
             {
                 await Act(controller,GameActionKind.Navigate,page:GamePage.Kitchen);
                 await Act(controller,GameActionKind.PlaceStation,"prep-counter",anchor:new Cell(1,2));
-                Assert.That(controller.CurrentSession.Snapshot.Campaign.Tutorial,Is.EqualTo(TutorialStep.ChooseCrew));
+                Assert.That(controller.CurrentSession.Snapshot.Campaign.Tutorial,Is.EqualTo(TutorialStep.StartShift));
                 using(var reload=new CampaignController(repository,new JsonCampaignSaveCodec()))
                 {
                     Assert.That((await reload.InitializeAsync(None)).Succeeded,Is.True);
-                    Assert.That(reload.CurrentSession.Snapshot.Campaign.Tutorial,Is.EqualTo(TutorialStep.ChooseCrew));
+                    Assert.That(reload.CurrentSession.Snapshot.Campaign.Tutorial,Is.EqualTo(TutorialStep.StartShift));
                 }
                 await Act(controller,GameActionKind.SkipTutorial);
                 await Act(controller,GameActionKind.Navigate,page:GamePage.Shopping);await Act(controller,GameActionKind.ForecastCart);await Act(controller,GameActionKind.BuyCart);

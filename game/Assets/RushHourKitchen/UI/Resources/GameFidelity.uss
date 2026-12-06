@@ -108,19 +108,7 @@
 .page-service .station-tag { font-size: 11px; padding: 5px 8px; color: #493326; border-width: 1px; border-color: #bc9668; border-radius: 8px; background-color: #fff7e7; }
 .page-service #pause-shift { font-size: 13px; min-height: 44px; margin-left: 10px; }
 .page-service #order-list { margin-top: 10px; }
-.page-service .order-row { min-height: 128px; margin: 0 0 10px; padding: 10px 8px; border-radius: 8px 8px 14px 5px; flex-direction: column; align-items: stretch; }
-.page-service .order-row > Image { position: absolute; left: 10px; top: 10px; }
 .page-service .order-label { font-size: 13px; padding-left: 43px; min-height: 38px; flex-grow: 0; }
-.page-service .order-row > Button { margin-top: 24px; min-height: 36px; }
-.page-service .order-row > .patience-bar { top: 58px; bottom: auto; height: 6px; }
-.compact.page-service .order-row { padding-top: 6px; padding-bottom: 6px; margin-bottom: 8px; }
-.compact.page-service .order-row > Button { margin-top: 18px; }
-.compact.page-service .order-row > .patience-bar { top: 48px; }
-.page-service #order-list.dense-orders > .order-row { min-height: 62px; margin: 2px; padding: 4px 5px 12px; flex-direction: row; align-items: center; }
-.page-service #order-list.dense-orders .order-label { font-size: 11px; padding-left: 0; min-height: 0; flex-grow: 1; }
-.page-service #order-list.dense-orders > .order-row > Image { position: relative; left: auto; top: auto; }
-.page-service #order-list.dense-orders > .order-row > Button { margin-top: 0; min-height: 40px; }
-.page-service #order-list.dense-orders > .order-row > .patience-bar { top: auto; bottom: 4px; height: 5px; }
 .narrow .header-titles { margin-right: 8px; margin-left: 10px; }
 .narrow .game-header .shift-condition { font-size: 10px; }
 .narrow .game-root Button.step-tab { padding: 8px 10px; }

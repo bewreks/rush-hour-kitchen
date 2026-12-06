@@ -89,7 +89,7 @@ namespace RHK.UI
             var retrySave=screen.Q<Button>("retry-save");if(retrySave==null)retrySave=AddButton(actions,"retry-save",localization.Text("text.3c320d7fe3f0"),()=>Send(new GameAction(GameActionKind.RetrySave)));retrySave.style.display=campaign.SaveStatus==CampaignSaveStatus.WriteBlocked?DisplayStyle.Flex:DisplayStyle.None;
             if(!Loading.IsVisible&&campaign.SaveStatus==CampaignSaveStatus.Busy&&!waitingForSave){waitingForSave=true;_ = ShowPendingSaveAsync();}
             if(!Loading.IsVisible&&!Navigation.IsWorldInputBlocked&&campaign.SaveStatus==CampaignSaveStatus.WriteBlocked&&!consentShown)ShowVolatileConsent();
-            if(!Loading.IsVisible&&!Navigation.IsWorldInputBlocked&&campaign.TutorialVisible&&tutorialShown!=(int)campaign.Tutorial)ShowTutorial(campaign.Tutorial);
+            if(!Loading.IsVisible&&!Navigation.IsWorldInputBlocked&&campaign.TutorialVisible&&!(campaign.ShiftNumber==2&&campaign.Tutorial==TutorialStep.ChooseCrew)&&tutorialShown!=(int)campaign.Tutorial)ShowTutorial(campaign.Tutorial);
         }
         private async Task ShowPendingSaveAsync()
         {

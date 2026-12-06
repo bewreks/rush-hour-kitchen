@@ -21,7 +21,7 @@ namespace RHK.Input
         private readonly CancellationTokenSource lifetime = new CancellationTokenSource();
         private bool commitPending,committedThisPoll;
         private readonly InputActionMap map=new InputActionMap("PlayableKitchen");
-        private readonly InputAction pointer,left,right,delta,zoom,pause,rotate,shift,ctrl,alt,meta,up,down,west,east,one,two,escape;
+        private readonly InputAction pointer,left,right,delta,zoom,pause,rotate,shift,ctrl,alt,meta,up,down,west,east,escape;
         private bool disposed,panning,dragging,moved,cursorPlacement,warehousePlacement;
         private PlacementPreview lastPreview;
         private Vector2 cursorPoint;
@@ -39,7 +39,7 @@ namespace RHK.Input
             pointer=map.AddAction("Pointer",InputActionType.PassThrough,"<Pointer>/position");left=Button("Select","<Mouse>/leftButton");right=Button("Pan","<Mouse>/rightButton");
             delta=map.AddAction("Delta",InputActionType.PassThrough,"<Pointer>/delta");zoom=map.AddAction("Zoom",InputActionType.PassThrough,"<Mouse>/scroll/y");
             pause=Button("Pause","<Keyboard>/space");rotate=Button("Rotate","<Keyboard>/r");shift=Button("Shift","<Keyboard>/leftShift");shift.AddBinding("<Keyboard>/rightShift");ctrl=Button("Ctrl","<Keyboard>/leftCtrl");ctrl.AddBinding("<Keyboard>/rightCtrl");alt=Button("Alt","<Keyboard>/leftAlt");alt.AddBinding("<Keyboard>/rightAlt");meta=Button("Meta","<Keyboard>/leftMeta");meta.AddBinding("<Keyboard>/rightMeta");
-            up=Button("Up","<Keyboard>/upArrow");down=Button("Down","<Keyboard>/downArrow");west=Button("Left","<Keyboard>/leftArrow");east=Button("Right","<Keyboard>/rightArrow");escape=Button("CancelPlacement","<Keyboard>/escape");one=Button("Chef1","<Keyboard>/1");two=Button("Chef2","<Keyboard>/2");map.Enable();
+            up=Button("Up","<Keyboard>/upArrow");down=Button("Down","<Keyboard>/downArrow");west=Button("Left","<Keyboard>/leftArrow");east=Button("Right","<Keyboard>/rightArrow");escape=Button("CancelPlacement","<Keyboard>/escape");map.Enable();
         }
         private InputAction Button(string name,string path)=>map.AddAction(name,InputActionType.Button,path);
         public void Poll()
@@ -109,8 +109,6 @@ namespace RHK.Input
                 if(snapshot.Page==GamePage.Service)
                 {
                     if(pause.WasPressedThisFrame())session.Execute(new GameAction(GameActionKind.TogglePause));
-                    int index=one.WasPressedThisFrame()?0:two.WasPressedThisFrame()?1:-1;
-                    if(index>=0&&snapshot.Shift.CrewAssignments.Count>index)session.Execute(new GameAction(GameActionKind.SelectChef,snapshot.Shift.CrewAssignments[index].ChefId));
                 }
             }
             bool permitted=playfieldPage&&inside&&!overUI&&!dragOwnedThisFrame&&!dragging&&!gate.IsStationDragging;

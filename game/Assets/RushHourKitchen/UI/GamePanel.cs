@@ -176,7 +176,7 @@ namespace RHK.UI
             {
                 var orderHeading=new VisualElement();orderHeading.AddToClassList("order-heading");inspector.Add(orderHeading);Text(orderHeading,localization.Text("text.5b1d42386b6d"),"card-title");var orderCount=Text(orderHeading,"","order-count");orderCount.name="order-count";var queue=new VisualElement {name="order-list"};inspector.Add(queue);
                 stationInfo=Text(inspector,"","card-detail");
-                foreach(var id in state.DraftCrew){var button=AddButton(crewBar,"select-"+id,"",()=>Send(new GameAction(GameActionKind.SelectChef,id)));button.AddToClassList("crew-card");crewButtons.Add(id,button);}
+                foreach(var id in state.DraftCrew){var button=AddButton(crewBar,"select-"+id,"",()=>{});button.AddToClassList("crew-card");crewButtons.Add(id,button);}
                 foreach(var id in state.DraftMenu)AddButton(actions,"close-recipe-"+id,"",()=>Send(new GameAction(GameActionKind.SetRecipeClosed,id,flag:!current.Shift.ClosedRecipes.Contains(id))));
                 AddButton(actions,"pause-shift",localization.Text("text.21391816d995"),()=>Send(new GameAction(GameActionKind.TogglePause)));
                 screen.Q<Label>("world-hint").text=localization.Text("text.8577dc67d7fb");
@@ -225,7 +225,7 @@ namespace RHK.UI
             if(state.Page==GamePage.Service)
             {
                 RenderOrders(state);RenderDecisionForecast(state);
-                foreach(var pair in crewButtons){var chef=state.Shift.Chefs.FirstOrDefault(c=>c.Id==pair.Key);var option=state.Crew.FirstOrDefault(c=>c.Id==pair.Key);pair.Value.text=localization.Text("text.1fd54b926781", (option?.Name??localization.Text("text.76f7f37026c6")), (chef?.TaskId>0?localization.Text("text.0232a305412b"):IdleText(chef?.IdleReason??IdleReason.NoAcceptedOrder)), option?.Skills);pair.Value.EnableInClassList("selected",state.SelectedChefId==pair.Key);}
+                foreach(var pair in crewButtons){var chef=state.Shift.Chefs.FirstOrDefault(c=>c.Id==pair.Key);var option=state.Crew.FirstOrDefault(c=>c.Id==pair.Key);pair.Value.text=localization.Text("text.1fd54b926781", (option?.Name??localization.Text("text.76f7f37026c6")), (chef?.TaskId>0?localization.Text("text.0232a305412b"):IdleText(chef?.IdleReason??IdleReason.NoAcceptedOrder)), option?.Skills);pair.Value.EnableInClassList("selected",false);}
                 var stopStatus=screen.Q<Label>(className:"stop-list-hint");if(stopStatus!=null){stopStatus.text=StopListStatus(state);stopStatus.tooltip=localization.Text("text.6060f2420b12");}
                 foreach(var id in state.DraftMenu){var recipe=state.Recipes.FirstOrDefault(r=>r.Id==id);screen.Q<Button>("close-recipe-"+id).text=(recipe?.Name??id)+(state.Shift.ClosedRecipes.Contains(id)?localization.Text("text.9f023910f405"):localization.Text("text.87c9e3d56df0"));}
                 screen.Q<Button>("pause-shift").text=state.Shift.PauseReasons==PauseReason.None?localization.Text("text.21391816d995"):localization.Text("text.82f90475ec2b");
@@ -240,23 +240,22 @@ namespace RHK.UI
         {
             var active=state.Shift.Orders.Where(o=>o.Status==OrderStatus.Active).OrderBy(o=>o.DeadlineTick).ThenBy(o=>o.Id).ToArray();var list=screen.Q("order-list");
             var orderCount=screen.Q<Label>("order-count");if(orderCount!=null)orderCount.text=localization.Text("text.ce417885d126", active.Length);
-            bool dense=active.Length>3;list.EnableInClassList("dense-orders",dense);inspector.style.width=dense?420:280;
+            list.AddToClassList("compact-orders");inspector.style.width=280;
             foreach(var id in orderRows.Keys.Where(id=>!active.Any(o=>o.Id==id)).ToArray()){orderBindings[id].Dispose();orderBindings.Remove(id);orderRows[id].RemoveFromHierarchy();orderRows.Remove(id);}
             foreach(var order in active)
             {
                 if(!orderRows.TryGetValue(order.Id,out var row))
                 {
                     row=Controls.OrderTicket.Create(order.Id,artwork.GetSprite("dish."+order.RecipeId));
-                    var rowOwned=new Bindings();bindings.Own(rowOwned.Dispose);var button=row.Q<Button>();IconBackground(button,"icon.star",14,7);rowOwned.Click(button,()=>Send(new GameAction(GameActionKind.TogglePriority,order.Id.ToString())));
+                    var rowOwned=new Bindings();bindings.Own(rowOwned.Dispose);var button=row.Q<Button>();IconBackground(button,"icon.star",14,9);rowOwned.Click(button,()=>Send(new GameAction(GameActionKind.TogglePriority,order.Id.ToString())));
                     list.Add(row);orderRows.Add(order.Id,row);orderBindings.Add(order.Id,rowOwned);
                 }
-                Controls.OrderTicket.SetCompact(row,dense);
                 int remaining=Math.Max(0,order.DeadlineTick-state.Shift.Tick);
                 row.Q<Label>("order-title").text=state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId;
                 row.Q<Label>("order-stage").text=ExpectedStation(state,order)==StationKind.Hatch?localization.Text("text.5bdbced1ba78"):StationName(ExpectedStation(state,order));
                 row.Q<Label>("order-time").text=localization.Text("text.4e3722729b4f", remaining/10f);
-                row.Q<Label>("order-note").text=OrderWaitingText(order);if(dense)row.Q<Label>("order-stage").text+=" · "+OrderWaitingText(order);row.tooltip=OrderWaitingText(order);
-                bool priority=state.Shift.PriorityOrderId==order.Id;var priorityButton=row.Q<Button>();priorityButton.text=priority?localization.Text("text.9bc6e4a80208"):localization.Text("text.0e5ac36d3f46");priorityButton.EnableInClassList("selected",priority);
+                row.Q<Label>("order-stage").text+=" · "+OrderWaitingText(order);row.tooltip=OrderWaitingText(order);
+                bool priority=state.Shift.PriorityOrderId==order.Id;var priorityButton=row.Q<Button>();priorityButton.text="";priorityButton.EnableInClassList("selected",priority);
                 UpdateOrderEstimate(row,order,state);
                 row.Q<ProgressBar>().value=100f*remaining/Math.Max(1,order.DeadlineTick-order.ArrivalTick);
                 row.EnableInClassList("urgent",remaining<100);row.EnableInClassList("warning",remaining>=100&&remaining<200);row.style.width=Length.Percent(100);

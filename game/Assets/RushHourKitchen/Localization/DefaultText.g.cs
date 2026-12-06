@@ -21,7 +21,7 @@ namespace RHK.Localization
   public const string K_030b5c1d9065 = "Без плиты";
   public const string K_0378589c5992 = "Второй диагностический экран";
   public const string K_03f22e576c82 = "Обучение команды";
-  public const string K_042af5e3efbe = "Срочный заказ готовится. Следи за выдачей!";
+  public const string K_042af5e3efbe = "Сначала готовим этот заказ. Дождись выдачи.";
   public const string K_04e61d88f755 = "Отклонено стоп-листом";
   public const string K_05c9f2b86f47 = "Где терялось время";
   public const string K_0642753d8b27 = "Готовиться к смене";
@@ -34,6 +34,7 @@ namespace RHK.Localization
   public const string K_0a99640799c4 = "✓ Выбрано";
   public const string K_0aa6b765f067 = "Лев";
   public const string K_0ab1049d9bbe = "Можно установить";
+  public const string K_0ae78b705e82 = "Во время смены выбор повара не нужен.";
   public const string K_0b29a3640f4c = "Установлено";
   public const string K_0bb520049506 = "Контент";
   public const string K_0bcf21e621b5 = "Ошибка видима; доступен повтор";
@@ -42,6 +43,7 @@ namespace RHK.Localization
   public const string K_0d6e4b6e1f09 = "СОВЕТ ШЕФА · {0} ИЗ 5";
   public const string K_0d9534f67dfc = "Без сохранения: перезагрузка потеряет прогресс. ";
   public const string K_0e00671bc393 = "Готово! Теперь управляй очередью сам.";
+  public const string K_0e4b204889f8 = "Команда первой смены";
   public const string K_0e5ac36d3f46 = "Приоритет";
   public const string K_0e67e2e8a0dc = " Горячие операции: {0:0.#} с базовой работы по прогнозу.";
   public const string K_0e78d68d5fc8 = "Выберите минимум два горячих блюда";
@@ -52,6 +54,7 @@ namespace RHK.Localization
   public const string K_112d08f999c0 = "СМЕНА {0} · ПОДГОТОВКА";
   public const string K_11b6f165f349 = "{0} · {1} с";
   public const string K_122f71765026 = "Меню";
+  public const string K_14dd8b039e5b = "Теперь выбери другого повара.";
   public const string K_153ca6558f7b = "Меню на вечер";
   public const string K_15d351b662b5 = "Работа по принятым заказам · минимум: {0}";
   public const string K_1619a51fe1dc = "Купите и поставьте станции";
@@ -173,7 +176,7 @@ namespace RHK.Localization
   public const string K_51f8af72ee0f = "Async-задания: доля = выполненные шаги, не загрузка ассетов";
   public const string K_5260cd402ec0 = "Принятые заказы готовятся. Приём закрыт · отказов: {0}.";
   public const string K_52bffca90364 = "Даже без очереди нужно не меньше {0} с. Оставшегося срока недостаточно; приоритет не ускоряет операции.";
-  public const string K_52f881e3e965 = "Пробел — активная пауза · 1 / 2 — выбор повара · ПКМ — камера · Колесо — масштаб";
+  public const string K_52f881e3e965 = "Пробел — активная пауза · ПКМ — камера · Колесо — масштаб";
   public const string K_5300f7137d26 = "Сохраняем изменения";
   public const string K_535971f5724e = "Кухня";
   public const string K_537dbc601138 = "Итоги смены";
@@ -264,7 +267,7 @@ namespace RHK.Localization
   public const string K_810da896d58c = "Запасы переходят между сменами. Общие ингредиенты пригодятся для нескольких блюд.";
   public const string K_8126dfdb799d = "Работает: {0}";
   public const string K_8146d59dbf10 = "Закрыть ошибку";
-  public const string K_81dda1559937 = "1/3 · Заказ под риском — дай ему приоритет.";
+  public const string K_81dda1559937 = "1/3 · Заказ под риском. Нажми его звёздочку.";
   public const string K_8281992fadab = "{0} · Выбрать";
   public const string K_82f90475ec2b = "Продолжить · Пробел";
   public const string K_8362a488dfec = "Перестройте тесную кухню";
@@ -293,6 +296,7 @@ namespace RHK.Localization
   public const string K_89655d15c0c4 = "Выберите три блюда для прогноза";
   public const string K_8a40dd0bee15 = "Команда смены";
   public const string K_8a5eecd5fa51 = "Бургер";
+  public const string K_8ab31e498fff = "Прогноз запаса: {0} → {1} с.";
   public const string K_8b372c12c268 = "Команда";
   public const string K_8b6b37bf97b3 = "Выберите повара: занятие и маршрут";
   public const string K_8b82815dc5d1 = "Уведомление · повторное нажатие скроет";
@@ -336,6 +340,7 @@ namespace RHK.Localization
   public const string K_9bded379cae6 = "Холодный акцент. Закупка мяса: максимум 3; остатки сохраняются. Два окна выдачи.";
   public const string K_9c27c381dd8b = "Сохраняем…";
   public const string K_9c7dd4f17cbe = "Нет доступного пути: {0}";
+  public const string K_9c7e14ea1bf3 = "В первой смене работают Аня и Тимур.";
   public const string K_9cc99f70f514 = "{0} заказов";
   public const string K_9e1aadbee820 = "Выберите ровно три блюда для прогноза.";
   public const string K_9e3d0f3ffdd6 = "<line-height=23.56px>Выберите меню, распределите работу и превратите маленькую кухню в слаженную команду.</line-height>";
@@ -367,6 +372,7 @@ namespace RHK.Localization
   public const string K_aa12c6fb81d2 = "Мясо на счету";
   public const string K_ab08ff2cb152 = "Закупить по прогнозу";
   public const string K_ab2b70b20954 = "Приоритет включён. Начатая работа не прерывается.";
+  public const string K_ab382f8a8340 = "Сними выбор с одного повара.";
   public const string K_ab43ceb5a1a9 = "Выберите двух разных поваров.";
   public const string K_abad8eaafef2 = "Холодный сэндвич";
   public const string K_ad2f1b5a3a2c = "Нет доступной цепочки станций и сотрудников. Проверьте рабочие подходы и цех.";
@@ -460,6 +466,7 @@ namespace RHK.Localization
   public const string K_ddfd1a32b411 = "На складе: {0} · На кухне: {1}{2}";
   public const string K_de3bd43d68b8 = "Сохраняем прогресс";
   public const string K_de90cb6daabb = "Проверьте выбранные данные и повторите действие";
+  public const string K_deda2497f554 = "Нажми звёздочку у этого заказа: подними его приоритет.";
   public const string K_df2195d8be81 = "Покупка недоступна";
   public const string K_dfccb65ce5e7 = "Выберите три блюда";
   public const string K_e06279aff66f = "Потеряно {0}";
@@ -486,6 +493,7 @@ namespace RHK.Localization
   public const string K_e842ab577fdd = "Нельзя установить здесь";
   public const string K_e89bf001e30a = "Поворот {0}°";
   public const string K_e8a25ca57953 = "Восстановление использует только проверенную копию. Режим без сохранения может потерять прогресс при перезагрузке.";
+  public const string K_e98c6e5ae5f4 = "Повара работают автоматически.";
   public const string K_ea4361602090 = "Закрыть настройки";
   public const string K_ea58bb0bc6d4 = "Дальше";
   public const string K_ea85dc808ae2 = "Успел! Выдали за {0} с до срока.";
@@ -514,6 +522,7 @@ namespace RHK.Localization
   public const string K_f0c48e57eef5 = "Покупки доступны при подготовке текущей смены";
   public const string K_f11831f7e816 = "! {0}";
   public const string K_f25b2ceba8a5 = "{0}{1}{2}";
+  public const string K_f3ff268ce31e = "Выбор команды — со второй смены.";
   public const string K_f56a7166d5fe = "К оплате: {0}{1}";
   public const string K_f5d824c77847 = "Универсал";
   public const string K_f5ed30fbe793 = "Откройте расстановку кухни";
@@ -555,6 +564,7 @@ namespace RHK.Localization
    {"text.0a99640799c4",K_0a99640799c4},
    {"text.0aa6b765f067",K_0aa6b765f067},
    {"text.0ab1049d9bbe",K_0ab1049d9bbe},
+   {"text.0ae78b705e82",K_0ae78b705e82},
    {"text.0b29a3640f4c",K_0b29a3640f4c},
    {"text.0bb520049506",K_0bb520049506},
    {"text.0bcf21e621b5",K_0bcf21e621b5},
@@ -563,6 +573,7 @@ namespace RHK.Localization
    {"text.0d6e4b6e1f09",K_0d6e4b6e1f09},
    {"text.0d9534f67dfc",K_0d9534f67dfc},
    {"text.0e00671bc393",K_0e00671bc393},
+   {"text.0e4b204889f8",K_0e4b204889f8},
    {"text.0e5ac36d3f46",K_0e5ac36d3f46},
    {"text.0e67e2e8a0dc",K_0e67e2e8a0dc},
    {"text.0e78d68d5fc8",K_0e78d68d5fc8},
@@ -573,6 +584,7 @@ namespace RHK.Localization
    {"text.112d08f999c0",K_112d08f999c0},
    {"text.11b6f165f349",K_11b6f165f349},
    {"text.122f71765026",K_122f71765026},
+   {"text.14dd8b039e5b",K_14dd8b039e5b},
    {"text.153ca6558f7b",K_153ca6558f7b},
    {"text.15d351b662b5",K_15d351b662b5},
    {"text.1619a51fe1dc",K_1619a51fe1dc},
@@ -814,6 +826,7 @@ namespace RHK.Localization
    {"text.89655d15c0c4",K_89655d15c0c4},
    {"text.8a40dd0bee15",K_8a40dd0bee15},
    {"text.8a5eecd5fa51",K_8a5eecd5fa51},
+   {"text.8ab31e498fff",K_8ab31e498fff},
    {"text.8b372c12c268",K_8b372c12c268},
    {"text.8b6b37bf97b3",K_8b6b37bf97b3},
    {"text.8b82815dc5d1",K_8b82815dc5d1},
@@ -857,6 +870,7 @@ namespace RHK.Localization
    {"text.9bded379cae6",K_9bded379cae6},
    {"text.9c27c381dd8b",K_9c27c381dd8b},
    {"text.9c7dd4f17cbe",K_9c7dd4f17cbe},
+   {"text.9c7e14ea1bf3",K_9c7e14ea1bf3},
    {"text.9cc99f70f514",K_9cc99f70f514},
    {"text.9e1aadbee820",K_9e1aadbee820},
    {"text.9e3d0f3ffdd6",K_9e3d0f3ffdd6},
@@ -888,6 +902,7 @@ namespace RHK.Localization
    {"text.aa12c6fb81d2",K_aa12c6fb81d2},
    {"text.ab08ff2cb152",K_ab08ff2cb152},
    {"text.ab2b70b20954",K_ab2b70b20954},
+   {"text.ab382f8a8340",K_ab382f8a8340},
    {"text.ab43ceb5a1a9",K_ab43ceb5a1a9},
    {"text.abad8eaafef2",K_abad8eaafef2},
    {"text.ad2f1b5a3a2c",K_ad2f1b5a3a2c},
@@ -981,6 +996,7 @@ namespace RHK.Localization
    {"text.ddfd1a32b411",K_ddfd1a32b411},
    {"text.de3bd43d68b8",K_de3bd43d68b8},
    {"text.de90cb6daabb",K_de90cb6daabb},
+   {"text.deda2497f554",K_deda2497f554},
    {"text.df2195d8be81",K_df2195d8be81},
    {"text.dfccb65ce5e7",K_dfccb65ce5e7},
    {"text.e06279aff66f",K_e06279aff66f},
@@ -1007,6 +1023,7 @@ namespace RHK.Localization
    {"text.e842ab577fdd",K_e842ab577fdd},
    {"text.e89bf001e30a",K_e89bf001e30a},
    {"text.e8a25ca57953",K_e8a25ca57953},
+   {"text.e98c6e5ae5f4",K_e98c6e5ae5f4},
    {"text.ea4361602090",K_ea4361602090},
    {"text.ea58bb0bc6d4",K_ea58bb0bc6d4},
    {"text.ea85dc808ae2",K_ea85dc808ae2},
@@ -1035,6 +1052,7 @@ namespace RHK.Localization
    {"text.f0c48e57eef5",K_f0c48e57eef5},
    {"text.f11831f7e816",K_f11831f7e816},
    {"text.f25b2ceba8a5",K_f25b2ceba8a5},
+   {"text.f3ff268ce31e",K_f3ff268ce31e},
    {"text.f56a7166d5fe",K_f56a7166d5fe},
    {"text.f5d824c77847",K_f5d824c77847},
    {"text.f5ed30fbe793",K_f5ed30fbe793},
