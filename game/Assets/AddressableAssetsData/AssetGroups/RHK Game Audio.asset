@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: RHK Game Audio
   m_GUID: e8eb3a3de226c854e87e18641b11ccdc
   m_SerializeEntries:
+  - m_GUID: 0201d38441b64b52bedad3999d6bed3d
+    m_Address: audio/default/music-last-orders
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 09f2b851b074c5d47b483edaadb9f06f
     m_Address: audio/default/kitchen-room-loop
     m_ReadOnly: 0
@@ -41,6 +47,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1ba739ad16ff6f34a8e7a1218981c2a5
     m_Address: audio/default/plate-set-2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 234c542c252345d69248f1766a0607e0
+    m_Address: audio/default/music-work-pulse
     m_ReadOnly: 0
     m_SerializedLabels:
     - event:default
@@ -113,6 +125,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 50b34d8652a0f0148a5166ae1f65f093
     m_Address: audio/default/01-warm-preparation
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5d493596e5fc45d586f5857ebb89ca1e
+    m_Address: audio/default/music-closing-release
     m_ReadOnly: 0
     m_SerializedLabels:
     - event:default
@@ -269,6 +287,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f0d62d1879db0e243ab74600fb661ce0
     m_Address: audio/default/upgrade-confirm
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - event:default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f153a9c223f54d3c92559de1f579d2ef
+    m_Address: audio/default/music-rush-drive
     m_ReadOnly: 0
     m_SerializedLabels:
     - event:default

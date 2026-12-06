@@ -169,6 +169,7 @@ namespace RHK.Application.Contracts
     }
     public sealed class ShiftSnapshot
     {
+        public int CloseTick { get; }
         public long AttemptId { get; }
         public string Version { get; }
         public int Tick { get; }
@@ -209,8 +210,10 @@ namespace RHK.Application.Contracts
         public ShiftSnapshot(long attempt,string version,int tick,ShiftPhase phase,PauseReason pause,int money,int revenue,int purchase,int fixedCosts,int fines,int missed,int potential,long priority,
             IEnumerable<OrderSnapshot> orders,IEnumerable<ProductSnapshot> products,IEnumerable<ChefSnapshot> chefs,IEnumerable<TaskSnapshot> tasks,IEnumerable<StockBalance> stock,IEnumerable<StationPlacement> stations,IEnumerable<SimulationEvent> events,int goal,
             IEnumerable<string> menu=null,IEnumerable<string> closedRecipes=null,IEnumerable<ChefAssignment> crew=null,UpgradeFlags upgrades=UpgradeFlags.None,uint seed=1,
-            IEnumerable<OrderDelaySnapshot> orderDelays=null,IEnumerable<StationUsageSnapshot> stationUsage=null,long movementPersonTicks=0,long workingPersonTicks=0,string demandVersion=null)
+            IEnumerable<OrderDelaySnapshot> orderDelays=null,IEnumerable<StationUsageSnapshot> stationUsage=null,long movementPersonTicks=0,long workingPersonTicks=0,string demandVersion=null,int closeTick=2400)
         {
+            if(closeTick<=0)throw new ArgumentOutOfRangeException(nameof(closeTick));
+            CloseTick=closeTick;
             DemandVersion=demandVersion;AttemptId=attempt;Version=version;Tick=tick;Phase=phase;PauseReasons=pause;Money=money;Revenue=revenue;PurchaseCost=purchase;FixedCosts=fixedCosts;Fines=fines;Missed=missed;PotentialDemand=potential;PriorityOrderId=priority;
             Orders=Array.AsReadOnly(orders.OrderBy(o=>o.Id).ToArray());Products=Array.AsReadOnly(products.OrderBy(p=>p.OrderId).ToArray());Chefs=Array.AsReadOnly(chefs.OrderBy(c=>c.Id,StringComparer.Ordinal).ToArray());Tasks=Array.AsReadOnly(tasks.OrderBy(t=>t.Id).ToArray());Stock=Array.AsReadOnly(stock.ToArray());Stations=Array.AsReadOnly(stations.ToArray());Events=Array.AsReadOnly(events.ToArray());
             Menu=Array.AsReadOnly((menu??Array.Empty<string>()).OrderBy(s=>s,StringComparer.Ordinal).ToArray());ClosedRecipes=Array.AsReadOnly((closedRecipes??Array.Empty<string>()).OrderBy(s=>s,StringComparer.Ordinal).ToArray());CrewAssignments=Array.AsReadOnly((crew??Array.Empty<ChefAssignment>()).OrderBy(c=>c.ChefId,StringComparer.Ordinal).ToArray());Upgrades=upgrades;Seed=seed;

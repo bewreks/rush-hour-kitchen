@@ -106,6 +106,14 @@ MonoBehaviour:
       address: audio/default/stove-sizzle-loop
     - slot: audio.kitchen-room-loop
       address: audio/default/kitchen-room-loop
+    - slot: audio.music-work-pulse
+      address: audio/default/music-work-pulse
+    - slot: audio.music-rush-drive
+      address: audio/default/music-rush-drive
+    - slot: audio.music-last-orders
+      address: audio/default/music-last-orders
+    - slot: audio.music-closing-release
+      address: audio/default/music-closing-release
   - id: new-year
     entries:
     - slot: diagnostic.message

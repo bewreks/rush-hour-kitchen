@@ -146,12 +146,90 @@ namespace RHK.Tests.G3
             while (!operation.IsCompleted && Time.realtimeSinceStartup < deadline) yield return null;
             Assert.That(operation.IsCompleted, Is.True, "Audio task did not complete within the test deadline.");
         }
+        [UnityTest]
+        public IEnumerator AdaptiveMusicKeepsAllLayersInPhaseThroughContextMutePauseAndRepaints()
+        {
+            player.SetLevels(0, 0); // No audible playback is needed for transport assertions.
+            var prepared = player.PrepareAsync(CancellationToken.None);
+            yield return WaitFor(prepared); prepared.GetAwaiter().GetResult();
+            player.SetServiceMusic(4, 1);
+            player.SetStage(GameAudioStage.Service);
+            yield return new WaitForSecondsRealtime(.5f);
+            Assert.That(player.ServiceMusicPosition, Is.GreaterThan(.1f));
+            for (int i = 0; i < 4; i++)
+            {
+                Assert.That(player.AdaptiveLayerPosition(i), Is.EqualTo(player.ServiceMusicPosition).Within(.025f));
+                Assert.That(player.AdaptiveLayerGain(i), Is.Zero);
+            }
+            float before = player.ServiceMusicPosition;
+            for (int i = 0; i < 10; i++) { player.SetStage(GameAudioStage.Service); player.SetServiceMusic(i, .5f); }
+            player.SetSuspended(true);
+            yield return new WaitForSecondsRealtime(.3f);
+            Assert.That(player.ServiceMusicPosition, Is.GreaterThan(before));
+            player.SetSuspended(false); player.SetLevels(.6f, 0);
+            Assert.That(player.ServiceMusicStarts, Is.EqualTo(1), "Mix changes, mute and pause must not restart any layer.");
+            for (int i = 0; i < 4; i++)
+                Assert.That(player.AdaptiveLayerPosition(i), Is.EqualTo(player.ServiceMusicPosition).Within(.025f));
+            player.Dispose();
+            Assert.That(player.Diagnostics.ActiveLeases, Is.Zero);
+        }
+        [UnityTest]
+        public IEnumerator MisalignedMusicFailsAtomicallyAndCanRetryWithoutLeakingClips()
+        {
+            var wrong = AudioClip.Create("wrong length", 24000, 1, 48000, false);
+            try
+            {
+                provider.Resolve = address => address == "music-rush-drive" ? wrong : clip;
+                var failed = player.PrepareAsync(CancellationToken.None);
+                yield return WaitFor(failed);
+                Assert.That(failed.IsFaulted, Is.True);
+                Assert.That(failed.Exception.GetBaseException().Message, Does.Contain("alignment mismatch"));
+                Assert.That(player.ActiveLeaseCount, Is.Zero);
+                foreach (var lease in provider.Leases) Assert.That(lease.Disposals, Is.EqualTo(1));
+                provider.Resolve = null;
+                var retry = player.PrepareAsync(CancellationToken.None);
+                yield return WaitFor(retry); retry.GetAwaiter().GetResult();
+                Assert.That(player.IsReady, Is.True);
+            }
+            finally { UnityEngine.Object.Destroy(wrong); }
+        }
+
+        [UnityTest]
+        public IEnumerator ResultsFadeStopsLayersAndAnotherServiceStartsFresh()
+        {
+            var prep = AudioClip.Create("prep", 480000, 1, 48000, false);
+            var results = AudioClip.Create("results", 480000, 1, 48000, false);
+            try
+            {
+                player.SetLevels(0, 0);
+                provider.Resolve = address => address == "01-warm-preparation" ? prep : address == "03-after-hours" ? results : clip;
+                var prepared = player.PrepareAsync(CancellationToken.None);
+                yield return WaitFor(prepared); prepared.GetAwaiter().GetResult();
+                player.SetStage(GameAudioStage.Service);
+                yield return new WaitForSecondsRealtime(.3f);
+                player.SetStage(GameAudioStage.Results);
+                yield return new WaitForSecondsRealtime(3.2f);
+                Assert.That(player.ServiceMusicPlaying, Is.False);
+                player.SetStage(GameAudioStage.Service);
+                yield return new WaitForSecondsRealtime(.3f);
+                Assert.That(player.ServiceMusicPlaying, Is.True);
+                Assert.That(player.ServiceMusicStarts, Is.EqualTo(2));
+                Assert.That(player.ServiceMusicPosition, Is.LessThan(1));
+                // Rapid navigation must not leave the service layers under a reused stage source.
+                player.SetStage(GameAudioStage.Results); player.SetStage(GameAudioStage.Preparation);
+                yield return new WaitForSecondsRealtime(3.2f);
+                Assert.That(player.ServiceMusicPlaying, Is.False);
+            }
+            finally { UnityEngine.Object.Destroy(prep); UnityEngine.Object.Destroy(results); }
+        }
+
         private sealed class ControlledAudioProvider : IContentProvider
         {
             private readonly AudioClip clip;
             private TaskCompletionSource<object> blocked;
             public readonly List<ClipLease> Leases = new List<ClipLease>();
             public int Requests, FailRequest = -1, BlockRequest = -1;
+            public Func<string, AudioClip> Resolve;
             public CancellationToken PendingToken;
             public ControlledAudioProvider(AudioClip clip) { this.clip = clip; }
             public async Task<IContentLease<T>> LoadAsync<T>(string address, CancellationToken token, IProgress<float?> progress = null) where T : class
@@ -163,10 +241,10 @@ namespace RHK.Tests.G3
                     PendingToken = token; blocked = new TaskCompletionSource<object>();
                     return (IContentLease<T>)await blocked.Task;
                 }
-                return (IContentLease<T>)(object)NewLease();
+                return (IContentLease<T>)(object)NewLease(Resolve?.Invoke(address));
             }
             public void FinishBlocked() { blocked.SetResult(NewLease()); }
-            private ClipLease NewLease() { var lease = new ClipLease(clip); Leases.Add(lease); return lease; }
+            private ClipLease NewLease(AudioClip resolved = null) { var lease = new ClipLease(resolved ?? clip); Leases.Add(lease); return lease; }
         }
         private sealed class ClipLease : IContentLease<AudioClip>
         {

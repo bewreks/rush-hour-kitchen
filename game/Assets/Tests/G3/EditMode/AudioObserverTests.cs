@@ -115,12 +115,33 @@ namespace RHK.Tests.G3
             Assert.That(audio.Suspended, Is.False);
         }
 
+        [Test]
+        public void AdaptiveMusicCountsOnlyActiveOrdersUsesActualCloseTickAndIgnoresOldAttempts()
+        {
+            var audio = new AudioSpy(); var observer = new GameAudioObserver(audio);
+            var orders = new[] {
+                new OrderSnapshot(1, "salad", "zone", 0, 650, 0, 0, OrderStatus.Active),
+                new OrderSnapshot(2, "salad", "zone", 0, 650, 0, 0, OrderStatus.Active),
+                new OrderSnapshot(3, "salad", "zone", 0, 650, 100, 0, OrderStatus.Delivered),
+                new OrderSnapshot(4, "salad", "zone", 0, 650, 100, 0, OrderStatus.Lost) };
+            observer.Render(Snapshot(2, 900, orders: orders, closeTick: 1000));
+            Assert.That(audio.Orders, Is.EqualTo(2)); Assert.That(audio.Closing, Is.EqualTo(.5f).Within(.0001));
+            observer.Render(Snapshot(1, 0));
+            Assert.That(audio.Orders, Is.EqualTo(2));
+            observer.Render(Snapshot(2, 900, pause: PauseReason.Manual, orders: orders, closeTick: 1000));
+            Assert.That(audio.Closing, Is.EqualTo(.5f).Within(.0001));
+            observer.Render(Snapshot(2, 1000, phase: ShiftPhase.Closed, orders: orders, closeTick: 1000));
+            Assert.That(audio.Orders, Is.Zero); Assert.That(audio.Closing, Is.Zero);
+            observer.Render(Snapshot(3, 0, orders: orders));
+            Assert.That(audio.Closing, Is.Zero);
+        }
+
         internal static ShiftSnapshot Snapshot(long attempt, int tick = 0, PauseReason pause = PauseReason.None,
-            ShiftPhase phase = ShiftPhase.Running, IEnumerable<SimulationEvent> events = null, IEnumerable<OrderSnapshot> orders = null)
+            ShiftPhase phase = ShiftPhase.Running, IEnumerable<SimulationEvent> events = null, IEnumerable<OrderSnapshot> orders = null, int closeTick = 2400)
             => new ShiftSnapshot(attempt, "qa-g3-independent-source", tick, phase, pause, 220, 0, 0, 0, 0, 0, 0, 0,
                 orders ?? Array.Empty<OrderSnapshot>(), Array.Empty<ProductSnapshot>(), Array.Empty<ChefSnapshot>(),
                 Array.Empty<TaskSnapshot>(), Array.Empty<StockBalance>(), Array.Empty<StationPlacement>(),
-                events ?? Array.Empty<SimulationEvent>(), 6);
+                events ?? Array.Empty<SimulationEvent>(), 6, closeTick: closeTick);
 
         private sealed class AudioSpy : IGameAudio
         {
@@ -133,6 +154,8 @@ namespace RHK.Tests.G3
             public float MusicLevel => 0;
             public float SfxLevel => 0;
             public Task PrepareAsync(CancellationToken cancellation, IProgress<float?> progress = null) => Task.CompletedTask;
+            public int Orders; public float Closing;
+            public void SetServiceMusic(int activeOrders, float closingProgress) { Orders = activeOrders; Closing = closingProgress; }
             public void SetStage(GameAudioStage stage) { Stage = stage; }
             public void Play(string cueId) { Cues.Add(cueId); }
             public void SetLevels(float music, float sfx) { }

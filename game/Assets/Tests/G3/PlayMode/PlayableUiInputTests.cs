@@ -97,6 +97,7 @@ namespace RHK.Tests.G3
         {
             public bool IsReady => true; public float MusicLevel => 1; public float SfxLevel => 1;
             public Task PrepareAsync(CancellationToken token, IProgress<float?> progress = null) => Task.CompletedTask;
+            public void SetServiceMusic(int activeOrders, float closingProgress) { }
             public void SetStage(GameAudioStage stage) { } public void Play(string cue) { } public void SetLevels(float music, float sfx) { }
             public void SetSuspended(bool suspended) { } public void StopShiftEffects() { } public void Dispose() { }
         }

@@ -106,7 +106,7 @@ namespace RHK.Application
             tasks.Values.Select(t=>new TaskSnapshot(t.Id,t.Order.Id,t.Chef.Definition.Id,t.Station.Id,t.Kind,t.Phase,t.Phase==TaskPhase.Working?t.WorkStartTick:t.AssignedTick,t.EndTick,t.Motion.ProgressUnits,t.SourceIndex,t.Path)),
             stock.Snapshot(),layout.Stations,events,setup.Goal,menu,closedRecipes,crew,Checkpoint.Upgrades,setup.Seed,
             orders.All.Select(o=>{delayCounters.TryGetValue(o.Id,out var n);return new OrderDelaySnapshot(o.Id,n?[0]??0,n?[1]??0,n?[2]??0,n?[3]??0);}),
-            layout.Stations.Select(s=>{stationCounters.TryGetValue(s.Id,out var n);return new StationUsageSnapshot(s.Id,n?[0]??0,n?[1]??0);}),movementPersonTicks,workingPersonTicks,setup.DemandVersion);
+            layout.Stations.Select(s=>{stationCounters.TryGetValue(s.Id,out var n);return new StationUsageSnapshot(s.Id,n?[0]??0,n?[1]??0);}),movementPersonTicks,workingPersonTicks,setup.DemandVersion,setup.Rules.CloseTick);
 
         private void Emit(SimulationEventKind kind,long order=0,long task=0,string entity=null,int amount=0)
         { events.Add(new SimulationEvent(events.Count+1L,Tick,kind,order,task,entity,amount)); }

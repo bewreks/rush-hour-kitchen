@@ -3,9 +3,10 @@
     "result": "Succeeded",
     "path": "E:\\Work\\rush-hour-kitchen\\work\\g4-web",
     "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
-    "bytes": 127823357,
-    "seconds": 42.2533453,
+    "bytes": 99810295,
+    "seconds": 10.0177892,
     "errors": 0,
     "warnings": 0,
-    "isolatedStorageFailureHarness": false
+    "isolatedStorageFailureHarness": false,
+    "developmentBuild": false
 }

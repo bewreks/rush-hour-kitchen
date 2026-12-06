@@ -1,0 +1,388 @@
+{
+  "status": "CONFIGURED",
+  "source": "runtime OGG: original ACE-Step mix and procedural additive layers",
+  "mixer": "Music/SFX attenuation only",
+  "artisticApproval": "PENDING",
+  "music": 3,
+  "adaptiveLayers": 4,
+  "sfx": 40,
+  "decodedFloatPcmEstimateBytes": 252319328,
+  "clips": [
+    {
+      "id": "music-work-pulse",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 4130341,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 93.65852355957031
+    },
+    {
+      "id": "music-rush-drive",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 4130341,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 93.65852355957031
+    },
+    {
+      "id": "music-last-orders",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 4130341,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 93.65852355957031
+    },
+    {
+      "id": "music-closing-release",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 4130341,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 93.65852355957031
+    },
+    {
+      "id": "01-warm-preparation",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 4456420,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 101.05260467529297
+    },
+    {
+      "id": "02-easy-evening",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 4130341,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 93.65852355957031
+    },
+    {
+      "id": "03-after-hours",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 3628799,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 82.28569030761719
+    },
+    {
+      "id": "ui-click-1",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 5292,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.11999999731779099
+    },
+    {
+      "id": "ui-click-2",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 5292,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.11999999731779099
+    },
+    {
+      "id": "ui-click-3",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 5292,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.11999999731779099
+    },
+    {
+      "id": "ui-confirm-1",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 17640,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.4000000059604645
+    },
+    {
+      "id": "ui-confirm-2",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 17640,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.4000000059604645
+    },
+    {
+      "id": "ui-back",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 7717,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.17498865723609924
+    },
+    {
+      "id": "ui-denied",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 12348,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.2800000011920929
+    },
+    {
+      "id": "station-place-1",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 8379,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.1899999976158142
+    },
+    {
+      "id": "station-place-2",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 8379,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.1899999976158142
+    },
+    {
+      "id": "station-place-3",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 8379,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.1899999976158142
+    },
+    {
+      "id": "station-pick",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 15655,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.3549886643886566
+    },
+    {
+      "id": "station-rotate",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 10363,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.23498865962028503
+    },
+    {
+      "id": "order-new-1",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 28665,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.6499999761581421
+    },
+    {
+      "id": "order-new-2",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 29767,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.6749886870384216
+    },
+    {
+      "id": "dish-ready-1",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 28665,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.6499999761581421
+    },
+    {
+      "id": "dish-ready-2",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 29547,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.6700000166893005
+    },
+    {
+      "id": "order-served-1",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 23593,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.5349886417388916
+    },
+    {
+      "id": "order-served-2",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 23593,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.5349886417388916
+    },
+    {
+      "id": "order-served-3",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 23593,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.5349886417388916
+    },
+    {
+      "id": "order-urgent",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 21168,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.47999998927116394
+    },
+    {
+      "id": "order-lost",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 28665,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.6499999761581421
+    },
+    {
+      "id": "shift-start",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 44100,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 1.0
+    },
+    {
+      "id": "shift-complete",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 74970,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 1.7000000476837158
+    },
+    {
+      "id": "upgrade-confirm",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 48510,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 1.100000023841858
+    },
+    {
+      "id": "cash",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 14112,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.3199999928474426
+    },
+    {
+      "id": "prep-chop-1",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 8379,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.1899999976158142
+    },
+    {
+      "id": "prep-chop-2",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 8379,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.1899999976158142
+    },
+    {
+      "id": "prep-chop-3",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 8379,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.1899999976158142
+    },
+    {
+      "id": "prep-chop-4",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 8379,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.1899999976158142
+    },
+    {
+      "id": "plate-set-1",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 15435,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.3499999940395355
+    },
+    {
+      "id": "plate-set-2",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 15435,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.3499999940395355
+    },
+    {
+      "id": "plate-set-3",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 15435,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.3499999940395355
+    },
+    {
+      "id": "fridge-open",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 21829,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.49498865008354187
+    },
+    {
+      "id": "fridge-close",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 9702,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.2199999988079071
+    },
+    {
+      "id": "footstep-1",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 8379,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.1899999976158142
+    },
+    {
+      "id": "footstep-2",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 8379,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.1899999976158142
+    },
+    {
+      "id": "footstep-3",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 8379,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.1899999976158142
+    },
+    {
+      "id": "footstep-4",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 8379,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 0.1899999976158142
+    },
+    {
+      "id": "stove-sizzle-loop",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 529200,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 12.0
+    },
+    {
+      "id": "kitchen-room-loop",
+      "webLoadType": "DecompressOnLoad",
+      "samples": 1587600,
+      "channels": 2,
+      "frequency": 44100,
+      "seconds": 36.0
+    }
+  ]
+}

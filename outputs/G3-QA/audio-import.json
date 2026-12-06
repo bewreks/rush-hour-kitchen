@@ -1,12 +1,45 @@
 {
     "status": "CONFIGURED",
-    "source": "existing runtime OGG",
+    "source": "runtime OGG: original ACE-Step mix and procedural additive layers",
     "mixer": "Music/SFX attenuation only",
     "artisticApproval": "PENDING",
     "music": 3,
+    "adaptiveLayers": 4,
     "sfx": 40,
-    "decodedFloatPcmEstimateBytes": 120148416,
+    "decodedFloatPcmEstimateBytes": 252319328,
     "clips": [
+        {
+            "id": "music-work-pulse",
+            "webLoadType": "DecompressOnLoad",
+            "samples": 4130341,
+            "channels": 2,
+            "frequency": 44100,
+            "seconds": 93.65852355957031
+        },
+        {
+            "id": "music-rush-drive",
+            "webLoadType": "DecompressOnLoad",
+            "samples": 4130341,
+            "channels": 2,
+            "frequency": 44100,
+            "seconds": 93.65852355957031
+        },
+        {
+            "id": "music-last-orders",
+            "webLoadType": "DecompressOnLoad",
+            "samples": 4130341,
+            "channels": 2,
+            "frequency": 44100,
+            "seconds": 93.65852355957031
+        },
+        {
+            "id": "music-closing-release",
+            "webLoadType": "DecompressOnLoad",
+            "samples": 4130341,
+            "channels": 2,
+            "frequency": 44100,
+            "seconds": 93.65852355957031
+        },
         {
             "id": "01-warm-preparation",
             "webLoadType": "DecompressOnLoad",

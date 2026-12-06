@@ -18,6 +18,16 @@ namespace RHK.Audio
         private readonly AudioMixerGroup uiGroup, notificationGroup, kitchenGroup;
         private readonly GameObject root;
         private readonly AudioSource[] music = new AudioSource[2], voices = new AudioSource[8];
+        private readonly AudioSource[] layers = new AudioSource[AdaptiveMusicMix.LayerCount];
+        private readonly AdaptiveMusicMix arrangement = new AdaptiveMusicMix();
+        private bool servicePlaying;
+        private int serviceSource;
+        private double serviceStarted;
+        public int ServiceMusicStarts { get; private set; }
+        public bool ServiceMusicPlaying => servicePlaying;
+        public float AdaptiveLayerGain(int layer) => layers[layer].volume;
+        public float AdaptiveLayerPosition(int layer) => layers[layer].time;
+        public float ServiceMusicPosition => music[serviceSource].time;
         private readonly AudioSource room, stove;
         private readonly Dictionary<string, IContentLease<AudioClip>> clips = new Dictionary<string, IContentLease<AudioClip>>(StringComparer.Ordinal);
         private readonly Dictionary<string, float> lastPlayed = new Dictionary<string, float>(StringComparer.Ordinal);
@@ -63,6 +73,8 @@ namespace RHK.Audio
             for (int i = 0; i < voices.Length; i++) voices[i] = AddSource(false);
             room = AddSource(true); stove = AddSource(true);
             foreach (var source in music) source.outputAudioMixerGroup = musicGroup[0];
+            for (int i = 0; i < layers.Length; i++)
+            { layers[i] = AddSource(true); layers[i].outputAudioMixerGroup = musicGroup[0]; }
             foreach (var source in voices) source.outputAudioMixerGroup = kitchenGroup;
             room.outputAudioMixerGroup = stove.outputAudioMixerGroup = kitchenGroup;
             root.AddComponent<GameAudioDriver>().Owner = this;
@@ -97,6 +109,14 @@ namespace RHK.Audio
                         progress?.Report((float)candidate.Count / GameAudioCatalog.Ids.Count);
                     }
                     linked.Token.ThrowIfCancellationRequested();
+                    // Fail atomically rather than allow independently looping layers to drift.
+                    var service = candidate["02-easy-evening"].Value;
+                    foreach (string id in GameAudioCatalog.AdaptiveLayers)
+                    {
+                        var layer = candidate[id].Value;
+                        if (layer.samples != service.samples || layer.frequency != service.frequency || layer.channels != service.channels)
+                            throw new InvalidOperationException("Adaptive music alignment mismatch: " + id);
+                    }
                     foreach (var pair in candidate) clips.Add(pair.Key, pair.Value);
                     candidate.Clear(); SetStage(stage);
                 }
@@ -116,18 +136,49 @@ namespace RHK.Audio
             if (music[currentMusic].clip != clip)
             {
                 int target = music[1 - currentMusic].clip == clip ? 1 - currentMusic : musicGain[0] <= musicGain[1] ? 0 : 1;
-                if (music[target].clip != clip) { music[target].Stop(); music[target].clip = clip; musicGain[target] = 0; }
+                if (music[target].clip != clip)
+                {
+                    if (servicePlaying && target == serviceSource) StopServiceMusic();
+                    music[target].Stop(); music[target].clip = clip; musicGain[target] = 0;
+                }
                 currentMusic = target;
                 for (int i = 0; i < music.Length; i++) fadeFrom[i] = musicGain[i];
-                if (!music[currentMusic].isPlaying) music[currentMusic].Play();
+                if (stage == GameAudioStage.Service) StartServiceMusic();
+                else if (!music[currentMusic].isPlaying) music[currentMusic].Play();
                 fade = 0;
             }
+            else if (stage == GameAudioStage.Service && !servicePlaying) StartServiceMusic();
             if (room.clip != clips["kitchen-room-loop"].Value) room.clip = clips["kitchen-room-loop"].Value;
             if (stove.clip != clips["stove-sizzle-loop"].Value) stove.clip = clips["stove-sizzle-loop"].Value;
             if (stage == GameAudioStage.Service && !suspended && SfxLevel > 0)
             { if (!room.isPlaying) room.Play(); }
             else stoveRequested = false;
             ApplyLevels();
+        }
+        private void StartServiceMusic()
+        {
+            if (servicePlaying) return;
+            serviceSource = currentMusic;
+            arrangement.Reset();
+            serviceStarted = AudioSettings.dspTime + .12;
+            // Schedule all five sources on the same DSP boundary, including silent layers.
+            music[serviceSource].Stop(); music[serviceSource].time = 0;
+            music[serviceSource].PlayScheduled(serviceStarted);
+            for (int i = 0; i < layers.Length; i++)
+            {
+                layers[i].Stop(); layers[i].clip = clips[GameAudioCatalog.AdaptiveLayers[i]].Value;
+                layers[i].time = 0; layers[i].volume = 0; layers[i].PlayScheduled(serviceStarted);
+            }
+            servicePlaying = true; ServiceMusicStarts++;
+        }
+        private void StopServiceMusic()
+        {
+            foreach (var layer in layers) layer.Stop();
+            servicePlaying = false; arrangement.Reset();
+        }
+        public void SetServiceMusic(int activeOrders, float closingProgress)
+        {
+            if (!disposed) arrangement.SetContext(activeOrders, closingProgress);
         }
         public void SetLevels(float musicLevel, float sfxLevel)
         {
@@ -193,8 +244,11 @@ namespace RHK.Audio
             roomGain = Mathf.MoveTowards(roomGain, !suspended && stage == GameAudioStage.Service && SfxLevel > 0 ? 0.22f : 0, seconds * 0.55f);
             stoveGain = Mathf.MoveTowards(stoveGain, !suspended && stoveRequested && SfxLevel > 0 ? 0.2f : 0, seconds * 0.5f);
             for (int i = 0; i < music.Length; i++) musicGain[i] = Mathf.Lerp(fadeFrom[i], i == currentMusic ? 1 : 0, fade);
+            // Business pause freezes simulation facts, while the musical timeline keeps running.
+            if (servicePlaying) arrangement.Advance(Math.Max(0, AudioSettings.dspTime - serviceStarted));
             ApplyLevels();
             if (fade >= 1 && music[1 - currentMusic].isPlaying) music[1 - currentMusic].Stop();
+            if (servicePlaying && stage != GameAudioStage.Service && musicGain[serviceSource] == 0) StopServiceMusic();
             if (roomGain == 0 && room.isPlaying) room.Stop();
             if (stoveGain == 0 && stove.isPlaying) stove.Stop();
         }
@@ -205,6 +259,8 @@ namespace RHK.Audio
             float level = (MusicLevel == 0 ? 0 : 1) * duck;
             music[0].volume = musicGain[0] * level;
             music[1].volume = musicGain[1] * level;
+            for (int i = 0; i < layers.Length; i++)
+                layers[i].volume = servicePlaying ? arrangement.Gain(i) * musicGain[serviceSource] * level : 0;
             foreach (var voice in voices) voice.volume = SfxLevel == 0 ? 0 : 1;
             room.volume = SfxLevel == 0 ? 0 : roomGain;
             stove.volume = SfxLevel == 0 ? 0 : stoveGain;
@@ -219,6 +275,7 @@ namespace RHK.Audio
         {
             if (disposed) return; disposed = true; lifetime.Cancel();
             foreach (var source in music) source.Stop();
+            StopServiceMusic();
             foreach (var source in voices) source.Stop();
             room.Stop(); stove.Stop();
             foreach (var lease in clips.Values) lease.Dispose(); clips.Clear();

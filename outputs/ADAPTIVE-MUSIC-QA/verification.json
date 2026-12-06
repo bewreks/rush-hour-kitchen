@@ -1,0 +1,83 @@
+{
+  "checkedUtc": "2026-12-06T10:54:35.892418+00:00",
+  "sourceCommitBeforeChange": "0a206763f7ed067486ad564e6fcd12e6eafc0fde",
+  "assets": [
+    {
+      "id": "02-easy-evening",
+      "bytes": 1485288,
+      "sha256": "0aa0c485547c18703ee71f9491e4ff3498b1907e4bd3cbba9513bd52e403c0a7"
+    },
+    {
+      "id": "music-work-pulse",
+      "bytes": 904749,
+      "sha256": "27ed954973aca33cb106f5fb4d4772d0a61cdd5175ef74a8c819a84892548f28"
+    },
+    {
+      "id": "music-rush-drive",
+      "bytes": 1628900,
+      "sha256": "8ff408dbfa43b1738b5c6d6c6c6a0c9a1b7c0e9edd9afb5b64a84a823b302f34"
+    },
+    {
+      "id": "music-last-orders",
+      "bytes": 463008,
+      "sha256": "64ea7bc13566e4fcd68c105e2575938d02d665447953571f5ddfe59644942226"
+    },
+    {
+      "id": "music-closing-release",
+      "bytes": 402498,
+      "sha256": "624ff36dde17c45d50c33fd520b1509c9f6f1769ee637491f223f2e0592e4052"
+    }
+  ],
+  "runtimeOggAddedBytes": 3399155,
+  "decodedPcmEstimateBytesAllAudio": 252319328,
+  "browserInteraction": "Stopped by Computer Use URL-confidence policy before opening local game; no browser audio was enabled. HTTP integrity is checked separately.",
+  "auditoryApproval": "Not performed; user can listen to the published result.",
+  "preExistingReferenceMismatch": {
+    "test": "RHK.Tests.G4.ReferenceArtworkImportTests.G4_ART_001_RuntimeArtworkRetainsApprovedSourceBytesAndNonSquareAspectRatios",
+    "source": "outputs/3d-assets-v1/kitchen-scene/preview.png",
+    "localSourceSha256": "c09032addc7c1e5d6de5b3ffcb0f9c5310343880609e1100b740b7763033574e",
+    "runtimeAndHeadAndProvenanceSha256": "b6ba7e0bec5af7f1fe89ce62ef0e0de03dd0d39fdc641830349f36107c9d9645",
+    "resolution": "Unrelated local reference drift; runtime art and provenance preserved."
+  },
+  "editmode": {
+    "result": "Failed(Child)",
+    "total": "436",
+    "passed": "435",
+    "failed": "1",
+    "skipped": "0",
+    "duration": "52.6535892",
+    "failures": [
+      {
+        "test": "RHK.Tests.G4.ReferenceArtworkImportTests.G4_ART_001_RuntimeArtworkRetainsApprovedSourceBytesAndNonSquareAspectRatios",
+        "message": "  HomePreview must remain the approved artwork.\n  Expected is <System.Byte[1482507]>, actual is <System.Byte[1476769]>\n  Values differ at index [689]\n  Expected: 53\n  But was:  50\n"
+      }
+    ]
+  },
+  "playmode": {
+    "result": "Passed",
+    "total": "130",
+    "passed": "130",
+    "failed": "0",
+    "skipped": "0",
+    "duration": "99.6220239",
+    "failures": []
+  },
+  "webBuild": {
+    "editor": "6000.3.24f1",
+    "result": "Succeeded",
+    "path": "E:\\Work\\rush-hour-kitchen\\work\\g4-web",
+    "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+    "bytes": 99810295,
+    "seconds": 10.0177892,
+    "errors": 0,
+    "warnings": 0,
+    "isolatedStorageFailureHarness": false,
+    "developmentBuild": false
+  },
+  "audioTests": {
+    "passed": 18,
+    "failed": 0,
+    "editMode": 11,
+    "playMode": 7
+  }
+}

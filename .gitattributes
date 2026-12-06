@@ -25,6 +25,9 @@ outputs/GEOMETRY-QA/**/*.json -text
 outputs/GEOMETRY-QA/**/*.xml -text
 *.png binary
 *.wav binary
+*.ogg binary
+outputs/ADAPTIVE-MUSIC-QA/*.json -text
+outputs/ADAPTIVE-MUSIC-QA/*.xml -text
 
 # QA JSON contains checksums of delivered evidence; preserve exact artifact bytes.
 outputs/G4-QA/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

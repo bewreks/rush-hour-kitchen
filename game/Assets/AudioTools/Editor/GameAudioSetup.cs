@@ -17,8 +17,8 @@ namespace RHK.Audio.Editor
         [Serializable] private sealed class ClipCheck { public string id, webLoadType; public int samples, channels, frequency; public float seconds; }
         [Serializable] private sealed class ImportReport
         {
-            public string status = "CONFIGURED", source = "existing runtime OGG", mixer = "Music/SFX attenuation only", artisticApproval = "PENDING";
-            public int music = 3, sfx = 40;
+            public string status = "CONFIGURED", source = "runtime OGG: original ACE-Step mix and procedural additive layers", mixer = "Music/SFX attenuation only", artisticApproval = "PENDING";
+            public int music = 3, adaptiveLayers = 4, sfx = 40;
             public long decodedFloatPcmEstimateBytes;
             public ClipCheck[] clips;
         }
@@ -66,6 +66,13 @@ namespace RHK.Audio.Editor
                 if (!entries.Any(e => e.slot == slot)) entries.Add(new EventContentSettings.Entry { slot = slot, address = entry.address });
             }
             baseline.entries = entries.ToArray(); config.CreateCatalog();
+            var service = checks.Single(c => c.id == "02-easy-evening");
+            foreach (string id in GameAudioCatalog.AdaptiveLayers)
+            {
+                var layer = checks.Single(c => c.id == id);
+                if (layer.samples != service.samples || layer.frequency != service.frequency || layer.channels != service.channels)
+                    throw new InvalidOperationException("Adaptive music import changed alignment: " + id);
+            }
             var mixer = AssetDatabase.LoadAssetAtPath<AudioMixer>("Assets/RushHourKitchen/Audio/Resources/GameAudioMixer.mixer");
             if (mixer == null || mixer.FindMatchingGroups("Music").Length != 1 || !mixer.FindMatchingGroups("SFX").Any(g => g.name == "SFX") || mixer.FindMatchingGroups("UI").Length != 1 || mixer.FindMatchingGroups("Notifications").Length != 1 || mixer.FindMatchingGroups("Kitchen-Ambience").Length != 1)
                 throw new InvalidOperationException("Game audio mixer import failed.");
@@ -75,7 +82,7 @@ namespace RHK.Audio.Editor
             Directory.CreateDirectory(Path.GetDirectoryName(report));
             reportData.clips = checks.ToArray();
             File.WriteAllText(report, JsonUtility.ToJson(reportData, true));
-            Debug.Log("G3_AUDIO_CONFIGURED 43 candidates, Addressable semantic slots, Web DecompressOnLoad, Music/SFX mixer; listening pending.");
+            Debug.Log("G3_AUDIO_CONFIGURED " + checks.Count + " candidates, four aligned adaptive layers, Addressable semantic slots, Web DecompressOnLoad; listening pending.");
         }
     }
 }

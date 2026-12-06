@@ -330,6 +330,7 @@ namespace RHK.Tests.G3
             public Task PrepareAsync(CancellationToken cancellation, IProgress<float?> progress = null)
             { Preparations++;Token = cancellation; Progress = progress; if(FailPreparation)return Task.FromException(new InvalidOperationException("Audio unavailable"));if (!Hold) return Task.CompletedTask; pending = new TaskCompletionSource<bool>(); return pending.Task; }
             public void Complete() { pending?.TrySetResult(true); }
+            public void SetServiceMusic(int activeOrders, float closingProgress) { }
             public void SetStage(GameAudioStage stage) { }
             public void Play(string cue) { Cues.Add(cue); }
             public void SetLevels(float music, float sfx) { }

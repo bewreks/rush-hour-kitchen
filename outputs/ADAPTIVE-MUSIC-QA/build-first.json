@@ -1,0 +1,12 @@
+{
+    "editor": "6000.3.24f1",
+    "result": "Succeeded",
+    "path": "E:\\Work\\rush-hour-kitchen\\work\\g4-web",
+    "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+    "bytes": 99811875,
+    "seconds": 141.86552509999999,
+    "errors": 0,
+    "warnings": 0,
+    "isolatedStorageFailureHarness": false,
+    "developmentBuild": false
+}

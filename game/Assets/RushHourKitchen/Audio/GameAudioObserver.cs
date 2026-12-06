@@ -29,6 +29,8 @@ namespace RHK.Audio
             bool paused = !focused || businessPaused;
             audio.SetSuspended(paused);
             audio.SetStage(snapshot.Phase == ShiftPhase.Closed ? GameAudioStage.Results : snapshot.Phase == ShiftPhase.Running ? GameAudioStage.Service : GameAudioStage.Preparation);
+            audio.SetServiceMusic(snapshot.Phase == ShiftPhase.Running ? snapshot.Orders.Count(o => o.Status == OrderStatus.Active) : 0,
+                snapshot.Phase == ShiftPhase.Running ? Math.Max(0, Math.Min(1, (snapshot.Tick / (float)snapshot.CloseTick - .8f) / .2f)) : 0);
             foreach (var e in snapshot.Events.Where(e => e.Sequence > sequence).OrderBy(e => e.Sequence))
             {
                 sequence = e.Sequence;

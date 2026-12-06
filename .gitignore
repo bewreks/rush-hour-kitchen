@@ -175,3 +175,10 @@ Thumbs.db
 /outputs/GEOMETRY-QA/reduction/*/*-world.png
 !/outputs/GEOMETRY-QA/reduction/*/*.blend
 !/outputs/GEOMETRY-QA/reduction/*/*.glb
+
+# Adaptive music verification, excluding machine logs and generated previews.
+!/outputs/ADAPTIVE-MUSIC-QA/
+/outputs/ADAPTIVE-MUSIC-QA/*
+!/outputs/ADAPTIVE-MUSIC-QA/*.json
+!/outputs/ADAPTIVE-MUSIC-QA/*.xml
+!/outputs/ADAPTIVE-MUSIC-QA/*.md
