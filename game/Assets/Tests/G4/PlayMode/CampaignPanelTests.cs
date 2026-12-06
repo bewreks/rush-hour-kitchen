@@ -523,6 +523,20 @@ namespace RHK.Tests.G4
                 ValidateReferenceScreen(size,1,GamePage.Service);CaptureGuidance(size,"service-"+count);
             }
         }
+        [UnityTest] public IEnumerator KitchenCameraBackgroundIsMaskedOutsideAllFourRoundedCorners()
+        {
+            EquipmentViewport();source.Publish(Data(GamePage.Service,richFixture:true));Create();yield return null;yield return null;yield return new WaitForSecondsRealtime(.2f);yield return null;
+            var area=Root.Q("world-area").worldBound;
+            var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(1280,720,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,1280,720),0,0);image.Apply();RenderTexture.active=previous;
+            try
+            {
+                foreach(var p in new[]{new Vector2(area.xMin+3,area.yMin+3),new Vector2(area.xMax-3,area.yMin+3),new Vector2(area.xMin+3,area.yMax-3),new Vector2(area.xMax-3,area.yMax-3)})
+                    Assert.That(image.GetPixel(Mathf.RoundToInt(p.x),719-Mathf.RoundToInt(p.y)).grayscale,Is.GreaterThan(.4f),"Paper must cover the camera outside the rounded corner at "+p);
+                Assert.That(image.GetPixel(Mathf.RoundToInt(area.center.x),719-Mathf.RoundToInt(area.center.y)).grayscale,Is.LessThan(.1f),"The actual kitchen viewport remains transparent to the camera.");
+                System.IO.Directory.CreateDirectory("../outputs/LESSON-POPUP-QA/ui");System.IO.File.WriteAllBytes("../outputs/LESSON-POPUP-QA/ui/rounded-kitchen-1280x720.png",image.EncodeToPNG());
+            }
+            finally{UnityEngine.Object.Destroy(image);}
+        }
         [UnityTest] public IEnumerator InShiftLessonHighlightsRealControlsAndKeepsKitchenAccessibleWithoutPopup()
         {
             var viewport=new ViewportUiScale(settings);
@@ -533,11 +547,11 @@ namespace RHK.Tests.G4
                 {
                     var lesson=new DecisionLessonView(step,1,"salad",0,beforeSlack:-10,afterSlack:20);source.Publish(Data(GamePage.Service,richFixture:true,lesson:lesson,pause:step==DecisionLessonStep.WatchingQueue||step==DecisionLessonStep.PriorityInFlight?PauseReason.None:PauseReason.Tutorial,decisions:GuidanceForecast(3),closedRecipes:step==DecisionLessonStep.WatchingQueue||step==DecisionLessonStep.ReopenAdmission?new[]{"salad"}:null));
                     if(panel==null)panel=new GamePanel(Root,source,new Audio(),()=>{},()=>{},applyScale:viewport.SetPreferred,campaignActions:flow);yield return null;yield return null;yield return null;
-                    Assert.That(Root.Q("shell-content"),Is.Null,"No isolated lesson popup.");Assert.That(panel.Navigation.IsWorldInputBlocked,Is.False,"Real kitchen controls remain available.");ValidateReferenceScreen(size,1,GamePage.Service);
+                    Assert.That(Root.Q("shell-content"),Is.Null,"No blocking lesson window.");var popup=Root.Q("decision-coach");Assert.That(popup.parent.name,Is.EqualTo("transients-layer"));Assert.That(popup.resolvedStyle.position,Is.EqualTo(Position.Absolute));Assert.That(panel.Navigation.IsWorldInputBlocked,Is.False,"Real kitchen controls remain available.");ValidateReferenceScreen(size,1,GamePage.Service);
                     var targets=Root.Query<Button>(className:"tutorial-target").ToList();bool targetStep=step==DecisionLessonStep.Priority||step==DecisionLessonStep.StopAdmission||step==DecisionLessonStep.ReopenAdmission;Assert.That(targets.Count,Is.EqualTo(targetStep?1:0));
                     if(targetStep)
                     {
-                        var b=targets.Single();var picked=Root.panel.Pick(b.worldBound.center);Assert.That(picked==b||b.Contains(picked),Is.True);Submit(b);
+                        var b=targets.Single();Assert.That(popup.Contains(b),Is.False);Assert.That(popup.worldBound.Overlaps(b.worldBound),Is.False,"Coach must not cover the action it teaches.");var picked=Root.panel.Pick(b.worldBound.center);Assert.That(picked==b||b.Contains(picked),Is.True);Submit(b);
                         Assert.That(source.Actions.Last().Kind,Is.EqualTo(step==DecisionLessonStep.Priority?GameActionKind.TogglePriority:GameActionKind.SetRecipeClosed));if(step!=DecisionLessonStep.Priority)Assert.That(source.Actions.Last().Flag,Is.EqualTo(step==DecisionLessonStep.StopAdmission));
                     }
                     else if(step==DecisionLessonStep.PriorityApplied||step==DecisionLessonStep.Complete){Submit(Root.Q<Button>("decision-coach-next"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.ContinueDecisionLesson));}
@@ -545,6 +559,7 @@ namespace RHK.Tests.G4
                 }
                 Submit(Root.Q<Button>("decision-coach-skip"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.DismissDecisionLesson));source.Publish(Data(GamePage.Service,richFixture:true));yield return null;Assert.That(Displayed(Root.Q("decision-coach")),Is.False);Assert.That(Root.Query<Button>(className:"tutorial-target").ToList(),Is.Empty);
             }
+            source.Publish(Data(GamePage.MainMenu));yield return null;yield return null;Assert.That(Root.Q("decision-coach"),Is.Null,"Leaving the screen disposes its popup.");
         }
         private void CaptureGuidance(Vector2Int size,string name)
         {

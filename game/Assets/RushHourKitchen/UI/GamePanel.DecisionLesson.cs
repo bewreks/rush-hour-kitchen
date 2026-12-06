@@ -6,15 +6,18 @@ namespace RHK.UI
  public sealed partial class GamePanel
  {
   VisualElement decisionCoach,decisionCoachScreen;
+  Controls.AnchoredPopup decisionPopup;
   void RenderDecisionCoach(GameSnapshot state)
   {
-   if(decisionCoachScreen!=screen){decisionCoach=null;decisionCoachScreen=screen;}
+   if(decisionCoachScreen!=screen){decisionCoach=null;decisionPopup=null;decisionCoachScreen=screen;}
    var view=state.Campaign?.DecisionLesson;var coach=decisionCoach;
    if(coach==null&&view!=null)
    {
     coach=decisionCoach=new VisualElement{name="decision-coach"};coach.AddToClassList("decision-coach");var text=new Label{name="decision-coach-text"};coach.Add(text);coach.Add(new Label{name="decision-coach-metric"});var controls=new VisualElement{name="decision-coach-controls"};coach.Add(controls);
     AddButton(controls,"decision-coach-next","",()=>Send(new GameAction(GameActionKind.ContinueDecisionLesson)));
     AddButton(controls,"decision-coach-skip",localization.Text("text.35716d53aa28"),()=>Send(new GameAction(GameActionKind.DismissDecisionLesson)));
+    foreach(var sheet in new[]{"GameScreen","GameFidelity","ReferenceScreens"})coach.styleSheets.Add(UnityEngine.Resources.Load<StyleSheet>(sheet));
+    decisionPopup=new Controls.AnchoredPopup(host.Transients,coach);var ownedPopup=decisionPopup;var ownedScreen=screen;bindings.Own(()=>{ownedPopup.Dispose();if(decisionCoachScreen==ownedScreen){decisionCoach=null;decisionPopup=null;decisionCoachScreen=null;}});
     ApplyReferenceTypography(coach);ReferenceButtons(coach);
    }
    if(coach!=null)coach.style.display=view==null?DisplayStyle.None:DisplayStyle.Flex;
@@ -22,11 +25,11 @@ namespace RHK.UI
    foreach(var button in screen.Query<Button>().ToList()){bool active=button.name==target;if(button.ClassListContains("tutorial-target")!=active){button.EnableInClassList("tutorial-target",active);button.MarkDirtyRepaint();}}
    screen.Q<Button>("pause-shift").SetEnabled(view==null||(state.Shift.PauseReasons&RHK.Core.PauseReason.Tutorial)==0);
    if(view!=null&&state.Error==null&&state.Shift.PauseReasons==RHK.Core.PauseReason.Tutorial)feedback.text="";
+   foreach(var ticket in orderRows.Values)ticket.EnableInClassList("tutorial-order",view!=null&&(view.Step==DecisionLessonStep.Priority||view.Step==DecisionLessonStep.PriorityInFlight)&&ticket.name=="order-"+view.OrderId);
    if(view==null)return;
    bool orderStep=view.Step==DecisionLessonStep.Priority||view.Step==DecisionLessonStep.PriorityInFlight||view.Step==DecisionLessonStep.PriorityApplied;
-   VisualElement owner=orderStep?(orderRows.TryGetValue(view.OrderId,out var row)?row:screen.Q("order-list")):screen.Q("stop-list");
-   if(coach.parent!=owner){coach.RemoveFromHierarchy();if(orderStep&&owner.name!="order-list")owner.Add(coach);else owner.Insert(0,coach);}
-   foreach(var ticket in orderRows.Values)ticket.EnableInClassList("tutorial-order",orderStep&&ticket.name=="order-"+view.OrderId);
+   VisualElement anchor=orderStep?(orderRows.TryGetValue(view.OrderId,out var row)?row:screen.Q(className:"order-heading")):screen.Q<Button>("close-recipe-"+view.RecipeId)??screen.Q("stop-list");
+   decisionPopup.SetAnchor(anchor);
    var metric=coach.Q<Label>("decision-coach-metric");bool predicted=view.Step==DecisionLessonStep.Priority||view.Step==DecisionLessonStep.PriorityInFlight;metric.style.display=predicted?DisplayStyle.Flex:DisplayStyle.None;
    int? now=state.Decisions?.Orders.FirstOrDefault(e=>e.OrderId==view.OrderId)?.SlackTicks;
    metric.text=predicted?localization.Text("text.8ab31e498fff",(view.BeforeSlack??0)/10f,(view.Step==DecisionLessonStep.Priority?view.AfterSlack:now??view.AfterSlack??0)/10f):"";

@@ -1,0 +1,47 @@
+{
+  "files": [
+    {
+      "path": "game/Assets/RushHourKitchen/UI/Controls/HtmlPaperBackground.cs",
+      "sha256": "09c6a2a9b6897b993efa467b23b573fdc108bb5c3e9bc822ee8aac5eb662a20a",
+      "isolatedSha256": "09c6a2a9b6897b993efa467b23b573fdc108bb5c3e9bc822ee8aac5eb662a20a",
+      "matches": true
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/UI/GamePanel.DecisionLesson.cs",
+      "sha256": "169add66f4cd18a553fcf75a25f56bfc91766ab2e6a8782683298937bbeeaabd",
+      "isolatedSha256": "169add66f4cd18a553fcf75a25f56bfc91766ab2e6a8782683298937bbeeaabd",
+      "matches": true
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/UI/GamePanel.Fidelity.cs",
+      "sha256": "40b4a00d4536b5f2186ba16bcb76b3fd53c73144a26631b37ea6fd122fe687a2",
+      "isolatedSha256": "40b4a00d4536b5f2186ba16bcb76b3fd53c73144a26631b37ea6fd122fe687a2",
+      "matches": true
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/UI/Resources/ReferenceScreens.uss",
+      "sha256": "0e6e5dbc03a6b06e5ac788a8455f487d3dc2d7a4d3f30c0e018c49715ca9c26e",
+      "isolatedSha256": "0e6e5dbc03a6b06e5ac788a8455f487d3dc2d7a4d3f30c0e018c49715ca9c26e",
+      "matches": true
+    },
+    {
+      "path": "game/Assets/Tests/G4/PlayMode/CampaignPanelTests.cs",
+      "sha256": "cdeedbb832cda9de868e8fe01996ba54047eea40df169ebe862571812099a1a0",
+      "isolatedSha256": "cdeedbb832cda9de868e8fe01996ba54047eea40df169ebe862571812099a1a0",
+      "matches": true
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/UI/Controls/AnchoredPopup.cs",
+      "sha256": "8eff252b9632cc8fbb667a77f46b9af53095529b3db53972d2037c4f1038ba6e",
+      "isolatedSha256": "8eff252b9632cc8fbb667a77f46b9af53095529b3db53972d2037c4f1038ba6e",
+      "matches": true
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/UI/Controls/AnchoredPopup.cs.meta",
+      "sha256": "6c528048911d344c8e81900164652de48f339e421c5870c9a53a98247ba906c6",
+      "isolatedSha256": "6c528048911d344c8e81900164652de48f339e421c5870c9a53a98247ba906c6",
+      "matches": true
+    }
+  ],
+  "allMatch": true
+}

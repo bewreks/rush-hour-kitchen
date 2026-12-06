@@ -393,3 +393,6 @@
 
 .page-service #order-list.compact-orders .patience-bar .unity-progress-bar__container,
 .page-service #order-list.compact-orders .patience-bar .unity-progress-bar__background { left: 0; right: 0; }
+
+/* Context coach is a floating popup, never a row in the kitchen layout. */
+.decision-coach.anchored-popup { position: absolute; margin: 0; padding: 10px 12px; border-width: 1px; border-color: #cf9a43; border-radius: 10px; background-color: #fff0c8; }

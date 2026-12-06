@@ -182,7 +182,7 @@ namespace RHK.UI
             {
                 var target=window();
                 paper.SetCutout(target!=null&&target.resolvedStyle.display!=DisplayStyle.None
-                    ? (Rect?)paper.WorldToLocal(target.worldBound) : null);
+                    ? (Rect?)paper.WorldToLocal(target.worldBound) : null,target?.resolvedStyle.borderTopLeftRadius??0);
             }
             public void Dispose()
             {
