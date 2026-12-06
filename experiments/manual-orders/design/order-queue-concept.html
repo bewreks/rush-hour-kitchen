@@ -1,0 +1,62 @@
+<style>
+#rhk-queue-concept{--paper:light-dark(#f2e3bf,#332a20);--sheet:light-dark(#fff3d9,#493b2c);--ink:light-dark(#513a29,#f5e5c4);--line:light-dark(#cfac79,#806446);--green:light-dark(#568579,#608f80);--brown:light-dark(#593b27,#281b12);font:14px/1.45 system-ui,sans-serif;color:var(--ink);container-type:inline-size}
+#rhk-queue-concept *{box-sizing:border-box}#rhk-queue-concept button{font:inherit;color:inherit;cursor:inherit}#rhk-queue-concept button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+#rhk-queue-concept .shell{background:var(--paper);border-radius:18px;padding:18px;display:grid;gap:14px}#rhk-queue-concept .header{background:var(--brown);color:#fff0d3;padding:12px 16px;border-radius:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}#rhk-queue-concept .header strong{font-size:18px;font-weight:650;margin-inline-end:auto}#rhk-queue-concept .header button{background:#fff0d3;color:#513a29;border:0;border-radius:9px;padding:8px 14px}
+#rhk-queue-concept .body{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px}#rhk-queue-concept .left{display:grid;gap:12px;align-content:start;min-width:0}#rhk-queue-concept .room{min-height:245px;border-radius:15px;background:light-dark(#e4d1a6,#463a29);padding:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:center}#rhk-queue-concept .room .station{background:light-dark(#d1c5a5,#69614d);border:1px solid var(--line);border-radius:7px;min-height:54px;padding:8px;display:grid;place-items:center;text-align:center;font-size:12px}#rhk-queue-concept .room .hatch{grid-column:2/4}#rhk-queue-concept .room .floor{grid-column:1/-1;text-align:center;color:var(--ink);opacity:.7;padding:15px 0}
+#rhk-queue-concept h3{margin:0;font-size:14px;font-weight:650}#rhk-queue-concept .crew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#rhk-queue-concept .chef{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;display:grid;gap:8px}#rhk-queue-concept .sub{font-size:12px;opacity:.8}#rhk-queue-concept .current{border-bottom:1px solid var(--line);padding-bottom:10px;display:grid;gap:5px}#rhk-queue-concept .bar{height:5px;background:var(--paper);border-radius:4px}#rhk-queue-concept .bar span{display:block;height:100%;background:var(--green);border-radius:4px}#rhk-queue-concept .chips{display:flex;flex-wrap:wrap;gap:5px;min-height:35px}#rhk-queue-concept .chip{padding:5px 8px;background:var(--paper);border:1px solid var(--line);border-radius:7px;font-size:12px}
+#rhk-queue-concept .offer{background:var(--green);border:0;border-radius:8px;color:#fff7e6;padding:8px;font-size:12px}#rhk-queue-concept .offer:disabled{opacity:.55}
+#rhk-queue-concept .side{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;align-content:start;gap:12px;min-width:0}#rhk-queue-concept .incoming{display:grid;gap:7px}#rhk-queue-concept .ticket{background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:10px;text-align:start;width:100%;display:grid;gap:4px}#rhk-queue-concept [aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}#rhk-queue-concept .detail{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}#rhk-queue-concept .detail-buttons{display:flex;flex-wrap:wrap;gap:6px}#rhk-queue-concept .detail-buttons button{padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:var(--paper)}
+#rhk-queue-concept .stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#rhk-queue-concept .stop{display:grid;gap:5px;background:var(--sheet);border:1px solid var(--line);border-radius:9px;padding:9px;font-size:12px;text-align:start}#rhk-queue-concept .status{font-size:12px;min-height:20px}#rhk-queue-concept .note{font-size:12px;opacity:.75}#rhk-queue-concept .wave{font-size:12px;color:var(--ink);border-inline-start:3px solid var(--green);padding-inline-start:8px}
+@container (max-width:700px){#rhk-queue-concept .body{grid-template-columns:1fr}#rhk-queue-concept .incoming{grid-template-columns:repeat(2,minmax(0,1fr))}#rhk-queue-concept .room{min-height:180px}#rhk-queue-concept .shell{padding:12px}}@container (max-width:440px){#rhk-queue-concept .crew,#rhk-queue-concept .stops,#rhk-queue-concept .incoming{grid-template-columns:1fr}#rhk-queue-concept .room{gap:7px;padding:9px}#rhk-queue-concept .header strong{font-size:16px}}
+</style>
+<div id="rhk-queue-concept" aria-label="Макет очередей Rush Hour Kitchen">
+ <main class="shell">
+  <header class="header"><strong>Шеф смены</strong><span>02:45</span><span>Выдано 4 / 6</span><button type="button" class="pause cursor-interaction">Пауза</button></header>
+  <div class="note">Макет · условные заказы и прогнозы · игровая панель не изменена</div>
+  <div class="body">
+   <section class="left" aria-label="Кухня и очереди исполнителей">
+    <div class="room" aria-label="Место кухни на экране"><div class="station hatch">Выдача</div><div class="station">Холодильник</div><div class="station">Разделка</div><div class="station">Плита</div><div class="station">Сборка</div><div class="floor">Кухня остаётся основным рабочим полем</div></div>
+    <h3>Команда и очереди</h3>
+    <div class="crew">
+     <section class="chef" data-chef="anya" aria-label="Очередь Ани"><div><strong>Аня</strong><div class="sub">Холодный · плита ×1,4</div></div><div class="current"><span>Готовит #4 · Салат</span><div class="bar"><span style="width:35%"></span></div><span class="sub">Сборка · ещё ≈8 с · оплата 14 / 14</span></div><div class="sub">Затем, по порядку</div><div class="chips"></div><button type="button" class="offer cursor-interaction"></button></section>
+     <section class="chef" data-chef="timur" aria-label="Очередь Тимура"><div><strong>Тимур</strong><div class="sub">Горячий · плита ×1</div></div><div class="current"><span>Готовит #3 · Бургер</span><div class="bar"><span style="width:65%"></span></div><span class="sub">Плита · ещё ≈12 с · оплата 24 / 24</span></div><div class="sub">Затем, по порядку</div><div class="chips"></div><button type="button" class="offer cursor-interaction"></button></section>
+    </div>
+    <div class="wave">Наплыв через 18 с · преимущественно горячие блюда</div>
+    <div class="stops"><button type="button" class="stop cursor-interaction" data-dish="Суп"><strong>Суп · приём открыт</strong><span>В работе 3 · порций 2</span><span>Ещё заказ ≈77 с · ≈14 / 20</span><span>Остановить приём</span></button><button type="button" class="stop cursor-interaction" data-dish="Бургер"><strong>Бургер · приём открыт</strong><span>В работе 2 · порций 3</span><span>Ещё заказ ≈52 с · ≈24 / 24</span><span>Остановить приём</span></button><button type="button" class="stop cursor-interaction" data-dish="Салат"><strong>Салат · приём открыт</strong><span>В работе 1 · порций 4</span><span>Ещё заказ ≈24 с · ≈14 / 14</span><span>Остановить приём</span></button></div>
+   </section>
+   <aside class="side" aria-label="Неназначенные заказы и детали"><h3>Не назначены <span class="incoming-count">2</span></h3><div class="incoming"></div><section class="detail"><strong class="selection-title">Выбран #8 · Суп</strong><div class="selection-copy sub"></div><div class="detail-buttons"></div></section><div class="sub">Прогноз без будущих заявок. Сравните предложения у поваров.</div></aside>
+  </div>
+  <div class="status" role="status" aria-live="polite">Выбран суп #8. Нажмите предложение у повара, чтобы назначить.</div>
+ </main>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('rhk-queue-concept');
+ const orders={5:{name:'Суп',price:20},6:{name:'Салат',price:14},7:{name:'Бургер',price:24},8:{name:'Суп',price:20},9:{name:'Салат',price:14}};
+ const state={incoming:[8,9],queues:{anya:[5,6],timur:[7]},selected:8,showPayment:true};
+ const offers={8:{anya:[77,14],timur:[54,20]},9:{anya:[24,14],timur:[40,14]},5:{anya:[77,14],timur:[54,20]},6:{anya:[24,14],timur:[40,14]},7:{anya:[64,24],timur:[52,24]}};
+ const q=(s)=>root.querySelector(s),say=(t)=>q('.status').textContent=t;
+ function button(text,action,cls='chip'){const b=document.createElement('button');b.type='button';b.className=cls+' cursor-interaction';b.textContent=text;b.addEventListener('click',action);return b;}
+ function render(){
+  q('.incoming-count').textContent=state.incoming.length;q('.incoming').replaceChildren();
+  for(const id of state.incoming){const b=button('#'+id+' · '+orders[id].name+'\nЖдёт '+(id===8?'4':'2')+' с · до срока '+(id===8?'61':'63')+' с · '+orders[id].price,()=>{state.selected=id;render();},'ticket');b.setAttribute('aria-pressed',String(state.selected===id));q('.incoming').append(b);}
+  if(!state.incoming.length)q('.incoming').textContent='Все заказы назначены';
+  for(const chef of ['anya','timur']){
+   const node=root.querySelector('[data-chef='+chef+']');node.querySelector('.chips').replaceChildren();
+   for(const id of state.queues[chef]){const b=button('#'+id+' '+orders[id].name,()=>{state.selected=id;render();});b.setAttribute('aria-pressed',String(state.selected===id));node.querySelector('.chips').append(b);}
+   const offer=node.querySelector('.offer');const d=offers[state.selected][chef];offer.textContent=(state.incoming.includes(state.selected)?'Назначить':'Переназначить')+' #'+state.selected+' · ≈'+d[0]+' с'+(state.showPayment?' · ≈'+d[1]+' / '+orders[state.selected].price:'');offer.disabled=state.queues[chef].includes(state.selected);
+   offer.onclick=()=>{state.incoming=state.incoming.filter(id=>id!==state.selected);for(const c of ['anya','timur'])state.queues[c]=state.queues[c].filter(id=>id!==state.selected);state.queues[chef].push(state.selected);say('#'+state.selected+' назначен '+(chef==='anya'?'Ане':'Тимуру')+' в конец очереди.');render();};
+  }
+  q('.selection-title').textContent='Выбран #'+state.selected+' · '+orders[state.selected].name;
+  const owner=['anya','timur'].find(c=>state.queues[c].includes(state.selected));q('.selection-copy').textContent=owner?'В очереди '+(owner==='anya'?'Ани':'Тимура')+'. До начала можно изменить порядок или исполнителя.':'Не назначен. Выберите повара по прогнозу выдачи и оплаты.';
+  const actions=q('.detail-buttons');actions.replaceChildren();if(owner){
+   for(const [text,delta] of [['↑ Раньше',-1],['↓ Позже',1]])actions.append(button(text,()=>{const a=state.queues[owner],i=a.indexOf(state.selected),j=i+delta;if(j>=0&&j<a.length){[a[i],a[j]]=[a[j],a[i]];say('Порядок очереди изменён.');render();}}));
+   actions.append(button('Вернуть во входящие',()=>{state.queues[owner]=state.queues[owner].filter(id=>id!==state.selected);state.incoming.push(state.selected);say('Заказ возвращён в неназначенные.');render();}));
+  }
+ }
+ q('.pause').addEventListener('click',()=>{const p=q('.pause');p.textContent=p.textContent==='Пауза'?'Продолжить':'Пауза';say(p.textContent==='Продолжить'?'Пауза. Команды очередей доступны.':'Время продолжается.');});
+ for(const b of root.querySelectorAll('.stop'))b.addEventListener('click',()=>{const closed=b.dataset.closed!=='true';b.dataset.closed=String(closed);b.querySelector('strong').textContent=b.dataset.dish+' · приём '+(closed?'закрыт':'открыт');b.lastElementChild.textContent=closed?'Возобновить приём':'Остановить приём';say('Приём '+b.dataset.dish+' '+(closed?'закрыт. Принятые заказы остаются.':'открыт.'));});
+ render();
+ if(globalThis.Tweak){const tweak=new Tweak({container:root,onChange:render});tweak.addToggle(state,'showPayment',{label:'Оплата в предложениях поваров'});}
+})();
+</script>

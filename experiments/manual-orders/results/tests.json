@@ -134,5 +134,25 @@
   {
     "name": "forecast-does-not-read-hidden-future",
     "passed": true
+  },
+  {
+    "name": "admission-read-only-current-queue",
+    "passed": true
+  },
+  {
+    "name": "manual-lesson-real-assignment-and-skip",
+    "passed": true
+  },
+  {
+    "name": "manual-lesson-wave-and-real-stop-reopen",
+    "passed": true
+  },
+  {
+    "name": "admission-hidden-future-independent",
+    "passed": true
+  },
+  {
+    "name": "manual-lesson-payment-only-after-real-delivery",
+    "passed": true
   }
 ]
