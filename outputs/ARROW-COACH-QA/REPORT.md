@@ -14,3 +14,10 @@
 Браузерный gameplay/слуховая и VM-приёмка не проводятся; пользователь проверяет Web самостоятельно. Native UI-снимки используют независимую read model без 3D-камеры: чёрный центр на них — открытый тестовый viewport.
 
 Снимки: [стрелка приоритета в узком окне](ui/Priority-713x718.png), [стрелка к стоп-листу](ui/StopAdmission-1920x1080.png), [подсказка скрыта во время разгрузки](ui/WatchingQueue-1920x1080.png).
+
+
+## Выпуск
+
+Исходники `9df21ccb810d5b324e1a3c319955d23b14b0361d` запушены в main. Обычная Web-сборка99 816 453байта,127,21с,0errors/0warnings; не development и без storage-failure harness. [Build report](web-build-report.json). Pages commit `f59dde70981acb719d6ba81af235b911aa7a54f2`: [игра](https://bewreks.github.io/rush-hour-kitchen/?v=f59dde70). [Манифест публикации](pages-publication.json).
+
+Доставка12/12файлов подтверждена HTTP размером/SHA256/MIME, включая WASM: [проверка доставки](public-delivery.json). Браузерную игровую проверку выполняет пользователь.
