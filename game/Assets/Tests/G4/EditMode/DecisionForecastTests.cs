@@ -19,7 +19,7 @@ namespace RHK.Tests.G4
  {
   static KitchenLayout Layout()=>new KitchenLayout(10,8,new[]{new ZoneDefinition("zone",Enumerable.Range(0,8).SelectMany(y=>Enumerable.Range(0,10).Select(x=>new Cell(x,y))),new Cell(2,6))},new[]{new StationPlacement("fridge","zone",StationKind.Fridge,new Cell(0,6)),new StationPlacement("prep","zone",StationKind.Prep,new Cell(0,2)),new StationPlacement("stove","zone",StationKind.Stove,new Cell(4,6)),new StationPlacement("assembly","zone",StationKind.Assembly,new Cell(4,1)),new StationPlacement("hatch","zone",StationKind.Hatch,new Cell(6,8))});
   static ShiftSimulation Kernel(string recipe,UpgradeFlags upgrades=UpgradeFlags.None)=>new ShiftSimulation(new ShiftSetup(1,Layout(),new[]{"salad","burger","soup"},new[]{new ChefAssignment("timur","zone",new Cell(4,5)),new ChefAssignment("vera","zone",new Cell(3,5))},new AttemptCheckpoint(220,new[]{"vegetables","greens","bun","meat","broth","cheese"}.Select(id=>new StockItem("zone",id,20)),upgrades),new[]{new DemandRequest(1,1,recipe)},recipes:PlanningRecipes.All,catalogVersion:PlanningRecipes.Version,goal:1,demandVersion:CampaignScenarios.Version));
-  static ShiftSnapshot Queue(KitchenLayout layout,OrderSnapshot[] orders,ChefSnapshot[] chefs=null,TaskSnapshot[] tasks=null,int tick=0,uint seed=1)=>new ShiftSnapshot(1,"forecast-test",tick,ShiftPhase.Running,PauseReason.None,220,0,0,0,0,0,orders.Length,0,orders,orders.Select(o=>new ProductSnapshot(o.Id,ProductLocation.Buffer,"fridge",null,0)),chefs??new[]{new ChefSnapshot("timur","zone",layout.Stations.Single(s=>s.Id=="fridge").Access,0,IdleReason.None)},tasks??Array.Empty<TaskSnapshot>(),Array.Empty<StockBalance>(),layout.Stations,Array.Empty<SimulationEvent>(),1,menu:new[]{"salad","burger","soup"},seed:seed);
+  static ShiftSnapshot Queue(KitchenLayout layout,OrderSnapshot[] orders,ChefSnapshot[] chefs=null,TaskSnapshot[] tasks=null,int tick=0,uint seed=1,long priority=0)=>new ShiftSnapshot(1,"forecast-test",tick,ShiftPhase.Running,PauseReason.None,220,0,0,0,0,0,orders.Length,priority,orders,orders.Select(o=>new ProductSnapshot(o.Id,ProductLocation.Buffer,"fridge",null,0)),chefs??new[]{new ChefSnapshot("timur","zone",layout.Stations.Single(s=>s.Id=="fridge").Access,0,IdleReason.None)},tasks??Array.Empty<TaskSnapshot>(),Array.Empty<StockBalance>(),layout.Stations,Array.Empty<SimulationEvent>(),1,menu:new[]{"salad","burger","soup"},seed:seed);
   static string Canonical(DecisionForecast f)=>string.Join(";",f.Orders.Select(o=>$"{o.OrderId}:{o.MinimumRemainingTicks}:{o.EstimatedFinishTick}:{o.SlackTicks}:{o.Risk}"))+"/"+string.Join(";",f.Workloads.Select(w=>$"{w.ZoneId}:{w.Kind}:{w.WorkTicks}:{w.PendingOperations}:{w.MinimumDrainTicks}"));
   [TestCase("salad",UpgradeFlags.None)] [TestCase("burger",UpgradeFlags.None)] [TestCase("soup",UpgradeFlags.SharpKnife|UpgradeFlags.PowerfulBurner|UpgradeFlags.Assembly|UpgradeFlags.Training)]
   public void SingleOrderForecastMatchesRealNoFutureDeliveryFromMovingAndWorkingSnapshots(string recipe,UpgradeFlags flags)
@@ -54,20 +54,54 @@ namespace RHK.Tests.G4
   }
   [TestCase(2,1,240,240)] [TestCase(2,2,288,144)] [TestCase(1,2,288,288)] public void WorkloadCapacityRequiresBothStationsAndCompatibleChefs(int stations,int chefs,int work,int drain)
   {var load=new StationWorkload("zone",StationKind.Stove,stations,chefs,2,work);Assert.That(load.MinimumDrainTicks,Is.EqualTo(drain));}
-  [Test] public void LessonDemonstratesDeadlineVersusSlackAndStopListTradeoffWithoutCampaignCommands()
-  {var lesson=DecisionLessonExample.Create();Assert.That(lesson.SoupWorkTicks,Is.EqualTo(120));Assert.That(lesson.BurgerWorkTicks,Is.EqualTo(100));Assert.That(lesson.DefaultServed,Is.EqualTo(1));Assert.That(lesson.PriorityServed,Is.EqualTo(2));Assert.That(lesson.SoupDeadlineTicks,Is.LessThan(lesson.BurgerDeadlineTicks));Assert.That(lesson.ExistingWorkTicks,Is.EqualTo(220));Assert.That(lesson.OpenWorkTicks,Is.EqualTo(340));Assert.That(lesson.FutureSoupPrice,Is.EqualTo(20));}
-  [TestCase(false)] [TestCase(true)] public async Task FirstShiftLessonPausesAt35SecondsAndDismissalPreservesOtherPauseReasons(bool skip)
+  [Test] public void AlreadyPinnedRealOrderIsAcknowledgedInsteadOfForcingAnotherPriority()
+  {
+   var layout=Layout();var orders=new[]{new OrderSnapshot(1,"salad","zone",0,650,0,0,OrderStatus.Active),new OrderSnapshot(2,"soup","zone",0,650,0,0,OrderStatus.Active)};var state=Queue(layout,orders,priority:1);string before=state.ToCanonicalString();var lesson=new ShiftDecisionLesson();lesson.Observe(new GameSnapshot(GamePage.Service,state,decisions:new ShiftDecisionEstimator(layout,PlanningRecipes.All).Estimate(state)));Assert.That(lesson.View.Step,Is.EqualTo(DecisionLessonStep.PriorityApplied));Assert.That(lesson.View.OrderId,Is.EqualTo(1));Assert.That(state.ToCanonicalString(),Is.EqualTo(before));
+  }
+  [TestCase("anya")] [TestCase("sonya")] public async Task LessonUsesRealOrdersPriorityAndAdmissionAndFinishesWithRecipeOpen(string chef)
+  {
+   var save=CampaignFixtures.Initial();save.TutorialCompleted=5;save.Plan.Crew[0].ChefId=chef;save.Plan.ConfirmedCrew[0].ChefId=chef;var codec=new JsonCampaignSaveCodec();var repo=new MemoryCampaignRepository{Primary=codec.Encode(save)};
+   using(var c=new CampaignController(repo,codec))
+   {
+    Assert.That((await c.InitializeAsync(CancellationToken.None)).Succeeded,Is.True);
+    async Task Act(GameAction action){var r=await c.ExecuteAsync(action,CancellationToken.None);Assert.That(r.Succeeded,Is.True,action.Kind+":"+r.Failure+":"+r.Detail);}
+    await Act(new GameAction(GameActionKind.Navigate,page:GamePage.Menu));await Act(new GameAction(GameActionKind.Navigate,page:GamePage.Shopping));await Act(new GameAction(GameActionKind.ForecastCart));await Act(new GameAction(GameActionKind.BuyCart));await Act(new GameAction(GameActionKind.Navigate,page:GamePage.Kitchen));await Act(new GameAction(GameActionKind.Start));c.CurrentSession.AdvanceElapsedMilliseconds(0);
+    var seen=new System.Collections.Generic.HashSet<DecisionLessonStep>();int priorityTick=-1,closedTick=-1;string recipe=null;
+    for(int count=0;count<2600&&c.CurrentSession.Snapshot.Shift.Phase==ShiftPhase.Running;count++)
+    {
+     var game=c.CurrentSession.Snapshot;var lesson=game.Campaign.DecisionLesson;
+     if(lesson!=null)
+     {
+      seen.Add(lesson.Step);
+      if(lesson.Step==DecisionLessonStep.Priority)
+      {
+       Assert.That(game.Shift.Orders.Count(o=>o.Status==OrderStatus.Active),Is.GreaterThanOrEqualTo(2));Assert.That(game.Shift.PauseReasons.HasFlag(PauseReason.Tutorial),Is.True);var owned=game.Shift.Tasks.Select(t=>t.Id).ToArray();priorityTick=game.Shift.Tick;
+       await Act(new GameAction(GameActionKind.TogglePriority,lesson.OrderId.ToString()));Assert.That(c.CurrentSession.Snapshot.Shift.PriorityOrderId,Is.EqualTo(lesson.OrderId));CollectionAssert.AreEquivalent(owned,c.CurrentSession.Snapshot.Shift.Tasks.Select(t=>t.Id));
+      }
+      else if(lesson.Step==DecisionLessonStep.PriorityApplied||lesson.Step==DecisionLessonStep.Complete)await Act(new GameAction(GameActionKind.ContinueDecisionLesson));
+      else if(lesson.Step==DecisionLessonStep.StopAdmission)
+      {
+       Assert.That(game.Shift.Tick,Is.GreaterThanOrEqualTo(priorityTick+50));closedTick=game.Shift.Tick;recipe=lesson.RecipeId;var orders=game.Shift.Orders.Select(o=>o.Id).ToArray();await Act(new GameAction(GameActionKind.SetRecipeClosed,recipe,flag:true));Assert.That(c.CurrentSession.Snapshot.Shift.ClosedRecipes,Does.Contain(recipe));CollectionAssert.AreEquivalent(orders,c.CurrentSession.Snapshot.Shift.Orders.Select(o=>o.Id));Assert.That(c.CurrentSession.Snapshot.Shift.PauseReasons.HasFlag(PauseReason.Tutorial),Is.False);
+      }
+      else if(lesson.Step==DecisionLessonStep.ReopenAdmission){Assert.That(game.Shift.Tick,Is.GreaterThanOrEqualTo(closedTick+30));await Act(new GameAction(GameActionKind.SetRecipeClosed,recipe,flag:false));Assert.That(c.CurrentSession.Snapshot.Shift.ClosedRecipes,Does.Not.Contain(recipe));}
+     }
+     c.CurrentSession.AdvanceElapsedMilliseconds(100);
+    }
+    CollectionAssert.AreEquivalent(System.Enum.GetValues(typeof(DecisionLessonStep)),seen);Assert.That(c.CurrentSession.Snapshot.Shift.Phase,Is.EqualTo(ShiftPhase.Closed));Assert.That(c.CurrentSession.Snapshot.Campaign.DecisionLesson,Is.Null);
+   }
+  }
+  [TestCase(false)] [TestCase(true)] public async Task SkipClearsOnlyLessonPauseAndExplicitSkipPreventsLiveLesson(bool skipAtStart)
   {
    var save=CampaignFixtures.Initial();save.TutorialCompleted=5;var codec=new JsonCampaignSaveCodec();var repo=new MemoryCampaignRepository{Primary=codec.Encode(save)};
    using(var c=new CampaignController(repo,codec))
    {
-    Assert.That((await c.InitializeAsync(CancellationToken.None)).Succeeded,Is.True);
+    await c.InitializeAsync(CancellationToken.None);
     async Task Act(GameActionKind kind,GamePage page=GamePage.MainMenu){var r=await c.ExecuteAsync(new GameAction(kind,page:page),CancellationToken.None);Assert.That(r.Succeeded,Is.True,kind+":"+r.Detail);}
-    await Act(GameActionKind.Navigate,GamePage.Menu);if(skip)await Act(GameActionKind.SkipTutorial);await Act(GameActionKind.Navigate,GamePage.Shopping);await Act(GameActionKind.ForecastCart);await Act(GameActionKind.BuyCart);await Act(GameActionKind.Navigate,GamePage.Kitchen);await Act(GameActionKind.Start);
-    c.CurrentSession.AdvanceElapsedMilliseconds(0);for(int i=1;i<=350;i++)c.CurrentSession.AdvanceElapsedMilliseconds(100);
-    var s=c.CurrentSession.Snapshot;if(skip){Assert.That(s.Campaign.DecisionLesson,Is.Null);Assert.That(s.Shift.PauseReasons.HasFlag(PauseReason.Tutorial),Is.False);return;}Assert.That(s.Shift.Tick,Is.EqualTo(350));Assert.That(s.Campaign.DecisionLesson,Is.Not.Null);Assert.That(s.Shift.PauseReasons.HasFlag(PauseReason.Tutorial),Is.True);c.CurrentSession.AdvanceElapsedMilliseconds(40000);Assert.That(c.CurrentSession.Snapshot.Shift.Tick,Is.EqualTo(350));
-    await Act(GameActionKind.LoseFocus);await Act(GameActionKind.OpenSettings);int money=s.Shift.Money;await Act(GameActionKind.DismissDecisionLesson);Assert.That(c.CurrentSession.Snapshot.Shift.PauseReasons,Is.EqualTo(PauseReason.Focus|PauseReason.Settings));Assert.That(c.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(money));Assert.That(c.CurrentSession.Snapshot.Campaign.DecisionLesson,Is.Null);
-    await Act(GameActionKind.CloseSettings);await Act(GameActionKind.Resume);c.CurrentSession.AdvanceElapsedMilliseconds(40100);Assert.That(c.CurrentSession.Snapshot.Campaign.DecisionLesson,Is.Null);
+    await Act(GameActionKind.Navigate,GamePage.Menu);if(skipAtStart)await Act(GameActionKind.SkipTutorial);await Act(GameActionKind.Navigate,GamePage.Shopping);await Act(GameActionKind.ForecastCart);await Act(GameActionKind.BuyCart);await Act(GameActionKind.Navigate,GamePage.Kitchen);await Act(GameActionKind.Start);c.CurrentSession.AdvanceElapsedMilliseconds(0);
+    int notifications=0;Action<GameSnapshot> changed=_=>notifications++;c.CurrentSession.Changed+=changed;for(int frame=0;frame<60;frame++)c.CurrentSession.AdvanceElapsedMilliseconds(0);c.CurrentSession.Changed-=changed;Assert.That(notifications,Is.Zero,"Unchanged frames must not invalidate the UI read model.");
+    for(int tick=0;tick<2400&&c.CurrentSession.Snapshot.Campaign.DecisionLesson==null;tick++)c.CurrentSession.AdvanceElapsedMilliseconds(100);
+    var game=c.CurrentSession.Snapshot;if(skipAtStart){Assert.That(game.Campaign.DecisionLesson,Is.Null);Assert.That(game.Shift.Phase,Is.EqualTo(ShiftPhase.Closed));return;}
+    Assert.That(game.Campaign.DecisionLesson.Step,Is.EqualTo(DecisionLessonStep.Priority));await Act(GameActionKind.LoseFocus);await Act(GameActionKind.OpenSettings);int money=game.Shift.Money;await Act(GameActionKind.DismissDecisionLesson);Assert.That(c.CurrentSession.Snapshot.Shift.PauseReasons,Is.EqualTo(PauseReason.Focus|PauseReason.Settings));Assert.That(c.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(money));Assert.That(c.CurrentSession.Snapshot.Campaign.DecisionLesson,Is.Null);
    }
   }
  }

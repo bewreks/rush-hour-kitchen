@@ -386,3 +386,12 @@
 
 .page-service .order-heading, .decision-legend { flex-shrink: 0; }
 .decision-legend { margin-top: 0; margin-bottom: 0; }
+
+.decision-coach { flex-direction: row; align-items: center; flex-shrink: 0; padding: 5px 7px; margin: 3px 0; background-color: #fff0c8; border-width: 1px; border-color: #cf9a43; border-radius: 7px; }
+#decision-coach-text { white-space: normal; font-size: 13px; flex-grow: 1; flex-shrink: 1; margin: 0 7px 0 0; padding: 0; color: #493326; }
+.game-root .decision-coach Button { min-height: 32px; min-width: 80px; flex-shrink: 0; font-size: 12px; padding: 4px 8px; margin: 0 0 0 5px; }
+.game-root .source-order-ticket Button.tutorial-target { border-color: #d18f20; background-color: #f7dca0; }
+
+.page-service .game-footer, .page-service .stop-list, .page-service .stop-list .game-actions { flex-shrink: 0; }
+
+.page-service .stop-list .game-actions { padding-top: 2px; padding-bottom: 2px; }

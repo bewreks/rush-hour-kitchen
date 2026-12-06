@@ -231,7 +231,7 @@ namespace RHK.UI
                 screen.Q<Button>("pause-shift").text=state.Shift.PauseReasons==PauseReason.None?localization.Text("text.21391816d995"):localization.Text("text.82f90475ec2b");
                 RefreshStationProgress(state);
             }
-            if(state.Campaign!=null)RenderCampaign(state);UpdateReferencePresentation(state);UpdateFidelityPresentation(state);
+            if(state.Campaign!=null)RenderCampaign(state);UpdateReferencePresentation(state);UpdateFidelityPresentation(state);if(state.Page==GamePage.Service)RenderDecisionCoach(state);
         }
         private int QueueFor(GameSnapshot state,StationKind kind)=>state.Shift.Orders.Count(o=>o.Status==OrderStatus.Active&&!state.Shift.Tasks.Any(t=>t.OrderId==o.Id)&&ExpectedStation(state,o)==kind);
         private StationKind ExpectedStation(GameSnapshot state,OrderSnapshot order)

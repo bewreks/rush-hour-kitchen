@@ -88,6 +88,7 @@ namespace RHK.UI.Controls
             p.ArcTo(new Vector2(1.5f,1.5f),new Vector2(13,1.5f),11.5f);
             p.LineTo(new Vector2(w-13,1.5f));
             p.ArcTo(new Vector2(w-1.5f,1.5f),new Vector2(w-1.5f,13),11.5f); p.Stroke();
+            if(button.ClassListContains("tutorial-target")){p.strokeColor=new Color32(209,143,32,255);p.lineWidth=3;Rounded(p,new Rect(1.5f,1.5f,w-3,h-3),11.5f);p.Stroke();}
             if (icon != null) DrawIcon(context,w,h);
         }
 

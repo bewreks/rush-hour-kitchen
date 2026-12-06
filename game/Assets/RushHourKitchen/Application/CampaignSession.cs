@@ -17,8 +17,10 @@ namespace RHK.Application
         private PlanSave nextPlan;
         private GamePage? ownedPage;
         private GamePage resumeOwnedPage;
-        private bool disposed,tutorialVisible,decisionLessonSeen,decisionLessonVisible;
-        internal DecisionLessonView DecisionLesson=>decisionLessonVisible?DecisionLessonExample.Create(owner.WorkPolicy):null;
+        private bool disposed,tutorialVisible;
+        private readonly ShiftDecisionLesson decisionLesson=new ShiftDecisionLesson();
+        private GameSnapshot decisionObserved;
+        internal DecisionLessonView DecisionLesson=>decisionLesson.View;
         private GameSnapshot cached;
         public PlayableSession Core=>editor??active;
         public PlayableSession ActiveCore=>active;
@@ -70,10 +72,12 @@ namespace RHK.Application
                 SelectedUpgrade=flag;Refresh();return Ok();
             }
             if(action.Kind==GameActionKind.DismissDecisionLesson)
-            {if(!decisionLessonVisible)return new CommandResult(FailureCode.InvalidPhase);decisionLessonVisible=false;Core.SetTutorialPause(TutorialVisible);Refresh();return Ok();}
+            {decisionLesson.Skip();Core.SetTutorialPause(TutorialVisible);Refresh();return Ok();}
+            if(action.Kind==GameActionKind.ContinueDecisionLesson)
+            {if(!decisionLesson.Continue())return new CommandResult(FailureCode.InvalidPhase);decisionObserved=null;ObserveDecisionLesson();return Ok();}
             if(action.Kind==GameActionKind.DismissTutorial||action.Kind==GameActionKind.SkipTutorial)
             {
-                tutorialVisible=false;if(action.Kind==GameActionKind.SkipTutorial){context.TutorialCompleted=5;decisionLessonSeen=true;}Core.SetTutorialPause(decisionLessonVisible);Refresh();return Ok();
+                tutorialVisible=false;if(action.Kind==GameActionKind.SkipTutorial){context.TutorialCompleted=5;decisionLesson.Skip();}Core.SetTutorialPause(decisionLesson.NeedsPause);Refresh();return Ok();
             }
             if(context.ResultPending&&action.Kind==GameActionKind.Navigate)
             {
@@ -90,7 +94,7 @@ namespace RHK.Application
             bool leavingCampaign=ownedPage==GamePage.Campaign&&action.Kind==GameActionKind.Navigate;
             var result=Core.Execute(action);
             if(result.Succeeded&&leavingCampaign){ownedPage=null;Refresh();}
-            if(result.Succeeded)AdvanceTutorial(action);
+            if(result.Succeeded){AdvanceTutorial(action);ObserveDecisionLesson();}
             return result;
         }
         internal PlayableSession CreateEditorCandidate(PlanSave plan=null)
@@ -136,7 +140,7 @@ namespace RHK.Application
         private void AdvanceTutorial(GameAction action)
         {
             int next=NextTutorial(action,Core.Snapshot);if(next==context.TutorialCompleted)return;
-            context.TutorialCompleted=next;tutorialVisible=next<5;Core.SetTutorialPause(tutorialVisible||decisionLessonVisible);Refresh();owner.ObserveTutorial(this);
+            context.TutorialCompleted=next;tutorialVisible=next<5;Core.SetTutorialPause(tutorialVisible||decisionLesson.NeedsPause);Refresh();owner.ObserveTutorial(this);
         }
         internal void ReplaceCore(PlayableSession next,CampaignSave newContext,GameAction committedAction)
         {active.Changed-=CoreChanged;active.Dispose();active=next;active.Changed+=CoreChanged;UpdateContext(newContext);tutorialVisible=context.ShiftNumber==1&&context.TutorialCompleted<5;if(next.Snapshot.Shift.Phase==ShiftPhase.Running)next.SetTutorialPause(tutorialVisible);}
@@ -147,9 +151,17 @@ namespace RHK.Application
         public int AdvanceElapsedMilliseconds(long milliseconds)
         {
             if(disposed||ownedPage!=null||editor!=null)return 0;int count=active.AdvanceElapsedMilliseconds(milliseconds);
-            if(!decisionLessonSeen&&context.ShiftNumber==1&&active.Snapshot.Page==GamePage.Service&&active.Snapshot.Shift.Phase==ShiftPhase.Running&&active.Snapshot.Shift.Tick>=350&&!TutorialVisible)
-            {decisionLessonSeen=true;decisionLessonVisible=true;active.SetTutorialPause(true);Refresh();}
+            ObserveDecisionLesson();
             if(active.Snapshot.Shift.Phase==ShiftPhase.Closed)owner.ObserveClosed(this);return count;
+        }
+        private void ObserveDecisionLesson()
+        {
+            if(context.ShiftNumber!=1||TutorialVisible)return;
+            var source=active.Snapshot;if(ReferenceEquals(decisionObserved,source))return;decisionObserved=source;
+            var before=decisionLesson.View;decisionLesson.Observe(source);var after=decisionLesson.View;
+            bool paused=(active.Snapshot.Shift.PauseReasons&PauseReason.Tutorial)!=0;
+            if(paused!=decisionLesson.NeedsPause)active.SetTutorialPause(decisionLesson.NeedsPause);
+            else if(before==null?after!=null:after==null||before.Step!=after.Step||before.OrderId!=after.OrderId||before.RecipeId!=after.RecipeId||before.Declined!=after.Declined)Refresh();
         }
         public PlacementPreview PreviewPlacement(string stationId,Cell anchor,int rotation)
         {

@@ -21,10 +21,10 @@ namespace RHK.Application.Contracts
   public int Tick {get;} public int EventsProcessed {get;} public IReadOnlyList<OrderDecisionEstimate> Orders {get;} public IReadOnlyList<StationWorkload> Workloads {get;}
   public DecisionForecast(int tick,IEnumerable<OrderDecisionEstimate> orders,IEnumerable<StationWorkload> loads,int eventsProcessed=0){Tick=tick;Orders=Array.AsReadOnly(orders.ToArray());Workloads=Array.AsReadOnly(loads.ToArray());EventsProcessed=eventsProcessed;}
  }
+ public enum DecisionLessonStep { Priority, PriorityApplied, StopAdmission, WatchingQueue, ReopenAdmission, Complete }
  public sealed class DecisionLessonView
  {
-  public int SoupWorkTicks {get;} public int BurgerWorkTicks {get;} public int SoupDeadlineTicks=>250;public int BurgerDeadlineTicks=>270;public int BurgerTailTicks=>60;
-  public int DefaultServed {get;} public int PriorityServed {get;} public int ExistingWorkTicks=>SoupWorkTicks+BurgerWorkTicks;public int OpenWorkTicks=>ExistingWorkTicks+SoupWorkTicks;public int FutureSoupPrice {get;}
-  public DecisionLessonView(int soup,int burger,int defaultServed,int priorityServed,int price){SoupWorkTicks=soup;BurgerWorkTicks=burger;DefaultServed=defaultServed;PriorityServed=priorityServed;FutureSoupPrice=price;}
+  public DecisionLessonStep Step {get;} public long OrderId {get;} public string RecipeId {get;} public int Declined {get;}
+  public DecisionLessonView(DecisionLessonStep step,long orderId=0,string recipeId=null,int declined=0){Step=step;OrderId=orderId;RecipeId=recipeId;Declined=declined;}
  }
 }

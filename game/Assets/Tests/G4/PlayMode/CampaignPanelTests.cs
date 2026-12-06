@@ -499,22 +499,27 @@ namespace RHK.Tests.G4
                 ValidateReferenceScreen(size,1,GamePage.Service);CaptureGuidance(size,"service-"+count);
             }
         }
-        [UnityTest] public IEnumerator DecisionLessonIsInteractiveButNeverChangesLivePriorityOrStopList()
+        [UnityTest] public IEnumerator InShiftLessonHighlightsRealControlsAndKeepsKitchenAccessibleWithoutPopup()
         {
             var viewport=new ViewportUiScale(settings);
             foreach(var size in new[]{new Vector2Int(713,718),new Vector2Int(800,600),new Vector2Int(1920,1080)})
             {
                 panel?.Dispose();panel=null;settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;viewport.SetPreferred(1);
-                source.Publish(Data(GamePage.Service,richFixture:true,lesson:DecisionLessonExample.Create(),pause:PauseReason.Tutorial));
-                panel=new GamePanel(Root,source,new Audio(),()=>{},()=>{},applyScale:viewport.SetPreferred,campaignActions:flow);yield return null;yield return null;yield return null;int before=source.Actions.Count;
-                for(int page=0;page<3;page++)
+                foreach(DecisionLessonStep step in System.Enum.GetValues(typeof(DecisionLessonStep)))
                 {
-                    var action=Root.Q<Button>(page==0?"lesson-priority":page==1?"lesson-stop":"lesson-reopen");Assert.That(action,Is.Not.Null);Submit(action);yield return null;yield return null;
-                    Assert.That(source.Actions.Count,Is.EqualTo(before),"Practice must remain local to the example.");
-                    foreach(var b in Root.Q("shell-content").Query<Button>().ToList()){Contained(b.worldBound,Root.worldBound,"lesson button");RequireVisibleGeometry(b,"lesson button");var picked=Root.panel.Pick(b.worldBound.center);Assert.That(picked==b||b.Contains(picked),Is.True,"Lesson buttons remain reachable.");}
-                    CaptureGuidance(size,"lesson-"+page);Submit(Root.Q<Button>("lesson-next"));yield return null;yield return null;
+                    var lesson=new DecisionLessonView(step,1,"salad",0);source.Publish(Data(GamePage.Service,richFixture:true,lesson:lesson,pause:step==DecisionLessonStep.WatchingQueue?PauseReason.None:PauseReason.Tutorial,decisions:GuidanceForecast(3),closedRecipes:step==DecisionLessonStep.WatchingQueue||step==DecisionLessonStep.ReopenAdmission?new[]{"salad"}:null));
+                    if(panel==null)panel=new GamePanel(Root,source,new Audio(),()=>{},()=>{},applyScale:viewport.SetPreferred,campaignActions:flow);yield return null;yield return null;yield return null;
+                    Assert.That(Root.Q("shell-content"),Is.Null,"No isolated lesson popup.");Assert.That(panel.Navigation.IsWorldInputBlocked,Is.False,"Real kitchen controls remain available.");ValidateReferenceScreen(size,1,GamePage.Service);
+                    var targets=Root.Query<Button>(className:"tutorial-target").ToList();bool targetStep=step==DecisionLessonStep.Priority||step==DecisionLessonStep.StopAdmission||step==DecisionLessonStep.ReopenAdmission;Assert.That(targets.Count,Is.EqualTo(targetStep?1:0));
+                    if(targetStep)
+                    {
+                        var b=targets.Single();var picked=Root.panel.Pick(b.worldBound.center);Assert.That(picked==b||b.Contains(picked),Is.True);Submit(b);
+                        Assert.That(source.Actions.Last().Kind,Is.EqualTo(step==DecisionLessonStep.Priority?GameActionKind.TogglePriority:GameActionKind.SetRecipeClosed));if(step!=DecisionLessonStep.Priority)Assert.That(source.Actions.Last().Flag,Is.EqualTo(step==DecisionLessonStep.StopAdmission));
+                    }
+                    else if(step==DecisionLessonStep.PriorityApplied||step==DecisionLessonStep.Complete){Submit(Root.Q<Button>("decision-coach-next"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.ContinueDecisionLesson));}
+                    var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;string target="../outputs/IN-SHIFT-LESSON-QA/ui/";System.IO.Directory.CreateDirectory(target);System.IO.File.WriteAllBytes(target+step+"-"+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);
                 }
-                Assert.That(source.Actions.Count,Is.EqualTo(before+1));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.DismissDecisionLesson));Assert.That(Root.Q("shell-content"),Is.Null);
+                Submit(Root.Q<Button>("decision-coach-skip"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.DismissDecisionLesson));source.Publish(Data(GamePage.Service,richFixture:true));yield return null;Assert.That(Displayed(Root.Q("decision-coach")),Is.False);Assert.That(Root.Query<Button>(className:"tutorial-target").ToList(),Is.Empty);
             }
         }
         private void CaptureGuidance(Vector2Int size,string name)
