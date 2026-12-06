@@ -1,0 +1,1 @@
+<Project><PropertyGroup><BaseOutputPath>../../work/guidance-audit/bin/</BaseOutputPath><BaseIntermediateOutputPath>../../work/guidance-audit/obj/</BaseIntermediateOutputPath><DefaultItemExcludes>$(DefaultItemExcludes);obj/**;bin/**</DefaultItemExcludes></PropertyGroup></Project>

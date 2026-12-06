@@ -7,7 +7,7 @@ using RHK.Kitchen.Contracts;
 namespace RHK.Application.Contracts
 {
     public enum GamePage { MainMenu, Menu, Shopping, Kitchen, Service, Results, Campaign, Upgrades, Recovery }
-    public enum GameActionKind { Navigate, ToggleRecipe, ToggleChef, SetCartQuantity, BuyCart, ForecastCart, Start, TogglePriority, SetRecipeClosed, TogglePause, OpenSettings, CloseSettings, LoseFocus, Resume, SelectStation, PlaceStation, RotateStation, ResetLayout, SelectChef, SelectUpgrade, ConfirmAdvance, InitializeCampaign, NewCampaign, RetryCampaign, RestoreBackup, AcceptNoSave, DismissTutorial, SkipTutorial, RetrySave, BuyEquipment, DeployEquipment, StoreEquipment }
+    public enum GameActionKind { Navigate, ToggleRecipe, ToggleChef, SetCartQuantity, BuyCart, ForecastCart, Start, TogglePriority, SetRecipeClosed, TogglePause, OpenSettings, CloseSettings, LoseFocus, Resume, SelectStation, PlaceStation, RotateStation, ResetLayout, SelectChef, SelectUpgrade, ConfirmAdvance, InitializeCampaign, NewCampaign, RetryCampaign, RestoreBackup, AcceptNoSave, DismissTutorial, SkipTutorial, RetrySave, BuyEquipment, DeployEquipment, StoreEquipment, DismissDecisionLesson }
     public sealed class GameAction
     {
         public GameActionKind Kind { get; }
@@ -85,6 +85,7 @@ namespace RHK.Application.Contracts
         public ShiftReport Report { get; }
         public int ForecastStoveTicks { get; }
         public DemandOutlook DemandOutlook {get;}
+        public DecisionForecast Decisions {get;}
         public CampaignSnapshot Campaign { get; }
         public EquipmentSnapshot Equipment {get;}
         public string KitchenConfigurationId {get;}
@@ -92,9 +93,9 @@ namespace RHK.Application.Contracts
         public int CartCost=>Cart.Sum(i=>i.Price*i.Quantity);
         public GameSnapshot(GamePage page,ShiftSnapshot shift,KitchenLayout layout=null,IEnumerable<RecipeOption> recipes=null,IEnumerable<CrewOption> crew=null,IEnumerable<CartLine> cart=null,
             IEnumerable<string> draftMenu=null,IEnumerable<string> draftCrew=null,IEnumerable<PreparationIssue> issues=null,string selectedStationId=null,string selectedChefId=null,string error=null,
-            bool hasCampaign=false,GamePage continuePage=GamePage.Menu,bool canStart=false,bool cartPaid=false,ShiftSnapshot previousAttempt=null,ShiftReport report=null,int forecastStoveTicks=0,CampaignSnapshot campaign=null,EquipmentSnapshot equipment=null,string kitchenConfigurationId="A",string kitchenConfigurationName=null,DemandOutlook demandOutlook=null)
+            bool hasCampaign=false,GamePage continuePage=GamePage.Menu,bool canStart=false,bool cartPaid=false,ShiftSnapshot previousAttempt=null,ShiftReport report=null,int forecastStoveTicks=0,CampaignSnapshot campaign=null,EquipmentSnapshot equipment=null,string kitchenConfigurationId="A",string kitchenConfigurationName=null,DemandOutlook demandOutlook=null,DecisionForecast decisions=null)
         {
-            DemandOutlook=demandOutlook;Page=page;Shift=shift;Layout=layout;Recipes=Array.AsReadOnly((recipes??Array.Empty<RecipeOption>()).ToArray());Crew=Array.AsReadOnly((crew??Array.Empty<CrewOption>()).ToArray());Cart=Array.AsReadOnly((cart??Array.Empty<CartLine>()).ToArray());
+            Decisions=decisions;DemandOutlook=demandOutlook;Page=page;Shift=shift;Layout=layout;Recipes=Array.AsReadOnly((recipes??Array.Empty<RecipeOption>()).ToArray());Crew=Array.AsReadOnly((crew??Array.Empty<CrewOption>()).ToArray());Cart=Array.AsReadOnly((cart??Array.Empty<CartLine>()).ToArray());
             DraftMenu=Array.AsReadOnly((draftMenu??Array.Empty<string>()).ToArray());DraftCrew=Array.AsReadOnly((draftCrew??Array.Empty<string>()).ToArray());Issues=Array.AsReadOnly((issues??Array.Empty<PreparationIssue>()).ToArray());SelectedStationId=selectedStationId;SelectedChefId=selectedChefId;Error=error;HasCampaign=hasCampaign;ContinuePage=continuePage;CanStart=canStart;CartPaid=cartPaid;PreviousAttempt=previousAttempt;Report=report;ForecastStoveTicks=forecastStoveTicks;Campaign=campaign;Equipment=equipment;KitchenConfigurationId=kitchenConfigurationId;KitchenConfigurationName=kitchenConfigurationName;
         }
     }

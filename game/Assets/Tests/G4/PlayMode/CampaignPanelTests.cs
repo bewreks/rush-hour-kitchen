@@ -425,7 +425,7 @@ namespace RHK.Tests.G4
         }
         [UnityTest] public IEnumerator G4_UI_012_AllCampaignScheduleBoundOrdersRemainVisibleAndTheLastPriorityButtonIsReachable()
         {
-            source.Publish(Data(GamePage.Service,richFixture:true,activeCount:9,shiftMoney:481));Create();var failures=new List<string>();
+            source.Publish(Data(GamePage.Service,richFixture:true,activeCount:9,shiftMoney:481,decisions:GuidanceForecast(9)));Create();var failures=new List<string>();
             Assert.That(Root.Q<Label>("order-count").text,Is.EqualTo("9 в работе"));
             Assert.That(Root.Query<Label>(className:"station-tag").ToList().Count(Displayed),Is.LessThanOrEqualTo(1),"Only the selected relevant station gets a scene callout; the kitchen is not covered with duplicate inspector labels.");
             foreach(var size in new[]{new Vector2Int(1366,768),new Vector2Int(1920,1080),new Vector2Int(1280,720),new Vector2Int(1058,844),new Vector2Int(1024,768)})
@@ -434,7 +434,7 @@ namespace RHK.Tests.G4
                 headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;
                 foreach(float uiScale in new[]{.9f,1f,1.05f})
                 {
-                    settings.scale=uiScale;source.Publish(Data(GamePage.Service,richFixture:true,activeCount:9,shiftMoney:481));yield return null;yield return null;
+                    settings.scale=uiScale;source.Publish(Data(GamePage.Service,richFixture:true,activeCount:9,shiftMoney:481,decisions:GuidanceForecast(9)));yield return null;yield return null;
                     try
                     {
                         ValidateReferenceScreen(size,uiScale,GamePage.Service);
@@ -482,6 +482,44 @@ namespace RHK.Tests.G4
                 yield return null;var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;
                 string target="../outputs/SHIFT-DECISIONS-QA/ui/";System.IO.Directory.CreateDirectory(target);System.IO.File.WriteAllBytes(target+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);
             }
+        }
+        private static DecisionForecast GuidanceForecast(int count)=>new DecisionForecast(600,Enumerable.Range(1,count).Select(i=>new OrderDecisionEstimate(i,100,650+i*10,i==1?-1:i==2?50:200,i==1?DecisionRisk.AtRisk:i==2?DecisionRisk.Tight:DecisionRisk.Comfortable)),new[]{new StationWorkload("kitchen",StationKind.Prep,2,2,6,400),new StationWorkload("kitchen",StationKind.Stove,1,1,3,330),new StationWorkload("kitchen",StationKind.Assembly,1,2,5,220),new StationWorkload("kitchen",StationKind.Fridge,1,2,4,40),new StationWorkload("kitchen",StationKind.Hatch,1,2,9,45)});
+        [UnityTest] public IEnumerator DecisionGuidanceShowsDistinctDeadlineSlackAndLoadWithoutChangingCommands()
+        {
+            var viewport=new ViewportUiScale(settings);
+            foreach(var size in new[]{new Vector2Int(713,718),new Vector2Int(800,600),new Vector2Int(1920,1080)})
+            {
+                panel?.Dispose();settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;viewport.SetPreferred(1);
+                source.Publish(Data(GamePage.Service,richFixture:true,activeCount:9,decisionFixture:true,decisions:GuidanceForecast(9),outlook:CampaignScenarios.Outlook(6,150)));
+                panel=new GamePanel(Root,source,new Audio(),()=>{},()=>{},applyScale:viewport.SetPreferred,campaignActions:flow);yield return null;yield return null;yield return null;
+                Assert.That(Root.Q<Label>("order-forecast-legend").text,Does.Contain("запас"));Assert.That(Root.Q<Label>("station-workloads").text,Does.Contain("≥33"));Assert.That(Root.Q<Label>("station-workloads").tooltip,Does.Contain("станций"));
+                var slack=Root.Query<Label>("order-slack").ToList();Assert.That(slack.Count,Is.EqualTo(9));Assert.That(slack[0].text,Does.Contain("−1с"));Assert.That(slack[0].ClassListContains("slack-risk"),Is.True);Assert.That(slack[1].ClassListContains("slack-tight"),Is.True);
+                foreach(var e in slack){RequireVisibleGeometry(e,"slack");Contained(e.worldBound,Root.worldBound,"slack");Assert.That(e.tooltip,Does.Contain("заявки"));}
+                ValidateReferenceScreen(size,1,GamePage.Service);CaptureGuidance(size,"service");
+            }
+        }
+        [UnityTest] public IEnumerator DecisionLessonIsInteractiveButNeverChangesLivePriorityOrStopList()
+        {
+            var viewport=new ViewportUiScale(settings);
+            foreach(var size in new[]{new Vector2Int(713,718),new Vector2Int(800,600),new Vector2Int(1920,1080)})
+            {
+                panel?.Dispose();panel=null;settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;viewport.SetPreferred(1);
+                source.Publish(Data(GamePage.Service,richFixture:true,lesson:DecisionLessonExample.Create(),pause:PauseReason.Tutorial));
+                panel=new GamePanel(Root,source,new Audio(),()=>{},()=>{},applyScale:viewport.SetPreferred,campaignActions:flow);yield return null;yield return null;yield return null;int before=source.Actions.Count;
+                for(int page=0;page<3;page++)
+                {
+                    var action=Root.Q<Button>(page==0?"lesson-priority":page==1?"lesson-stop":"lesson-reopen");Assert.That(action,Is.Not.Null);Submit(action);yield return null;yield return null;
+                    Assert.That(source.Actions.Count,Is.EqualTo(before),"Practice must remain local to the example.");
+                    foreach(var b in Root.Q("shell-content").Query<Button>().ToList()){Contained(b.worldBound,Root.worldBound,"lesson button");RequireVisibleGeometry(b,"lesson button");var picked=Root.panel.Pick(b.worldBound.center);Assert.That(picked==b||b.Contains(picked),Is.True,"Lesson buttons remain reachable.");}
+                    CaptureGuidance(size,"lesson-"+page);Submit(Root.Q<Button>("lesson-next"));yield return null;yield return null;
+                }
+                Assert.That(source.Actions.Count,Is.EqualTo(before+1));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.DismissDecisionLesson));Assert.That(Root.Q("shell-content"),Is.Null);
+            }
+        }
+        private void CaptureGuidance(Vector2Int size,string name)
+        {
+            var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;
+            string target="../outputs/DECISION-GUIDANCE-QA/ui/";System.IO.Directory.CreateDirectory(target);System.IO.File.WriteAllBytes(target+name+"-"+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);
         }
         private static bool Displayed(VisualElement element)
         {
@@ -900,7 +938,7 @@ namespace RHK.Tests.G4
         private string Text()=>string.Join("\n",Root.Query<Label>().ToList().Select(label=>label.text));
         private static void Submit(VisualElement element)
         {Assert.That(element,Is.Not.Null);using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=element;element.SendEvent(submit);}}
-        private static GameSnapshot Data(GamePage page,CampaignSaveStatus status=CampaignSaveStatus.Ready,UpgradeFlags selected=UpgradeFlags.None,UpgradeFlags owned=UpgradeFlags.None,bool allowed=true,bool hasBackup=false,bool complete=false,TutorialStep tutorial=TutorialStep.Complete,bool tutorialVisible=false,PauseReason pause=PauseReason.None,bool includeResult=true,bool volatileMode=false,string campaignTitle=null,string campaignCondition=null,bool richFixture=false,string selectedStation="fridge",int shiftMoney=74,int activeCount=3,bool cartPaid=false,string[] draftMenu=null,EquipmentSnapshot equipment=null,IEnumerable<PreparationIssue> preparationIssues=null,bool simultaneousWork=false,IEnumerable<string> closedRecipes=null,DemandOutlook outlook=null,bool decisionFixture=false)
+        private static GameSnapshot Data(GamePage page,CampaignSaveStatus status=CampaignSaveStatus.Ready,UpgradeFlags selected=UpgradeFlags.None,UpgradeFlags owned=UpgradeFlags.None,bool allowed=true,bool hasBackup=false,bool complete=false,TutorialStep tutorial=TutorialStep.Complete,bool tutorialVisible=false,PauseReason pause=PauseReason.None,bool includeResult=true,bool volatileMode=false,string campaignTitle=null,string campaignCondition=null,bool richFixture=false,string selectedStation="fridge",int shiftMoney=74,int activeCount=3,bool cartPaid=false,string[] draftMenu=null,EquipmentSnapshot equipment=null,IEnumerable<PreparationIssue> preparationIssues=null,bool simultaneousWork=false,IEnumerable<string> closedRecipes=null,DemandOutlook outlook=null,bool decisionFixture=false,DecisionForecast decisions=null,DecisionLessonView lesson=null)
         {
             var plan=CampaignPlans.Default();var stations=plan.Stations.Select(s=>new StationPlacement(s.Id,s.ZoneId,(StationKind)s.Kind,new Cell(s.X,s.Y),s.Rotation)).ToArray();
             var cells=Enumerable.Range(0,8).SelectMany(y=>Enumerable.Range(0,10).Select(x=>new Cell(x,y)));var layout=new KitchenLayout(10,8,new[]{new ZoneDefinition("kitchen",cells,new Cell(2,0))},stations);
@@ -931,8 +969,8 @@ namespace RHK.Tests.G4
             var people=new[]{new CrewOption("anya","Аня","Холодный · разделка, сборка","chef-prep",RHK.Staff.Contracts.ChefSkill.Cold),new CrewOption("misha","Миша","Холодный · разделка, сборка","chef-prep",RHK.Staff.Contracts.ChefSkill.Cold),new CrewOption("timur","Тимур","Горячий · плита","chef-cook",RHK.Staff.Contracts.ChefSkill.Stove),new CrewOption("vera","Вера","Горячий · плита","chef-cook",RHK.Staff.Contracts.ChefSkill.Stove),new CrewOption("sonya","Соня","Универсал · работа ×1,2","chef-prep",RHK.Staff.Contracts.ChefSkill.Universal),new CrewOption("lev","Лев","Универсал · работа ×1,2","chef-cook",RHK.Staff.Contracts.ChefSkill.Universal)};
             var result=includeResult&&activeCount<=3?new CampaignResultView(new ResultSave{ShiftNumber=complete?6:1,Delivered=complete?14:6,Missed=4,HasDemandBreakdown=decisionFixture,StopListDeclined=decisionFixture?3:0,DemandVersion=decisionFixture?CampaignScenarios.Version:null,PotentialDemand=complete?20:10,Money=74,Stars=1,GoalReached=true,Revenue=84,FixedCosts=50}):null;
             var previous=richFixture&&page==GamePage.Results?new CampaignResultView(new ResultSave{ShiftNumber=1,AttemptId=1,Seed=1,Delivered=6,Missed=4,PotentialDemand=10,Revenue=84,PurchaseCost=30,FixedCosts=50,Money=224,Stars=1,GoalReached=true,DeliveredElapsedTicks=3000,ConsumedIngredientCost=30}):null;
-            var campaign=new CampaignSnapshot(complete||activeCount>3?6:1,campaignTitle??(richFixture?"Ограниченная поставка":"QA вечер"),campaignCondition??(richFixture?"Можно купить не более 5 единиц мяса за подготовку. Остатки прошлой смены доступны.":"QA условие"),potential,goal,isComplete:complete,canReplayCompleted:true,canAdvance:allowed,selectedUpgrade:selected,ownedUpgrades:owned,upgradeQuote:new ResourceQuote(14,60,allowed?14:13,Array.Empty<StockItem>()),saveStatus:status,saveMessage:"Тестовый режим сохранения",tutorial:tutorial,tutorialVisible:tutorialVisible,currentResult:result,hasValidBackup:hasBackup,previousAttempt:previous,isVolatile:volatileMode,shifts:ShiftDefinition.Baseline.Select(d=>new CampaignShiftView(d.Number,d.DemandCount,d.Goal)));
-            return new GameSnapshot(page,shift,layout,recipes,people,richFixture?new[]{new CartLine("vegetables","Овощи",3,4,0),new CartLine("greens","Зелень",2,3,0),new CartLine("bun","Булочка",2,3,0),new CartLine("meat","Мясо",5,3,0),new CartLine("broth","Бульон",4,4,0),new CartLine("cheese","Сыр",4,3,0)}:new[]{new CartLine("vegetables","Овощи",3,0,0)},orderRecipes,new[]{"anya","timur"},issues:preparationIssues,selectedStationId:selectedStation,selectedChefId:"anya",hasCampaign:true,canStart:true,cartPaid:cartPaid,campaign:campaign,equipment:equipment,demandOutlook:outlook);
+            var campaign=new CampaignSnapshot(complete||activeCount>3?6:1,campaignTitle??(richFixture?"Ограниченная поставка":"QA вечер"),campaignCondition??(richFixture?"Можно купить не более 5 единиц мяса за подготовку. Остатки прошлой смены доступны.":"QA условие"),potential,goal,isComplete:complete,canReplayCompleted:true,canAdvance:allowed,selectedUpgrade:selected,ownedUpgrades:owned,upgradeQuote:new ResourceQuote(14,60,allowed?14:13,Array.Empty<StockItem>()),saveStatus:status,saveMessage:"Тестовый режим сохранения",tutorial:tutorial,tutorialVisible:tutorialVisible,currentResult:result,hasValidBackup:hasBackup,previousAttempt:previous,isVolatile:volatileMode,shifts:ShiftDefinition.Baseline.Select(d=>new CampaignShiftView(d.Number,d.DemandCount,d.Goal)),decisionLesson:lesson);
+            return new GameSnapshot(page,shift,layout,recipes,people,richFixture?new[]{new CartLine("vegetables","Овощи",3,4,0),new CartLine("greens","Зелень",2,3,0),new CartLine("bun","Булочка",2,3,0),new CartLine("meat","Мясо",5,3,0),new CartLine("broth","Бульон",4,4,0),new CartLine("cheese","Сыр",4,3,0)}:new[]{new CartLine("vegetables","Овощи",3,0,0)},orderRecipes,new[]{"anya","timur"},issues:preparationIssues,selectedStationId:selectedStation,selectedChefId:"anya",hasCampaign:true,canStart:true,cartPaid:cartPaid,campaign:campaign,equipment:equipment,demandOutlook:outlook,decisions:decisions);
         }
         private sealed class ArtworkSpy : IUiArtwork
         {

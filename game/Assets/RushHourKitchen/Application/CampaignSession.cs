@@ -17,7 +17,8 @@ namespace RHK.Application
         private PlanSave nextPlan;
         private GamePage? ownedPage;
         private GamePage resumeOwnedPage;
-        private bool disposed,tutorialVisible;
+        private bool disposed,tutorialVisible,decisionLessonSeen,decisionLessonVisible;
+        internal DecisionLessonView DecisionLesson=>decisionLessonVisible?DecisionLessonExample.Create(owner.WorkPolicy):null;
         private GameSnapshot cached;
         public PlayableSession Core=>editor??active;
         public PlayableSession ActiveCore=>active;
@@ -45,7 +46,7 @@ namespace RHK.Application
             {
                 if(cached!=null)return cached;var source=Core.Snapshot;var campaign=owner.View(this);
                 return cached=new GameSnapshot(ownedPage??source.Page,source.Shift,source.Layout,source.Recipes,source.Crew,source.Cart,source.DraftMenu,source.DraftCrew,source.Issues,source.SelectedStationId,source.SelectedChefId,LastError??source.Error,
-                    owner.HasCampaign,source.ContinuePage,source.CanStart,source.CartPaid,source.PreviousAttempt,source.Report,source.ForecastStoveTicks,campaign,EquipmentRules.View(context,source,source.Shift.Phase==ShiftPhase.Preparation&&ownedPage==null,source.Shift.Phase==ShiftPhase.Preparation&&ownedPage==null&&editor==null&&!context.ResultPending),CampaignKitchenConfigurations.Id(editor!=null?context.ShiftNumber+1:context.ShiftNumber),CampaignKitchenConfigurations.Name(editor!=null?context.ShiftNumber+1:context.ShiftNumber),source.DemandOutlook);
+                    owner.HasCampaign,source.ContinuePage,source.CanStart,source.CartPaid,source.PreviousAttempt,source.Report,source.ForecastStoveTicks,campaign,EquipmentRules.View(context,source,source.Shift.Phase==ShiftPhase.Preparation&&ownedPage==null,source.Shift.Phase==ShiftPhase.Preparation&&ownedPage==null&&editor==null&&!context.ResultPending),CampaignKitchenConfigurations.Id(editor!=null?context.ShiftNumber+1:context.ShiftNumber),CampaignKitchenConfigurations.Name(editor!=null?context.ShiftNumber+1:context.ShiftNumber),source.DemandOutlook,source.Decisions);
             }
         }
         public CommandResult Execute(GameAction action)
@@ -68,9 +69,11 @@ namespace RHK.Application
                 var flag=(UpgradeFlags)action.Value;if(flag!=UpgradeFlags.None&&flag!=UpgradeFlags.SharpKnife&&flag!=UpgradeFlags.PowerfulBurner&&flag!=UpgradeFlags.Assembly&&flag!=UpgradeFlags.Training||((UpgradeFlags)context.Checkpoint.Upgrades&flag)!=0)return new CommandResult(FailureCode.InvalidData);
                 SelectedUpgrade=flag;Refresh();return Ok();
             }
+            if(action.Kind==GameActionKind.DismissDecisionLesson)
+            {if(!decisionLessonVisible)return new CommandResult(FailureCode.InvalidPhase);decisionLessonVisible=false;Core.SetTutorialPause(TutorialVisible);Refresh();return Ok();}
             if(action.Kind==GameActionKind.DismissTutorial||action.Kind==GameActionKind.SkipTutorial)
             {
-                tutorialVisible=false;if(action.Kind==GameActionKind.SkipTutorial)context.TutorialCompleted=5;Core.SetTutorialPause(false);Refresh();return Ok();
+                tutorialVisible=false;if(action.Kind==GameActionKind.SkipTutorial){context.TutorialCompleted=5;decisionLessonSeen=true;}Core.SetTutorialPause(decisionLessonVisible);Refresh();return Ok();
             }
             if(context.ResultPending&&action.Kind==GameActionKind.Navigate)
             {
@@ -133,7 +136,7 @@ namespace RHK.Application
         private void AdvanceTutorial(GameAction action)
         {
             int next=NextTutorial(action,Core.Snapshot);if(next==context.TutorialCompleted)return;
-            context.TutorialCompleted=next;tutorialVisible=next<5;Core.SetTutorialPause(tutorialVisible);Refresh();owner.ObserveTutorial(this);
+            context.TutorialCompleted=next;tutorialVisible=next<5;Core.SetTutorialPause(tutorialVisible||decisionLessonVisible);Refresh();owner.ObserveTutorial(this);
         }
         internal void ReplaceCore(PlayableSession next,CampaignSave newContext,GameAction committedAction)
         {active.Changed-=CoreChanged;active.Dispose();active=next;active.Changed+=CoreChanged;UpdateContext(newContext);tutorialVisible=context.ShiftNumber==1&&context.TutorialCompleted<5;if(next.Snapshot.Shift.Phase==ShiftPhase.Running)next.SetTutorialPause(tutorialVisible);}
@@ -144,6 +147,8 @@ namespace RHK.Application
         public int AdvanceElapsedMilliseconds(long milliseconds)
         {
             if(disposed||ownedPage!=null||editor!=null)return 0;int count=active.AdvanceElapsedMilliseconds(milliseconds);
+            if(!decisionLessonSeen&&context.ShiftNumber==1&&active.Snapshot.Page==GamePage.Service&&active.Snapshot.Shift.Phase==ShiftPhase.Running&&active.Snapshot.Shift.Tick>=350&&!TutorialVisible)
+            {decisionLessonSeen=true;decisionLessonVisible=true;active.SetTutorialPause(true);Refresh();}
             if(active.Snapshot.Shift.Phase==ShiftPhase.Closed)owner.ObserveClosed(this);return count;
         }
         public PlacementPreview PreviewPlacement(string stationId,Cell anchor,int rotation)

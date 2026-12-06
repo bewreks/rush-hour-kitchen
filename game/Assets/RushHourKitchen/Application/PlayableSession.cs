@@ -104,6 +104,7 @@ namespace RHK.Application
         private StockItem[] CartItems()=>cart.OrderBy(p=>p.Key,StringComparer.Ordinal).Select(p=>new StockItem("kitchen",p.Key,p.Value)).ToArray();
         private CommandResult Apply(ShiftCommandKind kind,string target=null,bool flag=false,PauseReason pause=PauseReason.None,IEnumerable<string> menu=null,IEnumerable<Staff.Contracts.ChefAssignment> crew=null,StationPlacement station=null,IEnumerable<StockItem> items=null,IEnumerable<StationPlacement> layout=null)
             =>simulation.Execute(new ShiftCommand(simulation.Snapshot.AttemptId,++sequence,kind,target,flag,pause,menu,crew,station,items,layout));
+        private ShiftDecisionEstimator decisionEstimator;
         public GameSnapshot Snapshot
         {
             get
@@ -121,7 +122,7 @@ namespace RHK.Application
                 var lines=EconomyRules.Prices.OrderBy(p=>p.Key,StringComparer.Ordinal).Select(p=>new CartLine(p.Key,IngredientNames[p.Key],p.Value,cart[p.Key],state.Stock.Where(s=>s.ZoneId=="kitchen"&&s.IngredientId==p.Key).Sum(s=>s.Available)));
                 return cached=new GameSnapshot(page,state,CurrentLayout,recipes,roster,lines,draftMenu.OrderBy(s=>s,StringComparer.Ordinal),draftCrew,issues,selectedStation,selectedChef,error,hasCampaign,continuePage,
                     state.Phase==ShiftPhase.Preparation&&draftCrew.Count==2&&draftMenu.Count==3&&!issues.Any(i=>i.BlocksStart),state.PurchaseCost>0,previousAttempt,simulation.Report,
-                    forecast==null?0:Catalog.Sum(r=>(forecast.TryGetValue(r.Id,out var n)?n:0)*r.Steps.Where(s=>s.Station==StationKind.Stove).Sum(s=>s.BaseTicks)),demandOutlook:campaignScenario?CampaignScenarios.Outlook(definition.Number,state.Seed,draftMenu,state.Tick):null);
+                    forecast==null?0:Catalog.Sum(r=>(forecast.TryGetValue(r.Id,out var n)?n:0)*r.Steps.Where(s=>s.Station==StationKind.Stove).Sum(s=>s.BaseTicks)),demandOutlook:campaignScenario?CampaignScenarios.Outlook(definition.Number,state.Seed,draftMenu,state.Tick):null,decisions:state.Phase==ShiftPhase.Running?(decisionEstimator??(decisionEstimator=new ShiftDecisionEstimator(CurrentLayout,Catalog,workPolicy))).Estimate(state):null);
             }
         }
         private CommandResult Finish(CommandResult result)

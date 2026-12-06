@@ -224,7 +224,7 @@ namespace RHK.UI
             }
             if(state.Page==GamePage.Service)
             {
-                RenderOrders(state);
+                RenderOrders(state);RenderDecisionForecast(state);
                 foreach(var pair in crewButtons){var chef=state.Shift.Chefs.FirstOrDefault(c=>c.Id==pair.Key);var option=state.Crew.FirstOrDefault(c=>c.Id==pair.Key);pair.Value.text=localization.Text("text.1fd54b926781", (option?.Name??localization.Text("text.76f7f37026c6")), (chef?.TaskId>0?localization.Text("text.0232a305412b"):IdleText(chef?.IdleReason??IdleReason.NoAcceptedOrder)), option?.Skills);pair.Value.EnableInClassList("selected",state.SelectedChefId==pair.Key);}
                 var stopStatus=screen.Q<Label>(className:"stop-list-hint");if(stopStatus!=null){stopStatus.text=StopListStatus(state);stopStatus.tooltip=localization.Text("text.6060f2420b12");}
                 foreach(var id in state.DraftMenu){var recipe=state.Recipes.FirstOrDefault(r=>r.Id==id);screen.Q<Button>("close-recipe-"+id).text=(recipe?.Name??id)+(state.Shift.ClosedRecipes.Contains(id)?localization.Text("text.9f023910f405"):localization.Text("text.87c9e3d56df0"));}
@@ -257,6 +257,7 @@ namespace RHK.UI
                 row.Q<Label>("order-time").text=localization.Text("text.4e3722729b4f", remaining/10f);
                 row.Q<Label>("order-note").text=OrderWaitingText(order);if(dense)row.Q<Label>("order-stage").text+=" · "+OrderWaitingText(order);row.tooltip=OrderWaitingText(order);
                 bool priority=state.Shift.PriorityOrderId==order.Id;var priorityButton=row.Q<Button>();priorityButton.text=priority?localization.Text("text.9bc6e4a80208"):localization.Text("text.0e5ac36d3f46");priorityButton.EnableInClassList("selected",priority);
+                UpdateOrderEstimate(row,order,state);
                 row.Q<ProgressBar>().value=100f*remaining/Math.Max(1,order.DeadlineTick-order.ArrivalTick);
                 row.EnableInClassList("urgent",remaining<100);row.EnableInClassList("warning",remaining>=100&&remaining<200);row.style.width=Length.Percent(100);
             }

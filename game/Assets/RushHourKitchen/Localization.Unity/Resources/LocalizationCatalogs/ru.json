@@ -3494,6 +3494,269 @@
       "sources": [
         "UI/GamePanel.Decisions.cs"
       ]
+    },
+    {
+      "key": "text.968bd8df14fa",
+      "value": "Справа: срок / запас ≈. Без новых заявок.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.50ba351f0e04",
+      "value": "≈{0}{1}с",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.bda050585a00",
+      "value": "—",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.865cff4184cd",
+      "value": "Не успеть",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.0fd13c627925",
+      "value": "Риск",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.f8ff944813a2",
+      "value": "Оценка при текущей очереди: около {0} с до выдачи. Запас до срока: {1} с. Новые заявки, смена приоритета и занятость могут изменить результат.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.52bffca90364",
+      "value": "Даже без очереди нужно не меньше {0} с. Оставшегося срока недостаточно; приоритет не ускоряет операции.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.ad2f1b5a3a2c",
+      "value": "Нет доступной цепочки станций и сотрудников. Проверьте рабочие подходы и цех.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.9fd010b68f16",
+      "value": "Приоритет влияет на следующее свободное назначение. Уже начатая операция не прерывается. Другие заказы могут ждать дольше.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.1d67d300b1b6",
+      "value": "{0}{1}: ≥{2}с",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.b2be77779d74",
+      "value": "{0}: {1} станций, {2} совместимых поваров. Принято этапов: {3}; осталось работы минимум {4} с. Переносы и будущие заявки не включены; повара общие для разных станций.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.e5a536e11347",
+      "value": "Принятая очередь пуста",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.15d351b662b5",
+      "value": "Работа по принятым заказам · минимум: {0}",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.9e88ad5cd2c2",
+      "value": "Зачем менять очередь · {0} из 3",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.641e9c19faca",
+      "value": "Учебная схема одной плиты. Разделка и переносы не показаны. Ваша смена на паузе; пример не меняет её заказы, деньги и продукты.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.e16965b69581",
+      "value": "Учебный пример, не заказы вашей смены. Два уже подготовленных блюда ждут одну плиту. У супа срок 25 с; у бургера — 27 с, но после плиты ему нужно ещё 6 с до выдачи. Перемещения упрощены; эти 6 с проходят вне плиты.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.a98c222f48ed",
+      "value": "На плите: суп — {0} с, бургер — {1} с. Сначала суп: он будет готов на 12-й секунде, а бургер — только на 28-й. Более ранний срок супа скрывает меньший запас у бургера.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.493a4c603e04",
+      "value": "Без приоритета: выдано {0} из 2. Срок бургера истечёт.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.6a109a795578",
+      "value": "Сначала бургер: {0} из 2 заказов успеют. Плита освобождается через {1} с, бургер выдаётся на 16-й секунде, суп — на 22-й. Приоритет меняет следующее назначение, уже начатая операция не прерывается.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.9867c2bbdc1c",
+      "value": "Дать приоритет бургеру",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.8f520334acfc",
+      "value": "Стоп-лист закрывает только будущие заявки. Уже принятые суп и бургер продолжат готовиться. Попробуйте не принимать ещё один суп перед наплывом.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.780273dc9ebb",
+      "value": "Приём открыт: к двум принятым блюдам добавится новый суп. Работа плиты — {0} с.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.2bf46f625c31",
+      "value": "Приём закрыт: два принятых блюда остаются. Работа плиты — {0} с вместо {1} с. Одна новая заявка отклонена; потенциальные {2} денег не заработаны.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.9d7c0286b71d",
+      "value": "Остановить приём супа",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.7e7186ec0370",
+      "value": "Когда очередь разгрузится, проверьте приём. Если оставить блюдо закрытым, новые гости не смогут его заказать — даже у свободной плиты.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.670d7176111d",
+      "value": "Новая заявка после передышки: отклонена, пока приём закрыт.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.61fecccd14f2",
+      "value": "Приём снова открыт: новая заявка может быть принята при наличии продуктов. Для переключения нет штрафа или кулдауна.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.4d5739526fbc",
+      "value": "Возобновить приём супа",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.ea58bb0bc6d4",
+      "value": "Дальше",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.39d4d43b2791",
+      "value": "Вернуться к смене",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.2e307acc5c0d",
+      "value": "Закрыть пример",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.ca79ac4691de",
+      "value": "В своей кухне сравнивайте запас времени заказа и нагрузку станций. Хорошо подготовленная кухня может работать без вмешательства.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs",
+        "UI/GamePanel.Decisions.cs"
+      ]
+    },
+    {
+      "key": "text.32f165898be9",
+      "value": "В очереди есть заказы без выполнимой цепочки",
+      "sources": [
+        "UI/GamePanel.Decisions.cs"
+      ]
     }
   ],
   "assets": [

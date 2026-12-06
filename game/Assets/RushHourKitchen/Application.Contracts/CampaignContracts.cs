@@ -67,16 +67,17 @@ namespace RHK.Application.Contracts
         public string SaveMessage { get; }
         public TutorialStep Tutorial { get; }
         public bool TutorialVisible { get; }
+        public DecisionLessonView DecisionLesson {get;}
         public IReadOnlyList<CampaignResultView> Results { get; }
         public CampaignResultView CurrentResult {get;}
         public CampaignResultView PreviousAttempt {get;}
         public IReadOnlyList<CampaignShiftView> Shifts {get;}
         public CampaignSnapshot(int shiftNumber,string title,string condition,int demandCount,int goal,bool isComplete=false,bool canReplayCompleted=false,bool canAdvance=false,
             UpgradeFlags selectedUpgrade=UpgradeFlags.None,UpgradeFlags ownedUpgrades=UpgradeFlags.None,ResourceQuote upgradeQuote=null,CampaignSaveStatus saveStatus=CampaignSaveStatus.Ready,
-            string saveMessage=null,TutorialStep tutorial=TutorialStep.Complete,bool tutorialVisible=false,IEnumerable<CampaignResultView> results=null,CampaignResultView currentResult=null,bool isEditingNextPlan=false,bool hasValidBackup=false,CampaignResultView previousAttempt=null,bool isVolatile=false,IEnumerable<CampaignShiftView> shifts=null)
+            string saveMessage=null,TutorialStep tutorial=TutorialStep.Complete,bool tutorialVisible=false,IEnumerable<CampaignResultView> results=null,CampaignResultView currentResult=null,bool isEditingNextPlan=false,bool hasValidBackup=false,CampaignResultView previousAttempt=null,bool isVolatile=false,IEnumerable<CampaignShiftView> shifts=null,DecisionLessonView decisionLesson=null)
         {
             IsVolatile=isVolatile||saveStatus==CampaignSaveStatus.Volatile;HasValidBackup=hasValidBackup;IsEditingNextPlan=isEditingNextPlan;ShiftNumber=shiftNumber;Title=title;Condition=condition;DemandCount=demandCount;Goal=goal;IsComplete=isComplete;CanReplayCompleted=canReplayCompleted;CanAdvance=canAdvance;
-            SelectedUpgrade=selectedUpgrade;OwnedUpgrades=ownedUpgrades;UpgradeQuote=upgradeQuote;SaveStatus=saveStatus;SaveMessage=saveMessage;Tutorial=tutorial;TutorialVisible=tutorialVisible;
+            DecisionLesson=decisionLesson;SelectedUpgrade=selectedUpgrade;OwnedUpgrades=ownedUpgrades;UpgradeQuote=upgradeQuote;SaveStatus=saveStatus;SaveMessage=saveMessage;Tutorial=tutorial;TutorialVisible=tutorialVisible;
             Shifts=Array.AsReadOnly((shifts??Array.Empty<CampaignShiftView>()).ToArray());
             PreviousAttempt=previousAttempt;CurrentResult=currentResult;Results=Array.AsReadOnly((results??Array.Empty<CampaignResultView>()).ToArray());
         }

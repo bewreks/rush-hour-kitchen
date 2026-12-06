@@ -1,0 +1,1025 @@
+{
+  "version": "current-queue-events-v1",
+  "cases": 144,
+  "forecasts": 34560,
+  "maxEvents": 23,
+  "maxActiveOrders": 8,
+  "unchangedFinalStates": true,
+  "timing": {
+    "runtime": ".NET 8 local powerful desktop; not Web/VM",
+    "meanMs": 0.03337348090277794,
+    "p95Ms": 0.072,
+    "maxMs": 4.2097,
+    "meanAllocatedBytes": 40776
+  },
+  "inputs": [
+    {
+      "input": "official-shift-1-s1-compact-anya\u002Bsonya-ordinal",
+      "inputHash": "1bd7d387b8e9ed4e1d587d7e5409eb3935d0fe01c832bd43c4910225618f0b97",
+      "finalHash": "d815c16807ba256eecb07d298d1d3cafc90164f229c3b51e506e89aae99cd827",
+      "delivered": 10,
+      "money": 279
+    },
+    {
+      "input": "official-shift-1-s1-compact-anya\u002Btimur-ordinal",
+      "inputHash": "098986568e8c4e2ae40ace305df0ff56dff755095e46e21d73f28b9bbbfd8beb",
+      "finalHash": "0342f342e923d3cef9918b15527be442e435f40b3e04cc0859b873c667b07baf",
+      "delivered": 10,
+      "money": 279
+    },
+    {
+      "input": "official-shift-1-s1-compact-lev\u002Bsonya-ordinal",
+      "inputHash": "ecf7ea2b3011cc3dc70bbf71638ec85982e819d5cd5d2f4baecde7bf5a7a4c80",
+      "finalHash": "3bfda0ec1883c69dbb2b2c12418f550df8039713f8e9cd35e74b95ef8343a085",
+      "delivered": 10,
+      "money": 279
+    },
+    {
+      "input": "official-shift-1-s1-compact-sonya\u002Btimur-ordinal",
+      "inputHash": "abc802b109ac0ff3f82997ad2a4dccb6f26c8ce8794b252c9e5c37802883f485",
+      "finalHash": "91a637367b9cbdd2676f0b7dfde6d5ef296025f62edc3ed9934893052d625d04",
+      "delivered": 10,
+      "money": 279
+    },
+    {
+      "input": "official-shift-1-s1-dispersed-anya\u002Bsonya-ordinal",
+      "inputHash": "042e5caf896356ece7dbef046ce64f41ccdef300bf52cbac1b15d319b9a6ac58",
+      "finalHash": "1795bf9b9ff7042cfc8dff3068aa8ed3440ee69036a21c9022d6b00be5676e50",
+      "delivered": 10,
+      "money": 279
+    },
+    {
+      "input": "official-shift-1-s1-dispersed-anya\u002Btimur-ordinal",
+      "inputHash": "cd1fb8c57d1c912fcdb76fc37da95bedd62d278b443aea0a1e45c6f36c255648",
+      "finalHash": "26a8e643badd6a9f7b8593781a21ed2a54d6ec7f58a1d300a895ca51e0febc94",
+      "delivered": 10,
+      "money": 279
+    },
+    {
+      "input": "official-shift-1-s1-dispersed-lev\u002Bsonya-ordinal",
+      "inputHash": "02045a53d70f8876ae842dbcb08828f83529c89f1e2a9b66d1f77ee7de1b8715",
+      "finalHash": "ee38b3e857094d2388d6dc86d3ba258dc4ee2c11d3b3128ac58642410ceb379a",
+      "delivered": 10,
+      "money": 279
+    },
+    {
+      "input": "official-shift-1-s1-dispersed-sonya\u002Btimur-ordinal",
+      "inputHash": "57048ec550ed4e2bfeca1020c15fd06d8fd4cdfd1eeaecb81a45f186477fd4f9",
+      "finalHash": "dcb54bf426708e13942da8d7e15702c5f585d99bf1c0e3ce8c96191da80178de",
+      "delivered": 10,
+      "money": 279
+    },
+    {
+      "input": "official-shift-1-s101-compact-anya\u002Bsonya-ordinal",
+      "inputHash": "47b52803d85d8f2fc0ab9e0b2b997ee06d11bdbd337fd40bafb3bfcf71c4505d",
+      "finalHash": "beedc288c8ad9fbaba83abc2dfeb0f094ec5872ae751f09f22610cce0ec4f00f",
+      "delivered": 9,
+      "money": 260
+    },
+    {
+      "input": "official-shift-1-s101-compact-anya\u002Btimur-ordinal",
+      "inputHash": "b4a7bcd5a58d7c9fcf5b7975cb1cbd086796fd3333ea216e3aad732733de0ee6",
+      "finalHash": "001c1d78e42ca6ca3c4b33d0d439e3394b6c29644aea0eaa7a4dec3837ff413c",
+      "delivered": 9,
+      "money": 260
+    },
+    {
+      "input": "official-shift-1-s101-compact-lev\u002Bsonya-ordinal",
+      "inputHash": "6c7af1eda882ce553c862326b3ffc483a43f187b9c8ff302e9e02429d6d6d0f5",
+      "finalHash": "2b15777047e5d8bb299e4f65a640e3e0c9e2cd14abf4ab8455dd54a48df57939",
+      "delivered": 10,
+      "money": 286
+    },
+    {
+      "input": "official-shift-1-s101-compact-sonya\u002Btimur-ordinal",
+      "inputHash": "4f1ee351867a94e90f01fa12b0aa2e33d0434c7d6f5bb72f672472789dabd0b0",
+      "finalHash": "1b45b30ba7ec8770899ae4108a030f07d8d50b330b84261546cd64aacdaa28c1",
+      "delivered": 10,
+      "money": 286
+    },
+    {
+      "input": "official-shift-1-s101-dispersed-anya\u002Bsonya-ordinal",
+      "inputHash": "eaca4f75b1d94d61604e27f9e70baed798e5e4f688908840d8e5938f48a790b9",
+      "finalHash": "589fe1510ad5f9f0d8dc920dd507375037caa8dca46b11264c96a8f156e3f273",
+      "delivered": 9,
+      "money": 260
+    },
+    {
+      "input": "official-shift-1-s101-dispersed-anya\u002Btimur-ordinal",
+      "inputHash": "35d7ac928b8df1bf6363708d9909d33db5af26bffbb1fce296a97184fa317ee5",
+      "finalHash": "dfebeb474c6df25e16faf28796f54f3d8f1136fec7eb66dfcad533842ed1a229",
+      "delivered": 9,
+      "money": 260
+    },
+    {
+      "input": "official-shift-1-s101-dispersed-lev\u002Bsonya-ordinal",
+      "inputHash": "c0d6912fc0ef6f69f1f2f246c87995411e243d97fc1519b55f3547d7c9beb5ea",
+      "finalHash": "e2cbfabcda17dab00efd7b1146312fe8fd4c6cd9eccb9fc7d71854be4327be31",
+      "delivered": 10,
+      "money": 286
+    },
+    {
+      "input": "official-shift-1-s101-dispersed-sonya\u002Btimur-ordinal",
+      "inputHash": "b3332396589cae43e7e0a2f4e3b55592763e17a160e33948827e9915b233d007",
+      "finalHash": "51ebe761fbb1e5ec7ae3f9a5e92e0a314c9361513c1be2587ef6bd52527e3766",
+      "delivered": 10,
+      "money": 286
+    },
+    {
+      "input": "official-shift-1-s17-compact-anya\u002Bsonya-ordinal",
+      "inputHash": "e88ee0e8e3bc1baf453ba8a2612847a0a67629e4535393fa4969535e452bb457",
+      "finalHash": "1d1e17bef813a447afbc836fd6b149dd64168c65d867df7c0e54260a39735025",
+      "delivered": 9,
+      "money": 272
+    },
+    {
+      "input": "official-shift-1-s17-compact-anya\u002Btimur-ordinal",
+      "inputHash": "37de517224092671549eba31db30b160306629706fdd590f1d44f5b430faee1e",
+      "finalHash": "0519e535ee031439b41d0cb9598419f0a413547a122fb6b001192e2353f5e353",
+      "delivered": 9,
+      "money": 272
+    },
+    {
+      "input": "official-shift-1-s17-compact-lev\u002Bsonya-ordinal",
+      "inputHash": "52b60625111bda161d66b928d8638ba15f0c435e573910886aaca08b15fde5a0",
+      "finalHash": "e9978f87f74d67e28e49c085a89c4d22ec1d0ff3f0471134a08a478e8ecf0aa9",
+      "delivered": 10,
+      "money": 298
+    },
+    {
+      "input": "official-shift-1-s17-compact-sonya\u002Btimur-ordinal",
+      "inputHash": "d2716ed842f0825bb4524e59cc1bda2587c1bd75f425c23eac8d9183b96054f2",
+      "finalHash": "3eeb25c206f77ed9bd06359f48f3530b86c67b7b03e1a98d7383ae1f94eb7be4",
+      "delivered": 10,
+      "money": 298
+    },
+    {
+      "input": "official-shift-1-s17-dispersed-anya\u002Bsonya-ordinal",
+      "inputHash": "766ff88c49152f868f0e54d18a53d70908b90b8279c8984e3e71271f7a9e9bd6",
+      "finalHash": "37d2aaba0fa0e332f0df171d9dae284b490fa1e8962fff413f10f7923ab282d4",
+      "delivered": 9,
+      "money": 272
+    },
+    {
+      "input": "official-shift-1-s17-dispersed-anya\u002Btimur-ordinal",
+      "inputHash": "4a3046e4b3ba5ab73b2e8c5ed11c5f3356b9ea42ffb00580a9bf0bc95a7d05a6",
+      "finalHash": "d438238783f03fb916f4435b3c70e9f83c4df72575ae7395463acc84aa096c67",
+      "delivered": 9,
+      "money": 272
+    },
+    {
+      "input": "official-shift-1-s17-dispersed-lev\u002Bsonya-ordinal",
+      "inputHash": "680f5859790998cdbd76ef74abae9c860bddc56b0767376b2c548218e7b17d3c",
+      "finalHash": "bbc42fcb1a704e7d3db7c1d492fd41a22fd015e5aa607f8937a6904c9019487f",
+      "delivered": 10,
+      "money": 298
+    },
+    {
+      "input": "official-shift-1-s17-dispersed-sonya\u002Btimur-ordinal",
+      "inputHash": "52f1f1ac7ff017fea00ddab6779c73ca4ca522a1389ae5c930924aa3d6d290c0",
+      "finalHash": "25a8ccfbaa8afd9b1d9b91bc734d2bb8812f639a421940d36b445b9d304dc267",
+      "delivered": 10,
+      "money": 298
+    },
+    {
+      "input": "official-shift-2-s102-compact-anya\u002Bsonya-ordinal",
+      "inputHash": "a8d74a48ef334338520d20c83b6a43b7560e99bc94c8c7e52e04a745d1f512a9",
+      "finalHash": "735df32843e1a1a716fe6958ef38d4d671df825d10c4420436189184b3163843",
+      "delivered": 10,
+      "money": 297
+    },
+    {
+      "input": "official-shift-2-s102-compact-anya\u002Btimur-ordinal",
+      "inputHash": "01febfe68fe1f97dea1795eb868bc896b98106d0043b43c84f7aae5683266449",
+      "finalHash": "6ffe803cfa6367ec3778b084a613f2f0b85060c24fb4ed4d268299a8dec87ea8",
+      "delivered": 11,
+      "money": 323
+    },
+    {
+      "input": "official-shift-2-s102-compact-lev\u002Bsonya-ordinal",
+      "inputHash": "caf4937f01c4236b5af7a559c95c1f5004072426b4ea4c94c732a295ee126f18",
+      "finalHash": "f9af4141d40dcc0ba636d0a2cef482f926740bf0af44dcab0313a97e7b8799db",
+      "delivered": 11,
+      "money": 333
+    },
+    {
+      "input": "official-shift-2-s102-compact-sonya\u002Btimur-ordinal",
+      "inputHash": "fc61295a4a129cac7f25df9d581f07ec3750301291a3d08160893596835571f2",
+      "finalHash": "f462dcda983fc31ccf3b9d5c7b9c022b0f66b8846d2312261d6ee0439043065d",
+      "delivered": 11,
+      "money": 333
+    },
+    {
+      "input": "official-shift-2-s102-dispersed-anya\u002Bsonya-ordinal",
+      "inputHash": "bea2a9ca4cf7985e710e5b97b144495daa322bbd0b8b328ea4ecf70ec3058be0",
+      "finalHash": "d85aa7681e77ec0c1a7daa36749c06eda269512125c90fded5085a16fd2784a3",
+      "delivered": 9,
+      "money": 281
+    },
+    {
+      "input": "official-shift-2-s102-dispersed-anya\u002Btimur-ordinal",
+      "inputHash": "56d586b77a8c92714361d86d4f6a183724b233cf38ce9cca80bdce58ba21e798",
+      "finalHash": "4bb0f82c398e5b5b25f5bd7647731e01e1438140d59837b4a0561fcfb1bc7966",
+      "delivered": 9,
+      "money": 291
+    },
+    {
+      "input": "official-shift-2-s102-dispersed-lev\u002Bsonya-ordinal",
+      "inputHash": "d2273bbce18f33cff83e61b9885bd077cc232c95b65c14de34f73d0d345a3bad",
+      "finalHash": "546a88b7d33bbd6f4af8b2d697e392f6282eb310039ceab5375567947fcb188a",
+      "delivered": 11,
+      "money": 333
+    },
+    {
+      "input": "official-shift-2-s102-dispersed-sonya\u002Btimur-ordinal",
+      "inputHash": "b140b842569a6e9ac760b0c690300009103355244b2ef9fce214aa6dddf1fef0",
+      "finalHash": "56c719a2f7f38414f14cfd0bcbd9de9db6de33ebe608ac2c93e3ac7c6614cd04",
+      "delivered": 10,
+      "money": 307
+    },
+    {
+      "input": "official-shift-2-s18-compact-anya\u002Bsonya-ordinal",
+      "inputHash": "7bbe1b9c294989a333df32750abb97a7b10275cf5709b99eb455c02eda87bc3b",
+      "finalHash": "b56d6c8570b39fb0b2bab369ad10ae45a265e561013d34d63fd4d10e6df7ff0a",
+      "delivered": 10,
+      "money": 299
+    },
+    {
+      "input": "official-shift-2-s18-compact-anya\u002Btimur-ordinal",
+      "inputHash": "0a6d5846526ea8870cc192f1ef3b2f95f4254bf7d87f74091a5e8f3e9974961b",
+      "finalHash": "7185ef601cd3250fcb9df1af5d79199142290a79ab86d4564bea9d9a57cd50d8",
+      "delivered": 11,
+      "money": 321
+    },
+    {
+      "input": "official-shift-2-s18-compact-lev\u002Bsonya-ordinal",
+      "inputHash": "ef23f4bec65297a966fb04aabbe50ea967f34e8b8a27430b5487daf562a8e301",
+      "finalHash": "e2de755ff6d36bd064377eae99fa470e5d9d311ee176dd3921642c6873d9d04b",
+      "delivered": 11,
+      "money": 325
+    },
+    {
+      "input": "official-shift-2-s18-compact-sonya\u002Btimur-ordinal",
+      "inputHash": "db81143d61f7ece59be03649a765f9a7e73413c3890f60448d23e7403a900984",
+      "finalHash": "6f20de3d4a7cacf6559a9680fbdc9d3ccc02aafd938640c5b7d8e00c2e3dd0fb",
+      "delivered": 11,
+      "money": 331
+    },
+    {
+      "input": "official-shift-2-s18-dispersed-anya\u002Bsonya-ordinal",
+      "inputHash": "9bf583fb85941492acb94c2744b5da5844137461b0f40b113e670d40ec06234e",
+      "finalHash": "a36b16711ac94f7572e933a82a72446b5da78bb60b21d558d839229eef464b5f",
+      "delivered": 9,
+      "money": 283
+    },
+    {
+      "input": "official-shift-2-s18-dispersed-anya\u002Btimur-ordinal",
+      "inputHash": "df7cdcef7f4944d5930139d089171b61d9880a6b005f2cc770449f32c664dcd4",
+      "finalHash": "a94d2a45a69e4aeb49862cbd74dc6512a202e1063cbba7ae4fe7cf26355ef0bd",
+      "delivered": 9,
+      "money": 283
+    },
+    {
+      "input": "official-shift-2-s18-dispersed-lev\u002Bsonya-ordinal",
+      "inputHash": "1cf08c445cc12540ea51757f5b10628fa0dc0e05f0deb4c3a2aae47339c175bc",
+      "finalHash": "c8d49838009822f5e152a33931d6aa21d4e818be2db240ee572f5cd7d95bb3d4",
+      "delivered": 10,
+      "money": 309
+    },
+    {
+      "input": "official-shift-2-s18-dispersed-sonya\u002Btimur-ordinal",
+      "inputHash": "b550d679d984a155ba12a0e1e86e5ab2606d8c86cf6f1bb7158223a580c363ae",
+      "finalHash": "bea1e2054c19711895be7f008824a7414f0d97b61ee3e80d3e91103ec60c2e0f",
+      "delivered": 9,
+      "money": 293
+    },
+    {
+      "input": "official-shift-2-s2-compact-anya\u002Bsonya-ordinal",
+      "inputHash": "b670fe75541b307d4919e0f70b53622bae0d8aafed2f2e6928a7de184894a9b8",
+      "finalHash": "caa50f266e6648682b68b4891a9870f87523950879f0673f2721967b0f82c94a",
+      "delivered": 10,
+      "money": 306
+    },
+    {
+      "input": "official-shift-2-s2-compact-anya\u002Btimur-ordinal",
+      "inputHash": "bd73deb75445a59d390ba7b2dd3f57dc5be7c74fa21689ae0fd10445fe3ba8c1",
+      "finalHash": "a7624a2343bb202de1caf0942aab15ece4be4007d1d7453260889d8d528af1e1",
+      "delivered": 10,
+      "money": 306
+    },
+    {
+      "input": "official-shift-2-s2-compact-lev\u002Bsonya-ordinal",
+      "inputHash": "9cd2be4a402cb49e66b4a3bb31f005061bcc9176f72350dfb2e0c922e24e5c04",
+      "finalHash": "dd5ab211511c597d143b30e95341896aa2fbc938b8e7cedf452e379d2a5962fa",
+      "delivered": 10,
+      "money": 306
+    },
+    {
+      "input": "official-shift-2-s2-compact-sonya\u002Btimur-ordinal",
+      "inputHash": "6cc5e6762d1fdd7fab89f47848f64f54f09df09cc21af1009fa63de8aecbf4aa",
+      "finalHash": "9ce0e249a49b4578190112a521f64f37486a04cee2db2d60a69b9fb2f2fc9027",
+      "delivered": 11,
+      "money": 328
+    },
+    {
+      "input": "official-shift-2-s2-dispersed-anya\u002Bsonya-ordinal",
+      "inputHash": "c188dcb0235b9b11f3859948042d9869863a80e207fa83a468de07f852d22f42",
+      "finalHash": "2c0ed2d2320490a9391ac044809e5e03630b4a2b0f2aec972ce23e8c28a7610b",
+      "delivered": 8,
+      "money": 258
+    },
+    {
+      "input": "official-shift-2-s2-dispersed-anya\u002Btimur-ordinal",
+      "inputHash": "fb7a22aed338349249a948959e76c3027cac21a329fa7875a487bb27d80d1d20",
+      "finalHash": "5115faaf8426c66d285de0d83777f1775adde045a3f818336439a72213c9b233",
+      "delivered": 9,
+      "money": 280
+    },
+    {
+      "input": "official-shift-2-s2-dispersed-lev\u002Bsonya-ordinal",
+      "inputHash": "295f3aa90201fc0d2516e40218b5772010a513744b975890c0e65eb8908eb6c0",
+      "finalHash": "3478d46d02f4c86d8849bdd9ddd71e1b162de25ac9fe8ab5bfc035120491390d",
+      "delivered": 10,
+      "money": 306
+    },
+    {
+      "input": "official-shift-2-s2-dispersed-sonya\u002Btimur-ordinal",
+      "inputHash": "e6398ee405425f0384e7bd7f01e5bd7dc253235bfafc686624ff0dc16699f088",
+      "finalHash": "d6a66bc955b4022c98370ba55de70eb455f0647188f2910f3199540ff743f092",
+      "delivered": 9,
+      "money": 284
+    },
+    {
+      "input": "official-shift-3-s103-compact-anya\u002Bsonya-ordinal",
+      "inputHash": "05110fc712b80c568810dae18f09fcabf6e0902d832f54defec824be9abef171",
+      "finalHash": "431c5a31995c65d87abb2651d0d4d36c361be6ce91cc5517016dae1be324507b",
+      "delivered": 10,
+      "money": 307
+    },
+    {
+      "input": "official-shift-3-s103-compact-anya\u002Btimur-ordinal",
+      "inputHash": "5dbe69ee11d92b0ebbed01bf09f6fb978da3952ab46fa2b7879edd14e270e948",
+      "finalHash": "aebd04c6dad095f81b2644725c84422bc83ea95faa517bca262e7767b30fffe0",
+      "delivered": 11,
+      "money": 329
+    },
+    {
+      "input": "official-shift-3-s103-compact-lev\u002Bsonya-ordinal",
+      "inputHash": "1b45b11e5d90a30642b269af97f91a31eac86717fe5e396a2513a12132ef46a1",
+      "finalHash": "74fd58b1215ddd152de7d16be0f8c73f5d1f733fcc0fe737ee6897dd43d47bf0",
+      "delivered": 12,
+      "money": 365
+    },
+    {
+      "input": "official-shift-3-s103-compact-sonya\u002Btimur-ordinal",
+      "inputHash": "4f7b21e1d2551db8fccf377d23a3a697296286c2d6bf87529a7ccb52c37cb0b0",
+      "finalHash": "8560773c93c9500ef6619e1a07a81cedb9c79bfcd58dd83f8af949051cc6f6d4",
+      "delivered": 13,
+      "money": 391
+    },
+    {
+      "input": "official-shift-3-s103-dispersed-anya\u002Bsonya-ordinal",
+      "inputHash": "46992438cac85b2d04907ca5facf62bd5abe34334171e9e7511dbf6403019fb3",
+      "finalHash": "ea879a8e12876ee93033e5fa0480eee3c4598d3f0393102c475c9fe509fcd66a",
+      "delivered": 9,
+      "money": 285
+    },
+    {
+      "input": "official-shift-3-s103-dispersed-anya\u002Btimur-ordinal",
+      "inputHash": "1836215dc2591a176dbf6206a55a913da2072a446df7f8b86084ef609491f6fe",
+      "finalHash": "1fb4ce53aa417145db1a6311bce37fb7d80243ad079d017906970d3f2605d498",
+      "delivered": 9,
+      "money": 285
+    },
+    {
+      "input": "official-shift-3-s103-dispersed-lev\u002Bsonya-ordinal",
+      "inputHash": "365321d5a9da1582298abd073419df3cb4ba1c5d48a36b4d29ff1d510058d20a",
+      "finalHash": "fdf07ed196be4b6b55e406c5c10b372d389528f7e6f11993e536e36a328512f0",
+      "delivered": 10,
+      "money": 317
+    },
+    {
+      "input": "official-shift-3-s103-dispersed-sonya\u002Btimur-ordinal",
+      "inputHash": "7a06760d094ae8c983d2e7bedfd2c930bcc172612a2719a42a9eddf2096235fe",
+      "finalHash": "a43457df768b4acc83a34ef70a5bf401c7f351184de3b5b5783c13567e711659",
+      "delivered": 11,
+      "money": 329
+    },
+    {
+      "input": "official-shift-3-s19-compact-anya\u002Bsonya-ordinal",
+      "inputHash": "6a51d95adbc2294710bd057b98db2349dc2e76aafbd2221b0c59174dc5eb08af",
+      "finalHash": "efbc8e32735aa4f78052a9a31c7cca66f5d0a55c3c6d96f16b515bf7415b8505",
+      "delivered": 11,
+      "money": 331
+    },
+    {
+      "input": "official-shift-3-s19-compact-anya\u002Btimur-ordinal",
+      "inputHash": "ed2816e1862bf66a101cb28e8efab419570f40b09c8ddd2e9da3c9e1989cc0c3",
+      "finalHash": "bc8749a8aa65495fd4467e10db323cc215db3a0b88b52ab899c29248f384f01b",
+      "delivered": 12,
+      "money": 349
+    },
+    {
+      "input": "official-shift-3-s19-compact-lev\u002Bsonya-ordinal",
+      "inputHash": "9513ab79e0a73ed884864def16a16c79fede7799c058b0eeabb051c5d2282f6b",
+      "finalHash": "749f959aeb6bc0426a9031912a72a65c9a33a127ef1e8e9e0f02ff5012417bdc",
+      "delivered": 12,
+      "money": 357
+    },
+    {
+      "input": "official-shift-3-s19-compact-sonya\u002Btimur-ordinal",
+      "inputHash": "933f2039d4c21df94f59e5a0cecd6f02f15754ea6be3ecc0bf360276aaa7c531",
+      "finalHash": "7d928f5fd18411ce4b61f2fea7ca609a2857d877912f899cabced419f94b9d3c",
+      "delivered": 12,
+      "money": 353
+    },
+    {
+      "input": "official-shift-3-s19-dispersed-anya\u002Bsonya-ordinal",
+      "inputHash": "ecb240eaabba8a8c636fb981eade65921d1228dede3751de4d4fc984d60c7c48",
+      "finalHash": "f5e7a900a2bfde09dacdaecf7bd7c9be26d7888bb46df3913da028f260ce911a",
+      "delivered": 10,
+      "money": 309
+    },
+    {
+      "input": "official-shift-3-s19-dispersed-anya\u002Btimur-ordinal",
+      "inputHash": "65f1d2783aef96d10b4460e8572a3bda676ff4aeb538acd41f021b86801011fc",
+      "finalHash": "e94eb3d2dc711ca2b7c8dbd4447d1f93ce780b68e83139df0fa929db031a3f25",
+      "delivered": 10,
+      "money": 305
+    },
+    {
+      "input": "official-shift-3-s19-dispersed-lev\u002Bsonya-ordinal",
+      "inputHash": "8569ebf580a7ece30fcf7e6ee392956a2134860bbc79fbbeeac1c02b3f1819f6",
+      "finalHash": "ecaef6dd024fce7f4fea086f09eabbeb8332d7f684e59bd5813a3b5fd80500bf",
+      "delivered": 11,
+      "money": 327
+    },
+    {
+      "input": "official-shift-3-s19-dispersed-sonya\u002Btimur-ordinal",
+      "inputHash": "115b051abf57cc5315e0bdd3fa0a5f1993cc3054a60253d23ae3e71048719fae",
+      "finalHash": "d0591c5ba945c6c99ded493d0bacf3ff2ee31f423b37605d490a0d3e0d1fe346",
+      "delivered": 11,
+      "money": 341
+    },
+    {
+      "input": "official-shift-3-s3-compact-anya\u002Bsonya-ordinal",
+      "inputHash": "6d61eecb2b6574c6ade63b6bad8701308eb816cbad80f55e10f394085dafcd58",
+      "finalHash": "e371dbbd418d8a41e29a5a8433c53d285c5c5579893a3ec071f1ec27f1077476",
+      "delivered": 11,
+      "money": 323
+    },
+    {
+      "input": "official-shift-3-s3-compact-anya\u002Btimur-ordinal",
+      "inputHash": "1503d6afac93b8adb6c08a8e872c51ec52c24347d77894d04f73844e76a32e1e",
+      "finalHash": "c44f0aa554e71e00bb626b2fed1c8f83855150ff9adc152a05615da7d071601d",
+      "delivered": 12,
+      "money": 345
+    },
+    {
+      "input": "official-shift-3-s3-compact-lev\u002Bsonya-ordinal",
+      "inputHash": "8faf4067d5afd85d72a1284ba5571409823aa924a73babf33b88a9d48c16ce1d",
+      "finalHash": "e3fcddcde9f17a29848d6f92f618f0a2d4486822e154a232b7e901b5b97af683",
+      "delivered": 13,
+      "money": 371
+    },
+    {
+      "input": "official-shift-3-s3-compact-sonya\u002Btimur-ordinal",
+      "inputHash": "bc345ca4dbae0240bc791b5f3df1265dc095d2a5a97ec31291b26ed72c0272e5",
+      "finalHash": "6b72def0aa4b435041b1c70a59660db3d78b64f602f29f53aad2fa7c0112c1d0",
+      "delivered": 12,
+      "money": 349
+    },
+    {
+      "input": "official-shift-3-s3-dispersed-anya\u002Bsonya-ordinal",
+      "inputHash": "b2896521704b7a023994db1ce6a8632ead11cbd028dcca9e42cee65efb346612",
+      "finalHash": "3d60d88d8a927b4d9c00080f748e5efee7ceff1de1261a77bf59ad2a7246b6ef",
+      "delivered": 10,
+      "money": 297
+    },
+    {
+      "input": "official-shift-3-s3-dispersed-anya\u002Btimur-ordinal",
+      "inputHash": "2b3e76416a40c374bbe94d8cce2211688dad9eb8c04d5b14bf921c0f90fd9f0c",
+      "finalHash": "f368015f4c85a9fdebdde4eebd75c7e4b59865f3df6a5b1a54f10e139fbe5693",
+      "delivered": 10,
+      "money": 297
+    },
+    {
+      "input": "official-shift-3-s3-dispersed-lev\u002Bsonya-ordinal",
+      "inputHash": "3d5e9cb287522d3f916e2aa4cc2722fbe8e97d61fa465919fafa8d821c6367bb",
+      "finalHash": "00fc5ce8fdbd80a5f78a01333b92e07f13561bb5ccc3ad0de68a4e4cf72851eb",
+      "delivered": 11,
+      "money": 323
+    },
+    {
+      "input": "official-shift-3-s3-dispersed-sonya\u002Btimur-ordinal",
+      "inputHash": "ebc12436562c8ac572b1352d646ca9cf19bcd1713e38cd9a6a7665ee90750b5c",
+      "finalHash": "98d55f409d5427beaa6e5bcc079b0a35ba0bdb1f5b8a5c7443aabbf0bc5f63e3",
+      "delivered": 11,
+      "money": 323
+    },
+    {
+      "input": "official-shift-4-s104-compact-anya\u002Bsonya-ordinal",
+      "inputHash": "e8d3354f44ceb3541409b3210f893e71e8eb3cdce34561f51cdda8b693929805",
+      "finalHash": "fb2b064f2e0617b1dca3ac15c7a07daad35652ebe437a4837e7a010c51fc72ea",
+      "delivered": 12,
+      "money": 429
+    },
+    {
+      "input": "official-shift-4-s104-compact-anya\u002Btimur-ordinal",
+      "inputHash": "aa23459904c3e52d9ffe3ef264a46610e05316646a58429abe6f9cfb2d8e8e68",
+      "finalHash": "4b1bc4d4c2e642f4f95dcf3e18279eab03520797848faf5dd8a33cc4c2776fba",
+      "delivered": 12,
+      "money": 429
+    },
+    {
+      "input": "official-shift-4-s104-compact-lev\u002Bsonya-ordinal",
+      "inputHash": "10fa3484e6ae65922e5227eeea8c98b576313f3ac4c7a6d28a931415872043a0",
+      "finalHash": "ac99f4c6c3691e3ad11bf626946d3eeeecf4c4968f5da3770b94ea4ddb6295ff",
+      "delivered": 12,
+      "money": 429
+    },
+    {
+      "input": "official-shift-4-s104-compact-sonya\u002Btimur-ordinal",
+      "inputHash": "00ca02fe0b6344b0632d2851a7ac447ed5cc3afc188b6456e576ff045a61a463",
+      "finalHash": "9367c9d5ff427423d3350c493c97138f650046646b9f5032f98b1e7c7dbe1f13",
+      "delivered": 13,
+      "money": 455
+    },
+    {
+      "input": "official-shift-4-s104-dispersed-anya\u002Bsonya-ordinal",
+      "inputHash": "0c3caa89c7b598ad5eb1059e56f0c348542ac83cd64f60dbdf5c89a8f3dacd89",
+      "finalHash": "1846e7ae47e5d690cd1a2fc75e4447e25c9c813b6cd3ab962686061a9f601254",
+      "delivered": 10,
+      "money": 381
+    },
+    {
+      "input": "official-shift-4-s104-dispersed-anya\u002Btimur-ordinal",
+      "inputHash": "1629e530fd6ff6e8091d46b8b80f77daab90829c9c7f7a3650c4eb47f249e044",
+      "finalHash": "91ca6b244b2845fca1ce60ac107572aaf28ebd1cf03065e7dfdd6319ce003a2a",
+      "delivered": 10,
+      "money": 387
+    },
+    {
+      "input": "official-shift-4-s104-dispersed-lev\u002Bsonya-ordinal",
+      "inputHash": "2f4a6d7299f26ec22e1152ad5ce02723a64777c5a7c2d741f53c1f59a11058e3",
+      "finalHash": "fd8de4a1554459ea7b619ba751bba241a498ceccf51a713a95fb5156eee7001f",
+      "delivered": 11,
+      "money": 417
+    },
+    {
+      "input": "official-shift-4-s104-dispersed-sonya\u002Btimur-ordinal",
+      "inputHash": "f74fda936df8206133ccdd10ed4e09e2456add17798973533ab52a7091db710f",
+      "finalHash": "9ea264a058cc2547e79c3ae49786f4db145c1e692c339ce4d13a5b8db2bed8bf",
+      "delivered": 11,
+      "money": 407
+    },
+    {
+      "input": "official-shift-4-s20-compact-anya\u002Bsonya-ordinal",
+      "inputHash": "435536d58878c7d4034818c1c6f529122e441fd51743273ca757e58831a5471d",
+      "finalHash": "6efde1a33698db74bdfdccd02671ae5dbd56d463eb980dd9c332e45a25669353",
+      "delivered": 12,
+      "money": 427
+    },
+    {
+      "input": "official-shift-4-s20-compact-anya\u002Btimur-ordinal",
+      "inputHash": "b1f0fe74b54597c65602251ca08d83b8874c4f7b2d61c19a7db68a2927b323fc",
+      "finalHash": "2c1c241b47597e6a3b4f4a99bb0dcdac8dccd06cd0c0c51e9e3dbd7207dfca62",
+      "delivered": 13,
+      "money": 453
+    },
+    {
+      "input": "official-shift-4-s20-compact-lev\u002Bsonya-ordinal",
+      "inputHash": "59589cc719d76387770ebb91fe336630c81fbb6da4007be2d1cfc1cd0cc36e32",
+      "finalHash": "88a524ab86e010b7354112b52eae88690743f7587ab3f3a851cc560689ee6a08",
+      "delivered": 13,
+      "money": 457
+    },
+    {
+      "input": "official-shift-4-s20-compact-sonya\u002Btimur-ordinal",
+      "inputHash": "3db41c5e0565b200c234d9347ca5ed6a3bff15d4ffa65fff13da22297bcbbeb9",
+      "finalHash": "e58fbb15ead11fe08fde2e95ae3f8ec1e2048b4a590c77f3d7229dfe49cd262b",
+      "delivered": 12,
+      "money": 431
+    },
+    {
+      "input": "official-shift-4-s20-dispersed-anya\u002Bsonya-ordinal",
+      "inputHash": "0aa3e02b16db6268013d424bbfac1246413a2c204f91c5d11cbd0826ea928495",
+      "finalHash": "248f2c40a66530e39f0112f7fc31e804247cd4ce177a415249b27c72508a6631",
+      "delivered": 9,
+      "money": 361
+    },
+    {
+      "input": "official-shift-4-s20-dispersed-anya\u002Btimur-ordinal",
+      "inputHash": "efc690adc65d8a367e3c71077ec353e690be0f4db5037a5c4af81a708d50105a",
+      "finalHash": "7544d6cf04355178e40c7bb13f23674ab3b66f5e0ebb5e2890f287ec23de1822",
+      "delivered": 11,
+      "money": 405
+    },
+    {
+      "input": "official-shift-4-s20-dispersed-lev\u002Bsonya-ordinal",
+      "inputHash": "c87ca420e730312b9c552def68f3c5e5f22ea8bef270656df020e9cfa2ceae92",
+      "finalHash": "13f8ca527a63496b79171d2c89a43a1ecd4ce5feb36253121d7fad3c8e7233b7",
+      "delivered": 10,
+      "money": 379
+    },
+    {
+      "input": "official-shift-4-s20-dispersed-sonya\u002Btimur-ordinal",
+      "inputHash": "2cd40002275fb1fb282ddefedc317cd491a7a2d0be225204d360e71cb67039c9",
+      "finalHash": "6fce07fabbadd781863c21db57b90cd18ea15d5ef0fed3325d190c854519ca70",
+      "delivered": 11,
+      "money": 409
+    },
+    {
+      "input": "official-shift-4-s4-compact-anya\u002Bsonya-ordinal",
+      "inputHash": "25af7afa7077effbd878b59744c5eac545cffb38f8d90c62f36ff3f01d1c353c",
+      "finalHash": "0cfaf2602b823f414feefdbeb32a709b47ca9f84f722472872a3ac0c1874067e",
+      "delivered": 13,
+      "money": 445
+    },
+    {
+      "input": "official-shift-4-s4-compact-anya\u002Btimur-ordinal",
+      "inputHash": "f7f8493698c0f07418149c1057825c12282b8c9510d278abb01da666caa9b3f7",
+      "finalHash": "6c0c0b72a3b218317351e40422363c9c368e2be59e0b21193ad53e34a7c58f94",
+      "delivered": 14,
+      "money": 461
+    },
+    {
+      "input": "official-shift-4-s4-compact-lev\u002Bsonya-ordinal",
+      "inputHash": "bda1921179110d9c3e02768f3a86d7f41b82d32ddaf46016158207c60b8b5a4e",
+      "finalHash": "4240f9969fafa72a153d904dba9ec86fd6fb34ebe85163753dc3f2b838b2fa7f",
+      "delivered": 13,
+      "money": 445
+    },
+    {
+      "input": "official-shift-4-s4-compact-sonya\u002Btimur-ordinal",
+      "inputHash": "9581a20608e5b7d6179bcab5ebf61b29e8f6f9b08eb1ff4fe4d252a4fe2d4993",
+      "finalHash": "2497d772fb2282170b5d3c96c482471fcd8078e8a1496cf121660129e983d733",
+      "delivered": 12,
+      "money": 423
+    },
+    {
+      "input": "official-shift-4-s4-dispersed-anya\u002Bsonya-ordinal",
+      "inputHash": "fdfc843f1c48c755ce2dd71eb87d9cfa26de4e32d0608927e2af65acc584b7ed",
+      "finalHash": "1dba982233fe921bca61eefba97df037e9c58968d4b0665b94ff82c8b08b53aa",
+      "delivered": 11,
+      "money": 405
+    },
+    {
+      "input": "official-shift-4-s4-dispersed-anya\u002Btimur-ordinal",
+      "inputHash": "2787633b73f182cfb338e87abbc7866d5c2a8717b5c49065f1e38a9065398fcd",
+      "finalHash": "b88dee7451af51c5e76cc76891a3383d36efcbf143553070e00e2158c7a8e2ff",
+      "delivered": 10,
+      "money": 383
+    },
+    {
+      "input": "official-shift-4-s4-dispersed-lev\u002Bsonya-ordinal",
+      "inputHash": "1f934ff9ad4fb6807728996f9d401049afe970a1cb8f081f330f714eb8f69584",
+      "finalHash": "486ec6d8c1d6b6efc824425d4e8093c68ba1cd12e8fc380bf0d201fbb131280a",
+      "delivered": 11,
+      "money": 407
+    },
+    {
+      "input": "official-shift-4-s4-dispersed-sonya\u002Btimur-ordinal",
+      "inputHash": "abee39f01b5fc61390279251e5630cbbbf52f18bd326c6fb2247b9a4dff3a370",
+      "finalHash": "a20a224f5d0c344dd967be6971eea9a90768660a3d46e53f941018d9a1704a62",
+      "delivered": 12,
+      "money": 423
+    },
+    {
+      "input": "official-shift-5-s105-compact-anya\u002Bsonya-ordinal",
+      "inputHash": "2a9c3eb05e52dcad02e475a70e9e80d8de8709668712aeca59906af76e091062",
+      "finalHash": "8492f7dbd7b40b9a3ac43e624ed7711c3650cf50ee0221d68eeb4fac024cd17d",
+      "delivered": 18,
+      "money": 471
+    },
+    {
+      "input": "official-shift-5-s105-compact-anya\u002Btimur-ordinal",
+      "inputHash": "7c49f5a4649dc3057ca40fe9cd74c1b34fcf99d9a95383494b27c3a4453858b7",
+      "finalHash": "489b269b10507819ffc18222bb13b1ef337784ba369000cc8a3f75804b752314",
+      "delivered": 18,
+      "money": 471
+    },
+    {
+      "input": "official-shift-5-s105-compact-lev\u002Bsonya-ordinal",
+      "inputHash": "195455c9b826b7a7606b20b08745dbfdbefda59be7e933690f61ff3708645bfe",
+      "finalHash": "09f1ed6295d3a9cc997414ab2cd3d80ee07870a845862c9f3c2b01b912a7e3e8",
+      "delivered": 18,
+      "money": 471
+    },
+    {
+      "input": "official-shift-5-s105-compact-sonya\u002Btimur-ordinal",
+      "inputHash": "ad327d6438bf93d09c796c2e42c6fa46ce18d7deade687ff90bdfd36442812e1",
+      "finalHash": "fc478df06795a85c4aa3de67e148463f298c092dd540a6fcf4ca2f442eef5e9c",
+      "delivered": 17,
+      "money": 453
+    },
+    {
+      "input": "official-shift-5-s105-dispersed-anya\u002Bsonya-ordinal",
+      "inputHash": "aeaf3598aafd33f9783bd738a8ffc988b0d498edfee003a9e67517ea915e4e82",
+      "finalHash": "cb591def48ca87b6d5019db5b46ab3b79a33c0d5d43df4a1b042b823cc082732",
+      "delivered": 15,
+      "money": 416
+    },
+    {
+      "input": "official-shift-5-s105-dispersed-anya\u002Btimur-ordinal",
+      "inputHash": "012b27b67d5b678348b45b13734672637f6c9330548338115cd72aa3192946b7",
+      "finalHash": "8d72824eb1185992bc34e5904d21a96ea7164073a5abbca8fe1f4565fb11116a",
+      "delivered": 15,
+      "money": 421
+    },
+    {
+      "input": "official-shift-5-s105-dispersed-lev\u002Bsonya-ordinal",
+      "inputHash": "01663f2342fd19e663f653cffb870ed76dd71ef343e3cb2d7d1094d045b7865e",
+      "finalHash": "5af466a43b6893d9a8127f98db5feb04c577969cbf6d77f42c36dfa893b95094",
+      "delivered": 15,
+      "money": 416
+    },
+    {
+      "input": "official-shift-5-s105-dispersed-sonya\u002Btimur-ordinal",
+      "inputHash": "0e6aeb3ef0f289825208d60f5598165a148f19355a15a3087302cd757bd3e897",
+      "finalHash": "1b188363acf1fd77b654a46d5738dcf6974c5aecf5001a68f08de4c43b608f4c",
+      "delivered": 13,
+      "money": 382
+    },
+    {
+      "input": "official-shift-5-s21-compact-anya\u002Bsonya-ordinal",
+      "inputHash": "33903685f681b695a24058be125e69cb326fc6a53a87438301c3327ac9f9bcf6",
+      "finalHash": "b245b3fe121864b9f398cd6448f037ef4d8bf71f0544cb76569b98d35bf1204a",
+      "delivered": 18,
+      "money": 475
+    },
+    {
+      "input": "official-shift-5-s21-compact-anya\u002Btimur-ordinal",
+      "inputHash": "f1825c168ca3b3c9bd89f74cd6609f111f62dcc7e9b5fe8bd1327bc678437d14",
+      "finalHash": "0203eb4687a2e48ffeed27c7d9c2845c12e3aa6bbb78a6502fa3e6b88cda014c",
+      "delivered": 18,
+      "money": 475
+    },
+    {
+      "input": "official-shift-5-s21-compact-lev\u002Bsonya-ordinal",
+      "inputHash": "406332a14a42ee14676f74c86af4f92870d8b4329716877d0e30811f6e35e756",
+      "finalHash": "65b6105e070efc27c9f71d00fa072618100114f1c67593dada87442ecf4b5912",
+      "delivered": 18,
+      "money": 475
+    },
+    {
+      "input": "official-shift-5-s21-compact-sonya\u002Btimur-ordinal",
+      "inputHash": "8fd0015f29295b2fef75fbd52e281008ac88b93e0cabe0f8c7fd978a5f34070b",
+      "finalHash": "ce42a791be70e466e4f0d6a3bdc6bb97bc9dc1a1c33f474f5dabbb913db75724",
+      "delivered": 17,
+      "money": 459
+    },
+    {
+      "input": "official-shift-5-s21-dispersed-anya\u002Bsonya-ordinal",
+      "inputHash": "a1e70bf38efcdc14a8fa8552f11c61a338a3bbb5795975efd7ec8ca5a4e4f8cf",
+      "finalHash": "2771a13b320674f14305ee5ea69cdfdcc76e0a870232513b1a367939585eaea9",
+      "delivered": 15,
+      "money": 425
+    },
+    {
+      "input": "official-shift-5-s21-dispersed-anya\u002Btimur-ordinal",
+      "inputHash": "d620d8b3e72cbf644efdf60a33fe11488d5bf44f386c3b0417571c7a5da7e75f",
+      "finalHash": "44246742313fecb5abc351fb96d86995e78063d9033ebf5c83935e547fe38ead",
+      "delivered": 15,
+      "money": 425
+    },
+    {
+      "input": "official-shift-5-s21-dispersed-lev\u002Bsonya-ordinal",
+      "inputHash": "38cf992e02d9197930955355346ae93e7f9e92b188cfb9f5f0ebbfb6d5f4e6a0",
+      "finalHash": "83e70e07e398c7f956430ce1002b6522ead592992fb05a75ae16eefe0c166852",
+      "delivered": 13,
+      "money": 388
+    },
+    {
+      "input": "official-shift-5-s21-dispersed-sonya\u002Btimur-ordinal",
+      "inputHash": "f1953aa2f98d1218a24cb462a270da9fed839a69dc35a09cdae28829def6a8cc",
+      "finalHash": "fdc9fc9d187c983fe940eac3879bacfeea271b8619dfff219a52fdca580aecff",
+      "delivered": 14,
+      "money": 407
+    },
+    {
+      "input": "official-shift-5-s5-compact-anya\u002Bsonya-ordinal",
+      "inputHash": "abb41f4fbb301c64fcaf07479c815d71f1e38fcec9f9d9a6b17c5fbe95f6b166",
+      "finalHash": "092f2f1368a7c4eb3942dba9d6dbf33e0e13c8c229b07ebffdf281d069920f44",
+      "delivered": 18,
+      "money": 475
+    },
+    {
+      "input": "official-shift-5-s5-compact-anya\u002Btimur-ordinal",
+      "inputHash": "a7488255e2a9853c54fc5525bf1739bc4ca51dce030a6dcafda00010dc324484",
+      "finalHash": "9a49d619fa431e9d1c9eb55d7c0cc125dc5ade90f504556c81046aa82306c296",
+      "delivered": 17,
+      "money": 454
+    },
+    {
+      "input": "official-shift-5-s5-compact-lev\u002Bsonya-ordinal",
+      "inputHash": "c4844ca63781f177603882c93aa3fdd455784fae3675e6bfe6ccbfbf4c6aeda8",
+      "finalHash": "0bf126fa78fb81c79b9fab148e8347713ed2118416e07315a5510c44c6c5bf63",
+      "delivered": 18,
+      "money": 475
+    },
+    {
+      "input": "official-shift-5-s5-compact-sonya\u002Btimur-ordinal",
+      "inputHash": "a82e695a8294c9ece66bb506e1760e0fcbb90d64f32aec69ff0c33b1dacb9766",
+      "finalHash": "cbd529c6c3ee65b0f562c3c114edeaf579fad912e278f70005c1177b637cd832",
+      "delivered": 17,
+      "money": 454
+    },
+    {
+      "input": "official-shift-5-s5-dispersed-anya\u002Bsonya-ordinal",
+      "inputHash": "68cea64ced86b38f2c0ec4167683a318aa358ecc0e3db5a89ff1ac7d49fe71ec",
+      "finalHash": "4849d6c7d8f664fa86d60c421f64221a074d5b20ff1dc0987a01d600a8af57c9",
+      "delivered": 15,
+      "money": 420
+    },
+    {
+      "input": "official-shift-5-s5-dispersed-anya\u002Btimur-ordinal",
+      "inputHash": "9b157398ac4488c55819c8b0c4127267d5697a5c1d64d6fea637eafd0ca1d0b4",
+      "finalHash": "1d8d6b80393b82c579653a3f2eb1d437ba087bfabb38860c86a6bf03a0db9adc",
+      "delivered": 14,
+      "money": 399
+    },
+    {
+      "input": "official-shift-5-s5-dispersed-lev\u002Bsonya-ordinal",
+      "inputHash": "fa3493e40731f670fe10d5129595e6e9d2b9b530ff29ce882f28e1d2f66f3eb6",
+      "finalHash": "0e7578307f5c64eac5d382c2c4555f4ebec5dc4212df4e65b3a26e55ecbd9381",
+      "delivered": 15,
+      "money": 420
+    },
+    {
+      "input": "official-shift-5-s5-dispersed-sonya\u002Btimur-ordinal",
+      "inputHash": "578b0106a2a14447c41fee2b1f974d8ab128e427bbf997dcf615e1a8f6a1f459",
+      "finalHash": "03ee225395e388628dc3ca7a845d4bda72633063ea833e6cde7244c36dd891a8",
+      "delivered": 14,
+      "money": 399
+    },
+    {
+      "input": "official-shift-6-s106-compact-anya\u002Bsonya-ordinal",
+      "inputHash": "72058df47b833260413b9c8a29d5d0132b8615585a31d92b142debb62531bc68",
+      "finalHash": "f7f975614e58b73a820c694f39ff0e0b51438850d9cea10a5eebd3139fd40f93",
+      "delivered": 15,
+      "money": 453
+    },
+    {
+      "input": "official-shift-6-s106-compact-anya\u002Btimur-ordinal",
+      "inputHash": "a1d0d6c1413f6248ef867ec42e5d7b5329c1013e124d56595d3fc503ca8ad5ec",
+      "finalHash": "9f267ae3485df8fd6bbd3815891d9fb17364c51f9a2c029b2ed9b47f522a5ee1",
+      "delivered": 16,
+      "money": 479
+    },
+    {
+      "input": "official-shift-6-s106-compact-lev\u002Bsonya-ordinal",
+      "inputHash": "2c3108ce551c31bd256b6391325f1ae07f48ea7b9ecdaf4d8788f9881d482b70",
+      "finalHash": "28da10b78f99ee028a0805cb94fe855e760e6c0e58180ce6b5db1213377f02e8",
+      "delivered": 15,
+      "money": 463
+    },
+    {
+      "input": "official-shift-6-s106-compact-sonya\u002Btimur-ordinal",
+      "inputHash": "cb050e09905dba573d8f2fb78a48f3fe1e61aa11601e4ad94f1175a280ed9b33",
+      "finalHash": "c767dc700b626136cd43a8daf01ee6065ca3bd7eb2cf183676fa76800ef2b1a1",
+      "delivered": 15,
+      "money": 453
+    },
+    {
+      "input": "official-shift-6-s106-dispersed-anya\u002Bsonya-ordinal",
+      "inputHash": "2b1491297c5732bfa6eb5c83ae1744771737836e4422716737fec985085e47f6",
+      "finalHash": "9b6aeaba6da8b232ef47fe8821ad550a192a1f96cbef6032b3ba97ae6c23c6d4",
+      "delivered": 11,
+      "money": 357
+    },
+    {
+      "input": "official-shift-6-s106-dispersed-anya\u002Btimur-ordinal",
+      "inputHash": "f1a114cb59e71c15bbec146967142c4992436c20dbc46b167168025278201531",
+      "finalHash": "f47aa6466c63bd3153ce7be8b9060295e6272b5c8365ebf02ab109abcd93978f",
+      "delivered": 14,
+      "money": 427
+    },
+    {
+      "input": "official-shift-6-s106-dispersed-lev\u002Bsonya-ordinal",
+      "inputHash": "63f60945f61b990732f5e9246645df0ba619d47080ac5e97b962b9022c87af1a",
+      "finalHash": "d143f6d507108ca6394049c66aff7cdcaebb1ec906f0d8c520737085d190e104",
+      "delivered": 12,
+      "money": 401
+    },
+    {
+      "input": "official-shift-6-s106-dispersed-sonya\u002Btimur-ordinal",
+      "inputHash": "03711df535dfda0e78b5f3e1eb12ef29cd74a615789706c34b8cfffb42d07576",
+      "finalHash": "0d0deebe0dcaf6b97990ec9d1f2cc9703d5a46b90610826ffb3dfd240d7b32f2",
+      "delivered": 13,
+      "money": 421
+    },
+    {
+      "input": "official-shift-6-s22-compact-anya\u002Bsonya-ordinal",
+      "inputHash": "947e6a452d6729fdf662c086ea2bd53994548dc7caf63b4cbb51fd4bceee2646",
+      "finalHash": "257a95717e5c2b610d19c8fc6347afe61f6dfd35657653cd198d5cf7d864789d",
+      "delivered": 17,
+      "money": 508
+    },
+    {
+      "input": "official-shift-6-s22-compact-anya\u002Btimur-ordinal",
+      "inputHash": "ca80217182f908dab7c18b935edbff125e80112cb2afb9db83b2b2bfb1f1f1b4",
+      "finalHash": "b00e8417907233a997a9d74611d5fd20ecd0d43e9108dd51922e3b2725602c80",
+      "delivered": 17,
+      "money": 502
+    },
+    {
+      "input": "official-shift-6-s22-compact-lev\u002Bsonya-ordinal",
+      "inputHash": "f46ccb122abfb10e1fd3e7cf03cf1f7be181be444977cff066b60d4a3d9473a4",
+      "finalHash": "3470edf0caeaa9fcd05573610666a206473d6ee3900f03e2dd0cde7105d8a8d0",
+      "delivered": 16,
+      "money": 476
+    },
+    {
+      "input": "official-shift-6-s22-compact-sonya\u002Btimur-ordinal",
+      "inputHash": "d4d9fc7310d0004191ac292ea572ccb9574af68fa524aa6b50cd889777ee4ad7",
+      "finalHash": "be3686e74249eba5c5a89f553d7e108297c67b92761ae5120a59975c66aab313",
+      "delivered": 17,
+      "money": 492
+    },
+    {
+      "input": "official-shift-6-s22-dispersed-anya\u002Bsonya-ordinal",
+      "inputHash": "9a2037eac2365993592f283ec811161b291fcb4e63d04dc1c19244df9c043bd9",
+      "finalHash": "a487106f08d4ff7e2964952a229df58308917670a5baf55a7ddb1d88915a51a2",
+      "delivered": 14,
+      "money": 430
+    },
+    {
+      "input": "official-shift-6-s22-dispersed-anya\u002Btimur-ordinal",
+      "inputHash": "3cf97002f06c55ce2eb5bc4c8e79242d6143b69d05e7aa6a46ec45e12e91b0f6",
+      "finalHash": "5fc104a2c58c2569ff0545526aa9b2f2adb98c7afcb083408aadd8ee85a4c3e1",
+      "delivered": 13,
+      "money": 412
+    },
+    {
+      "input": "official-shift-6-s22-dispersed-lev\u002Bsonya-ordinal",
+      "inputHash": "843a125e3c81038aa690bf815ba7db9310ca2e1dce7b831fec3efff1cefadd1b",
+      "finalHash": "78a10b8d6da6a72d6377445df5fe525c0320e0183b01a18297c0b2ce0204d18c",
+      "delivered": 14,
+      "money": 438
+    },
+    {
+      "input": "official-shift-6-s22-dispersed-sonya\u002Btimur-ordinal",
+      "inputHash": "4cfe43475935e968a8d44a18adda8af38d5290b4792179c30e8631a173145f2c",
+      "finalHash": "5757ed88e32b85bf6c3aca81bb228ee25c756bffa402e5b5e9ba60819b09df43",
+      "delivered": 13,
+      "money": 412
+    },
+    {
+      "input": "official-shift-6-s6-compact-anya\u002Bsonya-ordinal",
+      "inputHash": "b026ff43a1c29436473273678a1f39c0c7e572032594cfd2e268ffbd7be78524",
+      "finalHash": "561c13ca3efd9d086d81b603f41d9de9ea556564ba45309eeeff9688ffcc6e47",
+      "delivered": 16,
+      "money": 471
+    },
+    {
+      "input": "official-shift-6-s6-compact-anya\u002Btimur-ordinal",
+      "inputHash": "06d0313681b48fde7d23f34dcae5c7f04a174faa1ed83b8fcdf26b0ba424f559",
+      "finalHash": "fe5ead36abcf4b3ccbdc7bb7b7048ea638b1d94dfe8801182144a2c3351f929b",
+      "delivered": 17,
+      "money": 489
+    },
+    {
+      "input": "official-shift-6-s6-compact-lev\u002Bsonya-ordinal",
+      "inputHash": "0e37dddc45ddf49b91515d14977cb576d6b7691bca8d68019824f319b499684f",
+      "finalHash": "8b1f5232a71587fc8f341cf73c96f978d29eca50cf3f3f0554792e252ea8b7c3",
+      "delivered": 16,
+      "money": 471
+    },
+    {
+      "input": "official-shift-6-s6-compact-sonya\u002Btimur-ordinal",
+      "inputHash": "b7c2f1e9204f882fdd2b742f4189a202f8e2ff7227c9f898e8a3d5a8fa228672",
+      "finalHash": "4bbaa3cd2df472d18d67a3b3e5f03fface6200315dd70ffdda135ccbba708af7",
+      "delivered": 16,
+      "money": 471
+    },
+    {
+      "input": "official-shift-6-s6-dispersed-anya\u002Bsonya-ordinal",
+      "inputHash": "fb3cdbb3adb5b387f1b62ba2542891a23b803380c0c789e6adf5ff65d4ce6aa8",
+      "finalHash": "e4fa22b1f9a5b5fd584312b57a633ba85b5b1641dc978ec33f0b6cb63a074231",
+      "delivered": 14,
+      "money": 427
+    },
+    {
+      "input": "official-shift-6-s6-dispersed-anya\u002Btimur-ordinal",
+      "inputHash": "e4fd6f363b87f0dc5f684f7e9fb0c5d1c106d733de9b66099db3d0bca2e39c76",
+      "finalHash": "c340f17721d8d0237f2a20afaba40b116e9b05d7e577f4116f20d63753415549",
+      "delivered": 14,
+      "money": 427
+    },
+    {
+      "input": "official-shift-6-s6-dispersed-lev\u002Bsonya-ordinal",
+      "inputHash": "e2352d2dcb7a753b2d1d31964d32a95a4e71d2a5cacc3c33e4eea2294240a173",
+      "finalHash": "413541322ddfc7475c6a2a8c05d707a53defda5034c8a6709b4de3ef4bf2a037",
+      "delivered": 14,
+      "money": 435
+    },
+    {
+      "input": "official-shift-6-s6-dispersed-sonya\u002Btimur-ordinal",
+      "inputHash": "5582e2a0d66eb7ef2854166846f0c2fc21498b7ded6e26cae6ccc031198d7cc7",
+      "finalHash": "4050a1a646b8130af6078d8a9b920768393bddecefcd994c659b4b449b45063a",
+      "delivered": 14,
+      "money": 437
+    }
+  ]
+}

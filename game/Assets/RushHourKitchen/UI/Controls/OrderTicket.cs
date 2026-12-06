@@ -15,7 +15,9 @@ namespace RHK.UI.Controls
             var copy=new VisualElement();copy.AddToClassList("order-copy");head.Add(copy);
             var title=new Label{name="order-title"};title.AddToClassList("order-title");copy.Add(title);
             var stage=new Label{name="order-stage"};stage.AddToClassList("order-stage");copy.Add(stage);
-            var time=new Label{name="order-time"};time.AddToClassList("order-time");head.Add(time);
+            var clock=new VisualElement();clock.AddToClassList("order-clock");head.Add(clock);
+            var time=new Label{name="order-time"};time.AddToClassList("order-time");clock.Add(time);
+            var slack=new Label{name="order-slack"};slack.AddToClassList("order-slack");slack.style.display=DisplayStyle.None;clock.Add(slack);
             var patience=new ProgressBar{name="patience-"+id,lowValue=0,highValue=100};patience.AddToClassList("patience-bar");ticket.Add(patience);
             var footer=new VisualElement();footer.AddToClassList("order-footer");ticket.Add(footer);
             var note=new Label{name="order-note"};note.AddToClassList("order-note");footer.Add(note);
