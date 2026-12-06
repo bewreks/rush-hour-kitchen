@@ -1,0 +1,16 @@
+{
+  "feature": "adaptive-music-v1",
+  "sourceCommit": "cb1f72dcb8de836a2fa30c3a495edcd76e5e0d1b",
+  "editor": "6000.3.24f1",
+  "publishedUtc": "2026-12-06T10:59:05.450384+00:00",
+  "editMode": {
+    "passed": 435,
+    "total": 436,
+    "knownLocalReferenceMismatch": "HomePreview local source drift; tracked runtime art preserved"
+  },
+  "playMode": {
+    "passed": 130,
+    "total": 130
+  },
+  "interactiveBrowserCheck": "Unavailable: Computer Use stopped by URL-confidence policy"
+}
