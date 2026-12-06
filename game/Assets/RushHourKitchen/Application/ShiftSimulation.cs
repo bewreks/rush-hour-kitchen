@@ -38,10 +38,10 @@ namespace RHK.Application
         {
             var o=orders.Find(id);if(o==null)return new CommandResult(FailureCode.UnknownId);
             if(o.Status!=OrderStatus.Active)return new CommandResult(FailureCode.TerminalOrder);
-            if(o.StartedTick>=0)return new CommandResult(FailureCode.InvalidPhase,"Р—Р°РєР°Р· СѓР¶Рµ РЅР°С‡Р°С‚: РёСЃРїРѕР»РЅРёС‚РµР»СЊ Р·Р°РєСЂРµРїР»С‘РЅ РґРѕ РєРѕРЅС†Р°.");
+            if(o.StartedTick>=0)return new CommandResult(FailureCode.InvalidPhase,"Заказ уже начат: исполнитель закреплён до конца.");
             if(!chefs.TryGetValue(chefId??"",out var chef))return new CommandResult(FailureCode.UnknownId);
-            if(chef.Assignment.ZoneId!=o.ZoneId)return new CommandResult(FailureCode.WrongZone,"Р”СЂСѓРіРѕР№ С†РµС…: РјРµСЃС‚РЅС‹Рµ Р·Р°РїР°СЃС‹ Рё РІС‹РґР°С‡Р°.");
-            if(!layout.Stations.Any(st=>st.ZoneId==o.ZoneId&&st.Kind==StationKind.Fridge&&KitchenNavigation.FindPath(layout,o.ZoneId,chef.Position,st.Access).Count>0&&RemainingBound(o.Recipe,o.ZoneId,st,0,o.ServingTargetId,chef.Definition.Id)<int.MaxValue/4))return new CommandResult(FailureCode.Unreachable,"РќРµС‚ РґРѕСЃС‚СѓРїРЅРѕР№ РїРѕР»РЅРѕР№ С†РµРїРѕС‡РєРё РґРѕ РІС‹РґР°С‡Рё.");
+            if(chef.Assignment.ZoneId!=o.ZoneId)return new CommandResult(FailureCode.WrongZone,"Другой цех: местные запасы и выдача.");
+            if(!layout.Stations.Any(st=>st.ZoneId==o.ZoneId&&st.Kind==StationKind.Fridge&&KitchenNavigation.FindPath(layout,o.ZoneId,chef.Position,st.Access).Count>0&&RemainingBound(o.Recipe,o.ZoneId,st,0,o.ServingTargetId,chef.Definition.Id)<int.MaxValue/4))return new CommandResult(FailureCode.Unreachable,"Нет доступной полной цепочки до выдачи.");
             return Ok();
         }
         private CommandResult QueueCommand(ShiftCommand command)
@@ -50,7 +50,7 @@ namespace RHK.Application
             if(!long.TryParse(command.TargetId,out var id))return new CommandResult(FailureCode.UnknownId);
             var o=orders.Find(id);if(o==null)return new CommandResult(FailureCode.UnknownId);
             if(o.Status!=OrderStatus.Active)return new CommandResult(FailureCode.TerminalOrder);
-            if(o.StartedTick>=0)return new CommandResult(FailureCode.InvalidPhase,"Р—Р°РєР°Р· СѓР¶Рµ РЅР°С‡Р°С‚: РёСЃРїРѕР»РЅРёС‚РµР»СЊ Р·Р°РєСЂРµРїР»С‘РЅ РґРѕ РєРѕРЅС†Р°.");
+            if(o.StartedTick>=0)return new CommandResult(FailureCode.InvalidPhase,"Заказ уже начат: исполнитель закреплён до конца.");
             string target=command.Kind==ShiftCommandKind.ReturnOrder?null:command.Kind==ShiftCommandKind.ReorderOrder?o.AssignedChefId:command.ChefId;
             if(command.Kind==ShiftCommandKind.ReorderOrder&&target==null)return new CommandResult(FailureCode.InvalidData);
             if(command.Kind==ShiftCommandKind.AssignOrder&&target==null)return new CommandResult(FailureCode.InvalidData);
@@ -219,7 +219,7 @@ namespace RHK.Application
                 case ShiftCommandKind.ReturnOrder:
                 case ShiftCommandKind.ReorderOrder:return QueueCommand(command);
                 case ShiftCommandKind.TogglePriority:
-                    return new CommandResult(FailureCode.InvalidData,"РџРѕСЂСЏРґРѕРє Р·Р°РґР°С‘С‚СЃСЏ РѕС‡РµСЂРµРґСЊСЋ РїРѕРІР°СЂР°.");
+                    return new CommandResult(FailureCode.InvalidData,"Порядок задаётся очередью повара.");
                 case ShiftCommandKind.SetRecipeClosed:
                     if(Phase!=ShiftPhase.Running)return new CommandResult(FailureCode.InvalidPhase);
                     if(!menu.Contains(command.TargetId))return new CommandResult(FailureCode.UnknownId);
