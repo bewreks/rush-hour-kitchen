@@ -21,7 +21,7 @@ namespace RHK.Tests.G4
         }
         [Test] public void G4_SCENARIO_002_VersionedPhasesMatchAuthoredCountsAndLeaveSeventySecondsForCompletion()
         {
-            Assert.That(CampaignScenarios.Version,Is.EqualTo("campaign-waves-v1"));
+            Assert.That(CampaignScenarios.Version,Is.EqualTo("campaign-training-v2"));
             foreach(int shift in new[]{1,2,3,4,5,6})
             {
                 var requests=CampaignScenarios.Generate(shift,(uint)shift,new[]{"salad","burger","soup"});var phases=ShiftDemandProfiles.Phases(shift);

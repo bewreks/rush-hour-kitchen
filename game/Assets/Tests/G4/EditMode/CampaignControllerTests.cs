@@ -89,11 +89,11 @@ namespace RHK.Tests.G4
             {
                 await Act(controller,GameActionKind.SkipTutorial);
                 await Shopping(controller);await Act(controller,GameActionKind.ForecastCart);await Act(controller,GameActionKind.BuyCart);
-                Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(153));
+                Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(145));
                 await Act(controller,GameActionKind.Navigate,page:GamePage.Kitchen);await Act(controller,GameActionKind.Start);
                 var live=controller.CurrentSession.Snapshot;
                 Assert.That(live.Page,Is.EqualTo(GamePage.Service));Assert.That(live.Shift.Phase,Is.EqualTo(ShiftPhase.Running));
-                Assert.That(live.Shift.Money,Is.EqualTo(153));Assert.That(live.Shift.PurchaseCost,Is.EqualTo(67));
+                Assert.That(live.Shift.Money,Is.EqualTo(145));Assert.That(live.Shift.PurchaseCost,Is.EqualTo(75));
                 controller.CurrentSession.AdvanceElapsedMilliseconds(0);controller.CurrentSession.AdvanceElapsedMilliseconds(100);
                 Assert.That(controller.CurrentSession.Snapshot.Shift.Tick,Is.EqualTo(1));
                 using(var restored=new CampaignController(repository,new JsonCampaignSaveCodec()))
@@ -102,7 +102,7 @@ namespace RHK.Tests.G4
                     var reload=restored.CurrentSession.Snapshot;
                     Assert.That(reload.Shift.Phase,Is.EqualTo(ShiftPhase.Preparation));Assert.That(reload.Shift.Money,Is.EqualTo(220));
                     Assert.That(reload.Shift.PurchaseCost,Is.Zero);Assert.That(reload.CartPaid,Is.False);
-                    Assert.That(reload.Cart.Sum(line=>line.Price*line.Quantity),Is.EqualTo(67));
+                    Assert.That(reload.Cart.Sum(line=>line.Price*line.Quantity),Is.EqualTo(75));
                     Assert.That(reload.Shift.Orders,Is.Empty);Assert.That(reload.Shift.Tasks,Is.Empty);
                 }
             }
@@ -113,13 +113,13 @@ namespace RHK.Tests.G4
             using(var original=await Fresh(repository))
             {
                 await Shopping(original);await Act(original,GameActionKind.ForecastCart);await Act(original,GameActionKind.BuyCart);
-                Assert.That(original.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(153));
+                Assert.That(original.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(145));
                 using(var reload=new CampaignController(repository,new JsonCampaignSaveCodec()))
                 {
                     Assert.That((await reload.InitializeAsync(None)).Succeeded,Is.True);
                     var snapshot=reload.CurrentSession.Snapshot;
                     Assert.That(snapshot.Shift.Money,Is.EqualTo(220));Assert.That(snapshot.CartPaid,Is.False);
-                    Assert.That(snapshot.Cart.Sum(line=>line.Quantity*line.Price),Is.EqualTo(67));
+                    Assert.That(snapshot.Cart.Sum(line=>line.Quantity*line.Price),Is.EqualTo(75));
                     Assert.That(snapshot.Shift.Stock.Sum(stock=>stock.Available),Is.Zero);
                 }
             }
@@ -166,7 +166,7 @@ namespace RHK.Tests.G4
                 Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(220));Assert.That(controller.CurrentSession.Snapshot.Shift.Stock.Sum(s=>s.Available),Is.Zero);
                 Assert.That(controller.CurrentSession.Snapshot.Campaign.SaveStatus,Is.EqualTo(CampaignSaveStatus.WriteBlocked));
                 int attempts=repository.Writes;await Act(controller,GameActionKind.AcceptNoSave);await Act(controller,GameActionKind.BuyCart);
-                Assert.That(repository.Writes,Is.EqualTo(attempts));Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(153));
+                Assert.That(repository.Writes,Is.EqualTo(attempts));Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(145));
                 Assert.That(controller.CurrentSession.Snapshot.Campaign.SaveStatus,Is.EqualTo(CampaignSaveStatus.Volatile));
                 await Act(controller,GameActionKind.Navigate,page:GamePage.Kitchen);
                 Assert.That(controller.CurrentSession.Snapshot.Campaign.SaveMessage,Does.Contain("Без сохранения"));
@@ -227,7 +227,7 @@ namespace RHK.Tests.G4
                 int writes=repository.Writes;
                 Assert.That((await controller.ExecuteAsync(new GameAction(GameActionKind.BuyCart),None)).Succeeded,Is.False);Assert.That(repository.Writes,Is.EqualTo(writes));
                 repository.CompleteWrite();Assert.That((await pending).Succeeded,Is.True);
-                Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(153));Assert.That(controller.CurrentSession.Snapshot.Shift.PurchaseCost,Is.EqualTo(67));
+                Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(145));Assert.That(controller.CurrentSession.Snapshot.Shift.PurchaseCost,Is.EqualTo(75));
             }
         }
         [Test] public async Task G4_SAVE_FLOW_005_DisposedOwnerCancelsReadAndLateCompletionDoesNotPublishOrCreateCampaign()
@@ -257,8 +257,8 @@ namespace RHK.Tests.G4
                 repository.FailWrites=true;controller.CurrentSession.AdvanceElapsedMilliseconds(0);controller.CurrentSession.AdvanceElapsedMilliseconds(240000);
                 Assert.That((await controller.WaitForPendingAsync(None)).Succeeded,Is.False);Assert.That(controller.CurrentSession.Snapshot.Shift.Phase,Is.EqualTo(ShiftPhase.Closed));
                 await Act(controller,GameActionKind.AcceptNoSave);
-                Assert.That(controller.CurrentSession.Snapshot.Campaign.CurrentResult.Delivered,Is.EqualTo(10));
-                Assert.That(controller.CurrentSession.Snapshot.Campaign.CurrentResult.Money,Is.EqualTo(279));
+                Assert.That(controller.CurrentSession.Snapshot.Campaign.CurrentResult.Delivered,Is.EqualTo(controller.CurrentSession.Snapshot.Shift.Delivered));
+                Assert.That(controller.CurrentSession.Snapshot.Campaign.CurrentResult.Money,Is.EqualTo(controller.CurrentSession.Snapshot.Shift.Money));
                 await Act(controller,GameActionKind.ConfirmAdvance);
                 Assert.That(controller.Export().ShiftNumber,Is.EqualTo(2));Assert.That(controller.CurrentSession.Snapshot.Campaign.SaveStatus,Is.EqualTo(CampaignSaveStatus.Volatile));
             }
@@ -325,8 +325,8 @@ namespace RHK.Tests.G4
                 else repository.Writing.TrySetCanceled(cancellation.Token);
                 var result=await pending;
                 Assert.That(result.Succeeded,Is.EqualTo(durableBeforeCancel));
-                Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(durableBeforeCancel?153:220));
-                Assert.That(controller.CurrentSession.Snapshot.Shift.PurchaseCost,Is.EqualTo(durableBeforeCancel?67:0));
+                Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(durableBeforeCancel?145:220));
+                Assert.That(controller.CurrentSession.Snapshot.Shift.PurchaseCost,Is.EqualTo(durableBeforeCancel?75:0));
                 if(!durableBeforeCancel)Assert.That(repository.Primary,Is.EqualTo(before));
                 cancellation.Dispose();
             }

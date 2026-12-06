@@ -54,13 +54,17 @@ namespace RHK.Tests.G4
   }
   [TestCase(2,1,240,240)] [TestCase(2,2,288,144)] [TestCase(1,2,288,288)] public void WorkloadCapacityRequiresBothStationsAndCompatibleChefs(int stations,int chefs,int work,int drain)
   {var load=new StationWorkload("zone",StationKind.Stove,stations,chefs,2,work);Assert.That(load.MinimumDrainTicks,Is.EqualTo(drain));}
-  [Test] public void AlreadyPinnedRealOrderIsAcknowledgedInsteadOfForcingAnotherPriority()
+  [Test] public void ComfortableOrdersDoNotPretendToNeedARescue()
   {
-   var layout=Layout();var orders=new[]{new OrderSnapshot(1,"salad","zone",0,650,0,0,OrderStatus.Active),new OrderSnapshot(2,"soup","zone",0,650,0,0,OrderStatus.Active)};var state=Queue(layout,orders,priority:1);string before=state.ToCanonicalString();var lesson=new ShiftDecisionLesson();lesson.Observe(new GameSnapshot(GamePage.Service,state,decisions:new ShiftDecisionEstimator(layout,PlanningRecipes.All).Estimate(state)));Assert.That(lesson.View.Step,Is.EqualTo(DecisionLessonStep.PriorityApplied));Assert.That(lesson.View.OrderId,Is.EqualTo(1));Assert.That(state.ToCanonicalString(),Is.EqualTo(before));
+   var layout=Layout();var orders=new[]{new OrderSnapshot(1,"salad","zone",0,650,0,0,OrderStatus.Active),new OrderSnapshot(2,"soup","zone",0,650,0,0,OrderStatus.Active)};var state=Queue(layout,orders,priority:1);string before=state.ToCanonicalString();var lesson=new ShiftDecisionLesson();lesson.Observe(new GameSnapshot(GamePage.Service,state,decisions:new ShiftDecisionEstimator(layout,PlanningRecipes.All).Estimate(state)));Assert.That(lesson.View,Is.Null);Assert.That(state.ToCanonicalString(),Is.EqualTo(before));
+  }
+  static CampaignSave LessonSave()
+  {
+   var save=CampaignFixtures.Initial();foreach(var st in save.Plan.Stations){if(st.Kind==0){st.X=6;st.Y=3;st.Rotation=2;}if(st.Kind==1){st.X=1;st.Y=2;st.Rotation=0;}if(st.Kind==2){st.X=8;st.Y=2;st.Rotation=3;}if(st.Kind==3){st.X=3;st.Y=5;st.Rotation=1;}}return save;
   }
   [TestCase("anya")] [TestCase("sonya")] public async Task LessonUsesRealOrdersPriorityAndAdmissionAndFinishesWithRecipeOpen(string chef)
   {
-   var save=CampaignFixtures.Initial();save.TutorialCompleted=5;save.Plan.Crew[0].ChefId=chef;save.Plan.ConfirmedCrew[0].ChefId=chef;var codec=new JsonCampaignSaveCodec();var repo=new MemoryCampaignRepository{Primary=codec.Encode(save)};
+   var save=LessonSave();save.TutorialCompleted=5;save.Plan.Crew[0].ChefId=chef;save.Plan.ConfirmedCrew[0].ChefId=chef;var codec=new JsonCampaignSaveCodec();var repo=new MemoryCampaignRepository{Primary=codec.Encode(save)};
    using(var c=new CampaignController(repo,codec))
    {
     Assert.That((await c.InitializeAsync(CancellationToken.None)).Succeeded,Is.True);
@@ -78,12 +82,12 @@ namespace RHK.Tests.G4
        Assert.That(game.Shift.Orders.Count(o=>o.Status==OrderStatus.Active),Is.GreaterThanOrEqualTo(2));Assert.That(game.Shift.PauseReasons.HasFlag(PauseReason.Tutorial),Is.True);var owned=game.Shift.Tasks.Select(t=>t.Id).ToArray();priorityTick=game.Shift.Tick;
        await Act(new GameAction(GameActionKind.TogglePriority,lesson.OrderId.ToString()));Assert.That(c.CurrentSession.Snapshot.Shift.PriorityOrderId,Is.EqualTo(lesson.OrderId));CollectionAssert.AreEquivalent(owned,c.CurrentSession.Snapshot.Shift.Tasks.Select(t=>t.Id));
       }
-      else if(lesson.Step==DecisionLessonStep.PriorityApplied||lesson.Step==DecisionLessonStep.Complete)await Act(new GameAction(GameActionKind.ContinueDecisionLesson));
+      else if(lesson.Step==DecisionLessonStep.PriorityApplied||lesson.Step==DecisionLessonStep.Complete){if(lesson.Step==DecisionLessonStep.PriorityApplied){Assert.That(game.Shift.Orders.Single(o=>o.Id==lesson.OrderId).Status,Is.EqualTo(OrderStatus.Delivered));Assert.That(lesson.AfterSlack,Is.GreaterThanOrEqualTo(0));}await Act(new GameAction(GameActionKind.ContinueDecisionLesson));}
       else if(lesson.Step==DecisionLessonStep.StopAdmission)
       {
        Assert.That(game.Shift.Tick,Is.GreaterThanOrEqualTo(priorityTick+50));closedTick=game.Shift.Tick;recipe=lesson.RecipeId;var orders=game.Shift.Orders.Select(o=>o.Id).ToArray();await Act(new GameAction(GameActionKind.SetRecipeClosed,recipe,flag:true));Assert.That(c.CurrentSession.Snapshot.Shift.ClosedRecipes,Does.Contain(recipe));CollectionAssert.AreEquivalent(orders,c.CurrentSession.Snapshot.Shift.Orders.Select(o=>o.Id));Assert.That(c.CurrentSession.Snapshot.Shift.PauseReasons.HasFlag(PauseReason.Tutorial),Is.False);
       }
-      else if(lesson.Step==DecisionLessonStep.ReopenAdmission){Assert.That(game.Shift.Tick,Is.GreaterThanOrEqualTo(closedTick+30));await Act(new GameAction(GameActionKind.SetRecipeClosed,recipe,flag:false));Assert.That(c.CurrentSession.Snapshot.Shift.ClosedRecipes,Does.Not.Contain(recipe));}
+      else if(lesson.Step==DecisionLessonStep.ReopenAdmission){Assert.That(lesson.Declined,Is.GreaterThan(0));Assert.That(lesson.QueueNow,Is.LessThan(lesson.QueueBefore));Assert.That(game.Shift.Tick,Is.GreaterThanOrEqualTo(closedTick+30));await Act(new GameAction(GameActionKind.SetRecipeClosed,recipe,flag:false));Assert.That(c.CurrentSession.Snapshot.Shift.ClosedRecipes,Does.Not.Contain(recipe));}
      }
      c.CurrentSession.AdvanceElapsedMilliseconds(100);
     }
@@ -92,7 +96,7 @@ namespace RHK.Tests.G4
   }
   [TestCase(false)] [TestCase(true)] public async Task SkipClearsOnlyLessonPauseAndExplicitSkipPreventsLiveLesson(bool skipAtStart)
   {
-   var save=CampaignFixtures.Initial();save.TutorialCompleted=5;var codec=new JsonCampaignSaveCodec();var repo=new MemoryCampaignRepository{Primary=codec.Encode(save)};
+   var save=LessonSave();save.TutorialCompleted=5;var codec=new JsonCampaignSaveCodec();var repo=new MemoryCampaignRepository{Primary=codec.Encode(save)};
    using(var c=new CampaignController(repo,codec))
    {
     await c.InitializeAsync(CancellationToken.None);

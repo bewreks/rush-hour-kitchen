@@ -21,10 +21,10 @@ namespace RHK.Application.Contracts
   public int Tick {get;} public int EventsProcessed {get;} public IReadOnlyList<OrderDecisionEstimate> Orders {get;} public IReadOnlyList<StationWorkload> Workloads {get;}
   public DecisionForecast(int tick,IEnumerable<OrderDecisionEstimate> orders,IEnumerable<StationWorkload> loads,int eventsProcessed=0){Tick=tick;Orders=Array.AsReadOnly(orders.ToArray());Workloads=Array.AsReadOnly(loads.ToArray());EventsProcessed=eventsProcessed;}
  }
- public enum DecisionLessonStep { Priority, PriorityApplied, StopAdmission, WatchingQueue, ReopenAdmission, Complete }
+ public enum DecisionLessonStep { Priority, PriorityApplied, StopAdmission, WatchingQueue, ReopenAdmission, Complete, PriorityInFlight }
  public sealed class DecisionLessonView
  {
-  public DecisionLessonStep Step {get;} public long OrderId {get;} public string RecipeId {get;} public int Declined {get;}
-  public DecisionLessonView(DecisionLessonStep step,long orderId=0,string recipeId=null,int declined=0){Step=step;OrderId=orderId;RecipeId=recipeId;Declined=declined;}
+  public DecisionLessonStep Step {get;} public long OrderId {get;} public string RecipeId {get;} public int Declined {get;} public int QueueBefore {get;} public int QueueNow {get;} public int? BeforeSlack {get;} public int? AfterSlack {get;}
+  public DecisionLessonView(DecisionLessonStep step,long orderId=0,string recipeId=null,int declined=0,int queueBefore=0,int queueNow=0,int? beforeSlack=null,int? afterSlack=null){Step=step;OrderId=orderId;RecipeId=recipeId;Declined=declined;QueueBefore=queueBefore;QueueNow=queueNow;BeforeSlack=beforeSlack;AfterSlack=afterSlack;}
  }
 }

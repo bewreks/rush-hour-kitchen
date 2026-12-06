@@ -17,7 +17,7 @@ namespace RHK.Application
             reason=null;
             try
             {
-                if(save==null||save.GridVersion!=6||!(save.SchemaVersion==1&&save.CatalogVersion==BaselineRecipes.Version&&save.ScenarioVersion=="campaign-technical-v1"||save.SchemaVersion==2&&save.CatalogVersion==PlanningRecipes.Version&&(save.ScenarioVersion==CampaignScenarios.Version||save.ScenarioVersion=="campaign-planning-v2")))throw new ArgumentException("Unsupported save version.");
+                if(save==null||save.GridVersion!=6||!(save.SchemaVersion==1&&save.CatalogVersion==BaselineRecipes.Version&&save.ScenarioVersion=="campaign-technical-v1"||save.SchemaVersion==2&&save.CatalogVersion==PlanningRecipes.Version&&(save.ScenarioVersion==CampaignScenarios.Version||save.ScenarioVersion=="campaign-waves-v1"||save.ScenarioVersion=="campaign-planning-v2")))throw new ArgumentException("Unsupported save version.");
                 if(string.IsNullOrWhiteSpace(save.CampaignId)||save.CampaignId.Length>128||save.Revision<0||save.Revision==long.MaxValue||save.AttemptId<=0||save.NextAttemptId<=save.AttemptId||save.NextAttemptId==long.MaxValue||save.ShiftNumber<1||save.ShiftNumber>6||save.Phase<0||save.Phase>2||save.Seed!=CampaignScenarios.Seed(save.ShiftNumber))throw new ArgumentException("Invalid campaign context.");
                 if(save.Checkpoint==null||save.Checkpoint.Money<0||save.Checkpoint.Money>1000000||save.Checkpoint.Upgrades<0||save.Checkpoint.Upgrades>15||!save.Checkpoint.IntershiftChoiceCommitted||save.TutorialCompleted<0||save.TutorialCompleted>5)throw new ArgumentException("Invalid checkpoint.");
                 ValidateStock(save.Checkpoint.Stock);
@@ -74,6 +74,7 @@ namespace RHK.Application
                 if(migrated.ShiftNumber==5)CapMeat(migrated.Plan);
                 if(migrated.ShiftNumber==4)CapMeat(migrated.NextPlan);
             }
+            if(migrated.SchemaVersion==2&&migrated.ScenarioVersion=="campaign-waves-v1")migrated.ScenarioVersion=CampaignScenarios.Version;
             if(TryValidate(migrated,out reason))return true;
             migrated=null;return false;
         }

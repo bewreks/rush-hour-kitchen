@@ -94,6 +94,8 @@ namespace RHK.Application
         }
         internal Economy.Contracts.ResourceQuote QuoteMinimum(Economy.Contracts.UpgradeFlags upgrade)=>campaignScenario?EquipmentRules.Quote(campaignContext,draftMenu,simulation.Snapshot.Money,simulation.Snapshot.Stock.Select(s=>new StockItem(s.ZoneId,s.IngredientId,s.Available)),upgrade):simulation.QuoteMinimumResources(upgrade);
         internal ShiftReport CurrentReport=>simulation.Report;
+        internal DecisionForecast PreviewPriority(long id)
+        {var s=Snapshot;return (decisionEstimator??(decisionEstimator=new ShiftDecisionEstimator(CurrentLayout,Catalog,workPolicy))).Estimate(s.Shift,id);}
         internal CommandResult SetTutorialPause(bool active)
         {
             if(simulation.Phase!=ShiftPhase.Running)return new CommandResult(FailureCode.None);

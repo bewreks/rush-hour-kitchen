@@ -13,7 +13,7 @@ namespace RHK.Tests.G4
 {
  public sealed class ShiftDecisionsTests
  {
-  [TestCase(1,249,false)] [TestCase(1,250,true)] [TestCase(2,149,false)] [TestCase(2,150,true)] [TestCase(2,399,true)] [TestCase(2,400,false)] [TestCase(6,849,false)] [TestCase(6,850,true)]
+  [TestCase(1,0,true)] [TestCase(1,99,true)] [TestCase(1,100,false)] [TestCase(1,749,false)] [TestCase(1,750,true)] [TestCase(2,149,false)] [TestCase(2,150,true)] [TestCase(2,399,true)] [TestCase(2,400,false)] [TestCase(6,849,false)] [TestCase(6,850,true)]
   public void WarningChangesAtExactPublicBoundary(int shift,int tick,bool warning)
   {Assert.That(CampaignScenarios.Outlook(shift,tick).IsWarning,Is.EqualTo(warning));}
   [Test] public void LastPhaseIsACompletionPeriodAndSixthWaveBiasChanges()
@@ -27,7 +27,7 @@ namespace RHK.Tests.G4
   [Test] public void GeneratorRejectsDiscontinuousPhases()
   {Assert.Throws<ArgumentException>(()=>DemandSchedule.GeneratePhased(1,new[]{"salad","burger","soup"},new[]{new DemandPhase(0,100,1),new DemandPhase(101,200,1)},new System.Collections.Generic.HashSet<string>{"burger","soup"}));}
   [Test] public void EditingAnIncompleteMenuKeepsThePublicOutlookAvailableWithoutInventingADishForecast()
-  {foreach(var menu in new[]{Array.Empty<string>(),new[]{"salad"},new[]{"salad","burger"}})Assert.That(CampaignScenarios.Outlook(1,1,menu,0).NextBurstTick,Is.EqualTo(400));}
+  {foreach(var menu in new[]{Array.Empty<string>(),new[]{"salad"},new[]{"salad","burger"}})Assert.That(CampaignScenarios.Outlook(1,1,menu,0).NextBurstTick,Is.EqualTo(100));}
   [Test] public void StopListDoesNotChangeAcceptedWorkOrTransferRejectedRequestsAndRetryClearsIt()
   {
    using(var sim=Create(new[]{new DemandRequest(1,1,"salad"),new DemandRequest(2,2,"burger"),new DemandRequest(3,3,"salad"),new DemandRequest(4,4,"salad")}))

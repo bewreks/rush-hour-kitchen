@@ -1,0 +1,2686 @@
+[
+  {
+    "input": "official-shift-1-s1-compact-anya\u002Bsonya-ordinal",
+    "inputHash": "633eb56db84a74382aa63987a5c92466654c283f50d048e3329ca877a1f7deb4",
+    "actions": [
+      {
+        "tick": 404,
+        "kind": "TogglePriority",
+        "target": "5",
+        "flag": false
+      },
+      {
+        "tick": 932,
+        "kind": "SetRecipeClosed",
+        "target": "soup",
+        "flag": true
+      },
+      {
+        "tick": 1318,
+        "kind": "SetRecipeClosed",
+        "target": "soup",
+        "flag": false
+      }
+    ],
+    "target": 5,
+    "branches": [
+      {
+        "name": "none",
+        "Delivered": 7,
+        "Lost": 3,
+        "StopListDeclined": 0,
+        "Money": 225,
+        "queueArea": 1570,
+        "targetStatus": "Lost",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 424,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 707,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Lost",
+            "CompletedTick": 838,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 494,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1243,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1526,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 8,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 1614,
+            "DeadlineTick": 1614
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1340,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1988,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "Delivered": 8,
+        "Lost": 2,
+        "StopListDeclined": 0,
+        "Money": 247,
+        "queueArea": 1600,
+        "targetStatus": "Delivered",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 424,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 744,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Lost",
+            "CompletedTick": 838,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 584,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 867,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1258,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1541,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 8,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 1614,
+            "DeadlineTick": 1614
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1355,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1988,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "stop",
+        "Delivered": 7,
+        "Lost": 2,
+        "StopListDeclined": 1,
+        "Money": 227,
+        "queueArea": 1097,
+        "targetStatus": "Lost",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 424,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 707,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Lost",
+            "CompletedTick": 838,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 494,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1243,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1526,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1303,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1988,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "both",
+        "Delivered": 8,
+        "Lost": 1,
+        "StopListDeclined": 1,
+        "Money": 249,
+        "queueArea": 1127,
+        "targetStatus": "Delivered",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 424,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 744,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Lost",
+            "CompletedTick": 838,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 584,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 867,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1258,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1541,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1318,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1988,
+            "DeadlineTick": 2250
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "input": "official-shift-1-s1-compact-anya\u002Btimur-ordinal",
+    "inputHash": "8871e3945db4aecb8cfc11b3ae5ee3d0156bfaf4bec16fe244e2e51f8baac897",
+    "actions": [
+      {
+        "tick": 300,
+        "kind": "TogglePriority",
+        "target": "3",
+        "flag": false
+      },
+      {
+        "tick": 932,
+        "kind": "SetRecipeClosed",
+        "target": "soup",
+        "flag": true
+      },
+      {
+        "tick": 1290,
+        "kind": "SetRecipeClosed",
+        "target": "soup",
+        "flag": false
+      }
+    ],
+    "target": 3,
+    "branches": [
+      {
+        "name": "none",
+        "Delivered": 7,
+        "Lost": 3,
+        "StopListDeclined": 0,
+        "Money": 225,
+        "queueArea": 1542,
+        "targetStatus": "Lost",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 390,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 645,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Lost",
+            "CompletedTick": 838,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 494,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1215,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1470,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 8,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 1614,
+            "DeadlineTick": 1614
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1340,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1960,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "Delivered": 8,
+        "Lost": 2,
+        "StopListDeclined": 0,
+        "Money": 251,
+        "queueArea": 1572,
+        "targetStatus": "Delivered",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 464,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 789,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 745,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 710,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1230,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1485,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 8,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 1614,
+            "DeadlineTick": 1614
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1355,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1960,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "stop",
+        "Delivered": 7,
+        "Lost": 2,
+        "StopListDeclined": 1,
+        "Money": 227,
+        "queueArea": 1041,
+        "targetStatus": "Lost",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 390,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 645,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Lost",
+            "CompletedTick": 838,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 494,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1215,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1470,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1275,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1960,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "both",
+        "Delivered": 8,
+        "Lost": 1,
+        "StopListDeclined": 1,
+        "Money": 253,
+        "queueArea": 1071,
+        "targetStatus": "Delivered",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 464,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 789,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 745,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 710,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1230,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1485,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1290,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1960,
+            "DeadlineTick": 2250
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "input": "official-shift-1-s1-compact-lev\u002Bsonya-ordinal",
+    "inputHash": "b17f687b23161d25072d8a782fb5191224dc696d67fe2c4f34b6accfdd6ac1ff",
+    "actions": [
+      {
+        "tick": 932,
+        "kind": "SetRecipeClosed",
+        "target": "soup",
+        "flag": true
+      },
+      {
+        "tick": 1384,
+        "kind": "SetRecipeClosed",
+        "target": "soup",
+        "flag": false
+      }
+    ],
+    "target": 0,
+    "branches": [
+      {
+        "name": "none",
+        "Delivered": 8,
+        "Lost": 2,
+        "StopListDeclined": 0,
+        "Money": 251,
+        "queueArea": 1640,
+        "targetStatus": null,
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 424,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 594,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 803,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 725,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1253,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1418,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 8,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 1614,
+            "DeadlineTick": 1614
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1484,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1953,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "Delivered": 8,
+        "Lost": 2,
+        "StopListDeclined": 0,
+        "Money": 251,
+        "queueArea": 1640,
+        "targetStatus": null,
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 424,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 594,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 803,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 725,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1253,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1418,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 8,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 1614,
+            "DeadlineTick": 1614
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1484,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1953,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "stop",
+        "Delivered": 8,
+        "Lost": 1,
+        "StopListDeclined": 1,
+        "Money": 253,
+        "queueArea": 1188,
+        "targetStatus": null,
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 424,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 594,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 803,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 725,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1253,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1452,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1384,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1953,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "both",
+        "Delivered": 8,
+        "Lost": 1,
+        "StopListDeclined": 1,
+        "Money": 253,
+        "queueArea": 1188,
+        "targetStatus": null,
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 424,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 594,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 803,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 725,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1253,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1452,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1384,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1953,
+            "DeadlineTick": 2250
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "input": "official-shift-1-s1-compact-sonya\u002Btimur-ordinal",
+    "inputHash": "2d49128721386830568fafc09a99ad6f5ab28946ae3dff79485ee7aa3d328ffa",
+    "actions": [
+      {
+        "tick": 316,
+        "kind": "TogglePriority",
+        "target": "5",
+        "flag": false
+      },
+      {
+        "tick": 932,
+        "kind": "SetRecipeClosed",
+        "target": "soup",
+        "flag": true
+      },
+      {
+        "tick": 1384,
+        "kind": "SetRecipeClosed",
+        "target": "soup",
+        "flag": false
+      }
+    ],
+    "target": 5,
+    "branches": [
+      {
+        "name": "none",
+        "Delivered": 8,
+        "Lost": 2,
+        "StopListDeclined": 0,
+        "Money": 251,
+        "queueArea": 1640,
+        "targetStatus": "Lost",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 390,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 554,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 755,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 685,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1253,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1410,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 8,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 1614,
+            "DeadlineTick": 1614
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1476,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1953,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "Delivered": 8,
+        "Lost": 2,
+        "StopListDeclined": 0,
+        "Money": 257,
+        "queueArea": 1640,
+        "targetStatus": "Delivered",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 506,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 768,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 830,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Lost",
+            "CompletedTick": 842,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 733,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1253,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1410,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 8,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 1614,
+            "DeadlineTick": 1614
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1476,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1953,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "stop",
+        "Delivered": 8,
+        "Lost": 1,
+        "StopListDeclined": 1,
+        "Money": 253,
+        "queueArea": 1188,
+        "targetStatus": "Lost",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 390,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 554,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 755,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 685,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1253,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1434,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1384,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1953,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "both",
+        "Delivered": 8,
+        "Lost": 1,
+        "StopListDeclined": 1,
+        "Money": 259,
+        "queueArea": 1188,
+        "targetStatus": "Delivered",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 506,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 768,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 830,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Lost",
+            "CompletedTick": 842,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 733,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1253,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1434,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1384,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1953,
+            "DeadlineTick": 2250
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "input": "official-shift-1-s1-dispersed-anya\u002Bsonya-ordinal",
+    "inputHash": "4d578bbc188aec90bf5cd29c06407eaa8d2b3c3d5e34717cc83ff722104ef981",
+    "actions": [
+      {
+        "tick": 336,
+        "kind": "TogglePriority",
+        "target": "5",
+        "flag": false
+      },
+      {
+        "tick": 932,
+        "kind": "SetRecipeClosed",
+        "target": "soup",
+        "flag": true
+      },
+      {
+        "tick": 1375,
+        "kind": "SetRecipeClosed",
+        "target": "soup",
+        "flag": false
+      }
+    ],
+    "target": 5,
+    "branches": [
+      {
+        "name": "none",
+        "Delivered": 7,
+        "Lost": 3,
+        "StopListDeclined": 0,
+        "Money": 225,
+        "queueArea": 1680,
+        "targetStatus": "Lost",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 454,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 727,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Lost",
+            "CompletedTick": 838,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 604,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1293,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1566,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 8,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 1614,
+            "DeadlineTick": 1614
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1485,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1988,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "Delivered": 7,
+        "Lost": 3,
+        "StopListDeclined": 0,
+        "Money": 231,
+        "queueArea": 1680,
+        "targetStatus": "Delivered",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 454,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 734,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Lost",
+            "CompletedTick": 838,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Lost",
+            "CompletedTick": 842,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 867,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1293,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1566,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 8,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 1614,
+            "DeadlineTick": 1614
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1485,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1988,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "stop",
+        "Delivered": 7,
+        "Lost": 2,
+        "StopListDeclined": 1,
+        "Money": 227,
+        "queueArea": 1219,
+        "targetStatus": "Lost",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 454,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 727,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Lost",
+            "CompletedTick": 838,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 604,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1293,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1566,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1375,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1988,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "both",
+        "Delivered": 7,
+        "Lost": 2,
+        "StopListDeclined": 1,
+        "Money": 233,
+        "queueArea": 1219,
+        "targetStatus": "Delivered",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 454,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 734,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Lost",
+            "CompletedTick": 838,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Lost",
+            "CompletedTick": 842,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 867,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1293,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1566,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1375,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1988,
+            "DeadlineTick": 2250
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "input": "official-shift-1-s1-dispersed-anya\u002Btimur-ordinal",
+    "inputHash": "cdefc419977a27554dae36b44af464c79fe1aea2fa499c9694caece97b3d495e",
+    "actions": [
+      {
+        "tick": 310,
+        "kind": "TogglePriority",
+        "target": "5",
+        "flag": false
+      },
+      {
+        "tick": 932,
+        "kind": "SetRecipeClosed",
+        "target": "soup",
+        "flag": true
+      },
+      {
+        "tick": 1375,
+        "kind": "SetRecipeClosed",
+        "target": "soup",
+        "flag": false
+      }
+    ],
+    "target": 5,
+    "branches": [
+      {
+        "name": "none",
+        "Delivered": 7,
+        "Lost": 3,
+        "StopListDeclined": 0,
+        "Money": 225,
+        "queueArea": 1652,
+        "targetStatus": "Lost",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 420,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 665,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Lost",
+            "CompletedTick": 838,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 604,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1265,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1535,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 8,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 1614,
+            "DeadlineTick": 1614
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1485,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1960,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "Delivered": 7,
+        "Lost": 3,
+        "StopListDeclined": 0,
+        "Money": 231,
+        "queueArea": 1652,
+        "targetStatus": "Delivered",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 420,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 734,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Lost",
+            "CompletedTick": 838,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Lost",
+            "CompletedTick": 842,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 785,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1265,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1535,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 8,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 1614,
+            "DeadlineTick": 1614
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1485,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1960,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "stop",
+        "Delivered": 7,
+        "Lost": 2,
+        "StopListDeclined": 1,
+        "Money": 227,
+        "queueArea": 1191,
+        "targetStatus": "Lost",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 420,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 665,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Lost",
+            "CompletedTick": 838,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 604,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1265,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1510,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1375,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1960,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "both",
+        "Delivered": 7,
+        "Lost": 2,
+        "StopListDeclined": 1,
+        "Money": 233,
+        "queueArea": 1191,
+        "targetStatus": "Delivered",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 420,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 734,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Lost",
+            "CompletedTick": 838,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Lost",
+            "CompletedTick": 842,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 785,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1265,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1510,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1375,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1960,
+            "DeadlineTick": 2250
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "input": "official-shift-1-s1-dispersed-lev\u002Bsonya-ordinal",
+    "inputHash": "4c4eb1b81271d9e614de88b1fa718562231a00964206caafacbbb83a0662b675",
+    "actions": [
+      {
+        "tick": 336,
+        "kind": "TogglePriority",
+        "target": "5",
+        "flag": false
+      },
+      {
+        "tick": 932,
+        "kind": "SetRecipeClosed",
+        "target": "soup",
+        "flag": true
+      },
+      {
+        "tick": 1414,
+        "kind": "SetRecipeClosed",
+        "target": "soup",
+        "flag": false
+      }
+    ],
+    "target": 5,
+    "branches": [
+      {
+        "name": "none",
+        "Delivered": 7,
+        "Lost": 3,
+        "StopListDeclined": 0,
+        "Money": 225,
+        "queueArea": 1660,
+        "targetStatus": "Lost",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 454,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 624,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Lost",
+            "CompletedTick": 838,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 709,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1273,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1485,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 8,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 1614,
+            "DeadlineTick": 1614
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1551,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1973,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "Delivered": 7,
+        "Lost": 3,
+        "StopListDeclined": 0,
+        "Money": 231,
+        "queueArea": 1660,
+        "targetStatus": "Delivered",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 454,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 778,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Lost",
+            "CompletedTick": 838,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Lost",
+            "CompletedTick": 842,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 867,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1273,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1485,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 8,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 1614,
+            "DeadlineTick": 1614
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1551,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1973,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "stop",
+        "Delivered": 7,
+        "Lost": 2,
+        "StopListDeclined": 1,
+        "Money": 227,
+        "queueArea": 1224,
+        "targetStatus": "Lost",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 454,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 624,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Lost",
+            "CompletedTick": 838,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 709,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1273,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1509,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1414,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1973,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "both",
+        "Delivered": 7,
+        "Lost": 2,
+        "StopListDeclined": 1,
+        "Money": 233,
+        "queueArea": 1224,
+        "targetStatus": "Delivered",
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 454,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 778,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Lost",
+            "CompletedTick": 838,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Lost",
+            "CompletedTick": 842,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 867,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1273,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1509,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1414,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1973,
+            "DeadlineTick": 2250
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "input": "official-shift-1-s1-dispersed-sonya\u002Btimur-ordinal",
+    "inputHash": "9752274fe2175201709e0bb9a898cd8d66f1155b1a8e1c3f833e7e50fb917b3d",
+    "actions": [
+      {
+        "tick": 932,
+        "kind": "SetRecipeClosed",
+        "target": "soup",
+        "flag": true
+      },
+      {
+        "tick": 1414,
+        "kind": "SetRecipeClosed",
+        "target": "soup",
+        "flag": false
+      }
+    ],
+    "target": 0,
+    "branches": [
+      {
+        "name": "none",
+        "Delivered": 8,
+        "Lost": 2,
+        "StopListDeclined": 0,
+        "Money": 251,
+        "queueArea": 1660,
+        "targetStatus": null,
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 420,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 614,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 815,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 755,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1273,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1437,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 8,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 1614,
+            "DeadlineTick": 1614
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1528,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1973,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "Delivered": 8,
+        "Lost": 2,
+        "StopListDeclined": 0,
+        "Money": 251,
+        "queueArea": 1660,
+        "targetStatus": null,
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 420,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 614,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 815,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 755,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1273,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1437,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 8,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 1614,
+            "DeadlineTick": 1614
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1528,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1973,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "stop",
+        "Delivered": 8,
+        "Lost": 1,
+        "StopListDeclined": 1,
+        "Money": 253,
+        "queueArea": 1224,
+        "targetStatus": null,
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 420,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 614,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 815,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 755,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1273,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1478,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1414,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1973,
+            "DeadlineTick": 2250
+          }
+        ]
+      },
+      {
+        "name": "both",
+        "Delivered": 8,
+        "Lost": 1,
+        "StopListDeclined": 1,
+        "Money": 253,
+        "queueArea": 1224,
+        "targetStatus": null,
+        "orders": [
+          {
+            "Id": 1,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 420,
+            "DeadlineTick": 750
+          },
+          {
+            "Id": 2,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 614,
+            "DeadlineTick": 799
+          },
+          {
+            "Id": 3,
+            "RecipeId": "burger",
+            "status": "Delivered",
+            "CompletedTick": 815,
+            "DeadlineTick": 838
+          },
+          {
+            "Id": 4,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 755,
+            "DeadlineTick": 842
+          },
+          {
+            "Id": 5,
+            "RecipeId": "soup",
+            "status": "Lost",
+            "CompletedTick": 891,
+            "DeadlineTick": 891
+          },
+          {
+            "Id": 6,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1273,
+            "DeadlineTick": 1550
+          },
+          {
+            "Id": 7,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1478,
+            "DeadlineTick": 1582
+          },
+          {
+            "Id": 9,
+            "RecipeId": "salad",
+            "status": "Delivered",
+            "CompletedTick": 1414,
+            "DeadlineTick": 1667
+          },
+          {
+            "Id": 10,
+            "RecipeId": "soup",
+            "status": "Delivered",
+            "CompletedTick": 1973,
+            "DeadlineTick": 2250
+          }
+        ]
+      }
+    ]
+  }
+]

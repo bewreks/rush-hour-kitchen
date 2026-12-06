@@ -1,0 +1,105 @@
+{
+  "tests": [
+    {
+      "platform": "editmode",
+      "total": 429,
+      "passed": 429,
+      "failed": 0,
+      "durationSeconds": 62.0682866
+    },
+    {
+      "platform": "playmode",
+      "total": 124,
+      "passed": 124,
+      "failed": 0,
+      "durationSeconds": 89.7133332
+    }
+  ],
+  "totalUniquePassed": 553,
+  "testedGameFiles": [
+    {
+      "path": "game/Assets/RushHourKitchen/Application.Contracts/DecisionForecast.cs",
+      "sha256": "9be24fb02a2dca63e7c212e86ee9454957b89fcbe8d72b04851dc6a209aed6d6"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application/CampaignSaveValidator.cs",
+      "sha256": "a8cfe3c5e96f51af3ce4cabdf7f82e4f7890b58a519f0609065437d53b2ee252"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs",
+      "sha256": "3614a3674399075a6d74c5e12d1ca12338477f2b147fa1c9c545f80a1558e554"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application/CampaignSession.cs",
+      "sha256": "4ac9dd7e09b1ec522b40c88c42f62f893f8d7da67a03b5e66c7662a41d403654"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application/PlayableSession.cs",
+      "sha256": "920bc4dad1da00bfb7973382d937111bc1b0b6ddef3ba1e4d5302b776afdd9fe"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application/ShiftDecisionLesson.cs",
+      "sha256": "98ad38d7696697a72cc671f4a0f4e05e4d81c0fc3d0f2601d7849de141d96e44"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application/ShiftDemandProfiles.cs",
+      "sha256": "30f7f7bda3de283290db5440335c76c78ce5c93a69f7feb50bad2504660a1923"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Localization.Unity/Resources/LocalizationCatalogs/ru.json",
+      "sha256": "954da4a305aded6bb3898ab62d9b2e6aff61cef52759d7c04a390a8bc1648e49"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Localization/DefaultText.g.cs",
+      "sha256": "d30eaee7df7318f657976b988ada4da59c7920649b9ffff7e9038005675f2c2c"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/UI/GamePanel.DecisionLesson.cs",
+      "sha256": "4eb68f4c8f0515b7e4927ef61bafadd6bb4b9e8437aa327a7c659225400640b1"
+    },
+    {
+      "path": "game/Assets/Tests/G4/EditMode/CampaignControllerTests.cs",
+      "sha256": "c046c3ab18bb2de07df07d9e903688a42662cead3aa8f229d196a8fffdb39b13"
+    },
+    {
+      "path": "game/Assets/Tests/G4/EditMode/CampaignScenarioTests.cs",
+      "sha256": "3321c0d897a4a73ae0e737c1ee68f7a2bc90bd68482358465d74786e448dffe7"
+    },
+    {
+      "path": "game/Assets/Tests/G4/EditMode/DecisionForecastTests.cs",
+      "sha256": "f9a30001df5fe94ffa18177adccaaa2d61951dcd98ae19cc538f07ce69223b55"
+    },
+    {
+      "path": "game/Assets/Tests/G4/EditMode/PlanningV2EquipmentTests.cs",
+      "sha256": "c2c2381f29f23241ceb3207248af34ee24a83e09079fa592012b6b9c6b821ef5"
+    },
+    {
+      "path": "game/Assets/Tests/G4/EditMode/ShiftDecisionsTests.cs",
+      "sha256": "22cfcb1d52c343ce09524bf2575f675247ccd462e713eab560f56fdeb402130f"
+    },
+    {
+      "path": "game/Assets/Tests/G4/PlayMode/CampaignPanelTests.cs",
+      "sha256": "c4615cd93af88e991864829115424c76f8de116354bdf148776d45ab96be52ea"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application/FirstShiftDemand.cs",
+      "sha256": "d340660e5737f78462fa8becce702b16b5c6c49f278ad98ef25e18790be45465"
+    },
+    {
+      "path": "game/Assets/RushHourKitchen/Application/FirstShiftDemand.cs.meta",
+      "sha256": "748b48c22c5660ca7823b56edeca1a5a8f93ed6f6e40f5209aeb4240bda8299f"
+    },
+    {
+      "path": "game/Assets/Tests/G4/EditMode/TrainingImpactTests.cs",
+      "sha256": "660a8f7d36a4247044512b9d61ae91332541b05beff7cf6e3adce56b4f97ae00"
+    },
+    {
+      "path": "game/Assets/Tests/G4/EditMode/TrainingImpactTests.cs.meta",
+      "sha256": "5a8fd6cc1b249c5d920fce24a3aa3b4d0a9337ab6a4ff44f2cb9e27653b4600f"
+    }
+  ],
+  "mirrorsEqual": true,
+  "chefPolicyRecipesKernelUnchanged": true,
+  "browserGameplayRun": false,
+  "audioRun": false
+}

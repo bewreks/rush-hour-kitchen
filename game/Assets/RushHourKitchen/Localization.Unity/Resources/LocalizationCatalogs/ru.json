@@ -1035,7 +1035,7 @@
     },
     {
       "key": "text.55b71745e429",
-      "value": "Равномерный поток. Освойте роли, подходы и очередь.",
+      "value": "Два наплыва. Спасите срочный заказ и разгрузите очередь.",
       "sources": [
         "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs:19"
       ]
@@ -3666,6 +3666,48 @@
     {
       "key": "text.35716d53aa28",
       "value": "Пропустить",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs"
+      ]
+    },
+    {
+      "key": "text.81dda1559937",
+      "value": "1/3 · Заказ под риском — дай ему приоритет.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs"
+      ]
+    },
+    {
+      "key": "text.042af5e3efbe",
+      "value": "Срочный заказ готовится. Следи за выдачей!",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs"
+      ]
+    },
+    {
+      "key": "text.ea85dc808ae2",
+      "value": "Успел! Выдали за {0} с до срока.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs"
+      ]
+    },
+    {
+      "key": "text.ccdf486618d6",
+      "value": "2/3 · Наплыв! Останови приём: {0}.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs"
+      ]
+    },
+    {
+      "key": "text.29d3992b7e5e",
+      "value": "Готовим очередь: {0} → {1}. Новых не приняли: {2}.",
+      "sources": [
+        "UI/GamePanel.DecisionLesson.cs"
+      ]
+    },
+    {
+      "key": "text.d166144e2828",
+      "value": "3/3 · Очередь разгрузилась. Открой приём: {0}.",
       "sources": [
         "UI/GamePanel.DecisionLesson.cs"
       ]

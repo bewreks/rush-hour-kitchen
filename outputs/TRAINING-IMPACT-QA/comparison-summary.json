@@ -1,0 +1,390 @@
+[
+  {
+    "input": "official-shift-1-s1-compact-anya+sonya-ordinal",
+    "priorityOffered": true,
+    "target": 5,
+    "prioritySavedTarget": true,
+    "deliveredGain": 1,
+    "queueAreaReduction": 0.295625,
+    "sharedDeliveryDeltas": [
+      {
+        "order": 1,
+        "earlierTicks": 0
+      },
+      {
+        "order": 2,
+        "earlierTicks": 0
+      },
+      {
+        "order": 4,
+        "earlierTicks": 0
+      },
+      {
+        "order": 5,
+        "earlierTicks": 0
+      },
+      {
+        "order": 6,
+        "earlierTicks": 0
+      },
+      {
+        "order": 7,
+        "earlierTicks": 0
+      },
+      {
+        "order": 9,
+        "earlierTicks": 37
+      },
+      {
+        "order": 10,
+        "earlierTicks": 0
+      }
+    ],
+    "declined": 1,
+    "lateCustomer": {
+      "Id": 10,
+      "RecipeId": "soup",
+      "status": "Delivered",
+      "CompletedTick": 1988,
+      "DeadlineTick": 2250
+    }
+  },
+  {
+    "input": "official-shift-1-s1-compact-anya+timur-ordinal",
+    "priorityOffered": true,
+    "target": 3,
+    "prioritySavedTarget": true,
+    "deliveredGain": 1,
+    "queueAreaReduction": 0.3187022900763359,
+    "sharedDeliveryDeltas": [
+      {
+        "order": 1,
+        "earlierTicks": 0
+      },
+      {
+        "order": 2,
+        "earlierTicks": 0
+      },
+      {
+        "order": 3,
+        "earlierTicks": 0
+      },
+      {
+        "order": 4,
+        "earlierTicks": 0
+      },
+      {
+        "order": 6,
+        "earlierTicks": 0
+      },
+      {
+        "order": 7,
+        "earlierTicks": 0
+      },
+      {
+        "order": 9,
+        "earlierTicks": 65
+      },
+      {
+        "order": 10,
+        "earlierTicks": 0
+      }
+    ],
+    "declined": 1,
+    "lateCustomer": {
+      "Id": 10,
+      "RecipeId": "soup",
+      "status": "Delivered",
+      "CompletedTick": 1960,
+      "DeadlineTick": 2250
+    }
+  },
+  {
+    "input": "official-shift-1-s1-compact-lev+sonya-ordinal",
+    "priorityOffered": false,
+    "target": 0,
+    "prioritySavedTarget": false,
+    "deliveredGain": 0,
+    "queueAreaReduction": 0.275609756097561,
+    "sharedDeliveryDeltas": [
+      {
+        "order": 1,
+        "earlierTicks": 0
+      },
+      {
+        "order": 2,
+        "earlierTicks": 0
+      },
+      {
+        "order": 3,
+        "earlierTicks": 0
+      },
+      {
+        "order": 4,
+        "earlierTicks": 0
+      },
+      {
+        "order": 6,
+        "earlierTicks": 0
+      },
+      {
+        "order": 7,
+        "earlierTicks": -34
+      },
+      {
+        "order": 9,
+        "earlierTicks": 100
+      },
+      {
+        "order": 10,
+        "earlierTicks": 0
+      }
+    ],
+    "declined": 1,
+    "lateCustomer": {
+      "Id": 10,
+      "RecipeId": "soup",
+      "status": "Delivered",
+      "CompletedTick": 1953,
+      "DeadlineTick": 2250
+    }
+  },
+  {
+    "input": "official-shift-1-s1-compact-sonya+timur-ordinal",
+    "priorityOffered": true,
+    "target": 5,
+    "prioritySavedTarget": true,
+    "deliveredGain": 0,
+    "queueAreaReduction": 0.275609756097561,
+    "sharedDeliveryDeltas": [
+      {
+        "order": 1,
+        "earlierTicks": 0
+      },
+      {
+        "order": 2,
+        "earlierTicks": 0
+      },
+      {
+        "order": 3,
+        "earlierTicks": 0
+      },
+      {
+        "order": 5,
+        "earlierTicks": 0
+      },
+      {
+        "order": 6,
+        "earlierTicks": 0
+      },
+      {
+        "order": 7,
+        "earlierTicks": -24
+      },
+      {
+        "order": 9,
+        "earlierTicks": 92
+      },
+      {
+        "order": 10,
+        "earlierTicks": 0
+      }
+    ],
+    "declined": 1,
+    "lateCustomer": {
+      "Id": 10,
+      "RecipeId": "soup",
+      "status": "Delivered",
+      "CompletedTick": 1953,
+      "DeadlineTick": 2250
+    }
+  },
+  {
+    "input": "official-shift-1-s1-dispersed-anya+sonya-ordinal",
+    "priorityOffered": true,
+    "target": 5,
+    "prioritySavedTarget": true,
+    "deliveredGain": 0,
+    "queueAreaReduction": 0.27440476190476193,
+    "sharedDeliveryDeltas": [
+      {
+        "order": 1,
+        "earlierTicks": 0
+      },
+      {
+        "order": 2,
+        "earlierTicks": 0
+      },
+      {
+        "order": 5,
+        "earlierTicks": 0
+      },
+      {
+        "order": 6,
+        "earlierTicks": 0
+      },
+      {
+        "order": 7,
+        "earlierTicks": 0
+      },
+      {
+        "order": 9,
+        "earlierTicks": 110
+      },
+      {
+        "order": 10,
+        "earlierTicks": 0
+      }
+    ],
+    "declined": 1,
+    "lateCustomer": {
+      "Id": 10,
+      "RecipeId": "soup",
+      "status": "Delivered",
+      "CompletedTick": 1988,
+      "DeadlineTick": 2250
+    }
+  },
+  {
+    "input": "official-shift-1-s1-dispersed-anya+timur-ordinal",
+    "priorityOffered": true,
+    "target": 5,
+    "prioritySavedTarget": true,
+    "deliveredGain": 0,
+    "queueAreaReduction": 0.2790556900726392,
+    "sharedDeliveryDeltas": [
+      {
+        "order": 1,
+        "earlierTicks": 0
+      },
+      {
+        "order": 2,
+        "earlierTicks": 0
+      },
+      {
+        "order": 5,
+        "earlierTicks": 0
+      },
+      {
+        "order": 6,
+        "earlierTicks": 0
+      },
+      {
+        "order": 7,
+        "earlierTicks": 25
+      },
+      {
+        "order": 9,
+        "earlierTicks": 110
+      },
+      {
+        "order": 10,
+        "earlierTicks": 0
+      }
+    ],
+    "declined": 1,
+    "lateCustomer": {
+      "Id": 10,
+      "RecipeId": "soup",
+      "status": "Delivered",
+      "CompletedTick": 1960,
+      "DeadlineTick": 2250
+    }
+  },
+  {
+    "input": "official-shift-1-s1-dispersed-lev+sonya-ordinal",
+    "priorityOffered": true,
+    "target": 5,
+    "prioritySavedTarget": true,
+    "deliveredGain": 0,
+    "queueAreaReduction": 0.26265060240963856,
+    "sharedDeliveryDeltas": [
+      {
+        "order": 1,
+        "earlierTicks": 0
+      },
+      {
+        "order": 2,
+        "earlierTicks": 0
+      },
+      {
+        "order": 5,
+        "earlierTicks": 0
+      },
+      {
+        "order": 6,
+        "earlierTicks": 0
+      },
+      {
+        "order": 7,
+        "earlierTicks": -24
+      },
+      {
+        "order": 9,
+        "earlierTicks": 137
+      },
+      {
+        "order": 10,
+        "earlierTicks": 0
+      }
+    ],
+    "declined": 1,
+    "lateCustomer": {
+      "Id": 10,
+      "RecipeId": "soup",
+      "status": "Delivered",
+      "CompletedTick": 1973,
+      "DeadlineTick": 2250
+    }
+  },
+  {
+    "input": "official-shift-1-s1-dispersed-sonya+timur-ordinal",
+    "priorityOffered": false,
+    "target": 0,
+    "prioritySavedTarget": false,
+    "deliveredGain": 0,
+    "queueAreaReduction": 0.26265060240963856,
+    "sharedDeliveryDeltas": [
+      {
+        "order": 1,
+        "earlierTicks": 0
+      },
+      {
+        "order": 2,
+        "earlierTicks": 0
+      },
+      {
+        "order": 3,
+        "earlierTicks": 0
+      },
+      {
+        "order": 4,
+        "earlierTicks": 0
+      },
+      {
+        "order": 6,
+        "earlierTicks": 0
+      },
+      {
+        "order": 7,
+        "earlierTicks": -41
+      },
+      {
+        "order": 9,
+        "earlierTicks": 114
+      },
+      {
+        "order": 10,
+        "earlierTicks": 0
+      }
+    ],
+    "declined": 1,
+    "lateCustomer": {
+      "Id": 10,
+      "RecipeId": "soup",
+      "status": "Delivered",
+      "CompletedTick": 1973,
+      "DeadlineTick": 2250
+    }
+  }
+]

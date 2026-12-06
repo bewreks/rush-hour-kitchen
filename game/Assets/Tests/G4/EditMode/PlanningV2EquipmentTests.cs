@@ -133,13 +133,13 @@ namespace RHK.Tests.G4
             {
                 await BuildLine(controller);var ids=controller.CurrentSession.Snapshot.Equipment.Owned.Select(e=>e.Id).ToArray();
                 await Act(controller,new GameAction(GameActionKind.Navigate,page:GamePage.Shopping));await Act(controller,new GameAction(GameActionKind.ForecastCart));
-                await Act(controller,new GameAction(GameActionKind.BuyCart));Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(153));
+                await Act(controller,new GameAction(GameActionKind.BuyCart));Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(145));
                 using(var reload=new CampaignController(repository,new JsonCampaignSaveCodec()))
                 {
                     Assert.That((await reload.InitializeAsync(None)).Succeeded,Is.True);var view=reload.CurrentSession.Snapshot;
                     Assert.That(view.Shift.Money,Is.EqualTo(220));Assert.That(view.CartPaid,Is.False);Assert.That(view.Shift.Stock.Sum(s=>s.Available),Is.Zero);
                     CollectionAssert.AreEquivalent(ids,view.Equipment.Owned.Select(e=>e.Id));Assert.That(view.Shift.Stations.Count(s=>!s.IsFixed),Is.EqualTo(4));
-                    Assert.That(view.Cart.Sum(line=>line.Price*line.Quantity),Is.EqualTo(67));
+                    Assert.That(view.Cart.Sum(line=>line.Price*line.Quantity),Is.EqualTo(75));
                 }
             }
         }
@@ -204,11 +204,11 @@ namespace RHK.Tests.G4
                 await Act(controller,new GameAction(GameActionKind.ForecastCart));await Act(controller,new GameAction(GameActionKind.BuyCart));
                 await Act(controller,new GameAction(GameActionKind.Navigate,page:GamePage.Kitchen));
                 string extra=await Buy(controller,StationKind.Prep);
-                Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(93));Assert.That(controller.CurrentSession.Snapshot.CartPaid,Is.True);
+                Assert.That(controller.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(85));Assert.That(controller.CurrentSession.Snapshot.CartPaid,Is.True);
                 using(var reload=new CampaignController(repository,new JsonCampaignSaveCodec()))
                 {
                     Assert.That((await reload.InitializeAsync(None)).Succeeded,Is.True);
-                    Assert.That(reload.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(160),"500 - permanent equipment340; only the67 food receipt is refunded.");
+                    Assert.That(reload.CurrentSession.Snapshot.Shift.Money,Is.EqualTo(160),"500 - permanent equipment340; only the75 food receipt is refunded.");
                     Assert.That(reload.CurrentSession.Snapshot.Equipment.Owned.Count,Is.EqualTo(5));Assert.That(reload.CurrentSession.Snapshot.Equipment.Owned.Any(e=>e.Id==extra),Is.True);
                     Assert.That(reload.CurrentSession.Snapshot.CartPaid,Is.False);Assert.That(reload.CurrentSession.Snapshot.Shift.Stock.Sum(s=>s.Available),Is.Zero);
                 }

@@ -158,10 +158,10 @@ namespace RHK.Application
         {
             if(context.ShiftNumber!=1||TutorialVisible)return;
             var source=active.Snapshot;if(ReferenceEquals(decisionObserved,source))return;decisionObserved=source;
-            var before=decisionLesson.View;decisionLesson.Observe(source);var after=decisionLesson.View;
+            var before=decisionLesson.View;decisionLesson.Observe(source,active.PreviewPriority);var after=decisionLesson.View;
             bool paused=(active.Snapshot.Shift.PauseReasons&PauseReason.Tutorial)!=0;
             if(paused!=decisionLesson.NeedsPause)active.SetTutorialPause(decisionLesson.NeedsPause);
-            else if(before==null?after!=null:after==null||before.Step!=after.Step||before.OrderId!=after.OrderId||before.RecipeId!=after.RecipeId||before.Declined!=after.Declined)Refresh();
+            else if(before==null?after!=null:after==null||before.Step!=after.Step||before.OrderId!=after.OrderId||before.RecipeId!=after.RecipeId||before.Declined!=after.Declined||before.QueueBefore!=after.QueueBefore||before.QueueNow!=after.QueueNow||before.AfterSlack!=after.AfterSlack)Refresh();
         }
         public PlacementPreview PreviewPlacement(string stationId,Cell anchor,int rotation)
         {

@@ -66,6 +66,7 @@ namespace RHK.Application
             var ids = selectedMenu.OrderBy(s => s, StringComparer.Ordinal).ToArray();
             if (ids.Length != 3 || ids.Distinct(StringComparer.Ordinal).Count() != 3 || ids.Any(id => !PlanningRecipes.All.Any(r => r.Id == id)))
                 throw new ArgumentException("A campaign schedule requires three distinct known recipe IDs.", nameof(selectedMenu));
+            if(shiftNumber==1){var teaching=FirstShiftDemand.Generate(ids);if(teaching!=null)return teaching;}
             var hot=PlanningRecipes.All.Where(r=>r.Steps.Any(s=>s.Station==StationKind.Stove)).Select(r=>r.Id).ToHashSet(StringComparer.Ordinal);
             var weights=ids.ToDictionary(id=>id,id=>shiftNumber==3&&hot.Contains(id)?2:1,StringComparer.Ordinal);
             return AssignTargets(shiftNumber,DemandSchedule.GeneratePhased(seed,ids,ShiftDemandProfiles.Phases(shiftNumber),hot,weights));
