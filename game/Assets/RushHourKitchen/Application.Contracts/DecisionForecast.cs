@@ -4,6 +4,12 @@ using System.Linq;
 using RHK.Kitchen.Contracts;
 namespace RHK.Application.Contracts
 {
+ public sealed class OrderAssignmentEstimate
+ {
+  public string ChefId {get;} public int? FinishTick {get;} public int? Payment {get;} public FailureCode Failure {get;} public string Reason {get;}
+  public OrderAssignmentEstimate(string chef,int? finish,int? payment,FailureCode failure,string reason=null){ChefId=chef;FinishTick=finish;Payment=payment;Failure=failure;Reason=reason;}
+ }
+ public interface IOrderAssignmentPreview {IReadOnlyList<OrderAssignmentEstimate> PreviewAssignment(long orderId);}
  public enum DecisionRisk { Comfortable, Tight, AtRisk, Impossible, Unavailable }
  public sealed class OrderDecisionEstimate
  {

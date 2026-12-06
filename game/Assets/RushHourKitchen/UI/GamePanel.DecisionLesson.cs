@@ -10,7 +10,7 @@ namespace RHK.UI
   {
    var hint=screen.Q<Label>("manual-queue-help");if(hint==null){hint=new Label{name="manual-queue-help"};hint.AddToClassList("card-detail");inspector.Insert(1,hint);}
    var title=screen.Q<Label>("page-title");title.text=SimulationRules.DefaultLateWindowTicks==0?"Тест · срок":"Тест · L40";title.tooltip="Эксперимент: ручное назначение, "+(SimulationRules.DefaultLateWindowTicks==0?"обычный дедлайн":"линейная оплата L=40 секунд");title.style.flexShrink=1;title.style.maxWidth=130;
-   hint.text="Выберите заказ, затем повара. ↑ ↓ — порядок; «Вернуть» — снять назначение. После начала исполнитель закреплён.";
+   hint.text="Выберите заказ → повара. Очереди — под кухней.";hint.style.fontSize=11;hint.style.marginBottom=2;
    if(manualCoachScreen!=screen){manualCoach=null;manualCoachPopup=null;manualCoachScreen=screen;}
    var view=state.Campaign?.DecisionLesson;
    if(manualCoach==null&&view!=null)
@@ -26,7 +26,7 @@ namespace RHK.UI
    bool choose=view.Step==DecisionLessonStep.ManualAssign;bool chefStep=choose&&selectedOrder==view.OrderId;
    VisualElement target=choose?(chefStep?(VisualElement)screen.Q("crew-cards"):screen.Q<Button>("priority-"+view.OrderId)):
     view.Step==DecisionLessonStep.WaveWarning||view.Step==DecisionLessonStep.AdmissionStopped||view.Step==DecisionLessonStep.ReopenReady?screen.Q<Button>("close-recipe-"+view.RecipeId):
-    order!=null&&orderRows.TryGetValue(order.Id,out var row)?row:screen.Q("order-list");
+    order!=null&&orderRows.TryGetValue(order.Id,out var row)&&row.parent!=screen.Q("order-parking")?row:order?.AssignedChefId!=null?screen.Q("chef-lane-"+order.AssignedChefId):screen.Q("order-list");
    manualCoachPopup.SetAnchor(target??hint,true);
    manualCoach.Q<Button>("decision-coach-next").style.display=choose?DisplayStyle.None:DisplayStyle.Flex;
    string text=choose?(chefStep?"Теперь нажмите карточку повара внизу кухни. Он получит заказ целиком. Холодный тоже умеет плиту, но работает на ней медленнее.":"Заказ принят, продукты зарезервированы. Время остановлено для первого назначения. Нажмите «Выбрать», затем повара."):

@@ -9,7 +9,7 @@ using RHK.Orders;
 
 namespace RHK.Application
 {
-    internal sealed class CampaignSession:IPlayableSession,IRetryCandidateSource
+    internal sealed class CampaignSession:IPlayableSession,IRetryCandidateSource,IOrderAssignmentPreview
     {
         private readonly CampaignController owner;
         private PlayableSession active,editor;
@@ -51,6 +51,7 @@ namespace RHK.Application
                     owner.HasCampaign,source.ContinuePage,source.CanStart,source.CartPaid,source.PreviousAttempt,source.Report,source.ForecastStoveTicks,campaign,EquipmentRules.View(context,source,source.Shift.Phase==ShiftPhase.Preparation&&ownedPage==null,source.Shift.Phase==ShiftPhase.Preparation&&ownedPage==null&&editor==null&&!context.ResultPending),CampaignKitchenConfigurations.Id(editor!=null?context.ShiftNumber+1:context.ShiftNumber),CampaignKitchenConfigurations.Name(editor!=null?context.ShiftNumber+1:context.ShiftNumber),source.DemandOutlook,source.Decisions);
             }
         }
+        public System.Collections.Generic.IReadOnlyList<OrderAssignmentEstimate> PreviewAssignment(long id)=>Core.PreviewAssignment(id);
         public CommandResult Execute(GameAction action)
         {
             if(disposed)return new CommandResult(FailureCode.Disposed);

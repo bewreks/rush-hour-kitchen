@@ -12,7 +12,7 @@ using RHK.Staff;
 
 namespace RHK.Application
 {
-    public sealed class PlayableSession : IPlayableSession, IRetryCandidateSource
+    public sealed class PlayableSession : IPlayableSession, IRetryCandidateSource, IOrderAssignmentPreview
     {
         private ShiftSimulation simulation;
         private readonly Staff.Contracts.IChefWorkPolicy workPolicy;
@@ -107,6 +107,24 @@ namespace RHK.Application
         private CommandResult Apply(ShiftCommandKind kind,string target=null,bool flag=false,PauseReason pause=PauseReason.None,IEnumerable<string> menu=null,IEnumerable<Staff.Contracts.ChefAssignment> crew=null,StationPlacement station=null,IEnumerable<StockItem> items=null,IEnumerable<StationPlacement> layout=null,string chefId=null,int queueIndex=int.MaxValue)
             =>simulation.Execute(new ShiftCommand(simulation.Snapshot.AttemptId,++sequence,kind,target,flag,pause,menu,crew,station,items,layout,chefId,queueIndex));
         private ShiftDecisionEstimator decisionEstimator;
+        public IReadOnlyList<OrderAssignmentEstimate> PreviewAssignment(long id)
+        {
+            var s=simulation.Snapshot;var chosen=s.Orders.FirstOrDefault(o=>o.Id==id);var result=new List<OrderAssignmentEstimate>();var rules=new SimulationRules();
+            foreach(var chef in s.Chefs)
+            {
+                var check=simulation.CanAssign(id,chef.Id);if(!check.Succeeded){result.Add(new OrderAssignmentEstimate(chef.Id,null,null,check.Failure,check.Detail));continue;}
+                int next=s.Orders.Count(o=>o.Status==Orders.Contracts.OrderStatus.Active&&o.AssignedChefId==chef.Id&&o.Id!=id);
+                var projected=s.Orders.Select(o=>{
+                    string owner=o.Id==id?chef.Id:o.AssignedChefId;int index=o.Id==id?next:o.QueueIndex;
+                    if(o.Id!=id&&o.AssignedChefId==chosen.AssignedChefId&&o.QueueIndex>chosen.QueueIndex&&chosen.AssignedChefId!=null)index--;
+                    return new OrderSnapshot(o.Id,o.RecipeId,o.ZoneId,o.ArrivalTick,o.DeadlineTick,o.CompletedTick,o.Stage,o.Status,o.ServingTargetId,o.WaitReason,owner,index,o.StartedTick,o.Paid,o.FullPrice,o.TerminationTick,o.GoalEligible);
+                });
+                var probe=new ShiftSnapshot(s.AttemptId,s.Version,s.Tick,s.Phase,s.PauseReasons,s.Money,s.Revenue,s.PurchaseCost,s.FixedCosts,s.Fines,s.Missed,s.PotentialDemand,s.PriorityOrderId,projected,s.Products,s.Chefs,s.Tasks,s.Stock,s.Stations,s.Events,s.Goal,s.Menu,s.ClosedRecipes,s.CrewAssignments,s.Upgrades,closeTick:s.CloseTick);
+                var forecast=(decisionEstimator??(decisionEstimator=new ShiftDecisionEstimator(CurrentLayout,Catalog,workPolicy))).Estimate(probe).Orders.Single(o=>o.OrderId==id);
+                int? finish=forecast.EstimatedFinishTick;result.Add(new OrderAssignmentEstimate(chef.Id,finish,finish.HasValue?rules.Payment(chosen.FullPrice,chosen.DeadlineTick,finish.Value):(int?)null,FailureCode.None,finish.HasValue?null:"Нет прогноза до предела/закрытия"));
+            }
+            return result.AsReadOnly();
+        }
         private AdmissionEstimator admissionEstimator;
         private DecisionForecast Forecast(ShiftSnapshot state)
         {

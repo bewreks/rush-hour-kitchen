@@ -30,7 +30,7 @@ namespace RHK.Tests.G4
         [UnitySetUp] public IEnumerator Setup()
         {
             var authored=Resources.Load<PanelSettings>("GamePanelSettings");Assert.That(authored,Is.Not.Null);
-            settings=UnityEngine.Object.Instantiate(authored);
+            settings=UnityEngine.Object.Instantiate(authored);settings.clearColor=true;settings.colorClearValue=Color.clear;
             uiObject=new GameObject("QA campaign UI");uiObject.SetActive(false);document=uiObject.AddComponent<UIDocument>();document.panelSettings=settings;
             document.visualTreeAsset=Resources.Load<VisualTreeAsset>("GameRoot");Assert.That(document.visualTreeAsset,Is.Not.Null);
             uiObject.SetActive(true);
@@ -51,14 +51,15 @@ namespace RHK.Tests.G4
             {
                 panel?.Dispose();settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}
                 headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;
-                var admissions=new[]{new RecipeAdmissionEstimate("salad",1,4,"anya",350,14,14,100),new RecipeAdmissionEstimate("burger",2,3,"timur",850,18,24,100),new RecipeAdmissionEstimate("soup",3,2,"timur",900,12,20,100)};
+                var admissions=new[]{new RecipeAdmissionEstimate("salad",1,0,"anya",350,14,14,100),new RecipeAdmissionEstimate("burger",2,1,"timur",850,18,24,100),new RecipeAdmissionEstimate("soup",3,2,"timur",900,12,20,100)};
                 var forecast=new DecisionForecast(100,new OrderDecisionEstimate[0],new StationWorkload[0],admissions:admissions);
                 source.Publish(Data(GamePage.Service,richFixture:true,campaignShift:1,decisions:forecast,lesson:new DecisionLessonView(DecisionLessonStep.ManualAssign,1)));Create();for(int i=0;i<6;i++)yield return null;
                 Assert.That(Root.Q<Label>("decision-coach-text").text,Does.Contain("продукты зарезервированы"));
-                Assert.That(Root.Q<Button>("close-recipe-soup").text,Does.Contain("В работе 3"));Assert.That(Root.Q<Button>("close-recipe-soup").text,Does.Contain("Оплата ≈12/20"));
+                Assert.That(Root.Q<Button>("close-recipe-soup").text,Does.Contain("в работе 3"));Assert.That(Root.Q<Button>("close-recipe-soup").text,Does.Contain("Оплата ≈12/20"));
+                Assert.That(Root.Q<Button>("close-recipe-burger").text,Does.Contain("Осталось на 1 блюдо"));Assert.That(Root.Q<Button>("close-recipe-burger").ClassListContains("stock-low"),Is.True);Assert.That(Root.Q<Button>("close-recipe-salad").text,Does.Contain("Продукты закончились"));Assert.That(Root.Q<Button>("close-recipe-salad").ClassListContains("stock-empty"),Is.True);
                 Submit(Root.Q<Button>("priority-1"));yield return null;Assert.That(Root.Q<Label>("decision-coach-text").text,Does.Contain("карточку повара"));
                 var coach=Root.Q("decision-coach");Assert.That(coach.worldBound.xMin,Is.GreaterThanOrEqualTo(0));Assert.That(coach.worldBound.yMin,Is.GreaterThanOrEqualTo(0));
-                Assert.That(Root.Q("world-area").worldBound.height,Is.GreaterThan(80),"Kitchen keeps usable height");
+                Assert.That(Root.Q("world-area").worldBound.height,Is.GreaterThan(size.y==600?250:350),"Kitchen keeps usable height");
                 var stop=Root.Q<Button>("close-recipe-soup");Assert.That(stop.worldBound.yMax,Is.LessThanOrEqualTo(Root.worldBound.yMax+1),"Stop-list remains visible");
                 var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;
                 System.IO.Directory.CreateDirectory("../experiments/manual-orders/results/captures");System.IO.File.WriteAllBytes("../experiments/manual-orders/results/captures/coach-admission-"+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);
@@ -74,7 +75,8 @@ namespace RHK.Tests.G4
                 var order=Root.Q<Button>("priority-1");Assert.That(order,Is.Not.Null);Assert.That(order.text,Is.EqualTo("Выбрать"));Submit(order);yield return null;
                 var chef=Root.Q<Button>("select-anya");Assert.That(chef.enabledInHierarchy,Is.True);Submit(chef);yield return null;
                 Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.AssignOrder));Assert.That(source.Actions.Last().TargetId,Is.EqualTo("1"));Assert.That(source.Actions.Last().ChefId,Is.EqualTo("anya"));
-                source.Publish(Data(GamePage.Service,activeCount:9,richFixture:true,manualQueue:true));yield return null;Submit(Root.Q<Button>("up-2"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.ReorderOrder));Submit(Root.Q<Button>("return-2"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.ReturnOrder));Assert.That(Root.Q<Button>("priority-1").enabledInHierarchy,Is.False);
+                source.Publish(Data(GamePage.Service,activeCount:9,richFixture:true,manualQueue:true));yield return null;Submit(Root.Q<Button>("queue-chip-2"));yield return null;Assert.That(Root.Q("selected-order-detail").Contains(Root.Q<Button>("up-2")),Is.True);Submit(Root.Q<Button>("up-2"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.ReorderOrder));Submit(Root.Q<Button>("return-2"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.ReturnOrder));Assert.That(Root.Q<Button>("priority-1").enabledInHierarchy,Is.False);
+                Assert.That(Root.Q("order-list").Contains(Root.Q("order-1")),Is.False);Assert.That(Root.Q("order-list").Contains(Root.Q("order-2")),Is.False);Assert.That(Root.Q("chef-queue-anya").Contains(Root.Q("queue-chip-2")),Is.True);
                 Assert.That(Root.Q<ScrollView>("order-scroll"),Is.Not.Null);Assert.That(Root.Q("manual-queue-help"),Is.Not.Null);
                 var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;
                 System.IO.Directory.CreateDirectory("../experiments/manual-orders/results/captures");System.IO.File.WriteAllBytes("../experiments/manual-orders/results/captures/manual-"+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);
