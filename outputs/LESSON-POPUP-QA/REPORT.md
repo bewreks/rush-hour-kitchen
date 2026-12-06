@@ -17,3 +17,10 @@
 
 
 После полного127/127 прогона добавлен явный input-blocker на общей поверхности попапа; соответствующий targeted тест обновлён и повторён отдельно. Эта поправка не меняет размеры/рендер скруглений и не добавляет доменных изменений.
+
+
+## Сборка
+
+Исходники `7332d6c745b53cde034fd3bdcced26b2d7dd03a3` запушены в main. Обычная Web-сборка:92 875 329байт,79,48с,0errors/0warnings, не development и без storage-failure harness. [Build report](web-build-report.json). Pages commit `48e8ad07ac7cf4ce724b7f31a01c5b462cfe2062`: [игра](https://bewreks.github.io/rush-hour-kitchen/?v=48e8ad07). [Манифест публикации](pages-publication.json).
+
+Доставка12/12файлов подтверждена HTTP размером/SHA256/MIME, включая WASM: [проверка доставки](public-delivery.json). Браузерный gameplay-тест не выполнялся по указанию пользователя.
