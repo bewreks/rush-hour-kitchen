@@ -20,4 +20,8 @@
 
 ## Доставка и границы
 
-Build/publication/HTTP receipts фиксируются после завершения сборки. Браузерный gameplay и прослушивание не запускались. Пользовательская проверка понятности и прежние аудио/ВМ gates остаются открытыми.
+Исходники реализации: `92fd84f` (main, pushed). Обычная Web-сборка Unity6000.3.24f1 — **Succeeded**, 0 ошибок/предупреждений, 78,94с, 92 889 218 байт; не development и не storage-failure harness. [Build report](web-build-report.json).
+
+GitHub Pages `637b83818d884e8ac1a4be0763e8e8a0fd85a065`: [играть](https://bewreks.github.io/rush-hour-kitchen/?v=637b8381). [Manifest публикации](pages-publication.json), [HTTP/SHA/размеры/Wasm MIME **12/12 PASS**](public-delivery.json). Последующий commit фиксирует только отчёт доставки.
+
+ Браузерный gameplay и прослушивание не запускались. Пользовательская проверка понятности и прежние аудио/ВМ gates остаются открытыми.

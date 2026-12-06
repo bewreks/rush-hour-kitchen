@@ -1,0 +1,70 @@
+{
+  "commit": "637b83818d884e8ac1a4be0763e8e8a0fd85a065",
+  "parent": "f08e9f4adcb85e72b5054a745d4408c99d2f614d",
+  "tree": "9ad80c347be88ee2f576298d2babc9642041b729",
+  "sourceCommit": "92fd84f92bd33a663034bca857cfa89548b056f5",
+  "url": "https://bewreks.github.io/rush-hour-kitchen/",
+  "method": "isolated index; normal release; completed geometry included",
+  "files": [
+    {
+      "path": ".nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2583,
+      "sha256": "8e4e26cf51d71a9440a27d6a547f9a961dcb7b3337bb716acf323d1012db0ae8"
+    },
+    {
+      "path": "Build/1a875b1821b808c80fdc168a1c034d4f.loader.js",
+      "bytes": 26983,
+      "sha256": "e9490acfc0aebb37127d24a405cdf9010a08c4ab6a51f99f078309246e8fbdbe"
+    },
+    {
+      "path": "Build/2f5a215ec37995c04ae5a7a730f564ce.wasm",
+      "bytes": 41261224,
+      "sha256": "6102cf7343ba191bd44015b17fb4a238fdfd14dc7f6c7973926f4d14af3d14ae"
+    },
+    {
+      "path": "Build/3dfc6e6cb968ffa71027b7535dba34ae.data",
+      "bytes": 44288251,
+      "sha256": "e7d6d4217c78493448f09796b66aea0d5830856a7d428ede08995231f6438d57"
+    },
+    {
+      "path": "Build/f51f7a0993e62c3bba46fc8cd5194573.framework.js",
+      "bytes": 456657,
+      "sha256": "f009be59e9d0fe12d56e1cb2d1385440a2165b9df483625e56fbe806412ebf43"
+    },
+    {
+      "path": "StreamingAssets/aa/catalog.bin",
+      "bytes": 10248,
+      "sha256": "69fac6f3bdc080248fe87ee8fdb408b3ba3a23ec27b00552a471458363282397"
+    },
+    {
+      "path": "StreamingAssets/aa/catalog.hash",
+      "bytes": 32,
+      "sha256": "73334ce14421ec23aa898f56cefa13051eeaa86a4c5132e60dfc9136d01e1aac"
+    },
+    {
+      "path": "StreamingAssets/aa/settings.json",
+      "bytes": 851,
+      "sha256": "06a59a596064ccad845cbfe54debd3a62c4892a91dd410682dcad11e3354520f"
+    },
+    {
+      "path": "StreamingAssets/aa/AddressablesLink/link.xml",
+      "bytes": 1152,
+      "sha256": "26128e6b7edcc0a06bdd2286b1d97f1222439ff9539266d428918836408f1c57"
+    },
+    {
+      "path": "StreamingAssets/aa/WebGL/rhkgameaudio_assets_all_7d17748caef6f34e451aadca004bd510.bundle",
+      "bytes": 6840120,
+      "sha256": "4e20067b200970c9d3066a8ec5c9fe59d54f16919bd91f5e0f234416ea8cd181"
+    },
+    {
+      "path": "StreamingAssets/aa/WebGL/rhklocaleventdiagnostics_assets_all_8b524aff9888563d3d0eb43452b2cd3b.bundle",
+      "bytes": 1447,
+      "sha256": "adf3f787776c089567a8ea37063346653f07375e70417916799b4f890e8665d0"
+    }
+  ]
+}
