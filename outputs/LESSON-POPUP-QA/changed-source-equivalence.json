@@ -26,14 +26,14 @@
     },
     {
       "path": "game/Assets/Tests/G4/PlayMode/CampaignPanelTests.cs",
-      "sha256": "cdeedbb832cda9de868e8fe01996ba54047eea40df169ebe862571812099a1a0",
-      "isolatedSha256": "cdeedbb832cda9de868e8fe01996ba54047eea40df169ebe862571812099a1a0",
+      "sha256": "c61bdf0db1b1f7d7de432b043302ebe21cbc8c6bf79e29ec62efaeeb710768cb",
+      "isolatedSha256": "c61bdf0db1b1f7d7de432b043302ebe21cbc8c6bf79e29ec62efaeeb710768cb",
       "matches": true
     },
     {
       "path": "game/Assets/RushHourKitchen/UI/Controls/AnchoredPopup.cs",
-      "sha256": "8eff252b9632cc8fbb667a77f46b9af53095529b3db53972d2037c4f1038ba6e",
-      "isolatedSha256": "8eff252b9632cc8fbb667a77f46b9af53095529b3db53972d2037c4f1038ba6e",
+      "sha256": "353af9c455efc02c3238e0a53dd4e8199634e418e60772280a1703a70d4369d9",
+      "isolatedSha256": "353af9c455efc02c3238e0a53dd4e8199634e418e60772280a1703a70d4369d9",
       "matches": true
     },
     {

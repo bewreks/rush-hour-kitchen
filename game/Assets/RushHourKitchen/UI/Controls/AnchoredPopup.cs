@@ -14,7 +14,7 @@ namespace RHK.UI.Controls
         public VisualElement Content { get; }
         public AnchoredPopup(VisualElement layer,VisualElement content)
         {
-            this.layer=layer;Content=content;content.style.position=Position.Absolute;content.AddToClassList("anchored-popup");
+            this.layer=layer;Content=content;content.style.position=Position.Absolute;content.AddToClassList("anchored-popup");content.AddToClassList("input-blocker");
             changed=_=>Reposition();layer.Add(content);layer.RegisterCallback(changed);content.RegisterCallback(changed);
         }
         public void SetAnchor(VisualElement target)
