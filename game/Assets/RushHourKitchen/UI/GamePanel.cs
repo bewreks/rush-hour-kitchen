@@ -229,6 +229,7 @@ namespace RHK.UI
                 pair.Value.EnableInClassList("selected",selectedOrder>0);}
                 var stopStatus=screen.Q<Label>(className:"stop-list-hint");if(stopStatus!=null){stopStatus.text=StopListStatus(state);stopStatus.tooltip=localization.Text("text.6060f2420b12");}
                 foreach(var id in state.DraftMenu){var recipe=state.Recipes.FirstOrDefault(r=>r.Id==id);screen.Q<Button>("close-recipe-"+id).text=(recipe?.Name??id)+(state.Shift.ClosedRecipes.Contains(id)?localization.Text("text.9f023910f405"):localization.Text("text.87c9e3d56df0"));}
+                RenderAdmissionData(state);
                 screen.Q<Button>("pause-shift").text=state.Shift.PauseReasons==PauseReason.None?localization.Text("text.21391816d995"):localization.Text("text.82f90475ec2b");
                 RefreshStationProgress(state);
             }
@@ -254,7 +255,7 @@ namespace RHK.UI
                 {
                     row=Controls.OrderTicket.Create(order.Id,artwork.GetSprite("dish."+order.RecipeId));
                     var rowOwned=new Bindings();bindings.Own(rowOwned.Dispose);var button=row.Q<Button>();button.style.width=66;button.style.minWidth=66;
-                    rowOwned.Click(button,()=>{selectedOrder=order.Id;RenderOrders(current);});
+                    rowOwned.Click(button,()=>{selectedOrder=order.Id;RenderOrders(current);RenderDecisionCoach(current);});
                     rowOwned.Click(row.Q<Button>("up-"+order.Id),()=>Send(new GameAction(GameActionKind.ReorderOrder,order.Id.ToString(),value:Math.Max(0,current.Shift.Orders.Single(o=>o.Id==order.Id).QueueIndex-1))));
                     rowOwned.Click(row.Q<Button>("down-"+order.Id),()=>Send(new GameAction(GameActionKind.ReorderOrder,order.Id.ToString(),value:current.Shift.Orders.Single(o=>o.Id==order.Id).QueueIndex+1)));
                     rowOwned.Click(row.Q<Button>("return-"+order.Id),()=>Send(new GameAction(GameActionKind.ReturnOrder,order.Id.ToString())));

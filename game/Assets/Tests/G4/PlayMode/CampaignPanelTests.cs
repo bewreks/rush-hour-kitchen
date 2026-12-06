@@ -45,6 +45,25 @@ namespace RHK.Tests.G4
             if(uiObject!=null)UnityEngine.Object.Destroy(uiObject);if(settings!=null)UnityEngine.Object.Destroy(settings);yield return null;
         }
         private void Create()=>panel=new GamePanel(Root,source,new Audio(),()=>Assert.Fail("G4 must use its campaign command port."),()=>Assert.Fail("G4 retry must use its campaign port."),campaignActions:flow);
+        [UnityTest] public IEnumerator ManualExperiment_AdmissionDataAndCoach()
+        {
+            foreach(var size in new[]{new Vector2Int(1280,720),new Vector2Int(800,600)})
+            {
+                panel?.Dispose();settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}
+                headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;
+                var admissions=new[]{new RecipeAdmissionEstimate("salad",1,4,"anya",350,14,14,100),new RecipeAdmissionEstimate("burger",2,3,"timur",850,18,24,100),new RecipeAdmissionEstimate("soup",3,2,"timur",900,12,20,100)};
+                var forecast=new DecisionForecast(100,new OrderDecisionEstimate[0],new StationWorkload[0],admissions:admissions);
+                source.Publish(Data(GamePage.Service,richFixture:true,campaignShift:1,decisions:forecast,lesson:new DecisionLessonView(DecisionLessonStep.ManualAssign,1)));Create();for(int i=0;i<6;i++)yield return null;
+                Assert.That(Root.Q<Label>("decision-coach-text").text,Does.Contain("продукты зарезервированы"));
+                Assert.That(Root.Q<Button>("close-recipe-soup").text,Does.Contain("В работе 3"));Assert.That(Root.Q<Button>("close-recipe-soup").text,Does.Contain("Оплата ≈12/20"));
+                Submit(Root.Q<Button>("priority-1"));yield return null;Assert.That(Root.Q<Label>("decision-coach-text").text,Does.Contain("карточку повара"));
+                var coach=Root.Q("decision-coach");Assert.That(coach.worldBound.xMin,Is.GreaterThanOrEqualTo(0));Assert.That(coach.worldBound.yMin,Is.GreaterThanOrEqualTo(0));
+                Assert.That(Root.Q("world-area").worldBound.height,Is.GreaterThan(80),"Kitchen keeps usable height");
+                var stop=Root.Q<Button>("close-recipe-soup");Assert.That(stop.worldBound.yMax,Is.LessThanOrEqualTo(Root.worldBound.yMax+1),"Stop-list remains visible");
+                var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;
+                System.IO.Directory.CreateDirectory("../experiments/manual-orders/results/captures");System.IO.File.WriteAllBytes("../experiments/manual-orders/results/captures/coach-admission-"+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);
+            }
+        }
         [UnityTest] public IEnumerator ManualExperiment_SelectOrderThenChefAndCapture()
         {
             foreach(var size in new[]{new Vector2Int(1280,720),new Vector2Int(1920,1080),new Vector2Int(800,600)})

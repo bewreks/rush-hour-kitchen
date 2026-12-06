@@ -31,10 +31,7 @@ namespace RHK.UI
   }
   private string StopListStatus(GameSnapshot state)
   {
-   var text=localization.Text("text.5ca3110a7874",string.Join(" · ",state.DraftMenu.Select(id=>(state.Recipes.FirstOrDefault(r=>r.Id==id)?.Name??id)+": "+localization.Text(state.Shift.ClosedRecipes.Contains(id)?"text.70099fd4677a":"text.ec1c3400654c"))));
-   if(state.Recipes.Any(r=>state.DraftMenu.Contains(r.Id)&&r.Id=="burger"))text+=" · "+localization.Text("text.27c47e276c2e",state.Shift.Stock.Where(s=>s.IngredientId=="meat").Sum(s=>s.Available),state.Shift.Stock.Where(s=>s.IngredientId=="meat").Sum(s=>s.Reserved));
-   if(state.Shift.Missed>0)text+=" · "+localization.Text("text.2a9de0b7de71",state.Shift.StopListDeclined,state.Shift.OtherMissed);
-   return text;
+   return "Отказы: стоп-лист "+state.Shift.StopListDeclined+" · прочие "+state.Shift.OtherMissed;
   }
   void UpdateOrderEstimate(UnityEngine.UIElements.VisualElement row,OrderSnapshot order,GameSnapshot state)
   {
@@ -43,6 +40,25 @@ namespace RHK.UI
    label.EnableInClassList("slack-risk",estimate.Risk==DecisionRisk.AtRisk||estimate.Risk==DecisionRisk.Impossible||estimate.Risk==DecisionRisk.Unavailable);label.EnableInClassList("slack-tight",estimate.Risk==DecisionRisk.Tight);
    label.text=estimate.Risk==DecisionRisk.Impossible?localization.Text("text.865cff4184cd"):estimate.Risk==DecisionRisk.Unavailable?localization.Text("text.bda050585a00"):!estimate.SlackTicks.HasValue?localization.Text("text.0fd13c627925"):localization.Text("text.50ba351f0e04",estimate.SlackTicks>=0?"+":"−",(Math.Abs(estimate.SlackTicks.Value)+(estimate.SlackTicks<0?9:0))/10);
    label.tooltip=order.AssignedChefId==null?"Назначьте повара, чтобы получить прогноз выдачи. Минимум не включает ожидание команды.":estimate.Risk==DecisionRisk.Impossible?localization.Text("text.52bffca90364",(estimate.MinimumRemainingTicks.Value+9)/10):estimate.Risk==DecisionRisk.Unavailable?localization.Text("text.ad2f1b5a3a2c"):localization.Text("text.f8ff944813a2",Math.Max(0,(estimate.EstimatedFinishTick??state.Shift.Tick)-state.Shift.Tick)/10f,(estimate.SlackTicks??0)/10f);
+  }
+  void RenderAdmissionData(GameSnapshot state)
+  {
+   var stop=screen.Q("stop-list");var notice=stop.Q<Label>("admission-assumption");
+   if(notice==null){notice=new Label{name="admission-assumption"};notice.AddToClassList("card-detail");stop.Insert(1,notice);}
+   int unassigned=state.Shift.Orders.Count(o=>o.Status==OrderStatus.Active&&o.AssignedChefId==null);
+   notice.text="Ещё заказ сейчас · без будущих заявок"+(unassigned>0?" · не учтены неназначенные: "+unassigned:"");
+   foreach(var id in state.DraftMenu)
+   {
+    var button=screen.Q<Button>("close-recipe-"+id);button.parent.style.width=Length.Percent(100);
+    var a=state.Decisions?.Admissions.FirstOrDefault(x=>x.RecipeId==id);
+    string dish=state.Recipes.FirstOrDefault(r=>r.Id==id)?.Name??id;
+    string action=state.Shift.ClosedRecipes.Contains(id)?"Возобновить приём":"Остановить приём";
+    string detail=a==null?"Прогноз рассчитывается":"В работе "+a.Accepted+" · свободно "+a.AvailablePortions+"\n"+(state.DemandOutlook?.IsFinishing==true?"Новых гостей больше нет":a.FinishTick.HasValue?"Ещё ≈"+((a.FinishTick.Value-a.SampleTick+9)/10)+" с"+(a.Payment<a.Price?" · риск":"")+"\nОплата ≈"+a.Payment+"/"+a.Price:a.Reason);
+    button.text=dish+"\n"+action+"\n"+detail;
+    button.style.minWidth=110;button.style.flexBasis=0;button.style.flexGrow=1;button.style.flexShrink=1;button.style.minHeight=90;button.style.fontSize=12;button.style.whiteSpace=WhiteSpace.Normal;
+    if(a==null)continue;
+    button.tooltip="Оценка на момент "+(a.SampleTick/10f).ToString("0.0")+" с. Новый заказ назначен в конец очереди; неназначенные заказы не учтены. Локальные продукты, доступная выдача. Будущий спрос неизвестен.";
+   }
   }
   void RenderDecisionForecast(GameSnapshot state)
   {
