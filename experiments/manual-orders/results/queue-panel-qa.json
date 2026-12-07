@@ -54,5 +54,7 @@
   },
   "selectedOrderHeadMinWidth": 220,
   "selectedOrderTitleMinWidth": 55,
-  "publicReleaseChanged": false
+  "publicReleaseChanged": false,
+  "historicalSnapshot": true,
+  "supersededBy": "order-scrollbar-qa.json"
 }

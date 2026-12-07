@@ -1,0 +1,49 @@
+{
+  "implementationCommit": "66786b5e10d900e6402c594736818e246f2157e8",
+  "scope": "Approved visual change only: incoming and selected-order vertical scrollbars",
+  "style": {
+    "width": 8,
+    "arrows": false,
+    "thumb": "green",
+    "track": "beige"
+  },
+  "unityEditModePassed": 11,
+  "unityPlayModePassed": 2,
+  "baselineBuild": {
+    "editor": "6000.3.24f1",
+    "result": "Succeeded",
+    "path": "E:\\Work\\rush-hour-kitchen\\work\\manual-order-assignment\\work\\manual-baseline-web",
+    "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+    "bytes": 99959741,
+    "seconds": 89.8523007,
+    "errors": 0,
+    "warnings": 0,
+    "isolatedStorageFailureHarness": false,
+    "developmentBuild": false
+  },
+  "linearBuild": {
+    "editor": "6000.3.24f1",
+    "result": "Succeeded",
+    "path": "E:\\Work\\rush-hour-kitchen\\work\\manual-order-assignment\\work\\manual-linear-web",
+    "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+    "bytes": 99959849,
+    "seconds": 82.2408537,
+    "errors": 0,
+    "warnings": 0,
+    "isolatedStorageFailureHarness": false,
+    "developmentBuild": false
+  },
+  "httpFilesVerified": 22,
+  "liveChecks": [
+    "wheel moved list",
+    "thumb drag reached last soup order",
+    "thumb drag returned to first burger order",
+    "queued order selected with both themed scrollbars visible",
+    "test music and effects confirmed 0%"
+  ],
+  "liveCapture": "captures/live-slim-order-scrollbars.jpg",
+  "beforeCapture": "captures/live-queues-and-stock-one.jpg",
+  "liveUrl": "http://127.0.0.1:18767/?scrollbar=66786b5",
+  "publicReleaseChanged": false,
+  "logicTests": "41 prior tests unchanged; not repeated for cosmetic-only edit"
+}

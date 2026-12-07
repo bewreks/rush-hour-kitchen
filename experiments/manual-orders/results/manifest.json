@@ -54,7 +54,7 @@
     "game/Assets/RushHourKitchen/UI/Resources/Fonts/SourceSans3-Regular-SDF.asset dynamic glyph cache"
   ],
   "publication": "local only; main and gh-pages unchanged",
-  "implementationCommit": "6693745461409efb9c2917cb2e19a3581e1aac23",
+  "implementationCommit": "66786b5e10d900e6402c594736818e246f2157e8",
   "targetedDotNetTestsPassed": 41,
   "unityEditModePassed": 11,
   "unityPlayModePassed": 2,
@@ -65,5 +65,6 @@
   "teachingAndAdmissionReport": "docs/MANUAL-TEACHING-AND-ADMISSION.md",
   "historicalEvidenceImplementationCommit": "4b2e35bc6c93e52ed1e0223c8e6719ec03c674a7",
   "stockScarcity": "one remaining portion / no free portions, reserved accepted stock excluded, manual stop-list",
-  "currentUiQa": "queue-panel-qa.json"
+  "currentUiQa": "order-scrollbar-qa.json",
+  "orderScrollbars": "incoming + selected order: 8px, no arrows, green thumb/beige track; native scroll handlers"
 }
