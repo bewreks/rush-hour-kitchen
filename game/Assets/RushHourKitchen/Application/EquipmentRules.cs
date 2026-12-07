@@ -50,6 +50,7 @@ namespace RHK.Application
             var owned=save.Checkpoint.Equipment.FirstOrDefault(e=>e.Id==id);
             if(owned==null||rotation<0||rotation>3||source.Layout.Stations.Any(s=>s.Id==id))return new PlacementPreview(null,false,RHK.Localization.DefaultText.Text("text.c3f068111f7a"));
             var candidate=new StationPlacement(id,"kitchen",(StationKind)owned.Kind,anchor,rotation);
+            if(!TutorialKitchen.Allows(source.Layout,candidate))return new PlacementPreview(candidate,false,"В учебной кухне выбери одну из отмеченных позиций.");
             var verdict=PlacementRules.Validate(source.Layout,candidate);
             return new PlacementPreview(candidate,verdict.Allowed,verdict.Allowed?null:PlayableSession.Explain(FailureCode.InvalidPlacement,verdict.Failure.ToString()));
         }
@@ -82,7 +83,7 @@ namespace RHK.Application
                 for(int r=0;r<4&&selected==null;r++)for(int y=0;y<8&&selected==null;y++)for(int x=0;x<10&&selected==null;x++)
                 {
                     var candidate=new StationPlacement(owned.Id,"kitchen",(StationKind)owned.Kind,new Cell(x,y),(action.Value+r)%4);
-                    if(!PlacementRules.Validate(layout,candidate).Allowed||plan.Crew.Any(c=>candidate.Contains(new Cell(c.X,c.Y))))continue;
+                    if(!TutorialKitchen.Allows(layout,candidate)||!PlacementRules.Validate(layout,candidate).Allowed||plan.Crew.Any(c=>candidate.Contains(new Cell(c.X,c.Y))))continue;
                     var proposed=layout.Replace(candidate);
                     if(proposed.Stations.Any(s=>KitchenNavigation.FindPath(proposed,"kitchen",new Cell(2,0),s.Access).Count==0))continue;
                     selected=candidate;

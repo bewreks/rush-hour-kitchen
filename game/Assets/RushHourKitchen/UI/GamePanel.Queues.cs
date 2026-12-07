@@ -47,7 +47,7 @@ namespace RHK.UI
    if(thumb!=null){thumb.style.backgroundColor=new UnityEngine.Color(.32f,.48f,.44f);thumb.style.minHeight=26;}
   }
   void SelectQueueOrder(long id)
-  {selectedOrder=id;offerKey=null;RenderOrders(current);RenderQueuePanel(current);RenderDecisionCoach(current);}
+  {if(TutorialInteractionPolicy.Active(current)&&!(current.Campaign.DecisionLesson?.Step==DecisionLessonStep.ManualAssign&&current.Campaign.DecisionLesson.OrderId==id))return;RestoreTutorialInput();selectedOrder=id;offerKey=null;RenderOrders(current);RenderQueuePanel(current);RenderDecisionCoach(current);ApplyTutorialInput(current);}
   void InspectChef(string chef)
   {
    var order=current.Shift.Orders.Where(o=>o.Status==OrderStatus.Active&&o.AssignedChefId==chef).OrderBy(o=>o.QueueIndex).FirstOrDefault();if(order!=null)SelectQueueOrder(order.Id);

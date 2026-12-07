@@ -31,11 +31,11 @@ namespace RHK.UI
    VisualElement target=choose?(chefStep?screen.Q("order-chefs-"+view.OrderId):(VisualElement)screen.Q<Button>("priority-"+view.OrderId)):
     stopStep||view.Step==DecisionLessonStep.WaveWarning||view.Step==DecisionLessonStep.AdmissionStopped||view.Step==DecisionLessonStep.ReopenReady?screen.Q<Button>("close-recipe-"+view.RecipeId):
     order!=null&&orderRows.TryGetValue(order.Id,out var row)&&row.parent!=screen.Q("order-parking")?row:order?.AssignedChefId!=null?screen.Q("chef-lane-"+order.AssignedChefId):screen.Q("order-list");
-   manualSpotlight.SetTarget(target??hint,choose||stopStep);manualCoachPopup.SetAnchor(target??hint,true);
+   manualSpotlight.SetTarget(choose||stopStep?target:null,true);manualCoachPopup.SetAnchor(target??hint,true);
    manualCoach.Q<Button>("decision-coach-next").style.display=choose||stopStep?DisplayStyle.None:DisplayStyle.Flex;
    var admission=state.Decisions?.Admissions.FirstOrDefault(a=>a.RecipeId==view.RecipeId);
    string text=choose?(chefStep?"Кто возьмёт заказ? Нажми на имя повара прямо в карточке.":"Первый заказ. Продукты для него уже отложены. Нажми «Выбрать»."):
-    stopStep?(admission?.AvailablePortions==0?"Для блюда «"+dish+"» свободные продукты закончились. ":"Для блюда «"+dish+"» продуктов осталось на одну порцию. ")+"Давай остановим новые заказы. Нажми «Остановить приём».":
+    stopStep?"Скоро наплыв заказов. Если возьмём все, очередь может стать слишком длинной. Давай временно остановим приём блюда «"+dish+"» и поможем поварам справиться с уже принятыми заказами.":
     view.Step==DecisionLessonStep.ManualAssigned?"Повар ведёт заказ до выдачи. До начала работы его можно переназначить. Холодный повар тоже готовит на плите, но медленнее.":
     view.Step==DecisionLessonStep.PaymentRisk?(SimulationRules.DefaultLateWindowTicks>0?"Заказ может опоздать. Мы всё равно его доготовим, но получим меньше денег. Поздняя выдача не засчитывается в цель.":"Можем не успеть. В этом варианте заказ после срока теряется. Давай проверим очередь."):
     view.Step==DecisionLessonStep.PaymentDelivered?"Выдали с опозданием: заработали "+order?.Paid+" из "+order?.FullPrice+". В цель смены этот заказ не вошёл.":

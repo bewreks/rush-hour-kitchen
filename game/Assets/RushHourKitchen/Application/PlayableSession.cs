@@ -213,7 +213,7 @@ namespace RHK.Application
                     var original=state.Stations.FirstOrDefault(s=>s.Id==(action.TargetId??selectedStation));
                     if(original==null||original.IsFixed)return Finish(new CommandResult(FailureCode.InvalidPlacement));
                     var proposed=action.Kind==GameActionKind.RotateStation?original.Rotate(action.Value):new StationPlacement(original.Id,original.ZoneId,original.Kind,action.Anchor,action.Value);
-                    result=Apply(ShiftCommandKind.PlaceStation,station:proposed);break;
+                    if(!TutorialKitchen.Allows(CurrentLayout,proposed))return Finish(new CommandResult(FailureCode.InvalidPlacement,"В учебной кухне выбери одну из отмеченных позиций."));result=Apply(ShiftCommandKind.PlaceStation,station:proposed);break;
                 case GameActionKind.ResetLayout:
                     if(!prep||page!=GamePage.Kitchen)return Finish(new CommandResult(FailureCode.InvalidPhase));result=Apply(ShiftCommandKind.ReplaceLayout,layout:baseLayout.Stations);break;
                 case GameActionKind.AssignOrder:result=Apply(ShiftCommandKind.AssignOrder,action.TargetId,chefId:action.ChefId);break;
@@ -255,7 +255,7 @@ namespace RHK.Application
             if(page!=GamePage.Kitchen||simulation.Phase!=ShiftPhase.Preparation)return new PlacementPreview(null,false,RHK.Localization.DefaultText.Text("text.e6e93c98804e"));
             var original=simulation.Snapshot.Stations.FirstOrDefault(s=>s.Id==stationId);
             if(original==null||original.IsFixed||rotation<0||rotation>3)return new PlacementPreview(original,false,RHK.Localization.DefaultText.Text("text.9392bfa0d787"));
-            var proposed=new StationPlacement(original.Id,original.ZoneId,original.Kind,anchor,rotation);var verdict=PlacementRules.Validate(CurrentLayout,proposed);
+            var proposed=new StationPlacement(original.Id,original.ZoneId,original.Kind,anchor,rotation);if(!TutorialKitchen.Allows(CurrentLayout,proposed))return new PlacementPreview(proposed,false,"В учебной кухне выбери одну из отмеченных позиций.");var verdict=PlacementRules.Validate(CurrentLayout,proposed);
             return new PlacementPreview(proposed,verdict.Allowed,verdict.Allowed?null:Explain(FailureCode.InvalidPlacement,verdict.Failure.ToString()));
         }
         public int AdvanceElapsedMilliseconds(long milliseconds)

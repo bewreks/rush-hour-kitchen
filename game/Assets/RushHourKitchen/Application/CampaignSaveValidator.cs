@@ -18,7 +18,7 @@ namespace RHK.Application
             reason=null;
             try
             {
-                if(save==null||save.GridVersion!=6||!(save.SchemaVersion==1&&save.CatalogVersion==BaselineRecipes.Version&&save.ScenarioVersion=="campaign-technical-v1"||save.SchemaVersion==2&&save.CatalogVersion==PlanningRecipes.Version&&(save.ScenarioVersion==CampaignScenarios.Version||save.ScenarioVersion=="campaign-training-v2"||save.ScenarioVersion=="campaign-waves-v1"||save.ScenarioVersion=="campaign-planning-v2")))throw new ArgumentException("Unsupported save version.");
+                if(save==null||save.GridVersion!=6||!(save.SchemaVersion==1&&save.CatalogVersion==BaselineRecipes.Version&&save.ScenarioVersion=="campaign-technical-v1"||save.SchemaVersion==2&&save.CatalogVersion==PlanningRecipes.Version&&(save.ScenarioVersion==CampaignScenarios.Version||save.ScenarioVersion=="campaign-roster-v3"||save.ScenarioVersion=="campaign-training-v2"||save.ScenarioVersion=="campaign-waves-v1"||save.ScenarioVersion=="campaign-planning-v2")))throw new ArgumentException("Unsupported save version.");
                 if(string.IsNullOrWhiteSpace(save.CampaignId)||save.CampaignId.Length>128||save.Revision<0||save.Revision==long.MaxValue||save.AttemptId<=0||save.NextAttemptId<=save.AttemptId||save.NextAttemptId==long.MaxValue||save.ShiftNumber<1||save.ShiftNumber>6||save.Phase<0||save.Phase>2||save.Seed!=CampaignScenarios.Seed(save.ShiftNumber))throw new ArgumentException("Invalid campaign context.");
                 if(save.Checkpoint==null||save.Checkpoint.Money<0||save.Checkpoint.Money>1000000||save.Checkpoint.Upgrades<0||save.Checkpoint.Upgrades>15||!save.Checkpoint.IntershiftChoiceCommitted||save.TutorialCompleted<0||save.TutorialCompleted>6)throw new ArgumentException("Invalid checkpoint.");
                 ValidateStock(save.Checkpoint.Stock);
@@ -55,6 +55,19 @@ namespace RHK.Application
             migrated=CampaignSaveCopy.Clone(source);
             if(migrated!=null&&migrated.SchemaVersion==1&&migrated.GridVersion==3&&migrated.Plan!=null)
             {migrated.GridVersion=6;migrated.Plan.Stations=CampaignPlans.Default().Stations;}
+            if(migrated?.SchemaVersion==2&&migrated.ShiftNumber==1&&migrated.ScenarioVersion=="campaign-roster-v3"&&migrated.Plan?.Stations!=null)
+            {
+                try
+                {
+                    var original=BaselineKitchen.CreateLayout();var oldStations=migrated.Plan.Stations.Select(CampaignKitchenConfigurations.FromSave).ToArray();
+                    if(oldStations.Any(s=>s.IsFixed&&s.Anchor==new Cell(6,8)))
+                    {
+                        var oldRoom=new KitchenLayout(10,8,original.Zones,oldStations);if(oldStations.Any(s=>!PlacementRules.Validate(oldRoom,s).Allowed))throw new ArgumentException("Invalid legacy layout.");
+                        var placed=oldStations.Where(s=>!s.IsFixed).GroupBy(s=>s.Kind).Select(g=>TutorialKitchen.Slots(g.First().Id,g.Key).First()).ToArray();migrated.Plan.Stations=TutorialKitchen.Create(placed).Stations.Select(CampaignKitchenConfigurations.ToSave).ToArray();
+                    }
+                }
+                catch(ArgumentException e){reason=e.Message;migrated=null;return false;}
+            }
             if(!TryValidate(migrated,out reason)){migrated=null;return false;}
             if(migrated.SchemaVersion==1)
             {
@@ -129,8 +142,8 @@ namespace RHK.Application
                 }
             }
             if(baseline.Stations.Where(s=>s.IsFixed).Any(s=>!stations.Any(x=>x.Id==s.Id&&x.IsFixed))||save.SchemaVersion==1&&stations.Length!=baseline.Stations.Count)throw new ArgumentException("Incomplete fixed/legacy identity set.");
-            var layout=new KitchenLayout(10,8,baseline.Zones,stations,baseline.Blocked);
-            if(stations.Any(s=>!PlacementRules.Validate(layout,s).Allowed))throw new ArgumentException("Invalid placement geometry.");
+            var layout=new KitchenLayout(baseline.Width,baseline.Height,baseline.Zones,stations,baseline.Blocked);
+            if(stations.Any(s=>!PlacementRules.Validate(layout,s).Allowed||!TutorialKitchen.Allows(layout,s)))throw new ArgumentException("Invalid placement geometry.");
         }
     }
     public static class CampaignPlans

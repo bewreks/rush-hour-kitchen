@@ -1,0 +1,49 @@
+{
+  "roomM": [
+    4,
+    3
+  ],
+  "tiles": [
+    8,
+    6
+  ],
+  "tileM": 0.5,
+  "pivot": "floor center",
+  "logicalAnchor": [
+    4,
+    6
+  ],
+  "localMountBlenderM": [
+    1,
+    1.575,
+    0
+  ],
+  "worldMountUnityM": [
+    -0.5,
+    0,
+    -1.075
+  ],
+  "roomWorldOffsetUnityM": [
+    0.5,
+    0,
+    0.5
+  ],
+  "localWallY": [
+    1.5,
+    1.65
+  ],
+  "clearLocalX": [
+    0.35,
+    1.65
+  ],
+  "clearZ": [
+    0.43,
+    1.08
+  ],
+  "floorReservationTiles": 0,
+  "windowMergedIntoRoom": false,
+  "lampRemoved": true,
+  "clearRays25": true,
+  "lintelPositiveControl": true,
+  "sourceSha256": "dd342fcc825489d76f6aaf6ed7adb2f340d7a44df526dbfd4b4bd0113a709e00"
+}

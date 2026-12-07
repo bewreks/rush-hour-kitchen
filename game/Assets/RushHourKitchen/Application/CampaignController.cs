@@ -59,6 +59,7 @@ namespace RHK.Application
         {
             if(disposed)return Task.FromResult(new CommandResult(FailureCode.Disposed));
             if(action==null)return Task.FromResult(new CommandResult(FailureCode.InvalidData));
+            if(current!=null&&!TutorialInteractionPolicy.Allows(current.Snapshot,action)&&action.Kind!=GameActionKind.InitializeCampaign)return Task.FromResult(TutorialInteractionPolicy.Rejected());
             if(busy)return Task.FromResult(new CommandResult(FailureCode.InvalidPhase,"Another campaign operation is pending."));
             var retrying=action.Kind==GameActionKind.RetrySave;if(retrying&&failedAction!=null)action=failedAction;
             var completion=new TaskCompletionSource<CommandResult>();pending=completion.Task;_ = CompleteActionAsync(action,token,completion,retrying);return pending;

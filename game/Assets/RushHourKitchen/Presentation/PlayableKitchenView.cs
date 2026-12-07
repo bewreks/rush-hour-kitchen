@@ -23,8 +23,8 @@ namespace RHK.Presentation
         private readonly Dictionary<string,Vector3> previousPositions=new Dictionary<string,Vector3>(StringComparer.Ordinal);
         private readonly Dictionary<string,GameObject> accessMarkers=new Dictionary<string,GameObject>(StringComparer.Ordinal);
         private readonly Dictionary<long,GameObject> products=new Dictionary<long,GameObject>();
-        private readonly GameObject[,] cells;
-        private readonly int width,height;
+        private GameObject[,] cells;
+        private int width,height;
         private readonly List<Material> materials=new List<Material>();
         private readonly List<Texture2D> textures=new List<Texture2D>();
         private readonly List<Mesh> ownedMeshes=new List<Mesh>();
@@ -53,7 +53,7 @@ namespace RHK.Presentation
             this.camera=camera;this.session=session;this.assets=assets;
             var layout=session.Snapshot.Layout??throw new ArgumentException("A rendered layout is required.",nameof(session));
             width=layout.Width;height=layout.Height;
-            if(width%10!=0||height%8!=0)throw new ArgumentException("The authored room modules cover complete 10 by 8 tile rectangles.",nameof(session));
+            if(!(width==8&&height==6)&&(width%10!=0||height%8!=0))throw new ArgumentException("The authored room modules cover complete 10 by 8 tile rectangles.",nameof(session));
             cells=new GameObject[width,height];
             root=new GameObject("Playable kitchen");root.transform.SetParent(owner,false);
             EnsureRoom(session.Snapshot);
@@ -76,7 +76,7 @@ namespace RHK.Presentation
             var catalog=Resources.Load<PlayableKitchenRoomCatalog>("PlayableKitchenRoomCatalog");
             var prefab=catalog!=null?catalog.Resolve(id):id=="A"?assets.room:throw new InvalidOperationException("Kitchen room catalog is missing: "+id);
             foreach(var room in rooms){room.SetActive(false);UnityEngine.Object.Destroy(room);}rooms.Clear();
-            for(int y=0;y<height;y+=8)for(int x=0;x<width;x+=10){var room=UnityEngine.Object.Instantiate(prefab,root.transform);room.transform.localPosition+=new Vector3(-x*.5f,0,-y*.5f);rooms.Add(room);}
+            for(int y=0;y<height;y+=id=="T"?6:8)for(int x=0;x<width;x+=id=="T"?8:10){var room=UnityEngine.Object.Instantiate(prefab,root.transform);room.transform.localPosition+=id=="T"?new Vector3(.5f,0,.5f):new Vector3(-x*.5f,0,-y*.5f);rooms.Add(room);}
             roomConfiguration=id;gridKey=null;
         }
         private Material AccessMaterial(Color32 fill,Color32 stroke,int border)
@@ -125,7 +125,9 @@ namespace RHK.Presentation
         }
         public void Render(GameSnapshot snapshot,float deltaSeconds=0)
         {
-            if(disposed)return;current=snapshot;EnsureRoom(snapshot);ReconcileStations(snapshot);
+            if(disposed)return;current=snapshot;
+            if(width!=snapshot.Layout.Width||height!=snapshot.Layout.Height){foreach(var old in cells)if(old!=null)UnityEngine.Object.Destroy(old);width=snapshot.Layout.Width;height=snapshot.Layout.Height;cells=new GameObject[width,height];for(int y=0;y<height;y++)for(int x=0;x<width;x++){cells[x,y]=Tile("Placement "+x+","+y,green);cells[x,y].transform.position=KitchenCoordinateMapper.CellCenter(new Cell(x,y))+Vector3.up*.0275f;}roomConfiguration=null;gridKey=null;}
+            EnsureRoom(snapshot);ReconcileStations(snapshot);
             foreach(var id in products.Keys.Where(id=>renderedAttempt!=snapshot.Shift.AttemptId||!snapshot.Shift.Products.Any(p=>p.OrderId==id)).ToArray())
             {products[id].SetActive(false);UnityEngine.Object.Destroy(products[id]);products.Remove(id);}
             if(previewStation!=null&&(snapshot.Page!=GamePage.Kitchen||!previewTransient&&snapshot.SelectedStationId!=previewStation.Id||renderedAttempt!=snapshot.Shift.AttemptId))ClearPreview();

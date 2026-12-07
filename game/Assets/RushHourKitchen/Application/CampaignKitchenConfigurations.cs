@@ -9,10 +9,11 @@ namespace RHK.Application
     public static class CampaignKitchenConfigurations
     {
         private static void Check(int n){if(n<1||n>6)throw new ArgumentOutOfRangeException(nameof(n));}
-        public static string Id(int n){Check(n);return n<=2?"A":n<=4?"B":"C";}
-        public static string Name(int n)=>Id(n)=="A"?RHK.Localization.DefaultText.Text("text.27b2a7a377d7"):Id(n)=="B"?RHK.Localization.DefaultText.Text("text.e32d31faf37a"):RHK.Localization.DefaultText.Text("text.d927f2a519f7");
+        public static string Id(int n){Check(n);return n==1?TutorialKitchen.Id:n<=2?"A":n<=4?"B":"C";}
+        public static string Name(int n)=>n==1?"Учебная кухня · 4 × 3 м":Id(n)=="A"?RHK.Localization.DefaultText.Text("text.27b2a7a377d7"):Id(n)=="B"?RHK.Localization.DefaultText.Text("text.e32d31faf37a"):RHK.Localization.DefaultText.Text("text.d927f2a519f7");
         public static KitchenLayout CreateLayout(int shiftNumber,IEnumerable<StationPlacement> deployed=null)
         {
+            if(shiftNumber==1)return TutorialKitchen.Create(deployed);
             var id=Id(shiftNumber);var cells=Enumerable.Range(0,8).SelectMany(y=>Enumerable.Range(0,10).Select(x=>new Cell(x,y))).ToArray();
             var blocked=new List<Cell>();
             if(id=="B")for(int y=3;y<=4;y++)for(int x=4;x<=5;x++)blocked.Add(new Cell(x,y));

@@ -328,7 +328,11 @@ namespace RHK.Application
                 if(task.Phase==TaskPhase.Working){if(task.EndTick<=Tick)Complete(task);}
                 else Move(task);
             }
-            Arrivals();Dispatch();return true;
+            Arrivals();Dispatch();
+            // All eligible scheduled arrivals were handled, including declined arrivals. Never skip future guests.
+            if(setup.DemandVersion==ShiftDemandProfiles.Version&&demand.Skip(demandIndex).All(d=>d.AtTick>=setup.Rules.AcceptUntilTick)&&!orders.All.Any(o=>o.Status==OrderStatus.Active)&&tasks.Count==0)
+            {wallet.Close();Phase=ShiftPhase.Closed;TimingRevision++;Emit(SimulationEventKind.Closed,amount:wallet.FixedCosts);}
+            return true;
         }
         private void Arrivals()
         {

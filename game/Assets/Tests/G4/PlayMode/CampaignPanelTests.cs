@@ -60,9 +60,9 @@ namespace RHK.Tests.G4
                 var forecast=new DecisionForecast(100,new OrderDecisionEstimate[0],new StationWorkload[0],admissions:admissions);
                 source.Publish(Data(GamePage.Service,richFixture:true,campaignShift:1,decisions:forecast,lesson:new DecisionLessonView(DecisionLessonStep.ManualAssign,1)));Create();for(int i=0;i<6;i++)yield return null;
                 Assert.That(Root.Q<Label>("decision-coach-text").text,Does.Contain("Продукты для него уже отложены"));
-                Assert.That(Root.Q<Button>("close-recipe-soup").text,Does.Contain("в работе 3"));Assert.That(Root.Q<Button>("close-recipe-soup").text,Does.Contain("Оплата ≈12/20"));
+                Assert.That(Root.Q<Button>("close-recipe-soup").text,Does.Contain("в работе 3"));Assert.That(Root.Q<Button>("close-recipe-soup").text,Does.Not.Contain("Оплата"));
                 Assert.That(Root.Q<Button>("close-recipe-burger").text,Does.Contain("Осталось на 1 блюдо"));Assert.That(Root.Q<Button>("close-recipe-burger").ClassListContains("stock-low"),Is.True);Assert.That(Root.Q<Button>("close-recipe-salad").text,Does.Contain("Продукты закончились"));Assert.That(Root.Q<Button>("close-recipe-salad").ClassListContains("stock-empty"),Is.True);
-                var firstButton=Root.Q<Button>("priority-1");Assert.That(Root.Q("decision-coach").Contains(Root.Q("decision-coach-skip")),Is.False);Assert.That(Root.Q<Image>("tutorial-chef").sprite,Is.Not.Null);Assert.That(Root.Q("decision-coach-portrait-frame").Contains(Root.Q<Image>("tutorial-chef")),Is.True);
+                Assert.That(Root.Q<Button>("pause-shift").enabledInHierarchy,Is.False,"Header cannot bypass tutorial pause");Assert.That(Root.Q<Button>("close-recipe-soup").enabledInHierarchy,Is.False,"Other actions are blocked while assigning");var firstButton=Root.Q<Button>("priority-1");Assert.That(Root.Q("decision-coach").Contains(Root.Q("decision-coach-skip")),Is.False);Assert.That(Root.Q<Image>("tutorial-chef").sprite,Is.Not.Null);Assert.That(Root.Q("decision-coach-portrait-frame").Contains(Root.Q<Image>("tutorial-chef")),Is.True);
                 var picked=Root.panel.Pick(firstButton.worldBound.center);Assert.That(picked==firstButton||firstButton.Contains(picked),Is.True,"Real select button stays clickable through spotlight");
                 Assert.That(Root.panel.Pick(Root.Q("world-area").worldBound.center).name,Does.StartWith("tutorial-shade-"),"Dimmed background shields accidental clicks");CaptureMentor("mentor-order",size);
                 Submit(firstButton);for(int i=0;i<4;i++)yield return null;Assert.That(Root.Q<Label>("decision-coach-text").text,Does.Contain("имя повара прямо в карточке"));
@@ -71,7 +71,7 @@ namespace RHK.Tests.G4
                 Assert.That(Root.Q("world-area").worldBound.height,Is.GreaterThan(size.y==600?250:350),"Kitchen keeps usable height");
                 var stop=Root.Q<Button>("close-recipe-soup");Assert.That(stop.worldBound.yMax,Is.LessThanOrEqualTo(Root.worldBound.yMax+1),"Stop-list remains visible");
                 source.Publish(Data(GamePage.Service,richFixture:true,campaignShift:1,decisions:forecast,lesson:new DecisionLessonView(DecisionLessonStep.AdmissionHint,recipeId:"burger")));for(int i=0;i<4;i++)yield return null;
-                var close=Root.Q<Button>("close-recipe-burger");picked=Root.panel.Pick(close.worldBound.center);Assert.That(picked==close||close.Contains(picked),Is.True,"Stop-list button stays clickable before action");Assert.That(Root.Q<Label>("decision-coach-text").text,Does.Contain("одну порцию"));CaptureMentor("mentor-stop",size);
+                var close=Root.Q<Button>("close-recipe-burger");picked=Root.panel.Pick(close.worldBound.center);Assert.That(picked==close||close.Contains(picked),Is.True,"Stop-list button stays clickable before action");Assert.That(Root.Q<Label>("decision-coach-text").text,Does.Contain("Скоро наплыв заказов"));CaptureMentor("mentor-stop",size);if(size.x==1280){for(int frame=0;frame<24;frame++){yield return new WaitForSecondsRealtime(.12f);CaptureMentor("arrow-"+frame.ToString("D2"),size);}}
                 source.Publish(Data(GamePage.Service,richFixture:true,campaignShift:1,decisions:forecast));yield return null;Assert.That(Root.Q("tutorial-spotlight").resolvedStyle.display,Is.EqualTo(DisplayStyle.None));Assert.That(Root.Q("decision-coach-skip").resolvedStyle.display,Is.EqualTo(DisplayStyle.None));
                 var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;
                 System.IO.Directory.CreateDirectory("../experiments/manual-orders/results/captures");System.IO.File.WriteAllBytes("../experiments/manual-orders/results/captures/coach-admission-"+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);
@@ -185,14 +185,14 @@ namespace RHK.Tests.G4
             source.Publish(Data(GamePage.Kitchen,status:CampaignSaveStatus.Volatile));flow.Pending.SetResult(new CommandResult(FailureCode.None));yield return null;yield return null;
             Assert.That(panel.Loading.IsVisible,Is.False);Assert.That(Root.Q<Label>("save-status").text,Does.Contain("БЕЗ СОХРАНЕНИЯ"));AssertVisibleNoSaveWarning("After no-save operation");
         }
-        [UnityTest] public IEnumerator G4_UI_004_TutorialDismissEscapeAndSkipHaveOneOwnedCommandAndNeverClearOtherPauseReasonsInThePresenter()
+        [UnityTest] public IEnumerator G4_UI_004_TutorialBlocksEscapeAndUsesExplicitActionsWithoutClearingOtherPauseReasons()
         {
             EquipmentViewport();source.Publish(Data(GamePage.Kitchen,tutorial:TutorialStep.PlaceStation,tutorialVisible:true,pause:PauseReason.Manual|PauseReason.Focus));Create();for(int i=0;i<5;i++)yield return null;Assert.That(Root.Q("preparation-mentor"),Is.Not.Null);Assert.That(Root.Q("preparation-mentor").Contains(Root.Q("tutorial-skip")),Is.False);CaptureMentor("mentor-preparation",new Vector2Int(1280,720));
             Assert.That(Root.Q<Button>("tutorial-close").ClassListContains("primary"),Is.True,"The shared surface must paint the source primary fill behind the light tutorial label.");
             Submit(Root.Q<Button>("tutorial-close"));yield return null;Assert.That(flow.Actions.Count(a=>a.Kind==GameActionKind.DismissTutorial),Is.EqualTo(1));
             source.Publish(Data(GamePage.Kitchen,tutorial:TutorialStep.ChooseCrew,tutorialVisible:true,pause:PauseReason.Manual|PauseReason.Focus));yield return null;
             using(var escape=KeyDownEvent.GetPooled(new Event{type=EventType.KeyDown,keyCode=KeyCode.Escape})){escape.target=Root;Root.SendEvent(escape);}yield return null;yield return null;
-            Assert.That(flow.Actions.Count(a=>a.Kind==GameActionKind.DismissTutorial),Is.EqualTo(2));
+            Assert.That(flow.Actions.Count(a=>a.Kind==GameActionKind.DismissTutorial),Is.EqualTo(1),"Escape cannot dismiss or open unrelated screens during teaching");
             source.Publish(Data(GamePage.Kitchen,tutorial:TutorialStep.StartShift,tutorialVisible:true,pause:PauseReason.Manual|PauseReason.Focus));yield return null;
             Submit(Root.Q<Button>("tutorial-skip"));yield return null;Assert.That(flow.Actions.Count(a=>a.Kind==GameActionKind.SkipTutorial),Is.EqualTo(1));
             Assert.That(source.Snapshot.Shift.PauseReasons,Is.EqualTo(PauseReason.Manual|PauseReason.Focus));Assert.That(source.Actions.Any(a=>a.Kind==GameActionKind.Resume),Is.False);

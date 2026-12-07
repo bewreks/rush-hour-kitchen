@@ -53,21 +53,21 @@ namespace RHK.UI
    var stop=screen.Q("stop-list");var notice=stop.Q<Label>("admission-assumption");
    if(notice==null){notice=new Label{name="admission-assumption"};notice.AddToClassList("card-detail");stop.Insert(1,notice);notice.style.fontSize=11;notice.style.marginTop=0;notice.style.marginBottom=0;}
    int unassigned=state.Shift.Orders.Count(o=>o.Status==OrderStatus.Active&&o.AssignedChefId==null);
-   notice.text="Ещё заказ сейчас · без будущих заявок"+(unassigned>0?" · не учтены неназначенные: "+unassigned:"");
+   notice.style.display=DisplayStyle.None;
    foreach(var id in state.DraftMenu)
    {
     var button=screen.Q<Button>("close-recipe-"+id);button.parent.style.width=Length.Percent(100);
     var a=state.Decisions?.Admissions.FirstOrDefault(x=>x.RecipeId==id);
     string dish=state.Recipes.FirstOrDefault(r=>r.Id==id)?.Name??id;
-    string action=state.Shift.ClosedRecipes.Contains(id)?"Возобновить приём":"Остановить приём";
-    string detail=a==null?"Прогноз рассчитывается":StockPortionsText(a.AvailablePortions)+" · в работе "+a.Accepted+"\n"+(state.DemandOutlook?.IsFinishing==true?"Новых гостей больше нет":a.FinishTick.HasValue?"Ещё ≈"+((a.FinishTick.Value-a.SampleTick+9)/10)+" с"+(a.Payment<a.Price?" · риск":"")+"\nОплата ≈"+a.Payment+"/"+a.Price:a.Reason);
-    button.text=dish+" · "+action+"\n"+detail;
-    button.style.width=Length.Percent(100);button.style.marginLeft=0;button.style.marginBottom=3;button.style.minWidth=0;button.style.flexBasis=StyleKeyword.Auto;button.style.flexGrow=0;button.style.flexShrink=0;button.style.minHeight=62;button.style.paddingTop=4;button.style.paddingBottom=4;button.style.fontSize=12;button.style.whiteSpace=WhiteSpace.Normal;
+    bool closed=state.Shift.ClosedRecipes.Contains(id);
+    string detail=a==null?"Остаток уточняется":StockPortionsText(a.AvailablePortions)+" · в работе "+a.Accepted;
+    button.text=dish+"\n"+detail;button.EnableInClassList("selected",closed);button.style.opacity=closed?.70f:1;
+    button.style.width=Length.Percent(100);button.style.marginLeft=0;button.style.marginBottom=3;button.style.minWidth=0;button.style.flexBasis=StyleKeyword.Auto;button.style.flexGrow=0;button.style.flexShrink=0;button.style.minHeight=48;button.style.paddingTop=4;button.style.paddingBottom=4;button.style.fontSize=12;button.style.whiteSpace=WhiteSpace.Normal;
     button.EnableInClassList("stock-low",a!=null&&a.AvailablePortions==1);button.EnableInClassList("stock-empty",a!=null&&a.AvailablePortions==0);
     button.style.borderLeftWidth=a!=null&&a.AvailablePortions<=1?4:1;button.style.borderLeftColor=a!=null&&a.AvailablePortions==0?(UnityEngine.Color)new UnityEngine.Color32(173,57,38,255):a!=null&&a.AvailablePortions==1?(UnityEngine.Color)new UnityEngine.Color32(190,111,12,255):(UnityEngine.Color)new UnityEngine.Color32(193,163,113,255);
     button.style.color=a!=null&&a.AvailablePortions==0?new UnityEngine.Color(.64f,.17f,.1f):a!=null&&a.AvailablePortions==1?new UnityEngine.Color(.58f,.30f,.02f):new UnityEngine.Color(.28f,.19f,.14f);
     if(a==null)continue;
-    button.tooltip="Запас для новых заказов: уже зарезервированные продукты вычтены. Общие ингредиенты расходуются и другими блюдами; количества нельзя складывать. Стоп-лист меняется вручную, принятые заказы сохраняются. Оценка на момент "+(a.SampleTick/10f).ToString("0.0")+" с. Новый заказ назначен в конец очереди; неназначенные заказы не учтены. Локальные продукты, доступная выдача. Будущий спрос неизвестен.";
+    button.tooltip=(closed?"Приём закрыт. Нажми, чтобы возобновить.":"Приём открыт. Нажми, чтобы остановить.")+" Принятые заказы сохраняются. Резервы уже вычтены из остатка.";
    }
   }
   void RenderDecisionForecast(GameSnapshot state)

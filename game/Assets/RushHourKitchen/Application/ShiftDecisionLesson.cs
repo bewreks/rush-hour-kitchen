@@ -6,8 +6,8 @@ namespace RHK.Application
 {
  public sealed class ShiftDecisionLesson
  {
-  bool skipped,riskShown,waveShown,closedShown,reopenShown,stockShown;int intro,closedQueue,closedDelivered;long orderId;string closedRecipe;
-  public bool NeedsPause=>View?.Step==DecisionLessonStep.ManualAssign||View?.Step==DecisionLessonStep.AdmissionHint;
+  bool skipped,riskShown,waveShown,closedShown,reopenShown,overloadShown;int intro,closedQueue,closedDelivered;long orderId;string closedRecipe;
+  public bool NeedsPause=>View!=null;
   public DecisionLessonView View {get;private set;}
   public void Skip(){skipped=true;View=null;}
   public bool Continue(){if(View==null||(View.Step==DecisionLessonStep.ManualAssign||View.Step==DecisionLessonStep.AdmissionHint))return false;if(View.Step==DecisionLessonStep.ManualAssigned)intro=3;View=null;return true;}
@@ -29,15 +29,18 @@ namespace RHK.Application
    {intro=3;closedRecipe=s.ClosedRecipes.OrderBy(id=>id,StringComparer.Ordinal).First();closedQueue=active.Length;closedDelivered=s.Delivered;closedShown=true;Show(DecisionLessonStep.AdmissionStopped,recipe:closedRecipe);return;}
    if(closedShown&&!s.ClosedRecipes.Contains(closedRecipe))
    {if(View?.Step==DecisionLessonStep.AdmissionStopped||View?.Step==DecisionLessonStep.ReopenReady)View=null;reopenShown=true;}
-   if(!stockShown&&!closedShown&&game.DemandOutlook?.IsFinishing!=true)
+   if(!overloadShown&&!closedShown&&game.DemandOutlook?.IsWarning==true)
    {
-    var low=game.Decisions?.Admissions.Where(a=>a.AvailablePortions<=1&&a.Accepted>0&&!s.ClosedRecipes.Contains(a.RecipeId)).OrderBy(a=>a.AvailablePortions).ThenBy(a=>a.RecipeId,StringComparer.Ordinal).FirstOrDefault();
-    if(low!=null){intro=3;stockShown=true;waveShown=true;Show(DecisionLessonStep.AdmissionHint,recipe:low.RecipeId);return;}
+    var next=ShiftDemandProfiles.Phases(game.Campaign?.ShiftNumber??1).FirstOrDefault(p=>p.FromTick==game.DemandOutlook.NextBurstTick);
+    var candidates=game.Decisions?.Admissions.Where(a=>a.AvailablePortions>0&&!s.ClosedRecipes.Contains(a.RecipeId)&&a.FinishTick.HasValue).OrderByDescending(a=>a.FinishTick-a.SampleTick).ToArray();
+    int workers=Math.Max(1,s.Chefs.Count);var dish=candidates?.FirstOrDefault();int incoming=next?.Count??5;
+    bool overloaded=dish!=null&&((dish.FinishTick.Value-dish.SampleTick)*((incoming+workers-1)/workers)>650+(next==null?120:next.UntilTick-next.FromTick)||active.Length>=workers*2);
+    if(overloaded){intro=3;overloadShown=true;waveShown=true;Show(DecisionLessonStep.AdmissionHint,recipe:dish.RecipeId);return;}
    }
    if(intro==2)return;
    if(View!=null)
    {if((View.Step==DecisionLessonStep.PaymentRisk)&&!active.Any(o=>o.Id==View.OrderId)){View=null;}else return;}
-   if(closedShown&&!reopenShown&&s.ClosedRecipes.Contains(closedRecipe)&&(active.Length==0||active.Length<closedQueue&&s.Delivered>closedDelivered))
+   if(game.DemandOutlook?.IsFinishing!=true&&closedShown&&!reopenShown&&s.ClosedRecipes.Contains(closedRecipe)&&(active.Length==0||active.Length<closedQueue&&s.Delivered>closedDelivered))
    {reopenShown=true;Show(DecisionLessonStep.ReopenReady,recipe:closedRecipe);return;}
    if(!waveShown&&game.DemandOutlook?.IsWarning==true)
    {

@@ -24,6 +24,7 @@ namespace RHK.UI.Controls
   void Reposition()
   {
    if(!visible||disposed)return;float width=layer.layout.width,height=layer.layout.height;if(width<=0||height<=0)return;
+   if(target?.panel==null){Opening=default;Place(panels[0],0,0,width,height);for(int i=1;i<4;i++)Place(panels[i],0,0,0,0);return;}
    Rect box=target?.panel==null?new Rect(width/2,height/2,0,0):layer.WorldToLocal(target.worldBound);
    float x0=Mathf.Clamp(box.xMin-5,0,width),x1=Mathf.Clamp(box.xMax+5,0,width),y0=Mathf.Clamp(box.yMin-5,0,height),y1=Mathf.Clamp(box.yMax+5,0,height);
    Opening=new Rect(x0,y0,x1-x0,y1-y0);Place(panels[0],0,0,width,y0);Place(panels[1],0,y1,width,height-y1);Place(panels[2],0,y0,x0,y1-y0);Place(panels[3],x1,y0,width-x1,y1-y0);

@@ -124,7 +124,7 @@ namespace RHK.UI
                 if(state.Equipment!=null){bool movable=station!=null&&!station.IsFixed;rotationLabel.style.display=movable?DisplayStyle.Flex:DisplayStyle.None;screen.Q<Button>("rotate-station").style.display=movable?DisplayStyle.Flex:DisplayStyle.None;}
                 var store=screen.Q<Button>("store-selected-equipment");if(store!=null){bool canStore=state.Equipment?.Owned.Any(i=>i.Id==state.SelectedStationId&&i.CanStore)==true;store.style.display=canStore?DisplayStyle.Flex:DisplayStyle.None;}
                 var reset=screen.Q<Button>("reset-layout");if(reset!=null&&state.Equipment!=null)reset.text=localization.Text("text.2328d6747ed1");
-                var roomLabel=screen.Q<Label>("kitchen-configuration");if(roomLabel!=null)roomLabel.text=localization.Text("text.ca97188d1b65", (state.KitchenConfigurationName??localization.Text("text.535971f5724e")));
+                var roomLabel=screen.Q<Label>("kitchen-configuration");if(roomLabel!=null)roomLabel.text=state.KitchenConfigurationId=="T"?"Учебная кухня · 4 × 3 м":localization.Text("text.ca97188d1b65", (state.KitchenConfigurationName??localization.Text("text.535971f5724e")));
                 RefreshPlacementStatus(state);RefreshLayoutDemand(state);
                 serviceStatus.style.display=state.Issues.Count>0?DisplayStyle.Flex:DisplayStyle.None;
             }

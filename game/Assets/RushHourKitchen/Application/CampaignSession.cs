@@ -61,6 +61,7 @@ namespace RHK.Application
         }
         internal CommandResult ExecuteDirect(GameAction action)
         {
+            if(!TutorialInteractionPolicy.Allows(Snapshot,action))return TutorialInteractionPolicy.Rejected();
             if(disposed)return new CommandResult(FailureCode.Disposed);
             if(action.Kind==GameActionKind.Navigate&&action.Page==GamePage.Campaign)
             {if(context.ResultPending&&ownedPage!=GamePage.MainMenu&&ownedPage!=GamePage.Campaign)resumeOwnedPage=ownedPage??(editor!=null?editor.Snapshot.Page:GamePage.Results);if(active.Snapshot.Shift.Phase==ShiftPhase.Running)active.Execute(new GameAction(GameActionKind.Navigate,page:GamePage.MainMenu));ownedPage=GamePage.Campaign;Refresh();return Ok();}

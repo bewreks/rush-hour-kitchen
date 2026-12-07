@@ -47,7 +47,7 @@ namespace RHK.UI
         private float scale=1;
         public UiNavigationManager Navigation { get; }
         public UiLoadingManager Loading { get; }
-        public bool IsModalOpen=>!disposed&&Navigation.IsWorldInputBlocked;
+        public bool IsModalOpen=>!disposed&&(Navigation.IsWorldInputBlocked||TutorialInteractionPolicy.Active(current));
         public bool IsStationDragging=>dragging;
         public bool IsKeyboardCaptured=>!disposed&&(keyboardFrame==Time.frameCount||(root.focusController?.focusedElement!=null&&root.focusController.focusedElement!=worldArea));
 
@@ -63,7 +63,7 @@ namespace RHK.UI
             Loading.Changed+=LoadingChanged;
             Navigation.Changed+=RefreshBackdrop;
             if(!deferAudioInitialization)ApplyAudioPreferences();
-            ConfigurePanelInput(true);ConfigureInputDiagnostics(true);root.RegisterCallback<NavigationMoveEvent>(WorldNavigationMove,TrickleDown.TrickleDown);root.RegisterCallback<NavigationSubmitEvent>(NavigationSubmit,TrickleDown.TrickleDown);root.RegisterCallback<KeyDownEvent>(KeyDown);root.RegisterCallback<PointerDownEvent>(PointerDown,TrickleDown.TrickleDown);root.RegisterCallback<WheelEvent>(Wheel,TrickleDown.TrickleDown);
+            ConfigurePanelInput(true);ConfigureInputDiagnostics(true);root.RegisterCallback<KeyDownEvent>(TutorialKeyDown,TrickleDown.TrickleDown);root.RegisterCallback<ClickEvent>(TutorialClick,TrickleDown.TrickleDown);root.RegisterCallback<NavigationMoveEvent>(WorldNavigationMove,TrickleDown.TrickleDown);root.RegisterCallback<NavigationSubmitEvent>(NavigationSubmit,TrickleDown.TrickleDown);root.RegisterCallback<KeyDownEvent>(KeyDown);root.RegisterCallback<PointerDownEvent>(PointerDown,TrickleDown.TrickleDown);root.RegisterCallback<WheelEvent>(Wheel,TrickleDown.TrickleDown);
             session.Changed+=Render;Render(session.Snapshot);
         }
         private bool Background=>!disposed&&!Navigation.IsWorldInputBlocked;
@@ -71,7 +71,7 @@ namespace RHK.UI
         {if(preferences!=null){var levels=preferences.Load();audio.SetLevels(levels.MusicPercent/100f,levels.EffectsPercent/100f);}}
         private void Send(GameAction action,GamePage? navigateAfter=null)
         {
-            if(!Background)return;long attempt=session.Snapshot.Shift.AttemptId;var sourcePage=session.Snapshot.Page;
+            if(!Background||!TutorialInteractionPolicy.Allows(current,action))return;long attempt=session.Snapshot.Shift.AttemptId;var sourcePage=session.Snapshot.Page;
             if(campaignActions!=null&&PersistentAction(action.Kind)){_ = RunCampaignActionAsync(action,navigateAfter);return;}var result=session.Execute(action);
             audio.Play(result.Succeeded?(action.Kind==GameActionKind.PlaceStation?"station-place":action.Kind==GameActionKind.RotateStation?"station-rotate":"ui-confirm"):"ui-denied");
             FinishShoppingNavigation(navigateAfter,sourcePage,attempt,result);
@@ -202,7 +202,7 @@ namespace RHK.UI
         }
         private void Render(GameSnapshot state)
         {
-            if(disposed)return;if(!dragging)placementPreview=null;current=state;if(state.Page!=GamePage.Kitchen)EquipmentToPlaceId=null;if(renderedPage!=state.Page||state.Page==GamePage.Results&&state.Campaign!=null&&builtCampaignResult!=(state.Campaign.CurrentResult!=null))Build(state);if(renderedPage!=state.Page)return;
+            if(disposed)return;RestoreTutorialInput();if(!dragging)placementPreview=null;current=state;if(state.Page!=GamePage.Kitchen)EquipmentToPlaceId=null;if(renderedPage!=state.Page||state.Page==GamePage.Results&&state.Campaign!=null&&builtCampaignResult!=(state.Campaign.CurrentResult!=null))Build(state);if(renderedPage!=state.Page)return;
             hud.text=state.Page==GamePage.Service?localization.Text("text.8412c91f42ed", Math.Max(0,2400-state.Shift.Tick)/10f, state.Shift.Money, state.Shift.Delivered, state.Shift.Goal, state.Shift.Lost):state.Shift.Money+" ◉";
             feedback.text=state.Error??(state.Page==GamePage.Shopping?localization.Text("text.f56a7166d5fe", state.CartCost, (state.CartPaid?localization.Text("text.796e516119ca"):localization.Text("text.571b7a06a63c"))):state.Page==GamePage.Menu?localization.Text("text.9711c94cb9aa", state.DraftMenu.Count, state.Shift.PotentialDemand):state.Page==GamePage.Service?(state.Shift.PauseReasons==PauseReason.None?"Ручные очереди доступны и на паузе.":PauseText(state.Shift.PauseReasons)):localization.Text("text.2df4ed0ecb25"));
             if(state.Error==null&&state.Page==GamePage.Menu&&state.DraftMenu.Count==3)feedback.text+=localization.Text("text.0e67e2e8a0dc", state.ForecastStoveTicks/10f);
@@ -230,10 +230,10 @@ namespace RHK.UI
                 var stopStatus=screen.Q<Label>(className:"stop-list-hint");if(stopStatus!=null){stopStatus.text=StopListStatus(state);stopStatus.tooltip=localization.Text("text.6060f2420b12");}
                 foreach(var id in state.DraftMenu){var recipe=state.Recipes.FirstOrDefault(r=>r.Id==id);screen.Q<Button>("close-recipe-"+id).text=(recipe?.Name??id)+(state.Shift.ClosedRecipes.Contains(id)?localization.Text("text.9f023910f405"):localization.Text("text.87c9e3d56df0"));}
                 RenderAdmissionData(state);
-                screen.Q<Button>("pause-shift").text=state.Shift.PauseReasons==PauseReason.None?localization.Text("text.21391816d995"):localization.Text("text.82f90475ec2b");
+                screen.Q<Button>("pause-shift").text=(state.Shift.PauseReasons&PauseReason.Tutorial)!=0?"Обучение":state.Shift.PauseReasons==PauseReason.None?localization.Text("text.21391816d995"):localization.Text("text.82f90475ec2b");screen.Q<Button>("pause-shift").SetEnabled((state.Shift.PauseReasons&(PauseReason.Tutorial|PauseReason.Settings))==0);
                 RefreshStationProgress(state);
             }
-            if(state.Campaign!=null)RenderCampaign(state);UpdateReferencePresentation(state);UpdateFidelityPresentation(state);if(state.Page==GamePage.Service)RenderDecisionCoach(state);
+            if(state.Campaign!=null)RenderCampaign(state);UpdateReferencePresentation(state);UpdateFidelityPresentation(state);if(state.Page==GamePage.Service)RenderDecisionCoach(state);ApplyTutorialInput(state);
         }
         private int QueueFor(GameSnapshot state,StationKind kind)=>state.Shift.Orders.Count(o=>o.Status==OrderStatus.Active&&!state.Shift.Tasks.Any(t=>t.OrderId==o.Id)&&ExpectedStation(state,o)==kind);
         private StationKind ExpectedStation(GameSnapshot state,OrderSnapshot order)
@@ -243,7 +243,7 @@ namespace RHK.UI
         {
             var active=state.Shift.Orders.Where(o=>o.Status==OrderStatus.Active).OrderBy(o=>o.ArrivalTick).ThenBy(o=>o.Id).ToArray();var list=screen.Q("order-list");
             if(!active.Any(o=>o.Id==selectedOrder))selectedOrder=0;UpdateAssignmentOffers(state);
-            var orderCount=screen.Q<Label>("order-count");if(orderCount!=null)orderCount.text=active.Count(o=>o.AssignedChefId==null)+" ждут";
+            var orderCount=screen.Q<Label>("order-count");if(orderCount!=null)orderCount.text="Ожидают: "+active.Count(o=>o.AssignedChefId==null);
             list.AddToClassList("compact-orders");inspector.style.width=280;
             foreach(var id in orderRows.Keys.Where(id=>!active.Any(o=>o.Id==id)).ToArray()){orderBindings[id].Dispose();orderBindings.Remove(id);orderRows[id].RemoveFromHierarchy();orderRows.Remove(id);}
             foreach(var order in active)
@@ -299,7 +299,7 @@ namespace RHK.UI
         }
         private void OpenSettings()
         {
-            if(!Background)return;session.Execute(new GameAction(GameActionKind.OpenSettings));var overlay=CloneUi("GameSettings","game-settings");var owned=new Bindings();
+            if(!Background||TutorialInteractionPolicy.Active(current))return;session.Execute(new GameAction(GameActionKind.OpenSettings));var overlay=CloneUi("GameSettings","game-settings");var owned=new Bindings();
             Slider music=overlay.Q<Slider>("music-level"),sfx=overlay.Q<Slider>("sfx-level");var uiScale=overlay.Q<DropdownField>("ui-scale");
             var accessibilityValue=accessibility?.LoadAccessibility()??new AccessibilityPreferences(scale);
             uiScale.choices=new List<string>{"90%","100%","105%"};uiScale.SetValueWithoutNotify(Mathf.RoundToInt(scale*100)+"%");
@@ -435,7 +435,7 @@ namespace RHK.UI
         }
         private void NavigationSubmit(NavigationSubmitEvent evt)
         {
-            PlayButtonClick(evt.target as VisualElement);
+            if(!TutorialElementAllowed(evt.target as VisualElement)){evt.StopImmediatePropagation();return;}PlayButtonClick(evt.target as VisualElement);
             // Preserve UI ownership even when the submitted action replaces the page
             // and transfers focus to the kitchen during this same input update.
             for(var element=evt.target as VisualElement;element!=null;element=element.parent)
@@ -465,7 +465,7 @@ namespace RHK.UI
                 callout.style.top=Mathf.Clamp(local.y-36,8,Mathf.Max(8,worldArea.layout.height-h-8));
             }
         }
-        public void Dispose(){if(disposed)return;disposed=true;session.Changed-=Render;ConfigurePanelInput(false);ConfigureInputDiagnostics(false);root.UnregisterCallback<NavigationMoveEvent>(WorldNavigationMove,TrickleDown.TrickleDown);root.UnregisterCallback<NavigationSubmitEvent>(NavigationSubmit,TrickleDown.TrickleDown);root.UnregisterCallback<KeyDownEvent>(KeyDown);root.UnregisterCallback<PointerDownEvent>(PointerDown,TrickleDown.TrickleDown);root.UnregisterCallback<WheelEvent>(Wheel,TrickleDown.TrickleDown);Loading.Changed-=LoadingChanged;Navigation.Changed-=RefreshBackdrop;Loading.Dispose();Navigation.Dispose();host.Dispose();if(ownsArtwork)artwork.Dispose();}
+        public void Dispose(){if(disposed)return;disposed=true;session.Changed-=Render;ConfigurePanelInput(false);ConfigureInputDiagnostics(false);root.UnregisterCallback<KeyDownEvent>(TutorialKeyDown,TrickleDown.TrickleDown);root.UnregisterCallback<ClickEvent>(TutorialClick,TrickleDown.TrickleDown);root.UnregisterCallback<NavigationMoveEvent>(WorldNavigationMove,TrickleDown.TrickleDown);root.UnregisterCallback<NavigationSubmitEvent>(NavigationSubmit,TrickleDown.TrickleDown);root.UnregisterCallback<KeyDownEvent>(KeyDown);root.UnregisterCallback<PointerDownEvent>(PointerDown,TrickleDown.TrickleDown);root.UnregisterCallback<WheelEvent>(Wheel,TrickleDown.TrickleDown);Loading.Changed-=LoadingChanged;Navigation.Changed-=RefreshBackdrop;Loading.Dispose();Navigation.Dispose();host.Dispose();if(ownsArtwork)artwork.Dispose();}
         private VisualElement Card(string title,string detail){var card=CloneUi("GameCard","card-root");card.Q<Label>("card-title").text=title;card.Q<Label>("card-detail").text=detail;return card;}
         private Button AddButton(VisualElement parent,string name,string text,Action action,bool enabled=true){var button=new Button {name=name,text=localization.Known(text)};parent.Add(button);button.SetEnabled(enabled);bindings.Click(button,action);return button;}
         private Label Text(VisualElement parent,string text,string style){var label=new Label(localization.Known(text));label.AddToClassList(style);parent.Add(label);return label;}

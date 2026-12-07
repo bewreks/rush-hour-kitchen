@@ -78,5 +78,26 @@ namespace RHK.RoomsV2.Editor
             if(!report.passed)throw new InvalidOperationException("V2 room import verification failed; see "+output);
             Debug.Log("KITCHEN_V2_ROOM_IMPORT_PASS 3 rooms; compatible dimensions, open sockets, exact blocked cells");
         }
+        [MenuItem("Rush Hour Kitchen/Experiment/Import tutorial kitchen")]
+        public static void ConfigureTutorial()
+        {
+            string path=Art+"kitchen-t.fbx";AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);
+            var original=(ModelImporter)AssetImporter.GetAtPath(Original);var importer=(ModelImporter)AssetImporter.GetAtPath(path);importer.globalScale=original.globalScale;importer.useFileScale=original.useFileScale;importer.bakeAxisConversion=original.bakeAxisConversion;importer.importAnimation=false;importer.importCameras=false;importer.importLights=false;importer.addCollider=false;
+            foreach(var pair in original.GetExternalObjectMap())if(pair.Key.type==typeof(Material))importer.AddRemap(pair.Key,pair.Value);importer.SaveAndReimport();
+            string preview=Previews+"kitchen-t.png";File.Copy(Path.GetFullPath(UnityEngine.Application.dataPath+"/../../outputs/tutorial-kitchen/front.png"),preview,true);AssetDatabase.ImportAsset(preview,ImportAssetOptions.ForceSynchronousImport);
+            var texture=(TextureImporter)AssetImporter.GetAtPath(preview);texture.mipmapEnabled=false;texture.alphaIsTransparency=true;texture.maxTextureSize=512;texture.SaveAndReimport();
+            var catalog=AssetDatabase.LoadAssetAtPath<PlayableKitchenRoomCatalog>(CatalogPath);catalog.Entries=catalog.Entries.Where(e=>e.Id!="T").Concat(new[]{new PlayableKitchenRoomCatalog.Entry{Id="T",Room=AssetDatabase.LoadAssetAtPath<GameObject>(path),Preview=AssetDatabase.LoadAssetAtPath<Texture2D>(preview)}}).ToArray();EditorUtility.SetDirty(catalog);AssetDatabase.SaveAssets();
+            var instance=UnityEngine.Object.Instantiate(catalog.Resolve("T"));instance.transform.position+=new Vector3(.5f,0,.5f);
+            try
+            {
+                var colliders=instance.GetComponentsInChildren<MeshFilter>().Select(f=>{var c=f.gameObject.AddComponent<MeshCollider>();c.sharedMesh=f.sharedMesh;return c;}).ToArray();Physics.SyncTransforms();bool Hit(Vector3 origin,Vector3 direction,float distance)=>colliders.Any(c=>c.Raycast(new Ray(origin,direction),out _,distance));
+                for(int x=0;x<5;x++)for(int z=0;z<5;z++)if(Hit(new Vector3(-.5f-.58f+x*.29f,.48f+z*.1375f,-.8f),Vector3.back,.55f))throw new InvalidOperationException("Tutorial serving opening blocked.");
+                if(!Hit(new Vector3(-.5f,1.8f,-.8f),Vector3.back,.55f))throw new InvalidOperationException("Tutorial lintel missing.");
+                for(int x=0;x<8;x++)for(int y=0;y<6;y++)if(!Hit(new Vector3(2.5f-(x+.5f)*.5f,2,2-(y+.5f)*.5f),Vector3.down,3))throw new InvalidOperationException("Tutorial floor tile missing.");
+                File.WriteAllText(Path.GetFullPath(UnityEngine.Application.dataPath+"/../../outputs/tutorial-kitchen/unity-verification.json"),"{\"passed\":true,\"clearOpeningRays\":25,\"floorCells\":48,\"tileM\":0.5}");
+            }
+            finally{UnityEngine.Object.DestroyImmediate(instance);}
+        }
+
     }
 }
