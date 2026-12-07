@@ -8,6 +8,25 @@ namespace RHK.Tests.G4
 {
  public sealed class ManualExperimentPersistenceTests
  {
+  [Test] public async System.Threading.Tasks.Task BuyingEquipmentDoesNotReenableAcknowledgedLessonAndDeploymentShowsNextStep()
+  {
+   using var controller=new CampaignController(new MemoryCampaignRepository(),new JsonCampaignSaveCodec());
+   var token=System.Threading.CancellationToken.None;
+   Assert.That((await controller.InitializeAsync(token)).Succeeded,Is.True);
+   Assert.That((await controller.ExecuteAsync(new GameAction(GameActionKind.NewCampaign),token)).Succeeded,Is.True);
+   Assert.That((await controller.ExecuteAsync(new GameAction(GameActionKind.Navigate,page:GamePage.Kitchen),token)).Succeeded,Is.True);
+   Assert.That(controller.CurrentSession.Snapshot.Campaign.TutorialVisible,Is.True);
+   Assert.That((await controller.ExecuteAsync(new GameAction(GameActionKind.DismissTutorial),token)).Succeeded,Is.True);
+   bool ghostLesson=false;controller.CurrentSession.Changed+=s=>ghostLesson|=s.Campaign.TutorialVisible;
+   Assert.That((await controller.ExecuteAsync(new GameAction(GameActionKind.BuyEquipment,value:(int)RHK.Kitchen.Contracts.StationKind.Fridge),token)).Succeeded,Is.True);
+   Assert.That(ghostLesson,Is.False,"Neither intermediate nor final purchase publications may resurrect the acknowledged step");
+   var bought=controller.Export().Checkpoint.Equipment[0];
+   Assert.That(controller.CurrentSession.Snapshot.Campaign.TutorialVisible,Is.False);
+   Assert.That(controller.CurrentSession.Snapshot.Equipment.Owned.Count,Is.EqualTo(1));
+   Assert.That((await controller.ExecuteAsync(new GameAction(GameActionKind.DeployEquipment,bought.Id,anchor:new RHK.Core.Cell(0,4)),token)).Succeeded,Is.True);
+   Assert.That(controller.CurrentSession.Snapshot.Campaign.Tutorial,Is.EqualTo(TutorialStep.StartShift));
+   Assert.That(controller.CurrentSession.Snapshot.Campaign.TutorialVisible,Is.True,"A genuinely new step must still appear");
+  }
   [Test] public void KeysAreIsolatedFromPublishedCampaign()
   {
    var key=typeof(WebCampaignTextStorage).GetMethod("Key",BindingFlags.Static|BindingFlags.NonPublic);

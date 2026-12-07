@@ -150,7 +150,16 @@ namespace RHK.Application
             context.TutorialCompleted=next;tutorialVisible=TutorialPending;Core.SetTutorialPause(TutorialVisible||decisionLesson.NeedsPause);Refresh();owner.ObserveTutorial(this);
         }
         internal void ReplaceCore(PlayableSession next,CampaignSave newContext,GameAction committedAction)
-        {active.Changed-=CoreChanged;active.Dispose();active=next;active.Changed+=CoreChanged;UpdateContext(newContext);tutorialVisible=TutorialPending;if(next.Snapshot.Shift.Phase==ShiftPhase.Running)next.SetTutorialPause(TutorialVisible||decisionLesson.NeedsPause);}
+        {
+            var previousTutorial=CurrentTutorial;bool wasVisible=tutorialVisible;
+            active.Changed-=CoreChanged;active.Dispose();active=next;active.Changed+=CoreChanged;
+            context=CampaignSaveCopy.Clone(newContext);
+            // Rebuilding a preparation kernel is not a new lesson. Publish the coherent
+            // visibility with its new context, preserving acknowledgement of this step.
+            tutorialVisible=TutorialPending&&(wasVisible||previousTutorial!=CurrentTutorial);
+            if(next.Snapshot.Shift.Phase==ShiftPhase.Running)next.SetTutorialPause(TutorialVisible||decisionLesson.NeedsPause);
+            Refresh();
+        }
         internal void UpdateContext(CampaignSave newContext){context=CampaignSaveCopy.Clone(newContext);Refresh();}
         internal void ShowOwned(GamePage page){ownedPage=page;Refresh();}
         private void CoreChanged(GameSnapshot ignored){Refresh();}
