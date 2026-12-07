@@ -19,6 +19,7 @@ namespace RHK.UI
    var parked=new VisualElement{name="order-parking"};parked.style.display=DisplayStyle.None;inspector.Add(parked);
    var detailScroll=new ScrollView{name="selection-scroll"};detailScroll.horizontalScrollerVisibility=ScrollerVisibility.Hidden;StyleOrderScroller(detailScroll);detailScroll.style.flexShrink=1;detailScroll.style.minHeight=0;detailScroll.style.maxHeight=155;
    var detail=new VisualElement{name="selected-order-detail"};detail.AddToClassList("compact-orders");detailScroll.Add(detail);inspector.Insert(inspector.IndexOf(screen.Q("stop-list")),detailScroll);
+   var late=Controls.LateOrderAlerts.Create();StyleOrderScroller(late.Q<ScrollView>());inspector.Insert(inspector.IndexOf(screen.Q("stop-list")),late);
    var error=new Label{name="queue-feedback"};error.AddToClassList("card-detail");error.style.fontSize=11;error.style.whiteSpace=WhiteSpace.Normal;inspector.Insert(inspector.IndexOf(detailScroll),error);
    foreach(var id in state.DraftCrew)
    {

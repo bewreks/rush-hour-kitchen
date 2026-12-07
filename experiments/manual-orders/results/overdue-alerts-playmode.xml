@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-07 22:07:55Z" end-time="2026-12-07 22:07:56Z" duration="1.1200948">
+  <test-suite type="TestSuite" id="1193" name="Rush Hour Kitchen" fullname="Rush Hour Kitchen" runstate="Runnable" testcasecount="150" result="Passed" start-time="2026-12-07 22:07:55Z" end-time="2026-12-07 22:07:56Z" duration="1.120095" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1129" name="RHK.Tests.G4.PlayMode.dll" fullname="E:/Work/rush-hour-kitchen/work/manual-order-assignment/game/Library/ScriptAssemblies/RHK.Tests.G4.PlayMode.dll" runstate="Runnable" testcasecount="62" result="Passed" start-time="2026-12-07 22:07:55Z" end-time="2026-12-07 22:07:56Z" duration="1.113056" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="12784" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1130" name="RHK" fullname="RHK" runstate="Runnable" testcasecount="62" result="Passed" start-time="2026-12-07 22:07:55Z" end-time="2026-12-07 22:07:56Z" duration="1.112349" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1131" name="Tests" fullname="RHK.Tests" runstate="Runnable" testcasecount="62" result="Passed" start-time="2026-12-07 22:07:55Z" end-time="2026-12-07 22:07:56Z" duration="1.111765" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1132" name="G4" fullname="RHK.Tests.G4" runstate="Runnable" testcasecount="62" result="Passed" start-time="2026-12-07 22:07:55Z" end-time="2026-12-07 22:07:56Z" duration="1.111152" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1063" name="CampaignPanelTests" fullname="RHK.Tests.G4.CampaignPanelTests" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" testcasecount="50" result="Passed" start-time="2026-12-07 22:07:55Z" end-time="2026-12-07 22:07:56Z" duration="1.109656" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1064" name="ManualExperiment_OverdueAlertsStayAboveStopListWithoutSelection" fullname="RHK.Tests.G4.CampaignPanelTests.ManualExperiment_OverdueAlertsStayAboveStopListWithoutSelection" methodname="ManualExperiment_OverdueAlertsStayAboveStopListWithoutSelection" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="888094519" result="Passed" start-time="2026-12-07 22:07:55Z" end-time="2026-12-07 22:07:56Z" duration="1.097898" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=14 target=Button/home#1192556032 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=14 target=Button/home#1192556032 related=VisualElement/world-area#-673347512 focus=Button/home#1192556032 world=VisualElement/world-area#-673347512 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=14 target=VisualElement/world-area#-673347512 related=Button/home#1192556032 focus=Button/home#1192556032 world=VisualElement/world-area#-673347512 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=26 target=Button/home#1414344704 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=26 target=Button/home#1414344704 related=VisualElement/world-area#572224144 focus=Button/home#1414344704 world=VisualElement/world-area#572224144 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=26 target=VisualElement/world-area#572224144 related=Button/home#1414344704 focus=Button/home#1414344704 world=VisualElement/world-area#572224144 modal=False capture=True keyboardFrame=-1 page=Service
+Saving results to: E:\Work\rush-hour-kitchen\work\manual-order-assignment/experiments/manual-orders/results/overdue-alerts-playmode.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

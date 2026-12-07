@@ -1,0 +1,116 @@
+{
+  "package": "overdue-alerts-promotion-v1",
+  "branch": "codex/manual-order-assignment",
+  "baseMain": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
+  "basePublished": "f59dde70981acb719d6ba81af235b911aa7a54f2",
+  "tests": {
+    "linear": {
+      "passed": 63,
+      "failed": 0
+    },
+    "ordinary": {
+      "passed": 63,
+      "failed": 0
+    },
+    "unity-editmode.xml": {
+      "passed": 20,
+      "failed": 0
+    },
+    "coach-playmode.xml": {
+      "passed": 37,
+      "failed": 0
+    }
+  },
+  "builds": {
+    "baseline": {
+      "editor": "6000.3.24f1",
+      "result": "Succeeded",
+      "path": "E:\\Work\\rush-hour-kitchen\\work\\manual-order-assignment\\work\\manual-baseline-web",
+      "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+      "bytes": 100938049,
+      "seconds": 96.3042165,
+      "errors": 0,
+      "warnings": 0,
+      "lateWindowTicks": 0,
+      "isolatedStorageFailureHarness": false,
+      "developmentBuild": false
+    },
+    "linear": {
+      "editor": "6000.3.24f1",
+      "result": "Succeeded",
+      "path": "E:\\Work\\rush-hour-kitchen\\work\\manual-order-assignment\\work\\manual-linear-web",
+      "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+      "bytes": 100938190,
+      "seconds": 82.6365603,
+      "errors": 0,
+      "warnings": 0,
+      "lateWindowTicks": 400,
+      "isolatedStorageFailureHarness": false,
+      "developmentBuild": false
+    }
+  },
+  "httpFilesVerified": 22,
+  "layout": {
+    "allowedPositionsPerStation": 1,
+    "allowedRotationsPerStation": 1,
+    "trainingRoomSource": "TutorialKitchen.Slots",
+    "savedAlternativesMigrated": true
+  },
+  "lesson": {
+    "stopOnlyDuringLastBurst": true,
+    "penaltiesExplainedBeforeLastBurst": true,
+    "earlyManualClosureDoesNotStartLesson": true,
+    "workingChefHeadsExcluded": true,
+    "unassignedOrdersExcluded": true,
+    "minimumWaitingOrders": 2,
+    "anotherCookableDish": true,
+    "reopenAfterFirstDeliveredSinceClosure": true,
+    "replacementArrivalsDoNotDelayReopen": true,
+    "reopenIsRealHighlightedAction": true,
+    "noInterveningLessonWhileWaiting": true
+  },
+  "afterHours": {
+    "acceptedWorkContinues": true,
+    "excludedFromIssuedAndGoal": true,
+    "normalPayment": true,
+    "ownExpiryRetained": true,
+    "boundaryDeliveryCounts": true,
+    "persistedCounter": "AfterHoursDelivered"
+  },
+  "firstSoupSeconds": 40,
+  "overdueAlerts": {
+    "independentOfSelection": true,
+    "currentPaymentNotForecast": true,
+    "allActiveOverdueOrders": true,
+    "negativeAndZeroPaymentTested": true,
+    "nativeCaptures": [
+      "captures/overdue-alerts-1280x720.png",
+      "captures/overdue-alerts-800x600.png"
+    ],
+    "browserProof": "captures/overdue-alerts-live-game.png",
+    "browserCase": "Selected soup #5; active burger #1 assigned to Timur is independently visible at +2.5s, current payment 21/24"
+  },
+  "lateWindow": {
+    "elapsedSimulationTicks": true,
+    "explicitZeroPaymentMidpoint": true,
+    "beforeAtAfterMidpointTested": true,
+    "forecastLabelSeparate": true,
+    "nativeCaptures": [
+      "captures/late-midpoint-1280x720.png",
+      "captures/late-midpoint-800x600.png"
+    ]
+  },
+  "afterHoursCaptures": [
+    "captures/after-hours-service-1280x720.png",
+    "captures/after-hours-service-800x600.png",
+    "captures/after-hours-result-1280x720.png",
+    "captures/after-hours-result-800x600.png"
+  ],
+  "countdown": {
+    "position": "above orders outside hidden footer",
+    "nativeCaptures": [
+      "captures/demand-countdown-1280x720.png",
+      "captures/demand-countdown-800x600.png"
+    ]
+  }
+}

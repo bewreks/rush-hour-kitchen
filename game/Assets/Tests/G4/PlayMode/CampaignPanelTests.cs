@@ -50,6 +50,26 @@ namespace RHK.Tests.G4
             var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;
             System.IO.Directory.CreateDirectory("../experiments/manual-orders/results/captures");System.IO.File.WriteAllBytes("../experiments/manual-orders/results/captures/"+name+"-"+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);
         }
+        [UnityTest] public IEnumerator ManualExperiment_OverdueAlertsStayAboveStopListWithoutSelection()
+        {
+            foreach(var size in new[]{new Vector2Int(1280,720),new Vector2Int(800,600)})
+            {
+                panel?.Dispose();settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;
+                var orders=new[]{new OrderSnapshot(1,"salad","kitchen",0,650,0,1,OrderStatus.Active,assignedChefId:"anya",queueIndex:0,startedTick:1,fullPrice:14),new OrderSnapshot(2,"burger","kitchen",10,700,0,0,OrderStatus.Active,assignedChefId:"timur",queueIndex:0,fullPrice:24),new OrderSnapshot(3,"soup","kitchen",20,1200,0,0,OrderStatus.Active,assignedChefId:"anya",queueIndex:1,fullPrice:20)};
+                GameSnapshot View(int tick,IEnumerable<OrderSnapshot> active=null)=>Data(GamePage.Service,richFixture:true,campaignShift:1,customOrders:(active??orders).ToArray(),customTick:tick);
+                source.Publish(View(800));Create();for(int frame=0;frame<4;frame++)yield return null;
+                var alerts=Root.Q("late-orders");var rules=new SimulationRules(lateWindowTicks:400);RHK.UI.Controls.LateOrderAlerts.Update(alerts,source.Snapshot,rules);for(int frame=0;frame<3;frame++)yield return null;
+                Assert.That(Root.Q("selection-scroll").resolvedStyle.display,Is.EqualTo(DisplayStyle.None));
+                Assert.That(Root.Q<Label>("late-orders-heading").text,Does.EndWith("2"));Assert.That(alerts.Q("late-order-1").Q<Label>("late-order-elapsed").text,Is.EqualTo("+15 с"));Assert.That(alerts.Q("late-order-1").Q<Label>("late-order-payment").text,Is.EqualTo("Оплата сейчас: 3 / 14"));Assert.That(alerts.Q("late-order-2").Q<Label>("late-order-payment").text,Is.EqualTo("Оплата сейчас: 12 / 24"));
+                RequireVisibleGeometry(alerts,"overdue alerts without selected card");Assert.That(alerts.worldBound.yMax,Is.LessThanOrEqualTo(Root.Q("stop-list").worldBound.yMin+1));Contained(Root.Q("stop-list").worldBound,Root.worldBound,"stop list remains on screen");
+                Submit(Root.Q<Button>("queue-chip-3"));RHK.UI.Controls.LateOrderAlerts.Update(alerts,source.Snapshot,rules);for(int frame=0;frame<3;frame++)yield return null;
+                Assert.That(Root.Q("selected-order-detail").Contains(Root.Q("order-3")),Is.True);Assert.That(alerts.Q("late-order-1"),Is.Not.Null);Assert.That(alerts.Q("late-order-2"),Is.Not.Null);Contained(Root.Q("stop-list").worldBound,Root.worldBound,"stop list with another selected card");CaptureMentor("overdue-alerts",size);
+                source.Publish(View(900));RHK.UI.Controls.LateOrderAlerts.Update(alerts,source.Snapshot,rules);yield return null;
+                Assert.That(alerts.Q("late-order-1").Q<Label>("late-order-payment").text,Is.EqualTo("Оплата сейчас: −4 / 14 · штраф"));Assert.That(alerts.Q("late-order-2").Q<Label>("late-order-payment").text,Is.EqualTo("Оплата сейчас: 0 / 24"));
+                source.Publish(View(901,new[]{orders[2]}));RHK.UI.Controls.LateOrderAlerts.Update(alerts,source.Snapshot,rules);yield return null;Assert.That(alerts.resolvedStyle.display,Is.EqualTo(DisplayStyle.None));Assert.That(alerts.Q("late-order-1"),Is.Null);
+                RHK.UI.Controls.LateOrderAlerts.Update(alerts,View(900),new SimulationRules(lateWindowTicks:0));Assert.That(alerts.style.display.value,Is.EqualTo(DisplayStyle.None));
+            }
+        }
         [UnityTest] public IEnumerator ManualExperiment_LatenessMidpointUsesElapsedTimeAndFitsTicket()
         {
             foreach(var size in new[]{new Vector2Int(1280,720),new Vector2Int(800,600)})
@@ -1087,7 +1107,7 @@ namespace RHK.Tests.G4
         private string Text()=>string.Join("\n",Root.Query<Label>().ToList().Select(label=>label.text));
         private static void Submit(VisualElement element)
         {Assert.That(element,Is.Not.Null);using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=element;element.SendEvent(submit);}}
-        private static GameSnapshot Data(GamePage page,CampaignSaveStatus status=CampaignSaveStatus.Ready,UpgradeFlags selected=UpgradeFlags.None,UpgradeFlags owned=UpgradeFlags.None,bool allowed=true,bool hasBackup=false,bool complete=false,TutorialStep tutorial=TutorialStep.Complete,bool tutorialVisible=false,PauseReason pause=PauseReason.None,bool includeResult=true,bool volatileMode=false,string campaignTitle=null,string campaignCondition=null,bool richFixture=false,string selectedStation="fridge",int shiftMoney=74,int activeCount=3,bool cartPaid=false,string[] draftMenu=null,EquipmentSnapshot equipment=null,IEnumerable<PreparationIssue> preparationIssues=null,bool simultaneousWork=false,IEnumerable<string> closedRecipes=null,DemandOutlook outlook=null,bool decisionFixture=false,DecisionForecast decisions=null,DecisionLessonView lesson=null,int campaignShift=0,bool manualQueue=false,bool afterHours=false)
+        private static GameSnapshot Data(GamePage page,CampaignSaveStatus status=CampaignSaveStatus.Ready,UpgradeFlags selected=UpgradeFlags.None,UpgradeFlags owned=UpgradeFlags.None,bool allowed=true,bool hasBackup=false,bool complete=false,TutorialStep tutorial=TutorialStep.Complete,bool tutorialVisible=false,PauseReason pause=PauseReason.None,bool includeResult=true,bool volatileMode=false,string campaignTitle=null,string campaignCondition=null,bool richFixture=false,string selectedStation="fridge",int shiftMoney=74,int activeCount=3,bool cartPaid=false,string[] draftMenu=null,EquipmentSnapshot equipment=null,IEnumerable<PreparationIssue> preparationIssues=null,bool simultaneousWork=false,IEnumerable<string> closedRecipes=null,DemandOutlook outlook=null,bool decisionFixture=false,DecisionForecast decisions=null,DecisionLessonView lesson=null,int campaignShift=0,bool manualQueue=false,bool afterHours=false,OrderSnapshot[] customOrders=null,int? customTick=null)
         {
             var plan=CampaignPlans.Default();var stations=plan.Stations.Select(s=>new StationPlacement(s.Id,s.ZoneId,(StationKind)s.Kind,new Cell(s.X,s.Y),s.Rotation)).ToArray();
             var cells=Enumerable.Range(0,8).SelectMany(y=>Enumerable.Range(0,10).Select(x=>new Cell(x,y)));var layout=new KitchenLayout(10,8,new[]{new ZoneDefinition("kitchen",cells,new Cell(2,0))},stations);
@@ -1095,7 +1115,8 @@ namespace RHK.Tests.G4
             var phase=page==GamePage.Service?ShiftPhase.Running:page==GamePage.Results?ShiftPhase.Closed:ShiftPhase.Preparation;
             var orderRecipes=draftMenu??(activeCount>3?new[]{"cheese-salad","sandwich","stew"}:new[]{"salad","burger","soup"});
             var orderViews=richFixture&&page==GamePage.Service?Enumerable.Range(0,activeCount).Select(index=>new OrderSnapshot(index+1,orderRecipes[index%3],"kitchen",decisionFixture?index*10:index*50,(afterHours?2614+index*50:650+index*50),0,0,OrderStatus.Active,waitReason:decisionFixture?OrderWaitReason.Station:OrderWaitReason.None,assignedChefId:manualQueue&&index<3?"anya":null,queueIndex:manualQueue&&index<3?index:-1,startedTick:manualQueue&&index==0?0:-1)).ToArray():Array.Empty<OrderSnapshot>();
-            int sampleTick=afterHours?2401:(outlook?.Tick??(activeCount>3?600:100));int goal=complete||activeCount>3?14:6;int potential=complete||activeCount>3?20:10;
+            if(customOrders!=null)orderViews=customOrders;
+            int sampleTick=customTick??(afterHours?2401:(outlook?.Tick??(activeCount>3?600:100)));int goal=complete||activeCount>3?14:6;int potential=complete||activeCount>3?20:10;
             var taskViews=richFixture&&page==GamePage.Service?new[]{new TaskSnapshot(1,1,"anya","fridge",TaskKind.Pickup,TaskPhase.Working,sampleTick-5,sampleTick+5,50,0,new[]{stations.Single(station=>station.Id=="fridge").Access})}:Array.Empty<TaskSnapshot>();
             if(simultaneousWork)taskViews=taskViews.Concat(new[]{new TaskSnapshot(2,2,"timur","prep-counter",TaskKind.Work,TaskPhase.Working,sampleTick-10,sampleTick+30,0,0,new[]{stations.Single(station=>station.Id=="prep-counter").Access})}).ToArray();
             var chefViews=taskViews.Length>0?new[]{new ChefSnapshot("anya","kitchen",stations.Single(station=>station.Id=="fridge").Access,1,IdleReason.None),new ChefSnapshot("timur","kitchen",new Cell(4,5),0,IdleReason.NoCompatibleSkill)}:Array.Empty<ChefSnapshot>();

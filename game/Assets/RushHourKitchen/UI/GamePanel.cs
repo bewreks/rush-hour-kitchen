@@ -120,7 +120,7 @@ namespace RHK.UI
             bool world=state.Page==GamePage.Kitchen||state.Page==GamePage.Service;
             content.style.display=world?DisplayStyle.None:DisplayStyle.Flex;worldArea.style.display=world?DisplayStyle.Flex:DisplayStyle.None;inspector.style.display=world?DisplayStyle.Flex:DisplayStyle.None;
             screen.Q<Label>("eyebrow").text=state.Page==GamePage.Service?localization.Text("text.2803e4574ad7"):localization.Text("text.59e00066b6fa");
-            screen.Q<Label>("page-title").text=Title(state.Page)+" · Эксперимент "+(SimulationRules.DefaultLateWindowTicks==0?"Обычный срок":"Оплата − линейно 40 с");
+            screen.Q<Label>("page-title").text=Title(state.Page);
             if(state.Campaign!=null){screen.Q<Label>("eyebrow").text=localization.Text("text.7fce3839c7b8", state.Campaign.ShiftNumber, state.Campaign.Title);var condition=new Label {name="shift-condition",text=state.Campaign.Condition};condition.AddToClassList("shift-condition");screen.Q("page-title").parent.Add(condition);var badge=new Label {name="save-status"};badge.AddToClassList("save-status");screen.Q("hud").parent.Add(badge);}
             if(state.Page==GamePage.MainMenu)
             {
@@ -285,6 +285,7 @@ namespace RHK.UI
                 row.tooltip=editable?"Выберите заказ, затем имя повара.":"Заказ уже готовится. Исполнителя изменить нельзя.";
                 row.EnableInClassList("urgent",late);row.RemoveFromClassList("warning");row.style.width=Length.Percent(100);row.style.marginLeft=0;row.style.marginRight=0;row.style.paddingBottom=5;row.style.minHeight=38;row.style.flexDirection=FlexDirection.Column;row.style.alignItems=Align.Stretch;row.style.flexShrink=0;
             }
+            Controls.LateOrderAlerts.Update(screen.Q("late-orders"),state,new SimulationRules());
         }
         private async void PrepareAudio(bool newGame)
         {if(!Background)return;pendingNew=newGame;loadingCompleted=EnterPrepared;var result=await Loading.RunAsync(LoadingTitle(localization.Text("text.5fc67b99c7a0")),async(ct,p)=>{await audio.PrepareAsync(ct,new AudioProgress(p));ct.ThrowIfCancellationRequested();if(newGame){if(campaignActions!=null){var changed=await campaignActions.ExecuteAsync(new GameAction(GameActionKind.NewCampaign),ct);if(!changed.Succeeded)return;}else newCampaign();}});if(!disposed&&result.Outcome==LoadOutcome.Success)EnterPrepared();}

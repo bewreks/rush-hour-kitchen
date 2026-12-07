@@ -3,10 +3,11 @@
     "result": "Succeeded",
     "path": "E:\\Work\\rush-hour-kitchen\\work\\manual-order-assignment\\work\\manual-baseline-web",
     "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
-    "bytes": 100931077,
-    "seconds": 106.8644279,
+    "bytes": 100938049,
+    "seconds": 96.3042165,
     "errors": 0,
     "warnings": 0,
+    "lateWindowTicks": 0,
     "isolatedStorageFailureHarness": false,
     "developmentBuild": false
 }

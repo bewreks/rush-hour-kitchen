@@ -1,5 +1,10 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using RHK.Application.Contracts;
+using RHK.Orders.Contracts;
 
 namespace RHK.UI.Controls
 {
@@ -50,6 +55,44 @@ namespace RHK.UI.Controls
             ticket.Q("late-fill").style.width=Length.Percent(percent);ticket.Q("late-cursor").style.left=Length.Percent(percent);
             late.EnableInClassList("late-penalty",elapsed>half);
             late.tooltip="Просрочка: от полной оплаты до нуля в середине шкалы, затем до штрафа "+price+" в конце.";
+        }
+    }
+
+    /// <summary>Always-visible overdue summary, independent of ticket selection and forecasts.</summary>
+    public static class LateOrderAlerts
+    {
+        public static VisualElement Create()
+        {
+            var panel=new VisualElement{name="late-orders"};panel.AddToClassList("late-orders");panel.style.display=DisplayStyle.None;
+            var heading=new Label{name="late-orders-heading"};heading.AddToClassList("late-orders-heading");panel.Add(heading);
+            var scroll=new ScrollView{name="late-orders-scroll"};scroll.horizontalScrollerVisibility=ScrollerVisibility.Hidden;scroll.style.maxHeight=104;scroll.style.minHeight=0;panel.Add(scroll);
+            panel.userData=new Dictionary<long,VisualElement>();return panel;
+        }
+        public static void Update(VisualElement panel,GameSnapshot state,SimulationRules rules)
+        {
+            var late=state.Shift.Orders.Where(o=>o.Status==OrderStatus.Active&&state.Shift.Tick>o.DeadlineTick&&rules.LateWindowTicks>0).OrderBy(o=>o.DeadlineTick).ThenBy(o=>o.Id).ToArray();
+            panel.style.display=late.Length==0?DisplayStyle.None:DisplayStyle.Flex;
+            panel.Q<Label>("late-orders-heading").text="Просроченные заказы · "+late.Length;
+            var rows=(Dictionary<long,VisualElement>)panel.userData;var scroll=panel.Q<ScrollView>("late-orders-scroll");
+            foreach(var id in rows.Keys.Where(id=>!late.Any(o=>o.Id==id)).ToArray()){rows[id].RemoveFromHierarchy();rows.Remove(id);}
+            foreach(var order in late)
+            {
+                if(!rows.TryGetValue(order.Id,out var row))
+                {
+                    row=new VisualElement{name="late-order-"+order.Id,pickingMode=PickingMode.Ignore};row.AddToClassList("late-order");
+                    var head=new VisualElement{pickingMode=PickingMode.Ignore};head.AddToClassList("late-order-head");row.Add(head);
+                    var title=new Label{name="late-order-title",pickingMode=PickingMode.Ignore};head.Add(title);
+                    var elapsed=new Label{name="late-order-elapsed",pickingMode=PickingMode.Ignore};head.Add(elapsed);
+                    var payment=new Label{name="late-order-payment",pickingMode=PickingMode.Ignore};row.Add(payment);scroll.Add(row);rows.Add(order.Id,row);
+                }
+                string recipe=state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId;
+                string chef=state.Crew.FirstOrDefault(c=>c.Id==order.AssignedChefId)?.Name??"Не назначен";
+                row.Q<Label>("late-order-title").text="#"+order.Id+" "+recipe+" · "+chef;
+                row.Q<Label>("late-order-elapsed").text="+"+((state.Shift.Tick-order.DeadlineTick)/10m).ToString("0.#",System.Globalization.CultureInfo.InvariantCulture).Replace('.',',')+" с";
+                int paymentNow=rules.Payment(order.FullPrice,order.DeadlineTick,state.Shift.Tick);
+                row.Q<Label>("late-order-payment").text="Оплата сейчас: "+(paymentNow<0?"−"+(-paymentNow):paymentNow.ToString())+" / "+order.FullPrice+(paymentNow<0?" · штраф":"");
+                row.EnableInClassList("late-order-penalty",paymentNow<0);row.BringToFront();
+            }
         }
     }
 }

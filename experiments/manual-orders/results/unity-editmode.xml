@@ -1,67 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
-<test-run id="2" testcasecount="20" result="Passed" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:11Z" duration="0.7922693">
-  <test-suite type="TestSuite" id="1000" name="Rush Hour Kitchen" fullname="Rush Hour Kitchen" runstate="Runnable" testcasecount="448" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:11Z" duration="0.792269" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+<test-run id="2" testcasecount="20" result="Passed" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:48Z" duration="0.7834548">
+  <test-suite type="TestSuite" id="1000" name="Rush Hour Kitchen" fullname="Rush Hour Kitchen" runstate="Runnable" testcasecount="448" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:48Z" duration="0.783455" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
     <properties>
       <property name="platform" value="EditMode" />
     </properties>
-    <test-suite type="Assembly" id="1207" name="RHK.Tests.G2.dll" fullname="E:/Work/rush-hour-kitchen/work/manual-order-assignment/game/Library/ScriptAssemblies/RHK.Tests.G2.dll" runstate="Runnable" testcasecount="125" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.100118" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1207" name="RHK.Tests.G2.dll" fullname="E:/Work/rush-hour-kitchen/work/manual-order-assignment/game/Library/ScriptAssemblies/RHK.Tests.G2.dll" runstate="Runnable" testcasecount="125" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.094502" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
-        <property name="_PID" value="30832" />
+        <property name="_PID" value="30700" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
         <property name="platform" value="EditMode" />
         <property name="EditorOnly" value="True" />
       </properties>
-      <test-suite type="TestSuite" id="1208" name="RHK" fullname="RHK" runstate="Runnable" testcasecount="125" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.098901" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestSuite" id="1208" name="RHK" fullname="RHK" runstate="Runnable" testcasecount="125" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.093375" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties />
-        <test-suite type="TestSuite" id="1209" name="Tests" fullname="RHK.Tests" runstate="Runnable" testcasecount="125" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.097883" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <test-suite type="TestSuite" id="1209" name="Tests" fullname="RHK.Tests" runstate="Runnable" testcasecount="125" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.092402" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
           <properties />
-          <test-suite type="TestSuite" id="1210" name="G2" fullname="RHK.Tests.G2" runstate="Runnable" testcasecount="125" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.096706" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestSuite" id="1210" name="G2" fullname="RHK.Tests.G2" runstate="Runnable" testcasecount="125" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.091415" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-suite type="TestFixture" id="1133" name="NavigationTests" fullname="RHK.Tests.G2.NavigationTests" classname="RHK.Tests.G2.NavigationTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.088230" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <test-suite type="TestFixture" id="1133" name="NavigationTests" fullname="RHK.Tests.G2.NavigationTests" classname="RHK.Tests.G2.NavigationTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.083656" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
               <properties />
-              <test-case id="1134" name="G2_NAV_001_AStarMatchesIndependentBfsOnFixedObstaclesForEveryFreePair" fullname="RHK.Tests.G2.NavigationTests.G2_NAV_001_AStarMatchesIndependentBfsOnFixedObstaclesForEveryFreePair" methodname="G2_NAV_001_AStarMatchesIndependentBfsOnFixedObstaclesForEveryFreePair" classname="RHK.Tests.G2.NavigationTests" runstate="Runnable" seed="884747087" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.071611" asserts="0">
+              <test-case id="1134" name="G2_NAV_001_AStarMatchesIndependentBfsOnFixedObstaclesForEveryFreePair" fullname="RHK.Tests.G2.NavigationTests.G2_NAV_001_AStarMatchesIndependentBfsOnFixedObstaclesForEveryFreePair" methodname="G2_NAV_001_AStarMatchesIndependentBfsOnFixedObstaclesForEveryFreePair" classname="RHK.Tests.G2.NavigationTests" runstate="Runnable" seed="1592184370" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.068579" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1135" name="G2_NAV_002_CardinalRoutingCannotCrossADiagonalGapOrStartInsideABody" fullname="RHK.Tests.G2.NavigationTests.G2_NAV_002_CardinalRoutingCannotCrossADiagonalGapOrStartInsideABody" methodname="G2_NAV_002_CardinalRoutingCannotCrossADiagonalGapOrStartInsideABody" classname="RHK.Tests.G2.NavigationTests" runstate="Runnable" seed="944210765" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.000775" asserts="0">
+              <test-case id="1135" name="G2_NAV_002_CardinalRoutingCannotCrossADiagonalGapOrStartInsideABody" fullname="RHK.Tests.G2.NavigationTests.G2_NAV_002_CardinalRoutingCannotCrossADiagonalGapOrStartInsideABody" methodname="G2_NAV_002_CardinalRoutingCannotCrossADiagonalGapOrStartInsideABody" classname="RHK.Tests.G2.NavigationTests" runstate="Runnable" seed="2081714492" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.000741" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1136" name="G2_NAV_003_AFreeApproachInsideAClosedPocketIsUnreachable" fullname="RHK.Tests.G2.NavigationTests.G2_NAV_003_AFreeApproachInsideAClosedPocketIsUnreachable" methodname="G2_NAV_003_AFreeApproachInsideAClosedPocketIsUnreachable" classname="RHK.Tests.G2.NavigationTests" runstate="Runnable" seed="1413289187" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.000301" asserts="0">
+              <test-case id="1136" name="G2_NAV_003_AFreeApproachInsideAClosedPocketIsUnreachable" fullname="RHK.Tests.G2.NavigationTests.G2_NAV_003_AFreeApproachInsideAClosedPocketIsUnreachable" methodname="G2_NAV_003_AFreeApproachInsideAClosedPocketIsUnreachable" classname="RHK.Tests.G2.NavigationTests" runstate="Runnable" seed="391883454" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.000302" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1137" name="G2_NAV_004_ZoneOwnershipPreventsCrossingEvenAcrossAdjacentUnblockedCells" fullname="RHK.Tests.G2.NavigationTests.G2_NAV_004_ZoneOwnershipPreventsCrossingEvenAcrossAdjacentUnblockedCells" methodname="G2_NAV_004_ZoneOwnershipPreventsCrossingEvenAcrossAdjacentUnblockedCells" classname="RHK.Tests.G2.NavigationTests" runstate="Runnable" seed="512590682" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.000583" asserts="0">
+              <test-case id="1137" name="G2_NAV_004_ZoneOwnershipPreventsCrossingEvenAcrossAdjacentUnblockedCells" fullname="RHK.Tests.G2.NavigationTests.G2_NAV_004_ZoneOwnershipPreventsCrossingEvenAcrossAdjacentUnblockedCells" methodname="G2_NAV_004_ZoneOwnershipPreventsCrossingEvenAcrossAdjacentUnblockedCells" classname="RHK.Tests.G2.NavigationTests" runstate="Runnable" seed="1963513283" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.000564" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1138" name="G2_NAV_005_StationBodiesBlockPathsButChefPathsMayCoincide" fullname="RHK.Tests.G2.NavigationTests.G2_NAV_005_StationBodiesBlockPathsButChefPathsMayCoincide" methodname="G2_NAV_005_StationBodiesBlockPathsButChefPathsMayCoincide" classname="RHK.Tests.G2.NavigationTests" runstate="Runnable" seed="602624996" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.003191" asserts="0">
+              <test-case id="1138" name="G2_NAV_005_StationBodiesBlockPathsButChefPathsMayCoincide" fullname="RHK.Tests.G2.NavigationTests.G2_NAV_005_StationBodiesBlockPathsButChefPathsMayCoincide" methodname="G2_NAV_005_StationBodiesBlockPathsButChefPathsMayCoincide" classname="RHK.Tests.G2.NavigationTests" runstate="Runnable" seed="2082733035" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.002866" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1139" name="G2_NAV_006_EqualCostPathTieHasAnExplicitGoldenOrder" fullname="RHK.Tests.G2.NavigationTests.G2_NAV_006_EqualCostPathTieHasAnExplicitGoldenOrder" methodname="G2_NAV_006_EqualCostPathTieHasAnExplicitGoldenOrder" classname="RHK.Tests.G2.NavigationTests" runstate="Runnable" seed="138046683" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.000277" asserts="0">
+              <test-case id="1139" name="G2_NAV_006_EqualCostPathTieHasAnExplicitGoldenOrder" fullname="RHK.Tests.G2.NavigationTests.G2_NAV_006_EqualCostPathTieHasAnExplicitGoldenOrder" methodname="G2_NAV_006_EqualCostPathTieHasAnExplicitGoldenOrder" classname="RHK.Tests.G2.NavigationTests" runstate="Runnable" seed="1865618264" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.000267" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1141" name="G2_NAV_007_LayoutOwnsItsObstacleSnapshotInsteadOfRetainingACallerList" fullname="RHK.Tests.G2.NavigationTests.G2_NAV_007_LayoutOwnsItsObstacleSnapshotInsteadOfRetainingACallerList" methodname="G2_NAV_007_LayoutOwnsItsObstacleSnapshotInsteadOfRetainingACallerList" classname="RHK.Tests.G2.NavigationTests" runstate="Runnable" seed="2046562578" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.000288" asserts="0">
+              <test-case id="1141" name="G2_NAV_007_LayoutOwnsItsObstacleSnapshotInsteadOfRetainingACallerList" fullname="RHK.Tests.G2.NavigationTests.G2_NAV_007_LayoutOwnsItsObstacleSnapshotInsteadOfRetainingACallerList" methodname="G2_NAV_007_LayoutOwnsItsObstacleSnapshotInsteadOfRetainingACallerList" classname="RHK.Tests.G2.NavigationTests" runstate="Runnable" seed="348606386" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.000281" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1140" name="G2_PLACE_007_AFootprintCannotStraddleZoneOwnership" fullname="RHK.Tests.G2.NavigationTests.G2_PLACE_007_AFootprintCannotStraddleZoneOwnership" methodname="G2_PLACE_007_AFootprintCannotStraddleZoneOwnership" classname="RHK.Tests.G2.NavigationTests" runstate="Runnable" seed="661240222" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.001599" asserts="0">
+              <test-case id="1140" name="G2_PLACE_007_AFootprintCannotStraddleZoneOwnership" fullname="RHK.Tests.G2.NavigationTests.G2_PLACE_007_AFootprintCannotStraddleZoneOwnership" methodname="G2_PLACE_007_AFootprintCannotStraddleZoneOwnership" classname="RHK.Tests.G2.NavigationTests" runstate="Runnable" seed="1896658119" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.001478" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
@@ -72,94 +72,94 @@
         </test-suite>
       </test-suite>
     </test-suite>
-    <test-suite type="Assembly" id="1533" name="RHK.Tests.G4.EditMode.dll" fullname="E:/Work/rush-hour-kitchen/work/manual-order-assignment/game/Library/ScriptAssemblies/RHK.Tests.G4.EditMode.dll" runstate="Runnable" testcasecount="220" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:11Z" duration="0.672073" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1533" name="RHK.Tests.G4.EditMode.dll" fullname="E:/Work/rush-hour-kitchen/work/manual-order-assignment/game/Library/ScriptAssemblies/RHK.Tests.G4.EditMode.dll" runstate="Runnable" testcasecount="220" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:48Z" duration="0.670748" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
-        <property name="_PID" value="30832" />
+        <property name="_PID" value="30700" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
         <property name="platform" value="EditMode" />
         <property name="EditorOnly" value="True" />
       </properties>
-      <test-suite type="TestSuite" id="1534" name="RHK" fullname="RHK" runstate="Runnable" testcasecount="220" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:11Z" duration="0.665264" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestSuite" id="1534" name="RHK" fullname="RHK" runstate="Runnable" testcasecount="220" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:48Z" duration="0.664215" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties />
-        <test-suite type="TestSuite" id="1535" name="Tests" fullname="RHK.Tests" runstate="Runnable" testcasecount="220" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:11Z" duration="0.659060" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <test-suite type="TestSuite" id="1535" name="Tests" fullname="RHK.Tests" runstate="Runnable" testcasecount="220" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:48Z" duration="0.655868" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
           <properties />
-          <test-suite type="TestSuite" id="1536" name="G4" fullname="RHK.Tests.G4" runstate="Runnable" testcasecount="220" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:11Z" duration="0.654495" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestSuite" id="1536" name="G4" fullname="RHK.Tests.G4" runstate="Runnable" testcasecount="220" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:48Z" duration="0.648513" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-suite type="TestFixture" id="1402" name="ManualExperimentPersistenceTests" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.158731" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <test-suite type="TestFixture" id="1402" name="ManualExperimentPersistenceTests" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.146890" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
               <properties />
-              <test-case id="1412" name="AnimationDefaultsOnAndExplicitReducedMotionSurvivesSettingsSave" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.AnimationDefaultsOnAndExplicitReducedMotionSurvivesSettingsSave" methodname="AnimationDefaultsOnAndExplicitReducedMotionSurvivesSettingsSave" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="52281761" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.002027" asserts="0">
+              <test-case id="1412" name="AnimationDefaultsOnAndExplicitReducedMotionSurvivesSettingsSave" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.AnimationDefaultsOnAndExplicitReducedMotionSurvivesSettingsSave" methodname="AnimationDefaultsOnAndExplicitReducedMotionSurvivesSettingsSave" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="359500152" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.001712" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1410" name="BuyingEquipmentDoesNotReenableAcknowledgedLessonAndDeploymentShowsNextStep" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.BuyingEquipmentDoesNotReenableAcknowledgedLessonAndDeploymentShowsNextStep" methodname="BuyingEquipmentDoesNotReenableAcknowledgedLessonAndDeploymentShowsNextStep" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="1068448428" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.094470" asserts="0">
+              <test-case id="1410" name="BuyingEquipmentDoesNotReenableAcknowledgedLessonAndDeploymentShowsNextStep" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.BuyingEquipmentDoesNotReenableAcknowledgedLessonAndDeploymentShowsNextStep" methodname="BuyingEquipmentDoesNotReenableAcknowledgedLessonAndDeploymentShowsNextStep" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="1766019691" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.089447" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1413" name="KeysAreIsolatedFromPublishedCampaign" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.KeysAreIsolatedFromPublishedCampaign" methodname="KeysAreIsolatedFromPublishedCampaign" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="1628120929" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.001482" asserts="0">
+              <test-case id="1413" name="KeysAreIsolatedFromPublishedCampaign" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.KeysAreIsolatedFromPublishedCampaign" methodname="KeysAreIsolatedFromPublishedCampaign" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="419278511" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.001680" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1414" name="PaymentOutcomesAndMetadataSurviveCodecAndEveryCopy" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.PaymentOutcomesAndMetadataSurviveCodecAndEveryCopy" methodname="PaymentOutcomesAndMetadataSurviveCodecAndEveryCopy" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="1393072235" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.001601" asserts="0">
+              <test-case id="1414" name="PaymentOutcomesAndMetadataSurviveCodecAndEveryCopy" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.PaymentOutcomesAndMetadataSurviveCodecAndEveryCopy" methodname="PaymentOutcomesAndMetadataSurviveCodecAndEveryCopy" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="390771719" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.001737" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-suite type="ParameterizedMethod" id="1409" name="PlacementHighlightCoversWholeAllowedBody" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.PlacementHighlightCoversWholeAllowedBody" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.046755" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="ParameterizedMethod" id="1409" name="PlacementHighlightCoversWholeAllowedBody" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.PlacementHighlightCoversWholeAllowedBody" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.042750" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties />
-                <test-case id="1403" name="PlacementHighlightCoversWholeAllowedBody(Fridge,0,4)" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.PlacementHighlightCoversWholeAllowedBody(Fridge,0,4)" methodname="PlacementHighlightCoversWholeAllowedBody" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="1909768110" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.009004" asserts="0">
+                <test-case id="1403" name="PlacementHighlightCoversWholeAllowedBody(Fridge,0,4)" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.PlacementHighlightCoversWholeAllowedBody(Fridge,0,4)" methodname="PlacementHighlightCoversWholeAllowedBody" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="336115434" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.008602" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1404" name="PlacementHighlightCoversWholeAllowedBody(Fridge,3,0)" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.PlacementHighlightCoversWholeAllowedBody(Fridge,3,0)" methodname="PlacementHighlightCoversWholeAllowedBody" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="1003955785" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.006320" asserts="0">
+                <test-case id="1404" name="PlacementHighlightCoversWholeAllowedBody(Fridge,3,0)" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.PlacementHighlightCoversWholeAllowedBody(Fridge,3,0)" methodname="PlacementHighlightCoversWholeAllowedBody" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="728140625" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.005728" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1405" name="PlacementHighlightCoversWholeAllowedBody(Prep,0,4)" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.PlacementHighlightCoversWholeAllowedBody(Prep,0,4)" methodname="PlacementHighlightCoversWholeAllowedBody" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="1770798210" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.011950" asserts="0">
+                <test-case id="1405" name="PlacementHighlightCoversWholeAllowedBody(Prep,0,4)" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.PlacementHighlightCoversWholeAllowedBody(Prep,0,4)" methodname="PlacementHighlightCoversWholeAllowedBody" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="581414656" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.007271" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1406" name="PlacementHighlightCoversWholeAllowedBody(Assembly,0,6)" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.PlacementHighlightCoversWholeAllowedBody(Assembly,0,6)" methodname="PlacementHighlightCoversWholeAllowedBody" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="240651124" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.005400" asserts="0">
+                <test-case id="1406" name="PlacementHighlightCoversWholeAllowedBody(Assembly,0,6)" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.PlacementHighlightCoversWholeAllowedBody(Assembly,0,6)" methodname="PlacementHighlightCoversWholeAllowedBody" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="776296961" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.005694" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1407" name="PlacementHighlightCoversWholeAllowedBody(Assembly,2,0)" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.PlacementHighlightCoversWholeAllowedBody(Assembly,2,0)" methodname="PlacementHighlightCoversWholeAllowedBody" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="472322890" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.007034" asserts="0">
+                <test-case id="1407" name="PlacementHighlightCoversWholeAllowedBody(Assembly,2,0)" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.PlacementHighlightCoversWholeAllowedBody(Assembly,2,0)" methodname="PlacementHighlightCoversWholeAllowedBody" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="1616579828" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.006934" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1408" name="PlacementHighlightCoversWholeAllowedBody(Assembly,1,0)" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.PlacementHighlightCoversWholeAllowedBody(Assembly,1,0)" methodname="PlacementHighlightCoversWholeAllowedBody" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="1462730199" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.005488" asserts="0">
+                <test-case id="1408" name="PlacementHighlightCoversWholeAllowedBody(Assembly,1,0)" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.PlacementHighlightCoversWholeAllowedBody(Assembly,1,0)" methodname="PlacementHighlightCoversWholeAllowedBody" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="1160278289" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.006909" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
               </test-suite>
-              <test-case id="1411" name="PreviousTeachingPositionMigratesToSingleSlotWithoutLosingEquipmentOrCash" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.PreviousTeachingPositionMigratesToSingleSlotWithoutLosingEquipmentOrCash" methodname="PreviousTeachingPositionMigratesToSingleSlotWithoutLosingEquipmentOrCash" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="889992379" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:10Z" duration="0.009984" asserts="0">
+              <test-case id="1411" name="PreviousTeachingPositionMigratesToSingleSlotWithoutLosingEquipmentOrCash" fullname="RHK.Tests.G4.ManualExperimentPersistenceTests.PreviousTeachingPositionMigratesToSingleSlotWithoutLosingEquipmentOrCash" methodname="PreviousTeachingPositionMigratesToSingleSlotWithoutLosingEquipmentOrCash" classname="RHK.Tests.G4.ManualExperimentPersistenceTests" runstate="Runnable" seed="1373493618" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:47Z" duration="0.007591" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
             </test-suite>
-            <test-suite type="TestFixture" id="1531" name="UiStyleCompatibilityTests" fullname="RHK.Tests.G4.UiStyleCompatibilityTests" classname="RHK.Tests.G4.UiStyleCompatibilityTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:11Z" duration="0.481780" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <test-suite type="TestFixture" id="1531" name="UiStyleCompatibilityTests" fullname="RHK.Tests.G4.UiStyleCompatibilityTests" classname="RHK.Tests.G4.UiStyleCompatibilityTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:48Z" duration="0.487246" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
               <properties />
-              <test-case id="1532" name="RuntimeStylesUsePseudoStatesKnownToTheInstalledUiToolkit" fullname="RHK.Tests.G4.UiStyleCompatibilityTests.RuntimeStylesUsePseudoStatesKnownToTheInstalledUiToolkit" methodname="RuntimeStylesUsePseudoStatesKnownToTheInstalledUiToolkit" classname="RHK.Tests.G4.UiStyleCompatibilityTests" runstate="Runnable" seed="691349326" result="Passed" start-time="2026-12-07 14:02:10Z" end-time="2026-12-07 14:02:11Z" duration="0.480903" asserts="0">
+              <test-case id="1532" name="RuntimeStylesUsePseudoStatesKnownToTheInstalledUiToolkit" fullname="RHK.Tests.G4.UiStyleCompatibilityTests.RuntimeStylesUsePseudoStatesKnownToTheInstalledUiToolkit" methodname="RuntimeStylesUsePseudoStatesKnownToTheInstalledUiToolkit" classname="RHK.Tests.G4.UiStyleCompatibilityTests" runstate="Runnable" seed="1130714885" result="Passed" start-time="2026-12-07 22:08:47Z" end-time="2026-12-07 22:08:48Z" duration="0.486604" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />

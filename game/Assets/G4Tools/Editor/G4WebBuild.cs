@@ -13,13 +13,13 @@ namespace RHK.G4.Editor
             public string editor, result, path, scene;
             public long bytes;
             public double seconds;
-            public int errors, warnings;
+            public int errors, warnings, lateWindowTicks;
             public bool isolatedStorageFailureHarness, developmentBuild;
         }
         public static void Build()
-            =>BuildTo("../work/g4-web","../outputs/G4-QA/web-build-report.json",false);
+            =>BuildTo("../work/g4-web","../outputs/G4-QA/web-build-report.json",false,true);
         public static void BuildUiFidelity()
-            =>BuildTo("../work/ui-fidelity-web","../outputs/UI-FIDELITY-QA/web-build-report.json",false);
+            =>BuildTo("../work/ui-fidelity-web","../outputs/UI-FIDELITY-QA/web-build-report.json",false,true);
         public static void BuildStorageFaultHarness()
             =>BuildTo("../work/g4-storage-fault-web","../outputs/G4-QA/storage-fault-web-build.json",true);
         public static void BuildManualBaseline()=>BuildTo("../work/manual-baseline-web","../experiments/manual-orders/results/build-baseline.json",false);
@@ -45,7 +45,7 @@ namespace RHK.G4.Editor
             var summary = report.summary;
             var result = new Result { editor = UnityEngine.Application.unityVersion, result = summary.result.ToString(), path = destination,
                 scene = scene, bytes = (long)summary.totalSize, seconds = summary.totalTime.TotalSeconds,
-                errors = (int)summary.totalErrors, warnings = (int)summary.totalWarnings,
+                errors = (int)summary.totalErrors, warnings = (int)summary.totalWarnings, lateWindowTicks=linear?400:0,
                 isolatedStorageFailureHarness = storageFaultHarness, developmentBuild = storageFaultHarness };
             string output = Path.GetFullPath(reportPath);
             Directory.CreateDirectory(Path.GetDirectoryName(output));
