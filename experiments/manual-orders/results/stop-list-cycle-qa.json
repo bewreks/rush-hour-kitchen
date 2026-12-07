@@ -1,0 +1,74 @@
+{
+  "package": "stop-list-two-waiting-v1",
+  "branch": "codex/manual-order-assignment",
+  "mainUnchanged": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
+  "publishedUnchanged": "f59dde70981acb719d6ba81af235b911aa7a54f2",
+  "tests": {
+    "linear": {
+      "passed": 57,
+      "failed": 0
+    },
+    "ordinary": {
+      "passed": 57,
+      "failed": 0
+    },
+    "unity-editmode.xml": {
+      "passed": 20,
+      "failed": 0
+    },
+    "coach-playmode.xml": {
+      "passed": 34,
+      "failed": 0
+    }
+  },
+  "builds": {
+    "baseline": {
+      "editor": "6000.3.24f1",
+      "result": "Succeeded",
+      "path": "E:\\Work\\rush-hour-kitchen\\work\\manual-order-assignment\\work\\manual-baseline-web",
+      "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+      "bytes": 100912931,
+      "seconds": 80.3721374,
+      "errors": 0,
+      "warnings": 0,
+      "isolatedStorageFailureHarness": false,
+      "developmentBuild": false
+    },
+    "linear": {
+      "editor": "6000.3.24f1",
+      "result": "Succeeded",
+      "path": "E:\\Work\\rush-hour-kitchen\\work\\manual-order-assignment\\work\\manual-linear-web",
+      "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+      "bytes": 100913088,
+      "seconds": 137.7475542,
+      "errors": 0,
+      "warnings": 0,
+      "isolatedStorageFailureHarness": false,
+      "developmentBuild": false
+    }
+  },
+  "httpFilesVerified": 22,
+  "layout": {
+    "allowedPositionsPerStation": 1,
+    "allowedRotationsPerStation": 1,
+    "trainingRoomSource": "TutorialKitchen.Slots",
+    "savedAlternativesMigrated": true
+  },
+  "lesson": {
+    "workingChefHeadsExcluded": true,
+    "unassignedOrdersExcluded": true,
+    "minimumWaitingOrders": 2,
+    "anotherCookableDish": true,
+    "reopenAfterFirstDeliveredSinceClosure": true,
+    "replacementArrivalsDoNotDelayReopen": true,
+    "reopenIsRealHighlightedAction": true,
+    "noInterveningLessonWhileWaiting": true
+  },
+  "countdown": {
+    "position": "above orders outside hidden footer",
+    "nativeCaptures": [
+      "captures/demand-countdown-1280x720.png",
+      "captures/demand-countdown-800x600.png"
+    ]
+  }
+}

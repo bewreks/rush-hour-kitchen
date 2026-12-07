@@ -216,6 +216,10 @@
     "passed": true
   },
   {
+    "name": "two-waiting-orders-then-first-delivery-reopens-despite-new-arrivals",
+    "passed": true
+  },
+  {
     "name": "second-crew-tutorial-rejects-cold-and-keeps-timur",
     "passed": true
   },

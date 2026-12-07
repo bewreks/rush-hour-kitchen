@@ -27,21 +27,21 @@ namespace RHK.UI
    manualCoachPopup?.SetVisible(view!=null);if(manualSkip!=null)manualSkip.style.display=view!=null?DisplayStyle.Flex:DisplayStyle.None;
    if(view==null){manualSpotlight?.SetTarget(null,false);return;}
    var order=state.Shift.Orders.FirstOrDefault(o=>o.Id==view.OrderId);string dish=state.Recipes.FirstOrDefault(r=>r.Id==view.RecipeId)?.Name??view.RecipeId;
-   bool choose=view.Step==DecisionLessonStep.ManualAssign,chefStep=choose&&selectedOrder==view.OrderId,stopStep=view.Step==DecisionLessonStep.AdmissionHint;
+   bool choose=view.Step==DecisionLessonStep.ManualAssign,chefStep=choose&&selectedOrder==view.OrderId,stopStep=view.Step==DecisionLessonStep.AdmissionHint,reopenStep=view.Step==DecisionLessonStep.ReopenReady;
    VisualElement target=choose?(chefStep?screen.Q("order-chefs-"+view.OrderId):(VisualElement)screen.Q<Button>("priority-"+view.OrderId)):
     stopStep||view.Step==DecisionLessonStep.WaveWarning||view.Step==DecisionLessonStep.AdmissionStopped||view.Step==DecisionLessonStep.ReopenReady?screen.Q<Button>("close-recipe-"+view.RecipeId):
     order!=null&&orderRows.TryGetValue(order.Id,out var row)&&row.parent!=screen.Q("order-parking")?row:order?.AssignedChefId!=null?screen.Q("chef-lane-"+order.AssignedChefId):screen.Q("order-list");
-   manualSpotlight.SetTarget(choose||stopStep?target:null,true);manualCoachPopup.SetAnchor(target??hint,true);
-   manualCoach.Q<Button>("decision-coach-next").style.display=choose||stopStep?DisplayStyle.None:DisplayStyle.Flex;
+   manualSpotlight.SetTarget(choose||stopStep||reopenStep?target:null,true);manualCoachPopup.SetAnchor(target??hint,true);
+   manualCoach.Q<Button>("decision-coach-next").style.display=choose||stopStep||reopenStep?DisplayStyle.None:DisplayStyle.Flex;
    var admission=state.Decisions?.Admissions.FirstOrDefault(a=>a.RecipeId==view.RecipeId);
    string text=choose?(chefStep?"Кто возьмёт заказ? Нажми на имя повара прямо в карточке.":"Первый заказ. Продукты для него уже отложены. Нажми «Выбрать»."):
-    stopStep?"Оба повара заняты, а в очереди уже есть заказ, который рискует опоздать. Давай временно остановим приём блюда «"+dish+"» и поможем поварам справиться с уже принятыми заказами.":
+    stopStep?"Оба повара заняты, а ещё два заказа ждут в очереди. Давай временно остановим приём блюда «"+dish+"» и поможем поварам справиться с уже принятыми заказами.":
     view.Step==DecisionLessonStep.ManualAssigned?"Повар ведёт заказ до выдачи. До начала работы его можно переназначить. Холодный повар тоже готовит на плите, но медленнее.":
     view.Step==DecisionLessonStep.PaymentRisk?(SimulationRules.DefaultLateWindowTicks>0?"Заказ может опоздать. Мы его доготовим. Оплата снижается до нуля в середине просрочки, затем начинается штраф. Поздняя выдача не засчитывается в цель.":"Можем не успеть. В этом варианте заказ после срока теряется. Давай проверим очередь."):
     view.Step==DecisionLessonStep.PaymentDelivered?(order?.Paid<0?"Выдали с опозданием: штраф "+(-order.Paid)+".":"Выдали с опозданием: заработали "+order?.Paid+" из "+order?.FullPrice+".")+" В цель смены этот заказ не вошёл.":
     view.Step==DecisionLessonStep.WaveWarning?"Скоро наплыв. Смотри на запас продуктов и очередь. Приём блюда можно временно остановить.":
     view.Step==DecisionLessonStep.AdmissionStopped?"Приём блюда «"+dish+"» закрыт. Принятые заказы мы доготовим.":
-    "Очередь стала короче. Если продукты ещё есть, можешь возобновить приём блюда «"+dish+"».";
+    "Один заказ уже выдали. Давай возобновим приём блюда «"+dish+"».";
    manualCoach.Q<Label>("decision-coach-text").text=text;
   }
  }
