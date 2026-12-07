@@ -54,10 +54,10 @@
     "game/Assets/RushHourKitchen/UI/Resources/Fonts/SourceSans3-Regular-SDF.asset dynamic glyph cache"
   ],
   "publication": "local only; main and gh-pages unchanged",
-  "implementationCommit": "c0145acfcd4a78f9e3b234b2aa2f1562539096a7",
+  "implementationCommit": "b588c4cec8709514030d8720b7fc13f32b9b4c63",
   "targetedDotNetTestsPassed": 45,
   "unityEditModePassed": 17,
-  "unityPlayModePassed": 4,
+  "unityPlayModePassed": 32,
   "evidenceNote": "Prior study/replay outcomes are historical: new first-shift-impact-v2 changes arrivals and campaign-training-room-v4 adds early completion and compact room.",
   "teachingVersion": "chef-mentor-v3",
   "admissionForecast": "arrival-now, append to best eligible queue; sampled at most 1 game second, invalidated on order/stage/assignment/stock changes; unassigned excluded visibly",
@@ -65,11 +65,12 @@
   "teachingAndAdmissionReport": "docs/MANUAL-TEACHING-AND-ADMISSION.md",
   "historicalEvidenceImplementationCommit": "4b2e35bc6c93e52ed1e0223c8e6719ec03c674a7",
   "stockScarcity": "one remaining portion / no free portions, reserved accepted stock excluded, manual stop-list",
-  "currentUiQa": "placement-footprint-qa.json",
+  "currentUiQa": "placement-and-arrival-qa.json",
   "orderScrollbars": "incoming + selected order: 8px, no arrows, green thumb/beige track; native scroll handlers",
   "stopLesson": "Public upcoming overload, independent of low stock; real manual closure required",
   "room": "T: 8x6 tiles, six legal full layouts, all reach goal under documented assignment policy",
   "historicalImplementationCommit": "d2582e01bfa670a7a0366e9171bd1a8dedb0a390",
-  "placementHighlight": "Union of full valid footprints, blue working approach separate",
-  "tutorialWindow": "Moved0.55m toward front; real fridge mesh clearance0.18m in both allowed orientations"
+  "placementHighlight": "Full legal footprints remain visible throughout station selection, independent of cursor ghost",
+  "tutorialWindow": "Moved0.55m toward front; real fridge mesh clearance0.18m in both allowed orientations",
+  "chefAppearance": "Hidden on Kitchen; one .95s smoke reveal per attempt on Service; ReduceMotion supported"
 }

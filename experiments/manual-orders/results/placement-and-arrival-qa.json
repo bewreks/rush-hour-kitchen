@@ -1,0 +1,84 @@
+{
+  "implementationCommit": "b588c4cec8709514030d8720b7fc13f32b9b4c63",
+  "editMode": {
+    "id": "2",
+    "testcasecount": "17",
+    "result": "Passed",
+    "total": "17",
+    "passed": "17",
+    "failed": "0",
+    "inconclusive": "0",
+    "skipped": "0",
+    "asserts": "0",
+    "engine-version": "3.5.0.0",
+    "clr-version": "4.0.30319.42000",
+    "start-time": "2026-12-07 09:24:13Z",
+    "end-time": "2026-12-07 09:24:14Z",
+    "duration": "0.7381693"
+  },
+  "playMode": {
+    "id": "2",
+    "testcasecount": "32",
+    "result": "Passed",
+    "total": "32",
+    "passed": "32",
+    "failed": "0",
+    "inconclusive": "0",
+    "skipped": "0",
+    "asserts": "0",
+    "engine-version": "3.5.0.0",
+    "clr-version": "4.0.30319.42000",
+    "start-time": "2026-12-07 09:29:18Z",
+    "end-time": "2026-12-07 09:29:26Z",
+    "duration": "8.7231288"
+  },
+  "builds": {
+    "baseline": {
+      "editor": "6000.3.24f1",
+      "result": "Succeeded",
+      "path": "E:\\Work\\rush-hour-kitchen\\work\\manual-order-assignment\\work\\manual-baseline-web",
+      "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+      "bytes": 100888279,
+      "seconds": 135.3198549,
+      "errors": 0,
+      "warnings": 0,
+      "isolatedStorageFailureHarness": false,
+      "developmentBuild": false
+    },
+    "linear": {
+      "editor": "6000.3.24f1",
+      "result": "Succeeded",
+      "path": "E:\\Work\\rush-hour-kitchen\\work\\manual-order-assignment\\work\\manual-linear-web",
+      "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+      "bytes": 100888377,
+      "seconds": 90.03797229999999,
+      "errors": 0,
+      "warnings": 0,
+      "isolatedStorageFailureHarness": false,
+      "developmentBuild": false
+    }
+  },
+  "browser": {
+    "url": "http://127.0.0.1:18767/?play=arrival-b588c4c",
+    "selection": "Existing prep table from warehouse selected; entire allowed area visible before first hover",
+    "leaving": "Moved cursor into kitchen without deployment then clicked blank inspector: ghost removed, green area remains",
+    "chefs": "No 3D chefs in preparation; crew cards preserved",
+    "progress": "Existing fridge placement and owned prep table preserved; no new station committed"
+  },
+  "arrival": {
+    "durationSeconds": 0.95,
+    "revealSeconds": 0.14,
+    "puffsPerChef": 9,
+    "frequency": "once per attempt",
+    "reducedMotion": "immediate visibility without smoke",
+    "colliders": "disabled immediately",
+    "simulation": "canonical state unchanged during full native animation test",
+    "preview": "captures/chef-arrival.gif",
+    "previewNote": "Actual Unity scene, real CampaignController start, native existing models,24frames at50ms; GIF loops only for viewing"
+  },
+  "screenshots": [
+    "captures/placement-before-hover.jpg"
+  ],
+  "httpFilesVerified": 22,
+  "publication": "Local builds and experiment branch only"
+}
