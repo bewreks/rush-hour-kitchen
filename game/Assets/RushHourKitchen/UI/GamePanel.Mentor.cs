@@ -15,7 +15,7 @@ namespace RHK.UI
   }
   Button CreateMentorSkip(VisualElement parent,string name,Action action,Bindings owner)
   {
-   var skip=new Button{name=name,text="Пропустить обучение"};skip.AddToClassList("input-blocker");skip.style.position=Position.Absolute;skip.style.top=12;skip.style.left=12;skip.style.height=30;skip.style.paddingLeft=10;skip.style.paddingRight=10;skip.style.fontSize=12;skip.style.color=(Color)new Color32(255,244,218,255);skip.style.backgroundColor=new Color(.20f,.15f,.10f,.85f);skip.style.borderLeftWidth=skip.style.borderRightWidth=skip.style.borderTopWidth=skip.style.borderBottomWidth=0;skip.style.borderTopLeftRadius=skip.style.borderTopRightRadius=skip.style.borderBottomLeftRadius=skip.style.borderBottomRightRadius=6;parent.Add(skip);owner.Click(skip,action);ApplyReferenceTypography(skip);return skip;
+   var skip=new Button{name=name,text="Пропустить обучение"};skip.AddToClassList("input-blocker");skip.style.position=Position.Absolute;skip.style.bottom=12;skip.style.left=12;skip.style.height=30;skip.style.paddingLeft=10;skip.style.paddingRight=10;skip.style.fontSize=12;skip.style.color=(Color)new Color32(255,244,218,255);skip.style.backgroundColor=new Color(.20f,.15f,.10f,.85f);skip.style.borderLeftWidth=skip.style.borderRightWidth=skip.style.borderTopWidth=skip.style.borderBottomWidth=0;skip.style.borderTopLeftRadius=skip.style.borderTopRightRadius=skip.style.borderBottomLeftRadius=skip.style.borderBottomRightRadius=6;parent.Add(skip);owner.Click(skip,action);ApplyReferenceTypography(skip);return skip;
   }
  }
 }

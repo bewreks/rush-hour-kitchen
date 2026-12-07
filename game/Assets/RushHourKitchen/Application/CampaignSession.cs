@@ -130,15 +130,16 @@ namespace RHK.Application
             catch(ArgumentException){return null;}
         }
         internal int DisplayShift=>editor!=null?context.ShiftNumber+1:context.ShiftNumber;
-        private bool TutorialPending=>DisplayShift==1&&context.TutorialCompleted<5||DisplayShift==2&&context.TutorialCompleted<6;
-        internal int TutorialSkipProgress=>Math.Max(context.TutorialCompleted,DisplayShift==2?6:5);
-        internal TutorialStep CurrentTutorial=>DisplayShift==2&&context.TutorialCompleted<6?TutorialStep.ChooseCrew:(TutorialStep)Math.Min(5,context.TutorialCompleted==1?2:context.TutorialCompleted);
+        private bool TutorialPending=>DisplayShift==1&&context.TutorialCompleted<5||DisplayShift==2&&context.TutorialCompleted<7;
+        internal int TutorialSkipProgress=>Math.Max(context.TutorialCompleted,DisplayShift==2?7:5);
+        internal TutorialStep CurrentTutorial=>DisplayShift==2&&context.TutorialCompleted<7?(context.TutorialCompleted<6?TutorialStep.ChooseCrew:TutorialStep.SecondStove):(TutorialStep)Math.Min(5,context.TutorialCompleted==1?2:context.TutorialCompleted);
         internal bool TutorialVisible=>tutorialVisible&&TutorialPending&&(DisplayShift==2?SnapshotPage==GamePage.Kitchen:SnapshotPage==GamePage.Kitchen||SnapshotPage==GamePage.Service);
         private GamePage SnapshotPage=>ownedPage??Core.Snapshot.Page;
         internal int NextTutorial(GameAction action,GameSnapshot prospective)
         {
             int step=context.TutorialCompleted;
-            if(DisplayShift==2&&step<6&&action.Kind==GameActionKind.ToggleChef&&prospective.DraftCrew.Count==2&&!prospective.DraftCrew.OrderBy(x=>x).SequenceEqual(Core.Snapshot.Shift.CrewAssignments.Select(c=>c.ChefId).OrderBy(x=>x)))return 6;
+            if(DisplayShift==2&&step==6&&action.Kind==GameActionKind.DismissTutorial)return 7;
+            if(DisplayShift==2&&step<6&&action.Kind==GameActionKind.ToggleChef&&prospective.DraftCrew.Count==2&&prospective.DraftCrew.All(id=>(prospective.Crew.First(c=>c.Id==id).Specialization==Staff.Contracts.ChefSkill.Stove||prospective.Crew.First(c=>c.Id==id).Specialization==Staff.Contracts.ChefSkill.Universal))&&!prospective.DraftCrew.OrderBy(x=>x).SequenceEqual(Core.Snapshot.Shift.CrewAssignments.Select(c=>c.ChefId).OrderBy(x=>x)))return 6;
             if(DisplayShift!=1)return step;
             if(action.Kind==GameActionKind.Start&&step<5)return 5;
             if(step==0&&(action.Kind==GameActionKind.PlaceStation||action.Kind==GameActionKind.RotateStation||action.Kind==GameActionKind.DeployEquipment))return 2;

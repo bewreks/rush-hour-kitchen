@@ -9,7 +9,7 @@ using RHK.Campaign.Contracts;
 namespace RHK.Application.Contracts
 {
     public enum CampaignSaveStatus { NotLoaded, Ready, RecoveryOffered, InvalidData, WriteBlocked, Volatile, Busy }
-    public enum TutorialStep { PlaceStation, ChooseCrew, StartShift, InspectBusyStation, UsePause, Complete }
+    public enum TutorialStep { PlaceStation, ChooseCrew, StartShift, InspectBusyStation, UsePause, Complete, SecondStove }
     public sealed class CampaignResultView
     {
         public int OnTimeDelivered {get;}

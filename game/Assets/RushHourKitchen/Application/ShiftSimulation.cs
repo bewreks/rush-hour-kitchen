@@ -133,7 +133,7 @@ namespace RHK.Application
         }
         public ShiftSnapshot Snapshot=>new ShiftSnapshot(setup.AttemptId,setup.CatalogVersion+"/"+workPolicy.Version+"/"+setup.Rules.Signature+(setup.DemandVersion==null?"":"/"+setup.DemandVersion+"/completion-bound-v1"),Tick,Phase,clock.PauseReasons,wallet.Money,wallet.Revenue,wallet.PurchaseCost,wallet.FixedCosts,wallet.Fines,missed,
             setup.IsExplicitDemand?setup.Demand.Count(d=>d.AtTick<setup.Rules.AcceptUntilTick):setup.GeneratedDemandCount,orders.PriorityOrderId,
-            orders.All.Select(o=>new OrderSnapshot(o.Id,o.Recipe.Id,o.ZoneId,o.ArrivalTick,o.DeadlineTick,o.CompletedTick,o.Stage,o.Status,o.ServingTargetId,OrderWait(o),o.AssignedChefId,QueueIndex(o),o.StartedTick,o.Paid,o.Recipe.Price,Limit(o),GoalEligible(o))),
+            orders.All.Select(o=>new OrderSnapshot(o.Id,o.Recipe.Id,o.ZoneId,o.ArrivalTick,o.DeadlineTick,o.CompletedTick,o.Stage,o.Status,o.ServingTargetId,OrderWait(o),o.AssignedChefId,QueueIndex(o),o.StartedTick,o.Paid,o.Recipe.Price,Limit(o),GoalEligible(o),o.Preference)),
             orders.All.Select(o=>new ProductSnapshot(o.Id,o.ProductLocation,o.BufferStationId,o.CarrierChefId,o.OwnerTaskId)),
             Phase==ShiftPhase.Preparation?crew.Select(c=>new ChefSnapshot(c.ChefId,c.ZoneId,c.Spawn,0,IdleReason.None)):chefs.Values.Select(c=>new ChefSnapshot(c.Definition.Id,c.Assignment.ZoneId,c.Position,c.TaskId,ExplainIdle(c))),
             tasks.Values.Select(t=>new TaskSnapshot(t.Id,t.Order.Id,t.Chef.Definition.Id,t.Station.Id,t.Kind,t.Phase,t.Phase==TaskPhase.Working?t.WorkStartTick:t.AssignedTick,t.EndTick,t.Motion.ProgressUnits,t.SourceIndex,t.Path)),
@@ -329,9 +329,6 @@ namespace RHK.Application
                 else Move(task);
             }
             Arrivals();Dispatch();
-            // All eligible scheduled arrivals were handled, including declined arrivals. Never skip future guests.
-            if(setup.DemandVersion==ShiftDemandProfiles.Version&&demand.Skip(demandIndex).All(d=>d.AtTick>=setup.Rules.AcceptUntilTick)&&!orders.All.Any(o=>o.Status==OrderStatus.Active)&&tasks.Count==0)
-            {wallet.Close();Phase=ShiftPhase.Closed;TimingRevision++;Emit(SimulationEventKind.Closed,amount:wallet.FixedCosts);}
             return true;
         }
         private void Arrivals()
@@ -340,7 +337,17 @@ namespace RHK.Application
             while(demandIndex<demand.Count&&demand[demandIndex].AtTick<=Tick)
             {
                 var request=demand[demandIndex++];var recipe=recipes[request.RecipeId];
-                if(closedRecipes.Contains(request.RecipeId)){missed++;Emit(SimulationEventKind.StopListDeclined,request.Id,entity:"closed-recipe");continue;}
+                var matching=request.Preference==GuestPreference.Exact?new[]{recipe}:menu.Select(id=>recipes[id]).Where(r=>UsesStove(r)==(request.Preference==GuestPreference.Hot)).OrderBy(r=>r.Id,StringComparer.Ordinal).ToArray();
+                var available=matching.Where(r=>!closedRecipes.Contains(r.Id)&&FeasibleZones(r,request.ServingTargetId).Any(zone=>r.Ingredients.All(i=>stock.Available(zone,i.IngredientId)>=i.Quantity))).ToArray();
+                if(available.Length==0)
+                {
+                    missed++;bool stopped=matching.Length>0&&matching.All(r=>closedRecipes.Contains(r.Id));
+                    Emit(stopped?SimulationEventKind.StopListDeclined:SimulationEventKind.Missed,request.Id,entity:stopped?"closed-category-or-recipe":"no-available-local-dish");continue;
+                }
+                // Preserve the guest's nominal favourite while available. Substitution only
+                // uses the chosen category, open menu, local stock and complete physical chains.
+                // It does not optimize the player's queues, staff or revenue.
+                recipe=available.FirstOrDefault(r=>r.Id==request.RecipeId)??available[(int)(((ulong)request.Id+setup.Seed)%(uint)available.Length)];
                 var zones=FeasibleZones(recipe,request.ServingTargetId).Where(zone=>recipe.Ingredients.All(i=>stock.Available(zone,i.IngredientId)>=i.Quantity))
                     .OrderBy(zone=>orders.All.Count(o=>o.ZoneId==zone&&o.Status==OrderStatus.Active)).ThenBy(zone=>zone,StringComparer.Ordinal).ToArray();
                 if(zones.Length==0){missed++;Emit(SimulationEventKind.Missed,request.Id,entity:FeasibleZones(recipe,request.ServingTargetId).Any()?"insufficient-local-stock":"no-feasible-chain");continue;}

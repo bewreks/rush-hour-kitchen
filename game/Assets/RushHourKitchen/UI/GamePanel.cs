@@ -203,10 +203,10 @@ namespace RHK.UI
         private void Render(GameSnapshot state)
         {
             if(disposed)return;RestoreTutorialInput();if(!dragging)placementPreview=null;current=state;if(state.Page!=GamePage.Kitchen)EquipmentToPlaceId=null;if(renderedPage!=state.Page||state.Page==GamePage.Results&&state.Campaign!=null&&builtCampaignResult!=(state.Campaign.CurrentResult!=null))Build(state);if(renderedPage!=state.Page)return;
-            hud.text=state.Page==GamePage.Service?localization.Text("text.8412c91f42ed", Math.Max(0,2400-state.Shift.Tick)/10f, state.Shift.Money, state.Shift.Delivered, state.Shift.Goal, state.Shift.Lost):state.Shift.Money+" ◉";
+            hud.text=state.Page==GamePage.Service?localization.Text("text.8412c91f42ed", Math.Max(0,state.Shift.CloseTick-state.Shift.Tick)/10f, state.Shift.Money, state.Shift.Delivered, state.Shift.Goal, state.Shift.Lost):state.Shift.Money+" ◉";
             feedback.text=state.Error??(state.Page==GamePage.Shopping?localization.Text("text.f56a7166d5fe", state.CartCost, (state.CartPaid?localization.Text("text.796e516119ca"):localization.Text("text.571b7a06a63c"))):state.Page==GamePage.Menu?localization.Text("text.9711c94cb9aa", state.DraftMenu.Count, state.Shift.PotentialDemand):state.Page==GamePage.Service?(state.Shift.PauseReasons==PauseReason.None?"Ручные очереди доступны и на паузе.":PauseText(state.Shift.PauseReasons)):localization.Text("text.2df4ed0ecb25"));
             if(state.Error==null&&state.Page==GamePage.Menu&&state.DraftMenu.Count==3)feedback.text+=localization.Text("text.0e67e2e8a0dc", state.ForecastStoveTicks/10f);
-            if(state.Error==null&&state.Page==GamePage.Service&&state.Shift.Tick>=2100)feedback.text=localization.Text("text.683ca8ff2140", Math.Max(0,2400-state.Shift.Tick)/10f, (state.Shift.PauseReasons==PauseReason.None?"":PauseText(state.Shift.PauseReasons)));
+            if(state.Error==null&&state.Page==GamePage.Service&&state.Shift.Tick>=state.Shift.CloseTick-300)feedback.text=localization.Text("text.683ca8ff2140", Math.Max(0,state.Shift.CloseTick-state.Shift.Tick)/10f, (state.Shift.PauseReasons==PauseReason.None?"":PauseText(state.Shift.PauseReasons)));
             foreach(var pair in recipeCards){pair.Value.EnableInClassList("selected",state.DraftMenu.Contains(pair.Key));pair.Value.Q<Button>().text=state.DraftMenu.Contains(pair.Key)?localization.Text("text.0a99640799c4"):localization.Text("text.38aa0ac1ffe1");var option=state.Recipes.First(r=>r.Id==pair.Key);pair.Value.Q<Label>("card-detail").text=(option.Operations.Count>0?localization.Text("text.58bccb5fda54", option.Cost):localization.Text("text.98ef8ed90f74", option.Price, option.Cost, option.Steps))+(option.Unlocked?(option.ForecastCount<0?localization.Text("text.89655d15c0c4"):localization.Text("text.5e6aed76c6e3", option.ForecastCount)):localization.Text("text.719da05bf914"));}
             var forecastButton=screen.Q<Button>("forecast-cart");if(forecastButton!=null)forecastButton.SetEnabled(state.DraftMenu.Count==3);
             var next=screen.Q<Button>("next-menu");if(next!=null)next.SetEnabled(state.DraftMenu.Count==3);
@@ -267,7 +267,7 @@ namespace RHK.UI
                 bool selected=selectedOrder==order.Id,editable=order.StartedTick<0;
                 row.Q<Label>("order-title").text=state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId;
                 row.Q<Label>("order-time").text=localization.Text("text.4e3722729b4f",Math.Max(0,order.DeadlineTick-state.Shift.Tick)/10f);
-                row.Q("order-stage").style.display=DisplayStyle.None;row.Q("order-slack").style.display=DisplayStyle.None;row.Q<ProgressBar>().style.display=DisplayStyle.None;
+                var guest=row.Q<Label>("order-stage");guest.text=order.Preference==Orders.Contracts.GuestPreference.Hot?"Просит горячее":order.Preference==Orders.Contracts.GuestPreference.Cold?"Просит холодное":"";guest.style.display=order.Preference==Orders.Contracts.GuestPreference.Exact?DisplayStyle.None:DisplayStyle.Flex;row.Q("order-slack").style.display=DisplayStyle.None;row.Q<ProgressBar>().style.display=DisplayStyle.None;
                 var destination=order.AssignedChefId==null?list:selected?screen.Q("selected-order-detail"):screen.Q("order-parking");if(row.parent!=destination)destination.Add(row);row.BringToFront();
                 var select=row.Q<Button>("priority-"+order.Id);select.text=selected?"Выбран":"Выбрать";select.SetEnabled(editable);select.EnableInClassList("selected",selected);
                 var owner=row.Q<Label>("order-queue");owner.text=state.Crew.FirstOrDefault(c=>c.Id==order.AssignedChefId)?.Name??"";owner.style.display=order.AssignedChefId==null?DisplayStyle.None:DisplayStyle.Flex;
@@ -279,7 +279,7 @@ namespace RHK.UI
                 }
                 var rules=new SimulationRules();bool late=state.Shift.Tick>order.DeadlineTick&&rules.LateWindowTicks>0;var payment=row.Q<Label>("order-payment");payment.style.display=late?DisplayStyle.Flex:DisplayStyle.None;
                 var finish=state.Decisions?.Orders.FirstOrDefault(e=>e.OrderId==order.Id)?.EstimatedFinishTick;
-                payment.text=late?"Опаздывает · оплата ≈"+rules.Payment(order.FullPrice,order.DeadlineTick,finish??state.Shift.Tick)+"/"+order.FullPrice:"";
+                int net=rules.Payment(order.FullPrice,order.DeadlineTick,finish??state.Shift.Tick);payment.text=late?(net<0?"Опаздывает · штраф ≈"+(-net):"Опаздывает · оплата ≈"+net+"/"+order.FullPrice):"";
                 row.tooltip=editable?"Выберите заказ, затем имя повара.":"Заказ уже готовится. Исполнителя изменить нельзя.";
                 row.EnableInClassList("urgent",late);row.RemoveFromClassList("warning");row.style.width=Length.Percent(100);row.style.marginLeft=0;row.style.marginRight=0;row.style.paddingBottom=5;row.style.minHeight=38;row.style.flexDirection=FlexDirection.Column;row.style.alignItems=Align.Stretch;row.style.flexShrink=0;
             }

@@ -20,7 +20,7 @@ namespace RHK.UI
     if(lesson?.Step==DecisionLessonStep.ManualAssign&&(id=="priority-"+lesson.OrderId||id.StartsWith("assign-"+lesson.OrderId+"-")))return true;
     if(lesson?.Step==DecisionLessonStep.AdmissionHint&&id=="close-recipe-"+lesson.RecipeId)return true;
     if(lesson?.Step==DecisionLessonStep.ReopenReady&&id=="close-recipe-"+lesson.RecipeId)return true;
-    if(lesson==null&&current.Campaign.ShiftNumber==2&&current.Campaign.Tutorial==TutorialStep.ChooseCrew&&id.StartsWith("chef-"))return true;
+    if(lesson==null&&current.Campaign.ShiftNumber==2&&current.Campaign.Tutorial==TutorialStep.ChooseCrew&&id.StartsWith("chef-"))return TutorialInteractionPolicy.CanChooseChef(current,id.Substring(5));
    }
    return false;
   }

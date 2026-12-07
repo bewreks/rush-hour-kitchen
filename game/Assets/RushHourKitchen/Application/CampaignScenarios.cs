@@ -21,7 +21,7 @@ namespace RHK.Application
             var potential=Generate(shift,seed,selected);var hot=PlanningRecipes.All.Where(r=>r.Steps.Any(s=>s.Station==StationKind.Stove)).Select(r=>r.Id).ToHashSet(StringComparer.Ordinal);
             DemandBias Bias(int from,int until)
             {var requests=potential.Where(r=>r.AtTick>=from&&r.AtTick<until).ToArray();int n=requests.Count(r=>hot.Contains(r.RecipeId));return requests.Length==0?DemandBias.Balanced:n*3>=requests.Length*2?DemandBias.Hot:(requests.Length-n)*3>=requests.Length*2?DemandBias.Cold:DemandBias.Balanced;}
-            int nextEnd=2400;if(view.NextBurstTick.HasValue){var phases=ShiftDemandProfiles.Phases(shift).Where(p=>p.FromTick>=view.NextBurstTick.Value).SkipWhile(p=>p.FromTick!=view.NextBurstTick.Value).TakeWhile(p=>p.IsBurst).ToArray();nextEnd=phases.Last().UntilTick;}
+            int nextEnd=ShiftDemandProfiles.CloseTick(shift);if(view.NextBurstTick.HasValue){var phases=ShiftDemandProfiles.Phases(shift).Where(p=>p.FromTick>=view.NextBurstTick.Value).SkipWhile(p=>p.FromTick!=view.NextBurstTick.Value).TakeWhile(p=>p.IsBurst).ToArray();nextEnd=phases.Last().UntilTick;}
             return new RHK.Application.Contracts.DemandOutlook(view.FromTick,view.UntilTick,view.IsBurst,view.IsFinishing,Bias(view.FromTick,view.UntilTick),view.NextBurstTick,view.NextBurstTick.HasValue?Bias(view.NextBurstTick.Value,nextEnd):DemandBias.Balanced,view.WarningLeadTicks,tick,view.LastArrivalTick);
         }
 
@@ -41,7 +41,7 @@ namespace RHK.Application
         }
         public static uint Seed(int shiftNumber) { Definition(shiftNumber); return (uint)shiftNumber; }
         public static string Title(int shiftNumber) { Definition(shiftNumber); return Titles[shiftNumber - 1]; }
-        public static string Condition(int shiftNumber) { Definition(shiftNumber); return Conditions[shiftNumber - 1]; }
+        public static string Condition(int shiftNumber) { Definition(shiftNumber); return Conditions[shiftNumber - 1]+(shiftNumber==1?" · Длительность 3 минуты.":" · Часть гостей выбирает горячее или холодное. Спрос по блюдам — ориентир."); }
         public static int MeatPurchaseLimit(int shiftNumber) { Definition(shiftNumber); return shiftNumber==5?ShiftDemandProfiles.MeatLimitShift5:int.MaxValue; }
         public static KitchenLayout ApplyLayout(int shiftNumber, KitchenLayout plan, bool removePreviousScenarioRestriction = false)
         {
@@ -58,7 +58,7 @@ namespace RHK.Application
             return shiftNumber==5?hot<3:shiftNumber==6?hot>0&&hot<3:shiftNumber==3||shiftNumber==4?hot>=2:true;
         }
         private static IReadOnlyList<DemandRequest> AssignTargets(int shiftNumber,IEnumerable<DemandRequest> requests)
-            =>Array.AsReadOnly(requests.Select(r=>new DemandRequest(r.Id,r.AtTick,r.RecipeId,shiftNumber>=5?(r.Id%2==1?"serving-hatch-west":"serving-hatch-east"):"serving-hatch")).ToArray());
+            =>Array.AsReadOnly(requests.Select(r=>new DemandRequest(r.Id,r.AtTick,r.RecipeId,shiftNumber>=5?(r.Id%2==1?"serving-hatch-west":"serving-hatch-east"):"serving-hatch",r.Preference)).ToArray());
         public static IReadOnlyList<DemandRequest> Generate(int shiftNumber, uint seed, IEnumerable<string> selectedMenu)
         {
             var definition = Definition(shiftNumber);
@@ -69,7 +69,8 @@ namespace RHK.Application
             if(shiftNumber==1){var teaching=FirstShiftDemand.Generate(ids);if(teaching!=null)return teaching;}
             var hot=PlanningRecipes.All.Where(r=>r.Steps.Any(s=>s.Station==StationKind.Stove)).Select(r=>r.Id).ToHashSet(StringComparer.Ordinal);
             var weights=ids.ToDictionary(id=>id,id=>shiftNumber==3&&hot.Contains(id)?2:1,StringComparer.Ordinal);
-            return AssignTargets(shiftNumber,DemandSchedule.GeneratePhased(seed,ids,ShiftDemandProfiles.Phases(shiftNumber),hot,weights));
+            var requests=DemandSchedule.GeneratePhased(seed,ids,ShiftDemandProfiles.Phases(shiftNumber),hot,weights).Select(q=>new DemandRequest(q.Id,q.AtTick,q.RecipeId,q.ServingTargetId,shiftNumber>=2&&q.Id%3==0?(hot.Contains(q.RecipeId)?GuestPreference.Hot:GuestPreference.Cold):GuestPreference.Exact));
+            return AssignTargets(shiftNumber,requests);
         }
     }
 }

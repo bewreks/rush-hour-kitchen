@@ -178,5 +178,45 @@
   {
     "name": "compact-first-room-save-migration",
     "passed": true
+  },
+  {
+    "name": "all-six-training-layouts-three-minutes",
+    "passed": true
+  },
+  {
+    "name": "symmetric-net-linear-monotonic-and-capped",
+    "passed": true
+  },
+  {
+    "name": "late-penalty-result-persists-with-balanced-ledger",
+    "passed": true
+  },
+  {
+    "name": "hybrid-only-substitutes-category-and-reserves-once",
+    "passed": true
+  },
+  {
+    "name": "hybrid-never-crosses-category-or-invents-closed-dish",
+    "passed": true
+  },
+  {
+    "name": "hybrid-preserves-open-favourite",
+    "passed": true
+  },
+  {
+    "name": "campaign-first-three-minutes-and-hybrid-second",
+    "passed": true
+  },
+  {
+    "name": "last-cookable-dish-is-never-a-stop-tutorial-target",
+    "passed": true
+  },
+  {
+    "name": "second-crew-tutorial-rejects-cold-and-keeps-timur",
+    "passed": true
+  },
+  {
+    "name": "real-campaign-first-through-second-crew-and-reload",
+    "passed": true
   }
 ]

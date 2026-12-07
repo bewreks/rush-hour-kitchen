@@ -30,6 +30,7 @@ namespace RHK.Application
         private readonly ShiftDefinition definition=ShiftDefinition.Baseline[0];
         private readonly int completedShifts;
         private readonly bool campaignScenario;
+        private SimulationRules Rules=>campaignScenario?ShiftDemandProfiles.Rules(definition.Number):new SimulationRules();
         private readonly CampaignSave campaignContext;
         private System.Collections.Generic.IReadOnlyList<Orders.Contracts.RecipeDefinition> Catalog=>campaignScenario?PlanningRecipes.All:BaselineRecipes.All;
         public event Action<GameSnapshot> Changed;
@@ -40,7 +41,7 @@ namespace RHK.Application
             baseLayout=BaselineKitchen.CreateLayout();page=initialPage;hasCampaign=initialPage!=GamePage.MainMenu;
             foreach(var id in new[]{"salad","burger","soup"})draftMenu.Add(id);
             draftCrew.AddRange(new[]{"anya","timur"});
-            simulation=new ShiftSimulation(new ShiftSetup(1,baseLayout,draftMenu,Assignments(),new AttemptCheckpoint(),null,seed:1,goal:definition.Goal,generatedDemandCount:definition.DemandCount,demandVersion:campaignScenario?CampaignScenarios.Version:null),workPolicy);runner=new FixedStepRunner(simulation);
+            simulation=new ShiftSimulation(new ShiftSetup(1,baseLayout,draftMenu,Assignments(),new AttemptCheckpoint(),null,seed:1,goal:definition.Goal,generatedDemandCount:definition.DemandCount,rules:Rules,demandVersion:campaignScenario?CampaignScenarios.Version:null),workPolicy);runner=new FixedStepRunner(simulation);
             foreach(var id in EconomyRules.Prices.Keys)cart.Add(id,0);
         }
         private PlayableSession(PlayableSession previous,bool candidate=false)
@@ -48,7 +49,7 @@ namespace RHK.Application
             workPolicy=previous.workPolicy;
             baseLayout=previous.baseLayout;definition=previous.definition;completedShifts=previous.completedShifts;campaignScenario=previous.campaignScenario;previousAttempt=previous.simulation.Snapshot;
             simulation=candidate?new ShiftSimulation(new ShiftSetup(previousAttempt.AttemptId+1,previous.CurrentLayout,previousAttempt.Menu,previousAttempt.CrewAssignments,previous.simulation.Checkpoint,null,
-                seed:previousAttempt.Seed,goal:definition.Goal,generatedDemandCount:definition.DemandCount,demandVersion:campaignScenario?CampaignScenarios.Version:null),workPolicy):previous.simulation.Retry(previousAttempt.AttemptId+1);
+                seed:previousAttempt.Seed,goal:definition.Goal,generatedDemandCount:definition.DemandCount,rules:Rules,demandVersion:campaignScenario?CampaignScenarios.Version:null),workPolicy):previous.simulation.Retry(previousAttempt.AttemptId+1);
             runner=new FixedStepRunner(simulation);
             page=GamePage.Menu;hasCampaign=true;foreach(var id in previous.draftMenu)draftMenu.Add(id);draftCrew.AddRange(previous.draftCrew);
             foreach(var pair in previous.cart)cart.Add(pair.Key,pair.Value);selectedStation=previous.selectedStation;selectedChef=previous.selectedChef;
@@ -66,7 +67,7 @@ namespace RHK.Application
             var crew=save.Plan.ConfirmedCrew.Select(c=>new Staff.Contracts.ChefAssignment(c.ChefId,c.ZoneId,new Cell(c.X,c.Y)));
             var checkpoint=new AttemptCheckpoint(save.Checkpoint.Money,save.Checkpoint.Stock.Select(i=>new StockItem(i.ZoneId,i.IngredientId,i.Quantity)),(Economy.Contracts.UpgradeFlags)save.Checkpoint.Upgrades,true);
             simulation=new ShiftSimulation(new ShiftSetup(save.AttemptId,layout,save.Plan.ConfirmedMenu,crew,checkpoint,
-                CampaignScenarios.Generate(save.ShiftNumber,save.Seed,save.Plan.ConfirmedMenu),save.Seed,completedShifts,recipes:PlanningRecipes.All,catalogVersion:PlanningRecipes.Version,goal:definition.Goal,generatedDemandCount:definition.DemandCount,demandVersion:campaignScenario?CampaignScenarios.Version:null),workPolicy);
+                CampaignScenarios.Generate(save.ShiftNumber,save.Seed,save.Plan.ConfirmedMenu),save.Seed,completedShifts,recipes:PlanningRecipes.All,catalogVersion:PlanningRecipes.Version,goal:definition.Goal,generatedDemandCount:definition.DemandCount,rules:Rules,demandVersion:campaignScenario?CampaignScenarios.Version:null),workPolicy);
             runner=new FixedStepRunner(simulation);
             foreach(var id in EconomyRules.Prices.Keys)cart.Add(id,save.Plan.Cart.Where(i=>i.IngredientId==id&&i.ZoneId=="kitchen").Sum(i=>i.Quantity));
             if(save.Plan.CartPaid){var bought=Apply(ShiftCommandKind.ConfirmPurchase,items:CartItems());if(!bought.Succeeded)throw new ArgumentException("Saved preparation purchase is invalid.");}
@@ -95,7 +96,7 @@ namespace RHK.Application
         internal Economy.Contracts.ResourceQuote QuoteMinimum(Economy.Contracts.UpgradeFlags upgrade)=>campaignScenario?EquipmentRules.Quote(campaignContext,draftMenu,simulation.Snapshot.Money,simulation.Snapshot.Stock.Select(s=>new StockItem(s.ZoneId,s.IngredientId,s.Available)),upgrade):simulation.QuoteMinimumResources(upgrade);
         internal ShiftReport CurrentReport=>simulation.Report;
         internal DecisionForecast PreviewPriority(long id)
-        {var s=Snapshot;return (decisionEstimator??(decisionEstimator=new ShiftDecisionEstimator(CurrentLayout,Catalog,workPolicy))).Estimate(s.Shift,id);}
+        {var s=Snapshot;return (decisionEstimator??(decisionEstimator=new ShiftDecisionEstimator(CurrentLayout,Catalog,workPolicy,Rules))).Estimate(s.Shift,id);}
         internal CommandResult SetTutorialPause(bool active)
         {
             if(simulation.Phase!=ShiftPhase.Running)return new CommandResult(FailureCode.None);
@@ -109,7 +110,7 @@ namespace RHK.Application
         private ShiftDecisionEstimator decisionEstimator;
         public IReadOnlyList<OrderAssignmentEstimate> PreviewAssignment(long id)
         {
-            var s=simulation.Snapshot;var chosen=s.Orders.FirstOrDefault(o=>o.Id==id);var result=new List<OrderAssignmentEstimate>();var rules=new SimulationRules();
+            var s=simulation.Snapshot;var chosen=s.Orders.FirstOrDefault(o=>o.Id==id);var result=new List<OrderAssignmentEstimate>();var rules=Rules;
             foreach(var chef in s.Chefs)
             {
                 var check=simulation.CanAssign(id,chef.Id);if(!check.Succeeded){result.Add(new OrderAssignmentEstimate(chef.Id,null,null,check.Failure,check.Detail));continue;}
@@ -117,10 +118,10 @@ namespace RHK.Application
                 var projected=s.Orders.Select(o=>{
                     string owner=o.Id==id?chef.Id:o.AssignedChefId;int index=o.Id==id?next:o.QueueIndex;
                     if(o.Id!=id&&o.AssignedChefId==chosen.AssignedChefId&&o.QueueIndex>chosen.QueueIndex&&chosen.AssignedChefId!=null)index--;
-                    return new OrderSnapshot(o.Id,o.RecipeId,o.ZoneId,o.ArrivalTick,o.DeadlineTick,o.CompletedTick,o.Stage,o.Status,o.ServingTargetId,o.WaitReason,owner,index,o.StartedTick,o.Paid,o.FullPrice,o.TerminationTick,o.GoalEligible);
+                    return new OrderSnapshot(o.Id,o.RecipeId,o.ZoneId,o.ArrivalTick,o.DeadlineTick,o.CompletedTick,o.Stage,o.Status,o.ServingTargetId,o.WaitReason,owner,index,o.StartedTick,o.Paid,o.FullPrice,o.TerminationTick,o.GoalEligible,o.Preference);
                 });
                 var probe=new ShiftSnapshot(s.AttemptId,s.Version,s.Tick,s.Phase,s.PauseReasons,s.Money,s.Revenue,s.PurchaseCost,s.FixedCosts,s.Fines,s.Missed,s.PotentialDemand,s.PriorityOrderId,projected,s.Products,s.Chefs,s.Tasks,s.Stock,s.Stations,s.Events,s.Goal,s.Menu,s.ClosedRecipes,s.CrewAssignments,s.Upgrades,closeTick:s.CloseTick);
-                var forecast=(decisionEstimator??(decisionEstimator=new ShiftDecisionEstimator(CurrentLayout,Catalog,workPolicy))).Estimate(probe).Orders.Single(o=>o.OrderId==id);
+                var forecast=(decisionEstimator??(decisionEstimator=new ShiftDecisionEstimator(CurrentLayout,Catalog,workPolicy,Rules))).Estimate(probe).Orders.Single(o=>o.OrderId==id);
                 int? finish=forecast.EstimatedFinishTick;result.Add(new OrderAssignmentEstimate(chef.Id,finish,finish.HasValue?rules.Payment(chosen.FullPrice,chosen.DeadlineTick,finish.Value):(int?)null,FailureCode.None,finish.HasValue?null:"Нет прогноза до предела/закрытия"));
             }
             return result.AsReadOnly();
@@ -128,9 +129,9 @@ namespace RHK.Application
         private AdmissionEstimator admissionEstimator;
         private DecisionForecast Forecast(ShiftSnapshot state)
         {
-            var estimator=decisionEstimator??(decisionEstimator=new ShiftDecisionEstimator(CurrentLayout,Catalog,workPolicy));
+            var estimator=decisionEstimator??(decisionEstimator=new ShiftDecisionEstimator(CurrentLayout,Catalog,workPolicy,Rules));
             var forecast=estimator.Estimate(state);
-            var admissions=(admissionEstimator??(admissionEstimator=new AdmissionEstimator(estimator,Catalog))).Estimate(state);
+            var admissions=(admissionEstimator??(admissionEstimator=new AdmissionEstimator(estimator,Catalog,Rules))).Estimate(state);
             return new DecisionForecast(forecast.Tick,forecast.Orders,forecast.Workloads,forecast.EventsProcessed,admissions);
         }
         public GameSnapshot Snapshot
@@ -244,7 +245,7 @@ namespace RHK.Application
             {
                 var previous=simulation;var state=previous.Snapshot;
                 var candidate=new ShiftSimulation(new ShiftSetup(state.AttemptId,CurrentLayout,draftMenu,state.CrewAssignments,previous.Checkpoint,
-                    Prediction(draftMenu),state.Seed,completedShifts,recipes:PlanningRecipes.All,catalogVersion:PlanningRecipes.Version,goal:definition.Goal,generatedDemandCount:definition.DemandCount,demandVersion:campaignScenario?CampaignScenarios.Version:null),workPolicy);
+                    Prediction(draftMenu),state.Seed,completedShifts,recipes:PlanningRecipes.All,catalogVersion:PlanningRecipes.Version,goal:definition.Goal,generatedDemandCount:definition.DemandCount,rules:Rules,demandVersion:campaignScenario?CampaignScenarios.Version:null),workPolicy);
                 runner.Dispose();previous.Dispose();simulation=candidate;runner=new FixedStepRunner(candidate);sequence=0;return new CommandResult(FailureCode.None);
             }
             return Apply(ShiftCommandKind.SetMenu,menu:draftMenu.OrderBy(s=>s,StringComparer.Ordinal));

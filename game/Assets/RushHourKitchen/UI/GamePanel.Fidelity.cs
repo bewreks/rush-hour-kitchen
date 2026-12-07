@@ -100,7 +100,7 @@ namespace RHK.UI
         private void UpdateFidelityPresentation(GameSnapshot state)
         {
             ResizeReferenceShell();
-            if(state.Page==GamePage.Service)serviceHud?.SetValues(state.Shift.Money,Math.Max(0,2400-state.Shift.Tick)/10,state.Shift.Delivered,state.Shift.Goal,state.Shift.Lost);
+            if(state.Page==GamePage.Service)serviceHud?.SetValues(state.Shift.Money,Math.Max(0,state.Shift.CloseTick-state.Shift.Tick)/10,state.Shift.Delivered,state.Shift.Goal,state.Shift.Lost);
             ApplyReferenceTypography(screen);hud.text=hud.text.Replace(" ◉","");
             if(crewCount!=null)crewCount.text=state.Page==GamePage.Kitchen?localization.Text("text.984c5d57e170", state.DraftCrew.Count):"";
             foreach(var pair in crewButtons)

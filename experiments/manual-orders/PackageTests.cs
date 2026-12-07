@@ -1,0 +1,64 @@
+using RHK.Application;
+using RHK.Application.Contracts;
+using RHK.Core;
+using RHK.Economy;
+using RHK.Kitchen;
+using RHK.Kitchen.Contracts;
+using RHK.Orders;
+using RHK.Orders.Contracts;
+using RHK.Staff.Contracts;
+
+static class PackageTests
+{
+ static void Check(bool value,string message){if(!value)throw new Exception(message);}
+ static ShiftSimulation Start(ShiftSetup setup){var s=new ShiftSimulation(setup);Check(SelfTests.Command(s,ShiftCommandKind.Start).Succeeded,"start");return s;}
+ static ShiftSetup Hybrid(params DemandRequest[] requests)
+ {
+  var f=SelfTests.Fixture();var recipes=f.Recipes.Select(r=>r.Id=="c"?new RecipeDefinition("c","Cold",20,r.Ingredients,new[]{new RecipeStep(StationKind.Prep,ChefSkill.Prep,30)}):r).ToArray();
+  return new ShiftSetup(1,f.Layout,f.Menu,f.Crew,f.Checkpoint,requests,rules:f.Rules,recipes:recipes,catalogVersion:f.CatalogVersion,demandVersion:f.DemandVersion);
+ }
+ public static void Run(Action<string,Action> test)
+ {
+  test("symmetric-net-linear-monotonic-and-capped",()=>{
+   var rules=new SimulationRules(lateWindowTicks:400);int prior=25;
+   for(int t=0;t<=500;t++){int payment=rules.Payment(24,0,t);Check(payment<=prior&&payment>=-24,"monotonic and bounded");Check(payment==(int)Math.Floor(24*(400-2*Math.Min(t,400))/400.0),"linear before integer rounding");prior=payment;}
+   Check(rules.Payment(24,100,100)==24&&rules.Payment(24,100,300)==0&&rules.Payment(24,100,500)==-24,"three agreed landmarks");
+   var wallet=new WalletLedger(100);Check(wallet.Deliver(1,-24)&&!wallet.Deliver(1,24)&&!wallet.Lose(1),"single negative receipt");Check(wallet.Money==76&&wallet.Revenue==0&&wallet.Fines==24,"one penalty, no negative revenue");
+  });
+  test("late-penalty-result-persists-with-balanced-ledger",()=>{
+   int finish;using(var probe=Start(SelfTests.Fixture())){SelfTests.Command(probe,ShiftCommandKind.AssignOrder,1,"anya");while(probe.Step()){}finish=probe.Snapshot.Orders.Single().CompletedTick;}
+   using var sim=Start(SelfTests.Fixture(patience:finish-75,window:100,count:10));SelfTests.Command(sim,ShiftCommandKind.AssignOrder,1,"anya");while(sim.Step()){}
+   var source=CampaignRules.NewCampaign("late-result");source.Checkpoint.Money=500;var decision=CampaignRules.RecordResult(source,sim.Snapshot,sim.Report);
+   Check(decision.Succeeded,"record signed result "+decision.Result.Detail);var result=decision.Candidate.CurrentResult;
+   Check(result.LateFines==10&&result.Revenue==0&&result.Fines==28&&result.Money==422,"split receipt and all loss penalties exactly once");Check(RHK.Campaign.Contracts.CampaignSaveCopy.Clone(decision.Candidate).CurrentResult.LateFines==10,"copy keeps late fines");
+  });
+  test("hybrid-only-substitutes-category-and-reserves-once",()=>{
+   var setup=Hybrid(new DemandRequest(1,5,"a"),new DemandRequest(2,5,"a",preference:GuestPreference.Hot),new DemandRequest(3,5,"c",preference:GuestPreference.Cold));
+   using var s=Start(setup);s.Execute(new ShiftCommand(1,2,ShiftCommandKind.SetRecipeClosed,"a",true));while(s.Snapshot.Tick<5)s.Step();
+   Check(s.Snapshot.Missed==1&&s.Snapshot.StopListDeclined==1,"specific closed dish declined");Check(s.Snapshot.Orders.Single(o=>o.Id==2).RecipeId=="b"&&s.Snapshot.Orders.Single(o=>o.Id==3).RecipeId=="c","hot fallback and cold actual dish");Check(s.Snapshot.Stock.Sum(i=>i.Reserved)==2,"resolved dishes reserve once");Check(s.Snapshot.Orders.Single(o=>o.Id==2).Preference==GuestPreference.Hot,"preference retained");
+   using var replay=ShiftReplay.Run(setup,s.ReplayTrace,5);Check(replay.Snapshot.ToCanonicalString()==s.Snapshot.ToCanonicalString(),"hybrid canonical replay");
+  });
+  test("hybrid-never-crosses-category-or-invents-closed-dish",()=>{
+   using var s=Start(Hybrid(new DemandRequest(1,5,"a",preference:GuestPreference.Hot),new DemandRequest(2,5,"c",preference:GuestPreference.Cold)));
+   s.Execute(new ShiftCommand(1,2,ShiftCommandKind.SetRecipeClosed,"a",true));s.Execute(new ShiftCommand(1,3,ShiftCommandKind.SetRecipeClosed,"b",true));while(s.Snapshot.Tick<5)s.Step();
+   Check(s.Snapshot.Orders.Count==1&&s.Snapshot.Orders[0].RecipeId=="c"&&s.Snapshot.Missed==1,"hot guest cannot buy cold fallback");
+  });
+  test("hybrid-preserves-open-favourite",()=>{using var s=Start(Hybrid(new DemandRequest(1,0,"a",preference:GuestPreference.Hot)));Check(s.Snapshot.Orders.Single().RecipeId=="a","no queue/revenue auto optimization");});
+  test("campaign-first-three-minutes-and-hybrid-second",()=>{
+   var menu=new[]{"burger","salad","soup"};var first=CampaignScenarios.Generate(1,1,menu);var second=CampaignScenarios.Generate(2,2,menu);
+   Check(first.Count==10&&first.All(q=>q.Preference==GuestPreference.Exact)&&first.Max(q=>q.AtTick)==1350,"first guests and cooking tail");Check(ShiftDemandProfiles.Rules(1).CloseTick==1800&&ShiftDemandProfiles.Rules(2).CloseTick==2400,"only first duration changes");Check(second.Any(q=>q.Preference==GuestPreference.Exact)&&second.Any(q=>q.Preference==GuestPreference.Hot),"hybrid campaign");Check(second.Count(q=>PlanningRecipes.All.Single(r=>r.Id==q.RecipeId).Steps.Any(st=>st.Station==StationKind.Stove))>second.Count/2,"hot demand predominates");
+   var f=SelfTests.Fixture();using var empty=Start(new ShiftSetup(1,f.Layout,f.Menu,f.Crew,f.Checkpoint,Array.Empty<DemandRequest>(),rules:ShiftDemandProfiles.Rules(1),recipes:f.Recipes,catalogVersion:f.CatalogVersion));while(empty.Step()){}Check(empty.Snapshot.Tick==1800,"no premature end for no guests");
+  });
+  test("last-cookable-dish-is-never-a-stop-tutorial-target",()=>{
+   using var s=Start(SelfTests.Fixture());var lesson=new ShiftDecisionLesson();GameSnapshot View(bool warning)=>new GameSnapshot(GamePage.Service,s.Snapshot,decisions:new DecisionForecast(0,Array.Empty<OrderDecisionEstimate>(),Array.Empty<StationWorkload>(),admissions:new[]{new RecipeAdmissionEstimate("a",1,8,"anya",600,20,20,0),new RecipeAdmissionEstimate("b",0,0,"timur",null,null,20,0)}),demandOutlook:warning?new DemandOutlook(300,900,false,false,DemandBias.Balanced,900,DemandBias.Hot,150,750,1020):null);
+   lesson.Observe(View(false));SelfTests.Command(s,ShiftCommandKind.AssignOrder,1,"anya");lesson.Observe(View(false));lesson.Continue();lesson.Observe(View(true));Check(lesson.View?.Step!=DecisionLessonStep.AdmissionHint&&lesson.View?.RecipeId==null,"no forced closure or arrow on only dish");
+  });
+  test("second-crew-tutorial-rejects-cold-and-keeps-timur",()=>{
+   using var core=new PlayableSession(GamePage.Kitchen);var source=core.Snapshot;
+   GameSnapshot View(string[] chosen,bool active=true)=>new GameSnapshot(GamePage.Kitchen,source.Shift,crew:source.Crew,draftCrew:chosen,campaign:new CampaignSnapshot(2,"","",14,9,tutorial:TutorialStep.ChooseCrew,tutorialVisible:active));
+   var initial=View(new[]{"anya","timur"});Check(TutorialInteractionPolicy.Allows(initial,new GameAction(GameActionKind.ToggleChef,"anya")),"remove cold");Check(!TutorialInteractionPolicy.Allows(initial,new GameAction(GameActionKind.ToggleChef,"timur")),"retain hot anchor");
+   var pick=View(new[]{"timur"});foreach(var chef in source.Crew)Check(TutorialInteractionPolicy.Allows(pick,new GameAction(GameActionKind.ToggleChef,chef.Id))==(chef.Id!="timur"&&(chef.Specialization==ChefSkill.Stove||chef.Specialization==ChefSkill.Universal)),"eligible choice "+chef.Id);
+   Check(TutorialInteractionPolicy.Allows(View(new[]{"timur"},false),new GameAction(GameActionKind.ToggleChef,"anya")),"skip releases restriction");
+  });
+ }
+}

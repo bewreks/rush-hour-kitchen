@@ -65,6 +65,7 @@ namespace RHK.Campaign.Contracts
         public int LateDelivered;
         public int GoalDelivered;
         public int LateDiscount;
+        public int LateFines;
         public int LateWindowTicks;
         public int LateGoalPercent;
         public string ExperimentVersion;

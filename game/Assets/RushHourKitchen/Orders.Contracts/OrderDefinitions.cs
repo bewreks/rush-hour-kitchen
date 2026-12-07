@@ -37,14 +37,16 @@ namespace RHK.Orders.Contracts
             if (Ingredients.Count == 0 || Steps.Count == 0 || Ingredients.Select(i => i.IngredientId).Distinct().Count() != Ingredients.Count) throw new ArgumentException("Invalid recipe components.");
         }
     }
+    public enum GuestPreference { Exact, Hot, Cold }
     public sealed class DemandRequest
     {
         public long Id { get; }
         public int AtTick { get; }
         public string RecipeId { get; }
         public string ServingTargetId {get;}
-        public DemandRequest(long id, int atTick, string recipeId,string servingTargetId=null)
-        { if (id <= 0 || atTick < 0 || string.IsNullOrWhiteSpace(recipeId)||servingTargetId!=null&&string.IsNullOrWhiteSpace(servingTargetId)) throw new ArgumentException("Invalid demand."); Id = id; AtTick = atTick; RecipeId = recipeId; ServingTargetId=servingTargetId; }
+        public GuestPreference Preference {get;}
+        public DemandRequest(long id, int atTick, string recipeId,string servingTargetId=null,GuestPreference preference=GuestPreference.Exact)
+        { if (id <= 0 || atTick < 0 || string.IsNullOrWhiteSpace(recipeId)||!Enum.IsDefined(typeof(GuestPreference),preference)||servingTargetId!=null&&string.IsNullOrWhiteSpace(servingTargetId)) throw new ArgumentException("Invalid demand."); Id = id; AtTick = atTick; RecipeId = recipeId; ServingTargetId=servingTargetId;Preference=preference; }
     }
     public enum OrderStatus { Active, Delivered, Lost }
     public enum ProductLocation { ReservedRaw, Buffer, Carried, Processing, Discarded, Served }

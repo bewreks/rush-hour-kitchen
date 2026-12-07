@@ -49,6 +49,23 @@ namespace RHK.Tests.G4
    Assert.That(controller.CurrentSession.Snapshot.Campaign.Tutorial,Is.EqualTo(TutorialStep.StartShift));
    Assert.That(controller.CurrentSession.Snapshot.Campaign.TutorialVisible,Is.True,"A genuinely new step must still appear");
   }
+  [Test] public void AnimationDefaultsOnAndExplicitReducedMotionSurvivesSettingsSave()
+  {
+   const string key="rhk.experiment.manual.reduce-motion";const string flash="rhk.experiment.manual.reduce-flashes";const string scale="rhk.experiment.manual.ui-scale";
+   bool had=UnityEngine.PlayerPrefs.HasKey(key),hadFlash=UnityEngine.PlayerPrefs.HasKey(flash),hadScale=UnityEngine.PlayerPrefs.HasKey(scale);int prior=UnityEngine.PlayerPrefs.GetInt(key),priorFlash=UnityEngine.PlayerPrefs.GetInt(flash);float priorScale=UnityEngine.PlayerPrefs.GetFloat(scale);
+   try
+   {
+    UnityEngine.PlayerPrefs.DeleteKey(key);var repo=new PlayerPrefsSettingsRepository();Assert.That(repo.LoadAccessibility().ReduceMotion,Is.False,"Requested arrow and smoke animations must work in the actual adapter");
+    repo.SaveAccessibility(new AccessibilityPreferences(1,true,true));Assert.That(repo.LoadAccessibility().ReduceMotion,Is.True,"Respect an explicit reduced-motion preference");
+    repo.SaveAccessibility(new AccessibilityPreferences(1,false,true));Assert.That(repo.LoadAccessibility().ReduceMotion,Is.False);
+   }
+   finally
+   {
+    if(had)UnityEngine.PlayerPrefs.SetInt(key,prior);else UnityEngine.PlayerPrefs.DeleteKey(key);
+    if(hadFlash)UnityEngine.PlayerPrefs.SetInt(flash,priorFlash);else UnityEngine.PlayerPrefs.DeleteKey(flash);
+    if(hadScale)UnityEngine.PlayerPrefs.SetFloat(scale,priorScale);else UnityEngine.PlayerPrefs.DeleteKey(scale);UnityEngine.PlayerPrefs.Save();
+   }
+  }
   [Test] public void KeysAreIsolatedFromPublishedCampaign()
   {
    var key=typeof(WebCampaignTextStorage).GetMethod("Key",BindingFlags.Static|BindingFlags.NonPublic);
@@ -57,12 +74,12 @@ namespace RHK.Tests.G4
   }
   [Test] public void PaymentOutcomesAndMetadataSurviveCodecAndEveryCopy()
   {
-   var save=CampaignRules.NewCampaign("manual-codec");var result=new ResultSave{Delivered=3,OnTimeDelivered=1,LateDelivered=2,GoalDelivered=1,LateDiscount=17,LateWindowTicks=400,ExperimentVersion="manual-symmetric-v1/manual-whole-order-v1/floor/zero-window-end/on-time-goal-v1",SourceCommit="587a56f6c46218132d6de882a5a932a7f36a1b9d"};
+   var save=CampaignRules.NewCampaign("manual-codec");var result=new ResultSave{Delivered=3,OnTimeDelivered=1,LateDelivered=2,GoalDelivered=1,LateDiscount=17,LateFines=8,LateWindowTicks=400,ExperimentVersion="manual-symmetric-v1/manual-whole-order-v1/floor/symmetric-net-v2/on-time-goal-v1",SourceCommit="587a56f6c46218132d6de882a5a932a7f36a1b9d"};
    save.CurrentResult=result;save.CompletedResults=new[]{result};save.BestResults=new[]{result};save.PreviousAttempts=new[]{result};
    var codec=new JsonCampaignSaveCodec();Assert.That(codec.TryDecode(codec.Encode(save),out var decoded),Is.True);
    var copy=CampaignSaveCopy.Clone(decoded);
    foreach(var row in new[]{copy.CurrentResult,copy.CompletedResults[0],copy.BestResults[0],copy.PreviousAttempts[0]})
-   {Assert.That(row.OnTimeDelivered,Is.EqualTo(1));Assert.That(row.LateDelivered,Is.EqualTo(2));Assert.That(row.GoalDelivered,Is.EqualTo(1));Assert.That(row.LateDiscount,Is.EqualTo(17));Assert.That(row.SourceCommit,Is.EqualTo(result.SourceCommit));Assert.That(row.ExperimentVersion,Is.EqualTo(result.ExperimentVersion));}
+   {Assert.That(row.LateFines,Is.EqualTo(8));Assert.That(row.OnTimeDelivered,Is.EqualTo(1));Assert.That(row.LateDelivered,Is.EqualTo(2));Assert.That(row.GoalDelivered,Is.EqualTo(1));Assert.That(row.LateDiscount,Is.EqualTo(17));Assert.That(row.SourceCommit,Is.EqualTo(result.SourceCommit));Assert.That(row.ExperimentVersion,Is.EqualTo(result.ExperimentVersion));}
   }
  }
 }

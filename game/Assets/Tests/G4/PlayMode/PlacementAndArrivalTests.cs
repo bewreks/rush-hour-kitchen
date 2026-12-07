@@ -85,10 +85,13 @@ namespace RHK.Tests.G4
    }
    yield return Act(new GameAction(GameActionKind.Navigate,page:GamePage.Shopping));yield return Act(new GameAction(GameActionKind.ForecastCart));yield return Act(new GameAction(GameActionKind.BuyCart));yield return Act(new GameAction(GameActionKind.Navigate,page:GamePage.Kitchen));CreateView();
    Assert.That(view.Root.Find("anya").gameObject.activeSelf,Is.False);yield return Act(new GameAction(GameActionKind.Start));
-   var snapshot=controller.CurrentSession.Snapshot;var before=snapshot.Shift.ToCanonicalString();view.Render(snapshot,0);
+   var snapshot=controller.CurrentSession.Snapshot;var before=snapshot.Shift.ToCanonicalString();
+   view.ArrivalPresentationReady=false;view.Render(snapshot,4f);
+   Assert.That(Clouds(),Is.Zero,"Preparation/loading must not start an unseen appearance");Assert.That(view.Root.Find("anya").gameObject.activeSelf,Is.False);
+   view.ArrivalPresentationReady=true;view.Render(snapshot,4f);
    Assert.That(Clouds(),Is.EqualTo(2));Assert.That(view.Root.Find("anya").gameObject.activeSelf,Is.False);
    Assert.That(view.Root.GetComponentsInChildren<Collider>().Any(c=>c.enabled),Is.False,"Smoke must not own input colliders");
-   for(int frame=0;frame<24;frame++){view.Render(snapshot,.05f);Capture(frame);yield return null;}
+   for(int frame=0;frame<40;frame++){view.Render(snapshot,.05f);Capture(frame);yield return null;}
    Assert.That(Clouds(),Is.Zero);Assert.That(view.Root.Find("anya").gameObject.activeSelf&&view.Root.Find("timur").gameObject.activeSelf,Is.True);
    view.Render(snapshot,.5f);Assert.That(Clouds(),Is.Zero,"Service redraw must not replay arrival");
    Assert.That(controller.CurrentSession.Snapshot.Shift.ToCanonicalString(),Is.EqualTo(before),"Presentation animation never advances gameplay");

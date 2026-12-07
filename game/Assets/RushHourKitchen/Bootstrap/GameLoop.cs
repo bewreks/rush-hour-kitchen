@@ -50,6 +50,7 @@ namespace RHK.Bootstrap
             ValidateAssets();
             state=session.Snapshot;session.Changed+=Changed;
             world=new PlayableKitchenView(owner.transform,camera,session,assets,()=>accessibility!=null&&accessibility.LoadAccessibility().ReduceMotion);
+            world.ArrivalPresentationReady=false;
             contactShading=camera.gameObject.AddComponent<KitchenAmbientOcclusion>();contactShading.enabled=false;
             modalBlur=camera.gameObject.AddComponent<KitchenModalBlur>();modalBlur.SetVisible(false);
             world.Root.gameObject.SetActive(false);
@@ -97,6 +98,7 @@ namespace RHK.Bootstrap
             if(disposed||!active||input==null)return;viewportScale.Refresh();input.Poll();if(disposed)return;
             double now=Time.unscaledTimeAsDouble;fractionalMilliseconds+=Math.Max(0,now-previousTime)*1000;previousTime=now;
             long whole=(long)fractionalMilliseconds;fractionalMilliseconds-=whole;session.AdvanceElapsedMilliseconds(whole);if(disposed)return;
+            world.ArrivalPresentationReady=!panel.Loading.IsVisible&&!panel.IsModalOpen&&(state.Shift.PauseReasons&RHK.Core.PauseReason.Focus)==0;
             camera.rect=panel.WorldViewport;world.Render(state,Time.unscaledDeltaTime);panel.PositionStationLabels(world.StationScreenPositions());sampler.Observe(state.Shift,state.Campaign!=null?RHK.Application.CampaignScenarios.Version:null,state.Campaign?.ShiftNumber??1);
             contactShading.enabled=world.Root.gameObject.activeSelf;
             modalBlur.SetVisible(panel.IsModalOpen&&world.Root.gameObject.activeSelf,settings.scale,ToolkitUiHost.BackdropBlurPixels);

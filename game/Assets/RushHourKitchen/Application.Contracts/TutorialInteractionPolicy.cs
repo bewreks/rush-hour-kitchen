@@ -1,3 +1,5 @@
+using System.Linq;
+using RHK.Staff.Contracts;
 namespace RHK.Application.Contracts
 {
  public static class TutorialInteractionPolicy
@@ -15,7 +17,13 @@ namespace RHK.Application.Contracts
     return a.Kind==GameActionKind.ContinueDecisionLesson||lesson.Step==DecisionLessonStep.ReopenReady&&a.Kind==GameActionKind.SetRecipeClosed&&a.TargetId==lesson.RecipeId&&!a.Flag;
    }
    if(a.Kind==GameActionKind.SkipTutorial||a.Kind==GameActionKind.DismissTutorial)return true;
-   return s.Campaign.Tutorial==TutorialStep.ChooseCrew&&s.Campaign.ShiftNumber==2&&a.Kind==GameActionKind.ToggleChef;
+   return s.Campaign.Tutorial==TutorialStep.ChooseCrew&&s.Campaign.ShiftNumber==2&&a.Kind==GameActionKind.ToggleChef&&CanChooseChef(s,a.TargetId);
+  }
+  public static bool CanChooseChef(GameSnapshot s,string id)
+  {
+   if(s.DraftCrew.Contains(id))return s.DraftCrew.Count==2&&id!="timur";
+   var chef=s.Crew.FirstOrDefault(c=>c.Id==id);
+   return s.DraftCrew.Count<2&&chef!=null&&(chef.Specialization==ChefSkill.Stove||chef.Specialization==ChefSkill.Universal);
   }
   public static CommandResult Rejected()=>new CommandResult(FailureCode.InvalidPhase,"Сначала заверши шаг обучения или пропусти его.");
  }

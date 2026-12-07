@@ -8,7 +8,7 @@ namespace RHK.Presentation
     /// <summary>Presentation-only arrival; never owns a chef, task or simulation pause.</summary>
     public sealed class ChefArrivalEffect : IDisposable
     {
-        const float Duration=.95f,RevealAt=.14f;
+        const float Duration=1.6f,RevealAt=.3f;
         sealed class Cloud
         {
             public GameObject Root;public Transform[] Puffs;public Renderer[] Renderers;public Vector3[] Offsets;public float Age;
@@ -42,19 +42,27 @@ namespace RHK.Presentation
             }
             return cloud;
         }
-        public void Render(GameSnapshot snapshot,IReadOnlyDictionary<string,GameObject> chefs,float deltaSeconds)
+        public void Render(GameSnapshot snapshot,IReadOnlyDictionary<string,GameObject> chefs,float deltaSeconds,bool ready=true)
         {
             if(disposed)return;
             if(attempt!=snapshot.Shift.AttemptId){Clear();arrived.Clear();attempt=snapshot.Shift.AttemptId;}
             bool service=snapshot.Page==GamePage.Service;
             if(!service){Clear();foreach(var chef in chefs.Values)chef.SetActive(false);return;}
-            foreach(var pair in chefs)if(arrived.Add(pair.Key)&&reduceMotion?.Invoke()!=true)clouds[pair.Key]=Create(pair.Key,pair.Value.transform.position);
+            if(!ready)
+            {
+                foreach(var pair in chefs)pair.Value.SetActive(arrived.Contains(pair.Key)&&(!clouds.TryGetValue(pair.Key,out var cloud)||cloud.Age>=RevealAt));
+                return;
+            }
+            var created=new HashSet<string>();
+            foreach(var pair in chefs)if(arrived.Add(pair.Key)&&reduceMotion?.Invoke()!=true){clouds[pair.Key]=Create(pair.Key,pair.Value.transform.position);created.Add(pair.Key);}
             var finished=new List<string>();
             foreach(var pair in clouds)
             {
-                var cloud=pair.Value;cloud.Age+=Mathf.Max(0,deltaSeconds);float t=Mathf.Clamp01(cloud.Age/Duration);
+                // The incoming delta predates creation. A loading hitch must never consume
+                // an unseen effect, and later hitches must still leave visible animation frames.
+                var cloud=pair.Value;cloud.Age+=created.Contains(pair.Key)?0:Mathf.Clamp(deltaSeconds,0,.1f);float t=Mathf.Clamp01(cloud.Age/Duration);
                 if(t>=1){cloud.Root.SetActive(false);UnityEngine.Object.Destroy(cloud.Root);finished.Add(pair.Key);continue;}
-                float swell=.26f+.42f*Mathf.Sin(t*Mathf.PI);
+                float swell=.26f+.48f*Mathf.Sin(t*Mathf.PI);
                 for(int i=0;i<cloud.Puffs.Length;i++)
                 {
                     var offset=cloud.Offsets[i];var outward=new Vector3(offset.x,0,offset.z).normalized;

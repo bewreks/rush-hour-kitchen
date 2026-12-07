@@ -131,7 +131,7 @@ namespace RHK.Application
                 }
                 if(action.Kind==GameActionKind.DismissTutorial||action.Kind==GameActionKind.SkipTutorial)
                 {
-                    var candidateSave=Export();if(action.Kind==GameActionKind.SkipTutorial)candidateSave.TutorialCompleted=current.TutorialSkipProgress;candidateSave.Revision=checked(state.Revision+1);
+                    var candidateSave=Export();candidateSave.TutorialCompleted=current.NextTutorial(action,current.Snapshot);if(action.Kind==GameActionKind.SkipTutorial)candidateSave.TutorialCompleted=current.TutorialSkipProgress;candidateSave.Revision=checked(state.Revision+1);
                     if(!await PersistAsync(candidateSave,ct))return new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidData,message);
                     if(disposed)return new CommandResult(FailureCode.Disposed);state=CampaignSaveCopy.Clone(candidateSave);current.UpdateContext(state);return current.ExecuteDirect(action);
                 }

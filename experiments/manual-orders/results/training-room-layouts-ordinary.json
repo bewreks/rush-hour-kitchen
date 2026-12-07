@@ -4,10 +4,10 @@
   "results": [
     {
       "mask": 0,
-      "onTime": 7,
-      "Delivered": 7,
-      "Lost": 3,
-      "Tick": 1667,
+      "onTime": 9,
+      "Delivered": 9,
+      "Lost": 1,
+      "Tick": 1800,
       "orders": 10,
       "placements": [
         {
@@ -38,10 +38,10 @@
     },
     {
       "mask": 1,
-      "onTime": 7,
-      "Delivered": 7,
-      "Lost": 3,
-      "Tick": 1667,
+      "onTime": 8,
+      "Delivered": 8,
+      "Lost": 2,
+      "Tick": 1800,
       "orders": 10,
       "placements": [
         {
@@ -75,7 +75,7 @@
       "onTime": 8,
       "Delivered": 8,
       "Lost": 2,
-      "Tick": 1667,
+      "Tick": 1800,
       "orders": 10,
       "placements": [
         {
@@ -106,10 +106,10 @@
     },
     {
       "mask": 4,
-      "onTime": 8,
-      "Delivered": 8,
-      "Lost": 2,
-      "Tick": 1667,
+      "onTime": 9,
+      "Delivered": 9,
+      "Lost": 1,
+      "Tick": 1800,
       "orders": 10,
       "placements": [
         {
@@ -140,10 +140,10 @@
     },
     {
       "mask": 5,
-      "onTime": 8,
-      "Delivered": 8,
-      "Lost": 2,
-      "Tick": 1667,
+      "onTime": 9,
+      "Delivered": 9,
+      "Lost": 1,
+      "Tick": 1800,
       "orders": 10,
       "placements": [
         {
@@ -174,10 +174,10 @@
     },
     {
       "mask": 6,
-      "onTime": 8,
-      "Delivered": 8,
-      "Lost": 2,
-      "Tick": 1667,
+      "onTime": 10,
+      "Delivered": 10,
+      "Lost": 0,
+      "Tick": 1800,
       "orders": 10,
       "placements": [
         {

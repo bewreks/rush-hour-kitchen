@@ -18,8 +18,8 @@ namespace RHK.UI
    {
     var spotlight=manualSpotlight=new Controls.TutorialSpotlight(host.Transients);
     var coach=manualCoach=CreateMentorCard("decision-coach",out var speech);
-    speech.Add(new Label{name="decision-coach-text"});var actions=new VisualElement();actions.style.alignItems=Align.FlexEnd;actions.style.marginTop=7;speech.Add(actions);
-    AddButton(actions,"decision-coach-next","Понятно",()=>Send(new GameAction(GameActionKind.ContinueDecisionLesson)));
+    speech.Add(new Label{name="decision-coach-text"});var actions=new VisualElement();actions.style.alignItems=Align.Stretch;actions.style.marginTop=7;speech.Add(actions);
+    var next=AddButton(actions,"decision-coach-next","Понятно",()=>Send(new GameAction(GameActionKind.ContinueDecisionLesson)));next.style.width=Length.Percent(100);next.style.marginLeft=next.style.marginRight=0;
     var popup=manualCoachPopup=new Controls.AnchoredPopup(host.Transients,coach,380,true,accessibility?.LoadAccessibility().ReduceMotion??false);
     var skip=manualSkip=CreateMentorSkip(host.Transients,"decision-coach-skip",()=>Send(new GameAction(GameActionKind.DismissDecisionLesson)),bindings);
     var ownedScreen=screen;bindings.Own(()=>{spotlight.Dispose();popup.Dispose();skip.RemoveFromHierarchy();if(manualCoachScreen==ownedScreen){manualCoach=null;manualCoachPopup=null;manualSpotlight=null;manualSkip=null;manualCoachScreen=null;}});ApplyReferenceTypography(coach);ApplyReferenceTypography(skip);ReferenceButtons(coach);
@@ -37,8 +37,8 @@ namespace RHK.UI
    string text=choose?(chefStep?"Кто возьмёт заказ? Нажми на имя повара прямо в карточке.":"Первый заказ. Продукты для него уже отложены. Нажми «Выбрать»."):
     stopStep?"Скоро наплыв заказов. Если возьмём все, очередь может стать слишком длинной. Давай временно остановим приём блюда «"+dish+"» и поможем поварам справиться с уже принятыми заказами.":
     view.Step==DecisionLessonStep.ManualAssigned?"Повар ведёт заказ до выдачи. До начала работы его можно переназначить. Холодный повар тоже готовит на плите, но медленнее.":
-    view.Step==DecisionLessonStep.PaymentRisk?(SimulationRules.DefaultLateWindowTicks>0?"Заказ может опоздать. Мы всё равно его доготовим, но получим меньше денег. Поздняя выдача не засчитывается в цель.":"Можем не успеть. В этом варианте заказ после срока теряется. Давай проверим очередь."):
-    view.Step==DecisionLessonStep.PaymentDelivered?"Выдали с опозданием: заработали "+order?.Paid+" из "+order?.FullPrice+". В цель смены этот заказ не вошёл.":
+    view.Step==DecisionLessonStep.PaymentRisk?(SimulationRules.DefaultLateWindowTicks>0?"Заказ может опоздать. Мы его доготовим. Оплата снижается до нуля в середине просрочки, затем начинается штраф. Поздняя выдача не засчитывается в цель.":"Можем не успеть. В этом варианте заказ после срока теряется. Давай проверим очередь."):
+    view.Step==DecisionLessonStep.PaymentDelivered?(order?.Paid<0?"Выдали с опозданием: штраф "+(-order.Paid)+".":"Выдали с опозданием: заработали "+order?.Paid+" из "+order?.FullPrice+".")+" В цель смены этот заказ не вошёл.":
     view.Step==DecisionLessonStep.WaveWarning?"Скоро наплыв. Смотри на запас продуктов и очередь. Приём блюда можно временно остановить.":
     view.Step==DecisionLessonStep.AdmissionStopped?"Приём блюда «"+dish+"» закрыт. Принятые заказы мы доготовим.":
     "Очередь стала короче. Если продукты ещё есть, можешь возобновить приём блюда «"+dish+"».";

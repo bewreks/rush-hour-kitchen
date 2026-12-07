@@ -1,0 +1,220 @@
+{
+  "package": "campaign-hybrid-net-v5",
+  "branch": "codex/manual-order-assignment",
+  "mainUnchanged": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
+  "publishedUnchanged": "f59dde70981acb719d6ba81af235b911aa7a54f2",
+  "tests": {
+    "linear": {
+      "passed": 55,
+      "failed": 0
+    },
+    "ordinary": {
+      "passed": 55,
+      "failed": 0
+    },
+    "unity-editmode.xml": {
+      "passed": 19,
+      "failed": 0
+    },
+    "coach-playmode.xml": {
+      "passed": 33,
+      "failed": 0
+    }
+  },
+  "builds": {
+    "baseline": {
+      "editor": "6000.3.24f1",
+      "result": "Succeeded",
+      "path": "E:\\Work\\rush-hour-kitchen\\work\\manual-order-assignment\\work\\manual-baseline-web",
+      "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+      "bytes": 100903407,
+      "seconds": 88.12370519999999,
+      "errors": 0,
+      "warnings": 0,
+      "isolatedStorageFailureHarness": false,
+      "developmentBuild": false
+    },
+    "linear": {
+      "editor": "6000.3.24f1",
+      "result": "Succeeded",
+      "path": "E:\\Work\\rush-hour-kitchen\\work\\manual-order-assignment\\work\\manual-linear-web",
+      "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+      "bytes": 100903571,
+      "seconds": 90.1254792,
+      "errors": 0,
+      "warnings": 0,
+      "isolatedStorageFailureHarness": false,
+      "developmentBuild": false
+    }
+  },
+  "httpFilesVerified": 22,
+  "browser": {
+    "origin": "http://127.0.0.1:18768/",
+    "separateSave": true,
+    "mutedDefaults": true,
+    "playerTabReloaded": false,
+    "checked": [
+      "Purchase, place all four stations, reload preparation",
+      "Start a three-minute shift; visible smoke arrival",
+      "First order spotlight, animated arrow, skip at bottom left",
+      "Inline assignment to Timur and full-width acknowledgement",
+      "Acknowledgement resumes timer and chef work"
+    ],
+    "screenshot": "captures/package-browser-order.jpg"
+  },
+  "animation": {
+    "arrowFrames": 24,
+    "arrowFrameMs": 120,
+    "arrowGoldComponentBounds": [
+      [
+        1089,
+        515,
+        1113,
+        575
+      ],
+      [
+        1089,
+        514,
+        1113,
+        575
+      ],
+      [
+        1088,
+        511,
+        1113,
+        572
+      ],
+      [
+        1088,
+        511,
+        1112,
+        567
+      ],
+      [
+        1087,
+        511,
+        1111,
+        562
+      ],
+      [
+        1086,
+        511,
+        1111,
+        560
+      ],
+      [
+        1087,
+        511,
+        1111,
+        562
+      ],
+      [
+        1088,
+        511,
+        1111,
+        566
+      ],
+      [
+        1088,
+        511,
+        1112,
+        570
+      ],
+      [
+        1089,
+        514,
+        1113,
+        575
+      ],
+      [
+        1089,
+        515,
+        1113,
+        576
+      ],
+      [
+        1089,
+        513,
+        1113,
+        574
+      ],
+      [
+        1088,
+        511,
+        1112,
+        569
+      ],
+      [
+        1087,
+        511,
+        1111,
+        564
+      ],
+      [
+        1087,
+        511,
+        1111,
+        561
+      ],
+      [
+        1087,
+        511,
+        1110,
+        561
+      ],
+      [
+        1087,
+        511,
+        1111,
+        563
+      ],
+      [
+        1088,
+        511,
+        1112,
+        568
+      ],
+      [
+        1088,
+        512,
+        1113,
+        573
+      ],
+      [
+        1089,
+        515,
+        1113,
+        575
+      ],
+      [
+        1089,
+        514,
+        1113,
+        575
+      ],
+      [
+        1089,
+        511,
+        1112,
+        572
+      ],
+      [
+        1088,
+        511,
+        1112,
+        567
+      ],
+      [
+        1086,
+        511,
+        1111,
+        562
+      ]
+    ],
+    "arrowTravelPx": 16,
+    "arrivalFrames": 40,
+    "arrivalFrameMs": 50,
+    "arrivalDurationSeconds": 1.6,
+    "revealAtSeconds": 0.3
+  }
+}

@@ -17,8 +17,8 @@ namespace RHK.UI
     bindings.Own(()=>{spotlight.Dispose();popup.Dispose();skip.RemoveFromHierarchy();});ApplyReferenceTypography(mentor);
    }
    crewMentorPopup?.SetVisible(show);if(crewMentorSkip!=null)crewMentorSkip.style.display=show?DisplayStyle.Flex:DisplayStyle.None;crewSpotlight?.SetTarget(show?screen.Q("crew-cards"):null,show);
-   if(show){crewMentor.Q<Label>("crew-selection-instruction").text=state.DraftCrew.Count==2?"Теперь можно менять команду. Убери одного из выбранных поваров, затем выбери замену.":"Выбери замену. В смену выходят два повара.";crewMentor.Q<Label>("crew-selection-instruction").style.whiteSpace=WhiteSpace.Normal;crewMentorPopup.SetAnchor(screen.Q("crew-cards"),true);}
-   foreach(var pair in crewButtons){bool target=show&&(state.DraftCrew.Count==2?state.DraftCrew.Contains(pair.Key):!state.Shift.CrewAssignments.Any(c=>c.ChefId==pair.Key));pair.Value.EnableInClassList("crew-tutorial-choice",target);}
+   if(show){crewMentor.Q<Label>("crew-selection-instruction").text=state.DraftCrew.Count==2?"Сегодня больше горячих заказов. Убери холодного повара: к Тимуру лучше взять горячего повара или универсала.":"Выбери горячего повара или универсала. Вместе с Тимуром они смогут быстрее готовить горячие блюда.";crewMentor.Q<Label>("crew-selection-instruction").style.whiteSpace=WhiteSpace.Normal;crewMentorPopup.SetAnchor(screen.Q("crew-cards"),true);}
+   foreach(var pair in crewButtons){if(show){pair.Value.SetEnabled(TutorialInteractionPolicy.CanChooseChef(state,pair.Key));pair.Value.tooltip=pair.Value.enabledSelf?"":"В этом уроке выбираем горячего повара или универсала к Тимуру.";}bool target=show&&TutorialInteractionPolicy.CanChooseChef(state,pair.Key);pair.Value.EnableInClassList("crew-tutorial-choice",target);}
   }
  }
 }

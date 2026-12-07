@@ -54,6 +54,7 @@ namespace RHK.Presentation
         private readonly MaterialPropertyBlock deniedTint=new MaterialPropertyBlock();
         private bool disposed;
         public Transform Root=>root.transform;
+        public bool ArrivalPresentationReady {get;set;}=true;
         public PlayableKitchenView(Transform owner,Camera camera,IPlayableSession session,PlayableSceneAssets assets,Func<bool> reduceMotion=null)
         {
             this.camera=camera;this.session=session;this.assets=assets;
@@ -202,7 +203,7 @@ namespace RHK.Presentation
                 if(!animations.TryGetValue(assignment.ChefId,out var old)||old!=animation){controller.Play(animation,0,0);animations[assignment.ChefId]=animation;}
             }
             foreach(var id in chefs.Keys.Where(id=>!snapshot.Shift.CrewAssignments.Any(c=>c.ChefId==id)).ToArray()) {UnityEngine.Object.Destroy(chefs[id]);chefs.Remove(id);chefModels.Remove(id);animations.Remove(id);}
-            arrivals.Render(snapshot,chefs,deltaSeconds);
+            arrivals.Render(snapshot,chefs,deltaSeconds,ArrivalPresentationReady);
             foreach(var product in snapshot.Shift.Products)
             {
                 bool show=product.Location==ProductLocation.Buffer||product.Location==ProductLocation.Carried;

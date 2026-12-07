@@ -38,6 +38,34 @@ static class Continuous
   foreach(var station in template.stations.Where(s=>s.kind!=StationKind.Hatch))
   {var id=c.CurrentSession.Snapshot.Equipment.Owned.First(e=>e.Kind==station.kind&&!e.IsDeployed).Id;Act(c,new GameAction(GameActionKind.DeployEquipment,id,station.rotation,anchor:new Cell(station.x,station.y)));}
  }
+ public static void VerifyPackagePath(string folder)
+ {
+  var repository=new Repository();var codec=new Codec();using var c=new CampaignController(repository,codec);
+  Act(c,new GameAction(GameActionKind.InitializeCampaign));Act(c,new GameAction(GameActionKind.NewCampaign));Nav(c,GamePage.Kitchen);Act(c,new GameAction(GameActionKind.SkipTutorial));
+  foreach(var kind in new[]{StationKind.Fridge,StationKind.Prep,StationKind.Stove,StationKind.Assembly})
+  {
+   Act(c,new GameAction(GameActionKind.BuyEquipment,value:(int)kind));var item=c.CurrentSession.Snapshot.Equipment.Owned.Last(i=>i.Kind==kind);var slot=TutorialKitchen.Slots(item.Id,kind)[0];Act(c,new GameAction(GameActionKind.DeployEquipment,item.Id,slot.Rotation,anchor:slot.Anchor));
+  }
+  Nav(c,GamePage.Shopping);Act(c,new GameAction(GameActionKind.ForecastCart));Act(c,new GameAction(GameActionKind.BuyCart));Nav(c,GamePage.Kitchen);Act(c,new GameAction(GameActionKind.Start));
+  c.CurrentSession.AdvanceElapsedMilliseconds(0);int steps=0;
+  while(c.CurrentSession.Snapshot.Shift.Phase==ShiftPhase.Running&&steps++<1900)
+  {
+   foreach(var o in c.CurrentSession.Snapshot.Shift.Orders.Where(o=>o.Status==OrderStatus.Active&&o.AssignedChefId==null).ToArray())
+   {var best=((IOrderAssignmentPreview)c.CurrentSession).PreviewAssignment(o.Id).Where(x=>x.Failure==FailureCode.None&&x.FinishTick.HasValue).OrderBy(x=>x.FinishTick).ThenBy(x=>x.ChefId,StringComparer.Ordinal).FirstOrDefault();if(best!=null)Act(c,new GameAction(GameActionKind.AssignOrder,o.Id.ToString(),chefId:best.ChefId));}
+   c.CurrentSession.AdvanceElapsedMilliseconds(100);
+  }
+  c.WaitForPendingAsync(CancellationToken.None).GetAwaiter().GetResult();var first=c.Export().CurrentResult;
+  if(first==null||!first.GoalReached||c.CurrentSession.Snapshot.Shift.Tick!=1800)throw new Exception("Real campaign first shift failed");
+  Nav(c,GamePage.Upgrades);Act(c,new GameAction(GameActionKind.ConfirmAdvance));Nav(c,GamePage.Kitchen);
+  if(c.CurrentSession.Snapshot.Campaign.Tutorial!=TutorialStep.ChooseCrew||!c.CurrentSession.Snapshot.Campaign.TutorialVisible)throw new Exception("Second crew lesson absent");
+  bool Reject(GameAction a)=>!c.ExecuteAsync(a,CancellationToken.None).GetAwaiter().GetResult().Succeeded&&!c.CurrentSession.Execute(a).Succeeded;
+  if(!Reject(new GameAction(GameActionKind.ToggleChef,"timur")))throw new Exception("Timur removable during lesson");
+  Act(c,new GameAction(GameActionKind.ToggleChef,"anya"));if(!Reject(new GameAction(GameActionKind.ToggleChef,"misha"))||!Reject(new GameAction(GameActionKind.ToggleChef,"anya")))throw new Exception("Cold selectable through a command port");
+  Act(c,new GameAction(GameActionKind.ToggleChef,"vera"));if(c.CurrentSession.Snapshot.Campaign.Tutorial!=TutorialStep.SecondStove||!c.CurrentSession.Snapshot.Campaign.TutorialVisible||c.Export().TutorialCompleted!=6)throw new Exception("Optional second stove lesson absent");
+  Act(c,new GameAction(GameActionKind.DismissTutorial));if(c.CurrentSession.Snapshot.Campaign.TutorialVisible||c.Export().TutorialCompleted!=7)throw new Exception("Second lesson cannot finish");
+  using var reload=new CampaignController(repository,codec);Act(reload,new GameAction(GameActionKind.InitializeCampaign));Nav(reload,GamePage.Kitchen);if(reload.CurrentSession.Snapshot.Campaign.TutorialVisible||!reload.CurrentSession.Snapshot.DraftCrew.OrderBy(x=>x).SequenceEqual(new[]{"timur","vera"}))throw new Exception("Second crew/lesson progress not persisted");
+  File.WriteAllText(Path.Combine(folder,"package-campaign-"+(SimulationRules.DefaultLateWindowTicks==0?"ordinary":"linear")+".json"),JsonSerializer.Serialize(new{first,steps,secondCrew=reload.CurrentSession.Snapshot.DraftCrew,progress=reload.Export().TutorialCompleted},new JsonSerializerOptions{IncludeFields=true,WriteIndented=true}));
+ }
  public static void RunAll(string folder)
  {
   var outcomes=new List<object>();
