@@ -63,6 +63,17 @@ namespace RHK.Tests.G4
    view.SetPlacementTarget(id,3);view.Render(controller.CurrentSession.Snapshot);Assert.That(GreenCells(),Is.EqualTo(4));
    Assert.That(controller.CurrentSession.Snapshot.Shift.ToCanonicalString(),Is.EqualTo(before));
    view.SetPlacementTarget(null,0);view.Render(controller.CurrentSession.Snapshot);Assert.That(GreenCells(),Is.Zero,"Explicit cancellation ends selection");
+   yield return Act(new GameAction(GameActionKind.BuyEquipment,value:(int)StationKind.Prep));
+   var prepId=controller.Export().Checkpoint.Equipment.Single(e=>e.Kind==(int)StationKind.Prep).Id;
+   view.SetPlacementTarget(prepId,0);view.Render(controller.CurrentSession.Snapshot);
+   Assert.That(GreenCells(),Is.EqualTo(4),"Two adjacent prep options must not merge into a filled 2x3 footprint");
+   var outlines=view.Root.Cast<Transform>().Where(t=>t.name.StartsWith("Allowed placement ")&&t.gameObject.activeSelf).ToArray();Assert.That(outlines.Length,Is.EqualTo(2));
+   foreach(var outline in outlines)
+   {
+    var points=new Vector3[4];outline.GetComponent<LineRenderer>().GetPositions(points);
+    Assert.That(points.Max(p=>p.x)-points.Min(p=>p.x),Is.EqualTo(1).Within(.001));
+    Assert.That(points.Max(p=>p.z)-points.Min(p=>p.z),Is.EqualTo(1).Within(.001),"Every option is 2x2 half-metre tiles");
+   }
   }
   [UnityTest] public IEnumerator ManualExperiment_ChefsAppearInSmokeOnceAndRespectReducedMotion()
   {

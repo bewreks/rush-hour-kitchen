@@ -37,6 +37,8 @@ namespace RHK.Presentation
         private readonly LineRenderer pathLine;
         private readonly GameObject previewObject;
         private readonly LineRenderer selectionOutline;
+        private readonly List<LineRenderer> placementOptions=new List<LineRenderer>();
+        private readonly Material placementBorder;
         private int renderedTick=-1;
         private long renderedAttempt;
         private float interpolationClock;
@@ -63,6 +65,7 @@ namespace RHK.Presentation
             arrivals=new ChefArrivalEffect(root.transform,reduceMotion);
             EnsureRoom(session.Snapshot);
             green=ColorMaterial(new Color(.12f,.62f,.32f,.28f));red=ColorMaterial(new Color(.9f,.19f,.15f,.25f));blue=ColorMaterial(new Color(.1f,.5f,.85f,.7f));selected=ColorMaterial(new Color(1f,.76f,.2f,.7f));
+            placementBorder=ColorMaterial(new Color(.08f,.42f,.22f,.9f));
             accessNormal=AccessMaterial(new Color32(99,185,232,128),new Color32(29,107,152,255),2);
             accessSelected=AccessMaterial(new Color32(112,213,247,196),new Color32(18,68,103,255),3);
             accessBlocked=AccessMaterial(new Color32(236,144,144,189),new Color32(169,45,50,255),3);
@@ -152,11 +155,19 @@ namespace RHK.Presentation
             if(key!=gridKey)
             {
                 gridKey=key;var chosen=previewStation??placementTargetShape??snapshot.Shift.Stations.FirstOrDefault(s=>s.Id==snapshot.SelectedStationId);
-                var allowed=chosen!=null&&!chosen.IsFixed?PlacementHighlight.ValidFootprints(width,height,anchor=>session.PreviewPlacement(chosen.Id,anchor,chosen.Rotation)):new HashSet<Cell>();
+                var options=chosen!=null&&!chosen.IsFixed?PlacementHighlight.ValidPlacements(width,height,anchor=>session.PreviewPlacement(chosen.Id,anchor,chosen.Rotation)):Array.Empty<StationPlacement>();
+                var primary=(previewStation==null?options:options.OrderBy(s=>Math.Abs(s.Anchor.X-previewStation.Anchor.X)+Math.Abs(s.Anchor.Y-previewStation.Anchor.Y)).ToArray()).FirstOrDefault();
+                var allowed=new HashSet<Cell>();foreach(var option in options)allowed.UnionWith(PlacementHighlight.Footprint(option));
+                // Authored tutorial slots are discrete alternatives, not one larger station.
+                // Free-layout rooms retain their continuous coverage without a tangle of overlapping outlines.
+                bool discrete=snapshot.KitchenConfigurationId=="T";
+                var filled=discrete?PlacementHighlight.Footprint(primary):allowed;
+                RenderPlacementOptions(discrete?options:primary==null?Array.Empty<StationPlacement>():new[]{primary},primary,snapshot.Page==GamePage.Kitchen);
                 for(int y=0;y<height;y++)for(int x=0;x<width;x++)
                 {
                     var cell=new Cell(x,y);var tile=cells[x,y];bool enabled=snapshot.Page==GamePage.Kitchen&&chosen!=null&&!chosen.IsFixed&&!chosen.Contains(cell);
-                    tile.SetActive(enabled);if(enabled)tile.GetComponent<Renderer>().sharedMaterial=allowed.Contains(cell)?green:red;
+                    enabled&=!allowed.Contains(cell)||filled.Contains(cell);
+                    tile.SetActive(enabled);if(enabled)tile.GetComponent<Renderer>().sharedMaterial=filled.Contains(cell)?green:red;
                 }
             }
             foreach(var assignment in snapshot.Shift.CrewAssignments)
@@ -226,6 +237,19 @@ namespace RHK.Presentation
             placementTargetId=stationId;placementTargetRotation=rotation;
             placementTargetShape=stationId==null?null:session.PreviewPlacement(stationId,new Cell(-100,-100),rotation).Station;
             gridKey=null;
+        }
+        private void RenderPlacementOptions(IReadOnlyList<StationPlacement> options,StationPlacement primary,bool show)
+        {
+            while(placementOptions.Count<options.Count)
+            {
+                var item=new GameObject("Allowed placement "+placementOptions.Count);item.transform.SetParent(root.transform,false);
+                var line=item.AddComponent<LineRenderer>();line.sharedMaterial=placementBorder;line.loop=true;line.useWorldSpace=true;line.positionCount=4;placementOptions.Add(line);
+            }
+            for(int i=0;i<placementOptions.Count;i++)
+            {
+                var line=placementOptions[i];line.gameObject.SetActive(show&&i<options.Count);if(i>=options.Count)continue;
+                line.widthMultiplier=options[i]==primary ? .04f : .025f;line.SetPositions(Outline(options[i]));
+            }
         }
         public void ShowPreview(PlacementPreview preview)
         {

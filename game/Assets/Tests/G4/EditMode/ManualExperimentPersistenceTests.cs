@@ -10,6 +10,7 @@ namespace RHK.Tests.G4
  {
   [TestCase(RHK.Kitchen.Contracts.StationKind.Fridge,0,4)]
   [TestCase(RHK.Kitchen.Contracts.StationKind.Fridge,3,4)]
+  [TestCase(RHK.Kitchen.Contracts.StationKind.Prep,0,6)]
   [TestCase(RHK.Kitchen.Contracts.StationKind.Assembly,0,6)]
   [TestCase(RHK.Kitchen.Contracts.StationKind.Assembly,2,6)]
   [TestCase(RHK.Kitchen.Contracts.StationKind.Assembly,1,0)]

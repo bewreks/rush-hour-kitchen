@@ -25,7 +25,8 @@ namespace RHK.UI
             var picker=screen.Q<DropdownField>("station-choice");if(picker!=null)picker.style.display=placing?DisplayStyle.None:DisplayStyle.Flex;
             if(pending!=null)
             {
-                inspectorRole.text=localization.Text("text.cb5e79ff2775");inspectorName.text=localization.Known(pending.Name);inspectorDimensions.text=localization.Text("text.01db92cda173");
+                var shape=placementPreview?.Station??new StationPlacement(pending.Id,"kitchen",pending.Kind,default);
+                inspectorRole.text=localization.Text("text.cb5e79ff2775");inspectorName.text=localization.Known(pending.Name);inspectorDimensions.text=shape.Width+" × "+shape.Height+" клетки · На складе";
                 rotationLabel.style.display=DisplayStyle.Flex;rotationLabel.text=localization.Text("text.883dfa0613ec", ((placementPreview?.Station?.Rotation??0)*90));
                 inspectorArt.sprite=artwork.GetSprite("station."+pending.Kind.ToString().ToLowerInvariant()+"."+(placementPreview?.Station?.Rotation??0));
             }
