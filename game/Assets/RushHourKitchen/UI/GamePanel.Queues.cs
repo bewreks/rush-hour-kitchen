@@ -15,9 +15,9 @@ namespace RHK.UI
   {
    foreach(var b in queueChipBindings.Values)b.Dispose();queueChips.Clear();queueChipBindings.Clear();offerKey=null;selectedOrder=0;
    var heading=screen.Q(className:"order-heading");heading.Q<Label>(className:"card-title").text="Не назначены";
-   var scroll=screen.Q<ScrollView>("order-scroll");scroll.style.flexGrow=1;scroll.style.flexBasis=0;scroll.style.minHeight=54;scroll.horizontalScrollerVisibility=ScrollerVisibility.Hidden;
+   var scroll=screen.Q<ScrollView>("order-scroll");scroll.style.flexGrow=1;scroll.style.flexBasis=0;scroll.style.minHeight=54;scroll.horizontalScrollerVisibility=ScrollerVisibility.Hidden;StyleOrderScroller(scroll);
    var parked=new VisualElement{name="order-parking"};parked.style.display=DisplayStyle.None;inspector.Add(parked);
-   var detailScroll=new ScrollView{name="selection-scroll"};detailScroll.horizontalScrollerVisibility=ScrollerVisibility.Hidden;detailScroll.style.flexShrink=1;detailScroll.style.minHeight=0;detailScroll.style.maxHeight=155;
+   var detailScroll=new ScrollView{name="selection-scroll"};detailScroll.horizontalScrollerVisibility=ScrollerVisibility.Hidden;StyleOrderScroller(detailScroll);detailScroll.style.flexShrink=1;detailScroll.style.minHeight=0;detailScroll.style.maxHeight=155;
    var detail=new VisualElement{name="selected-order-detail"};detail.AddToClassList("compact-orders");detailScroll.Add(detail);inspector.Insert(inspector.IndexOf(screen.Q("stop-list")),detailScroll);
    var error=new Label{name="queue-feedback"};error.AddToClassList("card-detail");error.style.fontSize=11;error.style.whiteSpace=WhiteSpace.Normal;inspector.Insert(inspector.IndexOf(detailScroll),error);
    foreach(var id in state.DraftCrew)
@@ -27,6 +27,24 @@ namespace RHK.UI
     var offer=AddButton(lane,"assign-"+id,"",()=>SelectOrAssignChef(id));offer.style.marginLeft=0;offer.style.marginRight=0;offer.style.paddingTop=3;offer.style.paddingBottom=3;offer.style.minHeight=30;offer.style.minWidth=0;offer.style.fontSize=11;offer.style.whiteSpace=WhiteSpace.Normal;
    }
    crewBar.style.marginTop=6;var crewHeading=crewBar.Q(className:"crew-heading");crewHeading.style.marginBottom=3;
+  }
+  // Keep ScrollView's native wheel, thumb drag, track click and keyboard handling.
+  static void StyleOrderScroller(ScrollView view)
+  {
+   var scroller=view.verticalScroller;scroller.lowButton.style.display=DisplayStyle.None;scroller.highButton.style.display=DisplayStyle.None;
+   scroller.style.width=8;scroller.style.minWidth=8;scroller.style.marginLeft=4;scroller.style.marginRight=0;scroller.style.backgroundColor=UnityEngine.Color.clear;
+   var slider=scroller.slider;slider.style.flexGrow=1;slider.style.minHeight=0;slider.style.marginLeft=0;slider.style.marginRight=0;slider.style.marginTop=0;slider.style.marginBottom=0;slider.style.paddingLeft=0;slider.style.paddingRight=0;
+   var input=slider.Q(className:Slider.inputUssClassName);
+   if(input!=null){input.style.width=8;input.style.minWidth=8;input.style.minHeight=0;input.style.paddingLeft=0;input.style.paddingRight=0;input.style.paddingTop=0;input.style.paddingBottom=0;input.style.borderLeftWidth=0;input.style.borderRightWidth=0;input.style.borderTopWidth=0;input.style.borderBottomWidth=0;input.style.backgroundColor=UnityEngine.Color.clear;}
+   var track=slider.Q(className:Slider.trackerUssClassName);var thumb=slider.Q(className:Slider.draggerUssClassName);
+   foreach(var part in new[]{track,thumb})
+   {
+    if(part==null)continue;part.style.width=8;part.style.minWidth=8;part.style.left=0;part.style.right=0;part.style.marginLeft=0;part.style.marginRight=0;
+    part.style.borderLeftWidth=0;part.style.borderRightWidth=0;part.style.borderTopWidth=0;part.style.borderBottomWidth=0;
+    part.style.borderTopLeftRadius=4;part.style.borderTopRightRadius=4;part.style.borderBottomLeftRadius=4;part.style.borderBottomRightRadius=4;
+   }
+   if(track!=null)track.style.backgroundColor=new UnityEngine.Color(.85f,.75f,.60f,.55f);
+   if(thumb!=null){thumb.style.backgroundColor=new UnityEngine.Color(.32f,.48f,.44f);thumb.style.minHeight=26;}
   }
   void SelectQueueOrder(long id)
   {selectedOrder=id;offerKey=null;RenderOrders(current);RenderQueuePanel(current);RenderDecisionCoach(current);}
