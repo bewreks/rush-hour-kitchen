@@ -7,7 +7,7 @@ folder = Path(__file__).resolve().parent / "results"
 tests = {}
 for variant in ("linear", "ordinary"):
     rows = json.loads((folder / f"tests-{variant}.json").read_text())
-    assert len(rows) == 57 and all(row["passed"] for row in rows)
+    assert len(rows) == 58 and all(row["passed"] for row in rows)
     tests[variant] = {"passed": len(rows), "failed": 0}
 for filename in ("unity-editmode.xml", "coach-playmode.xml"):
     result = ET.parse(folder / filename).getroot().attrib
@@ -22,7 +22,7 @@ for variant in ("baseline", "linear"):
 delivery = json.loads((folder / "local-delivery.json").read_text())
 assert len(delivery) == 22
 report = {
-    "package": "stop-list-two-waiting-v1",
+    "package": "first-wave-fines-last-wave-stop-v1",
     "branch": "codex/manual-order-assignment",
     "mainUnchanged": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
     "publishedUnchanged": "f59dde70981acb719d6ba81af235b911aa7a54f2",
@@ -31,10 +31,10 @@ report = {
     "httpFilesVerified": len(delivery),
     "layout": {"allowedPositionsPerStation": 1, "allowedRotationsPerStation": 1,
                "trainingRoomSource": "TutorialKitchen.Slots", "savedAlternativesMigrated": True},
-    "lesson": {"workingChefHeadsExcluded": True, "unassignedOrdersExcluded": True, "minimumWaitingOrders": 2, "anotherCookableDish": True, "reopenAfterFirstDeliveredSinceClosure": True, "replacementArrivalsDoNotDelayReopen": True, "reopenIsRealHighlightedAction": True, "noInterveningLessonWhileWaiting": True},
+    "lesson": {"stopOnlyDuringLastBurst": True, "penaltiesExplainedBeforeLastBurst": True, "earlyManualClosureDoesNotStartLesson": True, "workingChefHeadsExcluded": True, "unassignedOrdersExcluded": True, "minimumWaitingOrders": 2, "anotherCookableDish": True, "reopenAfterFirstDeliveredSinceClosure": True, "replacementArrivalsDoNotDelayReopen": True, "reopenIsRealHighlightedAction": True, "noInterveningLessonWhileWaiting": True},
     "countdown": {"position": "above orders outside hidden footer", "nativeCaptures": ["captures/demand-countdown-1280x720.png", "captures/demand-countdown-800x600.png"]},
 }
-(folder / "stop-list-cycle-qa.json").write_text(
+(folder / "wave-lessons-qa.json").write_text(
     json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
 )
-print("Package verified: 57 scenarios per variant, 54 Unity tests, two builds, 22 HTTP files")
+print("Package verified: 58 scenarios per variant, 54 Unity tests, two builds, 22 HTTP files")

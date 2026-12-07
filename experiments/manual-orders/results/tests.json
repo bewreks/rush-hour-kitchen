@@ -220,6 +220,10 @@
     "passed": true
   },
   {
+    "name": "first-wave-penalties-and-last-wave-stop-only",
+    "passed": true
+  },
+  {
     "name": "second-crew-tutorial-rejects-cold-and-keeps-timur",
     "passed": true
   },

@@ -16,6 +16,8 @@ namespace RHK.Application
   {
    var s=game.Shift;if(skipped||s.Phase!=ShiftPhase.Running){View=null;return;}
    var active=s.Orders.Where(o=>o.Status==OrderStatus.Active).ToArray();
+   bool lastWave=game.DemandOutlook?.IsBurst==true&&!game.DemandOutlook.NextBurstTick.HasValue;
+   bool penaltiesStage=game.DemandOutlook==null||game.DemandOutlook.NextBurstTick.HasValue;
    if(intro==0&&active.Length>0){orderId=active.OrderBy(o=>o.ArrivalTick).ThenBy(o=>o.Id).First().Id;intro=1;}
    if(intro==1)
    {
@@ -25,14 +27,19 @@ namespace RHK.Application
    }
    if(intro<2){View=null;return;}
    // React to an actual stop-list command even if another explanation was showing.
-   if(!closedShown&&s.ClosedRecipes.Count>0)
+   if(!closedShown&&s.ClosedRecipes.Count>0&&lastWave)
    {intro=3;closedRecipe=s.ClosedRecipes.OrderBy(id=>id,StringComparer.Ordinal).First();closedDelivered=s.Delivered;closedShown=true;Show(DecisionLessonStep.AdmissionStopped,recipe:closedRecipe);return;}
    if(closedShown&&!s.ClosedRecipes.Contains(closedRecipe))
    {if(View?.Step==DecisionLessonStep.AdmissionStopped||View?.Step==DecisionLessonStep.ReopenReady)View=null;reopenShown=true;}
    if(intro==2)return;
    if(View!=null)
    {if((View.Step==DecisionLessonStep.PaymentRisk)&&!active.Any(o=>o.Id==View.OrderId)){View=null;}else return;}
-   if(!overloadShown&&!closedShown&&game.DemandOutlook!=null&&!game.DemandOutlook.IsFinishing)
+   if(riskShown&&orderId>0&&(!closedShown||reopenShown))
+   {
+    var delivered=s.Orders.FirstOrDefault(o=>o.Id==orderId&&o.Status==OrderStatus.Delivered&&o.CompletedTick>o.DeadlineTick);
+    if(delivered!=null){orderId=0;Show(DecisionLessonStep.PaymentDelivered,delivered.Id);return;}
+   }
+   if(!overloadShown&&!closedShown&&lastWave)
    {
     var candidates=game.Decisions?.Admissions.Where(a=>a.AvailablePortions>0&&!s.ClosedRecipes.Contains(a.RecipeId)).ToArray();
     var waiting=active.Where(o=>o.AssignedChefId!=null&&o.QueueIndex>0&&o.StartedTick<0).ToArray();
@@ -42,19 +49,15 @@ namespace RHK.Application
     if(busy&&waiting.Length>=2&&dish!=null)
     {overloadShown=true;Show(DecisionLessonStep.AdmissionHint,recipe:dish.RecipeId);return;}
    }
-   if(game.DemandOutlook?.IsFinishing!=true&&closedShown&&!reopenShown&&s.ClosedRecipes.Contains(closedRecipe)&&s.Delivered>closedDelivered)
+   if(closedShown&&!reopenShown&&s.ClosedRecipes.Contains(closedRecipe)&&s.Delivered>closedDelivered)
    {reopenShown=true;Show(DecisionLessonStep.ReopenReady,recipe:closedRecipe);return;}
    if(closedShown&&!reopenShown)return;
-   if(!riskShown)
+   if(!riskShown&&penaltiesStage)
    {
     var risk=active.Where(o=>o.AssignedChefId!=null).OrderBy(o=>o.DeadlineTick).FirstOrDefault(o=>s.Tick>o.DeadlineTick||game.Decisions?.Orders.Any(e=>e.OrderId==o.Id&&e.SlackTicks<0)==true);
     if(risk!=null){riskShown=true;orderId=risk.Id;Show(DecisionLessonStep.PaymentRisk,orderId);return;}
    }
-   if(riskShown&&orderId>0)
-   {
-    var delivered=s.Orders.FirstOrDefault(o=>o.Id==orderId&&o.Status==OrderStatus.Delivered&&o.CompletedTick>o.DeadlineTick);
-    if(delivered!=null){orderId=0;Show(DecisionLessonStep.PaymentDelivered,delivered.Id);}
-   }
+
   }
  }
 }
