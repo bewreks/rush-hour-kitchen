@@ -45,7 +45,7 @@ namespace RHK.UI
             foreach(var label in inspector.Query<Label>(className:"card-detail").ToList())if(label!=stationInfo&&label!=serviceStatus)label.style.display=DisplayStyle.None;
             serviceStatus.AddToClassList("placement-issues");
             var legend=new VisualElement {name="placement-legend"};legend.AddToClassList("placement-legend");
-            foreach(var entry in new[]{("valid",localization.Text("text.0ab1049d9bbe")),("invalid",localization.Text("text.8f4ca65e2077")),("access",localization.Text("text.4134fd77a363"))})
+            foreach(var entry in new[]{("valid","Место под станцию"),("invalid",localization.Text("text.8f4ca65e2077")),("access",localization.Text("text.4134fd77a363"))})
             {var line=new VisualElement();line.AddToClassList("legend-row");var swatch=new VisualElement();swatch.AddToClassList("swatch");swatch.AddToClassList(entry.Item1);line.Add(swatch);Text(line,entry.Item2,"legend-text");legend.Add(line);}
             inspector.Insert(inspector.IndexOf(placementStatus)+1,legend);
             var hint=Text(inspector,localization.Text("text.6906c20162d9"),"inspector-hint");hint.style.marginTop=StyleKeyword.Auto;

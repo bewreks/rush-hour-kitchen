@@ -16,6 +16,14 @@ def resize(name,loc,dimensions):
  o=bpy.data.objects[name];o.location=loc;o.dimensions=dimensions;bpy.context.view_layer.objects.active=o;bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
 resize('Floor foundation',(-.5,-.5,-.11),(4.16,3.16,.2));resize('Grout bed',(-.5,-.5,-.016),(4,3,.028));resize('Left wall',(-2.575,-.5,1.3),(.15,3.15,2.6));resize('Left upper trim',(-2.575,-.5,2.61),(.22,3.22,.12));resize('Rear upper trim',(-.5,1.075,2.61),(4.2,.22,.12))
 bpy.data.objects['Rear corner trim cap'].location.y=1.075;bpy.data.objects['Right corner trim'].location.x=1.575;bpy.data.objects['Right corner trim'].location.y=1.075
+# Keep the decorative window entirely in front of both permitted fridge orientations.
+# No change to room dimensions, equipment slots, working approaches or the serving socket.
+window=[o for o in scene.objects if o.type=='MESH' and o.name.startswith('Window ')]
+for o in window:o.location.y-=.55
+bpy.context.view_layer.update()
+window_bounds=[o.matrix_world@Vector(v) for o in window for v in o.bound_box]
+assert max(v.y for v in window_bounds)+.5<.35
+assert min(v.y for v in window_bounds)+.5>-1.5
 for o in scene.objects:
  if o.name.startswith(('Spice','Cylinder')):o.location.y-=1
 

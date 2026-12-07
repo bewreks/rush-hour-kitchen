@@ -8,6 +8,27 @@ namespace RHK.Tests.G4
 {
  public sealed class ManualExperimentPersistenceTests
  {
+  [TestCase(RHK.Kitchen.Contracts.StationKind.Fridge,0,4)]
+  [TestCase(RHK.Kitchen.Contracts.StationKind.Fridge,3,4)]
+  [TestCase(RHK.Kitchen.Contracts.StationKind.Assembly,0,6)]
+  [TestCase(RHK.Kitchen.Contracts.StationKind.Assembly,2,6)]
+  [TestCase(RHK.Kitchen.Contracts.StationKind.Assembly,1,0)]
+  public async System.Threading.Tasks.Task PlacementHighlightCoversWholeAllowedBody(RHK.Kitchen.Contracts.StationKind kind,int rotation,int expectedCells)
+  {
+   using var controller=new CampaignController(new MemoryCampaignRepository(),new JsonCampaignSaveCodec());var token=System.Threading.CancellationToken.None;
+   await controller.InitializeAsync(token);await controller.ExecuteAsync(new GameAction(GameActionKind.NewCampaign),token);
+   await controller.ExecuteAsync(new GameAction(GameActionKind.Navigate,page:GamePage.Kitchen),token);
+   await controller.ExecuteAsync(new GameAction(GameActionKind.DismissTutorial),token);
+   Assert.That((await controller.ExecuteAsync(new GameAction(GameActionKind.BuyEquipment,value:(int)kind),token)).Succeeded,Is.True);
+   var item=controller.Export().Checkpoint.Equipment[0];var session=controller.CurrentSession;
+   var cells=RHK.Presentation.PlacementHighlight.ValidFootprints(session.Snapshot.Layout.Width,session.Snapshot.Layout.Height,anchor=>session.PreviewPlacement(item.Id,anchor,rotation));
+   Assert.That(cells.Count,Is.EqualTo(expectedCells));
+   foreach(var slot in TutorialKitchen.Slots(item.Id,kind))if(slot.Rotation==rotation)
+   {
+    for(int y=0;y<slot.Height;y++)for(int x=0;x<slot.Width;x++)Assert.That(cells.Contains(new RHK.Core.Cell(slot.Anchor.X+x,slot.Anchor.Y+y)),Is.True);
+    Assert.That(cells.Contains(slot.Access),Is.False,"Working approach has its own blue marker");
+   }
+  }
   [Test] public async System.Threading.Tasks.Task BuyingEquipmentDoesNotReenableAcknowledgedLessonAndDeploymentShowsNextStep()
   {
    using var controller=new CampaignController(new MemoryCampaignRepository(),new JsonCampaignSaveCodec());

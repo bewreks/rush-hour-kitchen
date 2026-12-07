@@ -143,14 +143,15 @@ namespace RHK.Presentation
             }
             if(previewTransient&&previewStation!=null)RenderStation(previewStation,true);
             var selectedStation=snapshot.Shift.Stations.FirstOrDefault(s=>s.Id==snapshot.SelectedStationId);selectionOutline.gameObject.SetActive(selectedStation!=null&&previewStation==null);if(selectedStation!=null)selectionOutline.SetPositions(Outline(selectedStation));
-            string key=previewStation?.Anchor.ToString()+"/"+previewStation?.Rotation+"/"+snapshot.Page+"/"+snapshot.SelectedStationId+"/"+string.Join(";",snapshot.Shift.Stations.Select(s=>s.Id+s.Anchor+s.Rotation))+"/"+string.Join(";",snapshot.Layout.Blocked);
+            string key=previewStation?.Id+"/"+previewStation?.Anchor.ToString()+"/"+previewStation?.Rotation+"/"+snapshot.Page+"/"+snapshot.SelectedStationId+"/"+string.Join(";",snapshot.Shift.Stations.Select(s=>s.Id+s.Anchor+s.Rotation))+"/"+string.Join(";",snapshot.Layout.Blocked);
             if(key!=gridKey)
             {
                 gridKey=key;var chosen=previewStation??snapshot.Shift.Stations.FirstOrDefault(s=>s.Id==snapshot.SelectedStationId);
+                var allowed=chosen!=null&&!chosen.IsFixed?PlacementHighlight.ValidFootprints(width,height,anchor=>session.PreviewPlacement(chosen.Id,anchor,chosen.Rotation)):new HashSet<Cell>();
                 for(int y=0;y<height;y++)for(int x=0;x<width;x++)
                 {
                     var cell=new Cell(x,y);var tile=cells[x,y];bool enabled=snapshot.Page==GamePage.Kitchen&&chosen!=null&&!chosen.IsFixed&&!chosen.Contains(cell);
-                    tile.SetActive(enabled);if(enabled)tile.GetComponent<Renderer>().sharedMaterial=session.PreviewPlacement(chosen.Id,cell,chosen.Rotation).Allowed?green:red;
+                    tile.SetActive(enabled);if(enabled)tile.GetComponent<Renderer>().sharedMaterial=allowed.Contains(cell)?green:red;
                 }
             }
             foreach(var assignment in snapshot.Shift.CrewAssignments)
