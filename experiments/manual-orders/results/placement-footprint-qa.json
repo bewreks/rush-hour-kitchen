@@ -1,0 +1,87 @@
+{
+  "implementationCommit": "c0145acfcd4a78f9e3b234b2aa2f1562539096a7",
+  "editMode": {
+    "id": "2",
+    "testcasecount": "17",
+    "result": "Passed",
+    "total": "17",
+    "passed": "17",
+    "failed": "0",
+    "inconclusive": "0",
+    "skipped": "0",
+    "asserts": "0",
+    "engine-version": "3.5.0.0",
+    "clr-version": "4.0.30319.42000",
+    "start-time": "2026-12-07 09:04:22Z",
+    "end-time": "2026-12-07 09:04:22Z",
+    "duration": "0.7691292"
+  },
+  "playMode": {
+    "id": "2",
+    "testcasecount": "4",
+    "result": "Passed",
+    "total": "4",
+    "passed": "4",
+    "failed": "0",
+    "inconclusive": "0",
+    "skipped": "0",
+    "asserts": "0",
+    "engine-version": "3.5.0.0",
+    "clr-version": "4.0.30319.42000",
+    "start-time": "2026-12-07 09:04:31Z",
+    "end-time": "2026-12-07 09:04:38Z",
+    "duration": "6.9710045"
+  },
+  "window": {
+    "passed": true,
+    "windowMinY": -1.4199999570846558,
+    "windowMaxY": 0.3200000524520874,
+    "checks": [
+      {
+        "rotation": 0,
+        "overlappingTriangles": 0,
+        "clearanceM": 0.1799999475479126
+      },
+      {
+        "rotation": 3,
+        "overlappingTriangles": 0,
+        "clearanceM": 0.1799999177455902
+      }
+    ]
+  },
+  "geometry": {
+    "passed": true,
+    "clearOpeningRays": 25,
+    "floorCells": 48,
+    "tileM": 0.5
+  },
+  "builds": {
+    "baseline": {
+      "editor": "6000.3.24f1",
+      "result": "Succeeded",
+      "path": "E:\\Work\\rush-hour-kitchen\\work\\manual-order-assignment\\work\\manual-baseline-web",
+      "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+      "bytes": 100853023,
+      "seconds": 115.43709799999999,
+      "errors": 0,
+      "warnings": 0,
+      "isolatedStorageFailureHarness": false,
+      "developmentBuild": false
+    },
+    "linear": {
+      "editor": "6000.3.24f1",
+      "result": "Succeeded",
+      "path": "E:\\Work\\rush-hour-kitchen\\work\\manual-order-assignment\\work\\manual-linear-web",
+      "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+      "bytes": 100853114,
+      "seconds": 88.183353,
+      "errors": 0,
+      "warnings": 0,
+      "isolatedStorageFailureHarness": false,
+      "developmentBuild": false
+    }
+  },
+  "browser": "Existing L40 campaign resumed with three stations in place and assembly still owned on warehouse; selected assembly0 and observed full six-cell green rectangle and separated window; no station deployment committed",
+  "screenshot": "captures/full-footprint-window.jpg",
+  "httpFilesVerified": 22
+}

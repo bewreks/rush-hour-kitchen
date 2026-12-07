@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "windowMinY": -1.4199999570846558,
+  "windowMaxY": 0.3200000524520874,
+  "checks": [
+    {
+      "rotation": 0,
+      "overlappingTriangles": 0,
+      "clearanceM": 0.1799999475479126
+    },
+    {
+      "rotation": 3,
+      "overlappingTriangles": 0,
+      "clearanceM": 0.1799999177455902
+    }
+  ]
+}
