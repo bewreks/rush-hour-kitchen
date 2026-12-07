@@ -61,6 +61,7 @@ namespace RHK.Input
             if(placementUi?.EquipmentToPlaceId!=null&&!cursorPlacement)
             {
                 dragStation=placementUi.EquipmentToPlaceId;previewRotation=0;dragging=cursorPlacement=warehousePlacement=true;cursorPoint=point;cursorShift=default;
+                world.SetPlacementTarget(dragStation,previewRotation);
                 gate.FocusWorld();gate.SetDragState(true);panning=false;
             }
             if(cursorPlacement)
@@ -81,6 +82,7 @@ namespace RHK.Input
             }
             if(dragging)
             {
+                world.SetPlacementTarget(dragStation,previewRotation);
                 if((point-pressPoint).sqrMagnitude>16)moved=true;
                 if(inside&&!overUI){previewAnchor=new Cell(cell.X-offset.X,cell.Y-offset.Y);ShowPreview(session.PreviewPlacement(dragStation,previewAnchor,previewRotation));}
                 else {world.ClearPreview();lastPreview=null;placementUi?.ShowPlacementPreview(new PlacementPreview(null,false,localization.Text("text.65987ecb6d6f")));}
@@ -135,6 +137,7 @@ namespace RHK.Input
                 if(rotate.WasPressedThisFrame())previewRotation=(previewRotation+(shift.IsPressed()?3:1))%4;
                 cursorShift=new Cell(cursorShift.X+(east.WasPressedThisFrame()?1:0)-(west.WasPressedThisFrame()?1:0),cursorShift.Y+(up.WasPressedThisFrame()?1:0)-(down.WasPressedThisFrame()?1:0));
             }
+            world.SetPlacementTarget(dragStation,previewRotation);
             if(inside&&!overUI)
             {
                 var shape=session.PreviewPlacement(dragStation,cell,previewRotation).Station;
@@ -153,7 +156,7 @@ namespace RHK.Input
         public void CancelGesture(bool keepPreview=false)
         {
             dragging=false;panning=false;cursorPlacement=false;warehousePlacement=false;dragStation=null;lastPreview=null;
-            if(!keepPreview){world.ClearPreview();placementUi?.EndEquipmentPlacement();placementUi?.ShowPlacementPreview(null);}
+            if(!keepPreview){world.SetPlacementTarget(null,0);world.ClearPreview();placementUi?.EndEquipmentPlacement();placementUi?.ShowPlacementPreview(null);}
             gate.SetDragState(false);
         }
         private void Commit(GameAction action)
@@ -177,7 +180,7 @@ namespace RHK.Input
             catch(OperationCanceledException) when(disposed||lifetime.IsCancellationRequested) { }
             catch(Exception exception)
             {if(!disposed){Debug.LogException(exception);audio?.Play("ui-denied");}}
-            finally{commitPending=false;if(!disposed){world.ClearPreview();placementUi?.EndEquipmentPlacement();placementUi?.ShowPlacementPreview(null);}}
+            finally{commitPending=false;if(!disposed){world.SetPlacementTarget(null,0);world.ClearPreview();placementUi?.EndEquipmentPlacement();placementUi?.ShowPlacementPreview(null);}}
         }
         private void PlayFeedback(GameAction action,CommandResult result)
         {audio?.Play(result.Succeeded?(action.Kind==GameActionKind.RotateStation?"station-rotate":"station-place"):"ui-denied");}

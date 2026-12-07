@@ -118,6 +118,8 @@ namespace RHK.Application.Contracts
     {
         bool TryGetCell(float screenX,float screenY,out Cell cell);
         string PickStation(float screenX,float screenY);
+        // Selection outlives the cursor ghost: null ends the placement highlight.
+        void SetPlacementTarget(string stationId,int rotation);
         void ShowPreview(PlacementPreview preview);
         void ClearPreview();
     }

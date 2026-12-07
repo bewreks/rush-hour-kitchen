@@ -49,7 +49,7 @@ namespace RHK.Bootstrap
             if(prepared)return;
             ValidateAssets();
             state=session.Snapshot;session.Changed+=Changed;
-            world=new PlayableKitchenView(owner.transform,camera,session,assets);
+            world=new PlayableKitchenView(owner.transform,camera,session,assets,()=>accessibility!=null&&accessibility.LoadAccessibility().ReduceMotion);
             contactShading=camera.gameObject.AddComponent<KitchenAmbientOcclusion>();contactShading.enabled=false;
             modalBlur=camera.gameObject.AddComponent<KitchenModalBlur>();modalBlur.SetVisible(false);
             world.Root.gameObject.SetActive(false);

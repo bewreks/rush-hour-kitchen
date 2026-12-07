@@ -43,12 +43,16 @@ namespace RHK.Presentation
         private GameSnapshot current;
         private string gridKey;
         private StationPlacement previewStation;
+        private string placementTargetId;
+        private int placementTargetRotation;
+        private StationPlacement placementTargetShape;
+        private readonly ChefArrivalEffect arrivals;
         private bool previewAllowed,previewTransient;
         private readonly Dictionary<Renderer,MaterialPropertyBlock> previewOriginalBlocks=new Dictionary<Renderer,MaterialPropertyBlock>();
         private readonly MaterialPropertyBlock deniedTint=new MaterialPropertyBlock();
         private bool disposed;
         public Transform Root=>root.transform;
-        public PlayableKitchenView(Transform owner,Camera camera,IPlayableSession session,PlayableSceneAssets assets)
+        public PlayableKitchenView(Transform owner,Camera camera,IPlayableSession session,PlayableSceneAssets assets,Func<bool> reduceMotion=null)
         {
             this.camera=camera;this.session=session;this.assets=assets;
             var layout=session.Snapshot.Layout??throw new ArgumentException("A rendered layout is required.",nameof(session));
@@ -56,6 +60,7 @@ namespace RHK.Presentation
             if(!(width==8&&height==6)&&(width%10!=0||height%8!=0))throw new ArgumentException("The authored room modules cover complete 10 by 8 tile rectangles.",nameof(session));
             cells=new GameObject[width,height];
             root=new GameObject("Playable kitchen");root.transform.SetParent(owner,false);
+            arrivals=new ChefArrivalEffect(root.transform,reduceMotion);
             EnsureRoom(session.Snapshot);
             green=ColorMaterial(new Color(.12f,.62f,.32f,.28f));red=ColorMaterial(new Color(.9f,.19f,.15f,.25f));blue=ColorMaterial(new Color(.1f,.5f,.85f,.7f));selected=ColorMaterial(new Color(1f,.76f,.2f,.7f));
             accessNormal=AccessMaterial(new Color32(99,185,232,128),new Color32(29,107,152,255),2);
@@ -142,11 +147,11 @@ namespace RHK.Presentation
                 RenderStation(rendered,snapshot.Page==GamePage.Kitchen);
             }
             if(previewTransient&&previewStation!=null)RenderStation(previewStation,true);
-            var selectedStation=snapshot.Shift.Stations.FirstOrDefault(s=>s.Id==snapshot.SelectedStationId);selectionOutline.gameObject.SetActive(selectedStation!=null&&previewStation==null);if(selectedStation!=null)selectionOutline.SetPositions(Outline(selectedStation));
-            string key=previewStation?.Id+"/"+previewStation?.Anchor.ToString()+"/"+previewStation?.Rotation+"/"+snapshot.Page+"/"+snapshot.SelectedStationId+"/"+string.Join(";",snapshot.Shift.Stations.Select(s=>s.Id+s.Anchor+s.Rotation))+"/"+string.Join(";",snapshot.Layout.Blocked);
+            var selectedStation=snapshot.Shift.Stations.FirstOrDefault(s=>s.Id==snapshot.SelectedStationId);selectionOutline.gameObject.SetActive(selectedStation!=null&&previewStation==null&&placementTargetId==null);if(selectedStation!=null)selectionOutline.SetPositions(Outline(selectedStation));
+            string key=placementTargetId+"/"+placementTargetRotation+"/"+previewStation?.Id+"/"+previewStation?.Anchor.ToString()+"/"+previewStation?.Rotation+"/"+snapshot.Page+"/"+snapshot.SelectedStationId+"/"+string.Join(";",snapshot.Shift.Stations.Select(s=>s.Id+s.Anchor+s.Rotation))+"/"+string.Join(";",snapshot.Layout.Blocked);
             if(key!=gridKey)
             {
-                gridKey=key;var chosen=previewStation??snapshot.Shift.Stations.FirstOrDefault(s=>s.Id==snapshot.SelectedStationId);
+                gridKey=key;var chosen=previewStation??placementTargetShape??snapshot.Shift.Stations.FirstOrDefault(s=>s.Id==snapshot.SelectedStationId);
                 var allowed=chosen!=null&&!chosen.IsFixed?PlacementHighlight.ValidFootprints(width,height,anchor=>session.PreviewPlacement(chosen.Id,anchor,chosen.Rotation)):new HashSet<Cell>();
                 for(int y=0;y<height;y++)for(int x=0;x<width;x++)
                 {
@@ -162,7 +167,7 @@ namespace RHK.Presentation
                 {
                     if(instance!=null)UnityEngine.Object.Destroy(instance);
                     instance=WrapModel(modelId=="chef-cook"?assets.chefCook:assets.chefPrep,assignment.ChefId);chefs[assignment.ChefId]=instance;chefModels[assignment.ChefId]=modelId;
-                    var animator=instance.GetComponentInChildren<Animator>();if(animator==null)animator=instance.transform.GetChild(0).gameObject.AddComponent<Animator>();animator.runtimeAnimatorController=modelId=="chef-cook"?assets.cookAnimator:assets.prepAnimator;animator.applyRootMotion=false;
+                    var animator=instance.GetComponentInChildren<Animator>(true);if(animator==null)animator=instance.transform.GetChild(0).gameObject.AddComponent<Animator>();animator.runtimeAnimatorController=modelId=="chef-cook"?assets.cookAnimator:assets.prepAnimator;animator.applyRootMotion=false;
                 }
                 var chef=snapshot.Shift.Chefs.FirstOrDefault(c=>c.Id==assignment.ChefId);var position=chef==null?assignment.Spawn:chef.Position;
                 var task=snapshot.Shift.Tasks.FirstOrDefault(t=>t.ChefId==assignment.ChefId);
@@ -182,10 +187,11 @@ namespace RHK.Presentation
                     }
                 }
                 instance.transform.position=previousPositions.TryGetValue(assignment.ChefId,out var previous)?Vector3.Lerp(previous,world,alpha):world;
-                var controller=instance.GetComponentInChildren<Animator>();controller.speed=snapshot.Shift.PauseReasons==PauseReason.None?1:0;
+                var controller=instance.GetComponentInChildren<Animator>(true);controller.speed=snapshot.Shift.PauseReasons==PauseReason.None?1:0;
                 if(!animations.TryGetValue(assignment.ChefId,out var old)||old!=animation){controller.Play(animation,0,0);animations[assignment.ChefId]=animation;}
             }
             foreach(var id in chefs.Keys.Where(id=>!snapshot.Shift.CrewAssignments.Any(c=>c.ChefId==id)).ToArray()) {UnityEngine.Object.Destroy(chefs[id]);chefs.Remove(id);chefModels.Remove(id);animations.Remove(id);}
+            arrivals.Render(snapshot,chefs,deltaSeconds);
             foreach(var product in snapshot.Shift.Products)
             {
                 bool show=product.Location==ProductLocation.Buffer||product.Location==ProductLocation.Carried;
@@ -214,6 +220,13 @@ namespace RHK.Presentation
         }
         public IReadOnlyDictionary<string,Vector2> StationScreenPositions()
         {var result=new Dictionary<string,Vector2>();if(current!=null)foreach(var station in current.Shift.Stations){var p=camera.WorldToScreenPoint(KitchenCoordinateMapper.StationPosition(station)+Vector3.up*1.1f);if(p.z>0)result[station.Id]=new Vector2(p.x,p.y);}return result;}
+        public void SetPlacementTarget(string stationId,int rotation)
+        {
+            if(disposed||placementTargetId==stationId&&placementTargetRotation==rotation)return;
+            placementTargetId=stationId;placementTargetRotation=rotation;
+            placementTargetShape=stationId==null?null:session.PreviewPlacement(stationId,new Cell(-100,-100),rotation).Station;
+            gridKey=null;
+        }
         public void ShowPreview(PlacementPreview preview)
         {
             if(disposed||current?.Page!=GamePage.Kitchen||preview?.Station==null||preview.Station.IsFixed)return;
@@ -248,6 +261,7 @@ namespace RHK.Presentation
         {Vector3 Corner(float x,float y)=>new Vector3(2.5f-x*.5f,.06f,2-y*.5f);return new[]{Corner(s.Anchor.X,s.Anchor.Y),Corner(s.Anchor.X+s.Width,s.Anchor.Y),Corner(s.Anchor.X+s.Width,s.Anchor.Y+s.Height),Corner(s.Anchor.X,s.Anchor.Y+s.Height)};}
         public void ClearPreview()
         {
+            if(previewStation==null&&!previewObject.activeSelf)return;
             if(disposed)return;var id=previewStation?.Id;RestorePreviewTint();bool transient=previewTransient;previewStation=null;previewTransient=false;gridKey=null;previewObject.SetActive(false);
             if(transient&&id!=null&&!session.Snapshot.Shift.Stations.Any(s=>s.Id==id)&&stations.ContainsKey(id))
             {
@@ -258,6 +272,6 @@ namespace RHK.Presentation
             var selected=current?.Shift.Stations.FirstOrDefault(s=>s.Id==current.SelectedStationId);selectionOutline.gameObject.SetActive(selected!=null);if(selected!=null)selectionOutline.SetPositions(Outline(selected));
         }
         private void RestorePreviewTint(){foreach(var pair in previewOriginalBlocks)if(pair.Key!=null)pair.Key.SetPropertyBlock(pair.Value);previewOriginalBlocks.Clear();}
-        public void Dispose(){if(disposed)return;RestorePreviewTint();disposed=true;root.SetActive(false);UnityEngine.Object.Destroy(root);foreach(var material in materials)UnityEngine.Object.Destroy(material);foreach(var texture in textures)UnityEngine.Object.Destroy(texture);foreach(var mesh in ownedMeshes)UnityEngine.Object.Destroy(mesh);}
+        public void Dispose(){if(disposed)return;RestorePreviewTint();arrivals.Dispose();disposed=true;root.SetActive(false);UnityEngine.Object.Destroy(root);foreach(var material in materials)UnityEngine.Object.Destroy(material);foreach(var texture in textures)UnityEngine.Object.Destroy(texture);foreach(var mesh in ownedMeshes)UnityEngine.Object.Destroy(mesh);}
     }
 }

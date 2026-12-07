@@ -205,7 +205,7 @@ namespace RHK.Tests.G3
             var chef = view.Root.Find("anya");
             Assert.That(chef.position.x, Is.EqualTo(1f).Within(.001f));
             Assert.That(chef.position.z, Is.EqualTo(1.75f).Within(.001f));
-            Assert.That(chef.GetComponentInChildren<Animator>().applyRootMotion, Is.False);
+            Assert.That(chef.GetComponentInChildren<Animator>(true).applyRootMotion, Is.False);
             var position = chef.position; view.Render(state, .5f);
             Assert.That(chef.position, Is.EqualTo(position));
             Assert.That(state.Shift.Tick, Is.EqualTo(100));

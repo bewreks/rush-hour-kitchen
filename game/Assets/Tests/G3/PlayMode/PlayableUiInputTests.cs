@@ -89,6 +89,7 @@ namespace RHK.Tests.G3
         }
         private sealed class NoWorld : IPlayfieldInteraction
         {
+            public void SetPlacementTarget(string stationId,int rotation){}
             public bool TryGetCell(float x, float y, out Cell cell) { cell = default; return false; }
             public string PickStation(float x, float y) => null; public void ShowPreview(PlacementPreview preview) { } public void ClearPreview() { }
         }

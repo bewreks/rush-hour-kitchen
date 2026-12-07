@@ -187,6 +187,17 @@ namespace RHK.Tests.G3
             MouseFrame(false,false,new Vector2(120,100));session.PreviewAllowed=true;world.Cell=new Cell(6,5);MouseFrame(true,false,new Vector2(130,100));
             var action=session.Actions.Single();Assert.That(action.Kind,Is.EqualTo(GameActionKind.DeployEquipment));Assert.That(action.TargetId,Is.EqualTo("stored-prep"));Assert.That(action.Anchor,Is.EqualTo(new Cell(5,4)));Assert.That(action.Value,Is.EqualTo(1));Assert.That(action.Flag,Is.False,"The clicked location is explicit; never auto-place somewhere else.");Assert.That(gate.EquipmentToPlaceId,Is.Null);
         }
+        [Test] public void PlacementTargetExistsBeforeFirstHoverAndSurvivesLeavingTheKitchen()
+        {
+            session.Stored=true;gate.EquipmentToPlaceId="stored-prep";world.Inside=false;gate.OverUI=true;
+            MouseFrame(false,false,new Vector2(700,100));
+            Assert.That(world.HighlightId,Is.EqualTo("stored-prep"));Assert.That(world.Preview,Is.False);
+            gate.OverUI=false;world.Inside=true;MouseFrame(false,false,new Vector2(120,100));Assert.That(world.Preview,Is.True);
+            world.Inside=false;gate.OverUI=true;MouseFrame(false,false,new Vector2(700,100));
+            Assert.That(world.Preview,Is.False);Assert.That(world.HighlightId,Is.EqualTo("stored-prep"));
+            KeyboardFrame(Key.R);Assert.That(world.HighlightRotation,Is.EqualTo(1),"Rotation updates highlighted places even without a ghost");
+            KeyboardFrame();KeyboardFrame(Key.Escape);Assert.That(world.HighlightId,Is.Null);Assert.That(session.Actions,Is.Empty);
+        }
         [Test] public void EscapeLeavesAnOwnedWarehouseItemUnchangedWithoutADeploymentOrRefund()
         {
             session.Stored=true;gate.EquipmentToPlaceId="stored-prep";MouseFrame(false,false,new Vector2(100,100));KeyboardFrame(Key.Escape);
@@ -253,6 +264,8 @@ namespace RHK.Tests.G3
             public Cell Cell = new Cell(4, 4);
             public string Picked = "prep";
             public PlacementPreview LastPreview;
+            public string HighlightId;public int HighlightRotation;
+            public void SetPlacementTarget(string stationId,int rotation){HighlightId=stationId;HighlightRotation=rotation;}
             public bool TryGetCell(float x, float y, out Cell cell) { cell = Cell; return Inside; }
             public string PickStation(float x, float y) => Picked;
             public void ShowPreview(PlacementPreview preview) { Preview = true; LastPreview = preview; }

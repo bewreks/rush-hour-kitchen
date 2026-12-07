@@ -113,6 +113,7 @@ namespace RHK.Tests.G4
         private sealed class World : IPlayfieldInteraction
         {
             public Cell Cell=new Cell(4,4);public bool Preview;
+            public void SetPlacementTarget(string stationId,int rotation){}
             public bool TryGetCell(float x,float y,out Cell cell){cell=Cell;return true;}public string PickStation(float x,float y)=>"prep";
             public void ShowPreview(PlacementPreview preview){Preview=true;}public void ClearPreview(){Preview=false;}
         }
