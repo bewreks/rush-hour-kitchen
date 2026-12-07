@@ -45,5 +45,7 @@
   "beforeCapture": "captures/live-queues-and-stock-one.jpg",
   "liveUrl": "http://127.0.0.1:18767/?scrollbar=66786b5",
   "publicReleaseChanged": false,
-  "logicTests": "41 prior tests unchanged; not repeated for cosmetic-only edit"
+  "logicTests": "41 prior tests unchanged; not repeated for cosmetic-only edit",
+  "historicalSnapshot": true,
+  "supersededBy": "mentor-package-qa.json"
 }

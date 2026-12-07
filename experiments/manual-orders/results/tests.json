@@ -162,5 +162,17 @@
   {
     "name": "assignment-preview-read-only-real-session",
     "passed": true
+  },
+  {
+    "name": "stop-lesson-before-button-at-one-free-portion",
+    "passed": true
+  },
+  {
+    "name": "stop-lesson-no-shortage-no-forced-close-and-skip",
+    "passed": true
+  },
+  {
+    "name": "stock-lesson-preempts-unacknowledged-assignment-reply",
+    "passed": true
   }
 ]

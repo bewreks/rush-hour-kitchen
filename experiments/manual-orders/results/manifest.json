@@ -54,17 +54,18 @@
     "game/Assets/RushHourKitchen/UI/Resources/Fonts/SourceSans3-Regular-SDF.asset dynamic glyph cache"
   ],
   "publication": "local only; main and gh-pages unchanged",
-  "implementationCommit": "66786b5e10d900e6402c594736818e246f2157e8",
-  "targetedDotNetTestsPassed": 41,
+  "implementationCommit": "d2582e01bfa670a7a0366e9171bd1a8dedb0a390",
+  "targetedDotNetTestsPassed": 44,
   "unityEditModePassed": 11,
-  "unityPlayModePassed": 2,
+  "unityPlayModePassed": 4,
   "evidenceNote": "Simulation outcomes precede a text-only UTF-8 rejection-message fix; FailureCode, state/event hashes and rules unchanged. Final builds include the readable messages.",
-  "teachingVersion": "manual-first-shift-coach-v1",
+  "teachingVersion": "chef-mentor-v2",
   "admissionForecast": "arrival-now, append to best eligible queue; sampled at most 1 game second, invalidated on order/stage/assignment/stock changes; unassigned excluded visibly",
-  "orderPanelRedesign": "approved runtime kitchen-first queues with shared selected OrderTicket; right inspector remains 280px",
+  "orderPanelRedesign": "compact shared ticket; inline current crew names; no bottom assignment controls or detailed forecast text",
   "teachingAndAdmissionReport": "docs/MANUAL-TEACHING-AND-ADMISSION.md",
   "historicalEvidenceImplementationCommit": "4b2e35bc6c93e52ed1e0223c8e6719ec03c674a7",
   "stockScarcity": "one remaining portion / no free portions, reserved accepted stock excluded, manual stop-list",
-  "currentUiQa": "order-scrollbar-qa.json",
-  "orderScrollbars": "incoming + selected order: 8px, no arrows, green thumb/beige track; native scroll handlers"
+  "currentUiQa": "mentor-package-qa.json",
+  "orderScrollbars": "incoming + selected order: 8px, no arrows, green thumb/beige track; native scroll handlers",
+  "stopLesson": "At <=1 free portion of accepted recipe, before stop click; preempts unacknowledged intro reply; no automatic closure"
 }
