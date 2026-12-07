@@ -164,15 +164,19 @@
     "passed": true
   },
   {
-    "name": "stop-lesson-before-button-at-one-free-portion",
+    "name": "stock-alone-never-starts-stop-lesson",
     "passed": true
   },
   {
-    "name": "stop-lesson-no-shortage-no-forced-close-and-skip",
+    "name": "overload-before-burst-and-real-close",
     "passed": true
   },
   {
-    "name": "stock-lesson-preempts-unacknowledged-assignment-reply",
+    "name": "tutorial-command-policy",
+    "passed": true
+  },
+  {
+    "name": "compact-first-room-save-migration",
     "passed": true
   }
 ]

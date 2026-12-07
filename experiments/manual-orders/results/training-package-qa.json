@@ -1,0 +1,522 @@
+{
+  "implementationCommit": "03ad7c64a5b58bdc024032b00d86c4988575c74c",
+  "branch": "codex/manual-order-assignment",
+  "unity": "6000.3.24f1",
+  "dotNet": {
+    "ordinary": {
+      "passed": 45,
+      "failed": 0
+    },
+    "linear": {
+      "passed": 45,
+      "failed": 0
+    }
+  },
+  "unityTests": {
+    "unity-editmode.xml": {
+      "id": "2",
+      "testcasecount": "11",
+      "result": "Passed",
+      "total": "11",
+      "passed": "11",
+      "failed": "0",
+      "inconclusive": "0",
+      "skipped": "0",
+      "asserts": "0",
+      "engine-version": "3.5.0.0",
+      "clr-version": "4.0.30319.42000",
+      "start-time": "2026-12-07 08:30:20Z",
+      "end-time": "2026-12-07 08:30:20Z",
+      "duration": "0.6656921"
+    },
+    "coach-playmode.xml": {
+      "id": "2",
+      "testcasecount": "4",
+      "result": "Passed",
+      "total": "4",
+      "passed": "4",
+      "failed": "0",
+      "inconclusive": "0",
+      "skipped": "0",
+      "asserts": "0",
+      "engine-version": "3.5.0.0",
+      "clr-version": "4.0.30319.42000",
+      "start-time": "2026-12-07 08:35:27Z",
+      "end-time": "2026-12-07 08:35:34Z",
+      "duration": "7.35322"
+    }
+  },
+  "builds": {
+    "baseline": {
+      "editor": "6000.3.24f1",
+      "result": "Succeeded",
+      "path": "E:\\Work\\rush-hour-kitchen\\work\\manual-order-assignment\\work\\manual-baseline-web",
+      "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+      "bytes": 100850996,
+      "seconds": 152.6004796,
+      "errors": 0,
+      "warnings": 0,
+      "isolatedStorageFailureHarness": false,
+      "developmentBuild": false
+    },
+    "linear": {
+      "editor": "6000.3.24f1",
+      "result": "Succeeded",
+      "path": "E:\\Work\\rush-hour-kitchen\\work\\manual-order-assignment\\work\\manual-linear-web",
+      "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+      "bytes": 100851087,
+      "seconds": 91.55060979999999,
+      "errors": 0,
+      "warnings": 0,
+      "isolatedStorageFailureHarness": false,
+      "developmentBuild": false
+    }
+  },
+  "layouts": {
+    "ordinary": {
+      "legal": 6,
+      "policy": "immediate manual assignment, price/work queue priority; no stop-list",
+      "results": [
+        {
+          "mask": 0,
+          "onTime": 7,
+          "Delivered": 7,
+          "Lost": 3,
+          "Tick": 1667,
+          "orders": 10,
+          "placements": [
+            {
+              "id": "Fridge",
+              "x": 0,
+              "y": 4,
+              "r": 0
+            },
+            {
+              "id": "Prep",
+              "x": 0,
+              "y": 1,
+              "r": 0
+            },
+            {
+              "id": "Stove",
+              "x": 3,
+              "y": 4,
+              "r": 0
+            },
+            {
+              "id": "Assembly",
+              "x": 5,
+              "y": 1,
+              "r": 0
+            }
+          ]
+        },
+        {
+          "mask": 1,
+          "onTime": 7,
+          "Delivered": 7,
+          "Lost": 3,
+          "Tick": 1667,
+          "orders": 10,
+          "placements": [
+            {
+              "id": "Fridge",
+              "x": 0,
+              "y": 4,
+              "r": 3
+            },
+            {
+              "id": "Prep",
+              "x": 0,
+              "y": 1,
+              "r": 0
+            },
+            {
+              "id": "Stove",
+              "x": 3,
+              "y": 4,
+              "r": 0
+            },
+            {
+              "id": "Assembly",
+              "x": 5,
+              "y": 1,
+              "r": 0
+            }
+          ]
+        },
+        {
+          "mask": 2,
+          "onTime": 8,
+          "Delivered": 8,
+          "Lost": 2,
+          "Tick": 1667,
+          "orders": 10,
+          "placements": [
+            {
+              "id": "Fridge",
+              "x": 0,
+              "y": 4,
+              "r": 0
+            },
+            {
+              "id": "Prep",
+              "x": 0,
+              "y": 2,
+              "r": 0
+            },
+            {
+              "id": "Stove",
+              "x": 3,
+              "y": 4,
+              "r": 0
+            },
+            {
+              "id": "Assembly",
+              "x": 5,
+              "y": 1,
+              "r": 0
+            }
+          ]
+        },
+        {
+          "mask": 4,
+          "onTime": 8,
+          "Delivered": 8,
+          "Lost": 2,
+          "Tick": 1667,
+          "orders": 10,
+          "placements": [
+            {
+              "id": "Fridge",
+              "x": 0,
+              "y": 4,
+              "r": 0
+            },
+            {
+              "id": "Prep",
+              "x": 0,
+              "y": 1,
+              "r": 0
+            },
+            {
+              "id": "Stove",
+              "x": 3,
+              "y": 4,
+              "r": 0
+            },
+            {
+              "id": "Assembly",
+              "x": 5,
+              "y": 0,
+              "r": 2
+            }
+          ]
+        },
+        {
+          "mask": 5,
+          "onTime": 8,
+          "Delivered": 8,
+          "Lost": 2,
+          "Tick": 1667,
+          "orders": 10,
+          "placements": [
+            {
+              "id": "Fridge",
+              "x": 0,
+              "y": 4,
+              "r": 3
+            },
+            {
+              "id": "Prep",
+              "x": 0,
+              "y": 1,
+              "r": 0
+            },
+            {
+              "id": "Stove",
+              "x": 3,
+              "y": 4,
+              "r": 0
+            },
+            {
+              "id": "Assembly",
+              "x": 5,
+              "y": 0,
+              "r": 2
+            }
+          ]
+        },
+        {
+          "mask": 6,
+          "onTime": 8,
+          "Delivered": 8,
+          "Lost": 2,
+          "Tick": 1667,
+          "orders": 10,
+          "placements": [
+            {
+              "id": "Fridge",
+              "x": 0,
+              "y": 4,
+              "r": 0
+            },
+            {
+              "id": "Prep",
+              "x": 0,
+              "y": 2,
+              "r": 0
+            },
+            {
+              "id": "Stove",
+              "x": 3,
+              "y": 4,
+              "r": 0
+            },
+            {
+              "id": "Assembly",
+              "x": 5,
+              "y": 0,
+              "r": 2
+            }
+          ]
+        }
+      ]
+    },
+    "linear": {
+      "legal": 6,
+      "policy": "immediate manual assignment, price/work queue priority; no stop-list",
+      "results": [
+        {
+          "mask": 0,
+          "onTime": 6,
+          "Delivered": 9,
+          "Lost": 1,
+          "Tick": 2067,
+          "orders": 10,
+          "placements": [
+            {
+              "id": "Fridge",
+              "x": 0,
+              "y": 4,
+              "r": 0
+            },
+            {
+              "id": "Prep",
+              "x": 0,
+              "y": 1,
+              "r": 0
+            },
+            {
+              "id": "Stove",
+              "x": 3,
+              "y": 4,
+              "r": 0
+            },
+            {
+              "id": "Assembly",
+              "x": 5,
+              "y": 1,
+              "r": 0
+            }
+          ]
+        },
+        {
+          "mask": 1,
+          "onTime": 6,
+          "Delivered": 9,
+          "Lost": 1,
+          "Tick": 2067,
+          "orders": 10,
+          "placements": [
+            {
+              "id": "Fridge",
+              "x": 0,
+              "y": 4,
+              "r": 3
+            },
+            {
+              "id": "Prep",
+              "x": 0,
+              "y": 1,
+              "r": 0
+            },
+            {
+              "id": "Stove",
+              "x": 3,
+              "y": 4,
+              "r": 0
+            },
+            {
+              "id": "Assembly",
+              "x": 5,
+              "y": 1,
+              "r": 0
+            }
+          ]
+        },
+        {
+          "mask": 2,
+          "onTime": 7,
+          "Delivered": 10,
+          "Lost": 0,
+          "Tick": 2054,
+          "orders": 10,
+          "placements": [
+            {
+              "id": "Fridge",
+              "x": 0,
+              "y": 4,
+              "r": 0
+            },
+            {
+              "id": "Prep",
+              "x": 0,
+              "y": 2,
+              "r": 0
+            },
+            {
+              "id": "Stove",
+              "x": 3,
+              "y": 4,
+              "r": 0
+            },
+            {
+              "id": "Assembly",
+              "x": 5,
+              "y": 1,
+              "r": 0
+            }
+          ]
+        },
+        {
+          "mask": 4,
+          "onTime": 7,
+          "Delivered": 10,
+          "Lost": 0,
+          "Tick": 1959,
+          "orders": 10,
+          "placements": [
+            {
+              "id": "Fridge",
+              "x": 0,
+              "y": 4,
+              "r": 0
+            },
+            {
+              "id": "Prep",
+              "x": 0,
+              "y": 1,
+              "r": 0
+            },
+            {
+              "id": "Stove",
+              "x": 3,
+              "y": 4,
+              "r": 0
+            },
+            {
+              "id": "Assembly",
+              "x": 5,
+              "y": 0,
+              "r": 2
+            }
+          ]
+        },
+        {
+          "mask": 5,
+          "onTime": 6,
+          "Delivered": 10,
+          "Lost": 0,
+          "Tick": 1925,
+          "orders": 10,
+          "placements": [
+            {
+              "id": "Fridge",
+              "x": 0,
+              "y": 4,
+              "r": 3
+            },
+            {
+              "id": "Prep",
+              "x": 0,
+              "y": 1,
+              "r": 0
+            },
+            {
+              "id": "Stove",
+              "x": 3,
+              "y": 4,
+              "r": 0
+            },
+            {
+              "id": "Assembly",
+              "x": 5,
+              "y": 0,
+              "r": 2
+            }
+          ]
+        },
+        {
+          "mask": 6,
+          "onTime": 7,
+          "Delivered": 10,
+          "Lost": 0,
+          "Tick": 1896,
+          "orders": 10,
+          "placements": [
+            {
+              "id": "Fridge",
+              "x": 0,
+              "y": 4,
+              "r": 0
+            },
+            {
+              "id": "Prep",
+              "x": 0,
+              "y": 2,
+              "r": 0
+            },
+            {
+              "id": "Stove",
+              "x": 3,
+              "y": 4,
+              "r": 0
+            },
+            {
+              "id": "Assembly",
+              "x": 5,
+              "y": 0,
+              "r": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "geometry": {
+    "passed": true,
+    "clearOpeningRays": 25,
+    "floorCells": 48,
+    "tileM": 0.5
+  },
+  "browser": {
+    "url": "http://127.0.0.1:18767/?training=20261207-v4",
+    "audio": "Music and effects 0% visually verified",
+    "migration": "Existing preparation loaded in T with equipment and 220 money; paid existing cart75 and started",
+    "assignment": "Real select and inline chef actions advance lesson; acknowledgement resumes ticking",
+    "input": "Header, settings, unrelated stop-list, Space and Escape leave tutorial and tick unchanged",
+    "overload": "At tick750 before second burst: four soup portions free, one active soup; real closure retained accepted work",
+    "pause": "Manual pause preserved through risk lesson; Resume works after acknowledgement",
+    "latePayment": "Actual burger paid22/24 and explained by chef",
+    "scope": "Browser interaction verified through reopening lesson; closure and layout balance verified by full pure simulations"
+  },
+  "screenshots": [
+    "captures/live-training-order.jpg",
+    "captures/live-training-overload.jpg"
+  ],
+  "animation": "captures/mentor-arrow.gif: 24 distinct native UI frames at120ms; presenter fixture without 3D world",
+  "httpFilesVerified": 22,
+  "historical": "Previous studies and mentor-package-qa belong to previous schedule; new layout evidence is separate",
+  "publication": "Local only; main and gh-pages unchanged"
+}

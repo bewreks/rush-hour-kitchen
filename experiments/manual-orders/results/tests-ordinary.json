@@ -1,0 +1,182 @@
+[
+  {
+    "name": "role-anya-Prep",
+    "passed": true
+  },
+  {
+    "name": "role-anya-Stove",
+    "passed": true
+  },
+  {
+    "name": "role-anya-Assembly",
+    "passed": true
+  },
+  {
+    "name": "role-timur-Prep",
+    "passed": true
+  },
+  {
+    "name": "role-timur-Stove",
+    "passed": true
+  },
+  {
+    "name": "role-timur-Assembly",
+    "passed": true
+  },
+  {
+    "name": "role-sonya-Prep",
+    "passed": true
+  },
+  {
+    "name": "role-sonya-Stove",
+    "passed": true
+  },
+  {
+    "name": "role-sonya-Assembly",
+    "passed": true
+  },
+  {
+    "name": "cold-stove-whole-chain",
+    "passed": true
+  },
+  {
+    "name": "manual-no-auto-reserves",
+    "passed": true
+  },
+  {
+    "name": "pause-return-reassign-reorder-lock",
+    "passed": true
+  },
+  {
+    "name": "sequential-no-hidden-switch-shared-station",
+    "passed": true
+  },
+  {
+    "name": "deadline",
+    "passed": true
+  },
+  {
+    "name": "late-first",
+    "passed": true
+  },
+  {
+    "name": "late-half",
+    "passed": true
+  },
+  {
+    "name": "late-window-end",
+    "passed": true
+  },
+  {
+    "name": "round-small-zero",
+    "passed": true
+  },
+  {
+    "name": "old-deadline-loss",
+    "passed": true
+  },
+  {
+    "name": "late-goal-half",
+    "passed": true
+  },
+  {
+    "name": "close-delivery-first",
+    "passed": true
+  },
+  {
+    "name": "noninterruptible-expiry-and-next",
+    "passed": true
+  },
+  {
+    "name": "deterministic-replay",
+    "passed": true
+  },
+  {
+    "name": "forecast-owner-and-future-demand-blind",
+    "passed": true
+  },
+  {
+    "name": "money-overflow-and-zero-receipt",
+    "passed": true
+  },
+  {
+    "name": "upgrades-single-ceil",
+    "passed": true
+  },
+  {
+    "name": "stop-list-future-only",
+    "passed": true
+  },
+  {
+    "name": "cross-zone-assignment-and-local-stock",
+    "passed": true
+  },
+  {
+    "name": "retry-resets-manual-queues",
+    "passed": true
+  },
+  {
+    "name": "runner-assignment-preserves-active-time",
+    "passed": true
+  },
+  {
+    "name": "duplicate-assignment-command-no-double-event",
+    "passed": true
+  },
+  {
+    "name": "reassignment-unloads-waiting-queue",
+    "passed": true
+  },
+  {
+    "name": "assignment-rejection-readable-utf8",
+    "passed": true
+  },
+  {
+    "name": "forecast-does-not-read-hidden-future",
+    "passed": true
+  },
+  {
+    "name": "admission-read-only-current-queue",
+    "passed": true
+  },
+  {
+    "name": "manual-lesson-real-assignment-and-skip",
+    "passed": true
+  },
+  {
+    "name": "manual-lesson-wave-and-real-stop-reopen",
+    "passed": true
+  },
+  {
+    "name": "admission-hidden-future-independent",
+    "passed": true
+  },
+  {
+    "name": "manual-lesson-payment-only-after-real-delivery",
+    "passed": true
+  },
+  {
+    "name": "admission-one-portion-then-empty-shared-ingredient",
+    "passed": true
+  },
+  {
+    "name": "assignment-preview-read-only-real-session",
+    "passed": true
+  },
+  {
+    "name": "stock-alone-never-starts-stop-lesson",
+    "passed": true
+  },
+  {
+    "name": "overload-before-burst-and-real-close",
+    "passed": true
+  },
+  {
+    "name": "tutorial-command-policy",
+    "passed": true
+  },
+  {
+    "name": "compact-first-room-save-migration",
+    "passed": true
+  }
+]

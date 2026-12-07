@@ -54,18 +54,20 @@
     "game/Assets/RushHourKitchen/UI/Resources/Fonts/SourceSans3-Regular-SDF.asset dynamic glyph cache"
   ],
   "publication": "local only; main and gh-pages unchanged",
-  "implementationCommit": "d2582e01bfa670a7a0366e9171bd1a8dedb0a390",
-  "targetedDotNetTestsPassed": 44,
+  "implementationCommit": "03ad7c64a5b58bdc024032b00d86c4988575c74c",
+  "targetedDotNetTestsPassed": 45,
   "unityEditModePassed": 11,
   "unityPlayModePassed": 4,
-  "evidenceNote": "Simulation outcomes precede a text-only UTF-8 rejection-message fix; FailureCode, state/event hashes and rules unchanged. Final builds include the readable messages.",
-  "teachingVersion": "chef-mentor-v2",
+  "evidenceNote": "Prior study/replay outcomes are historical: new first-shift-impact-v2 changes arrivals and campaign-training-room-v4 adds early completion and compact room.",
+  "teachingVersion": "chef-mentor-v3",
   "admissionForecast": "arrival-now, append to best eligible queue; sampled at most 1 game second, invalidated on order/stage/assignment/stock changes; unassigned excluded visibly",
   "orderPanelRedesign": "compact shared ticket; inline current crew names; no bottom assignment controls or detailed forecast text",
   "teachingAndAdmissionReport": "docs/MANUAL-TEACHING-AND-ADMISSION.md",
   "historicalEvidenceImplementationCommit": "4b2e35bc6c93e52ed1e0223c8e6719ec03c674a7",
   "stockScarcity": "one remaining portion / no free portions, reserved accepted stock excluded, manual stop-list",
-  "currentUiQa": "mentor-package-qa.json",
+  "currentUiQa": "training-package-qa.json",
   "orderScrollbars": "incoming + selected order: 8px, no arrows, green thumb/beige track; native scroll handlers",
-  "stopLesson": "At <=1 free portion of accepted recipe, before stop click; preempts unacknowledged intro reply; no automatic closure"
+  "stopLesson": "Public upcoming overload, independent of low stock; real manual closure required",
+  "room": "T: 8x6 tiles, six legal full layouts, all reach goal under documented assignment policy",
+  "historicalImplementationCommit": "d2582e01bfa670a7a0366e9171bd1a8dedb0a390"
 }
