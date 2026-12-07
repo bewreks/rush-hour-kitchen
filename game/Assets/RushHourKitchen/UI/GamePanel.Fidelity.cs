@@ -71,7 +71,14 @@ namespace RHK.UI
 
             screen.Q<Label>("page-title").text=state.Campaign!=null?localization.Text("text.b21f4b69b58e", state.Campaign.ShiftNumber):localization.Text("text.41477f2aa594");
             var body=screen.Q(className:"game-body");var left=new VisualElement {name="service-kitchen-column"};left.AddToClassList("service-kitchen-column");body.Insert(0,left);left.Add(worldArea);left.Add(crewBar);left.Add(screen.Q(className:"game-footer"));
-            var condition=screen.Q("shift-condition");if(condition!=null)screen.Q(className:"game-footer").Insert(0,condition);
+            var condition=screen.Q<Label>("shift-condition");
+            if(condition!=null)
+            {
+                inspector.Insert(0,condition);condition.style.display=DisplayStyle.Flex;condition.style.flexShrink=0;condition.style.whiteSpace=WhiteSpace.Normal;
+                condition.style.fontSize=13;condition.style.unityFontStyleAndWeight=FontStyle.Bold;condition.style.color=(Color)new Color32(88,61,35,255);
+                condition.style.backgroundColor=(Color)new Color32(255,238,196,255);condition.style.paddingLeft=condition.style.paddingRight=8;condition.style.paddingTop=condition.style.paddingBottom=7;condition.style.marginBottom=8;
+                condition.style.borderTopLeftRadius=condition.style.borderTopRightRadius=condition.style.borderBottomLeftRadius=condition.style.borderBottomRightRadius=8;
+            }
             screen.Q<Label>("world-hint").text=localization.Text("text.52f881e3e965");
             var stopList=new VisualElement{name="stop-list"};stopList.AddToClassList("stop-list");actions.parent.Insert(actions.parent.IndexOf(actions),stopList);Text(stopList,localization.Text("text.a1bc0047d8fe"),"card-title");Text(stopList,localization.Text("text.6060f2420b12"),"stop-list-hint");stopList.Add(actions);inspector.Add(stopList);actions.style.flexDirection=FlexDirection.Column;actions.style.width=Length.Percent(100);
             inspector.style.minHeight=0;inspector.style.paddingTop=6;inspector.style.paddingBottom=6;

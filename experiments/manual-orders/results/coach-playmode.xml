@@ -1,55 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
-<test-run id="2" testcasecount="33" result="Passed" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:34Z" duration="8.6921303">
-  <test-suite type="TestSuite" id="1189" name="Rush Hour Kitchen" fullname="Rush Hour Kitchen" runstate="Runnable" testcasecount="146" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:34Z" duration="8.692130" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0">
+<test-run id="2" testcasecount="34" result="Passed" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:47Z" duration="9.2514525">
+  <test-suite type="TestSuite" id="1190" name="Rush Hour Kitchen" fullname="Rush Hour Kitchen" runstate="Runnable" testcasecount="147" result="Passed" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:47Z" duration="9.251453" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0">
     <properties>
       <property name="platform" value="PlayMode" />
     </properties>
-    <test-suite type="Assembly" id="1056" name="RHK.Tests.G3.PlayMode.dll" fullname="E:/Work/rush-hour-kitchen/work/manual-order-assignment/game/Library/ScriptAssemblies/RHK.Tests.G3.PlayMode.dll" runstate="Runnable" testcasecount="48" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.538262" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1056" name="RHK.Tests.G3.PlayMode.dll" fullname="E:/Work/rush-hour-kitchen/work/manual-order-assignment/game/Library/ScriptAssemblies/RHK.Tests.G3.PlayMode.dll" runstate="Runnable" testcasecount="48" result="Passed" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:39Z" duration="0.538344" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
-        <property name="_PID" value="26248" />
+        <property name="_PID" value="21840" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
         <property name="platform" value="PlayMode" />
         <property name="EditorOnly" value="False" />
       </properties>
-      <test-suite type="TestSuite" id="1057" name="RHK" fullname="RHK" runstate="Runnable" testcasecount="48" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.536332" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestSuite" id="1057" name="RHK" fullname="RHK" runstate="Runnable" testcasecount="48" result="Passed" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:39Z" duration="0.536472" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties />
-        <test-suite type="TestSuite" id="1058" name="Tests" fullname="RHK.Tests" runstate="Runnable" testcasecount="48" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.533265" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <test-suite type="TestSuite" id="1058" name="Tests" fullname="RHK.Tests" runstate="Runnable" testcasecount="48" result="Passed" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:39Z" duration="0.533485" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
           <properties />
-          <test-suite type="TestSuite" id="1059" name="G3" fullname="RHK.Tests.G3" runstate="Runnable" testcasecount="48" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.531456" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestSuite" id="1059" name="G3" fullname="RHK.Tests.G3" runstate="Runnable" testcasecount="48" result="Passed" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:39Z" duration="0.531659" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-suite type="TestFixture" id="1025" name="PlayableInputTests" fullname="RHK.Tests.G3.PlayableInputTests" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.179276" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <test-suite type="TestFixture" id="1025" name="PlayableInputTests" fullname="RHK.Tests.G3.PlayableInputTests" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:38Z" duration="0.173822" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
               <properties />
-              <test-case id="1037" name="EscapeLeavesAnOwnedWarehouseItemUnchangedWithoutADeploymentOrRefund" fullname="RHK.Tests.G3.PlayableInputTests.EscapeLeavesAnOwnedWarehouseItemUnchangedWithoutADeploymentOrRefund" methodname="EscapeLeavesAnOwnedWarehouseItemUnchangedWithoutADeploymentOrRefund" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="1742289209" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.089472" asserts="0">
+              <test-case id="1037" name="EscapeLeavesAnOwnedWarehouseItemUnchangedWithoutADeploymentOrRefund" fullname="RHK.Tests.G3.PlayableInputTests.EscapeLeavesAnOwnedWarehouseItemUnchangedWithoutADeploymentOrRefund" methodname="EscapeLeavesAnOwnedWarehouseItemUnchangedWithoutADeploymentOrRefund" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="737511238" result="Passed" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:38Z" duration="0.084515" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1026" name="G3_INPUT_001_PickingAndReleasingAStationWithoutMovingDoesNotJumpItsAnchorToTheGrabPoint" fullname="RHK.Tests.G3.PlayableInputTests.G3_INPUT_001_PickingAndReleasingAStationWithoutMovingDoesNotJumpItsAnchorToTheGrabPoint" methodname="G3_INPUT_001_PickingAndReleasingAStationWithoutMovingDoesNotJumpItsAnchorToTheGrabPoint" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="261828182" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.008081" asserts="0">
+              <test-case id="1026" name="G3_INPUT_001_PickingAndReleasingAStationWithoutMovingDoesNotJumpItsAnchorToTheGrabPoint" fullname="RHK.Tests.G3.PlayableInputTests.G3_INPUT_001_PickingAndReleasingAStationWithoutMovingDoesNotJumpItsAnchorToTheGrabPoint" methodname="G3_INPUT_001_PickingAndReleasingAStationWithoutMovingDoesNotJumpItsAnchorToTheGrabPoint" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="685616346" result="Passed" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:38Z" duration="0.006720" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1027" name="G3_INPUT_002_DragPreservesTheGrabOffsetAndCommitsOnlyTheExactPreviewedAnchor" fullname="RHK.Tests.G3.PlayableInputTests.G3_INPUT_002_DragPreservesTheGrabOffsetAndCommitsOnlyTheExactPreviewedAnchor" methodname="G3_INPUT_002_DragPreservesTheGrabOffsetAndCommitsOnlyTheExactPreviewedAnchor" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="111181287" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.006098" asserts="0">
+              <test-case id="1027" name="G3_INPUT_002_DragPreservesTheGrabOffsetAndCommitsOnlyTheExactPreviewedAnchor" fullname="RHK.Tests.G3.PlayableInputTests.G3_INPUT_002_DragPreservesTheGrabOffsetAndCommitsOnlyTheExactPreviewedAnchor" methodname="G3_INPUT_002_DragPreservesTheGrabOffsetAndCommitsOnlyTheExactPreviewedAnchor" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="1466812130" result="Passed" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:38Z" duration="0.007193" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1028" name="G3_INPUT_003_DeniedInsideDropReportsExactAttemptWhileUIOrOutsideCancelNeverSendPlacement" fullname="RHK.Tests.G3.PlayableInputTests.G3_INPUT_003_DeniedInsideDropReportsExactAttemptWhileUIOrOutsideCancelNeverSendPlacement" methodname="G3_INPUT_003_DeniedInsideDropReportsExactAttemptWhileUIOrOutsideCancelNeverSendPlacement" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="1471529228" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.007604" asserts="0">
+              <test-case id="1028" name="G3_INPUT_003_DeniedInsideDropReportsExactAttemptWhileUIOrOutsideCancelNeverSendPlacement" fullname="RHK.Tests.G3.PlayableInputTests.G3_INPUT_003_DeniedInsideDropReportsExactAttemptWhileUIOrOutsideCancelNeverSendPlacement" methodname="G3_INPUT_003_DeniedInsideDropReportsExactAttemptWhileUIOrOutsideCancelNeverSendPlacement" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="492965672" result="Passed" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:38Z" duration="0.007315" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1029" name="G3_INPUT_004_DragReleaseFrameCannotLeakWheelOrRightButtonToCamera" fullname="RHK.Tests.G3.PlayableInputTests.G3_INPUT_004_DragReleaseFrameCannotLeakWheelOrRightButtonToCamera" methodname="G3_INPUT_004_DragReleaseFrameCannotLeakWheelOrRightButtonToCamera" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="1193241408" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.007746" asserts="0">
+              <test-case id="1029" name="G3_INPUT_004_DragReleaseFrameCannotLeakWheelOrRightButtonToCamera" fullname="RHK.Tests.G3.PlayableInputTests.G3_INPUT_004_DragReleaseFrameCannotLeakWheelOrRightButtonToCamera" methodname="G3_INPUT_004_DragReleaseFrameCannotLeakWheelOrRightButtonToCamera" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="3894971" result="Passed" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:38Z" duration="0.005993" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1030" name="G3_INPUT_005_RotationIsOneShotShiftReversesAndTextOrSystemModifiersOwnTheirKeys" fullname="RHK.Tests.G3.PlayableInputTests.G3_INPUT_005_RotationIsOneShotShiftReversesAndTextOrSystemModifiersOwnTheirKeys" methodname="G3_INPUT_005_RotationIsOneShotShiftReversesAndTextOrSystemModifiersOwnTheirKeys" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="687245349" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.008314" asserts="0">
+              <test-case id="1030" name="G3_INPUT_005_RotationIsOneShotShiftReversesAndTextOrSystemModifiersOwnTheirKeys" fullname="RHK.Tests.G3.PlayableInputTests.G3_INPUT_005_RotationIsOneShotShiftReversesAndTextOrSystemModifiersOwnTheirKeys" methodname="G3_INPUT_005_RotationIsOneShotShiftReversesAndTextOrSystemModifiersOwnTheirKeys" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="1931304882" result="Passed" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:38Z" duration="0.009484" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
@@ -60,7 +60,7 @@ RHK_INPUT_KEY frame=11 key=R capture=False modal=False pending=False dragging=Fa
 RHK_INPUT_KEY frame=11 key=R capture=True modal=False pending=False dragging=False page=Kitchen station=prep anchor=3,3 rotation=0
 ]]></output>
               </test-case>
-              <test-case id="1031" name="G3_INPUT_006_ArrowKeysUseLogicalCellsAndServiceDigitsDoNotSelectPeople" fullname="RHK.Tests.G3.PlayableInputTests.G3_INPUT_006_ArrowKeysUseLogicalCellsAndServiceDigitsDoNotSelectPeople" methodname="G3_INPUT_006_ArrowKeysUseLogicalCellsAndServiceDigitsDoNotSelectPeople" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="181678994" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.008558" asserts="0">
+              <test-case id="1031" name="G3_INPUT_006_ArrowKeysUseLogicalCellsAndServiceDigitsDoNotSelectPeople" fullname="RHK.Tests.G3.PlayableInputTests.G3_INPUT_006_ArrowKeysUseLogicalCellsAndServiceDigitsDoNotSelectPeople" methodname="G3_INPUT_006_ArrowKeysUseLogicalCellsAndServiceDigitsDoNotSelectPeople" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="408659511" result="Passed" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:38Z" duration="0.009927" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
@@ -69,7 +69,7 @@ RHK_INPUT_KEY frame=11 key=R capture=True modal=False pending=False dragging=Fal
 RHK_INPUT_KEY frame=11 key=Up capture=False modal=False pending=False dragging=False page=Kitchen station=prep anchor=3,3 rotation=0
 ]]></output>
               </test-case>
-              <test-case id="1032" name="G3_INPUT_007_UIAndModalBlockSceneAndCameraAndCancelHeldGestures" fullname="RHK.Tests.G3.PlayableInputTests.G3_INPUT_007_UIAndModalBlockSceneAndCameraAndCancelHeldGestures" methodname="G3_INPUT_007_UIAndModalBlockSceneAndCameraAndCancelHeldGestures" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="1555043460" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.005717" asserts="0">
+              <test-case id="1032" name="G3_INPUT_007_UIAndModalBlockSceneAndCameraAndCancelHeldGestures" fullname="RHK.Tests.G3.PlayableInputTests.G3_INPUT_007_UIAndModalBlockSceneAndCameraAndCancelHeldGestures" methodname="G3_INPUT_007_UIAndModalBlockSceneAndCameraAndCancelHeldGestures" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="896768334" result="Passed" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:38Z" duration="0.005993" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
@@ -77,19 +77,19 @@ RHK_INPUT_KEY frame=11 key=Up capture=False modal=False pending=False dragging=F
                 <output><![CDATA[RHK_INPUT_KEY frame=11 key=R capture=False modal=True pending=False dragging=False page=Kitchen station=prep anchor=3,3 rotation=0
 ]]></output>
               </test-case>
-              <test-case id="1033" name="G3_INPUT_008_DisposeUnbindsTheReaderAndClearsItsPreviewWithoutASecondCommand" fullname="RHK.Tests.G3.PlayableInputTests.G3_INPUT_008_DisposeUnbindsTheReaderAndClearsItsPreviewWithoutASecondCommand" methodname="G3_INPUT_008_DisposeUnbindsTheReaderAndClearsItsPreviewWithoutASecondCommand" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="1152468881" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.006575" asserts="0">
+              <test-case id="1033" name="G3_INPUT_008_DisposeUnbindsTheReaderAndClearsItsPreviewWithoutASecondCommand" fullname="RHK.Tests.G3.PlayableInputTests.G3_INPUT_008_DisposeUnbindsTheReaderAndClearsItsPreviewWithoutASecondCommand" methodname="G3_INPUT_008_DisposeUnbindsTheReaderAndClearsItsPreviewWithoutASecondCommand" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="1917899357" result="Passed" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:38Z" duration="0.006606" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1034" name="InvalidDropKeepsRedPreviewUntilCorrectedAndConfirmedOrEscaped" fullname="RHK.Tests.G3.PlayableInputTests.InvalidDropKeepsRedPreviewUntilCorrectedAndConfirmedOrEscaped" methodname="InvalidDropKeepsRedPreviewUntilCorrectedAndConfirmedOrEscaped" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="2051502678" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.006830" asserts="0">
+              <test-case id="1034" name="InvalidDropKeepsRedPreviewUntilCorrectedAndConfirmedOrEscaped" fullname="RHK.Tests.G3.PlayableInputTests.InvalidDropKeepsRedPreviewUntilCorrectedAndConfirmedOrEscaped" methodname="InvalidDropKeepsRedPreviewUntilCorrectedAndConfirmedOrEscaped" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="164366946" result="Passed" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:38Z" duration="0.005409" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1036" name="PlacementTargetExistsBeforeFirstHoverAndSurvivesLeavingTheKitchen" fullname="RHK.Tests.G3.PlayableInputTests.PlacementTargetExistsBeforeFirstHoverAndSurvivesLeavingTheKitchen" methodname="PlacementTargetExistsBeforeFirstHoverAndSurvivesLeavingTheKitchen" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="1313588689" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.005640" asserts="0">
+              <test-case id="1036" name="PlacementTargetExistsBeforeFirstHoverAndSurvivesLeavingTheKitchen" fullname="RHK.Tests.G3.PlayableInputTests.PlacementTargetExistsBeforeFirstHoverAndSurvivesLeavingTheKitchen" methodname="PlacementTargetExistsBeforeFirstHoverAndSurvivesLeavingTheKitchen" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="1910314527" result="Passed" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:38Z" duration="0.006965" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
@@ -97,7 +97,7 @@ RHK_INPUT_KEY frame=11 key=Up capture=False modal=False pending=False dragging=F
                 <output><![CDATA[RHK_INPUT_KEY frame=11 key=R capture=False modal=False pending=False dragging=True page=Kitchen station=prep anchor=3,3 rotation=0
 ]]></output>
               </test-case>
-              <test-case id="1035" name="WarehousePlacementFollowsCursorRotatesAndCommitsOnlyOnAnAllowedClick" fullname="RHK.Tests.G3.PlayableInputTests.WarehousePlacementFollowsCursorRotatesAndCommitsOnlyOnAnAllowedClick" methodname="WarehousePlacementFollowsCursorRotatesAndCommitsOnlyOnAnAllowedClick" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="732181046" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.007736" asserts="0">
+              <test-case id="1035" name="WarehousePlacementFollowsCursorRotatesAndCommitsOnlyOnAnAllowedClick" fullname="RHK.Tests.G3.PlayableInputTests.WarehousePlacementFollowsCursorRotatesAndCommitsOnlyOnAnAllowedClick" methodname="WarehousePlacementFollowsCursorRotatesAndCommitsOnlyOnAnAllowedClick" classname="RHK.Tests.G3.PlayableInputTests" runstate="Runnable" seed="1543915053" result="Passed" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:38Z" duration="0.007287" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
@@ -106,9 +106,9 @@ RHK_INPUT_KEY frame=11 key=Up capture=False modal=False pending=False dragging=F
 ]]></output>
               </test-case>
             </test-suite>
-            <test-suite type="TestFixture" id="1044" name="PlayableWorldTests" fullname="RHK.Tests.G3.PlayableWorldTests" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.345932" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <test-suite type="TestFixture" id="1044" name="PlayableWorldTests" fullname="RHK.Tests.G3.PlayableWorldTests" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:39Z" duration="0.351704" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
               <properties />
-              <test-case id="1045" name="ContactShadingDarkensContactsWithoutDarkeningEmptyViewportOrChangingCameraOwnership" fullname="RHK.Tests.G3.PlayableWorldTests.ContactShadingDarkensContactsWithoutDarkeningEmptyViewportOrChangingCameraOwnership" methodname="ContactShadingDarkensContactsWithoutDarkeningEmptyViewportOrChangingCameraOwnership" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="40830772" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.127104" asserts="0">
+              <test-case id="1045" name="ContactShadingDarkensContactsWithoutDarkeningEmptyViewportOrChangingCameraOwnership" fullname="RHK.Tests.G3.PlayableWorldTests.ContactShadingDarkensContactsWithoutDarkeningEmptyViewportOrChangingCameraOwnership" methodname="ContactShadingDarkensContactsWithoutDarkeningEmptyViewportOrChangingCameraOwnership" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="1361163890" result="Passed" start-time="2026-12-07 12:32:38Z" end-time="2026-12-07 12:32:39Z" duration="0.128635" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
@@ -117,70 +117,70 @@ RHK_INPUT_KEY frame=11 key=Up capture=False modal=False pending=False dragging=F
                 <output><![CDATA[OnRenderImage() possibly didn't write anything to the destination texture!
 ]]></output>
               </test-case>
-              <test-case id="1046" name="ContactShadingHandlesLdrMsaaAndAnAsymmetricViewport" fullname="RHK.Tests.G3.PlayableWorldTests.ContactShadingHandlesLdrMsaaAndAnAsymmetricViewport" methodname="ContactShadingHandlesLdrMsaaAndAnAsymmetricViewport" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="1220349186" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.034425" asserts="0">
+              <test-case id="1046" name="ContactShadingHandlesLdrMsaaAndAnAsymmetricViewport" fullname="RHK.Tests.G3.PlayableWorldTests.ContactShadingHandlesLdrMsaaAndAnAsymmetricViewport" methodname="ContactShadingHandlesLdrMsaaAndAnAsymmetricViewport" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="1034478964" result="Passed" start-time="2026-12-07 12:32:39Z" end-time="2026-12-07 12:32:39Z" duration="0.035457" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1047" name="DragPreviewMovesActualModelAndApproachAcrossRenderAndCancellationRestoresCommittedPose" fullname="RHK.Tests.G3.PlayableWorldTests.DragPreviewMovesActualModelAndApproachAcrossRenderAndCancellationRestoresCommittedPose" methodname="DragPreviewMovesActualModelAndApproachAcrossRenderAndCancellationRestoresCommittedPose" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="456533595" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.030922" asserts="0">
+              <test-case id="1047" name="DragPreviewMovesActualModelAndApproachAcrossRenderAndCancellationRestoresCommittedPose" fullname="RHK.Tests.G3.PlayableWorldTests.DragPreviewMovesActualModelAndApproachAcrossRenderAndCancellationRestoresCommittedPose" methodname="DragPreviewMovesActualModelAndApproachAcrossRenderAndCancellationRestoresCommittedPose" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="860311077" result="Passed" start-time="2026-12-07 12:32:39Z" end-time="2026-12-07 12:32:39Z" duration="0.031134" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1048" name="G3_WORLD_001_ActualMeshesFitWholeTilesAtAllFourRotationsAndHatchStaysInWall" fullname="RHK.Tests.G3.PlayableWorldTests.G3_WORLD_001_ActualMeshesFitWholeTilesAtAllFourRotationsAndHatchStaysInWall" methodname="G3_WORLD_001_ActualMeshesFitWholeTilesAtAllFourRotationsAndHatchStaysInWall" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="1886579896" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.027485" asserts="0">
+              <test-case id="1048" name="G3_WORLD_001_ActualMeshesFitWholeTilesAtAllFourRotationsAndHatchStaysInWall" fullname="RHK.Tests.G3.PlayableWorldTests.G3_WORLD_001_ActualMeshesFitWholeTilesAtAllFourRotationsAndHatchStaysInWall" methodname="G3_WORLD_001_ActualMeshesFitWholeTilesAtAllFourRotationsAndHatchStaysInWall" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="1867932738" result="Passed" start-time="2026-12-07 12:32:39Z" end-time="2026-12-07 12:32:39Z" duration="0.028908" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1050" name="G3_WORLD_002_ApproachArrowIsCardinalAndEntirelyInsideItsOwnCell" fullname="RHK.Tests.G3.PlayableWorldTests.G3_WORLD_002_ApproachArrowIsCardinalAndEntirelyInsideItsOwnCell" methodname="G3_WORLD_002_ApproachArrowIsCardinalAndEntirelyInsideItsOwnCell" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="1339967212" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.027032" asserts="0">
+              <test-case id="1050" name="G3_WORLD_002_ApproachArrowIsCardinalAndEntirelyInsideItsOwnCell" fullname="RHK.Tests.G3.PlayableWorldTests.G3_WORLD_002_ApproachArrowIsCardinalAndEntirelyInsideItsOwnCell" methodname="G3_WORLD_002_ApproachArrowIsCardinalAndEntirelyInsideItsOwnCell" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="1621984624" result="Passed" start-time="2026-12-07 12:32:39Z" end-time="2026-12-07 12:32:39Z" duration="0.027922" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1051" name="G3_WORLD_003_RayHitsAgreeWithFloorCellsAndActualStationMeshes" fullname="RHK.Tests.G3.PlayableWorldTests.G3_WORLD_003_RayHitsAgreeWithFloorCellsAndActualStationMeshes" methodname="G3_WORLD_003_RayHitsAgreeWithFloorCellsAndActualStationMeshes" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="96233832" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.011390" asserts="0">
+              <test-case id="1051" name="G3_WORLD_003_RayHitsAgreeWithFloorCellsAndActualStationMeshes" fullname="RHK.Tests.G3.PlayableWorldTests.G3_WORLD_003_RayHitsAgreeWithFloorCellsAndActualStationMeshes" methodname="G3_WORLD_003_RayHitsAgreeWithFloorCellsAndActualStationMeshes" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="1459497387" result="Passed" start-time="2026-12-07 12:32:39Z" end-time="2026-12-07 12:32:39Z" duration="0.011620" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1052" name="G3_WORLD_004_FractionalPathUsesReadModelOnlyAndDisposeDestroysOwnedViews" fullname="RHK.Tests.G3.PlayableWorldTests.G3_WORLD_004_FractionalPathUsesReadModelOnlyAndDisposeDestroysOwnedViews" methodname="G3_WORLD_004_FractionalPathUsesReadModelOnlyAndDisposeDestroysOwnedViews" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="990413900" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.009922" asserts="0">
+              <test-case id="1052" name="G3_WORLD_004_FractionalPathUsesReadModelOnlyAndDisposeDestroysOwnedViews" fullname="RHK.Tests.G3.PlayableWorldTests.G3_WORLD_004_FractionalPathUsesReadModelOnlyAndDisposeDestroysOwnedViews" methodname="G3_WORLD_004_FractionalPathUsesReadModelOnlyAndDisposeDestroysOwnedViews" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="1709905328" result="Passed" start-time="2026-12-07 12:32:39Z" end-time="2026-12-07 12:32:39Z" duration="0.010132" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1053" name="G3_WORLD_005_PlacementOverlayIsAboveTheActualImportedFloorSurface" fullname="RHK.Tests.G3.PlayableWorldTests.G3_WORLD_005_PlacementOverlayIsAboveTheActualImportedFloorSurface" methodname="G3_WORLD_005_PlacementOverlayIsAboveTheActualImportedFloorSurface" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="1407849935" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.013059" asserts="0">
+              <test-case id="1053" name="G3_WORLD_005_PlacementOverlayIsAboveTheActualImportedFloorSurface" fullname="RHK.Tests.G3.PlayableWorldTests.G3_WORLD_005_PlacementOverlayIsAboveTheActualImportedFloorSurface" methodname="G3_WORLD_005_PlacementOverlayIsAboveTheActualImportedFloorSurface" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="22249273" result="Passed" start-time="2026-12-07 12:32:39Z" end-time="2026-12-07 12:32:39Z" duration="0.013156" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1049" name="V2_WORLD_001_ApproachPatternMatchesReferenceTransparencyAndHasAFilledArrowhead" fullname="RHK.Tests.G3.PlayableWorldTests.V2_WORLD_001_ApproachPatternMatchesReferenceTransparencyAndHasAFilledArrowhead" methodname="V2_WORLD_001_ApproachPatternMatchesReferenceTransparencyAndHasAFilledArrowhead" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="1669212161" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.037302" asserts="0">
+              <test-case id="1049" name="V2_WORLD_001_ApproachPatternMatchesReferenceTransparencyAndHasAFilledArrowhead" fullname="RHK.Tests.G3.PlayableWorldTests.V2_WORLD_001_ApproachPatternMatchesReferenceTransparencyAndHasAFilledArrowhead" methodname="V2_WORLD_001_ApproachPatternMatchesReferenceTransparencyAndHasAFilledArrowhead" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="861779944" result="Passed" start-time="2026-12-07 12:32:39Z" end-time="2026-12-07 12:32:39Z" duration="0.037716" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1054" name="V2_WORLD_002_RetiredProductsCannotRemainVisibleInANewPlanOrAttempt" fullname="RHK.Tests.G3.PlayableWorldTests.V2_WORLD_002_RetiredProductsCannotRemainVisibleInANewPlanOrAttempt" methodname="V2_WORLD_002_RetiredProductsCannotRemainVisibleInANewPlanOrAttempt" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="1819664255" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.017166" asserts="0">
+              <test-case id="1054" name="V2_WORLD_002_RetiredProductsCannotRemainVisibleInANewPlanOrAttempt" fullname="RHK.Tests.G3.PlayableWorldTests.V2_WORLD_002_RetiredProductsCannotRemainVisibleInANewPlanOrAttempt" methodname="V2_WORLD_002_RetiredProductsCannotRemainVisibleInANewPlanOrAttempt" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="1001378687" result="Passed" start-time="2026-12-07 12:32:39Z" end-time="2026-12-07 12:32:39Z" duration="0.016708" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1055" name="WarehouseGhostIsVisualOnlyAndDeniedTintRestoresWithoutLeakingAModel" fullname="RHK.Tests.G3.PlayableWorldTests.WarehouseGhostIsVisualOnlyAndDeniedTintRestoresWithoutLeakingAModel" methodname="WarehouseGhostIsVisualOnlyAndDeniedTintRestoresWithoutLeakingAModel" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="230936354" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:26Z" duration="0.005469" asserts="0">
+              <test-case id="1055" name="WarehouseGhostIsVisualOnlyAndDeniedTintRestoresWithoutLeakingAModel" fullname="RHK.Tests.G3.PlayableWorldTests.WarehouseGhostIsVisualOnlyAndDeniedTintRestoresWithoutLeakingAModel" methodname="WarehouseGhostIsVisualOnlyAndDeniedTintRestoresWithoutLeakingAModel" classname="RHK.Tests.G3.PlayableWorldTests" runstate="Runnable" seed="546492303" result="Passed" start-time="2026-12-07 12:32:39Z" end-time="2026-12-07 12:32:39Z" duration="0.005501" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
@@ -192,127 +192,141 @@ RHK_INPUT_KEY frame=11 key=Up capture=False modal=False pending=False dragging=F
         </test-suite>
       </test-suite>
     </test-suite>
-    <test-suite type="Assembly" id="1125" name="RHK.Tests.G4.PlayMode.dll" fullname="E:/Work/rush-hour-kitchen/work/manual-order-assignment/game/Library/ScriptAssemblies/RHK.Tests.G4.PlayMode.dll" runstate="Runnable" testcasecount="58" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:34Z" duration="8.141892" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1126" name="RHK.Tests.G4.PlayMode.dll" fullname="E:/Work/rush-hour-kitchen/work/manual-order-assignment/game/Library/ScriptAssemblies/RHK.Tests.G4.PlayMode.dll" runstate="Runnable" testcasecount="59" result="Passed" start-time="2026-12-07 12:32:39Z" end-time="2026-12-07 12:32:47Z" duration="8.700979" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
-        <property name="_PID" value="26248" />
+        <property name="_PID" value="21840" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
         <property name="platform" value="PlayMode" />
         <property name="EditorOnly" value="False" />
       </properties>
-      <test-suite type="TestSuite" id="1126" name="RHK" fullname="RHK" runstate="Runnable" testcasecount="58" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:34Z" duration="8.141401" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestSuite" id="1127" name="RHK" fullname="RHK" runstate="Runnable" testcasecount="59" result="Passed" start-time="2026-12-07 12:32:39Z" end-time="2026-12-07 12:32:47Z" duration="8.700470" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties />
-        <test-suite type="TestSuite" id="1127" name="Tests" fullname="RHK.Tests" runstate="Runnable" testcasecount="58" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:34Z" duration="8.140922" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <test-suite type="TestSuite" id="1128" name="Tests" fullname="RHK.Tests" runstate="Runnable" testcasecount="59" result="Passed" start-time="2026-12-07 12:32:39Z" end-time="2026-12-07 12:32:47Z" duration="8.699988" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
           <properties />
-          <test-suite type="TestSuite" id="1128" name="G4" fullname="RHK.Tests.G4" runstate="Runnable" testcasecount="58" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:34Z" duration="8.138796" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestSuite" id="1129" name="G4" fullname="RHK.Tests.G4" runstate="Runnable" testcasecount="59" result="Passed" start-time="2026-12-07 12:32:39Z" end-time="2026-12-07 12:32:47Z" duration="8.699473" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-suite type="TestFixture" id="1063" name="CampaignPanelTests" fullname="RHK.Tests.G4.CampaignPanelTests" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" testcasecount="46" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:33Z" duration="7.199538" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <test-suite type="TestFixture" id="1063" name="CampaignPanelTests" fullname="RHK.Tests.G4.CampaignPanelTests" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" testcasecount="47" result="Passed" start-time="2026-12-07 12:32:39Z" end-time="2026-12-07 12:32:47Z" duration="7.750280" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
               <properties />
-              <test-case id="1073" name="FirstCrewIsReadOnlyAndSecondCrewLessonIsInline" fullname="RHK.Tests.G4.CampaignPanelTests.FirstCrewIsReadOnlyAndSecondCrewLessonIsInline" methodname="FirstCrewIsReadOnlyAndSecondCrewLessonIsInline" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="907096698" result="Passed" start-time="2026-12-07 12:03:26Z" end-time="2026-12-07 12:03:27Z" duration="1.167049" asserts="0">
+              <test-case id="1074" name="FirstCrewIsReadOnlyAndSecondCrewLessonIsInline" fullname="RHK.Tests.G4.CampaignPanelTests.FirstCrewIsReadOnlyAndSecondCrewLessonIsInline" methodname="FirstCrewIsReadOnlyAndSecondCrewLessonIsInline" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="1969593592" result="Passed" start-time="2026-12-07 12:32:39Z" end-time="2026-12-07 12:32:40Z" duration="1.171860" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
-                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=81 target=Button/home#-1057757696 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Kitchen
-RHK_PANEL_FOCUS_IN frame=83 target=Button/home#-466928640 related=null focus=null world=VisualElement/world-area#1560042056 modal=False capture=False keyboardFrame=-1 page=MainMenu
-RHK_PANEL_FOCUS_OUT frame=83 target=Button/home#-466928640 related=null focus=Button/home#-466928640 world=VisualElement/world-area#-1375998320 modal=False capture=True keyboardFrame=-1 page=MainMenu
-RHK_PANEL_FOCUS_IN frame=84 target=Button/home#-597859248 related=null focus=null world=VisualElement/world-area#-1375998320 modal=True capture=False keyboardFrame=-1 page=Kitchen
-RHK_PANEL_FOCUS_OUT frame=84 target=Button/home#-597859248 related=null focus=Button/home#-597859248 world=VisualElement/world-area#-1795376496 modal=True capture=True keyboardFrame=-1 page=Kitchen
-RHK_PANEL_FOCUS_IN frame=86 target=Button/loading-cancel#2003605072 related=null focus=null world=VisualElement/world-area#-1795376496 modal=True capture=True keyboardFrame=86 page=Kitchen
-RHK_PANEL_FOCUS_OUT frame=86 target=Button/loading-cancel#2003605072 related=Button/chef-anya#1875894352 focus=Button/loading-cancel#2003605072 world=VisualElement/world-area#-1795376496 modal=True capture=True keyboardFrame=86 page=Kitchen
-RHK_PANEL_FOCUS_IN frame=86 target=Button/chef-anya#1875894352 related=Button/loading-cancel#2003605072 focus=Button/loading-cancel#2003605072 world=VisualElement/world-area#-1795376496 modal=True capture=True keyboardFrame=86 page=Kitchen
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=81 target=Button/home#850229800 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=83 target=Button/home#-619584512 related=null focus=null world=VisualElement/world-area#-196433336 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=83 target=Button/home#-619584512 related=null focus=Button/home#-619584512 world=VisualElement/world-area#-282660208 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=84 target=Button/home#-1470056880 related=null focus=null world=VisualElement/world-area#-282660208 modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=84 target=Button/home#-1470056880 related=null focus=Button/home#-1470056880 world=VisualElement/world-area#-2095495024 modal=True capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=86 target=Button/loading-cancel#-1674164736 related=null focus=null world=VisualElement/world-area#-2095495024 modal=True capture=True keyboardFrame=86 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=86 target=Button/loading-cancel#-1674164736 related=Button/chef-anya#1712234576 focus=Button/loading-cancel#-1674164736 world=VisualElement/world-area#-2095495024 modal=True capture=True keyboardFrame=86 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=86 target=Button/chef-anya#1712234576 related=Button/loading-cancel#-1674164736 focus=Button/loading-cancel#-1674164736 world=VisualElement/world-area#-2095495024 modal=True capture=True keyboardFrame=86 page=Kitchen
 ]]></output>
               </test-case>
-              <test-case id="1072" name="G4_UI_004_TutorialBlocksEscapeAndUsesExplicitActionsWithoutClearingOtherPauseReasons" fullname="RHK.Tests.G4.CampaignPanelTests.G4_UI_004_TutorialBlocksEscapeAndUsesExplicitActionsWithoutClearingOtherPauseReasons" methodname="G4_UI_004_TutorialBlocksEscapeAndUsesExplicitActionsWithoutClearingOtherPauseReasons" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="1831115959" result="Passed" start-time="2026-12-07 12:03:27Z" end-time="2026-12-07 12:03:28Z" duration="0.335593" asserts="0">
+              <test-case id="1073" name="G4_UI_004_TutorialBlocksEscapeAndUsesExplicitActionsWithoutClearingOtherPauseReasons" fullname="RHK.Tests.G4.CampaignPanelTests.G4_UI_004_TutorialBlocksEscapeAndUsesExplicitActionsWithoutClearingOtherPauseReasons" methodname="G4_UI_004_TutorialBlocksEscapeAndUsesExplicitActionsWithoutClearingOtherPauseReasons" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="601558687" result="Passed" start-time="2026-12-07 12:32:40Z" end-time="2026-12-07 12:32:40Z" duration="0.335233" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
-                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=90 target=Button/home#1798310480 related=null focus=null world=null modal=True capture=False keyboardFrame=-1 page=Kitchen
-RHK_PANEL_FOCUS_OUT frame=90 target=Button/home#1798310480 related=null focus=Button/home#1798310480 world=VisualElement/world-area#852315940 modal=True capture=True keyboardFrame=-1 page=Kitchen
-RHK_PANEL_FOCUS_IN frame=90 target=Button/tutorial-close#-1224563672 related=null focus=null world=VisualElement/world-area#852315940 modal=True capture=False keyboardFrame=-1 page=Kitchen
-RHK_PANEL_FOCUS_IN frame=95 target=Button/loading-cancel#2079976016 related=null focus=null world=VisualElement/world-area#852315940 modal=True capture=True keyboardFrame=95 page=Kitchen
-RHK_PANEL_FOCUS_OUT frame=95 target=Button/loading-cancel#2079976016 related=null focus=Button/loading-cancel#2079976016 world=VisualElement/world-area#852315940 modal=True capture=True keyboardFrame=95 page=Kitchen
-RHK_PANEL_FOCUS_IN frame=96 target=Button/tutorial-close#1440089600 related=null focus=null world=VisualElement/world-area#852315940 modal=True capture=False keyboardFrame=95 page=Kitchen
-RHK_PANEL_FOCUS_IN frame=100 target=Button/loading-cancel#2079976016 related=null focus=null world=VisualElement/world-area#852315940 modal=True capture=True keyboardFrame=100 page=Kitchen
-RHK_PANEL_FOCUS_OUT frame=100 target=Button/loading-cancel#2079976016 related=Button/tutorial-close#-2055099352 focus=Button/loading-cancel#2079976016 world=VisualElement/world-area#852315940 modal=True capture=True keyboardFrame=100 page=Kitchen
-RHK_PANEL_FOCUS_IN frame=100 target=Button/tutorial-close#-2055099352 related=Button/loading-cancel#2079976016 focus=Button/loading-cancel#2079976016 world=VisualElement/world-area#852315940 modal=True capture=True keyboardFrame=100 page=Kitchen
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=90 target=Button/home#1036920872 related=null focus=null world=null modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=90 target=Button/home#1036920872 related=null focus=Button/home#1036920872 world=VisualElement/world-area#1443380736 modal=True capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=90 target=Button/tutorial-close#-476277720 related=null focus=null world=VisualElement/world-area#1443380736 modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=95 target=Button/loading-cancel#-1452481536 related=null focus=null world=VisualElement/world-area#1443380736 modal=True capture=True keyboardFrame=95 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=95 target=Button/loading-cancel#-1452481536 related=null focus=Button/loading-cancel#-1452481536 world=VisualElement/world-area#1443380736 modal=True capture=True keyboardFrame=95 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=96 target=Button/tutorial-close#1051500544 related=null focus=null world=VisualElement/world-area#1443380736 modal=True capture=False keyboardFrame=95 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=100 target=Button/loading-cancel#-1452481536 related=null focus=null world=VisualElement/world-area#1443380736 modal=True capture=True keyboardFrame=100 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=100 target=Button/loading-cancel#-1452481536 related=Button/tutorial-close#-1088218072 focus=Button/loading-cancel#-1452481536 world=VisualElement/world-area#1443380736 modal=True capture=True keyboardFrame=100 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=100 target=Button/tutorial-close#-1088218072 related=Button/loading-cancel#-1452481536 focus=Button/loading-cancel#-1452481536 world=VisualElement/world-area#1443380736 modal=True capture=True keyboardFrame=100 page=Kitchen
 ]]></output>
               </test-case>
-              <test-case id="1064" name="ManualExperiment_AdmissionDataAndCoach" fullname="RHK.Tests.G4.CampaignPanelTests.ManualExperiment_AdmissionDataAndCoach" methodname="ManualExperiment_AdmissionDataAndCoach" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="104340388" result="Passed" start-time="2026-12-07 12:03:28Z" end-time="2026-12-07 12:03:32Z" duration="4.233351" asserts="0">
+              <test-case id="1065" name="ManualExperiment_AdmissionDataAndCoach" fullname="RHK.Tests.G4.CampaignPanelTests.ManualExperiment_AdmissionDataAndCoach" methodname="ManualExperiment_AdmissionDataAndCoach" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="754166139" result="Passed" start-time="2026-12-07 12:32:40Z" end-time="2026-12-07 12:32:45Z" duration="4.250509" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
-                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=105 target=Button/home#-2034093528 related=null focus=null world=null modal=True capture=False keyboardFrame=-1 page=Service
-RHK_PANEL_FOCUS_OUT frame=105 target=Button/home#-2034093528 related=VisualElement/world-area#-1111954580 focus=Button/home#-2034093528 world=VisualElement/world-area#-1111954580 modal=True capture=True keyboardFrame=-1 page=Service
-RHK_PANEL_FOCUS_IN frame=105 target=VisualElement/world-area#-1111954580 related=Button/home#-2034093528 focus=Button/home#-2034093528 world=VisualElement/world-area#-1111954580 modal=True capture=True keyboardFrame=-1 page=Service
-RHK_PANEL_FOCUS_OUT frame=111 target=VisualElement/world-area#-1111954580 related=Button/priority-1#-265368024 focus=VisualElement/world-area#-1111954580 world=VisualElement/world-area#-1111954580 modal=True capture=True keyboardFrame=111 page=Service
-RHK_PANEL_FOCUS_IN frame=111 target=Button/priority-1#-265368024 related=VisualElement/world-area#-1111954580 focus=VisualElement/world-area#-1111954580 world=VisualElement/world-area#-1111954580 modal=True capture=True keyboardFrame=111 page=Service
-RHK_PANEL_FOCUS_OUT frame=115 target=Button/priority-1#-265368024 related=null focus=Button/priority-1#-265368024 world=VisualElement/world-area#-1111954580 modal=True capture=True keyboardFrame=111 page=Service
-RHK_PANEL_FOCUS_IN frame=115 target=Button/close-recipe-burger#-300360152 related=null focus=null world=VisualElement/world-area#-1111954580 modal=True capture=False keyboardFrame=111 page=Service
-RHK_PANEL_FOCUS_IN frame=7462 target=Button/home#-839769008 related=null focus=null world=null modal=True capture=False keyboardFrame=-1 page=Service
-RHK_PANEL_FOCUS_OUT frame=7462 target=Button/home#-839769008 related=VisualElement/world-area#2042892068 focus=Button/home#-839769008 world=VisualElement/world-area#2042892068 modal=True capture=True keyboardFrame=-1 page=Service
-RHK_PANEL_FOCUS_IN frame=7462 target=VisualElement/world-area#2042892068 related=Button/home#-839769008 focus=Button/home#-839769008 world=VisualElement/world-area#2042892068 modal=True capture=True keyboardFrame=-1 page=Service
-RHK_PANEL_FOCUS_OUT frame=7468 target=VisualElement/world-area#2042892068 related=Button/priority-1#-606422528 focus=VisualElement/world-area#2042892068 world=VisualElement/world-area#2042892068 modal=True capture=True keyboardFrame=7468 page=Service
-RHK_PANEL_FOCUS_IN frame=7468 target=Button/priority-1#-606422528 related=VisualElement/world-area#2042892068 focus=VisualElement/world-area#2042892068 world=VisualElement/world-area#2042892068 modal=True capture=True keyboardFrame=7468 page=Service
-RHK_PANEL_FOCUS_OUT frame=7472 target=Button/priority-1#-606422528 related=null focus=Button/priority-1#-606422528 world=VisualElement/world-area#2042892068 modal=True capture=True keyboardFrame=7468 page=Service
-RHK_PANEL_FOCUS_IN frame=7472 target=Button/close-recipe-burger#-1810510336 related=null focus=null world=VisualElement/world-area#2042892068 modal=True capture=False keyboardFrame=7468 page=Service
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=105 target=Button/home#355154472 related=null focus=null world=null modal=True capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=105 target=Button/home#355154472 related=VisualElement/world-area#-883912632 focus=Button/home#355154472 world=VisualElement/world-area#-883912632 modal=True capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=105 target=VisualElement/world-area#-883912632 related=Button/home#355154472 focus=Button/home#355154472 world=VisualElement/world-area#-883912632 modal=True capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=111 target=VisualElement/world-area#-883912632 related=Button/priority-1#1551800872 focus=VisualElement/world-area#-883912632 world=VisualElement/world-area#-883912632 modal=True capture=True keyboardFrame=111 page=Service
+RHK_PANEL_FOCUS_IN frame=111 target=Button/priority-1#1551800872 related=VisualElement/world-area#-883912632 focus=VisualElement/world-area#-883912632 world=VisualElement/world-area#-883912632 modal=True capture=True keyboardFrame=111 page=Service
+RHK_PANEL_FOCUS_OUT frame=115 target=Button/priority-1#1551800872 related=null focus=Button/priority-1#1551800872 world=VisualElement/world-area#-883912632 modal=True capture=True keyboardFrame=111 page=Service
+RHK_PANEL_FOCUS_IN frame=115 target=Button/close-recipe-burger#1516808744 related=null focus=null world=VisualElement/world-area#-883912632 modal=True capture=False keyboardFrame=111 page=Service
+RHK_PANEL_FOCUS_IN frame=7218 target=Button/home#-616193496 related=null focus=null world=null modal=True capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=7218 target=Button/home#-616193496 related=VisualElement/world-area#388167680 focus=Button/home#-616193496 world=VisualElement/world-area#388167680 modal=True capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=7218 target=VisualElement/world-area#388167680 related=Button/home#-616193496 focus=Button/home#-616193496 world=VisualElement/world-area#388167680 modal=True capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=7224 target=VisualElement/world-area#388167680 related=Button/priority-1#139541544 focus=VisualElement/world-area#388167680 world=VisualElement/world-area#388167680 modal=True capture=True keyboardFrame=7224 page=Service
+RHK_PANEL_FOCUS_IN frame=7224 target=Button/priority-1#139541544 related=VisualElement/world-area#388167680 focus=VisualElement/world-area#388167680 world=VisualElement/world-area#388167680 modal=True capture=True keyboardFrame=7224 page=Service
+RHK_PANEL_FOCUS_OUT frame=7228 target=Button/priority-1#139541544 related=null focus=Button/priority-1#139541544 world=VisualElement/world-area#388167680 modal=True capture=True keyboardFrame=7224 page=Service
+RHK_PANEL_FOCUS_IN frame=7228 target=Button/close-recipe-burger#-161348568 related=null focus=null world=VisualElement/world-area#388167680 modal=True capture=False keyboardFrame=7224 page=Service
 ]]></output>
               </test-case>
-              <test-case id="1074" name="ManualExperiment_SecondStoveLessonIsOptionalAndAcknowledges" fullname="RHK.Tests.G4.CampaignPanelTests.ManualExperiment_SecondStoveLessonIsOptionalAndAcknowledges" methodname="ManualExperiment_SecondStoveLessonIsOptionalAndAcknowledges" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="5474395" result="Passed" start-time="2026-12-07 12:03:32Z" end-time="2026-12-07 12:03:32Z" duration="0.294072" asserts="0">
+              <test-case id="1064" name="ManualExperiment_DemandCountdownIsVisibleAndUpdates" fullname="RHK.Tests.G4.CampaignPanelTests.ManualExperiment_DemandCountdownIsVisibleAndUpdates" methodname="ManualExperiment_DemandCountdownIsVisibleAndUpdates" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="852581514" result="Passed" start-time="2026-12-07 12:32:45Z" end-time="2026-12-07 12:32:45Z" duration="0.492973" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
-                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=7481 target=Button/home#-1633465304 related=null focus=null world=null modal=True capture=False keyboardFrame=-1 page=Kitchen
-RHK_PANEL_FOCUS_OUT frame=7481 target=Button/home#-1633465304 related=null focus=Button/home#-1633465304 world=VisualElement/world-area#-1873580984 modal=True capture=True keyboardFrame=-1 page=Kitchen
-RHK_PANEL_FOCUS_IN frame=7481 target=Button/tutorial-close#1554117160 related=null focus=null world=VisualElement/world-area#-1873580984 modal=True capture=False keyboardFrame=-1 page=Kitchen
-RHK_PANEL_FOCUS_IN frame=7483 target=Button/loading-cancel#-727351216 related=null focus=null world=VisualElement/world-area#-1873580984 modal=True capture=True keyboardFrame=7483 page=Kitchen
-RHK_PANEL_FOCUS_OUT frame=7483 target=Button/loading-cancel#-727351216 related=null focus=Button/loading-cancel#-727351216 world=VisualElement/world-area#-1873580984 modal=True capture=True keyboardFrame=7483 page=Kitchen
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=7237 target=Button/home#1842095696 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=7237 target=Button/home#1842095696 related=VisualElement/world-area#-190330588 focus=Button/home#1842095696 world=VisualElement/world-area#-190330588 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=7237 target=VisualElement/world-area#-190330588 related=Button/home#1842095696 focus=Button/home#1842095696 world=VisualElement/world-area#-190330588 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=7244 target=Button/home#671878144 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=7244 target=Button/home#671878144 related=VisualElement/world-area#245005824 focus=Button/home#671878144 world=VisualElement/world-area#245005824 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=7244 target=VisualElement/world-area#245005824 related=Button/home#671878144 focus=Button/home#671878144 world=VisualElement/world-area#245005824 modal=False capture=True keyboardFrame=-1 page=Service
 ]]></output>
               </test-case>
-              <test-case id="1065" name="ManualExperiment_SelectOrderThenChefAndCapture" fullname="RHK.Tests.G4.CampaignPanelTests.ManualExperiment_SelectOrderThenChefAndCapture" methodname="ManualExperiment_SelectOrderThenChefAndCapture" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="525600510" result="Passed" start-time="2026-12-07 12:03:32Z" end-time="2026-12-07 12:03:33Z" duration="1.145073" asserts="0">
+              <test-case id="1075" name="ManualExperiment_SecondStoveLessonIsOptionalAndAcknowledges" fullname="RHK.Tests.G4.CampaignPanelTests.ManualExperiment_SecondStoveLessonIsOptionalAndAcknowledges" methodname="ManualExperiment_SecondStoveLessonIsOptionalAndAcknowledges" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="2054215127" result="Passed" start-time="2026-12-07 12:32:45Z" end-time="2026-12-07 12:32:45Z" duration="0.292773" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
-                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=7488 target=Button/home#-1157561816 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Service
-RHK_PANEL_FOCUS_OUT frame=7488 target=Button/home#-1157561816 related=VisualElement/world-area#-391864760 focus=Button/home#-1157561816 world=VisualElement/world-area#-391864760 modal=False capture=True keyboardFrame=-1 page=Service
-RHK_PANEL_FOCUS_IN frame=7488 target=VisualElement/world-area#-391864760 related=Button/home#-1157561816 focus=Button/home#-1157561816 world=VisualElement/world-area#-391864760 modal=False capture=True keyboardFrame=-1 page=Service
-RHK_PANEL_FOCUS_IN frame=7497 target=Button/home#1835663952 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Service
-RHK_PANEL_FOCUS_OUT frame=7497 target=Button/home#1835663952 related=VisualElement/world-area#1472013676 focus=Button/home#1835663952 world=VisualElement/world-area#1472013676 modal=False capture=True keyboardFrame=-1 page=Service
-RHK_PANEL_FOCUS_IN frame=7497 target=VisualElement/world-area#1472013676 related=Button/home#1835663952 focus=Button/home#1835663952 world=VisualElement/world-area#1472013676 modal=False capture=True keyboardFrame=-1 page=Service
-RHK_PANEL_FOCUS_IN frame=7506 target=Button/home#-1012407768 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Service
-RHK_PANEL_FOCUS_OUT frame=7506 target=Button/home#-1012407768 related=VisualElement/world-area#-408127196 focus=Button/home#-1012407768 world=VisualElement/world-area#-408127196 modal=False capture=True keyboardFrame=-1 page=Service
-RHK_PANEL_FOCUS_IN frame=7506 target=VisualElement/world-area#-408127196 related=Button/home#-1012407768 focus=Button/home#-1012407768 world=VisualElement/world-area#-408127196 modal=False capture=True keyboardFrame=-1 page=Service
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=7255 target=Button/home#2034499664 related=null focus=null world=null modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=7255 target=Button/home#2034499664 related=null focus=Button/home#2034499664 world=VisualElement/world-area#-533159792 modal=True capture=True keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=7255 target=Button/tutorial-close#1698301008 related=null focus=null world=VisualElement/world-area#-533159792 modal=True capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=7257 target=Button/loading-cancel#27848784 related=null focus=null world=VisualElement/world-area#-533159792 modal=True capture=True keyboardFrame=7257 page=Kitchen
+RHK_PANEL_FOCUS_OUT frame=7257 target=Button/loading-cancel#27848784 related=null focus=Button/loading-cancel#27848784 world=VisualElement/world-area#-533159792 modal=True capture=True keyboardFrame=7257 page=Kitchen
+]]></output>
+              </test-case>
+              <test-case id="1066" name="ManualExperiment_SelectOrderThenChefAndCapture" fullname="RHK.Tests.G4.CampaignPanelTests.ManualExperiment_SelectOrderThenChefAndCapture" methodname="ManualExperiment_SelectOrderThenChefAndCapture" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="738060515" result="Passed" start-time="2026-12-07 12:32:45Z" end-time="2026-12-07 12:32:47Z" duration="1.183418" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=7262 target=Button/home#475410512 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=7262 target=Button/home#475410512 related=VisualElement/world-area#-1167075476 focus=Button/home#475410512 world=VisualElement/world-area#-1167075476 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=7262 target=VisualElement/world-area#-1167075476 related=Button/home#475410512 focus=Button/home#475410512 world=VisualElement/world-area#-1167075476 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=7271 target=Button/home#-1303501312 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=7271 target=Button/home#-1303501312 related=VisualElement/world-area#703149568 focus=Button/home#-1303501312 world=VisualElement/world-area#703149568 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=7271 target=VisualElement/world-area#703149568 related=Button/home#-1303501312 focus=Button/home#-1303501312 world=VisualElement/world-area#703149568 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=7280 target=Button/home#1803593808 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=7280 target=Button/home#1803593808 related=VisualElement/world-area#-153293532 focus=Button/home#1803593808 world=VisualElement/world-area#-153293532 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=7280 target=VisualElement/world-area#-153293532 related=Button/home#1803593808 focus=Button/home#1803593808 world=VisualElement/world-area#-153293532 modal=False capture=True keyboardFrame=-1 page=Service
 ]]></output>
               </test-case>
             </test-suite>
-            <test-suite type="TestFixture" id="1116" name="PersistentInputTests" fullname="RHK.Tests.G4.PersistentInputTests" classname="RHK.Tests.G4.PersistentInputTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-07 12:03:33Z" end-time="2026-12-07 12:03:33Z" duration="0.028146" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <test-suite type="TestFixture" id="1117" name="PersistentInputTests" fullname="RHK.Tests.G4.PersistentInputTests" classname="RHK.Tests.G4.PersistentInputTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-07 12:32:47Z" end-time="2026-12-07 12:32:47Z" duration="0.033892" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
               <properties />
-              <test-case id="1118" name="G4_INPUT_001_PersistentDragUsesTheAsyncPortAndBlocksNewGesturesUntilDurableAcknowledgement" fullname="RHK.Tests.G4.PersistentInputTests.G4_INPUT_001_PersistentDragUsesTheAsyncPortAndBlocksNewGesturesUntilDurableAcknowledgement" methodname="G4_INPUT_001_PersistentDragUsesTheAsyncPortAndBlocksNewGesturesUntilDurableAcknowledgement" classname="RHK.Tests.G4.PersistentInputTests" runstate="Runnable" seed="959324141" result="Passed" start-time="2026-12-07 12:03:33Z" end-time="2026-12-07 12:03:33Z" duration="0.010988" asserts="0">
+              <test-case id="1119" name="G4_INPUT_001_PersistentDragUsesTheAsyncPortAndBlocksNewGesturesUntilDurableAcknowledgement" fullname="RHK.Tests.G4.PersistentInputTests.G4_INPUT_001_PersistentDragUsesTheAsyncPortAndBlocksNewGesturesUntilDurableAcknowledgement" methodname="G4_INPUT_001_PersistentDragUsesTheAsyncPortAndBlocksNewGesturesUntilDurableAcknowledgement" classname="RHK.Tests.G4.PersistentInputTests" runstate="Runnable" seed="251126068" result="Passed" start-time="2026-12-07 12:32:47Z" end-time="2026-12-07 12:32:47Z" duration="0.011489" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
-                <output><![CDATA[RHK_INPUT_KEY frame=7519 key=R capture=False modal=False pending=True dragging=False page=Kitchen station=prep anchor=3,3 rotation=0
-RHK_INPUT_KEY frame=7520 key=R capture=False modal=False pending=False dragging=False page=Kitchen station=prep anchor=3,3 rotation=0
+                <output><![CDATA[RHK_INPUT_KEY frame=7293 key=R capture=False modal=False pending=True dragging=False page=Kitchen station=prep anchor=3,3 rotation=0
+RHK_INPUT_KEY frame=7294 key=R capture=False modal=False pending=False dragging=False page=Kitchen station=prep anchor=3,3 rotation=0
 ]]></output>
               </test-case>
-              <test-case id="1119" name="G4_INPUT_002_DisposeCancelsPendingCommandAndIgnoresLateAcknowledgementAudio" fullname="RHK.Tests.G4.PersistentInputTests.G4_INPUT_002_DisposeCancelsPendingCommandAndIgnoresLateAcknowledgementAudio" methodname="G4_INPUT_002_DisposeCancelsPendingCommandAndIgnoresLateAcknowledgementAudio" classname="RHK.Tests.G4.PersistentInputTests" runstate="Runnable" seed="1833024897" result="Passed" start-time="2026-12-07 12:03:33Z" end-time="2026-12-07 12:03:33Z" duration="0.005798" asserts="0">
+              <test-case id="1120" name="G4_INPUT_002_DisposeCancelsPendingCommandAndIgnoresLateAcknowledgementAudio" fullname="RHK.Tests.G4.PersistentInputTests.G4_INPUT_002_DisposeCancelsPendingCommandAndIgnoresLateAcknowledgementAudio" methodname="G4_INPUT_002_DisposeCancelsPendingCommandAndIgnoresLateAcknowledgementAudio" classname="RHK.Tests.G4.PersistentInputTests" runstate="Runnable" seed="292137605" result="Passed" start-time="2026-12-07 12:32:47Z" end-time="2026-12-07 12:32:47Z" duration="0.006158" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1117" name="G4_INPUT_003_ActualProjectUiNavigationReadsFourDirectionsAndReturnsToZeroAfterRelease" fullname="RHK.Tests.G4.PersistentInputTests.G4_INPUT_003_ActualProjectUiNavigationReadsFourDirectionsAndReturnsToZeroAfterRelease" methodname="G4_INPUT_003_ActualProjectUiNavigationReadsFourDirectionsAndReturnsToZeroAfterRelease" classname="RHK.Tests.G4.PersistentInputTests" runstate="Runnable" seed="2141919534" result="Passed" start-time="2026-12-07 12:03:33Z" end-time="2026-12-07 12:03:33Z" duration="0.009272" asserts="0">
+              <test-case id="1118" name="G4_INPUT_003_ActualProjectUiNavigationReadsFourDirectionsAndReturnsToZeroAfterRelease" fullname="RHK.Tests.G4.PersistentInputTests.G4_INPUT_003_ActualProjectUiNavigationReadsFourDirectionsAndReturnsToZeroAfterRelease" methodname="G4_INPUT_003_ActualProjectUiNavigationReadsFourDirectionsAndReturnsToZeroAfterRelease" classname="RHK.Tests.G4.PersistentInputTests" runstate="Runnable" seed="152410694" result="Passed" start-time="2026-12-07 12:32:47Z" end-time="2026-12-07 12:32:47Z" duration="0.014022" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
@@ -320,16 +334,16 @@ RHK_INPUT_KEY frame=7520 key=R capture=False modal=False pending=False dragging=
                 </properties>
               </test-case>
             </test-suite>
-            <test-suite type="TestFixture" id="1120" name="PlacementAndArrivalTests" fullname="RHK.Tests.G4.PlacementAndArrivalTests" classname="RHK.Tests.G4.PlacementAndArrivalTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-07 12:03:33Z" end-time="2026-12-07 12:03:34Z" duration="0.908289" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <test-suite type="TestFixture" id="1121" name="PlacementAndArrivalTests" fullname="RHK.Tests.G4.PlacementAndArrivalTests" classname="RHK.Tests.G4.PlacementAndArrivalTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-07 12:32:47Z" end-time="2026-12-07 12:32:47Z" duration="0.910876" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
               <properties />
-              <test-case id="1121" name="ManualExperiment_AreaPersistsWithoutGhostAndPreparationHidesChefs" fullname="RHK.Tests.G4.PlacementAndArrivalTests.ManualExperiment_AreaPersistsWithoutGhostAndPreparationHidesChefs" methodname="ManualExperiment_AreaPersistsWithoutGhostAndPreparationHidesChefs" classname="RHK.Tests.G4.PlacementAndArrivalTests" runstate="Runnable" seed="1138558535" result="Passed" start-time="2026-12-07 12:03:33Z" end-time="2026-12-07 12:03:33Z" duration="0.088209" asserts="0">
+              <test-case id="1122" name="ManualExperiment_AreaPersistsWithoutGhostAndPreparationHidesChefs" fullname="RHK.Tests.G4.PlacementAndArrivalTests.ManualExperiment_AreaPersistsWithoutGhostAndPreparationHidesChefs" methodname="ManualExperiment_AreaPersistsWithoutGhostAndPreparationHidesChefs" classname="RHK.Tests.G4.PlacementAndArrivalTests" runstate="Runnable" seed="1536924809" result="Passed" start-time="2026-12-07 12:32:47Z" end-time="2026-12-07 12:32:47Z" duration="0.094472" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
                 </properties>
               </test-case>
-              <test-case id="1122" name="ManualExperiment_ChefsAppearInSmokeOnceAndRespectReducedMotion" fullname="RHK.Tests.G4.PlacementAndArrivalTests.ManualExperiment_ChefsAppearInSmokeOnceAndRespectReducedMotion" methodname="ManualExperiment_ChefsAppearInSmokeOnceAndRespectReducedMotion" classname="RHK.Tests.G4.PlacementAndArrivalTests" runstate="Runnable" seed="924148689" result="Passed" start-time="2026-12-07 12:03:33Z" end-time="2026-12-07 12:03:34Z" duration="0.819260" asserts="0">
+              <test-case id="1123" name="ManualExperiment_ChefsAppearInSmokeOnceAndRespectReducedMotion" fullname="RHK.Tests.G4.PlacementAndArrivalTests.ManualExperiment_ChefsAppearInSmokeOnceAndRespectReducedMotion" methodname="ManualExperiment_ChefsAppearInSmokeOnceAndRespectReducedMotion" classname="RHK.Tests.G4.PlacementAndArrivalTests" runstate="Runnable" seed="1820833954" result="Passed" start-time="2026-12-07 12:32:47Z" end-time="2026-12-07 12:32:47Z" duration="0.815506" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />

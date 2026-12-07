@@ -7,7 +7,7 @@ folder = Path(__file__).resolve().parent / "results"
 tests = {}
 for variant in ("linear", "ordinary"):
     rows = json.loads((folder / f"tests-{variant}.json").read_text())
-    assert len(rows) == 55 and all(row["passed"] for row in rows)
+    assert len(rows) == 56 and all(row["passed"] for row in rows)
     tests[variant] = {"passed": len(rows), "failed": 0}
 for filename in ("unity-editmode.xml", "coach-playmode.xml"):
     result = ET.parse(folder / filename).getroot().attrib
@@ -22,7 +22,7 @@ for variant in ("baseline", "linear"):
 delivery = json.loads((folder / "local-delivery.json").read_text())
 assert len(delivery) == 22
 report = {
-    "package": "campaign-single-layout-v6",
+    "package": "wave-countdown-and-queue-lesson-v1",
     "branch": "codex/manual-order-assignment",
     "mainUnchanged": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
     "publishedUnchanged": "f59dde70981acb719d6ba81af235b911aa7a54f2",
@@ -31,9 +31,10 @@ report = {
     "httpFilesVerified": len(delivery),
     "layout": {"allowedPositionsPerStation": 1, "allowedRotationsPerStation": 1,
                "trainingRoomSource": "TutorialKitchen.Slots", "savedAlternativesMigrated": True},
-    "animation": json.loads((folder / "animation-qa.json").read_text()),
+    "lesson": {"bothChefsHaveOrders": True, "waitingAcceptedOrder": True, "acceptedOrderNegativeSlack": True, "anotherCookableDish": True, "futureBurstAloneDoesNotTrigger": True, "introAcknowledgementRequired": True},
+    "countdown": {"position": "above orders outside hidden footer", "nativeCaptures": ["captures/demand-countdown-1280x720.png", "captures/demand-countdown-800x600.png"]},
 }
-(folder / "single-layout-qa.json").write_text(
+(folder / "wave-countdown-qa.json").write_text(
     json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
 )
-print("Package verified: 55 scenarios per variant, 53 Unity tests, two builds, 22 HTTP files")
+print("Package verified: 56 scenarios per variant, 54 Unity tests, two builds, 22 HTTP files")

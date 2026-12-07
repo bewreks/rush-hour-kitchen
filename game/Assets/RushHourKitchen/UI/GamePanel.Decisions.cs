@@ -12,9 +12,14 @@ namespace RHK.UI
   {
    var d=state.DemandOutlook;if(d==null)return state.Campaign?.Condition??"";
    if(state.Shift.Phase==ShiftPhase.Preparation)return (state.Campaign?.Condition??"")+" · "+localization.Text("text.37b656156aca",(d.NextBurstTick??0)/600,(d.NextBurstTick??0)/10%60,d.LastArrivalTick/600,d.LastArrivalTick/10%60);
-   if(d.IsWarning)return localization.Text("text.d299f3e35c43",(d.NextBurstTick.Value-d.Tick+9)/10,DemandBiasText(d.NextBias));
-   if(d.IsFinishing)return localization.Text("text.c5c2c72a73c6");
-   return d.IsBurst?localization.Text("text.720a85506e66",DemandBiasText(d.Bias)):localization.Text("text.a0f4fb963c01");
+   if(d.IsFinishing)return "Новых гостей больше не будет. Завершаем заказы.";
+   if(d.IsBurst)return "Наплыв гостей идёт · "+DemandBiasText(d.Bias);
+   if(d.NextBurstTick.HasValue)
+   {
+    int seconds=Math.Max(0,(d.NextBurstTick.Value-d.Tick+9)/10);
+    return "До наплыва гостей "+(seconds/60).ToString("00")+":"+(seconds%60).ToString("00")+" · "+DemandBiasText(d.NextBias);
+   }
+   return localization.Text("text.a0f4fb963c01");
   }
   private string OrderWaitingText(OrderSnapshot order)
   {

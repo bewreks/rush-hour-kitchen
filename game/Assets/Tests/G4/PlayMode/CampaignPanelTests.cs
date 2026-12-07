@@ -50,6 +50,19 @@ namespace RHK.Tests.G4
             var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;
             System.IO.Directory.CreateDirectory("../experiments/manual-orders/results/captures");System.IO.File.WriteAllBytes("../experiments/manual-orders/results/captures/"+name+"-"+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);
         }
+        [UnityTest] public IEnumerator ManualExperiment_DemandCountdownIsVisibleAndUpdates()
+        {
+            foreach(var size in new[]{new Vector2Int(1280,720),new Vector2Int(800,600)})
+            {
+                panel?.Dispose();settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;
+                GameSnapshot View(int tick,bool burst=false,bool finishing=false)=>Data(GamePage.Service,richFixture:true,campaignShift:1,outlook:new DemandOutlook(burst?800:500,burst?1400:800,burst,finishing,DemandBias.Hot,burst||finishing?(int?)null:800,DemandBias.Hot,150,tick,1400));
+                source.Publish(View(500));Create();for(int frame=0;frame<4;frame++)yield return null;
+                var banner=Root.Q<Label>("shift-condition");RequireVisibleGeometry(banner,"countdown above orders");Assert.That(banner.text,Does.Contain("До наплыва гостей 00:30"));Assert.That(Root.Q(className:"game-footer").Contains(banner),Is.False,"Countdown must not live in hidden footer");Assert.That(Root.Q(className:"order-heading").worldBound.yMin,Is.GreaterThanOrEqualTo(banner.worldBound.yMax));Contained(banner.worldBound,Root.worldBound,"countdown on screen");
+                source.Publish(View(650));yield return null;Assert.That(banner.text,Does.Contain("00:15"));CaptureMentor("demand-countdown",size);
+                source.Publish(View(800,true));yield return null;Assert.That(banner.text,Does.Contain("Наплыв гостей идёт"));
+                source.Publish(View(1400,false,true));yield return null;Assert.That(banner.text,Does.Contain("Новых гостей больше не будет"));
+            }
+        }
         [UnityTest] public IEnumerator ManualExperiment_AdmissionDataAndCoach()
         {
             foreach(var size in new[]{new Vector2Int(1280,720),new Vector2Int(800,600)})
@@ -71,7 +84,7 @@ namespace RHK.Tests.G4
                 Assert.That(Root.Q("world-area").worldBound.height,Is.GreaterThan(size.y==600?250:350),"Kitchen keeps usable height");
                 var stop=Root.Q<Button>("close-recipe-soup");Assert.That(stop.worldBound.yMax,Is.LessThanOrEqualTo(Root.worldBound.yMax+1),"Stop-list remains visible");
                 source.Publish(Data(GamePage.Service,richFixture:true,campaignShift:1,decisions:forecast,lesson:new DecisionLessonView(DecisionLessonStep.AdmissionHint,recipeId:"burger")));for(int i=0;i<4;i++)yield return null;
-                var close=Root.Q<Button>("close-recipe-burger");picked=Root.panel.Pick(close.worldBound.center);Assert.That(picked==close||close.Contains(picked),Is.True,"Stop-list button stays clickable before action");Assert.That(Root.Q<Label>("decision-coach-text").text,Does.Contain("Скоро наплыв заказов"));CaptureMentor("mentor-stop",size);if(size.x==1280){for(int frame=0;frame<24;frame++){yield return new WaitForSecondsRealtime(.12f);CaptureMentor("arrow-"+frame.ToString("D2"),size);}}
+                var close=Root.Q<Button>("close-recipe-burger");picked=Root.panel.Pick(close.worldBound.center);Assert.That(picked==close||close.Contains(picked),Is.True,"Stop-list button stays clickable before action");Assert.That(Root.Q<Label>("decision-coach-text").text,Does.Contain("Оба повара заняты"));CaptureMentor("mentor-stop",size);if(size.x==1280){for(int frame=0;frame<24;frame++){yield return new WaitForSecondsRealtime(.12f);CaptureMentor("arrow-"+frame.ToString("D2"),size);}}
                 source.Publish(Data(GamePage.Service,richFixture:true,campaignShift:1,decisions:forecast));yield return null;Assert.That(Root.Q("tutorial-spotlight").resolvedStyle.display,Is.EqualTo(DisplayStyle.None));Assert.That(Root.Q("decision-coach-skip").resolvedStyle.display,Is.EqualTo(DisplayStyle.None));
                 var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;
                 System.IO.Directory.CreateDirectory("../experiments/manual-orders/results/captures");System.IO.File.WriteAllBytes("../experiments/manual-orders/results/captures/coach-admission-"+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);

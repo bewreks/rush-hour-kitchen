@@ -35,7 +35,7 @@ namespace RHK.UI
    manualCoach.Q<Button>("decision-coach-next").style.display=choose||stopStep?DisplayStyle.None:DisplayStyle.Flex;
    var admission=state.Decisions?.Admissions.FirstOrDefault(a=>a.RecipeId==view.RecipeId);
    string text=choose?(chefStep?"Кто возьмёт заказ? Нажми на имя повара прямо в карточке.":"Первый заказ. Продукты для него уже отложены. Нажми «Выбрать»."):
-    stopStep?"Скоро наплыв заказов. Если возьмём все, очередь может стать слишком длинной. Давай временно остановим приём блюда «"+dish+"» и поможем поварам справиться с уже принятыми заказами.":
+    stopStep?"Оба повара заняты, а в очереди уже есть заказ, который рискует опоздать. Давай временно остановим приём блюда «"+dish+"» и поможем поварам справиться с уже принятыми заказами.":
     view.Step==DecisionLessonStep.ManualAssigned?"Повар ведёт заказ до выдачи. До начала работы его можно переназначить. Холодный повар тоже готовит на плите, но медленнее.":
     view.Step==DecisionLessonStep.PaymentRisk?(SimulationRules.DefaultLateWindowTicks>0?"Заказ может опоздать. Мы его доготовим. Оплата снижается до нуля в середине просрочки, затем начинается штраф. Поздняя выдача не засчитывается в цель.":"Можем не успеть. В этом варианте заказ после срока теряется. Давай проверим очередь."):
     view.Step==DecisionLessonStep.PaymentDelivered?(order?.Paid<0?"Выдали с опозданием: штраф "+(-order.Paid)+".":"Выдали с опозданием: заработали "+order?.Paid+" из "+order?.FullPrice+".")+" В цель смены этот заказ не вошёл.":

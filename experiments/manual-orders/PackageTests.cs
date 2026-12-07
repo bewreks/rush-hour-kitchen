@@ -53,6 +53,18 @@ static class PackageTests
    using var s=Start(SelfTests.Fixture());var lesson=new ShiftDecisionLesson();GameSnapshot View(bool warning)=>new GameSnapshot(GamePage.Service,s.Snapshot,decisions:new DecisionForecast(0,Array.Empty<OrderDecisionEstimate>(),Array.Empty<StationWorkload>(),admissions:new[]{new RecipeAdmissionEstimate("a",1,8,"anya",600,20,20,0),new RecipeAdmissionEstimate("b",0,0,"timur",null,null,20,0)}),demandOutlook:warning?new DemandOutlook(300,900,false,false,DemandBias.Balanced,900,DemandBias.Hot,150,750,1020):null);
    lesson.Observe(View(false));SelfTests.Command(s,ShiftCommandKind.AssignOrder,1,"anya");lesson.Observe(View(false));lesson.Continue();lesson.Observe(View(true));Check(lesson.View?.Step!=DecisionLessonStep.AdmissionHint&&lesson.View?.RecipeId==null,"no forced closure or arrow on only dish");
   });
+  test("future-wave-alone-never-teaches-stop-list",()=>{
+   foreach(int count in new[]{1,3})
+   {
+    using var sim=Start(SelfTests.Fixture(count:count));var lesson=new ShiftDecisionLesson();
+    GameSnapshot View(bool risk)=>new GameSnapshot(GamePage.Service,sim.Snapshot,decisions:new DecisionForecast(sim.Snapshot.Tick,risk?new[]{new OrderDecisionEstimate(1,100,2000,-500,DecisionRisk.AtRisk)}:Array.Empty<OrderDecisionEstimate>(),Array.Empty<StationWorkload>(),admissions:new[]{new RecipeAdmissionEstimate("a",count,8,"anya",2000,-20,20,0),new RecipeAdmissionEstimate("b",0,8,"timur",300,20,20,0)}),demandOutlook:new DemandOutlook(500,800,false,false,DemandBias.Balanced,800,DemandBias.Hot,150,700,1400));
+    lesson.Observe(View(false));SelfTests.Command(sim,ShiftCommandKind.AssignOrder,1,"anya");lesson.Observe(View(false));lesson.Continue();sim.Step();lesson.Observe(View(true));Check(lesson.View?.Step!=DecisionLessonStep.AdmissionHint,"one busy chef and a future burst do not justify stop-list teaching");
+    lesson.Skip();
+   }
+   using var both=Start(SelfTests.Fixture(count:3));var guide=new ShiftDecisionLesson();
+   GameSnapshot Comfortable()=>new GameSnapshot(GamePage.Service,both.Snapshot,decisions:new DecisionForecast(both.Snapshot.Tick,new[]{new OrderDecisionEstimate(3,200,900,200,DecisionRisk.Comfortable)},Array.Empty<StationWorkload>(),admissions:new[]{new RecipeAdmissionEstimate("a",3,8,"anya",2000,-20,20,0),new RecipeAdmissionEstimate("b",0,8,"timur",300,20,20,0)}),demandOutlook:new DemandOutlook(500,800,false,false,DemandBias.Balanced,800,DemandBias.Hot,150,700,1400));
+   guide.Observe(Comfortable());SelfTests.Command(both,ShiftCommandKind.AssignOrder,1,"anya");guide.Observe(Comfortable());guide.Continue();SelfTests.Command(both,ShiftCommandKind.AssignOrder,2,"timur");SelfTests.Command(both,ShiftCommandKind.AssignOrder,3,"anya");both.Step();guide.Observe(Comfortable());Check(guide.View==null,"both busy but accepted queue still on time: no stop-list popup");
+  });
   test("second-crew-tutorial-rejects-cold-and-keeps-timur",()=>{
    using var core=new PlayableSession(GamePage.Kitchen);var source=core.Snapshot;
    GameSnapshot View(string[] chosen,bool active=true)=>new GameSnapshot(GamePage.Kitchen,source.Shift,crew:source.Crew,draftCrew:chosen,campaign:new CampaignSnapshot(2,"","",14,9,tutorial:TutorialStep.ChooseCrew,tutorialVisible:active));
