@@ -1,0 +1,65 @@
+[
+  {
+    "shift": 4,
+    "menu": [
+      "sandwich",
+      "burger",
+      "stew"
+    ],
+    "pair": [
+      "timur",
+      "vera"
+    ],
+    "extra": true,
+    "upgrade": 2,
+    "outcome": {
+      "stars": 3,
+      "onTime": 15,
+      "meanSeconds": 37.440000000000005,
+      "money": 290
+    },
+    "error": null
+  },
+  {
+    "shift": 5,
+    "menu": [
+      "salad",
+      "sandwich",
+      "cheese-salad"
+    ],
+    "pair": [
+      "timur",
+      "vera"
+    ],
+    "extra": true,
+    "upgrade": 4,
+    "outcome": {
+      "stars": 3,
+      "onTime": 18,
+      "meanSeconds": 30.46111111111111,
+      "money": 357
+    },
+    "error": null
+  },
+  {
+    "shift": 6,
+    "menu": [
+      "salad",
+      "sandwich",
+      "burger"
+    ],
+    "pair": [
+      "timur",
+      "vera"
+    ],
+    "extra": true,
+    "upgrade": 0,
+    "outcome": {
+      "stars": 3,
+      "onTime": 18,
+      "meanSeconds": 39.56315789473685,
+      "money": 479
+    },
+    "error": null
+  }
+]

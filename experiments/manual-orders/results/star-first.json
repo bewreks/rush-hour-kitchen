@@ -1,0 +1,793 @@
+{
+  "source": "84c6413",
+  "save": {
+    "SchemaVersion": 2,
+    "GridVersion": 6,
+    "CatalogVersion": "gdd-planning-v2",
+    "ScenarioVersion": "campaign-single-layout-v6",
+    "CampaignId": "three-star-audit",
+    "Revision": 0,
+    "AttemptId": 1,
+    "NextAttemptId": 2,
+    "Seed": 1,
+    "Phase": 0,
+    "ShiftNumber": 1,
+    "CampaignComplete": false,
+    "ResultPending": false,
+    "Checkpoint": {
+      "Equipment": [
+        {
+          "Id": "equipment-1",
+          "Kind": 0
+        },
+        {
+          "Id": "equipment-2",
+          "Kind": 1
+        },
+        {
+          "Id": "equipment-3",
+          "Kind": 2
+        },
+        {
+          "Id": "equipment-4",
+          "Kind": 3
+        }
+      ],
+      "NextEquipmentId": 5,
+      "Money": 220,
+      "Upgrades": 0,
+      "IntershiftChoiceCommitted": true,
+      "Stock": []
+    },
+    "Plan": {
+      "Menu": [
+        "burger",
+        "salad",
+        "soup"
+      ],
+      "ConfirmedMenu": [
+        "burger",
+        "salad",
+        "soup"
+      ],
+      "Crew": [
+        {
+          "ChefId": "anya",
+          "ZoneId": "kitchen",
+          "X": 2,
+          "Y": 0
+        },
+        {
+          "ChefId": "timur",
+          "ZoneId": "kitchen",
+          "X": 3,
+          "Y": 0
+        }
+      ],
+      "ConfirmedCrew": [
+        {
+          "ChefId": "anya",
+          "ZoneId": "kitchen",
+          "X": 2,
+          "Y": 0
+        },
+        {
+          "ChefId": "timur",
+          "ZoneId": "kitchen",
+          "X": 3,
+          "Y": 0
+        }
+      ],
+      "Stations": [
+        {
+          "Id": "equipment-1",
+          "ZoneId": "kitchen",
+          "Kind": 0,
+          "X": 0,
+          "Y": 4,
+          "Rotation": 0,
+          "IsFixed": false
+        },
+        {
+          "Id": "equipment-2",
+          "ZoneId": "kitchen",
+          "Kind": 1,
+          "X": 0,
+          "Y": 1,
+          "Rotation": 0,
+          "IsFixed": false
+        },
+        {
+          "Id": "equipment-3",
+          "ZoneId": "kitchen",
+          "Kind": 2,
+          "X": 3,
+          "Y": 4,
+          "Rotation": 0,
+          "IsFixed": false
+        },
+        {
+          "Id": "equipment-4",
+          "ZoneId": "kitchen",
+          "Kind": 3,
+          "X": 5,
+          "Y": 1,
+          "Rotation": 0,
+          "IsFixed": false
+        },
+        {
+          "Id": "serving-hatch",
+          "ZoneId": "kitchen",
+          "Kind": 4,
+          "X": 4,
+          "Y": 6,
+          "Rotation": 0,
+          "IsFixed": true
+        }
+      ],
+      "Cart": [
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "broth",
+          "Quantity": 5
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "bun",
+          "Quantity": 3
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "cheese",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "greens",
+          "Quantity": 2
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "meat",
+          "Quantity": 3
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "vegetables",
+          "Quantity": 10
+        }
+      ],
+      "CartPaid": false
+    },
+    "NextPlan": null,
+    "CurrentResult": null,
+    "CompletedResults": [],
+    "BestResults": [],
+    "PreviousAttempts": [],
+    "TutorialCompleted": 0
+  },
+  "outcome": {
+    "shift": 1,
+    "stars": 3,
+    "onTime": 8,
+    "demand": 10,
+    "delivered": 8,
+    "afterHours": 0,
+    "lost": 2,
+    "declined": 0,
+    "money": 247,
+    "purchase": 75,
+    "meanSeconds": 38.6625,
+    "goal": true,
+    "hash": "28948b582898b02a5d21e4dc40f7d1cac9d987c4a41934a863f75a26c28ddcf1",
+    "orders": [
+      {
+        "AssignedChefId": "anya",
+        "QueueIndex": -1,
+        "StartedTick": 101,
+        "Paid": 24,
+        "Preference": 0,
+        "FullPrice": 24,
+        "TerminationTick": 1150,
+        "GoalEligible": true,
+        "Id": 1,
+        "RecipeId": "burger",
+        "ZoneId": "kitchen",
+        "ArrivalTick": 100,
+        "DeadlineTick": 750,
+        "CompletedTick": 446,
+        "Stage": 3,
+        "Status": 1,
+        "ServingTargetId": "serving-hatch",
+        "WaitReason": 0
+      },
+      {
+        "AssignedChefId": null,
+        "QueueIndex": -1,
+        "StartedTick": -1,
+        "Paid": 0,
+        "Preference": 0,
+        "FullPrice": 24,
+        "TerminationTick": 1230,
+        "GoalEligible": false,
+        "Id": 2,
+        "RecipeId": "burger",
+        "ZoneId": "kitchen",
+        "ArrivalTick": 180,
+        "DeadlineTick": 830,
+        "CompletedTick": 1230,
+        "Stage": -1,
+        "Status": 2,
+        "ServingTargetId": "serving-hatch",
+        "WaitReason": 0
+      },
+      {
+        "AssignedChefId": "timur",
+        "QueueIndex": -1,
+        "StartedTick": 261,
+        "Paid": 24,
+        "Preference": 0,
+        "FullPrice": 24,
+        "TerminationTick": 1310,
+        "GoalEligible": true,
+        "Id": 3,
+        "RecipeId": "burger",
+        "ZoneId": "kitchen",
+        "ArrivalTick": 260,
+        "DeadlineTick": 910,
+        "CompletedTick": 586,
+        "Stage": 3,
+        "Status": 1,
+        "ServingTargetId": "serving-hatch",
+        "WaitReason": 0
+      },
+      {
+        "AssignedChefId": "timur",
+        "QueueIndex": -1,
+        "StartedTick": 586,
+        "Paid": 14,
+        "Preference": 0,
+        "FullPrice": 14,
+        "TerminationTick": 1430,
+        "GoalEligible": true,
+        "Id": 4,
+        "RecipeId": "salad",
+        "ZoneId": "kitchen",
+        "ArrivalTick": 380,
+        "DeadlineTick": 1030,
+        "CompletedTick": 827,
+        "Stage": 2,
+        "Status": 1,
+        "ServingTargetId": "serving-hatch",
+        "WaitReason": 0
+      },
+      {
+        "AssignedChefId": "anya",
+        "QueueIndex": -1,
+        "StartedTick": 446,
+        "Paid": 20,
+        "Preference": 0,
+        "FullPrice": 20,
+        "TerminationTick": 1450,
+        "GoalEligible": true,
+        "Id": 5,
+        "RecipeId": "soup",
+        "ZoneId": "kitchen",
+        "ArrivalTick": 400,
+        "DeadlineTick": 1050,
+        "CompletedTick": 877,
+        "Stage": 3,
+        "Status": 1,
+        "ServingTargetId": "serving-hatch",
+        "WaitReason": 0
+      },
+      {
+        "AssignedChefId": "timur",
+        "QueueIndex": -1,
+        "StartedTick": 827,
+        "Paid": 20,
+        "Preference": 0,
+        "FullPrice": 20,
+        "TerminationTick": 1850,
+        "GoalEligible": true,
+        "Id": 6,
+        "RecipeId": "soup",
+        "ZoneId": "kitchen",
+        "ArrivalTick": 800,
+        "DeadlineTick": 1450,
+        "CompletedTick": 1173,
+        "Stage": 3,
+        "Status": 1,
+        "ServingTargetId": "serving-hatch",
+        "WaitReason": 0
+      },
+      {
+        "AssignedChefId": "anya",
+        "QueueIndex": -1,
+        "StartedTick": 901,
+        "Paid": 20,
+        "Preference": 0,
+        "FullPrice": 20,
+        "TerminationTick": 1950,
+        "GoalEligible": true,
+        "Id": 7,
+        "RecipeId": "soup",
+        "ZoneId": "kitchen",
+        "ArrivalTick": 900,
+        "DeadlineTick": 1550,
+        "CompletedTick": 1350,
+        "Stage": 3,
+        "Status": 1,
+        "ServingTargetId": "serving-hatch",
+        "WaitReason": 0
+      },
+      {
+        "AssignedChefId": null,
+        "QueueIndex": -1,
+        "StartedTick": -1,
+        "Paid": 0,
+        "Preference": 0,
+        "FullPrice": 20,
+        "TerminationTick": 2100,
+        "GoalEligible": false,
+        "Id": 8,
+        "RecipeId": "soup",
+        "ZoneId": "kitchen",
+        "ArrivalTick": 1050,
+        "DeadlineTick": 1700,
+        "CompletedTick": 2100,
+        "Stage": -1,
+        "Status": 2,
+        "ServingTargetId": "serving-hatch",
+        "WaitReason": 0
+      },
+      {
+        "AssignedChefId": "timur",
+        "QueueIndex": -1,
+        "StartedTick": 1173,
+        "Paid": 14,
+        "Preference": 0,
+        "FullPrice": 14,
+        "TerminationTick": 2200,
+        "GoalEligible": true,
+        "Id": 9,
+        "RecipeId": "salad",
+        "ZoneId": "kitchen",
+        "ArrivalTick": 1150,
+        "DeadlineTick": 1800,
+        "CompletedTick": 1414,
+        "Stage": 2,
+        "Status": 1,
+        "ServingTargetId": "serving-hatch",
+        "WaitReason": 0
+      },
+      {
+        "AssignedChefId": "timur",
+        "QueueIndex": -1,
+        "StartedTick": 1414,
+        "Paid": 20,
+        "Preference": 0,
+        "FullPrice": 20,
+        "TerminationTick": 2400,
+        "GoalEligible": true,
+        "Id": 10,
+        "RecipeId": "soup",
+        "ZoneId": "kitchen",
+        "ArrivalTick": 1350,
+        "DeadlineTick": 2000,
+        "CompletedTick": 1760,
+        "Stage": 3,
+        "Status": 1,
+        "ServingTargetId": "serving-hatch",
+        "WaitReason": 0
+      }
+    ],
+    "commands": [
+      {
+        "tick": 0,
+        "kind": 3,
+        "target": null,
+        "chef": null,
+        "index": 2147483647,
+        "flag": false
+      },
+      {
+        "tick": 0,
+        "kind": 5,
+        "target": null,
+        "chef": null,
+        "index": 2147483647,
+        "flag": false
+      },
+      {
+        "tick": 100,
+        "kind": 11,
+        "target": "1",
+        "chef": "anya",
+        "index": 2147483647,
+        "flag": false
+      },
+      {
+        "tick": 260,
+        "kind": 11,
+        "target": "3",
+        "chef": "timur",
+        "index": 2147483647,
+        "flag": false
+      },
+      {
+        "tick": 380,
+        "kind": 11,
+        "target": "4",
+        "chef": "timur",
+        "index": 2147483647,
+        "flag": false
+      },
+      {
+        "tick": 400,
+        "kind": 11,
+        "target": "5",
+        "chef": "anya",
+        "index": 2147483647,
+        "flag": false
+      },
+      {
+        "tick": 800,
+        "kind": 11,
+        "target": "6",
+        "chef": "timur",
+        "index": 2147483647,
+        "flag": false
+      },
+      {
+        "tick": 900,
+        "kind": 11,
+        "target": "7",
+        "chef": "anya",
+        "index": 2147483647,
+        "flag": false
+      },
+      {
+        "tick": 1150,
+        "kind": 11,
+        "target": "9",
+        "chef": "timur",
+        "index": 2147483647,
+        "flag": false
+      },
+      {
+        "tick": 1350,
+        "kind": 11,
+        "target": "10",
+        "chef": "timur",
+        "index": 2147483647,
+        "flag": false
+      }
+    ]
+  },
+  "result": {
+    "SchemaVersion": 2,
+    "GridVersion": 6,
+    "CatalogVersion": "gdd-planning-v2",
+    "ScenarioVersion": "campaign-single-layout-v6",
+    "CampaignId": "three-star-audit",
+    "Revision": 1,
+    "AttemptId": 1,
+    "NextAttemptId": 2,
+    "Seed": 1,
+    "Phase": 2,
+    "ShiftNumber": 1,
+    "CampaignComplete": false,
+    "ResultPending": true,
+    "Checkpoint": {
+      "Equipment": [
+        {
+          "Id": "equipment-1",
+          "Kind": 0
+        },
+        {
+          "Id": "equipment-2",
+          "Kind": 1
+        },
+        {
+          "Id": "equipment-3",
+          "Kind": 2
+        },
+        {
+          "Id": "equipment-4",
+          "Kind": 3
+        }
+      ],
+      "NextEquipmentId": 5,
+      "Money": 220,
+      "Upgrades": 0,
+      "IntershiftChoiceCommitted": true,
+      "Stock": []
+    },
+    "Plan": {
+      "Menu": [
+        "burger",
+        "salad",
+        "soup"
+      ],
+      "ConfirmedMenu": [
+        "burger",
+        "salad",
+        "soup"
+      ],
+      "Crew": [
+        {
+          "ChefId": "anya",
+          "ZoneId": "kitchen",
+          "X": 2,
+          "Y": 0
+        },
+        {
+          "ChefId": "timur",
+          "ZoneId": "kitchen",
+          "X": 3,
+          "Y": 0
+        }
+      ],
+      "ConfirmedCrew": [
+        {
+          "ChefId": "anya",
+          "ZoneId": "kitchen",
+          "X": 2,
+          "Y": 0
+        },
+        {
+          "ChefId": "timur",
+          "ZoneId": "kitchen",
+          "X": 3,
+          "Y": 0
+        }
+      ],
+      "Stations": [
+        {
+          "Id": "equipment-1",
+          "ZoneId": "kitchen",
+          "Kind": 0,
+          "X": 0,
+          "Y": 4,
+          "Rotation": 0,
+          "IsFixed": false
+        },
+        {
+          "Id": "equipment-2",
+          "ZoneId": "kitchen",
+          "Kind": 1,
+          "X": 0,
+          "Y": 1,
+          "Rotation": 0,
+          "IsFixed": false
+        },
+        {
+          "Id": "equipment-3",
+          "ZoneId": "kitchen",
+          "Kind": 2,
+          "X": 3,
+          "Y": 4,
+          "Rotation": 0,
+          "IsFixed": false
+        },
+        {
+          "Id": "equipment-4",
+          "ZoneId": "kitchen",
+          "Kind": 3,
+          "X": 5,
+          "Y": 1,
+          "Rotation": 0,
+          "IsFixed": false
+        },
+        {
+          "Id": "serving-hatch",
+          "ZoneId": "kitchen",
+          "Kind": 4,
+          "X": 4,
+          "Y": 6,
+          "Rotation": 0,
+          "IsFixed": true
+        }
+      ],
+      "Cart": [
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "broth",
+          "Quantity": 5
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "bun",
+          "Quantity": 3
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "cheese",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "greens",
+          "Quantity": 2
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "meat",
+          "Quantity": 3
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "vegetables",
+          "Quantity": 10
+        }
+      ],
+      "CartPaid": false
+    },
+    "NextPlan": null,
+    "CurrentResult": {
+      "AfterHoursDelivered": 0,
+      "OnTimeDelivered": 8,
+      "LateDelivered": 0,
+      "GoalDelivered": 8,
+      "LateDiscount": 0,
+      "LateFines": 0,
+      "LateWindowTicks": 400,
+      "LateGoalPercent": 0,
+      "ExperimentVersion": "manual-symmetric-v1/manual-whole-order-v1/floor/symmetric-net-v2/on-time-goal-v1/after-hours-excluded-v1",
+      "SourceCommit": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
+      "ShiftNumber": 1,
+      "AttemptId": 1,
+      "Seed": 1,
+      "Money": 247,
+      "Delivered": 8,
+      "Lost": 2,
+      "Missed": 0,
+      "StopListDeclined": 0,
+      "HasDemandBreakdown": true,
+      "DemandVersion": "campaign-hybrid-net-v6",
+      "PotentialDemand": 10,
+      "Stars": 3,
+      "Revenue": 156,
+      "PurchaseCost": 75,
+      "FixedCosts": 50,
+      "Fines": 4,
+      "ConsumedIngredientCost": 58,
+      "DeliveredElapsedTicks": 3093,
+      "WaitingStationTicks": 469,
+      "WaitingChefTicks": 2114,
+      "TransportTicks": 985,
+      "WorkingTicks": 1625,
+      "GoalReached": true,
+      "AvailableStock": [
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "broth",
+          "Quantity": 1
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "bun",
+          "Quantity": 1
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "cheese",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "greens",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "meat",
+          "Quantity": 1
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "vegetables",
+          "Quantity": 2
+        }
+      ]
+    },
+    "CompletedResults": [],
+    "BestResults": [
+      {
+        "AfterHoursDelivered": 0,
+        "OnTimeDelivered": 8,
+        "LateDelivered": 0,
+        "GoalDelivered": 8,
+        "LateDiscount": 0,
+        "LateFines": 0,
+        "LateWindowTicks": 400,
+        "LateGoalPercent": 0,
+        "ExperimentVersion": "manual-symmetric-v1/manual-whole-order-v1/floor/symmetric-net-v2/on-time-goal-v1/after-hours-excluded-v1",
+        "SourceCommit": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
+        "ShiftNumber": 1,
+        "AttemptId": 1,
+        "Seed": 1,
+        "Money": 247,
+        "Delivered": 8,
+        "Lost": 2,
+        "Missed": 0,
+        "StopListDeclined": 0,
+        "HasDemandBreakdown": true,
+        "DemandVersion": "campaign-hybrid-net-v6",
+        "PotentialDemand": 10,
+        "Stars": 3,
+        "Revenue": 156,
+        "PurchaseCost": 75,
+        "FixedCosts": 50,
+        "Fines": 4,
+        "ConsumedIngredientCost": 58,
+        "DeliveredElapsedTicks": 3093,
+        "WaitingStationTicks": 469,
+        "WaitingChefTicks": 2114,
+        "TransportTicks": 985,
+        "WorkingTicks": 1625,
+        "GoalReached": true,
+        "AvailableStock": [
+          {
+            "ZoneId": "kitchen",
+            "IngredientId": "broth",
+            "Quantity": 1
+          },
+          {
+            "ZoneId": "kitchen",
+            "IngredientId": "bun",
+            "Quantity": 1
+          },
+          {
+            "ZoneId": "kitchen",
+            "IngredientId": "cheese",
+            "Quantity": 0
+          },
+          {
+            "ZoneId": "kitchen",
+            "IngredientId": "greens",
+            "Quantity": 0
+          },
+          {
+            "ZoneId": "kitchen",
+            "IngredientId": "meat",
+            "Quantity": 1
+          },
+          {
+            "ZoneId": "kitchen",
+            "IngredientId": "vegetables",
+            "Quantity": 2
+          }
+        ]
+      }
+    ],
+    "PreviousAttempts": [],
+    "TutorialCompleted": 0
+  },
+  "owners": [
+    0,
+    2,
+    1,
+    1,
+    0,
+    1,
+    0,
+    2,
+    1,
+    1
+  ],
+  "priorities": [
+    0,
+    1,
+    2,
+    8,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "replayVerified": true
+}
