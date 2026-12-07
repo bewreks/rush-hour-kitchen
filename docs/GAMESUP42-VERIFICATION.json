@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-08",
+  "requirementsUrl": "https://gamesup42.com/hr-game-prototype/#process",
+  "submissionSent": false,
+  "organizersContacted": false,
+  "publication": {
+    "parent": "16af832483d210b3f5b198657a8c05c156408487",
+    "commit": "e66c525771a9f87821cbe7ecd326e40bc2bbdda8",
+    "sourceCommit": "d0086c3f0f7e250c6fd1bdad7136b1c67b1b2a48",
+    "changed": [
+      "onepager.pdf"
+    ],
+    "gameFilesUnchanged": true,
+    "url": "https://bewreks.github.io/rush-hour-kitchen/onepager.pdf",
+    "sha256": "d3a359573933613f87432e7299e276d5eaba119d31b9f8bf8943c8e08c3a689d",
+    "bytes": 88772,
+    "httpVerified": true,
+    "contentType": "application/pdf"
+  },
+  "browserSmoke": {
+    "url": "https://bewreks.github.io/rush-hour-kitchen/?audit=gamesup42",
+    "freshContext": true,
+    "mutedViaLaunchFlag": true,
+    "state": {
+      "canvas": true,
+      "width": 1366,
+      "height": 768,
+      "unityLoaded": true,
+      "storageKeys": []
+    },
+    "errors": [],
+    "failedRequests": []
+  },
+  "releasedGameFileCount": 13,
+  "allReleasedGameHashesUnchanged": true,
+  "pdfPageCount": 1,
+  "pdfRasterVisuallyReviewed": true,
+  "privateQuestionnaireOutsideRepository": true,
+  "privateQuestionnaireTracked": false,
+  "draftAnswerLengths": {
+    "description": 1306,
+    "aiToolsWithNote": 349,
+    "aiWithDraftLabel": 1190
+  },
+  "contentDuration": {
+    "simulationSeconds": 1380,
+    "simulationMinutes": 23,
+    "meaningfulPreparationAndDebriefNotTimed": true,
+    "thirtyMinutesVerified": false
+  },
+  "sourceCommit": "d0086c3f0f7e250c6fd1bdad7136b1c67b1b2a48"
+}
