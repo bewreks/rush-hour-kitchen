@@ -66,6 +66,7 @@ namespace RHK.UI
             else if(key=="campaign.first")texture="CampaignFirst";
             else if(key=="campaign.layout")texture="CampaignLayout";
             else if(key=="logo")texture="TitleWordmark";
+            else if(key=="tutorial.chef")texture="TutorialChef";
             else if(key.StartsWith("station.",StringComparison.Ordinal))
             {var station=key.Substring(8);texture="StationPreviews/"+station.Replace('.','-')+(station.IndexOf('.')<0?"-0":"");}
             else return null;

@@ -5,11 +5,19 @@ namespace RHK.UI
 {
  public sealed partial class GamePanel
  {
+  VisualElement crewCoachScreen,crewMentor;Button crewMentorSkip;Controls.AnchoredPopup crewMentorPopup;Controls.TutorialSpotlight crewSpotlight;
   void RenderCrewSelectionCoach(GameSnapshot state)
   {
    bool show=state.Page==GamePage.Kitchen&&state.Campaign?.ShiftNumber==2&&state.Campaign.TutorialVisible&&state.Campaign.Tutorial==TutorialStep.ChooseCrew;
-   var hint=screen.Q("crew-selection-coach");if(hint==null&&show){hint=new VisualElement{name="crew-selection-coach"};hint.AddToClassList("crew-selection-coach");hint.Add(new Label{name="crew-selection-instruction"});AddButton(hint,"crew-selection-skip",localization.Text("text.35716d53aa28"),()=>Send(new GameAction(GameActionKind.SkipTutorial)));crewBar.Insert(1,hint);ApplyReferenceTypography(hint);ReferenceButtons(hint);}
-   if(hint!=null){hint.style.display=show?DisplayStyle.Flex:DisplayStyle.None;hint.Q<Label>("crew-selection-instruction").text=localization.Text(state.DraftCrew.Count==2?"text.ab382f8a8340":"text.14dd8b039e5b");}
+   if(crewCoachScreen!=screen){crewCoachScreen=screen;crewMentor=null;crewMentorPopup=null;crewSpotlight=null;crewMentorSkip=null;}
+   if(crewMentor==null&&show)
+   {
+    var spotlight=crewSpotlight=new Controls.TutorialSpotlight(host.Transients);var mentor=crewMentor=CreateMentorCard("crew-selection-coach",out var speech);speech.Add(new Label{name="crew-selection-instruction"});
+    var popup=crewMentorPopup=new Controls.AnchoredPopup(host.Transients,mentor,380,true,accessibility?.LoadAccessibility().ReduceMotion??false);var skip=crewMentorSkip=CreateMentorSkip(host.Transients,"crew-selection-skip",()=>Send(new GameAction(GameActionKind.SkipTutorial)),bindings);
+    bindings.Own(()=>{spotlight.Dispose();popup.Dispose();skip.RemoveFromHierarchy();});ApplyReferenceTypography(mentor);
+   }
+   crewMentorPopup?.SetVisible(show);if(crewMentorSkip!=null)crewMentorSkip.style.display=show?DisplayStyle.Flex:DisplayStyle.None;crewSpotlight?.SetTarget(show?screen.Q("crew-cards"):null,show);
+   if(show){crewMentor.Q<Label>("crew-selection-instruction").text=state.DraftCrew.Count==2?"Теперь можно менять команду. Убери одного из выбранных поваров, затем выбери замену.":"Выбери замену. В смену выходят два повара.";crewMentor.Q<Label>("crew-selection-instruction").style.whiteSpace=WhiteSpace.Normal;crewMentorPopup.SetAnchor(screen.Q("crew-cards"),true);}
    foreach(var pair in crewButtons){bool target=show&&(state.DraftCrew.Count==2?state.DraftCrew.Contains(pair.Key):!state.Shift.CrewAssignments.Any(c=>c.ChefId==pair.Key));pair.Value.EnableInClassList("crew-tutorial-choice",target);}
   }
  }

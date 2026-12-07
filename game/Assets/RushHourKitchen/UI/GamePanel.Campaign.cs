@@ -106,15 +106,16 @@ namespace RHK.UI
         }
         private void ShowTutorial(TutorialStep step)
         {
-            tutorialShown=(int)step;var overlay=CloneUi("WindowShell","shell-overlay");overlay.style.display=DisplayStyle.Flex;overlay.AddToClassList("reference-tutorial");
-            var tutorialTitle=overlay.Q<Label>("shell-title");string[] titles={localization.Text("text.21190f0d1e76"),localization.Text("text.6c079bd1d6b6"),localization.Text("text.983511be9951"),localization.Text("text.63f5af6f98e9"),localization.Text("text.4d1c8e1c6d1c")};tutorialTitle.text=titles[(int)step];
-            var tutorialCard=overlay.Q(className:"shell-card")??tutorialTitle.parent;var symbol=new Label("!");symbol.AddToClassList("tutorial-symbol");tutorialCard.Insert(tutorialCard.IndexOf(tutorialTitle),symbol);var eyebrow=new Label(localization.Text("text.0d6e4b6e1f09", ((int)step+1)));eyebrow.AddToClassList("eyebrow");tutorialCard.Insert(tutorialCard.IndexOf(tutorialTitle),eyebrow);
-            string[] hints={localization.Text("text.d8a8223e131d"),localization.Text("text.0d16c631f778"),localization.Text("text.cabbf870c24d"),localization.Text("text.cb3772d2c979"),localization.Text("text.27afa8173e61")};if(step==TutorialStep.PlaceStation&&current?.Equipment!=null){tutorialTitle.text=localization.Text("text.88c76aeb3dd0");hints[0]=localization.Text("text.bccd7c534913");}
-            overlay.Q<Label>("shell-caption").text=hints[(int)step];
+            tutorialShown=(int)step;var overlay=CloneUi("WindowShell","shell-overlay");overlay.style.display=DisplayStyle.Flex;
+            overlay.Q("shell-card").RemoveFromHierarchy();
+            var mentor=CreateMentorCard("preparation-mentor",out var speech);mentor.style.width=440;mentor.style.maxWidth=Length.Percent(95);mentor.style.alignSelf=Align.Center;overlay.Add(mentor);
+            string[] hints={"Давай подготовим кухню. Выбери станцию и попробуй передвинуть или повернуть её. Синий квадрат показывает место повара.","В смену выходят два повара. Сначала убери одного из выбранных, затем выбери замену.","На первой смене работают Аня и Тимур. Когда кухня готова, нажми «Начать смену».","Над занятой станцией виден прогресс работы. Так можно понять, где повар сейчас готовит.","Пробел останавливает время. На паузе можно спокойно распределить заказы и изменить очереди."};
+            if(step==TutorialStep.PlaceStation&&current?.Equipment!=null)hints[0]="Давай подготовим кухню. Открой «Установить оборудование», выбери свободную станцию и поставь её так, чтобы синий подход был доступен повару.";
+            var text=new Label(hints[(int)step]){name="tutorial-text"};text.style.whiteSpace=WhiteSpace.Normal;text.style.fontSize=13;speech.Add(text);
             var owned=new Bindings();bool handled=false,admitted=false;
             void Close(GameActionKind kind){handled=true;Navigation.CloseTopWindow();_ = RunCampaignActionAsync(new GameAction(kind));}
-            var next=new Button {name="tutorial-close",text=localization.Text("text.e2ce86b38fd5")};overlay.Q("shell-content").Add(next);owned.Click(next,()=>Close(GameActionKind.DismissTutorial));var skip=new Button {name="tutorial-skip",text=localization.Text("text.9e4d256050a3")};overlay.Q("shell-content").Add(skip);owned.Click(skip,()=>Close(GameActionKind.SkipTutorial));
-            ApplyReferenceTypography(overlay);ApplyPaperSurfaces(overlay,owned);ReferenceButtons(overlay,owned);
+            var next=new Button {name="tutorial-close",text="Понятно"};next.style.marginTop=8;speech.Add(next);owned.Click(next,()=>Close(GameActionKind.DismissTutorial));CreateMentorSkip(overlay,"tutorial-skip",()=>Close(GameActionKind.SkipTutorial),owned);
+            ApplyReferenceTypography(overlay);ReferenceButtons(mentor,owned);
             admitted=Navigation.PushWindow("tutorial",()=>new ToolkitUiView("tutorial",overlay,host.Windows,()=>{owned.Dispose();if(!disposed&&admitted&&!handled)root.schedule.Execute(()=>{if(!disposed)_ = RunCampaignActionAsync(new GameAction(GameActionKind.DismissTutorial));});}));
             if(!admitted)owned.Dispose();
         }

@@ -90,7 +90,7 @@ namespace RHK.UI
                 else row.Add(button);button.text="";button.Clear();button.AddToClassList("reference-crew-card");
                 string id=button.name.Substring(button.name.IndexOf('-')+1);var chef=state.Crew.FirstOrDefault(c=>c.Id==id);bool hot=chef?.Specialization==RHK.Staff.Contracts.ChefSkill.Stove,all=chef?.Specialization==RHK.Staff.Contracts.ChefSkill.Universal;
                 var badge=new VisualElement();badge.AddToClassList("skill-badge");badge.AddToClassList(hot?"hot":all?"all":"cold");IconBackground(badge,"icon."+(hot?"pot":all?"chef":"knife"),18,5);badge.style.unityBackgroundImageTintColor=new Color(.27f,.43f,.34f);button.Add(badge);
-                var info=new VisualElement();info.AddToClassList("crew-person");button.Add(info);Text(info,chef?.Name??localization.Text("text.76f7f37026c6"),"crew-person-name");Text(info,hot?"Горячий · 1,1 / 1 / 1,3":all?"Универсал · 1,1 / 1,1 / 1,1":"Холодный · 1 / 1,4 / 1","crew-person-role");
+                var info=new VisualElement();info.AddToClassList("crew-person");button.Add(info);Text(info,chef?.Name??localization.Text("text.76f7f37026c6"),"crew-person-name");var role=Text(info,hot?"Горячий · 1,1 / 1 / 1,3":all?"Универсал · 1,1 / 1,1 / 1,1":"Холодный · 1 / 1,4 / 1","crew-person-role");role.style.whiteSpace=WhiteSpace.Normal;
                 if(service){var activity=Text(info,"","crew-activity");activity.name="chef-activity-"+id;}
                 var check=Text(button,"","crew-check");check.name="crew-check-"+id;
             }

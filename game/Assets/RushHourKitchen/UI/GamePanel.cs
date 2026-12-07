@@ -176,7 +176,7 @@ namespace RHK.UI
             {
                 var orderHeading=new VisualElement();orderHeading.AddToClassList("order-heading");inspector.Add(orderHeading);Text(orderHeading,localization.Text("text.5b1d42386b6d"),"card-title");var orderCount=Text(orderHeading,"","order-count");orderCount.name="order-count";var queue=new ScrollView {name="order-scroll"};queue.style.flexShrink=1;queue.style.minHeight=0;var orderList=new VisualElement{name="order-list"};queue.Add(orderList);inspector.Add(queue);
                 stationInfo=Text(inspector,"","card-detail");
-                foreach(var id in state.DraftCrew){var button=AddButton(crewBar,"select-"+id,"",()=>SelectOrAssignChef(id));button.AddToClassList("crew-card");crewButtons.Add(id,button);}
+                foreach(var id in state.DraftCrew){var button=AddButton(crewBar,"select-"+id,"",()=>InspectChef(id));button.AddToClassList("crew-card");crewButtons.Add(id,button);}
                 foreach(var id in state.DraftMenu)AddButton(actions,"close-recipe-"+id,"",()=>Send(new GameAction(GameActionKind.SetRecipeClosed,id,flag:!current.Shift.ClosedRecipes.Contains(id))));
                 AddButton(actions,"pause-shift",localization.Text("text.21391816d995"),()=>Send(new GameAction(GameActionKind.TogglePause)));
                 screen.Q<Label>("world-hint").text=localization.Text("text.8577dc67d7fb");
@@ -241,44 +241,47 @@ namespace RHK.UI
         private long selectedOrder;
         private void RenderOrders(GameSnapshot state)
         {
-            var active=state.Shift.Orders.Where(o=>o.Status==OrderStatus.Active).OrderBy(o=>o.AssignedChefId??"",StringComparer.Ordinal).ThenBy(o=>o.QueueIndex).ThenBy(o=>o.Id).ToArray();var list=screen.Q("order-list");
-            if(!active.Any(o=>o.Id==selectedOrder))selectedOrder=0;
+            var active=state.Shift.Orders.Where(o=>o.Status==OrderStatus.Active).OrderBy(o=>o.ArrivalTick).ThenBy(o=>o.Id).ToArray();var list=screen.Q("order-list");
+            if(!active.Any(o=>o.Id==selectedOrder))selectedOrder=0;UpdateAssignmentOffers(state);
             var orderCount=screen.Q<Label>("order-count");if(orderCount!=null)orderCount.text=active.Count(o=>o.AssignedChefId==null)+" ждут";
             list.AddToClassList("compact-orders");inspector.style.width=280;
             foreach(var id in orderRows.Keys.Where(id=>!active.Any(o=>o.Id==id)).ToArray()){orderBindings[id].Dispose();orderBindings.Remove(id);orderRows[id].RemoveFromHierarchy();orderRows.Remove(id);}
-            foreach(var oldHeading in list.Query<Label>(className:"manual-queue-heading").ToList())oldHeading.RemoveFromHierarchy();
             foreach(var order in active)
             {
-
                 if(!orderRows.TryGetValue(order.Id,out var row))
                 {
                     row=Controls.OrderTicket.Create(order.Id,artwork.GetSprite("dish."+order.RecipeId));
                     var rowOwned=new Bindings();bindings.Own(rowOwned.Dispose);var button=row.Q<Button>();button.style.width=66;button.style.minWidth=66;
-                    rowOwned.Click(button,()=>{SelectQueueOrder(order.Id);});
+                    rowOwned.Click(button,()=>SelectQueueOrder(order.Id));
                     rowOwned.Click(row.Q<Button>("up-"+order.Id),()=>Send(new GameAction(GameActionKind.ReorderOrder,order.Id.ToString(),value:Math.Max(0,current.Shift.Orders.Single(o=>o.Id==order.Id).QueueIndex-1))));
                     rowOwned.Click(row.Q<Button>("down-"+order.Id),()=>Send(new GameAction(GameActionKind.ReorderOrder,order.Id.ToString(),value:current.Shift.Orders.Single(o=>o.Id==order.Id).QueueIndex+1)));
                     rowOwned.Click(row.Q<Button>("return-"+order.Id),()=>Send(new GameAction(GameActionKind.ReturnOrder,order.Id.ToString())));
-                    list.Add(row);orderRows.Add(order.Id,row);orderBindings.Add(order.Id,rowOwned);
+                    var optionRow=new VisualElement{name="order-chefs-"+order.Id};optionRow.style.flexDirection=FlexDirection.Row;optionRow.style.marginTop=4;row.Insert(row.IndexOf(row.Q("queue-actions")),optionRow);
+                    foreach(var chef in state.DraftCrew)
+                    {
+                        var pick=new Button{name="assign-"+order.Id+"-"+chef,text=state.Crew.First(c=>c.Id==chef).Name};pick.style.flexGrow=1;pick.style.flexBasis=0;pick.style.minWidth=0;pick.style.minHeight=30;pick.style.marginLeft=0;pick.style.marginRight=3;pick.style.fontSize=13;
+                        optionRow.Add(pick);rowOwned.Click(pick,()=>Send(new GameAction(GameActionKind.AssignOrder,order.Id.ToString(),chefId:chef)));
+                    }
+                    list.Add(row);orderRows.Add(order.Id,row);orderBindings.Add(order.Id,rowOwned);ReferenceButtons(optionRow,rowOwned);
                 }
-                int remaining=Math.Max(0,order.DeadlineTick-state.Shift.Tick);
+                bool selected=selectedOrder==order.Id,editable=order.StartedTick<0;
                 row.Q<Label>("order-title").text=state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId;
-                row.Q<Label>("order-stage").text=ExpectedStation(state,order)==StationKind.Hatch?localization.Text("text.5bdbced1ba78"):StationName(ExpectedStation(state,order));
-                row.Q<Label>("order-time").text=localization.Text("text.4e3722729b4f", remaining/10f);
-                if(order.AssignedChefId==null)row.Q<Label>("order-stage").text="Ожидает назначения";else row.Q<Label>("order-stage").text+=" · "+OrderWaitingText(order);row.tooltip=OrderWaitingText(order);
-                var destination=order.AssignedChefId==null?list:order.Id==selectedOrder?screen.Q("selected-order-detail"):screen.Q("order-parking");
-                if(row.parent!=destination)destination.Add(row);row.BringToFront();
-                bool priority=selectedOrder==order.Id;var priorityButton=row.Q<Button>();priorityButton.text=priority?"Выбран":"Выбрать";priorityButton.SetEnabled(order.StartedTick<0);priorityButton.EnableInClassList("selected",priority);
-                UpdateOrderEstimate(row,order,state);
-                row.Q<Label>("order-queue").text=order.AssignedChefId==null?"Ждёт "+((state.Shift.Tick-order.ArrivalTick)/10f).ToString("0.0")+" с · оплата "+new SimulationRules().Payment(order.FullPrice,order.DeadlineTick,state.Shift.Tick)+"/"+order.FullPrice:(state.Crew.First(c=>c.Id==order.AssignedChefId).Name)+" · "+(order.StartedTick>=0?"текущий":"очередь №"+(order.QueueIndex+1));
-                row.Q("queue-actions").style.display=order.AssignedChefId!=null&&order.StartedTick<0&&order.Id==selectedOrder?DisplayStyle.Flex:DisplayStyle.None;
-                var rules=new SimulationRules();var payment=row.Q<Label>("order-payment");payment.style.display=rules.LateWindowTicks>0&&order.AssignedChefId!=null?DisplayStyle.Flex:DisplayStyle.None;
-                var estimate=state.Decisions?.Orders.FirstOrDefault(e=>e.OrderId==order.Id)?.EstimatedFinishTick;
-                if(estimate.HasValue)row.Q<Label>("order-queue").text+=" · ≈выдача "+(estimate.Value/10f).ToString("0.0")+" с";
-                payment.text="Оплата "+rules.Payment(order.FullPrice,order.DeadlineTick,state.Shift.Tick)+" / "+order.FullPrice+" · прогноз "+(estimate.HasValue?rules.Payment(order.FullPrice,order.DeadlineTick,estimate.Value).ToString():"—")+"\n"+(state.Shift.Tick>order.DeadlineTick?"Опаздывает · ":"")+"Предел "+(order.TerminationTick/10f).ToString("0.0")+" с · поздние не в цель";
-                row.tooltip+=" · Срок "+(order.DeadlineTick/10f).ToString("0.0")+" с от старта смены. Прогноз без новых заявок.";
-                row.Q<ProgressBar>().value=100f*remaining/Math.Max(1,order.DeadlineTick-order.ArrivalTick);
-                row.EnableInClassList("urgent",remaining<100);row.EnableInClassList("warning",remaining>=100&&remaining<200);row.style.width=Length.Percent(100);row.style.marginLeft=0;row.style.marginRight=0;row.style.flexDirection=FlexDirection.Column;row.style.alignItems=Align.Stretch;row.style.flexShrink=0;
-                var patience=row.Q<ProgressBar>();patience.style.position=Position.Relative;patience.style.left=StyleKeyword.Auto;patience.style.right=StyleKeyword.Auto;patience.style.top=StyleKeyword.Auto;patience.style.bottom=StyleKeyword.Auto;patience.style.marginTop=3;patience.style.height=4;patience.style.minHeight=4;patience.style.flexShrink=0;
+                row.Q<Label>("order-time").text=localization.Text("text.4e3722729b4f",Math.Max(0,order.DeadlineTick-state.Shift.Tick)/10f);
+                row.Q("order-stage").style.display=DisplayStyle.None;row.Q("order-slack").style.display=DisplayStyle.None;row.Q<ProgressBar>().style.display=DisplayStyle.None;
+                var destination=order.AssignedChefId==null?list:selected?screen.Q("selected-order-detail"):screen.Q("order-parking");if(row.parent!=destination)destination.Add(row);row.BringToFront();
+                var select=row.Q<Button>("priority-"+order.Id);select.text=selected?"Выбран":"Выбрать";select.SetEnabled(editable);select.EnableInClassList("selected",selected);
+                var owner=row.Q<Label>("order-queue");owner.text=state.Crew.FirstOrDefault(c=>c.Id==order.AssignedChefId)?.Name??"";owner.style.display=order.AssignedChefId==null?DisplayStyle.None:DisplayStyle.Flex;
+                row.Q("queue-actions").style.display=selected&&editable&&order.AssignedChefId!=null?DisplayStyle.Flex:DisplayStyle.None;
+                var choices=row.Q("order-chefs-"+order.Id);choices.style.display=selected&&editable?DisplayStyle.Flex:DisplayStyle.None;
+                foreach(var chef in state.DraftCrew)
+                {
+                    var pick=row.Q<Button>("assign-"+order.Id+"-"+chef);var offer=selectedOffers.FirstOrDefault(o=>o.ChefId==chef);pick.SetEnabled(editable&&order.AssignedChefId!=chef&&(!selected||offer==null||offer.Failure==FailureCode.None));pick.tooltip=offer?.Failure!=FailureCode.None?offer?.Reason:"";
+                }
+                var rules=new SimulationRules();bool late=state.Shift.Tick>order.DeadlineTick&&rules.LateWindowTicks>0;var payment=row.Q<Label>("order-payment");payment.style.display=late?DisplayStyle.Flex:DisplayStyle.None;
+                var finish=state.Decisions?.Orders.FirstOrDefault(e=>e.OrderId==order.Id)?.EstimatedFinishTick;
+                payment.text=late?"Опаздывает · оплата ≈"+rules.Payment(order.FullPrice,order.DeadlineTick,finish??state.Shift.Tick)+"/"+order.FullPrice:"";
+                row.tooltip=editable?"Выберите заказ, затем имя повара.":"Заказ уже готовится. Исполнителя изменить нельзя.";
+                row.EnableInClassList("urgent",late);row.RemoveFromClassList("warning");row.style.width=Length.Percent(100);row.style.marginLeft=0;row.style.marginRight=0;row.style.paddingBottom=5;row.style.minHeight=38;row.style.flexDirection=FlexDirection.Column;row.style.alignItems=Align.Stretch;row.style.flexShrink=0;
             }
         }
         private async void PrepareAudio(bool newGame)

@@ -24,7 +24,7 @@ namespace RHK.UI
    {
     var lane=screen.Q("chef-lane-"+id);var queueScroll=new ScrollView(ScrollViewMode.Horizontal){name="chef-queue-scroll-"+id};queueScroll.style.height=41;queueScroll.style.minHeight=41;queueScroll.style.maxHeight=41;lane.Add(queueScroll);
     var chips=new VisualElement{name="chef-queue-"+id};chips.style.flexDirection=FlexDirection.Row;chips.style.flexWrap=Wrap.NoWrap;queueScroll.Add(chips);
-    var offer=AddButton(lane,"assign-"+id,"",()=>SelectOrAssignChef(id));offer.style.marginLeft=0;offer.style.marginRight=0;offer.style.paddingTop=3;offer.style.paddingBottom=3;offer.style.minHeight=30;offer.style.minWidth=0;offer.style.fontSize=11;offer.style.whiteSpace=WhiteSpace.Normal;
+
    }
    crewBar.style.marginTop=6;var crewHeading=crewBar.Q(className:"crew-heading");crewHeading.style.marginBottom=3;
   }
@@ -48,11 +48,15 @@ namespace RHK.UI
   }
   void SelectQueueOrder(long id)
   {selectedOrder=id;offerKey=null;RenderOrders(current);RenderQueuePanel(current);RenderDecisionCoach(current);}
-  void SelectOrAssignChef(string chef)
+  void InspectChef(string chef)
   {
-   var chosen=current.Shift.Orders.FirstOrDefault(o=>o.Id==selectedOrder&&o.Status==OrderStatus.Active);
-   if(chosen!=null&&chosen.StartedTick<0){if(chosen.AssignedChefId!=chef)Send(new GameAction(GameActionKind.AssignOrder,chosen.Id.ToString(),chefId:chef));return;}
    var order=current.Shift.Orders.Where(o=>o.Status==OrderStatus.Active&&o.AssignedChefId==chef).OrderBy(o=>o.QueueIndex).FirstOrDefault();if(order!=null)SelectQueueOrder(order.Id);
+  }
+  void UpdateAssignmentOffers(GameSnapshot state)
+  {
+   var active=state.Shift.Orders.Where(o=>o.Status==OrderStatus.Active).ToArray();var chosen=active.FirstOrDefault(o=>o.Id==selectedOrder);
+   string key=state.Shift.AttemptId+":"+state.Shift.Tick/10+":"+selectedOrder+":"+string.Join(";",active.Select(o=>o.Id+":"+o.AssignedChefId+":"+o.QueueIndex+":"+o.Stage));
+   if(key==offerKey)return;offerKey=key;selectedOffers=chosen!=null&&chosen.StartedTick<0&&session is IOrderAssignmentPreview preview?preview.PreviewAssignment(chosen.Id):Array.Empty<OrderAssignmentEstimate>();
   }
   string QueueCurrentText(GameSnapshot state,string chef)
   {
@@ -66,8 +70,7 @@ namespace RHK.UI
    foreach(var id in queueChips.Keys.Where(id=>!active.Any(o=>o.Id==id&&o.AssignedChefId!=null&&o.StartedTick<0)).ToArray())
    {queueChipBindings[id].Dispose();queueChipBindings.Remove(id);queueChips[id].RemoveFromHierarchy();queueChips.Remove(id);}
    var chosen=active.FirstOrDefault(o=>o.Id==selectedOrder);
-   string key=state.Shift.AttemptId+":"+state.Shift.Tick/10+":"+selectedOrder+":"+string.Join(";",active.Select(o=>o.Id+":"+o.AssignedChefId+":"+o.QueueIndex+":"+o.Stage));
-   if(key!=offerKey){offerKey=key;selectedOffers=chosen!=null&&chosen.StartedTick<0&&session is IOrderAssignmentPreview preview?preview.PreviewAssignment(chosen.Id):Array.Empty<OrderAssignmentEstimate>();}
+   UpdateAssignmentOffers(state);
    foreach(var chef in state.DraftCrew)
    {
     var holder=screen.Q("chef-queue-"+chef);foreach(var label in holder.Query<Label>().ToList())label.RemoveFromHierarchy();
@@ -82,15 +85,10 @@ namespace RHK.UI
      if(chip.parent!=holder)holder.Add(chip);chip.BringToFront();chip.text="#"+order.Id+" "+(state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId);chip.EnableInClassList("selected",chosen?.Id==order.Id);
     }
     if(waiting.Length==0){var empty=new Label("Очередь пуста");empty.style.fontSize=11;holder.Add(empty);}
-    var button=screen.Q<Button>("assign-"+chef);var offer=selectedOffers.FirstOrDefault(o=>o.ChefId==chef);
-    button.style.display=chosen!=null&&chosen.StartedTick<0?DisplayStyle.Flex:DisplayStyle.None;
-    bool allowed=chosen!=null&&chosen.StartedTick<0&&chosen.AssignedChefId!=chef&&(offer==null||offer.Failure==FailureCode.None);
-    button.SetEnabled(allowed);
-    button.text=chosen?.AssignedChefId==chef?"В этой очереди":(chosen?.AssignedChefId==null?"Назначить #":"Переназначить #")+chosen?.Id+(offer?.FinishTick.HasValue==true?" · ≈"+Math.Max(0,(offer.FinishTick.Value-state.Shift.Tick+9)/10)+" с · ≈"+offer.Payment+"/"+chosen?.FullPrice:offer?.Failure!=FailureCode.None&&offer!=null?" · недоступно":"");
-    button.tooltip=offer?.Reason??"В конец очереди этого повара. Срок от принятия сохраняется; без будущих заявок.";
+
    }
    screen.Q("selection-scroll").style.display=chosen?.AssignedChefId!=null?DisplayStyle.Flex:DisplayStyle.None;
-   screen.Q<Label>("queue-feedback").text=state.Error??(chosen?.StartedTick>=0?"Текущий заказ: исполнитель закреплён. Перестановка и переназначение недоступны.":"");
+   screen.Q<Label>("queue-feedback").text=state.Error??"";
    screen.Q<Label>("queue-feedback").style.display=string.IsNullOrEmpty(screen.Q<Label>("queue-feedback").text)?DisplayStyle.None:DisplayStyle.Flex;
   }
  }

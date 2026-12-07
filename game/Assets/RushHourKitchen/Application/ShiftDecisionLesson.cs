@@ -6,11 +6,11 @@ namespace RHK.Application
 {
  public sealed class ShiftDecisionLesson
  {
-  bool skipped,riskShown,waveShown,closedShown,reopenShown;int intro,closedQueue,closedDelivered;long orderId;string closedRecipe;
-  public bool NeedsPause=>View?.Step==DecisionLessonStep.ManualAssign;
+  bool skipped,riskShown,waveShown,closedShown,reopenShown,stockShown;int intro,closedQueue,closedDelivered;long orderId;string closedRecipe;
+  public bool NeedsPause=>View?.Step==DecisionLessonStep.ManualAssign||View?.Step==DecisionLessonStep.AdmissionHint;
   public DecisionLessonView View {get;private set;}
   public void Skip(){skipped=true;View=null;}
-  public bool Continue(){if(View==null||View.Step==DecisionLessonStep.ManualAssign)return false;if(View.Step==DecisionLessonStep.ManualAssigned)intro=3;View=null;return true;}
+  public bool Continue(){if(View==null||(View.Step==DecisionLessonStep.ManualAssign||View.Step==DecisionLessonStep.AdmissionHint))return false;if(View.Step==DecisionLessonStep.ManualAssigned)intro=3;View=null;return true;}
   void Show(DecisionLessonStep step,long id=0,string recipe=null)=>View=new DecisionLessonView(step,id,recipe);
   public void Observe(GameSnapshot game,Func<long,DecisionForecast> preview=null)
   {
@@ -30,6 +30,11 @@ namespace RHK.Application
    {closedRecipe=s.ClosedRecipes.OrderBy(id=>id,StringComparer.Ordinal).First();closedQueue=active.Length;closedDelivered=s.Delivered;closedShown=true;Show(DecisionLessonStep.AdmissionStopped,recipe:closedRecipe);return;}
    if(closedShown&&!s.ClosedRecipes.Contains(closedRecipe))
    {if(View?.Step==DecisionLessonStep.AdmissionStopped||View?.Step==DecisionLessonStep.ReopenReady)View=null;reopenShown=true;}
+   if(!stockShown&&!closedShown&&game.DemandOutlook?.IsFinishing!=true)
+   {
+    var low=game.Decisions?.Admissions.Where(a=>a.AvailablePortions<=1&&a.Accepted>0&&!s.ClosedRecipes.Contains(a.RecipeId)).OrderBy(a=>a.AvailablePortions).ThenBy(a=>a.RecipeId,StringComparer.Ordinal).FirstOrDefault();
+    if(low!=null){stockShown=true;waveShown=true;Show(DecisionLessonStep.AdmissionHint,recipe:low.RecipeId);return;}
+   }
    if(View!=null)
    {if((View.Step==DecisionLessonStep.PaymentRisk)&&!active.Any(o=>o.Id==View.OrderId)){View=null;}else return;}
    if(closedShown&&!reopenShown&&s.ClosedRecipes.Contains(closedRecipe)&&(active.Length==0||active.Length<closedQueue&&s.Delivered>closedDelivered))

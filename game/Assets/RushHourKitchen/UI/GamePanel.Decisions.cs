@@ -73,7 +73,7 @@ namespace RHK.UI
   void RenderDecisionForecast(GameSnapshot state)
   {
    var legend=screen.Q<UnityEngine.UIElements.Label>("order-forecast-legend");if(legend==null){legend=new UnityEngine.UIElements.Label{name="order-forecast-legend"};legend.AddToClassList("decision-legend");var list=screen.Q("order-list");list.parent.Insert(list.parent.IndexOf(list),legend);}
-   legend.text=localization.Text("text.968bd8df14fa");legend.style.display=state.Decisions==null?UnityEngine.UIElements.DisplayStyle.None:UnityEngine.UIElements.DisplayStyle.Flex;
+   legend.text=localization.Text("text.968bd8df14fa");legend.style.display=DisplayStyle.None;
    var line=screen.Q<UnityEngine.UIElements.Label>("station-workloads");if(line==null){line=new UnityEngine.UIElements.Label{name="station-workloads"};line.AddToClassList("decision-loads");var stop=screen.Q("stop-list");stop.Insert(1,line);}
    line.style.display=DisplayStyle.None;if(state.Decisions==null)return;
    var loads=state.Decisions.Workloads.Where(w=>w.WorkTicks>0).ToArray();

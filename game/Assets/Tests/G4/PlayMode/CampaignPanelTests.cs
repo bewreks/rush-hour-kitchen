@@ -45,6 +45,11 @@ namespace RHK.Tests.G4
             if(uiObject!=null)UnityEngine.Object.Destroy(uiObject);if(settings!=null)UnityEngine.Object.Destroy(settings);yield return null;
         }
         private void Create()=>panel=new GamePanel(Root,source,new Audio(),()=>Assert.Fail("G4 must use its campaign command port."),()=>Assert.Fail("G4 retry must use its campaign port."),campaignActions:flow);
+        private void CaptureMentor(string name,Vector2Int size)
+        {
+            var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;
+            System.IO.Directory.CreateDirectory("../experiments/manual-orders/results/captures");System.IO.File.WriteAllBytes("../experiments/manual-orders/results/captures/"+name+"-"+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);
+        }
         [UnityTest] public IEnumerator ManualExperiment_AdmissionDataAndCoach()
         {
             foreach(var size in new[]{new Vector2Int(1280,720),new Vector2Int(800,600)})
@@ -54,13 +59,20 @@ namespace RHK.Tests.G4
                 var admissions=new[]{new RecipeAdmissionEstimate("salad",1,0,"anya",350,14,14,100),new RecipeAdmissionEstimate("burger",2,1,"timur",850,18,24,100),new RecipeAdmissionEstimate("soup",3,2,"timur",900,12,20,100)};
                 var forecast=new DecisionForecast(100,new OrderDecisionEstimate[0],new StationWorkload[0],admissions:admissions);
                 source.Publish(Data(GamePage.Service,richFixture:true,campaignShift:1,decisions:forecast,lesson:new DecisionLessonView(DecisionLessonStep.ManualAssign,1)));Create();for(int i=0;i<6;i++)yield return null;
-                Assert.That(Root.Q<Label>("decision-coach-text").text,Does.Contain("продукты зарезервированы"));
+                Assert.That(Root.Q<Label>("decision-coach-text").text,Does.Contain("Продукты для него уже отложены"));
                 Assert.That(Root.Q<Button>("close-recipe-soup").text,Does.Contain("в работе 3"));Assert.That(Root.Q<Button>("close-recipe-soup").text,Does.Contain("Оплата ≈12/20"));
                 Assert.That(Root.Q<Button>("close-recipe-burger").text,Does.Contain("Осталось на 1 блюдо"));Assert.That(Root.Q<Button>("close-recipe-burger").ClassListContains("stock-low"),Is.True);Assert.That(Root.Q<Button>("close-recipe-salad").text,Does.Contain("Продукты закончились"));Assert.That(Root.Q<Button>("close-recipe-salad").ClassListContains("stock-empty"),Is.True);
-                Submit(Root.Q<Button>("priority-1"));yield return null;Assert.That(Root.Q<Label>("decision-coach-text").text,Does.Contain("карточку повара"));
+                var firstButton=Root.Q<Button>("priority-1");Assert.That(Root.Q("decision-coach").Contains(Root.Q("decision-coach-skip")),Is.False);Assert.That(Root.Q<Image>("tutorial-chef").sprite,Is.Not.Null);Assert.That(Root.Q("decision-coach-portrait-frame").Contains(Root.Q<Image>("tutorial-chef")),Is.True);
+                var picked=Root.panel.Pick(firstButton.worldBound.center);Assert.That(picked==firstButton||firstButton.Contains(picked),Is.True,"Real select button stays clickable through spotlight");
+                Assert.That(Root.panel.Pick(Root.Q("world-area").worldBound.center).name,Does.StartWith("tutorial-shade-"),"Dimmed background shields accidental clicks");CaptureMentor("mentor-order",size);
+                Submit(firstButton);for(int i=0;i<4;i++)yield return null;Assert.That(Root.Q<Label>("decision-coach-text").text,Does.Contain("имя повара прямо в карточке"));
+                var pickChef=Root.Q<Button>("assign-1-anya");Assert.That(pickChef.text,Is.EqualTo("Аня"));Assert.That(Root.Q("order-1").Contains(pickChef),Is.True);picked=Root.panel.Pick(pickChef.worldBound.center);Assert.That(picked==pickChef||pickChef.Contains(picked),Is.True,"Inline chef button stays clickable");CaptureMentor("mentor-chef",size);
                 var coach=Root.Q("decision-coach");Assert.That(coach.worldBound.xMin,Is.GreaterThanOrEqualTo(0));Assert.That(coach.worldBound.yMin,Is.GreaterThanOrEqualTo(0));
                 Assert.That(Root.Q("world-area").worldBound.height,Is.GreaterThan(size.y==600?250:350),"Kitchen keeps usable height");
                 var stop=Root.Q<Button>("close-recipe-soup");Assert.That(stop.worldBound.yMax,Is.LessThanOrEqualTo(Root.worldBound.yMax+1),"Stop-list remains visible");
+                source.Publish(Data(GamePage.Service,richFixture:true,campaignShift:1,decisions:forecast,lesson:new DecisionLessonView(DecisionLessonStep.AdmissionHint,recipeId:"burger")));for(int i=0;i<4;i++)yield return null;
+                var close=Root.Q<Button>("close-recipe-burger");picked=Root.panel.Pick(close.worldBound.center);Assert.That(picked==close||close.Contains(picked),Is.True,"Stop-list button stays clickable before action");Assert.That(Root.Q<Label>("decision-coach-text").text,Does.Contain("одну порцию"));CaptureMentor("mentor-stop",size);
+                source.Publish(Data(GamePage.Service,richFixture:true,campaignShift:1,decisions:forecast));yield return null;Assert.That(Root.Q("tutorial-spotlight").resolvedStyle.display,Is.EqualTo(DisplayStyle.None));Assert.That(Root.Q("decision-coach-skip").resolvedStyle.display,Is.EqualTo(DisplayStyle.None));
                 var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;
                 System.IO.Directory.CreateDirectory("../experiments/manual-orders/results/captures");System.IO.File.WriteAllBytes("../experiments/manual-orders/results/captures/coach-admission-"+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);
             }
@@ -73,7 +85,7 @@ namespace RHK.Tests.G4
                 headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;
                 source.Actions.Clear();source.Publish(Data(GamePage.Service,activeCount:9,richFixture:true));Create();for(int i=0;i<5;i++)yield return null;
                 var order=Root.Q<Button>("priority-1");Assert.That(order,Is.Not.Null);Assert.That(order.text,Is.EqualTo("Выбрать"));Submit(order);yield return null;
-                var chef=Root.Q<Button>("select-anya");Assert.That(chef.enabledInHierarchy,Is.True);Submit(chef);yield return null;
+                var chef=Root.Q<Button>("assign-1-anya");Assert.That(chef.enabledInHierarchy,Is.True);Submit(chef);yield return null;
                 Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.AssignOrder));Assert.That(source.Actions.Last().TargetId,Is.EqualTo("1"));Assert.That(source.Actions.Last().ChefId,Is.EqualTo("anya"));
                 source.Publish(Data(GamePage.Service,activeCount:9,richFixture:true,manualQueue:true));yield return null;Submit(Root.Q<Button>("queue-chip-2"));yield return null;Assert.That(Root.Q("selected-order-detail").Contains(Root.Q<Button>("up-2")),Is.True);Assert.That(Root.Q("order-2").Q(className:"order-head").worldBound.width,Is.GreaterThan(220));Assert.That(Root.Q("order-2").Q<Label>("order-title").worldBound.width,Is.GreaterThan(55));Submit(Root.Q<Button>("up-2"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.ReorderOrder));Submit(Root.Q<Button>("return-2"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.ReturnOrder));Assert.That(Root.Q<Button>("priority-1").enabledInHierarchy,Is.False);
                 Assert.That(Root.Q("order-list").Contains(Root.Q("order-1")),Is.False);Assert.That(Root.Q("order-list").Contains(Root.Q("order-2")),Is.False);Assert.That(Root.Q("chef-queue-anya").Contains(Root.Q("queue-chip-2")),Is.True);
@@ -175,7 +187,7 @@ namespace RHK.Tests.G4
         }
         [UnityTest] public IEnumerator G4_UI_004_TutorialDismissEscapeAndSkipHaveOneOwnedCommandAndNeverClearOtherPauseReasonsInThePresenter()
         {
-            source.Publish(Data(GamePage.Kitchen,tutorial:TutorialStep.PlaceStation,tutorialVisible:true,pause:PauseReason.Manual|PauseReason.Focus));Create();yield return null;
+            EquipmentViewport();source.Publish(Data(GamePage.Kitchen,tutorial:TutorialStep.PlaceStation,tutorialVisible:true,pause:PauseReason.Manual|PauseReason.Focus));Create();for(int i=0;i<5;i++)yield return null;Assert.That(Root.Q("preparation-mentor"),Is.Not.Null);Assert.That(Root.Q("preparation-mentor").Contains(Root.Q("tutorial-skip")),Is.False);CaptureMentor("mentor-preparation",new Vector2Int(1280,720));
             Assert.That(Root.Q<Button>("tutorial-close").ClassListContains("primary"),Is.True,"The shared surface must paint the source primary fill behind the light tutorial label.");
             Submit(Root.Q<Button>("tutorial-close"));yield return null;Assert.That(flow.Actions.Count(a=>a.Kind==GameActionKind.DismissTutorial),Is.EqualTo(1));
             source.Publish(Data(GamePage.Kitchen,tutorial:TutorialStep.ChooseCrew,tutorialVisible:true,pause:PauseReason.Manual|PauseReason.Focus));yield return null;
@@ -193,7 +205,7 @@ namespace RHK.Tests.G4
             source.Publish(Data(GamePage.Kitchen,richFixture:true,campaignShift:2,tutorial:TutorialStep.ChooseCrew,tutorialVisible:true));yield return null;yield return null;
             Assert.That(Root.Q("crew-cards").Query<Button>().ToList().Count,Is.EqualTo(6));Assert.That(panel.Navigation.IsWorldInputBlocked,Is.False);Assert.That(Displayed(Root.Q("crew-selection-coach")),Is.True);
             var pick=Root.Q<Button>("chef-anya");Assert.That(pick.enabledInHierarchy,Is.True);Submit(pick);Assert.That(flow.Actions.Last().Kind,Is.EqualTo(GameActionKind.ToggleChef));
-            Assert.That(Root.Q("shell-content"),Is.Null);ValidateReferenceScreen(new Vector2Int(1280,720),1,GamePage.Kitchen);
+            Assert.That(Root.Q("shell-content"),Is.Null);Assert.That(Root.Q("crew-selection-coach-portrait-frame"),Is.Not.Null);CaptureMentor("mentor-crew",new Vector2Int(1280,720));ValidateReferenceScreen(new Vector2Int(1280,720),1,GamePage.Kitchen);
         }
         [UnityTest] public IEnumerator G4_UI_005_RemovedRadioAndRecoveryControlsCannotSendAfterBeingReattachedToANewPage()
         {
