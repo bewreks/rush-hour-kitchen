@@ -1,0 +1,85 @@
+{
+  "commit": "9d9dbde7c4b276ad0711640b4fcfa7303872d6f9",
+  "parent": "f59dde70981acb719d6ba81af235b911aa7a54f2",
+  "tree": "20b76891f378eb41c98253517d7caa36e51bd2f4",
+  "sourceCommit": "76acccf738611566fc1eeb157ad3020de706a098",
+  "url": "https://bewreks.github.io/rush-hour-kitchen/",
+  "lateWindowTicks": 400,
+  "normalGame": true,
+  "method": "isolated index; deployment worktree and legacy storage preserved",
+  "build": {
+    "editor": "6000.3.24f1",
+    "result": "Succeeded",
+    "path": "E:\\Work\\rush-hour-kitchen\\work\\manual-order-assignment\\work\\manual-linear-web",
+    "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+    "bytes": 100938190,
+    "seconds": 82.6365603,
+    "errors": 0,
+    "warnings": 0,
+    "lateWindowTicks": 400,
+    "isolatedStorageFailureHarness": false,
+    "developmentBuild": false
+  },
+  "files": [
+    {
+      "path": ".nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Build/3090a741c3a702204ff245137117e310.data",
+      "bytes": 45155415,
+      "sha256": "b121a3ac979c7c07d9c7b940daa9c6d94aa47591e260254859b5b1dccbcc115a"
+    },
+    {
+      "path": "Build/623effc294222729cf129ff5fc09f355.wasm",
+      "bytes": 41518034,
+      "sha256": "1a76980189fe3935967e1a002b6d7397850daae67a8d5aeb47c90833e87054ca"
+    },
+    {
+      "path": "Build/6498c7f8c85058baff20c079c2b90718.loader.js",
+      "bytes": 26983,
+      "sha256": "4af0ed3716627cf8d300244885ac9d4d7fa51d26dbc4014ac70e67dded42cb3c"
+    },
+    {
+      "path": "Build/a7b7e43421fb9873017e36552948be05.framework.js",
+      "bytes": 458863,
+      "sha256": "e4dfe2d5b2aab489c758172cbaab83929448f4c85a48d7a8ed6b08977807ed47"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2583,
+      "sha256": "ea3d4b0225a9fc60277831d416354c4c203bb2bef98692df5abbcd9dc2279d8f"
+    },
+    {
+      "path": "StreamingAssets/aa/AddressablesLink/link.xml",
+      "bytes": 1152,
+      "sha256": "26128e6b7edcc0a06bdd2286b1d97f1222439ff9539266d428918836408f1c57"
+    },
+    {
+      "path": "StreamingAssets/aa/catalog.bin",
+      "bytes": 10996,
+      "sha256": "3d2497fad61a7c2759ad8a786106299f75ba6fb0cd898cfd118e8bb9c252f2b3"
+    },
+    {
+      "path": "StreamingAssets/aa/catalog.hash",
+      "bytes": 32,
+      "sha256": "09180d22bdf88bce4194a283f3b64d50b0073358d2a91e670b68066f46a7da93"
+    },
+    {
+      "path": "StreamingAssets/aa/settings.json",
+      "bytes": 851,
+      "sha256": "a1bfe0ba87e3baef20762e599aafd73c162b9316f64cd8711c64590582aa35ab"
+    },
+    {
+      "path": "StreamingAssets/aa/WebGL/rhkgameaudio_assets_all_2a8d41de4347cc009c1cbfb0bb18a6a6.bundle",
+      "bytes": 13762164,
+      "sha256": "791fb8dc45e1745f33bfd2aab66defdda7a6f956e82976d72c22269af5bc1c40"
+    },
+    {
+      "path": "StreamingAssets/aa/WebGL/rhklocaleventdiagnostics_assets_all_8b524aff9888563d3d0eb43452b2cd3b.bundle",
+      "bytes": 1447,
+      "sha256": "adf3f787776c089567a8ea37063346653f07375e70417916799b4f890e8665d0"
+    }
+  ]
+}
