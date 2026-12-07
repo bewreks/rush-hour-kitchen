@@ -1,0 +1,10 @@
+{
+  "name": "Шеф смены · Rush Hour Kitchen",
+  "short_name": "Шеф смены",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8eed9",
+  "theme_color": "#f8eed9"
+}

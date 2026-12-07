@@ -2,11 +2,15 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8eed9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Шеф смены">
+  <link rel="manifest" href="manifest.webmanifest">
   <title>Rush Hour Kitchen · &#1064;&#1077;&#1092; &#1089;&#1084;&#1077;&#1085;&#1099;</title>
   <style>
     html,body{margin:0;width:100%;height:100%;background:#ddd5bf;color:#3d3026;font:16px system-ui}
-    body{height:100dvh}
+    body{height:100dvh;box-sizing:border-box;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
     canvas{display:block;width:100%;height:100%;touch-action:none}
     #load-status{position:fixed;inset:0;display:grid;place-content:center;background:#f8eed9;text-align:center;padding:24px}
     #load-status[hidden]{display:none}
@@ -22,7 +26,7 @@
     const message = document.querySelector('#load-message');
     const build = 'Build/';
     const script = document.createElement('script');
-    script.src = build + '6498c7f8c85058baff20c079c2b90718.loader.js';
+    script.src = build + '6d1aecb2ae137b028c7608fef1db651a.loader.js';
     const fail = error => {
       status.hidden = false;
       message.textContent = "Не удалось запустить игру.\n" + String(error);
@@ -30,15 +34,14 @@
     };
     script.onerror = () => fail("Не загружен Unity loader. Проверьте адрес и файлы сборки.");
     script.onload = () => createUnityInstance(canvas, {
-      dataUrl: build + '3090a741c3a702204ff245137117e310.data',
-      frameworkUrl: build + 'a7b7e43421fb9873017e36552948be05.framework.js',
-      codeUrl: build + '623effc294222729cf129ff5fc09f355.wasm',
+      dataUrl: build + 'bfe8748b20e4a0dd638c6e86e49fa372.data',
+      frameworkUrl: build + '44a5d4df7b587d7338756895f0ccd65e.framework.js',
+      codeUrl: build + 'aa50b0834aafab10d73f843ddc2ccbd7.wasm',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: "RushHourKitchen",
       productName: "Rush Hour Kitchen",
       productVersion: "1.0",
-      matchWebGLToCanvasSize: true,
-      devicePixelRatio: 1
+      matchWebGLToCanvasSize: true
     }, progress => {
       message.textContent = "Загрузка кухни: {0}%".replace('{0}', String(Math.round(progress * 100)));
     }).then(instance => {
