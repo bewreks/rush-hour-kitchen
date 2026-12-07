@@ -374,6 +374,17 @@
 .page-service #order-list.compact-orders > .source-order-ticket > .patience-bar { position: relative; left: auto; right: auto; top: auto; bottom: auto; margin: 3px 0 0; height: 4px; min-height: 4px; flex-shrink: 0; }
 .page-service .compact-orders .patience-bar .unity-progress-bar__container, .page-service .compact-orders .patience-bar .unity-progress-bar__background, .page-service .compact-orders .patience-bar .unity-progress-bar__progress { border-width: 0; }
 .game-root Button.crew-read-only:disabled { opacity: 1; }
+.late-window { margin-top: 3px; flex-shrink: 0; }
+.late-status { font-size: 11px; color: #80602d; margin: 0; padding: 0; white-space: normal; }
+.late-track { height: 6px; margin: 4px 3px 3px; background-color: #e1cbaa; border-radius: 3px; flex-shrink: 0; }
+.late-fill { height: 6px; background-color: #ca9135; border-radius: 3px; }
+.late-midpoint { position: absolute; left: 50%; top: -3px; width: 2px; height: 12px; background-color: #61432d; }
+.late-cursor { position: absolute; top: -2px; width: 4px; height: 10px; margin-left: -2px; background-color: #fff8e8; border-width: 1px; border-color: #61432d; border-radius: 2px; }
+.late-marks { flex-direction: row; justify-content: space-between; }
+.late-marks Label { font-size: 10px; color: #806852; padding: 0; margin: 0; }
+.late-marks #late-zero { color: #61432d; -unity-font-style: bold; }
+.late-penalty .late-status { color: #a44933; }
+.late-penalty .late-fill { background-color: #b75c43; }
 .crew-selection-coach { flex-direction: row; align-items: center; padding: 4px 7px; margin: 3px 0; border-width: 1px; border-color: #d18f20; border-radius: 7px; background-color: #fff0c8; }
 #crew-selection-instruction { flex-grow: 1; flex-shrink: 1; white-space: normal; font-size: 13px; }
 .game-root .crew-selection-coach Button { min-height: 32px; font-size: 12px; padding: 4px 8px; }

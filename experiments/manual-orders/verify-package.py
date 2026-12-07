@@ -22,7 +22,7 @@ for variant in ("baseline", "linear"):
 delivery = json.loads((folder / "local-delivery.json").read_text())
 assert len(delivery) == 22
 report = {
-    "package": "closing-drain-first-soup-v1",
+    "package": "late-payment-midpoint-v1",
     "branch": "codex/manual-order-assignment",
     "mainUnchanged": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
     "publishedUnchanged": "f59dde70981acb719d6ba81af235b911aa7a54f2",
@@ -34,10 +34,11 @@ report = {
     "lesson": {"stopOnlyDuringLastBurst": True, "penaltiesExplainedBeforeLastBurst": True, "earlyManualClosureDoesNotStartLesson": True, "workingChefHeadsExcluded": True, "unassignedOrdersExcluded": True, "minimumWaitingOrders": 2, "anotherCookableDish": True, "reopenAfterFirstDeliveredSinceClosure": True, "replacementArrivalsDoNotDelayReopen": True, "reopenIsRealHighlightedAction": True, "noInterveningLessonWhileWaiting": True},
     "afterHours": {"acceptedWorkContinues": True, "excludedFromIssuedAndGoal": True, "normalPayment": True, "ownExpiryRetained": True, "boundaryDeliveryCounts": True, "persistedCounter": "AfterHoursDelivered"},
     "firstSoupSeconds": 40,
+    "lateWindow": {"elapsedSimulationTicks": True, "explicitZeroPaymentMidpoint": True, "beforeAtAfterMidpointTested": True, "forecastLabelSeparate": True, "nativeCaptures": ["captures/late-midpoint-1280x720.png", "captures/late-midpoint-800x600.png"]},
     "afterHoursCaptures": ["captures/after-hours-service-1280x720.png", "captures/after-hours-service-800x600.png", "captures/after-hours-result-1280x720.png", "captures/after-hours-result-800x600.png"],
     "countdown": {"position": "above orders outside hidden footer", "nativeCaptures": ["captures/demand-countdown-1280x720.png", "captures/demand-countdown-800x600.png"]},
 }
-(folder / "closing-drain-qa.json").write_text(
+(folder / "late-midpoint-qa.json").write_text(
     json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
 )
-print("Package verified: 63 scenarios per variant, 55 Unity tests, two builds, 22 HTTP files")
+print("Package verified: 63 scenarios per variant, 56 Unity tests, two builds, 22 HTTP files")

@@ -278,8 +278,10 @@ namespace RHK.UI
                     var pick=row.Q<Button>("assign-"+order.Id+"-"+chef);var offer=selectedOffers.FirstOrDefault(o=>o.ChefId==chef);pick.SetEnabled(editable&&order.AssignedChefId!=chef&&(!selected||offer==null||offer.Failure==FailureCode.None));pick.tooltip=offer?.Failure!=FailureCode.None?offer?.Reason:"";
                 }
                 var rules=new SimulationRules();bool late=state.Shift.Tick>order.DeadlineTick&&rules.LateWindowTicks>0;var payment=row.Q<Label>("order-payment");payment.style.display=late?DisplayStyle.Flex:DisplayStyle.None;
+                Controls.OrderTicket.UpdateLateWindow(row,state.Shift.Tick-order.DeadlineTick,rules.LateWindowTicks,order.FullPrice);
+                if(late)row.Q<Label>("order-time").text="+"+((state.Shift.Tick-order.DeadlineTick)/10m).ToString("0.#",System.Globalization.CultureInfo.InvariantCulture).Replace('.',',')+" с";
                 var finish=state.Decisions?.Orders.FirstOrDefault(e=>e.OrderId==order.Id)?.EstimatedFinishTick;
-                int net=rules.Payment(order.FullPrice,order.DeadlineTick,finish??state.Shift.Tick);payment.text=late?(net<0?"Опаздывает · штраф ≈"+(-net):"Опаздывает · оплата ≈"+net+"/"+order.FullPrice):"";
+                int net=rules.Payment(order.FullPrice,order.DeadlineTick,finish??state.Shift.Tick);payment.text=late?((finish.HasValue?"Прогноз: ":"Сейчас: ")+(net<0?"штраф ≈"+(-net):"оплата ≈"+net+"/"+order.FullPrice)):"";
                 row.tooltip=editable?"Выберите заказ, затем имя повара.":"Заказ уже готовится. Исполнителя изменить нельзя.";
                 row.EnableInClassList("urgent",late);row.RemoveFromClassList("warning");row.style.width=Length.Percent(100);row.style.marginLeft=0;row.style.marginRight=0;row.style.paddingBottom=5;row.style.minHeight=38;row.style.flexDirection=FlexDirection.Column;row.style.alignItems=Align.Stretch;row.style.flexShrink=0;
             }

@@ -50,6 +50,27 @@ namespace RHK.Tests.G4
             var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;
             System.IO.Directory.CreateDirectory("../experiments/manual-orders/results/captures");System.IO.File.WriteAllBytes("../experiments/manual-orders/results/captures/"+name+"-"+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);
         }
+        [UnityTest] public IEnumerator ManualExperiment_LatenessMidpointUsesElapsedTimeAndFitsTicket()
+        {
+            foreach(var size in new[]{new Vector2Int(1280,720),new Vector2Int(800,600)})
+            {
+                panel?.Dispose();settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;
+                source.Publish(Data(GamePage.Service,richFixture:true,campaignShift:1));Create();for(int frame=0;frame<4;frame++)yield return null;
+                var ticket=Root.Q("order-1");
+                RHK.UI.Controls.OrderTicket.UpdateLateWindow(ticket,0,400,20);Assert.That(ticket.Q("late-window").style.display.value,Is.EqualTo(DisplayStyle.None));
+                RHK.UI.Controls.OrderTicket.UpdateLateWindow(ticket,199,400,20);yield return null;
+                Assert.That(ticket.Q<Label>("late-status").text,Is.EqualTo("До нулевой оплаты: 0,1 с"));Assert.That(ticket.Q<Label>("late-zero").text,Is.EqualTo("20 с · оплата 0"));Assert.That(ticket.Q<Label>("late-end").text,Is.EqualTo("40 с"));Assert.That(ticket.Q("late-fill").style.width.value.value,Is.EqualTo(49.75f));
+                RHK.UI.Controls.OrderTicket.UpdateLateWindow(ticket,200,400,20);for(int frame=0;frame<3;frame++)yield return null;
+                Assert.That(ticket.Q<Label>("late-status").text,Is.EqualTo("Оплата 0 · дальше начнётся штраф"));Assert.That(ticket.Q("late-fill").style.width.value.value,Is.EqualTo(50f));
+                foreach(var name in new[]{"late-zero","late-status","late-track"}){RequireVisibleGeometry(ticket.Q(name),name);Contained(ticket.Q(name).worldBound,ticket.worldBound,name+" inside ticket");}
+                Assert.That(ticket.Q("late-midpoint").worldBound.center.x-ticket.Q("late-cursor").worldBound.center.x,Is.EqualTo(0).Within(2));
+                CaptureMentor("late-midpoint",size);
+                RHK.UI.Controls.OrderTicket.UpdateLateWindow(ticket,201,400,20);Assert.That(ticket.Q<Label>("late-status").text,Is.EqualTo("Штраф · до предела: 19,9 с"));Assert.That(ticket.Q("late-window").ClassListContains("late-penalty"),Is.True);
+                RHK.UI.Controls.OrderTicket.UpdateLateWindow(ticket,500,400,20);Assert.That(ticket.Q("late-fill").style.width.value.value,Is.EqualTo(100f));
+                RHK.UI.Controls.OrderTicket.UpdateLateWindow(ticket,101,0,20);Assert.That(ticket.Q("late-window").style.display.value,Is.EqualTo(DisplayStyle.None));
+                RHK.UI.Controls.OrderTicket.UpdateLateWindow(ticket,50,100,20);Assert.That(ticket.Q<Label>("late-zero").text,Is.EqualTo("5 с · оплата 0"));
+            }
+        }
         [UnityTest] public IEnumerator ManualExperiment_AfterHoursShowsNoCreditAndSeparateResult()
         {
             foreach(var size in new[]{new Vector2Int(1280,720),new Vector2Int(800,600)})
