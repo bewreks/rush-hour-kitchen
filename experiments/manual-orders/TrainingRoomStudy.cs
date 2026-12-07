@@ -13,9 +13,10 @@ static class TrainingRoomStudy
  public static void Run(string folder)
  {
   var results=new List<object>();int legal=0;var kinds=new[]{StationKind.Fridge,StationKind.Prep,StationKind.Stove,StationKind.Assembly};
-  for(int mask=0;mask<8;mask++)
+  if(kinds.Any(k=>TutorialKitchen.Slots(k.ToString(),k).Count!=1))throw new Exception("Each teaching station must have exactly one placement and rotation");
+  for(int mask=0;mask<1;mask++)
   {
-   var tools=kinds.Select((k,i)=>TutorialKitchen.Slots(k.ToString(),k)[i==2?0:(mask>>(i==3?2:i))&1]).ToArray();var room=TutorialKitchen.Create(tools);
+   var tools=kinds.Select((k,i)=>TutorialKitchen.Slots(k.ToString(),k)[0]).ToArray();var room=TutorialKitchen.Create(tools);
    if(room.Stations.Any(s=>!PlacementRules.Validate(room,s).Allowed))continue;
    legal++;var menu=new[]{"burger","salad","soup"};var demand=CampaignScenarios.Generate(1,1,menu);
    var stock=demand.Select(q=>PlanningRecipes.All.Single(r=>r.Id==q.RecipeId)).SelectMany(r=>r.Ingredients).GroupBy(i=>i.IngredientId).Select(g=>new StockItem("kitchen",g.Key,g.Sum(i=>i.Quantity))).ToArray();
@@ -27,6 +28,6 @@ static class TrainingRoomStudy
    results.Add(new{mask,onTime,s.Delivered,s.Lost,s.Tick,orders=s.Orders.Count,placements=tools.Select(t=>new{id=t.Id,x=t.Anchor.X,y=t.Anchor.Y,r=t.Rotation})});
    if(s.Phase!=ShiftPhase.Closed||onTime<6||s.Orders.Count!=10||s.Tick<demand.Max(d=>d.AtTick)||s.Tick!=1800)throw new Exception("Training room "+mask+" failed: onTime="+onTime+" tick="+s.Tick);
   }
-  if(legal==0)throw new Exception("No legal training layouts");File.WriteAllText(Path.Combine(folder,"training-room-layouts-"+(SimulationRules.DefaultLateWindowTicks==0?"ordinary":"linear")+".json"),JsonSerializer.Serialize(new{legal,policy="immediate manual assignment, price/work queue priority; no stop-list",results},new JsonSerializerOptions{WriteIndented=true}));Console.WriteLine("Training legal layouts passed: "+legal);
+  if(legal!=1)throw new Exception("No legal training layouts");File.WriteAllText(Path.Combine(folder,"training-room-layouts-"+(SimulationRules.DefaultLateWindowTicks==0?"ordinary":"linear")+".json"),JsonSerializer.Serialize(new{legal,policy="immediate manual assignment, price/work queue priority; no stop-list",results},new JsonSerializerOptions{WriteIndented=true}));Console.WriteLine("Training legal layouts passed: "+legal);
  }
 }

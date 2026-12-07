@@ -13,10 +13,10 @@ namespace RHK.Application
   {
    switch(kind)
    {
-    case StationKind.Fridge:return new[]{new StationPlacement(id,"kitchen",kind,new Cell(0,4)),new StationPlacement(id,"kitchen",kind,new Cell(0,4),3)};
-    case StationKind.Prep:return new[]{new StationPlacement(id,"kitchen",kind,new Cell(0,1)),new StationPlacement(id,"kitchen",kind,new Cell(0,2))};
+    case StationKind.Fridge:return new[]{new StationPlacement(id,"kitchen",kind,new Cell(0,4))};
+    case StationKind.Prep:return new[]{new StationPlacement(id,"kitchen",kind,new Cell(0,1))};
     case StationKind.Stove:return new[]{new StationPlacement(id,"kitchen",kind,new Cell(3,4))};
-    case StationKind.Assembly:return new[]{new StationPlacement(id,"kitchen",kind,new Cell(5,1)),new StationPlacement(id,"kitchen",kind,new Cell(5,0),2)};
+    case StationKind.Assembly:return new[]{new StationPlacement(id,"kitchen",kind,new Cell(5,1))};
     default:return Array.Empty<StationPlacement>();
    }
   }

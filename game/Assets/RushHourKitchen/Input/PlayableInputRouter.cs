@@ -101,7 +101,7 @@ namespace RHK.Input
             bool keyboard=!gate.IsKeyboardCaptured&&!ctrl.IsPressed()&&!alt.IsPressed()&&!meta.IsPressed();
             if(keyboard)
             {
-                if(rotate.WasPressedThisFrame()&&snapshot.Page==GamePage.Kitchen)
+                if(rotate.WasPressedThisFrame()&&snapshot.Page==GamePage.Kitchen&&snapshot.KitchenConfigurationId!="T")
                 {if(dragging){previewRotation=(previewRotation+(shift.IsPressed()?3:1))%4;ShowPreview(session.PreviewPlacement(dragStation,previewAnchor,previewRotation));}else Commit(new GameAction(GameActionKind.RotateStation,value:shift.IsPressed()?-1:1));}
                 if(!dragging&&snapshot.Page==GamePage.Kitchen)
                 {
@@ -134,7 +134,7 @@ namespace RHK.Input
             if((point-cursorPoint).sqrMagnitude>1){cursorShift=default;cursorPoint=point;}
             if(keyboard)
             {
-                if(rotate.WasPressedThisFrame())previewRotation=(previewRotation+(shift.IsPressed()?3:1))%4;
+                if(rotate.WasPressedThisFrame()&&snapshot.KitchenConfigurationId!="T")previewRotation=(previewRotation+(shift.IsPressed()?3:1))%4;
                 cursorShift=new Cell(cursorShift.X+(east.WasPressedThisFrame()?1:0)-(west.WasPressedThisFrame()?1:0),cursorShift.Y+(up.WasPressedThisFrame()?1:0)-(down.WasPressedThisFrame()?1:0));
             }
             world.SetPlacementTarget(dragStation,previewRotation);

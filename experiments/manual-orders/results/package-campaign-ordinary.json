@@ -18,7 +18,7 @@
     "Missed": 0,
     "StopListDeclined": 0,
     "HasDemandBreakdown": true,
-    "DemandVersion": "campaign-hybrid-net-v5",
+    "DemandVersion": "campaign-single-layout-v6",
     "PotentialDemand": 10,
     "Stars": 2,
     "Revenue": 180,

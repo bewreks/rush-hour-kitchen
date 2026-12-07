@@ -18,7 +18,7 @@ namespace RHK.Application
             reason=null;
             try
             {
-                if(save==null||save.GridVersion!=6||!(save.SchemaVersion==1&&save.CatalogVersion==BaselineRecipes.Version&&save.ScenarioVersion=="campaign-technical-v1"||save.SchemaVersion==2&&save.CatalogVersion==PlanningRecipes.Version&&(save.ScenarioVersion==CampaignScenarios.Version||save.ScenarioVersion=="campaign-training-room-v4"||save.ScenarioVersion=="campaign-roster-v3"||save.ScenarioVersion=="campaign-training-v2"||save.ScenarioVersion=="campaign-waves-v1"||save.ScenarioVersion=="campaign-planning-v2")))throw new ArgumentException("Unsupported save version.");
+                if(save==null||save.GridVersion!=6||!(save.SchemaVersion==1&&save.CatalogVersion==BaselineRecipes.Version&&save.ScenarioVersion=="campaign-technical-v1"||save.SchemaVersion==2&&save.CatalogVersion==PlanningRecipes.Version&&(save.ScenarioVersion==CampaignScenarios.Version||save.ScenarioVersion=="campaign-hybrid-net-v5"||save.ScenarioVersion=="campaign-training-room-v4"||save.ScenarioVersion=="campaign-roster-v3"||save.ScenarioVersion=="campaign-training-v2"||save.ScenarioVersion=="campaign-waves-v1"||save.ScenarioVersion=="campaign-planning-v2")))throw new ArgumentException("Unsupported save version.");
                 if(string.IsNullOrWhiteSpace(save.CampaignId)||save.CampaignId.Length>128||save.Revision<0||save.Revision==long.MaxValue||save.AttemptId<=0||save.NextAttemptId<=save.AttemptId||save.NextAttemptId==long.MaxValue||save.ShiftNumber<1||save.ShiftNumber>6||save.Phase<0||save.Phase>2||save.Seed!=CampaignScenarios.Seed(save.ShiftNumber))throw new ArgumentException("Invalid campaign context.");
                 if(save.Checkpoint==null||save.Checkpoint.Money<0||save.Checkpoint.Money>1000000||save.Checkpoint.Upgrades<0||save.Checkpoint.Upgrades>15||!save.Checkpoint.IntershiftChoiceCommitted||save.TutorialCompleted<0||save.TutorialCompleted>7)throw new ArgumentException("Invalid checkpoint.");
                 ValidateStock(save.Checkpoint.Stock);
@@ -65,6 +65,20 @@ namespace RHK.Application
                         var oldRoom=new KitchenLayout(10,8,original.Zones,oldStations);if(oldStations.Any(s=>!PlacementRules.Validate(oldRoom,s).Allowed))throw new ArgumentException("Invalid legacy layout.");
                         var placed=oldStations.Where(s=>!s.IsFixed).GroupBy(s=>s.Kind).Select(g=>TutorialKitchen.Slots(g.First().Id,g.Key).First()).ToArray();migrated.Plan.Stations=TutorialKitchen.Create(placed).Stations.Select(CampaignKitchenConfigurations.ToSave).ToArray();
                     }
+                }
+                catch(ArgumentException e){reason=e.Message;migrated=null;return false;}
+            }
+            if(migrated?.SchemaVersion==2&&migrated.ShiftNumber==1&&(migrated.ScenarioVersion=="campaign-hybrid-net-v5"||migrated.ScenarioVersion=="campaign-training-room-v4")&&migrated.Plan?.Stations!=null)
+            {
+                try
+                {
+                    var old=migrated.Plan.Stations.Select(CampaignKitchenConfigurations.FromSave).ToArray();var room=TutorialKitchen.Create(old);
+                    bool PreviousSlot(StationPlacement station)=>TutorialKitchen.Allows(room,station)||
+                        station.Kind==StationKind.Fridge&&station.Anchor==new Cell(0,4)&&station.Rotation==3||
+                        station.Kind==StationKind.Prep&&station.Anchor==new Cell(0,2)&&station.Rotation==0||
+                        station.Kind==StationKind.Assembly&&station.Anchor==new Cell(5,0)&&station.Rotation==2;
+                    if(old.Any(station=>!PlacementRules.Validate(room,station).Allowed||!PreviousSlot(station)))throw new ArgumentException("Invalid previous teaching layout.");
+                    migrated.Plan.Stations=old.Select(station=>station.IsFixed?station:TutorialKitchen.Slots(station.Id,station.Kind).Single()).Select(CampaignKitchenConfigurations.ToSave).ToArray();
                 }
                 catch(ArgumentException e){reason=e.Message;migrated=null;return false;}
             }

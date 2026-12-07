@@ -22,30 +22,18 @@ for variant in ("baseline", "linear"):
 delivery = json.loads((folder / "local-delivery.json").read_text())
 assert len(delivery) == 22
 report = {
-    "package": "campaign-hybrid-net-v5",
+    "package": "campaign-single-layout-v6",
     "branch": "codex/manual-order-assignment",
     "mainUnchanged": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
     "publishedUnchanged": "f59dde70981acb719d6ba81af235b911aa7a54f2",
     "tests": tests,
     "builds": builds,
     "httpFilesVerified": len(delivery),
-    "browser": {
-        "origin": "http://127.0.0.1:18768/",
-        "separateSave": True,
-        "mutedDefaults": True,
-        "playerTabReloaded": False,
-        "checked": [
-            "Purchase, place all four stations, reload preparation",
-            "Start a three-minute shift; visible smoke arrival",
-            "First order spotlight, animated arrow, skip at bottom left",
-            "Inline assignment to Timur and full-width acknowledgement",
-            "Acknowledgement resumes timer and chef work",
-        ],
-        "screenshot": "captures/package-browser-order.jpg",
-    },
+    "layout": {"allowedPositionsPerStation": 1, "allowedRotationsPerStation": 1,
+               "trainingRoomSource": "TutorialKitchen.Slots", "savedAlternativesMigrated": True},
     "animation": json.loads((folder / "animation-qa.json").read_text()),
 }
-(folder / "package-v5-qa.json").write_text(
+(folder / "single-layout-qa.json").write_text(
     json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
 )
-print("Package verified: 55 scenarios per variant, 52 Unity tests, two builds, 22 HTTP files")
+print("Package verified: 55 scenarios per variant, 53 Unity tests, two builds, 22 HTTP files")

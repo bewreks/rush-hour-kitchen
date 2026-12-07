@@ -9,10 +9,10 @@ namespace RHK.Tests.G4
  public sealed class ManualExperimentPersistenceTests
  {
   [TestCase(RHK.Kitchen.Contracts.StationKind.Fridge,0,4)]
-  [TestCase(RHK.Kitchen.Contracts.StationKind.Fridge,3,4)]
-  [TestCase(RHK.Kitchen.Contracts.StationKind.Prep,0,6)]
+  [TestCase(RHK.Kitchen.Contracts.StationKind.Fridge,3,0)]
+  [TestCase(RHK.Kitchen.Contracts.StationKind.Prep,0,4)]
   [TestCase(RHK.Kitchen.Contracts.StationKind.Assembly,0,6)]
-  [TestCase(RHK.Kitchen.Contracts.StationKind.Assembly,2,6)]
+  [TestCase(RHK.Kitchen.Contracts.StationKind.Assembly,2,0)]
   [TestCase(RHK.Kitchen.Contracts.StationKind.Assembly,1,0)]
   public async System.Threading.Tasks.Task PlacementHighlightCoversWholeAllowedBody(RHK.Kitchen.Contracts.StationKind kind,int rotation,int expectedCells)
   {
@@ -48,6 +48,17 @@ namespace RHK.Tests.G4
    Assert.That((await controller.ExecuteAsync(new GameAction(GameActionKind.DeployEquipment,bought.Id,anchor:new RHK.Core.Cell(0,4)),token)).Succeeded,Is.True);
    Assert.That(controller.CurrentSession.Snapshot.Campaign.Tutorial,Is.EqualTo(TutorialStep.StartShift));
    Assert.That(controller.CurrentSession.Snapshot.Campaign.TutorialVisible,Is.True,"A genuinely new step must still appear");
+  }
+  [Test] public async System.Threading.Tasks.Task PreviousTeachingPositionMigratesToSingleSlotWithoutLosingEquipmentOrCash()
+  {
+   using var controller=new CampaignController(new MemoryCampaignRepository(),new JsonCampaignSaveCodec());var token=System.Threading.CancellationToken.None;
+   await controller.InitializeAsync(token);await controller.ExecuteAsync(new GameAction(GameActionKind.NewCampaign),token);await controller.ExecuteAsync(new GameAction(GameActionKind.Navigate,page:GamePage.Kitchen),token);await controller.ExecuteAsync(new GameAction(GameActionKind.SkipTutorial),token);
+   await controller.ExecuteAsync(new GameAction(GameActionKind.BuyEquipment,value:(int)RHK.Kitchen.Contracts.StationKind.Prep),token);
+   var saved=controller.Export();var item=saved.Checkpoint.Equipment[0];saved.ScenarioVersion="campaign-hybrid-net-v5";
+   saved.Plan.Stations=new[]{saved.Plan.Stations[0],new RHK.Campaign.Contracts.StationSave{Id=item.Id,ZoneId="kitchen",Kind=item.Kind,X=0,Y=2}};
+   int cash=saved.Checkpoint.Money;Assert.That(CampaignSaveValidator.TryMigrate(saved,out var migrated,out var reason),Is.True,reason);
+   Assert.That(migrated.Plan.Stations[1].Y,Is.EqualTo(1));Assert.That(migrated.Plan.Stations[1].Id,Is.EqualTo(item.Id));Assert.That(migrated.Checkpoint.Money,Is.EqualTo(cash));Assert.That(migrated.Checkpoint.Equipment.Length,Is.EqualTo(1));Assert.That(migrated.ScenarioVersion,Is.EqualTo(CampaignScenarios.Version));
+   Assert.That(saved.Plan.Stations[1].Y,Is.EqualTo(2),"Migration must leave source untouched");
   }
   [Test] public void AnimationDefaultsOnAndExplicitReducedMotionSurvivesSettingsSave()
   {

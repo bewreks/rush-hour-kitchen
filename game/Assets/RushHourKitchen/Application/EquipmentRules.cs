@@ -50,7 +50,7 @@ namespace RHK.Application
             var owned=save.Checkpoint.Equipment.FirstOrDefault(e=>e.Id==id);
             if(owned==null||rotation<0||rotation>3||source.Layout.Stations.Any(s=>s.Id==id))return new PlacementPreview(null,false,RHK.Localization.DefaultText.Text("text.c3f068111f7a"));
             var candidate=new StationPlacement(id,"kitchen",(StationKind)owned.Kind,anchor,rotation);
-            if(!TutorialKitchen.Allows(source.Layout,candidate))return new PlacementPreview(candidate,false,"В учебной кухне выбери одну из отмеченных позиций.");
+            if(!TutorialKitchen.Allows(source.Layout,candidate))return new PlacementPreview(candidate,false,"В учебной кухне поставь станцию на отмеченное место.");
             var verdict=PlacementRules.Validate(source.Layout,candidate);
             return new PlacementPreview(candidate,verdict.Allowed,verdict.Allowed?null:PlayableSession.Explain(FailureCode.InvalidPlacement,verdict.Failure.ToString()));
         }

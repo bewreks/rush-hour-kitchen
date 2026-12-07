@@ -38,7 +38,8 @@ namespace RHK.UI
                 if(selected!=null)inspectorArt.sprite=artwork.GetSprite("station."+selected.Kind.ToString().ToLowerInvariant()+"."+selected.Rotation);
             }
             if(placing){screen.Q<Button>("rotate-station").style.display=DisplayStyle.None;var store=screen.Q<Button>("store-selected-equipment");if(store!=null)store.style.display=DisplayStyle.None;}
-            var hint=screen.Q<Label>("world-hint");if(hint!=null)hint.text=placing?localization.Text("text.a38c68d9248b"):localization.Text("text.eb764d9b9dc8");
+            if(state.KitchenConfigurationId=="T"){rotationLabel.style.display=DisplayStyle.None;screen.Q<Button>("rotate-station").style.display=DisplayStyle.None;}
+            var hint=screen.Q<Label>("world-hint");if(hint!=null)hint.text=state.KitchenConfigurationId=="T"?(placing?"ЛКМ — поставить в отмеченное место · Esc — отменить · Стрелки — шаг":"У каждой станции своё место · ЛКМ — выбрать · ПКМ — камера · Колесо — масштаб"):(placing?localization.Text("text.a38c68d9248b"):localization.Text("text.eb764d9b9dc8"));
         }
         private void BeginEquipmentPlacement(string id)
         {

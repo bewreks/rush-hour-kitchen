@@ -60,14 +60,14 @@ namespace RHK.Tests.G4
    view.ShowPreview(controller.CurrentSession.PreviewPlacement(id,new Cell(3,1),0));view.Render(controller.CurrentSession.Snapshot);
    view.ClearPreview();view.Render(controller.CurrentSession.Snapshot);yield return null;
    Assert.That(GreenCells(),Is.EqualTo(4),"Leaving kitchen hides ghost, never the selected station's allowed area");Assert.That(view.Root.Find(id),Is.Null);
-   view.SetPlacementTarget(id,3);view.Render(controller.CurrentSession.Snapshot);Assert.That(GreenCells(),Is.EqualTo(4));
+   view.SetPlacementTarget(id,3);view.Render(controller.CurrentSession.Snapshot);Assert.That(GreenCells(),Is.Zero,"No alternative rotation in the teaching kitchen");
    Assert.That(controller.CurrentSession.Snapshot.Shift.ToCanonicalString(),Is.EqualTo(before));
    view.SetPlacementTarget(null,0);view.Render(controller.CurrentSession.Snapshot);Assert.That(GreenCells(),Is.Zero,"Explicit cancellation ends selection");
    yield return Act(new GameAction(GameActionKind.BuyEquipment,value:(int)StationKind.Prep));
    var prepId=controller.Export().Checkpoint.Equipment.Single(e=>e.Kind==(int)StationKind.Prep).Id;
    view.SetPlacementTarget(prepId,0);view.Render(controller.CurrentSession.Snapshot);
-   Assert.That(GreenCells(),Is.EqualTo(4),"Two adjacent prep options must not merge into a filled 2x3 footprint");
-   var outlines=view.Root.Cast<Transform>().Where(t=>t.name.StartsWith("Allowed placement ")&&t.gameObject.activeSelf).ToArray();Assert.That(outlines.Length,Is.EqualTo(2));
+   Assert.That(GreenCells(),Is.EqualTo(4),"Exactly one 2x2 prep position");
+   var outlines=view.Root.Cast<Transform>().Where(t=>t.name.StartsWith("Allowed placement ")&&t.gameObject.activeSelf).ToArray();Assert.That(outlines.Length,Is.EqualTo(1));
    foreach(var outline in outlines)
    {
     var points=new Vector3[4];outline.GetComponent<LineRenderer>().GetPositions(points);

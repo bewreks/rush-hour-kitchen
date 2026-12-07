@@ -12,7 +12,7 @@ namespace RHK.Application
     /// <summary>Versioned technical authoring, subject to playtesting; baseline counts/goals are unchanged.</summary>
     public static class CampaignScenarios
     {
-        public const string Version = ShiftDemandProfiles.Version;
+        public const string Version = "campaign-single-layout-v6";
         public static RHK.Application.Contracts.DemandOutlook Outlook(int shift,int tick)=>ShiftDemandProfiles.Outlook(shift,tick);
         public static RHK.Application.Contracts.DemandOutlook Outlook(int shift,uint seed,IEnumerable<string> menu,int tick)
         {
