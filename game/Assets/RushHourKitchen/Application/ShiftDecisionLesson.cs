@@ -23,18 +23,18 @@ namespace RHK.Application
     if(first?.AssignedChefId==null){Show(DecisionLessonStep.ManualAssign,orderId);return;}
     intro=2;Show(DecisionLessonStep.ManualAssigned,orderId);return;
    }
-   if(intro==2)return;
-   if(intro<3){View=null;return;}
+   if(intro<2){View=null;return;}
    // React to an actual stop-list command even if another explanation was showing.
    if(!closedShown&&s.ClosedRecipes.Count>0)
-   {closedRecipe=s.ClosedRecipes.OrderBy(id=>id,StringComparer.Ordinal).First();closedQueue=active.Length;closedDelivered=s.Delivered;closedShown=true;Show(DecisionLessonStep.AdmissionStopped,recipe:closedRecipe);return;}
+   {intro=3;closedRecipe=s.ClosedRecipes.OrderBy(id=>id,StringComparer.Ordinal).First();closedQueue=active.Length;closedDelivered=s.Delivered;closedShown=true;Show(DecisionLessonStep.AdmissionStopped,recipe:closedRecipe);return;}
    if(closedShown&&!s.ClosedRecipes.Contains(closedRecipe))
    {if(View?.Step==DecisionLessonStep.AdmissionStopped||View?.Step==DecisionLessonStep.ReopenReady)View=null;reopenShown=true;}
    if(!stockShown&&!closedShown&&game.DemandOutlook?.IsFinishing!=true)
    {
     var low=game.Decisions?.Admissions.Where(a=>a.AvailablePortions<=1&&a.Accepted>0&&!s.ClosedRecipes.Contains(a.RecipeId)).OrderBy(a=>a.AvailablePortions).ThenBy(a=>a.RecipeId,StringComparer.Ordinal).FirstOrDefault();
-    if(low!=null){stockShown=true;waveShown=true;Show(DecisionLessonStep.AdmissionHint,recipe:low.RecipeId);return;}
+    if(low!=null){intro=3;stockShown=true;waveShown=true;Show(DecisionLessonStep.AdmissionHint,recipe:low.RecipeId);return;}
    }
+   if(intro==2)return;
    if(View!=null)
    {if((View.Step==DecisionLessonStep.PaymentRisk)&&!active.Any(o=>o.Id==View.OrderId)){View=null;}else return;}
    if(closedShown&&!reopenShown&&s.ClosedRecipes.Contains(closedRecipe)&&(active.Length==0||active.Length<closedQueue&&s.Delivered>closedDelivered))
