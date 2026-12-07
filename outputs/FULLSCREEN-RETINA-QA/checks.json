@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-08",
+  "unity": {
+    "editmode": {
+      "passed": 20,
+      "failed": 0
+    },
+    "playmode": {
+      "passed": 38,
+      "failed": 0
+    },
+    "retina-final": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "jsBridge": "native/prefixed API; reject/unsupported; exit; DPR2/3/zero-size passed",
+  "cssPhoneViewport": [
+    844,
+    390
+  ],
+  "nativeRetinaFrame": [
+    2532,
+    1170
+  ],
+  "realSafariDeviceTested": false,
+  "sameLogicalLayoutAtDpr123": true,
+  "preservesSavedScale": true,
+  "build": {
+    "editor": "6000.3.24f1",
+    "result": "Succeeded",
+    "path": "E:\\Work\\rush-hour-kitchen\\work\\display-release-web",
+    "scene": "Assets/RushHourKitchen/Scenes/G4Kitchen.unity",
+    "bytes": 100948064,
+    "seconds": 92.2784539,
+    "errors": 0,
+    "warnings": 0,
+    "lateWindowTicks": 400,
+    "isolatedStorageFailureHarness": false,
+    "developmentBuild": false
+  }
+}

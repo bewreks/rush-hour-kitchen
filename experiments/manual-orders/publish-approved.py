@@ -9,6 +9,8 @@ from pathlib import Path
 parser = argparse.ArgumentParser()
 parser.add_argument('--build', required=True)
 parser.add_argument('--build-report', required=True)
+parser.add_argument('--output', default='outputs/MANUAL-ORDERS-RELEASE-QA')
+parser.add_argument('--message', default='Publish approved Rush Hour Kitchen release')
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[2]
 build = Path(args.build).resolve()
@@ -32,9 +34,10 @@ artifact('read-tree', '--empty')
 artifact('add', '--all', '--', '.')
 tree = artifact('write-tree')
 parent = repo('rev-parse', 'refs/remotes/origin/gh-pages')
-commit = artifact('commit-tree', tree, '-p', parent, '-m', 'Publish approved manual orders, L40 payment and persistent overdue alerts')
+commit = artifact('commit-tree', tree, '-p', parent, '-m', args.message)
 files = [dict(path=p.relative_to(build).as_posix(), bytes=p.stat().st_size, sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted(build.rglob('*')) if p.is_file()]
-out = root / 'outputs/MANUAL-ORDERS-RELEASE-QA'
+out = (root / args.output).resolve()
+assert out.is_relative_to(root / 'outputs'), 'Publication evidence must remain inside project outputs'
 out.mkdir(parents=True, exist_ok=True)
 report = dict(commit=commit, parent=parent, tree=tree, sourceCommit=source, url='https://bewreks.github.io/rush-hour-kitchen/', lateWindowTicks=400, normalGame=True, method='isolated index; deployment worktree and legacy storage preserved', build=metadata, files=files)
 (out / 'publication.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')

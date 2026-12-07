@@ -50,6 +50,31 @@ namespace RHK.Tests.G4
             var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;
             System.IO.Directory.CreateDirectory("../experiments/manual-orders/results/captures");System.IO.File.WriteAllBytes("../experiments/manual-orders/results/captures/"+name+"-"+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);
         }
+        private sealed class DisplayStub:IGameDisplay
+        {
+            public float PixelRatio {get;set;}=1;public bool IsFullscreen {get;set;}public bool Allowed=true;public int Requests;
+            public bool TryToggleFullscreen(){Requests++;if(!Allowed)return false;IsFullscreen=!IsFullscreen;return true;}
+            public bool TakeFullscreenFailure()=>false;
+        }
+        [UnityTest] public IEnumerator ManualExperiment_RetinaKeepsLogicalLayoutAndFullscreenHelpRestoresInput()
+        {
+            var display=new DisplayStub();var fit=new ViewportUiScale(settings,()=>display.PixelRatio);
+            Vector2 reference=Vector2.zero;
+            foreach(int density in new[]{1,2,3})
+            {
+                panel?.Dispose();settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}headerTarget=new RenderTexture(844*density,390*density,24);headerTarget.Create();settings.targetTexture=headerTarget;
+                display.PixelRatio=density;source.Publish(Data(GamePage.MainMenu,richFixture:true));panel=new GamePanel(Root,source,new Audio(),()=>{},()=>{},applyScale:fit.SetPreferred,campaignActions:flow,gameDisplay:display);fit.Refresh();for(int frame=0;frame<4;frame++)yield return null;
+                var button=Root.Q<Button>("fullscreen");RequireVisibleGeometry(button,"fullscreen main menu");Contained(button.worldBound,Root.worldBound,"fullscreen main menu on screen");
+                if(density==1)reference=Root.worldBound.size;else{Assert.That(Root.worldBound.width,Is.EqualTo(reference.x).Within(1));Assert.That(Root.worldBound.height,Is.EqualTo(reference.y).Within(1));}
+                Assert.That(settings.scale/density,Is.EqualTo(390f*1.05f/720).Within(.001f));
+                if(density==3)CaptureMentor("retina-home",new Vector2Int(844*density,390*density));
+            }
+            Submit(Root.Q<Button>("fullscreen"));yield return new WaitForSecondsRealtime(.3f);Assert.That(display.IsFullscreen,Is.True);Assert.That(Root.Q<Button>("fullscreen").text,Does.StartWith("Выйти"));
+            display.IsFullscreen=false;display.Allowed=false;source.Publish(Data(GamePage.Service,richFixture:true));for(int frame=0;frame<4;frame++)yield return null;
+            var headerButton=Root.Q<Button>("fullscreen");RequireVisibleGeometry(headerButton,"fullscreen service header");Contained(headerButton.worldBound,Root.worldBound,"fullscreen header inside screen");
+            Submit(headerButton);yield return null;Assert.That(panel.Navigation.IsWorldInputBlocked,Is.True);Assert.That(Root.Q<Label>("shell-caption").text,Does.Contain("На экран Домой"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.OpenSettings));
+            Submit(Root.Q<Button>("fullscreen-help-close"));yield return null;Assert.That(panel.Navigation.IsWorldInputBlocked,Is.False);Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.CloseSettings));
+        }
         [UnityTest] public IEnumerator ManualExperiment_OverdueAlertsStayAboveStopListWithoutSelection()
         {
             foreach(var size in new[]{new Vector2Int(1280,720),new Vector2Int(800,600)})

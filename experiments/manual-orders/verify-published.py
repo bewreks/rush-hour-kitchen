@@ -1,12 +1,17 @@
 """Wait for the approved Pages commit and verify every delivered runtime file."""
 import hashlib
+import argparse
 import json
 import time
 import urllib.request
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
-out = root / 'outputs/MANUAL-ORDERS-RELEASE-QA'
+parser = argparse.ArgumentParser()
+parser.add_argument('--output', default='outputs/MANUAL-ORDERS-RELEASE-QA')
+args = parser.parse_args()
+out = (root / args.output).resolve()
+assert out.is_relative_to(root / 'outputs')
 release = json.loads((out / 'publication.json').read_text(encoding='utf-8'))
 base = release['url']
 query = '?release=' + release['commit']

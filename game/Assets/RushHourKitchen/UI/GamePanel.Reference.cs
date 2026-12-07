@@ -83,7 +83,7 @@ namespace RHK.UI
             IconBackground(hud,state.Page==GamePage.Service?"icon.clock":"icon.coin",22,8);hud.AddToClassList("illustrated-hud");
             if(state.Page==GamePage.Service)hud.style.unityBackgroundImageTintColor=new Color(1,.957f,.871f);
             else hud.style.unityBackgroundImageTintColor=(Color)new Color32(196,141,43,255);
-            ReferenceButtons();
+            BuildDisplayButton(state);ReferenceButtons();
             ApplyPaperSurfaces(screen,bindings);
             if(state.Page==GamePage.Menu||state.Page==GamePage.Shopping)
             {var condition=screen.Q("shift-condition");var side=screen.Q(state.Page==GamePage.Menu?"menu-forecast":"shopping-forecast");if(condition!=null&&side!=null){side.Add(condition);condition.AddToClassList("source-condition");}}

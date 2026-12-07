@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-07 23:18:58Z" end-time="2026-12-07 23:19:00Z" duration="2.0276811">
+  <test-suite type="TestSuite" id="1194" name="Rush Hour Kitchen" fullname="Rush Hour Kitchen" runstate="Runnable" testcasecount="151" result="Passed" start-time="2026-12-07 23:18:58Z" end-time="2026-12-07 23:19:00Z" duration="2.027681" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1130" name="RHK.Tests.G4.PlayMode.dll" fullname="E:/Work/rush-hour-kitchen/game/Library/ScriptAssemblies/RHK.Tests.G4.PlayMode.dll" runstate="Runnable" testcasecount="63" result="Passed" start-time="2026-12-07 23:18:58Z" end-time="2026-12-07 23:19:00Z" duration="2.017716" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="6280" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1131" name="RHK" fullname="RHK" runstate="Runnable" testcasecount="63" result="Passed" start-time="2026-12-07 23:18:58Z" end-time="2026-12-07 23:19:00Z" duration="2.016473" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1132" name="Tests" fullname="RHK.Tests" runstate="Runnable" testcasecount="63" result="Passed" start-time="2026-12-07 23:18:58Z" end-time="2026-12-07 23:19:00Z" duration="2.015536" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1133" name="G4" fullname="RHK.Tests.G4" runstate="Runnable" testcasecount="63" result="Passed" start-time="2026-12-07 23:18:58Z" end-time="2026-12-07 23:19:00Z" duration="2.014601" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1063" name="CampaignPanelTests" fullname="RHK.Tests.G4.CampaignPanelTests" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" testcasecount="51" result="Passed" start-time="2026-12-07 23:18:58Z" end-time="2026-12-07 23:19:00Z" duration="2.012447" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1064" name="ManualExperiment_RetinaKeepsLogicalLayoutAndFullscreenHelpRestoresInput" fullname="RHK.Tests.G4.CampaignPanelTests.ManualExperiment_RetinaKeepsLogicalLayoutAndFullscreenHelpRestoresInput" methodname="ManualExperiment_RetinaKeepsLogicalLayoutAndFullscreenHelpRestoresInput" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="658050886" result="Passed" start-time="2026-12-07 23:18:58Z" end-time="2026-12-07 23:19:00Z" duration="1.996355" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=14 target=Button/home#1254034432 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=14 target=Button/home#1254034432 related=null focus=Button/home#1254034432 world=VisualElement/world-area#1928569928 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=18 target=Button/home#1490112552 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=18 target=Button/home#1490112552 related=null focus=Button/home#1490112552 world=VisualElement/world-area#378155812 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=22 target=Button/home#-532398080 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=22 target=Button/home#-532398080 related=null focus=Button/home#-532398080 world=VisualElement/world-area#-1452880896 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=571 target=Button/home#-1349395888 related=null focus=null world=VisualElement/world-area#-1452880896 modal=False capture=False keyboardFrame=26 page=Service
+RHK_PANEL_FOCUS_OUT frame=571 target=Button/home#-1349395888 related=VisualElement/world-area#1895095368 focus=Button/home#-1349395888 world=VisualElement/world-area#1895095368 modal=False capture=True keyboardFrame=26 page=Service
+RHK_PANEL_FOCUS_IN frame=571 target=VisualElement/world-area#1895095368 related=Button/home#-1349395888 focus=Button/home#-1349395888 world=VisualElement/world-area#1895095368 modal=False capture=True keyboardFrame=26 page=Service
+RHK_PANEL_FOCUS_OUT frame=575 target=VisualElement/world-area#1895095368 related=null focus=VisualElement/world-area#1895095368 world=VisualElement/world-area#1895095368 modal=False capture=True keyboardFrame=575 page=Service
+RHK_PANEL_FOCUS_IN frame=575 target=Button/fullscreen-help-close#1620739664 related=null focus=null world=VisualElement/world-area#1895095368 modal=True capture=True keyboardFrame=575 page=Service
+RHK_PANEL_FOCUS_OUT frame=575 target=Button/fullscreen-help-close#1620739664 related=null focus=Button/fullscreen-help-close#1620739664 world=VisualElement/world-area#1895095368 modal=True capture=True keyboardFrame=575 page=Service
+RHK_PANEL_FOCUS_IN frame=576 target=VisualElement/world-area#1895095368 related=null focus=null world=VisualElement/world-area#1895095368 modal=False capture=True keyboardFrame=576 page=Service
+Saving results to: E:\Work\rush-hour-kitchen/outputs/FULLSCREEN-RETINA-QA/retina-final.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

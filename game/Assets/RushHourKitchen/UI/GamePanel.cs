@@ -25,6 +25,7 @@ namespace RHK.UI
         private readonly ISettingsRepository preferences;
         private readonly Action newCampaign,retry;
         private readonly Action<float> applyScale;
+        private readonly IGameDisplay gameDisplay;
         private readonly IAccessibilitySettingsRepository accessibility;
         private readonly ToolkitUiHost host;
         private readonly ToolkitLoadingView loadingView;
@@ -51,9 +52,9 @@ namespace RHK.UI
         public bool IsStationDragging=>dragging;
         public bool IsKeyboardCaptured=>!disposed&&(keyboardFrame==Time.frameCount||(root.focusController?.focusedElement!=null&&root.focusController.focusedElement!=worldArea));
 
-        public GamePanel(VisualElement root,IPlayableSession session,IGameAudio audio,Action requestNewCampaign,Action requestRetry,ISettingsRepository preferences=null,Action<float> applyScale=null,IAccessibilitySettingsRepository accessibility=null,bool deferAudioInitialization=false,ICampaignActions campaignActions=null,IUiArtwork artwork=null,RHK.Localization.ILocalization localization=null)
+        public GamePanel(VisualElement root,IPlayableSession session,IGameAudio audio,Action requestNewCampaign,Action requestRetry,ISettingsRepository preferences=null,Action<float> applyScale=null,IAccessibilitySettingsRepository accessibility=null,bool deferAudioInitialization=false,ICampaignActions campaignActions=null,IUiArtwork artwork=null,RHK.Localization.ILocalization localization=null,IGameDisplay gameDisplay=null)
         {
-            this.localization=localization??RHK.Localization.LocalizationCatalog.Russian();
+            this.localization=localization??RHK.Localization.LocalizationCatalog.Russian();this.gameDisplay=gameDisplay;
             this.artwork=artwork??new ReferenceArtwork(this.localization);ownsArtwork=artwork==null;this.campaignActions=campaignActions;this.root=root;this.session=session;this.audio=audio;newCampaign=requestNewCampaign;retry=requestRetry;this.preferences=preferences;this.applyScale=applyScale;this.accessibility=accessibility;
             scale=accessibility?.LoadAccessibility().UiScale??1;applyScale?.Invoke(scale);
             host=new ToolkitUiHost(root.Q("game-root")??root);

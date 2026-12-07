@@ -57,8 +57,8 @@ namespace RHK.Bootstrap
             uiObject=new GameObject("Game UI "+Guid.NewGuid().ToString("N"));uiObject.transform.SetParent(owner.transform,false);
             var document=uiObject.AddComponent<UIDocument>();settings=UnityEngine.Object.Instantiate(Resources.Load<PanelSettings>("GamePanelSettings"));document.panelSettings=settings;document.visualTreeAsset=Resources.Load<VisualTreeAsset>("GameRoot");
             document.rootVisualElement.style.display=DisplayStyle.None;
-            viewportScale=new ViewportUiScale(settings);
-            panel=new GamePanel(document.rootVisualElement,session,audio,()=>app.NewCampaign(),()=>campaign.Retry(),preferences,viewportScale.SetPreferred,accessibility,true,campaign.Controller,artwork,localization);
+            var display=new BrowserGameDisplay();viewportScale=new ViewportUiScale(settings,()=>display.PixelRatio);
+            panel=new GamePanel(document.rootVisualElement,session,audio,()=>app.NewCampaign(),()=>campaign.Retry(),preferences,viewportScale.SetPreferred,accessibility,true,campaign.Controller,artwork,localization,display);
             input=new PlayableInputRouter(session,panel,world,navigation,audio,campaign.Controller,localization);prepared=true;
             // Validate the initial view before replacement is committed. It stays
             // hidden and its reader never polls until Activate.
