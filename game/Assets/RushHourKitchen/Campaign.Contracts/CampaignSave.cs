@@ -61,6 +61,7 @@ namespace RHK.Campaign.Contracts
     [Serializable] public sealed class StationSave { public string Id; public string ZoneId; public int Kind; public int X; public int Y; public int Rotation; public bool IsFixed; }
     [Serializable] public sealed class ResultSave
     {
+        public int AfterHoursDelivered;
         public int OnTimeDelivered;
         public int LateDelivered;
         public int GoalDelivered;

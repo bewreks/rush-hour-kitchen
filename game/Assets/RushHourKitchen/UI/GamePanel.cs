@@ -265,7 +265,7 @@ namespace RHK.UI
                     list.Add(row);orderRows.Add(order.Id,row);orderBindings.Add(order.Id,rowOwned);ReferenceButtons(optionRow,rowOwned);
                 }
                 bool selected=selectedOrder==order.Id,editable=order.StartedTick<0;
-                row.Q<Label>("order-title").text=state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId;
+                row.Q<Label>("order-title").text=(state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId)+(state.Shift.IsFinishingAfterClose?" · без зачёта":"");
                 row.Q<Label>("order-time").text=localization.Text("text.4e3722729b4f",Math.Max(0,order.DeadlineTick-state.Shift.Tick)/10f);
                 var guest=row.Q<Label>("order-stage");guest.text=order.Preference==Orders.Contracts.GuestPreference.Hot?"Просит горячее":order.Preference==Orders.Contracts.GuestPreference.Cold?"Просит холодное":"";guest.style.display=order.Preference==Orders.Contracts.GuestPreference.Exact?DisplayStyle.None:DisplayStyle.Flex;row.Q("order-slack").style.display=DisplayStyle.None;row.Q<ProgressBar>().style.display=DisplayStyle.None;
                 var destination=order.AssignedChefId==null?list:selected?screen.Q("selected-order-detail"):screen.Q("order-parking");if(row.parent!=destination)destination.Add(row);row.BringToFront();

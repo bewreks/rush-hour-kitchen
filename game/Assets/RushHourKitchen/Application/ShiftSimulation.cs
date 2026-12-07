@@ -32,7 +32,7 @@ namespace RHK.Application
         private int QueueIndex(OrderRecord o)=>o.AssignedChefId==null?-1:Queue(o.AssignedChefId).IndexOf(o.Id);
         private bool IsHead(OrderRecord o,ChefAgent c)=>o.AssignedChefId==c.Definition.Id&&Queue(c.Definition.Id).FirstOrDefault()==o.Id;
         private int Limit(OrderRecord o)=>setup.Rules.TerminationTick(o.DeadlineTick);
-        private bool GoalEligible(OrderRecord o)=>o.CompletedTick<=o.DeadlineTick||setup.Rules.LateGoalPercent>0&&(long)o.Paid*100>=(long)o.Recipe.Price*setup.Rules.LateGoalPercent&&o.Paid>0;
+        private bool GoalEligible(OrderRecord o)=>o.CompletedTick<=setup.Rules.CloseTick&&(o.CompletedTick<=o.DeadlineTick||setup.Rules.LateGoalPercent>0&&(long)o.Paid*100>=(long)o.Recipe.Price*setup.Rules.LateGoalPercent&&o.Paid>0);
         private void Dequeue(OrderRecord o){if(o.AssignedChefId!=null)Queue(o.AssignedChefId).Remove(o.Id);}
         public CommandResult CanAssign(long id,string chefId)
         {
@@ -317,11 +317,10 @@ namespace RHK.Application
             AccumulateMetrics();clock.Step();
             foreach(var task in tasks.Values.Where(t=>t.Phase==TaskPhase.Working&&t.Kind==TaskKind.Serve&&t.EndTick<=Tick).OrderBy(t=>t.Id).ToArray())Complete(task);
             bool closing=Tick>=setup.Rules.CloseTick;
-            foreach(var order in orders.All.Where(o=>o.Status==OrderStatus.Active&&(closing||Limit(o)<=Tick)).ToArray())Cancel(order,closing);
-            if(closing)
+            foreach(var order in orders.All.Where(o=>o.Status==OrderStatus.Active&&(closing&&!setup.Rules.FinishAcceptedAfterClose||Limit(o)<=Tick)).ToArray())Cancel(order,closing&&!setup.Rules.FinishAcceptedAfterClose);
+            if(closing&&!setup.Rules.FinishAcceptedAfterClose)
             {
-                foreach(var task in tasks.Values.OrderBy(t=>t.Id).ToArray()){orders.Discard(task.Order.Id,task.Id);Release(task);}
-                wallet.Close();Phase=ShiftPhase.Closed;TimingRevision++;Emit(SimulationEventKind.Closed,amount:wallet.FixedCosts);return true;
+                FinishShift();return true;
             }
             foreach(var task in tasks.Values.OrderBy(t=>t.Id).ToArray())
             {
@@ -329,7 +328,13 @@ namespace RHK.Application
                 else Move(task);
             }
             Arrivals();Dispatch();
+            if(closing&&orders.All.All(o=>o.Status!=OrderStatus.Active)&&tasks.Count==0)FinishShift();
             return true;
+        }
+        private void FinishShift()
+        {
+            foreach(var task in tasks.Values.OrderBy(t=>t.Id).ToArray()){orders.Discard(task.Order.Id,task.Id);Release(task);}
+            wallet.Close();Phase=ShiftPhase.Closed;TimingRevision++;Emit(SimulationEventKind.Closed,amount:wallet.FixedCosts);
         }
         private void Arrivals()
         {

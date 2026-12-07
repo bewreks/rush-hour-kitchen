@@ -12,6 +12,7 @@ namespace RHK.Application.Contracts
     public enum TutorialStep { PlaceStation, ChooseCrew, StartShift, InspectBusyStation, UsePause, Complete, SecondStove }
     public sealed class CampaignResultView
     {
+        public int AfterHoursDelivered {get;}
         public int OnTimeDelivered {get;}
         public int LateDelivered {get;}
         public int LateDiscount {get;}
@@ -39,7 +40,7 @@ namespace RHK.Application.Contracts
         public CampaignResultView(int shiftNumber,int delivered,int lost,int missed,int money,int stars,bool goalReached)
         {ShiftNumber=shiftNumber;Delivered=delivered;Lost=lost;Missed=missed;Money=money;Stars=stars;GoalReached=goalReached;}
         public CampaignResultView(ResultSave result):this(result.ShiftNumber,result.Delivered,result.Lost,result.Missed,result.Money,result.Stars,result.GoalReached)
-        {OnTimeDelivered=result.OnTimeDelivered;LateDelivered=result.LateDelivered;LateDiscount=result.LateDiscount;StopListDeclined=result.StopListDeclined;HasDemandBreakdown=result.HasDemandBreakdown;DemandVersion=result.DemandVersion;Revenue=result.Revenue;PurchaseCost=result.PurchaseCost;FixedCosts=result.FixedCosts;Fines=result.Fines;ConsumedIngredientCost=result.ConsumedIngredientCost;DeliveredElapsedTicks=result.DeliveredElapsedTicks;WaitingStationTicks=result.WaitingStationTicks;WaitingChefTicks=result.WaitingChefTicks;TransportTicks=result.TransportTicks;WorkingTicks=result.WorkingTicks;}
+        {AfterHoursDelivered=result.AfterHoursDelivered;OnTimeDelivered=result.OnTimeDelivered;LateDelivered=result.LateDelivered;LateDiscount=result.LateDiscount;StopListDeclined=result.StopListDeclined;HasDemandBreakdown=result.HasDemandBreakdown;DemandVersion=result.DemandVersion;Revenue=result.Revenue;PurchaseCost=result.PurchaseCost;FixedCosts=result.FixedCosts;Fines=result.Fines;ConsumedIngredientCost=result.ConsumedIngredientCost;DeliveredElapsedTicks=result.DeliveredElapsedTicks;WaitingStationTicks=result.WaitingStationTicks;WaitingChefTicks=result.WaitingChefTicks;TransportTicks=result.TransportTicks;WorkingTicks=result.WorkingTicks;}
     }
     public sealed class CampaignShiftView
     {

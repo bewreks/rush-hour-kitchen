@@ -30,21 +30,22 @@ namespace RHK.Application.Contracts
             long value=numerator/LateWindowTicks;if(numerator<0&&numerator%LateWindowTicks!=0)value--;
             return checked((int)value);
         }
-        public int TerminationTick(int deadline)=>LateWindowTicks==0?Math.Min(deadline,CloseTick):(int)Math.Min((long)deadline+LateWindowTicks,CloseTick);
+        public bool FinishAcceptedAfterClose { get; }
+        public int TerminationTick(int deadline)=>(int)Math.Min((long)deadline+LateWindowTicks,FinishAcceptedAfterClose?int.MaxValue:CloseTick);
         public int CloseTick { get; }
         public int AcceptUntilTick { get; }
         public int PatienceTicks { get; }
         public int PickupTicks { get; }
         public int DeliveryTicks { get; }
         public int BufferPickupTicks => 0;
-        public SimulationRules(int closeTick=2400,int acceptUntilTick=2100,int patienceTicks=650,int pickupTicks=10,int deliveryTicks=5,int lateWindowTicks=DefaultLateWindowTicks,int lateGoalPercent=0)
+        public SimulationRules(int closeTick=2400,int acceptUntilTick=2100,int patienceTicks=650,int pickupTicks=10,int deliveryTicks=5,int lateWindowTicks=DefaultLateWindowTicks,int lateGoalPercent=0,bool finishAcceptedAfterClose=false)
         {
             if(lateWindowTicks<0||lateGoalPercent<0||lateGoalPercent>100)throw new ArgumentException("Invalid payment rules.");
-            LateWindowTicks=lateWindowTicks;LateGoalPercent=lateGoalPercent;
+            LateWindowTicks=lateWindowTicks;LateGoalPercent=lateGoalPercent;FinishAcceptedAfterClose=finishAcceptedAfterClose;
             if(closeTick<=0||acceptUntilTick<0||acceptUntilTick>closeTick||patienceTicks<=0||pickupTicks<=0||deliveryTicks<=0)throw new ArgumentException("Invalid simulation rules.");
             CloseTick=closeTick;AcceptUntilTick=acceptUntilTick;PatienceTicks=patienceTicks;PickupTicks=pickupTicks;DeliveryTicks=deliveryTicks;
         }
-        public string Signature => $"100:{CloseTick}:{AcceptUntilTick}:{PatienceTicks}:{PickupTicks}:{DeliveryTicks}:0:manual-whole-order-v1:{LateWindowTicks}:floor:symmetric-net-v2:{LateGoalPercent}";
+        public string Signature => $"100:{CloseTick}:{AcceptUntilTick}:{PatienceTicks}:{PickupTicks}:{DeliveryTicks}:0:manual-whole-order-v1:{LateWindowTicks}:floor:symmetric-net-v2:{LateGoalPercent}:after-close:{FinishAcceptedAfterClose}";
     }
     public sealed class ShiftSetup
     {
@@ -223,10 +224,12 @@ namespace RHK.Application.Contracts
         public IReadOnlyList<StockBalance> Stock { get; }
         public IReadOnlyList<StationPlacement> Stations { get; }
         public IReadOnlyList<SimulationEvent> Events { get; }
-        public int Delivered => Orders.Count(o=>o.Status==OrderStatus.Delivered);
-        public int OnTimeDelivered => Orders.Count(o=>o.Status==OrderStatus.Delivered&&o.CompletedTick<=o.DeadlineTick);
+        public bool IsFinishingAfterClose=>Phase==ShiftPhase.Running&&Tick>=CloseTick;
+        public int AfterHoursDelivered=>Orders.Count(o=>o.Status==OrderStatus.Delivered&&o.CompletedTick>CloseTick);
+        public int Delivered => Orders.Count(o=>o.Status==OrderStatus.Delivered&&o.CompletedTick<=CloseTick);
+        public int OnTimeDelivered => Orders.Count(o=>o.Status==OrderStatus.Delivered&&o.CompletedTick<=CloseTick&&o.CompletedTick<=o.DeadlineTick);
         public int LateDelivered => Delivered-OnTimeDelivered;
-        public int GoalDelivered => Orders.Count(o=>o.Status==OrderStatus.Delivered&&o.GoalEligible);
+        public int GoalDelivered => Orders.Count(o=>o.Status==OrderStatus.Delivered&&o.CompletedTick<=CloseTick&&o.GoalEligible);
         public int LateDiscount => Orders.Where(o=>o.Status==OrderStatus.Delivered).Sum(o=>o.FullPrice-Math.Max(0,o.Paid));
         public int LateFines=>Orders.Where(o=>o.Status==OrderStatus.Delivered).Sum(o=>Math.Max(0,-o.Paid));
         public int Lost => Orders.Count(o=>o.Status==OrderStatus.Lost);
@@ -254,7 +257,7 @@ namespace RHK.Application.Contracts
             Menu=Array.AsReadOnly((menu??Array.Empty<string>()).OrderBy(s=>s,StringComparer.Ordinal).ToArray());ClosedRecipes=Array.AsReadOnly((closedRecipes??Array.Empty<string>()).OrderBy(s=>s,StringComparer.Ordinal).ToArray());CrewAssignments=Array.AsReadOnly((crew??Array.Empty<ChefAssignment>()).OrderBy(c=>c.ChefId,StringComparer.Ordinal).ToArray());Upgrades=upgrades;Seed=seed;
             OrderDelays=Array.AsReadOnly((orderDelays??Array.Empty<OrderDelaySnapshot>()).OrderBy(o=>o.OrderId).ToArray());StationUsage=Array.AsReadOnly((stationUsage??Array.Empty<StationUsageSnapshot>()).OrderBy(s=>s.StationId,StringComparer.Ordinal).ToArray());MovementPersonTicks=movementPersonTicks;WorkingPersonTicks=workingPersonTicks;
             Goal=goal;GoalReached=phase==ShiftPhase.Closed&&GoalDelivered>=goal&&money>=0;
-            Stars=phase!=ShiftPhase.Closed?0:(GoalReached?1:0)+(potential>0&&(long)GoalDelivered*5>=(long)potential*4?1:0)+(Delivered>0&&Orders.Where(o=>o.Status==OrderStatus.Delivered).Sum(o=>(long)o.CompletedTick-o.ArrivalTick)<=Delivered*400L?1:0);
+            Stars=phase!=ShiftPhase.Closed?0:(GoalReached?1:0)+(potential>0&&(long)GoalDelivered*5>=(long)potential*4?1:0)+(Delivered>0&&Orders.Where(o=>o.Status==OrderStatus.Delivered&&o.CompletedTick<=CloseTick).Sum(o=>(long)o.CompletedTick-o.ArrivalTick)<=Delivered*400L?1:0);
         }
         public string ToCanonicalString()
         {

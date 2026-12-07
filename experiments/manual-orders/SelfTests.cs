@@ -76,6 +76,7 @@ static class SelfTests
   Test("compact-first-room-save-migration",()=>{var save=CampaignRules.NewCampaign("compact-migration");Check(CampaignSaveValidator.TryValidate(save,out _),"new compact campaign valid");save.ScenarioVersion="campaign-roster-v3";save.Plan.Stations=new[]{new StationSave{Id="serving-hatch",ZoneId="kitchen",Kind=(int)StationKind.Hatch,X=6,Y=8,IsFixed=true}};int money=save.Checkpoint.Money;Check(CampaignSaveValidator.TryMigrate(save,out var migrated,out var reason),"migrates "+reason);Check(migrated.Plan.Stations.Single().X==4&&migrated.Plan.Stations.Single().Y==6&&migrated.Checkpoint.Money==money&&migrated.ScenarioVersion==CampaignScenarios.Version,"mount and version migrate, cash preserved");var room=CampaignKitchenConfigurations.CreateLayout(1);Check(room.Width==8&&room.Height==6&&CampaignKitchenConfigurations.CreateLayout(2).Width==10,"only first room shrinks");});
   Test("single-training-layout-three-minutes",()=>TrainingRoomStudy.Run(folder));
   PackageTests.Run(Test);
+  AfterHoursTests.Run(Test);
   Test("real-campaign-first-through-second-crew-and-reload",()=>Continuous.VerifyPackagePath(folder));
   File.WriteAllText(Path.Combine(folder,"tests.json"),JsonSerializer.Serialize(Results,new JsonSerializerOptions{WriteIndented=true}));
   Console.WriteLine("Tests "+Results.Count+"; failures "+Results.Count(x=>x.ToString().Contains("passed = False")));

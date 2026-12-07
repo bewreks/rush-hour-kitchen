@@ -26,7 +26,7 @@ static class TrainingRoomStudy
    while(sim.Snapshot.Phase!=ShiftPhase.Closed&&guard++<2500){Research.Decide(sim,sim.Snapshot,0,"manual",journal);if(!sim.Step())throw new Exception("unexpected pause");}
    var s=sim.Snapshot;int onTime=s.Orders.Count(o=>o.Status==OrderStatus.Delivered&&o.CompletedTick<=o.DeadlineTick);
    results.Add(new{mask,onTime,s.Delivered,s.Lost,s.Tick,orders=s.Orders.Count,placements=tools.Select(t=>new{id=t.Id,x=t.Anchor.X,y=t.Anchor.Y,r=t.Rotation})});
-   if(s.Phase!=ShiftPhase.Closed||onTime<6||s.Orders.Count!=10||s.Tick<demand.Max(d=>d.AtTick)||s.Tick!=1800)throw new Exception("Training room "+mask+" failed: onTime="+onTime+" tick="+s.Tick);
+   if(s.Phase!=ShiftPhase.Closed||onTime<6||s.Orders.Count!=10||s.Tick<demand.Max(d=>d.AtTick)||(s.Tick<1800||s.Tick>2400))throw new Exception("Training room "+mask+" failed: onTime="+onTime+" tick="+s.Tick);
   }
   if(legal!=1)throw new Exception("No legal training layouts");File.WriteAllText(Path.Combine(folder,"training-room-layouts-"+(SimulationRules.DefaultLateWindowTicks==0?"ordinary":"linear")+".json"),JsonSerializer.Serialize(new{legal,policy="immediate manual assignment, price/work queue priority; no stop-list",results},new JsonSerializerOptions{WriteIndented=true}));Console.WriteLine("Training legal layouts passed: "+legal);
  }

@@ -228,6 +228,26 @@
     "passed": true
   },
   {
+    "name": "after-hours-finishes-physically-with-pay-without-issued-or-goal-credit",
+    "passed": true
+  },
+  {
+    "name": "closing-tick-delivery-counts-but-next-tick-does-not",
+    "passed": true
+  },
+  {
+    "name": "after-hours-keeps-signed-payment-and-personal-expiry",
+    "passed": true
+  },
+  {
+    "name": "after-hours-allows-assignment-of-accepted-work-but-no-new-arrivals",
+    "passed": true
+  },
+  {
+    "name": "after-hours-result-validates-with-exhaustive-outcomes-and-ledger",
+    "passed": true
+  },
+  {
     "name": "real-campaign-first-through-second-crew-and-reload",
     "passed": true
   }

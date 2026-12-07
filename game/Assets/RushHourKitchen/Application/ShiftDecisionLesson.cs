@@ -14,7 +14,7 @@ namespace RHK.Application
   void Show(DecisionLessonStep step,long id=0,string recipe=null)=>View=new DecisionLessonView(step,id,recipe);
   public void Observe(GameSnapshot game,Func<long,DecisionForecast> preview=null)
   {
-   var s=game.Shift;if(skipped||s.Phase!=ShiftPhase.Running){View=null;return;}
+   var s=game.Shift;if(skipped||s.Phase!=ShiftPhase.Running||s.Tick>=s.CloseTick){View=null;return;}
    var active=s.Orders.Where(o=>o.Status==OrderStatus.Active).ToArray();
    bool lastWave=game.DemandOutlook?.IsBurst==true&&!game.DemandOutlook.NextBurstTick.HasValue;
    bool penaltiesStage=game.DemandOutlook==null||game.DemandOutlook.NextBurstTick.HasValue;

@@ -4,10 +4,10 @@
   "results": [
     {
       "mask": 0,
-      "onTime": 9,
+      "onTime": 8,
       "Delivered": 9,
-      "Lost": 1,
-      "Tick": 1800,
+      "Lost": 0,
+      "Tick": 2072,
       "orders": 10,
       "placements": [
         {

@@ -1,42 +1,43 @@
 {
   "first": {
-    "OnTimeDelivered": 9,
-    "LateDelivered": 0,
-    "GoalDelivered": 9,
-    "LateDiscount": 0,
+    "AfterHoursDelivered": 1,
+    "OnTimeDelivered": 8,
+    "LateDelivered": 1,
+    "GoalDelivered": 8,
+    "LateDiscount": 11,
     "LateFines": 0,
     "LateWindowTicks": 400,
     "LateGoalPercent": 0,
-    "ExperimentVersion": "manual-symmetric-v1/manual-whole-order-v1/floor/symmetric-net-v2/on-time-goal-v1",
+    "ExperimentVersion": "manual-symmetric-v1/manual-whole-order-v1/floor/symmetric-net-v2/on-time-goal-v1/after-hours-excluded-v1",
     "SourceCommit": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
     "ShiftNumber": 1,
     "AttemptId": 1,
     "Seed": 1,
-    "Money": 273,
+    "Money": 284,
     "Delivered": 9,
-    "Lost": 1,
+    "Lost": 0,
     "Missed": 0,
     "StopListDeclined": 0,
     "HasDemandBreakdown": true,
     "DemandVersion": "campaign-single-layout-v6",
     "PotentialDemand": 10,
     "Stars": 2,
-    "Revenue": 180,
+    "Revenue": 189,
     "PurchaseCost": 75,
     "FixedCosts": 50,
-    "Fines": 2,
-    "ConsumedIngredientCost": 68,
-    "DeliveredElapsedTicks": 4469,
-    "WaitingStationTicks": 382,
-    "WaitingChefTicks": 1613,
-    "TransportTicks": 1115,
-    "WorkingTicks": 1809,
+    "Fines": 0,
+    "ConsumedIngredientCost": 75,
+    "DeliveredElapsedTicks": 4559,
+    "WaitingStationTicks": 422,
+    "WaitingChefTicks": 1525,
+    "TransportTicks": 1245,
+    "WorkingTicks": 2062,
     "GoalReached": true,
     "AvailableStock": [
       {
         "ZoneId": "kitchen",
         "IngredientId": "broth",
-        "Quantity": 1
+        "Quantity": 0
       },
       {
         "ZoneId": "kitchen",
@@ -61,11 +62,11 @@
       {
         "ZoneId": "kitchen",
         "IngredientId": "vegetables",
-        "Quantity": 1
+        "Quantity": 0
       }
     ]
   },
-  "steps": 1800,
+  "steps": 2045,
   "secondCrew": [
     "timur",
     "vera"

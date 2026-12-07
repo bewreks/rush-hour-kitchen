@@ -8,9 +8,9 @@ namespace RHK.Application
  /// <summary>Single versioned source for generation, forecast and public warnings. Ticks are100ms.</summary>
  public static class ShiftDemandProfiles
  {
-  public const string Version="campaign-hybrid-net-v5";
+  public const string Version="campaign-hybrid-net-v6";
   public static int CloseTick(int shift)=>shift==1?1800:2400;
-  public static SimulationRules Rules(int shift)=>new SimulationRules(closeTick:CloseTick(shift),acceptUntilTick:shift==1?1400:2100);
+  public static SimulationRules Rules(int shift)=>new SimulationRules(closeTick:CloseTick(shift),acceptUntilTick:shift==1?1400:2100,finishAcceptedAfterClose:true);
   public const int WarningLeadTicks=250;
   public const int MeatLimitShift5=3;
   private static readonly int[] Boundaries={0,400,800,1100,1500,1700,2400};

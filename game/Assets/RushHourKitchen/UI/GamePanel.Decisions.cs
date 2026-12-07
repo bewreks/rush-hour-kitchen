@@ -10,6 +10,7 @@ namespace RHK.UI
   private string DemandBiasText(DemandBias bias)=>localization.Text(bias==DemandBias.Hot?"text.7905e37165b5":bias==DemandBias.Cold?"text.221907617b5b":"text.2e90a89994e3");
   private string DemandAnnouncement(GameSnapshot state)
   {
+   if(state.Shift.IsFinishingAfterClose)return "Время смены вышло. Доготавливаем заказы без зачёта в «Выдано».";
    var d=state.DemandOutlook;if(d==null)return state.Campaign?.Condition??"";
    if(state.Shift.Phase==ShiftPhase.Preparation)return (state.Campaign?.Condition??"")+" · "+localization.Text("text.37b656156aca",(d.NextBurstTick??0)/600,(d.NextBurstTick??0)/10%60,d.LastArrivalTick/600,d.LastArrivalTick/10%60);
    if(d.IsFinishing)return "Новых гостей больше не будет. Завершаем заказы.";

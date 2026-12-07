@@ -32,7 +32,7 @@ namespace RHK.Application.Contracts
         public IReadOnlyList<StationUsageSnapshot> StationUsage=>Snapshot.StationUsage;
         public long MovementPersonTicks=>Snapshot.MovementPersonTicks;
         public long WorkingPersonTicks=>Snapshot.WorkingPersonTicks;
-        public long DeliveredElapsedTicks=>Snapshot.Orders.Where(o=>o.Status==RHK.Orders.Contracts.OrderStatus.Delivered).Sum(o=>(long)o.CompletedTick-o.ArrivalTick);
+        public long DeliveredElapsedTicks=>Snapshot.Orders.Where(o=>o.Status==RHK.Orders.Contracts.OrderStatus.Delivered&&o.CompletedTick<=Snapshot.CloseTick).Sum(o=>(long)o.CompletedTick-o.ArrivalTick);
         public ShiftReport(ShiftSnapshot snapshot,int consumedIngredientCost) {Snapshot=snapshot;ConsumedIngredientCost=consumedIngredientCost;}
     }
 }

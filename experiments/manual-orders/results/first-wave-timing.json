@@ -1,0 +1,86 @@
+{
+  "policy": "immediate manual assignment, price/work queue priority; no stop-list; forecast reads accepted work only",
+  "rows": [
+    {
+      "soupAtSeconds": 49,
+      "firstRiskSeconds": null,
+      "OnTimeDelivered": 9,
+      "AfterHoursDelivered": 1,
+      "LateDelivered": 0,
+      "LateFines": 0,
+      "Lost": 0,
+      "GoalReached": true,
+      "firstSoup": [
+        {
+          "Id": 5,
+          "DeadlineTick": 1140,
+          "CompletedTick": 1102,
+          "Paid": 20,
+          "Status": 1
+        }
+      ]
+    },
+    {
+      "soupAtSeconds": 40,
+      "firstRiskSeconds": 40,
+      "OnTimeDelivered": 8,
+      "AfterHoursDelivered": 1,
+      "LateDelivered": 1,
+      "LateFines": 0,
+      "Lost": 0,
+      "GoalReached": true,
+      "firstSoup": [
+        {
+          "Id": 5,
+          "DeadlineTick": 1050,
+          "CompletedTick": 1102,
+          "Paid": 14,
+          "Status": 1
+        }
+      ]
+    },
+    {
+      "soupAtSeconds": 35,
+      "firstRiskSeconds": null,
+      "OnTimeDelivered": 7,
+      "AfterHoursDelivered": 2,
+      "LateDelivered": 1,
+      "LateFines": 0,
+      "Lost": 0,
+      "GoalReached": true,
+      "firstSoup": [
+        {
+          "Id": 4,
+          "DeadlineTick": 1000,
+          "CompletedTick": 952,
+          "Paid": 20,
+          "Status": 1
+        }
+      ]
+    },
+    {
+      "soupAtSeconds": 30,
+      "firstRiskSeconds": 30,
+      "OnTimeDelivered": 6,
+      "AfterHoursDelivered": 2,
+      "LateDelivered": 2,
+      "LateFines": 0,
+      "Lost": 0,
+      "GoalReached": true,
+      "firstSoup": [
+        {
+          "Id": 4,
+          "DeadlineTick": 950,
+          "CompletedTick": 952,
+          "Paid": 19,
+          "Status": 1
+        }
+      ]
+    }
+  ],
+  "version": "first-shift-three-minutes-v4",
+  "lateWindowTicks": 400,
+  "closeTick": 1800,
+  "finishAfterClose": true,
+  "appliedSoupSeconds": 40
+}
