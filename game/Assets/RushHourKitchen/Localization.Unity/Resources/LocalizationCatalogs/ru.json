@@ -2228,7 +2228,7 @@
     },
     {
       "key": "text.a5e565d34592",
-      "value": "КАМПАНИЯ · ШЕСТЬ СМЕН",
+      "value": "КАМПАНИЯ · ВОСЕМЬ СМЕН",
       "sources": [
         "game/Assets/RushHourKitchen/UI/GamePanel.Reference.cs:271"
       ]
@@ -3773,6 +3773,55 @@
       "value": "В первой смене работают Аня и Тимур.",
       "sources": [
         "UI/GamePanel.Fidelity.cs"
+      ]
+    },
+    {
+      "key": "text.775ffc81b1d3",
+      "value": "Сегодня чаще заказывают холодное. Два повара холодного цеха разгрузят разделку и сборку; подумайте о второй рабочей станции. Два окна выдачи.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs"
+      ]
+    },
+    {
+      "key": "text.c22420d6c646",
+      "value": "Выберите минимум два холодных блюда",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs"
+      ]
+    },
+    {
+      "key": "text.5ad310f9de02",
+      "value": "Холодный приём",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs"
+      ]
+    },
+    {
+      "key": "text.8167e26296f9",
+      "value": "Сначала наплыв горячих заказов, затем холодных. Подберите смешанное меню и команду, которая справится с обеими волнами. Два окна выдачи.",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs"
+      ]
+    },
+    {
+      "key": "text.bf1f9e60b996",
+      "value": "Смена ритма",
+      "sources": [
+        "game/Assets/RushHourKitchen/Application/CampaignScenarios.cs"
+      ]
+    },
+    {
+      "key": "text.511f64f5ba5f",
+      "value": "Наплыв холодных заказов: разделка и сборка выходят на первый план.",
+      "sources": [
+        "UI/GamePanel.Reference.cs"
+      ]
+    },
+    {
+      "key": "text.efc77fb60991",
+      "value": "Горячая волна сменяется холодной. Финал у двух окон выдачи.",
+      "sources": [
+        "UI/GamePanel.Reference.cs"
       ]
     }
   ],

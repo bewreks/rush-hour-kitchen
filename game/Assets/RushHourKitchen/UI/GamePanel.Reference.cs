@@ -200,8 +200,8 @@ namespace RHK.UI
         private void ReferenceCampaign(GameSnapshot state)
         {
             var summary=content.Q("campaign-summary");if(summary!=null)summary.style.display=state.Campaign?.IsComplete==true?DisplayStyle.Flex:DisplayStyle.None;
-            string[] titles={localization.Text("text.3ef40716c408"),localization.Text("text.eb5bda980973"),localization.Text("text.5697a8c2aac9"),localization.Text("text.46851501c97e"),localization.Text("text.aa12c6fb81d2"),localization.Text("text.cf3c91cee3bf")};
-            string[] descriptions={localization.Text("text.08fe07850dd9"),localization.Text("text.731bfe4e428e"),localization.Text("text.1ae8916dd31c"),localization.Text("text.8362a488dfec"),localization.Text("text.bbec594f0f4a"),localization.Text("text.9460bb6affcb")};
+            string[] titles={localization.Text("text.3ef40716c408"),localization.Text("text.eb5bda980973"),localization.Text("text.5697a8c2aac9"),localization.Text("text.46851501c97e"),localization.Text("text.aa12c6fb81d2"),localization.Text("text.cf3c91cee3bf"),localization.Text("text.5ad310f9de02"),localization.Text("text.bf1f9e60b996")};
+            string[] descriptions={localization.Text("text.08fe07850dd9"),localization.Text("text.731bfe4e428e"),localization.Text("text.1ae8916dd31c"),localization.Text("text.8362a488dfec"),localization.Text("text.bbec594f0f4a"),localization.Text("text.9460bb6affcb"),localization.Text("text.511f64f5ba5f"),localization.Text("text.efc77fb60991")};
             int number=0;foreach(var card in content.Query<VisualElement>(className:"game-card").ToList())
             {
                 number++;card.AddToClassList("illustrated-campaign");
@@ -237,7 +237,11 @@ namespace RHK.UI
                 preview.AddToClassList("campaign-preview");preview.style.height=StyleKeyword.Null;preview.style.width=Length.Percent(100);preview.scaleMode=ScaleMode.ScaleAndCrop;card.Insert(0,preview);
                 var badge=new Label(number.ToString());badge.AddToClassList("campaign-number");card.Add(badge);
             }
-            var grid=content.Q("campaign-cards");ReferenceColumns(grid,3,20);LocalFooter(content);
+            var grid=content.Q("campaign-cards");
+            var campaignBody=content.Q("campaign-content");campaignBody.style.flexGrow=1;campaignBody.style.flexShrink=1;campaignBody.style.flexBasis=0;campaignBody.style.minHeight=0;
+            var scroll=new ScrollView(ScrollViewMode.Vertical){name="campaign-scroll"};scroll.style.flexGrow=1;scroll.style.flexShrink=1;scroll.style.minHeight=0;
+            scroll.horizontalScrollerVisibility=ScrollerVisibility.Hidden;StyleOrderScroller(scroll);campaignBody.Add(scroll);scroll.Add(grid);
+            ReferenceColumns(grid,3,20);LocalFooter(content);
             screen.EnableInClassList("campaign-volatile",state.Campaign?.IsVolatile==true);screen.EnableInClassList("campaign-complete",state.Campaign?.IsComplete==true);
         }
         private void ReferenceResultHero(GameSnapshot state)

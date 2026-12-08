@@ -1,0 +1,122 @@
+[
+  {
+    "shift": 7,
+    "team": [
+      "anya",
+      "misha"
+    ],
+    "sameMenuLayoutStockUpgrades": true,
+    "stars": 3,
+    "onTime": 20,
+    "delivered": 20,
+    "lost": 0,
+    "afterHours": 0,
+    "meanSeconds": 22.365000000000002,
+    "money": 626
+  },
+  {
+    "shift": 7,
+    "team": [
+      "anya",
+      "timur"
+    ],
+    "sameMenuLayoutStockUpgrades": true,
+    "stars": 3,
+    "onTime": 20,
+    "delivered": 20,
+    "lost": 0,
+    "afterHours": 0,
+    "meanSeconds": 23.57,
+    "money": 626
+  },
+  {
+    "shift": 7,
+    "team": [
+      "timur",
+      "vera"
+    ],
+    "sameMenuLayoutStockUpgrades": true,
+    "stars": 3,
+    "onTime": 20,
+    "delivered": 20,
+    "lost": 0,
+    "afterHours": 0,
+    "meanSeconds": 24.95,
+    "money": 626
+  },
+  {
+    "shift": 7,
+    "team": [
+      "sonya",
+      "lev"
+    ],
+    "sameMenuLayoutStockUpgrades": true,
+    "stars": 3,
+    "onTime": 20,
+    "delivered": 20,
+    "lost": 0,
+    "afterHours": 0,
+    "meanSeconds": 23.869999999999997,
+    "money": 626
+  },
+  {
+    "shift": 8,
+    "team": [
+      "anya",
+      "misha"
+    ],
+    "sameMenuLayoutStockUpgrades": true,
+    "stars": 3,
+    "onTime": 21,
+    "delivered": 21,
+    "lost": 0,
+    "afterHours": 1,
+    "meanSeconds": 31.919047619047618,
+    "money": 840
+  },
+  {
+    "shift": 8,
+    "team": [
+      "anya",
+      "timur"
+    ],
+    "sameMenuLayoutStockUpgrades": true,
+    "stars": 3,
+    "onTime": 22,
+    "delivered": 22,
+    "lost": 0,
+    "afterHours": 0,
+    "meanSeconds": 30.027272727272727,
+    "money": 840
+  },
+  {
+    "shift": 8,
+    "team": [
+      "timur",
+      "vera"
+    ],
+    "sameMenuLayoutStockUpgrades": true,
+    "stars": 3,
+    "onTime": 22,
+    "delivered": 22,
+    "lost": 0,
+    "afterHours": 0,
+    "meanSeconds": 28.55,
+    "money": 840
+  },
+  {
+    "shift": 8,
+    "team": [
+      "sonya",
+      "lev"
+    ],
+    "sameMenuLayoutStockUpgrades": true,
+    "stars": 3,
+    "onTime": 22,
+    "delivered": 22,
+    "lost": 0,
+    "afterHours": 0,
+    "meanSeconds": 28.854545454545452,
+    "money": 840
+  }
+]

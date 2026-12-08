@@ -71,14 +71,14 @@ namespace RHK.Tests.G4
             }
         }
 
-        [Test] public async Task CampaignMapExposesAllSixRealDemandCountsThroughTheReadModel()
+        [Test] public async Task CampaignMapExposesAllEightRealDemandCountsThroughTheReadModel()
         {
             using(var controller=await Fresh(new MemoryCampaignRepository()))
             {
                 var shifts=controller.CurrentSession.Snapshot.Campaign.Shifts;
-                CollectionAssert.AreEqual(new[]{1,2,3,4,5,6},shifts.Select(s=>s.Number));
-                CollectionAssert.AreEqual(new[]{10,14,16,17,18,20},shifts.Select(s=>s.DemandCount));
-                CollectionAssert.AreEqual(new[]{6,9,10,11,12,14},shifts.Select(s=>s.Goal));
+                CollectionAssert.AreEqual(new[]{1,2,3,4,5,6,7,8},shifts.Select(s=>s.Number));
+                CollectionAssert.AreEqual(new[]{10,14,16,17,18,20,20,22},shifts.Select(s=>s.DemandCount));
+                CollectionAssert.AreEqual(new[]{6,9,10,11,12,14,14,16},shifts.Select(s=>s.Goal));
             }
         }
 

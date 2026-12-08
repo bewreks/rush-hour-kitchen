@@ -242,12 +242,32 @@ namespace RHK.Tests.G4
         [UnityTest] public IEnumerator CampaignPreviewsFollowTheThreeApprovedHtmlSources()
         {
             source.Publish(Data(GamePage.Campaign));Create();yield return null;
-            for(int number=1;number<=6;number++)
+            for(int number=1;number<=ShiftDefinition.Count;number++)
             {
                 var image=Root.Q<Image>("campaign-art-"+number);Assert.That(image,Is.Not.Null);
                 string resource=number==1?"CampaignFirst":number==2?"HomePreview":"CampaignLayout";
                 Assert.That(image.sprite.texture,Is.SameAs(Resources.Load<Texture2D>("UIReference/"+resource)),"Campaign preview "+number);
                 Assert.That(image.scaleMode,Is.EqualTo(ScaleMode.ScaleAndCrop));
+            }
+        }
+        [UnityTest] public IEnumerator CampaignExtension_AllEightCardsAndCurrentFinaleAreReachable()
+        {
+            foreach(var size in new[]{new Vector2Int(1280,720),new Vector2Int(1920,1080),new Vector2Int(800,600)})
+            {
+                panel?.Dispose();settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}
+                headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;
+                var fit=new ViewportUiScale(settings);fit.Refresh();source.Publish(Data(GamePage.Campaign,campaignShift:8,includeResult:false));Create();
+                for(int frame=0;frame<5;frame++)yield return null;
+                Assert.That(Root.Query(className:"illustrated-campaign").ToList().Count,Is.EqualTo(8));
+                var last=Root.Q<Button>("campaign-continue-8");Assert.That(last,Is.Not.Null);
+                var scroll=Root.Q<ScrollView>("campaign-scroll");Assert.That(scroll,Is.Not.Null);Assert.That(scroll.contentViewport.worldBound.height,Is.GreaterThan(200));
+                scroll.ScrollTo(last);for(int frame=0;frame<4;frame++)yield return null;
+                Assert.That(scroll.contentViewport.worldBound.Contains(last.worldBound.center),Is.True,"Final shift is reachable at "+size);
+                var picked=Root.panel.Pick(last.worldBound.center);Assert.That(picked==last||last.Contains(picked),Is.True,"Final card hit-test at "+size);
+                var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);
+                image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;
+                System.IO.Directory.CreateDirectory("../outputs/CAMPAIGN-EXTENSION-QA");System.IO.File.WriteAllBytes("../outputs/CAMPAIGN-EXTENSION-QA/campaign-map-"+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);
+                Submit(last);Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.Navigate));
             }
         }
         [UnityTest] public IEnumerator G4_UI_002_NoSaveRequiresASeparateConfirmAndValidatedBackupRemainsAnExplicitAction()

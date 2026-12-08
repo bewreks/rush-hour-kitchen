@@ -28,7 +28,7 @@ namespace RHK.Application
         public GamePage? OwnedPage=>ownedPage;
         public PlanSave NextPlan
         {
-            get {var plan=CampaignSaveCopy.Clone(editor!=null?editor.ExportPlan():nextPlan??active.ExportPlan());if(context.ShiftNumber<6)CampaignKitchenConfigurations.AdaptPlan(plan,context.ShiftNumber+1);return plan;}
+            get {var plan=CampaignSaveCopy.Clone(editor!=null?editor.ExportPlan():nextPlan??active.ExportPlan());if(context.ShiftNumber<ShiftDefinition.Count)CampaignKitchenConfigurations.AdaptPlan(plan,context.ShiftNumber+1);return plan;}
         }
         public UpgradeFlags SelectedUpgrade {get;private set;}
         public bool IsDisposed=>disposed;

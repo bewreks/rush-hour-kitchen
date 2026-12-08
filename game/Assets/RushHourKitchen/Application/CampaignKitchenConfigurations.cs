@@ -8,9 +8,9 @@ namespace RHK.Application
 {
     public static class CampaignKitchenConfigurations
     {
-        private static void Check(int n){if(n<1||n>6)throw new ArgumentOutOfRangeException(nameof(n));}
+        private static void Check(int n){if(n<1||n>RHK.Campaign.Contracts.ShiftDefinition.Count)throw new ArgumentOutOfRangeException(nameof(n));}
         public static string Id(int n){Check(n);return n==1?TutorialKitchen.Id:n<=2?"A":n<=4?"B":"C";}
-        public static string Name(int n)=>n==1?"Учебная кухня · 4 × 3 м":Id(n)=="A"?RHK.Localization.DefaultText.Text("text.27b2a7a377d7"):Id(n)=="B"?RHK.Localization.DefaultText.Text("text.e32d31faf37a"):RHK.Localization.DefaultText.Text("text.d927f2a519f7");
+        public static string Name(int n)=>n==1?"РЈС‡РµР±РЅР°СЏ РєСѓС…РЅСЏ В· 4 Г— 3 Рј":Id(n)=="A"?RHK.Localization.DefaultText.Text("text.27b2a7a377d7"):Id(n)=="B"?RHK.Localization.DefaultText.Text("text.e32d31faf37a"):RHK.Localization.DefaultText.Text("text.d927f2a519f7");
         public static KitchenLayout CreateLayout(int shiftNumber,IEnumerable<StationPlacement> deployed=null)
         {
             if(shiftNumber==1)return TutorialKitchen.Create(deployed);

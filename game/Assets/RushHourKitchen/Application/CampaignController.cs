@@ -41,7 +41,7 @@ namespace RHK.Application
         public CampaignSave Export()
         {
             var copy=CampaignSaveCopy.Clone(state);
-            if(current!=null&&!current.IsDisposed){copy.Plan=current.ActiveCore.ExportPlan();copy.TutorialCompleted=current.Context.TutorialCompleted;if(copy.ResultPending&&copy.CurrentResult.GoalReached&&copy.ShiftNumber<6)copy.NextPlan=current.NextPlan;if(copy.Phase!=0)copy.Plan.CartPaid=false;}
+            if(current!=null&&!current.IsDisposed){copy.Plan=current.ActiveCore.ExportPlan();copy.TutorialCompleted=current.Context.TutorialCompleted;if(copy.ResultPending&&copy.CurrentResult.GoalReached&&copy.ShiftNumber<ShiftDefinition.Count)copy.NextPlan=current.NextPlan;if(copy.Phase!=0)copy.Plan.CartPaid=false;}
             return copy;
         }
         public Task<CommandResult> InitializeAsync(CancellationToken token)=>ExecuteAsync(new GameAction(GameActionKind.InitializeCampaign),token);

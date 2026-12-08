@@ -1,0 +1,1024 @@
+{
+  "SchemaVersion": 2,
+  "GridVersion": 6,
+  "CatalogVersion": "gdd-planning-v2",
+  "ScenarioVersion": "campaign-single-layout-v6",
+  "CampaignId": "three-star-audit",
+  "Revision": 11,
+  "AttemptId": 6,
+  "NextAttemptId": 7,
+  "Seed": 6,
+  "Phase": 2,
+  "ShiftNumber": 6,
+  "CampaignComplete": true,
+  "ResultPending": true,
+  "Checkpoint": {
+    "Equipment": [
+      {
+        "Id": "equipment-1",
+        "Kind": 0
+      },
+      {
+        "Id": "equipment-2",
+        "Kind": 1
+      },
+      {
+        "Id": "equipment-3",
+        "Kind": 2
+      },
+      {
+        "Id": "equipment-4",
+        "Kind": 3
+      },
+      {
+        "Id": "equipment-5",
+        "Kind": 2
+      }
+    ],
+    "NextEquipmentId": 6,
+    "Money": 357,
+    "Upgrades": 15,
+    "IntershiftChoiceCommitted": true,
+    "Stock": [
+      {
+        "ZoneId": "kitchen",
+        "IngredientId": "broth",
+        "Quantity": 1
+      },
+      {
+        "ZoneId": "kitchen",
+        "IngredientId": "bun",
+        "Quantity": 0
+      },
+      {
+        "ZoneId": "kitchen",
+        "IngredientId": "cheese",
+        "Quantity": 0
+      },
+      {
+        "ZoneId": "kitchen",
+        "IngredientId": "greens",
+        "Quantity": 0
+      },
+      {
+        "ZoneId": "kitchen",
+        "IngredientId": "meat",
+        "Quantity": 0
+      },
+      {
+        "ZoneId": "kitchen",
+        "IngredientId": "vegetables",
+        "Quantity": 0
+      }
+    ]
+  },
+  "Plan": {
+    "Menu": [
+      "burger",
+      "salad",
+      "sandwich"
+    ],
+    "ConfirmedMenu": [
+      "burger",
+      "salad",
+      "sandwich"
+    ],
+    "Crew": [
+      {
+        "ChefId": "timur",
+        "ZoneId": "kitchen",
+        "X": 2,
+        "Y": 0
+      },
+      {
+        "ChefId": "vera",
+        "ZoneId": "kitchen",
+        "X": 3,
+        "Y": 0
+      }
+    ],
+    "ConfirmedCrew": [
+      {
+        "ChefId": "timur",
+        "ZoneId": "kitchen",
+        "X": 2,
+        "Y": 0
+      },
+      {
+        "ChefId": "vera",
+        "ZoneId": "kitchen",
+        "X": 3,
+        "Y": 0
+      }
+    ],
+    "Stations": [
+      {
+        "Id": "equipment-1",
+        "ZoneId": "kitchen",
+        "Kind": 0,
+        "X": 1,
+        "Y": 3,
+        "Rotation": 0,
+        "IsFixed": false
+      },
+      {
+        "Id": "equipment-2",
+        "ZoneId": "kitchen",
+        "Kind": 1,
+        "X": 4,
+        "Y": 3,
+        "Rotation": 3,
+        "IsFixed": false
+      },
+      {
+        "Id": "equipment-3",
+        "ZoneId": "kitchen",
+        "Kind": 2,
+        "X": 5,
+        "Y": 0,
+        "Rotation": 2,
+        "IsFixed": false
+      },
+      {
+        "Id": "equipment-4",
+        "ZoneId": "kitchen",
+        "Kind": 3,
+        "X": 7,
+        "Y": 1,
+        "Rotation": 3,
+        "IsFixed": false
+      },
+      {
+        "Id": "equipment-5",
+        "ZoneId": "kitchen",
+        "Kind": 2,
+        "X": 7,
+        "Y": 4,
+        "Rotation": 3,
+        "IsFixed": false
+      },
+      {
+        "Id": "serving-hatch-east",
+        "ZoneId": "kitchen",
+        "Kind": 4,
+        "X": 6,
+        "Y": 8,
+        "Rotation": 0,
+        "IsFixed": true
+      },
+      {
+        "Id": "serving-hatch-west",
+        "ZoneId": "kitchen",
+        "Kind": 4,
+        "X": 0,
+        "Y": 8,
+        "Rotation": 0,
+        "IsFixed": true
+      }
+    ],
+    "Cart": [
+      {
+        "ZoneId": "kitchen",
+        "IngredientId": "broth",
+        "Quantity": 0
+      },
+      {
+        "ZoneId": "kitchen",
+        "IngredientId": "bun",
+        "Quantity": 11
+      },
+      {
+        "ZoneId": "kitchen",
+        "IngredientId": "cheese",
+        "Quantity": 7
+      },
+      {
+        "ZoneId": "kitchen",
+        "IngredientId": "greens",
+        "Quantity": 9
+      },
+      {
+        "ZoneId": "kitchen",
+        "IngredientId": "meat",
+        "Quantity": 4
+      },
+      {
+        "ZoneId": "kitchen",
+        "IngredientId": "vegetables",
+        "Quantity": 13
+      }
+    ],
+    "CartPaid": false
+  },
+  "NextPlan": null,
+  "CurrentResult": {
+    "AfterHoursDelivered": 0,
+    "OnTimeDelivered": 18,
+    "LateDelivered": 1,
+    "GoalDelivered": 18,
+    "LateDiscount": 14,
+    "LateFines": 5,
+    "LateWindowTicks": 400,
+    "LateGoalPercent": 0,
+    "ExperimentVersion": "manual-symmetric-v1/manual-whole-order-v1/floor/symmetric-net-v2/on-time-goal-v1/after-hours-excluded-v1",
+    "SourceCommit": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
+    "ShiftNumber": 6,
+    "AttemptId": 6,
+    "Seed": 6,
+    "Money": 479,
+    "Delivered": 19,
+    "Lost": 1,
+    "Missed": 0,
+    "StopListDeclined": 0,
+    "HasDemandBreakdown": true,
+    "DemandVersion": "campaign-hybrid-net-v6",
+    "PotentialDemand": 20,
+    "Stars": 3,
+    "Revenue": 306,
+    "PurchaseCost": 127,
+    "FixedCosts": 50,
+    "Fines": 7,
+    "ConsumedIngredientCost": 122,
+    "DeliveredElapsedTicks": 7517,
+    "WaitingStationTicks": 1904,
+    "WaitingChefTicks": 2716,
+    "TransportTicks": 1656,
+    "WorkingTicks": 2291,
+    "GoalReached": true,
+    "AvailableStock": [
+      {
+        "ZoneId": "kitchen",
+        "IngredientId": "broth",
+        "Quantity": 1
+      },
+      {
+        "ZoneId": "kitchen",
+        "IngredientId": "bun",
+        "Quantity": 0
+      },
+      {
+        "ZoneId": "kitchen",
+        "IngredientId": "cheese",
+        "Quantity": 0
+      },
+      {
+        "ZoneId": "kitchen",
+        "IngredientId": "greens",
+        "Quantity": 1
+      },
+      {
+        "ZoneId": "kitchen",
+        "IngredientId": "meat",
+        "Quantity": 0
+      },
+      {
+        "ZoneId": "kitchen",
+        "IngredientId": "vegetables",
+        "Quantity": 1
+      }
+    ]
+  },
+  "CompletedResults": [
+    {
+      "AfterHoursDelivered": 0,
+      "OnTimeDelivered": 8,
+      "LateDelivered": 0,
+      "GoalDelivered": 8,
+      "LateDiscount": 0,
+      "LateFines": 0,
+      "LateWindowTicks": 400,
+      "LateGoalPercent": 0,
+      "ExperimentVersion": "manual-symmetric-v1/manual-whole-order-v1/floor/symmetric-net-v2/on-time-goal-v1/after-hours-excluded-v1",
+      "SourceCommit": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
+      "ShiftNumber": 1,
+      "AttemptId": 1,
+      "Seed": 1,
+      "Money": 247,
+      "Delivered": 8,
+      "Lost": 2,
+      "Missed": 0,
+      "StopListDeclined": 0,
+      "HasDemandBreakdown": true,
+      "DemandVersion": "campaign-hybrid-net-v6",
+      "PotentialDemand": 10,
+      "Stars": 3,
+      "Revenue": 156,
+      "PurchaseCost": 75,
+      "FixedCosts": 50,
+      "Fines": 4,
+      "ConsumedIngredientCost": 58,
+      "DeliveredElapsedTicks": 3093,
+      "WaitingStationTicks": 469,
+      "WaitingChefTicks": 2114,
+      "TransportTicks": 985,
+      "WorkingTicks": 1625,
+      "GoalReached": true,
+      "AvailableStock": [
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "broth",
+          "Quantity": 1
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "bun",
+          "Quantity": 1
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "cheese",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "greens",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "meat",
+          "Quantity": 1
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "vegetables",
+          "Quantity": 2
+        }
+      ]
+    },
+    {
+      "AfterHoursDelivered": 0,
+      "OnTimeDelivered": 12,
+      "LateDelivered": 0,
+      "GoalDelivered": 12,
+      "LateDiscount": 0,
+      "LateFines": 0,
+      "LateWindowTicks": 400,
+      "LateGoalPercent": 0,
+      "ExperimentVersion": "manual-symmetric-v1/manual-whole-order-v1/floor/symmetric-net-v2/on-time-goal-v1/after-hours-excluded-v1",
+      "SourceCommit": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
+      "ShiftNumber": 2,
+      "AttemptId": 2,
+      "Seed": 2,
+      "Money": 199,
+      "Delivered": 12,
+      "Lost": 2,
+      "Missed": 0,
+      "StopListDeclined": 0,
+      "HasDemandBreakdown": true,
+      "DemandVersion": "campaign-hybrid-net-v6",
+      "PotentialDemand": 14,
+      "Stars": 3,
+      "Revenue": 242,
+      "PurchaseCost": 96,
+      "FixedCosts": 50,
+      "Fines": 4,
+      "ConsumedIngredientCost": 93,
+      "DeliveredElapsedTicks": 3986,
+      "WaitingStationTicks": 512,
+      "WaitingChefTicks": 2331,
+      "TransportTicks": 1105,
+      "WorkingTicks": 2138,
+      "GoalReached": true,
+      "AvailableStock": [
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "broth",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "bun",
+          "Quantity": 2
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "cheese",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "greens",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "meat",
+          "Quantity": 2
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "vegetables",
+          "Quantity": 2
+        }
+      ]
+    },
+    {
+      "AfterHoursDelivered": 0,
+      "OnTimeDelivered": 13,
+      "LateDelivered": 0,
+      "GoalDelivered": 13,
+      "LateDiscount": 0,
+      "LateFines": 0,
+      "LateWindowTicks": 400,
+      "LateGoalPercent": 0,
+      "ExperimentVersion": "manual-symmetric-v1/manual-whole-order-v1/floor/symmetric-net-v2/on-time-goal-v1/after-hours-excluded-v1",
+      "SourceCommit": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
+      "ShiftNumber": 3,
+      "AttemptId": 3,
+      "Seed": 3,
+      "Money": 227,
+      "Delivered": 13,
+      "Lost": 3,
+      "Missed": 0,
+      "StopListDeclined": 0,
+      "HasDemandBreakdown": true,
+      "DemandVersion": "campaign-hybrid-net-v6",
+      "PotentialDemand": 16,
+      "Stars": 3,
+      "Revenue": 260,
+      "PurchaseCost": 101,
+      "FixedCosts": 50,
+      "Fines": 6,
+      "ConsumedIngredientCost": 101,
+      "DeliveredElapsedTicks": 4655,
+      "WaitingStationTicks": 1040,
+      "WaitingChefTicks": 3420,
+      "TransportTicks": 1176,
+      "WorkingTicks": 2169,
+      "GoalReached": true,
+      "AvailableStock": [
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "broth",
+          "Quantity": 2
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "bun",
+          "Quantity": 1
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "cheese",
+          "Quantity": 1
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "greens",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "meat",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "vegetables",
+          "Quantity": 2
+        }
+      ]
+    },
+    {
+      "AfterHoursDelivered": 1,
+      "OnTimeDelivered": 15,
+      "LateDelivered": 0,
+      "GoalDelivered": 15,
+      "LateDiscount": 15,
+      "LateFines": 0,
+      "LateWindowTicks": 400,
+      "LateGoalPercent": 0,
+      "ExperimentVersion": "manual-symmetric-v1/manual-whole-order-v1/floor/symmetric-net-v2/on-time-goal-v1/after-hours-excluded-v1",
+      "SourceCommit": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
+      "ShiftNumber": 4,
+      "AttemptId": 4,
+      "Seed": 4,
+      "Money": 290,
+      "Delivered": 15,
+      "Lost": 1,
+      "Missed": 0,
+      "StopListDeclined": 0,
+      "HasDemandBreakdown": true,
+      "DemandVersion": "campaign-hybrid-net-v6",
+      "PotentialDemand": 17,
+      "Stars": 3,
+      "Revenue": 295,
+      "PurchaseCost": 100,
+      "FixedCosts": 50,
+      "Fines": 2,
+      "ConsumedIngredientCost": 113,
+      "DeliveredElapsedTicks": 5616,
+      "WaitingStationTicks": 869,
+      "WaitingChefTicks": 2610,
+      "TransportTicks": 1589,
+      "WorkingTicks": 2370,
+      "GoalReached": true,
+      "AvailableStock": [
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "broth",
+          "Quantity": 1
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "bun",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "cheese",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "greens",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "meat",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "vegetables",
+          "Quantity": 1
+        }
+      ]
+    },
+    {
+      "AfterHoursDelivered": 0,
+      "OnTimeDelivered": 18,
+      "LateDelivered": 0,
+      "GoalDelivered": 18,
+      "LateDiscount": 0,
+      "LateFines": 0,
+      "LateWindowTicks": 400,
+      "LateGoalPercent": 0,
+      "ExperimentVersion": "manual-symmetric-v1/manual-whole-order-v1/floor/symmetric-net-v2/on-time-goal-v1/after-hours-excluded-v1",
+      "SourceCommit": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
+      "ShiftNumber": 5,
+      "AttemptId": 5,
+      "Seed": 5,
+      "Money": 357,
+      "Delivered": 18,
+      "Lost": 0,
+      "Missed": 0,
+      "StopListDeclined": 0,
+      "HasDemandBreakdown": true,
+      "DemandVersion": "campaign-hybrid-net-v6",
+      "PotentialDemand": 18,
+      "Stars": 3,
+      "Revenue": 306,
+      "PurchaseCost": 129,
+      "FixedCosts": 50,
+      "Fines": 0,
+      "ConsumedIngredientCost": 132,
+      "DeliveredElapsedTicks": 5483,
+      "WaitingStationTicks": 696,
+      "WaitingChefTicks": 1242,
+      "TransportTicks": 1563,
+      "WorkingTicks": 1982,
+      "GoalReached": true,
+      "AvailableStock": [
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "broth",
+          "Quantity": 1
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "bun",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "cheese",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "greens",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "meat",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "vegetables",
+          "Quantity": 0
+        }
+      ]
+    }
+  ],
+  "BestResults": [
+    {
+      "AfterHoursDelivered": 0,
+      "OnTimeDelivered": 8,
+      "LateDelivered": 0,
+      "GoalDelivered": 8,
+      "LateDiscount": 0,
+      "LateFines": 0,
+      "LateWindowTicks": 400,
+      "LateGoalPercent": 0,
+      "ExperimentVersion": "manual-symmetric-v1/manual-whole-order-v1/floor/symmetric-net-v2/on-time-goal-v1/after-hours-excluded-v1",
+      "SourceCommit": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
+      "ShiftNumber": 1,
+      "AttemptId": 1,
+      "Seed": 1,
+      "Money": 247,
+      "Delivered": 8,
+      "Lost": 2,
+      "Missed": 0,
+      "StopListDeclined": 0,
+      "HasDemandBreakdown": true,
+      "DemandVersion": "campaign-hybrid-net-v6",
+      "PotentialDemand": 10,
+      "Stars": 3,
+      "Revenue": 156,
+      "PurchaseCost": 75,
+      "FixedCosts": 50,
+      "Fines": 4,
+      "ConsumedIngredientCost": 58,
+      "DeliveredElapsedTicks": 3093,
+      "WaitingStationTicks": 469,
+      "WaitingChefTicks": 2114,
+      "TransportTicks": 985,
+      "WorkingTicks": 1625,
+      "GoalReached": true,
+      "AvailableStock": [
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "broth",
+          "Quantity": 1
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "bun",
+          "Quantity": 1
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "cheese",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "greens",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "meat",
+          "Quantity": 1
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "vegetables",
+          "Quantity": 2
+        }
+      ]
+    },
+    {
+      "AfterHoursDelivered": 0,
+      "OnTimeDelivered": 12,
+      "LateDelivered": 0,
+      "GoalDelivered": 12,
+      "LateDiscount": 0,
+      "LateFines": 0,
+      "LateWindowTicks": 400,
+      "LateGoalPercent": 0,
+      "ExperimentVersion": "manual-symmetric-v1/manual-whole-order-v1/floor/symmetric-net-v2/on-time-goal-v1/after-hours-excluded-v1",
+      "SourceCommit": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
+      "ShiftNumber": 2,
+      "AttemptId": 2,
+      "Seed": 2,
+      "Money": 199,
+      "Delivered": 12,
+      "Lost": 2,
+      "Missed": 0,
+      "StopListDeclined": 0,
+      "HasDemandBreakdown": true,
+      "DemandVersion": "campaign-hybrid-net-v6",
+      "PotentialDemand": 14,
+      "Stars": 3,
+      "Revenue": 242,
+      "PurchaseCost": 96,
+      "FixedCosts": 50,
+      "Fines": 4,
+      "ConsumedIngredientCost": 93,
+      "DeliveredElapsedTicks": 3986,
+      "WaitingStationTicks": 512,
+      "WaitingChefTicks": 2331,
+      "TransportTicks": 1105,
+      "WorkingTicks": 2138,
+      "GoalReached": true,
+      "AvailableStock": [
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "broth",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "bun",
+          "Quantity": 2
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "cheese",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "greens",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "meat",
+          "Quantity": 2
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "vegetables",
+          "Quantity": 2
+        }
+      ]
+    },
+    {
+      "AfterHoursDelivered": 0,
+      "OnTimeDelivered": 13,
+      "LateDelivered": 0,
+      "GoalDelivered": 13,
+      "LateDiscount": 0,
+      "LateFines": 0,
+      "LateWindowTicks": 400,
+      "LateGoalPercent": 0,
+      "ExperimentVersion": "manual-symmetric-v1/manual-whole-order-v1/floor/symmetric-net-v2/on-time-goal-v1/after-hours-excluded-v1",
+      "SourceCommit": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
+      "ShiftNumber": 3,
+      "AttemptId": 3,
+      "Seed": 3,
+      "Money": 227,
+      "Delivered": 13,
+      "Lost": 3,
+      "Missed": 0,
+      "StopListDeclined": 0,
+      "HasDemandBreakdown": true,
+      "DemandVersion": "campaign-hybrid-net-v6",
+      "PotentialDemand": 16,
+      "Stars": 3,
+      "Revenue": 260,
+      "PurchaseCost": 101,
+      "FixedCosts": 50,
+      "Fines": 6,
+      "ConsumedIngredientCost": 101,
+      "DeliveredElapsedTicks": 4655,
+      "WaitingStationTicks": 1040,
+      "WaitingChefTicks": 3420,
+      "TransportTicks": 1176,
+      "WorkingTicks": 2169,
+      "GoalReached": true,
+      "AvailableStock": [
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "broth",
+          "Quantity": 2
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "bun",
+          "Quantity": 1
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "cheese",
+          "Quantity": 1
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "greens",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "meat",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "vegetables",
+          "Quantity": 2
+        }
+      ]
+    },
+    {
+      "AfterHoursDelivered": 1,
+      "OnTimeDelivered": 15,
+      "LateDelivered": 0,
+      "GoalDelivered": 15,
+      "LateDiscount": 15,
+      "LateFines": 0,
+      "LateWindowTicks": 400,
+      "LateGoalPercent": 0,
+      "ExperimentVersion": "manual-symmetric-v1/manual-whole-order-v1/floor/symmetric-net-v2/on-time-goal-v1/after-hours-excluded-v1",
+      "SourceCommit": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
+      "ShiftNumber": 4,
+      "AttemptId": 4,
+      "Seed": 4,
+      "Money": 290,
+      "Delivered": 15,
+      "Lost": 1,
+      "Missed": 0,
+      "StopListDeclined": 0,
+      "HasDemandBreakdown": true,
+      "DemandVersion": "campaign-hybrid-net-v6",
+      "PotentialDemand": 17,
+      "Stars": 3,
+      "Revenue": 295,
+      "PurchaseCost": 100,
+      "FixedCosts": 50,
+      "Fines": 2,
+      "ConsumedIngredientCost": 113,
+      "DeliveredElapsedTicks": 5616,
+      "WaitingStationTicks": 869,
+      "WaitingChefTicks": 2610,
+      "TransportTicks": 1589,
+      "WorkingTicks": 2370,
+      "GoalReached": true,
+      "AvailableStock": [
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "broth",
+          "Quantity": 1
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "bun",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "cheese",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "greens",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "meat",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "vegetables",
+          "Quantity": 1
+        }
+      ]
+    },
+    {
+      "AfterHoursDelivered": 0,
+      "OnTimeDelivered": 18,
+      "LateDelivered": 0,
+      "GoalDelivered": 18,
+      "LateDiscount": 0,
+      "LateFines": 0,
+      "LateWindowTicks": 400,
+      "LateGoalPercent": 0,
+      "ExperimentVersion": "manual-symmetric-v1/manual-whole-order-v1/floor/symmetric-net-v2/on-time-goal-v1/after-hours-excluded-v1",
+      "SourceCommit": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
+      "ShiftNumber": 5,
+      "AttemptId": 5,
+      "Seed": 5,
+      "Money": 357,
+      "Delivered": 18,
+      "Lost": 0,
+      "Missed": 0,
+      "StopListDeclined": 0,
+      "HasDemandBreakdown": true,
+      "DemandVersion": "campaign-hybrid-net-v6",
+      "PotentialDemand": 18,
+      "Stars": 3,
+      "Revenue": 306,
+      "PurchaseCost": 129,
+      "FixedCosts": 50,
+      "Fines": 0,
+      "ConsumedIngredientCost": 132,
+      "DeliveredElapsedTicks": 5483,
+      "WaitingStationTicks": 696,
+      "WaitingChefTicks": 1242,
+      "TransportTicks": 1563,
+      "WorkingTicks": 1982,
+      "GoalReached": true,
+      "AvailableStock": [
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "broth",
+          "Quantity": 1
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "bun",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "cheese",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "greens",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "meat",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "vegetables",
+          "Quantity": 0
+        }
+      ]
+    },
+    {
+      "AfterHoursDelivered": 0,
+      "OnTimeDelivered": 18,
+      "LateDelivered": 1,
+      "GoalDelivered": 18,
+      "LateDiscount": 14,
+      "LateFines": 5,
+      "LateWindowTicks": 400,
+      "LateGoalPercent": 0,
+      "ExperimentVersion": "manual-symmetric-v1/manual-whole-order-v1/floor/symmetric-net-v2/on-time-goal-v1/after-hours-excluded-v1",
+      "SourceCommit": "587a56f6c46218132d6de882a5a932a7f36a1b9d",
+      "ShiftNumber": 6,
+      "AttemptId": 6,
+      "Seed": 6,
+      "Money": 479,
+      "Delivered": 19,
+      "Lost": 1,
+      "Missed": 0,
+      "StopListDeclined": 0,
+      "HasDemandBreakdown": true,
+      "DemandVersion": "campaign-hybrid-net-v6",
+      "PotentialDemand": 20,
+      "Stars": 3,
+      "Revenue": 306,
+      "PurchaseCost": 127,
+      "FixedCosts": 50,
+      "Fines": 7,
+      "ConsumedIngredientCost": 122,
+      "DeliveredElapsedTicks": 7517,
+      "WaitingStationTicks": 1904,
+      "WaitingChefTicks": 2716,
+      "TransportTicks": 1656,
+      "WorkingTicks": 2291,
+      "GoalReached": true,
+      "AvailableStock": [
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "broth",
+          "Quantity": 1
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "bun",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "cheese",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "greens",
+          "Quantity": 1
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "meat",
+          "Quantity": 0
+        },
+        {
+          "ZoneId": "kitchen",
+          "IngredientId": "vegetables",
+          "Quantity": 1
+        }
+      ]
+    }
+  ],
+  "PreviousAttempts": [],
+  "TutorialCompleted": 0
+}

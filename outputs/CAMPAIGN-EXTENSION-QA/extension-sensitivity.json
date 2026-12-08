@@ -1,0 +1,90 @@
+[
+  {
+    "shift": 7,
+    "reactionSeconds": 0,
+    "stars": 3,
+    "onTime": 20,
+    "delivered": 20,
+    "lost": 0,
+    "afterHours": 0,
+    "meanSeconds": 20.365000000000002,
+    "money": 626
+  },
+  {
+    "shift": 7,
+    "reactionSeconds": 2,
+    "stars": 3,
+    "onTime": 20,
+    "delivered": 20,
+    "lost": 0,
+    "afterHours": 0,
+    "meanSeconds": 22.365000000000002,
+    "money": 626
+  },
+  {
+    "shift": 7,
+    "reactionSeconds": 5,
+    "stars": 3,
+    "onTime": 20,
+    "delivered": 20,
+    "lost": 0,
+    "afterHours": 0,
+    "meanSeconds": 25.365000000000002,
+    "money": 626
+  },
+  {
+    "shift": 7,
+    "reactionSeconds": 10,
+    "stars": 3,
+    "onTime": 19,
+    "delivered": 19,
+    "lost": 0,
+    "afterHours": 1,
+    "meanSeconds": 29.94736842105263,
+    "money": 626
+  },
+  {
+    "shift": 8,
+    "reactionSeconds": 0,
+    "stars": 3,
+    "onTime": 22,
+    "delivered": 22,
+    "lost": 0,
+    "afterHours": 0,
+    "meanSeconds": 28.027272727272727,
+    "money": 840
+  },
+  {
+    "shift": 8,
+    "reactionSeconds": 2,
+    "stars": 3,
+    "onTime": 22,
+    "delivered": 22,
+    "lost": 0,
+    "afterHours": 0,
+    "meanSeconds": 30.027272727272727,
+    "money": 840
+  },
+  {
+    "shift": 8,
+    "reactionSeconds": 5,
+    "stars": 3,
+    "onTime": 22,
+    "delivered": 22,
+    "lost": 0,
+    "afterHours": 0,
+    "meanSeconds": 33.02727272727273,
+    "money": 840
+  },
+  {
+    "shift": 8,
+    "reactionSeconds": 10,
+    "stars": 3,
+    "onTime": 21,
+    "delivered": 21,
+    "lost": 0,
+    "afterHours": 1,
+    "meanSeconds": 37.72857142857143,
+    "money": 840
+  }
+]

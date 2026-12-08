@@ -1,0 +1,40 @@
+[
+  {
+    "shift": 7,
+    "menu": [
+      "salad",
+      "sandwich",
+      "cheese-salad"
+    ],
+    "team": [
+      "anya",
+      "misha"
+    ],
+    "secondStove": false,
+    "policy": 0,
+    "stars": 3,
+    "onTime": 20,
+    "meanSeconds": 22.365000000000002,
+    "lost": 0,
+    "money": 626
+  },
+  {
+    "shift": 8,
+    "menu": [
+      "salad",
+      "sandwich",
+      "burger"
+    ],
+    "team": [
+      "anya",
+      "timur"
+    ],
+    "secondStove": false,
+    "policy": 0,
+    "stars": 3,
+    "onTime": 22,
+    "meanSeconds": 30.027272727272727,
+    "lost": 0,
+    "money": 840
+  }
+]

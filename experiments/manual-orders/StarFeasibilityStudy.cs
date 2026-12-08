@@ -34,13 +34,13 @@ static class StarFeasibilityStudy
   }
   return Stock(save);
  }
- static CampaignSave Stock(CampaignSave save)
+ internal static CampaignSave Stock(CampaignSave save)
  {
   using var session=new PlayableSession(save,GamePage.Shopping);
   var r=session.Execute(new GameAction(GameActionKind.ForecastCart));if(!r.Succeeded)throw new Exception("Cart: "+r.Detail);
   save.Plan=session.ExportPlan();return save;
  }
- static ShiftSetup Setup(CampaignSave save)
+ internal static ShiftSetup Setup(CampaignSave save)
  {
   int n=save.ShiftNumber;var plan=save.Plan;
   return new ShiftSetup(save.AttemptId,CampaignKitchenConfigurations.CreateLayout(n,plan.Stations.Select(CampaignKitchenConfigurations.FromSave)),plan.Menu,
@@ -108,7 +108,7 @@ static class StarFeasibilityStudy
   var f=room.Stations.Single(s=>s.Kind==StationKind.Fridge);var p=room.Stations.Single(s=>s.Kind==StationKind.Prep);var a=room.Stations.Single(s=>s.Kind==StationKind.Assembly);var stoves=room.Stations.Where(s=>s.Kind==StationKind.Stove).ToArray();
   return room.Stations.Where(s=>s.IsFixed).Sum(h=>Distance(h,f)+Distance(f,p)+Distance(a,h)+.7*stoves.Average(stove=>Distance(p,stove)+Distance(stove,a))+.3*Distance(p,a));
  }
- static CampaignSave Next(CampaignSave completed,string[] menu,string[] pair,UpgradeFlags upgrade,bool extraStove)
+ internal static CampaignSave Next(CampaignSave completed,string[] menu,string[] pair,UpgradeFlags upgrade,bool extraStove)
  {
   int n=completed.ShiftNumber+1;var plan=CampaignSaveCopy.Clone(completed.Plan);plan.Menu=menu;plan.Crew=pair.Select((id,i)=>new CrewSave{ChefId=id,ZoneId="kitchen",X=2+i,Y=0}).ToArray();plan.Cart=Array.Empty<StockSave>();plan.CartPaid=false;
   var advanced=CampaignRules.ConfirmAdvance(completed,plan,upgrade);if(!advanced.Succeeded)throw new Exception("Advance: "+advanced.Result.Detail);var save=advanced.Candidate;

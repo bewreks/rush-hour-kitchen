@@ -8,14 +8,14 @@ namespace RHK.Campaign
     {
         public static int CompletedCount(CampaignSave state)=>state.CompletedResults.Length+(state.ResultPending&&state.CurrentResult!=null&&state.CurrentResult.GoalReached?1:0);
         public static bool CanReplay(CampaignSave state)=>state.ResultPending&&state.CurrentResult!=null;
-        public static bool CanAdvance(CampaignSave state)=>state.ShiftNumber<6&&state.ResultPending&&state.CurrentResult!=null&&state.CurrentResult.GoalReached;
+        public static bool CanAdvance(CampaignSave state)=>state.ShiftNumber<ShiftDefinition.Count&&state.ResultPending&&state.CurrentResult!=null&&state.CurrentResult.GoalReached;
         public static bool IsRecipeUnlocked(int unlockedAfterShift,CampaignSave state)=>unlockedAfterShift<=CompletedCount(state);
         // Only a closed, internally validated result reaches this domain transition.
         public static CampaignSave ReplaceResult(CampaignSave state,ResultSave result)
         {
             if(result==null||result.ShiftNumber!=state.ShiftNumber||result.AttemptId!=state.AttemptId)throw new ArgumentException("Result context differs from the active attempt.");
             var next=CampaignSaveCopy.Clone(state);next.CurrentResult=CampaignSaveCopy.Clone(result);next.ResultPending=true;next.Phase=2;
-            next.CampaignComplete=next.ShiftNumber==6&&result.GoalReached;next.Revision=checked(state.Revision+1);return next;
+            next.CampaignComplete=next.ShiftNumber==ShiftDefinition.Count&&result.GoalReached;next.Revision=checked(state.Revision+1);return next;
         }
         public static CampaignSave Retry(CampaignSave state)
         {

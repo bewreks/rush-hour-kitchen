@@ -35,8 +35,8 @@ namespace RHK.UI
             else if(state.Page==GamePage.Campaign)
             {
                 summary.text=view.IsComplete?localization.Text("text.853941b68979"):localization.Text("text.a18f6672c98c");
-                for(int number=1;number<=6;number++)
-                {var result=view.Results.FirstOrDefault(x=>x.ShiftNumber==number)??(view.CurrentResult?.ShiftNumber==number?view.CurrentResult:null);cards.Add(Card(localization.Text("text.b21f4b69b58e", number),result!=null?localization.Text("text.8391da809dd9", new string('★',result.Stars), localization.Text("text.412722909a60", result.Delivered, result.Money)):number==view.ShiftNumber?localization.Text("text.43bb8c36f208"):localization.Text("text.8edfbfbacdcf")));}
+                foreach(var definition in view.Shifts)
+                {int number=definition.Number;var result=view.Results.FirstOrDefault(x=>x.ShiftNumber==number)??(view.CurrentResult?.ShiftNumber==number?view.CurrentResult:null);cards.Add(Card(localization.Text("text.b21f4b69b58e", number),result!=null?localization.Text("text.8391da809dd9", new string('★',result.Stars), localization.Text("text.412722909a60", result.Delivered, result.Money)):number==view.ShiftNumber?localization.Text("text.43bb8c36f208"):localization.Text("text.8edfbfbacdcf")));}
             }
             else
             {

@@ -23,6 +23,8 @@ namespace RHK.Campaign.Contracts
         public ShiftDefinition(int number,int demandCount,int goal) { Number = number; DemandCount = demandCount; Goal = goal; }
         public static IReadOnlyList<ShiftDefinition> Baseline { get; } = Array.AsReadOnly(new[] {
             new ShiftDefinition(1,10,6),new ShiftDefinition(2,14,9),new ShiftDefinition(3,16,10),
-            new ShiftDefinition(4,17,11),new ShiftDefinition(5,18,12),new ShiftDefinition(6,20,14) });
+            new ShiftDefinition(4,17,11),new ShiftDefinition(5,18,12),new ShiftDefinition(6,20,14),
+            new ShiftDefinition(7,20,14),new ShiftDefinition(8,22,16) });
+        public static int Count => Baseline.Count;
     }
 }

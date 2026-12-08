@@ -36,7 +36,7 @@ c.setFillColor(teal);c.roundRect(34,634,W-68,47,9,fill=1,stroke=0)
 label('ИГРАТЬ В БРАУЗЕРЕ',47,662,9,HexColor('#FFFFFF'),'PitchBold')
 label('bewreks.github.io/rush-hour-kitchen/',47,644,12,HexColor('#FFFFFF'))
 c.linkURL('https://bewreks.github.io/rush-hour-kitchen/',(34,634,W-34,681),relative=0)
-label('6 смен  /  6 рецептов  /  6 сотрудников  /  активная пауза',34,615,10,muted)
+label('8 смен  /  6 рецептов  /  6 сотрудников  /  активная пауза',34,615,10,muted)
 col=(W-84)/2; lx=34;rx=50+col
 left=section('ЧТО ДЕЛАЕТ ИГРОК',
     'До смены выбирает три блюда, закупает продукты, расставляет станции и выводит двух поваров. '
@@ -64,7 +64,7 @@ right=section('ПЛАН ДО 6 МЕСЯЦЕВ',
 assert min(left,right)>155,(left,right)
 c.setStrokeColor(HexColor('#D6CAB9'));c.line(34,155,W-34,155)
 para('<b>СЕЙЧАС:</b> WebGL-прототип на Unity 6000.3.24f1 / C#, UI Toolkit, Input System, VContainer. '
-     'Шесть смен дают 23 минуты симуляции; подготовка и повторы добавляют игровое время. '
+     'Восемь смен дают 32 минуты обслуживания; подготовка и повторы добавляют игровое время. '
      '30 минут первого прохождения новым игроком пока не измерены.',34,141,W-68,9.1,12,muted)
 para('<b>AI:</b> Codex - код, проверки и документация; TRELLIS - геометрия; ACE-Step 1.5 - музыка. '
      'Blender - обработка моделей; SFX - процедурный синтез. Правила и принятие результатов остаются за автором.',34,91,W-68,9.1,12,muted)
@@ -75,6 +75,6 @@ c.showPage();c.save()
 reader=PdfReader(OUT)
 assert len(reader.pages)==1
 text=reader.pages[0].extract_text()
-for value in ['ШЕФ СМЕНЫ','ЧТО ДЕЛАЕТ ИГРОК','ПЛАН ДО 6 МЕСЯЦЕВ','23 минуты','30 минут']:
+for value in ['ШЕФ СМЕНЫ','ЧТО ДЕЛАЕТ ИГРОК','ПЛАН ДО 6 МЕСЯЦЕВ','32 минуты','30 минут']:
     assert value in text,value
 print(f'PASS: one page, embedded Cyrillic fonts, {len(text)} extracted characters; {OUT}')

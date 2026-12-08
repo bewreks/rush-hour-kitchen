@@ -1,6 +1,6 @@
 # Rush Hour Kitchen · Шеф смены
 
-Материалы GamesUP42 · 8 декабря 2026: [играть](https://bewreks.github.io/rush-hour-kitchen/) · [one-pager, одна страница PDF](https://bewreks.github.io/rush-hour-kitchen/onepager.pdf) · [проверка требований](docs/GAMESUP42-AUDIT.md). Важно: 30 минут содержательного прохождения новым игроком пока не измерены; шесть смен дают 23 минуты симуляции плюс подготовка, обучение и повторы.
+Материалы GamesUP42 · 8 декабря 2026: [играть](https://bewreks.github.io/rush-hour-kitchen/) · [one-pager, одна страница PDF](https://bewreks.github.io/rush-hour-kitchen/onepager.pdf) · [проверка требований](docs/GAMESUP42-AUDIT.md). Кампания расширена до восьми смен: 32 минуты обслуживания плюс подготовка, обучение и повторы. [Проверка новых смен](docs/CAMPAIGN-EXTENSION.md). Первое прохождение новым игроком пока не измерено.
 
 8 декабря 2026: добавлен полный экран и исправлена чёткость Web-клиента на Retina без уменьшения логического размера UI. [Контракт, ограничения Safari и проверки](docs/FULLSCREEN-AND-RETINA.md).
 
