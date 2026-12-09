@@ -62,8 +62,8 @@ namespace RHK.UI
   string QueueCurrentText(GameSnapshot state,string chef)
   {
    var order=state.Shift.Orders.FirstOrDefault(o=>o.Status==OrderStatus.Active&&o.AssignedChefId==chef&&o.StartedTick>=0);
-   if(order==null)return "Текущий заказ: —";
-   return "#"+order.Id+" "+(state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId)+" · "+ChefActivity(state,chef);
+   if(order==null)return "Сейчас: нет заказа";
+   return "Сейчас: "+(state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId)+" №"+order.Id+" · "+ChefActivity(state,chef);
   }
   void RenderQueuePanel(GameSnapshot state)
   {
@@ -76,6 +76,7 @@ namespace RHK.UI
    {
     var holder=screen.Q("chef-queue-"+chef);foreach(var label in holder.Query<Label>().ToList())label.RemoveFromHierarchy();
     var waiting=active.Where(o=>o.AssignedChefId==chef&&o.StartedTick<0).OrderBy(o=>o.QueueIndex).ToArray();
+    var nextLabel=new Label(waiting.Length==0?"Далее: нет заказов":"Далее:");nextLabel.style.fontSize=11;nextLabel.style.alignSelf=Align.Center;nextLabel.style.marginRight=6;holder.Insert(0,nextLabel);
     foreach(var order in waiting)
     {
      if(!queueChips.TryGetValue(order.Id,out var chip))
@@ -83,9 +84,8 @@ namespace RHK.UI
       chip=new Button{name="queue-chip-"+order.Id};chip.AddToClassList("queue-chip");chip.style.minHeight=28;chip.style.minWidth=0;chip.style.paddingTop=3;chip.style.paddingBottom=3;chip.style.marginLeft=0;chip.style.marginRight=4;chip.style.fontSize=11;
       var owned=new Bindings();bindings.Own(owned.Dispose);owned.Click(chip,()=>SelectQueueOrder(order.Id));queueChips.Add(order.Id,chip);queueChipBindings.Add(order.Id,owned);
      }
-     if(chip.parent!=holder)holder.Add(chip);chip.BringToFront();chip.text="#"+order.Id+" "+(state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId);chip.EnableInClassList("selected",chosen?.Id==order.Id);
+     if(chip.parent!=holder)holder.Add(chip);chip.BringToFront();chip.text=(Array.IndexOf(waiting,order)+1)+". "+(state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId)+" · №"+order.Id;chip.EnableInClassList("selected",chosen?.Id==order.Id);
     }
-    if(waiting.Length==0){var empty=new Label("Очередь пуста");empty.style.fontSize=11;holder.Add(empty);}
 
    }
    screen.Q("selection-scroll").style.display=chosen?.AssignedChefId!=null?DisplayStyle.Flex:DisplayStyle.None;
