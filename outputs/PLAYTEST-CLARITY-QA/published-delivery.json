@@ -1,0 +1,98 @@
+{
+  "commit": "b18f475780635fc66e6ffae7ade8c5cad017ebcf",
+  "sourceCommit": "28b0cea9d38f469026d4a22c46b0349c31910cc8",
+  "allMatch": true,
+  "files": [
+    {
+      "path": ".nojekyll",
+      "status": 200,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match": true
+    },
+    {
+      "path": "Build/1f51aa33ce608c0978046dc8a0af1dfc.data",
+      "status": 200,
+      "bytes": 45161057,
+      "sha256": "be58022b716e0d8a5aedb1e832d9d52ea2788b8668fe7752af61059e0d261b7f",
+      "match": true
+    },
+    {
+      "path": "Build/44a5d4df7b587d7338756895f0ccd65e.framework.js",
+      "status": 200,
+      "bytes": 460039,
+      "sha256": "a11c6cca8a86f563567cf798f7bd8c5b08b8c772a1b24a4c4820916837122e52",
+      "match": true
+    },
+    {
+      "path": "Build/c578e7224ac30338170f41f38df77794.loader.js",
+      "status": 200,
+      "bytes": 26983,
+      "sha256": "be296519cac2b213ffb6f356994c85f2b2f439841e41d4af63218bad1a66be0e",
+      "match": true
+    },
+    {
+      "path": "Build/e50078e5986ae1fe58bd396c0568a86b.wasm",
+      "status": 200,
+      "bytes": 41536519,
+      "sha256": "dfee9b8325b460b5329b75d46e64d21a2e3f73b0e043c9b454935dffdbdfc9ac",
+      "match": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 2956,
+      "sha256": "6ab149ed5331db20f1c4ecbf2897e0dfd674e111f7ff64afbb83170fe0e2d3e4",
+      "match": true
+    },
+    {
+      "path": "manifest.webmanifest",
+      "status": 200,
+      "bytes": 234,
+      "sha256": "e07618a378633febfaae23990a1f4a1a86b12f7392d270232ebc88999610e13f",
+      "match": true
+    },
+    {
+      "path": "StreamingAssets/aa/AddressablesLink/link.xml",
+      "status": 200,
+      "bytes": 1136,
+      "sha256": "10e4df3f66649abcb74f34d862c6d8b0fae04e93e3f86a139e862e88478b6731",
+      "match": true
+    },
+    {
+      "path": "StreamingAssets/aa/catalog.bin",
+      "status": 200,
+      "bytes": 10996,
+      "sha256": "3d2497fad61a7c2759ad8a786106299f75ba6fb0cd898cfd118e8bb9c252f2b3",
+      "match": true
+    },
+    {
+      "path": "StreamingAssets/aa/catalog.hash",
+      "status": 200,
+      "bytes": 32,
+      "sha256": "09180d22bdf88bce4194a283f3b64d50b0073358d2a91e670b68066f46a7da93",
+      "match": true
+    },
+    {
+      "path": "StreamingAssets/aa/settings.json",
+      "status": 200,
+      "bytes": 851,
+      "sha256": "a1bfe0ba87e3baef20762e599aafd73c162b9316f64cd8711c64590582aa35ab",
+      "match": true
+    },
+    {
+      "path": "StreamingAssets/aa/WebGL/rhkgameaudio_assets_all_2a8d41de4347cc009c1cbfb0bb18a6a6.bundle",
+      "status": 200,
+      "bytes": 13762164,
+      "sha256": "791fb8dc45e1745f33bfd2aab66defdda7a6f956e82976d72c22269af5bc1c40",
+      "match": true
+    },
+    {
+      "path": "StreamingAssets/aa/WebGL/rhklocaleventdiagnostics_assets_all_8b524aff9888563d3d0eb43452b2cd3b.bundle",
+      "status": 200,
+      "bytes": 1447,
+      "sha256": "adf3f787776c089567a8ea37063346653f07375e70417916799b4f890e8665d0",
+      "match": true
+    }
+  ]
+}
