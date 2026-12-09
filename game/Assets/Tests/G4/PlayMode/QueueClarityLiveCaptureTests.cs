@@ -42,7 +42,7 @@ namespace RHK.Tests.G4
   {var result=controller.ExecuteAsync(action,CancellationToken.None).GetAwaiter().GetResult();Assert.That(result.Succeeded,Is.True,action.Kind+": "+result.Failure+" "+result.Detail+" page="+controller.CurrentSession.Snapshot.Page+" cash="+controller.CurrentSession.Snapshot.Shift.Money+" paid="+controller.CurrentSession.Snapshot.CartPaid+" cost="+controller.CurrentSession.Snapshot.CartCost);}
   static void Press(Button button)
   {Assert.That(button,Is.Not.Null);Assert.That(button.enabledInHierarchy,Is.True);using var submit=NavigationSubmitEvent.GetPooled();submit.target=button;button.SendEvent(submit);}
-  [UnityTest,Timeout(120000)] public IEnumerator CaptureRealFirstShiftAssignmentAndReassignment()
+  [UnityTest,Explicit("Manual capture: requires prepared-first.json in QUEUE-CLARITY-PREVIEW and RHK_LINEAR_PAYMENT."),Timeout(120000)] public IEnumerator CaptureRealFirstShiftAssignmentAndReassignment()
   {
    Directory.CreateDirectory(Out);
    var save=JsonUtility.FromJson<CampaignSave>(File.ReadAllText(Out+"prepared-first.json"));save.CurrentResult=null;save.NextPlan=null;save.TutorialCompleted=7;
