@@ -45,3 +45,10 @@
 .compact .equipment-inspector .placement-status { margin-top: 6px; margin-bottom: 6px; }
 .compact .equipment-inspector .legend-row { margin-bottom: 4px; }
 .compact .equipment-inspector .placement-legend { margin-bottom: 6px; }
+
+/* Reserve space for the full readiness warning without clipping or reducing text. */
+.game-root .equipment-inspector .inspector-heading { margin-bottom: 4px; }
+.game-root .equipment-inspector .placement-status { margin-top: 3px; margin-bottom: 3px; }
+.game-root .equipment-inspector .placement-legend { margin-bottom: 1px; }
+.game-root .equipment-inspector .legend-row { margin-bottom: 1px; }
+.game-root .equipment-inspector .rotation-label { margin-bottom: 0; }

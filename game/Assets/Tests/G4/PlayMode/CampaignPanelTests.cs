@@ -348,11 +348,12 @@ namespace RHK.Tests.G4
             Assert.That(source.Actions.Single().Kind,Is.EqualTo(GameActionKind.Navigate));
             Assert.That(source.Actions.Single().Page,Is.EqualTo(source.Snapshot.ContinuePage));
         }
-        [UnityTest] public IEnumerator G4_UI_006_SixCampaignCardsAndFinalResultUseTheReadModelWithoutInventingASeventhShift()
+        [UnityTest] public IEnumerator G4_UI_006_CampaignCardsAndFinalResultFollowTheCatalog()
         {
             source.Publish(Data(GamePage.Campaign,complete:true));Create();yield return null;
-            Assert.That(Root.Query<Label>(className:"campaign-number").ToList().Select(label=>label.text),Is.EqualTo(new[]{"1","2","3","4","5","6"}));
-            Assert.That(Root.Query<VisualElement>(className:"illustrated-campaign").ToList().Count,Is.EqualTo(6));
+            var shifts=source.Snapshot.Campaign.Shifts;
+            Assert.That(Root.Query<Label>(className:"campaign-number").ToList().Select(label=>label.text),Is.EqualTo(shifts.Select(s=>s.Number.ToString())));
+            Assert.That(Root.Query<VisualElement>(className:"illustrated-campaign").ToList().Count,Is.EqualTo(shifts.Count));
             source.Publish(Data(GamePage.Results,complete:true));yield return null;
             Assert.That(Text(),Does.Contain("Кампания завершена"));AssertDeliveredResult(14,14);
             Assert.That(Root.Q<Button>("open-upgrades"),Is.Null);Assert.That(Root.Q<Button>("confirm-advance"),Is.Null);
@@ -451,7 +452,33 @@ namespace RHK.Tests.G4
                 }
             }
         }
-        [UnityTest] public IEnumerator G4_UI_010_AllEightIllustratedScreensKeepControlsVisibleWithoutScrollingAtApprovedSizesAndScales()
+        [UnityTest] public IEnumerator CampaignEveryCardAndLastShiftRemainReachableThroughNativeScrolling()
+        {
+            var fit=new ViewportUiScale(settings);int lastShift=ShiftDefinition.Baseline.Last().Number;
+            foreach(var size in new[]{new Vector2Int(713,718),new Vector2Int(800,600),new Vector2Int(844,390),new Vector2Int(1280,720),new Vector2Int(1920,940)})
+            foreach(float scale in new[]{.9f,1.05f})
+            {
+                panel?.Dispose();settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;fit.SetPreferred(scale);
+                source.Publish(Data(GamePage.Campaign,richFixture:true,campaignShift:lastShift,includeResult:false));Create();for(int frame=0;frame<4;frame++)yield return null;
+                var scroll=Root.Q<ScrollView>("campaign-scroll");Contained(scroll.worldBound,Root.worldBound,"campaign viewport");
+                var cards=Root.Query(className:"illustrated-campaign").ToList();Assert.That(cards.Count,Is.EqualTo(source.Snapshot.Campaign.Shifts.Count));
+                foreach(var card in cards)
+                {
+                    scroll.ScrollTo(card);for(int frame=0;frame<3;frame++)yield return null;
+                    Contained(card.worldBound,scroll.contentViewport.worldBound,"Reachable full campaign card "+card.Q<Label>(className:"campaign-number").text+" at "+size);
+                }
+                var resume=Root.Q<Button>("campaign-continue-"+lastShift);var hit=Root.panel.Pick(resume.worldBound.center);Assert.That(hit==resume||resume.Contains(hit),Is.True,"Last shift is clickable after scrolling.");
+                int count=source.Actions.Count;Submit(resume);Assert.That(source.Actions.Count,Is.EqualTo(count+1));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.Navigate));Assert.That(source.Actions.Last().Page,Is.EqualTo(source.Snapshot.ContinuePage));
+                System.IO.Directory.CreateDirectory("../outputs/UI-REGRESSION-QA");
+                if(scale==1.05f)CaptureTo("../outputs/UI-REGRESSION-QA/campaign-last-"+size.x+"x"+size.y+".png",size);
+                scroll.verticalScroller.value=0;for(int frame=0;frame<3;frame++)yield return null;Contained(cards[0].worldBound,scroll.contentViewport.worldBound,"Can scroll back to the first shift");
+            }
+        }
+        private void CaptureTo(string path,Vector2Int size)
+        {
+            var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;System.IO.File.WriteAllBytes(path,image.EncodeToPNG());UnityEngine.Object.Destroy(image);
+        }
+        [UnityTest] public IEnumerator G4_UI_010_AllIllustratedScreensRespectViewportAndApprovedScrollRegions()
         {
             source.Publish(Data(GamePage.MainMenu));Create();var failures=new List<string>();
             foreach(var size in new[]{new Vector2Int(1366,768),new Vector2Int(1920,1080),new Vector2Int(1280,720),new Vector2Int(1058,844),new Vector2Int(1024,768)})
@@ -471,9 +498,20 @@ namespace RHK.Tests.G4
         private void ValidateReferenceScreen(Vector2Int size,float uiScale,GamePage page)
         {
                     string context=size+" scale="+uiScale+" page="+page;var screen=Root.Q("game-screen");
-                    var reportScroll=page==GamePage.Results?screen.Q<ScrollView>("result-report-scroll"):null;
+                    bool ApprovedScroll(ScrollView scroll)=>scroll.name=="result-report-scroll"||scroll.name=="campaign-scroll"||scroll.name=="order-scroll"||scroll.name=="selection-scroll"||scroll.name.StartsWith("chef-queue-scroll-",StringComparison.Ordinal);
                     bool ScrollingReport(VisualElement element)
-                    {for(var owner=element.parent;owner!=null&&owner!=screen;owner=owner.parent)if(owner.name=="result-report-scroll")return true;return false;}
+                    {for(var owner=element.parent;owner!=null&&owner!=screen;owner=owner.parent)if(owner is ScrollView scroll&&ApprovedScroll(scroll))return true;return false;}
+                    bool ScrollBoundary(VisualElement owner)=>owner is ScrollView scroll&&ApprovedScroll(scroll)||screen.Query<ScrollView>().ToList().Any(s=>ApprovedScroll(s)&&owner==s.contentViewport);
+                    // Pressed buttons intentionally translate 2px. Owner layout uses the resting box;
+                    // screen containment and overlap checks still use the actual painted bounds.
+                    Rect LayoutBounds(VisualElement element)=>element.parent.LocalToWorld(element.layout);
+                    Rect VisibleBounds(VisualElement element)
+                    {
+                        var box=element.worldBound;
+                        for(var owner=element.parent;owner!=null;owner=owner.parent)if(owner is ScrollView view)
+                        {var clip=view.contentViewport.worldBound;float x=Mathf.Max(box.xMin,clip.xMin),y=Mathf.Max(box.yMin,clip.yMin);box=Rect.MinMaxRect(x,y,Mathf.Max(x,Mathf.Min(box.xMax,clip.xMax)),Mathf.Max(y,Mathf.Min(box.yMax,clip.yMax)));}
+                        return box;
+                    }
                     Assert.That(screen.worldBound.height,Is.GreaterThan(0),context);Contained(screen.worldBound,Root.worldBound,context+" screen");
                     AssertPlanningInformation(screen,page,context);
                     if(page==GamePage.Results)
@@ -504,14 +542,17 @@ namespace RHK.Tests.G4
                     foreach(var control in controls)
                     {
                         Assert.That(control.worldBound.width,Is.GreaterThan(0),context+" "+control.name);Assert.That(control.worldBound.height,Is.GreaterThan(0),context+" "+control.name);
-                        Contained(control.worldBound,screen.worldBound,context+" control "+control.name);
+                        if(!ScrollingReport(control))Contained(control.worldBound,screen.worldBound,context+" control "+control.name);
                         for(var ancestor=control.parent;ancestor!=null&&ancestor!=screen;ancestor=ancestor.parent)
-                            Contained(control.worldBound,ancestor.worldBound,context+" control outside owner "+control.name+" / "+ancestor.name);
+                        {
+                            if(ScrollBoundary(ancestor))break;
+                            Contained(LayoutBounds(control),ancestor.worldBound,context+" control outside owner "+control.name+" / "+ancestor.name);
+                        }
                     }
                     for(int i=0;i<controls.Length;i++)for(int j=i+1;j<controls.Length;j++)
                     {
                         if(controls[i].Contains(controls[j])||controls[j].Contains(controls[i]))continue;
-                        var a=controls[i].worldBound;var b=controls[j].worldBound;
+                        var a=VisibleBounds(controls[i]);var b=VisibleBounds(controls[j]);
                         float overlapX=Mathf.Min(a.xMax,b.xMax)-Mathf.Max(a.xMin,b.xMin),overlapY=Mathf.Min(a.yMax,b.yMax)-Mathf.Max(a.yMin,b.yMin);
                         Assert.That(overlapX<=.5f||overlapY<=.5f,Is.True,context+" overlapping controls "+controls[i].name+" / "+controls[j].name);
                     }
@@ -531,7 +572,7 @@ namespace RHK.Tests.G4
                         if(bar.value>0){Assert.That(fill.worldBound.width,Is.GreaterThan(0),context+" nonzero progress must be visible "+bar.name);Assert.That(fill.worldBound.height,Is.GreaterThan(0),context+" nonzero progress height "+bar.name);}
                         for(var ancestor=bar.parent;ancestor!=null&&ancestor!=screen;ancestor=ancestor.parent)
                         {
-                            if(ancestor.name=="result-report-scroll"||reportScroll!=null&&(ancestor==reportScroll.contentContainer||ancestor==reportScroll.contentViewport))break;
+                            if(ScrollBoundary(ancestor))break;
                             Contained(background.worldBound,ancestor.worldBound,context+" progress background outside owner "+bar.name+" / "+ancestor.name);
                             Contained(fill.worldBound,ancestor.worldBound,context+" progress fill outside owner "+bar.name+" / "+ancestor.name);
                         }
@@ -560,14 +601,15 @@ namespace RHK.Tests.G4
                         }
                         for(var ancestor=label.parent;ancestor!=null&&ancestor!=screen;ancestor=ancestor.parent)
                         {
-                            if(ancestor.name=="result-report-scroll"||reportScroll!=null&&(ancestor==reportScroll.contentContainer||ancestor==reportScroll.contentViewport))break;
-                            Contained(label.worldBound,ancestor.worldBound,context+" text outside owner "+label.name+" ["+label.text+"] / "+ancestor.name);
+                            if(ScrollBoundary(ancestor))break;
+                            Contained(LayoutBounds(label),ancestor.worldBound,context+" text outside owner "+label.name+" ["+label.text+"] / "+ancestor.name);
                         }
                     }
                     foreach(var scroll in screen.Query<ScrollView>().ToList().Where(Displayed))
                     {
-                        if(scroll.name!="result-report-scroll")Assert.That(scroll.contentContainer.worldBound.height,Is.LessThanOrEqualTo(scroll.contentViewport.worldBound.height+.5f),context+" must not require vertical scrolling");
-                        Assert.That(scroll.contentContainer.worldBound.width,Is.LessThanOrEqualTo(scroll.contentViewport.worldBound.width+.5f),context+" must not require horizontal scrolling");
+                        Contained(scroll.worldBound,screen.worldBound,context+" scroll viewport "+scroll.name);
+                        if(!ApprovedScroll(scroll)||scroll.name.StartsWith("chef-queue-scroll-",StringComparison.Ordinal))Assert.That(scroll.contentContainer.worldBound.height,Is.LessThanOrEqualTo(scroll.contentViewport.worldBound.height+.5f),context+" must not require vertical scrolling: "+scroll.name);
+                        if(!scroll.name.StartsWith("chef-queue-scroll-",StringComparison.Ordinal))Assert.That(scroll.contentContainer.worldBound.width,Is.LessThanOrEqualTo(scroll.contentViewport.worldBound.width+.5f),context+" must not require horizontal scrolling: "+scroll.name);
                     }
         }
         private void AssertDeliveredResult(int delivered,int goal)
@@ -590,7 +632,7 @@ namespace RHK.Tests.G4
             Assert.That(first.worldBound.height,Is.EqualTo(oldHeight).Within(1),"One compact card keeps its height across these viewports.");
             ValidateReferenceScreen(new Vector2Int(1280,720),1,GamePage.Service);
         }
-        [UnityTest] public IEnumerator FourOrdersUseACompactReadableStackWithoutScrolling()
+        [UnityTest] public IEnumerator CompactTicketsKeepKitchenStableAndAssignThroughInlineChef()
         {
             headerTarget=new RenderTexture(1280,720,24);headerTarget.Create();settings.targetTexture=headerTarget;settings.scaleMode=PanelScaleMode.ConstantPixelSize;settings.scale=1.05f;
             source.Publish(Data(GamePage.Service,richFixture:true,activeCount:4));Create();yield return null;yield return null;yield return null;
@@ -604,7 +646,7 @@ namespace RHK.Tests.G4
             source.Publish(Data(GamePage.Service,richFixture:true,activeCount:3,draftMenu:unchangedMenu,includeResult:false));yield return null;yield return null;
             Assert.That(Root.Q<Button>("priority-1").parent.ClassListContains("order-head"),Is.True);Assert.That(Root.Q("world-area").worldBound.width,Is.EqualTo(stableKitchen.width).Within(1));Assert.That(Root.Q("inspector-backdrop").worldBound.width,Is.EqualTo(stablePanel.width).Within(1));
             source.Publish(Data(GamePage.Service,richFixture:true,activeCount:6,draftMenu:unchangedMenu,includeResult:false));yield return null;yield return null;
-            var compactButton=Root.Q<Button>("priority-1");Assert.That(compactButton.parent.ClassListContains("order-head"),Is.True);int sent=source.Actions.Count;Submit(compactButton);Assert.That(source.Actions.Count,Is.EqualTo(sent+1));
+            var compactButton=Root.Q<Button>("priority-1");Assert.That(compactButton.parent.ClassListContains("order-head"),Is.True);int sent=source.Actions.Count;Submit(compactButton);yield return null;Assert.That(source.Actions.Count,Is.EqualTo(sent),"Choosing a ticket is local UI state, not an assignment command.");Submit(Root.Q<Button>("assign-1-timur"));Assert.That(source.Actions.Count,Is.EqualTo(sent+1));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.AssignOrder));yield return new WaitForSecondsRealtime(.2f);
 
 
             Assert.That(Root.Q("station-callout"),Is.Not.Null);
@@ -626,10 +668,10 @@ namespace RHK.Tests.G4
                 foreach(var row in rows){Assert.That(row.worldBound.width,Is.EqualTo(rows[0].worldBound.width).Within(1));Assert.That(row.Q<Button>().parent.ClassListContains("order-head"),Is.True);Assert.That(row.Q(className:"order-footer"),Is.Null);}
             }
         }
-        [UnityTest] public IEnumerator G4_UI_012_AllCampaignScheduleBoundOrdersRemainVisibleAndTheLastPriorityButtonIsReachable()
+        [UnityTest] public IEnumerator G4_UI_012_LastAssignmentRemainsReachableWhenOrdersNeedScrolling()
         {
-            source.Publish(Data(GamePage.Service,richFixture:true,activeCount:9,shiftMoney:481,decisions:GuidanceForecast(9)));Create();var failures=new List<string>();
-            Assert.That(Root.Q<Label>("order-count").text,Is.EqualTo("9 в работе"));
+            source.Publish(Data(GamePage.Service,richFixture:true,activeCount:9,shiftMoney:481,decisions:GuidanceForecast(9)));Create();
+            Assert.That(Root.Q<Label>("order-count").text,Is.EqualTo("Ожидают: 9"));
             Assert.That(Root.Query<Label>(className:"station-tag").ToList().Count(Displayed),Is.LessThanOrEqualTo(1),"Only the selected relevant station gets a scene callout; the kitchen is not covered with duplicate inspector labels.");
             foreach(var size in new[]{new Vector2Int(1366,768),new Vector2Int(1920,1080),new Vector2Int(1280,720),new Vector2Int(1058,844),new Vector2Int(1024,768)})
             {
@@ -637,21 +679,18 @@ namespace RHK.Tests.G4
                 headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;
                 foreach(float uiScale in new[]{.9f,1f,1.05f})
                 {
-                    settings.scale=uiScale;source.Publish(Data(GamePage.Service,richFixture:true,activeCount:9,shiftMoney:481,decisions:GuidanceForecast(9)));yield return null;yield return null;
-                    try
-                    {
+                    settings.scale=uiScale;source.Publish(Data(GamePage.Service,richFixture:true,activeCount:9,shiftMoney:481,decisions:GuidanceForecast(9)));yield return new WaitForSecondsRealtime(.2f);yield return null;
                         ValidateReferenceScreen(size,uiScale,GamePage.Service);
                         Assert.That(Root.Query<Button>().ToList().Count(button=>button.name.StartsWith("priority-",StringComparison.Ordinal)),Is.EqualTo(9));
                         var last=Root.Q<Button>("priority-9");Assert.That(last,Is.Not.Null);Assert.That(last.enabledInHierarchy,Is.True);
+                        Root.Q<ScrollView>("order-scroll").ScrollTo(Root.Q("order-9"));for(int frame=0;frame<3;frame++)yield return null;
                         var picked=Root.panel.Pick(last.worldBound.center);Assert.That(picked==last||last.Contains(picked),Is.True,"The last priority control must be physically reachable through the panel hit-test.");
-                        int before=source.Actions.Count;Submit(last);
-                        Assert.That(source.Actions.Count,Is.EqualTo(before+1));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.TogglePriority));Assert.That(source.Actions.Last().TargetId,Is.EqualTo("9"));
+                        int before=source.Actions.Count;Submit(last);yield return null;Root.Q<ScrollView>("order-scroll").ScrollTo(Root.Q("order-9"));for(int frame=0;frame<3;frame++)yield return null;
+                        var assign=Root.Q<Button>("assign-9-timur");picked=Root.panel.Pick(assign.worldBound.center);Assert.That(picked==assign||assign.Contains(picked),Is.True,"Last ticket's inline chef button must be physically reachable after scrolling.");Submit(assign);
+                        Assert.That(source.Actions.Count,Is.EqualTo(before+1));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.AssignOrder));Assert.That(source.Actions.Last().TargetId,Is.EqualTo("9"));Assert.That(source.Actions.Last().ChefId,Is.EqualTo("timur"));
                         Assert.That(flow.Actions,Is.Empty,"Live priority must not start a persistent preparation transaction.");
-                    }
-                    catch(AssertionException failure){failures.Add(size+" scale="+uiScale+" pressure9 :: "+failure.Message);}
                 }
             }
-            Assert.That(failures,Is.Empty,string.Join("\n\n",failures));
         }
         [UnityTest] public IEnumerator ResultsActionsStayVisibleWithEveryReportRowAcrossViewportAndScaleChanges()
         {
@@ -715,7 +754,7 @@ namespace RHK.Tests.G4
                 ValidateReferenceScreen(size,1,GamePage.Results);
             }
         }
-        [UnityTest] public IEnumerator DecisionWarningsAndWaitingReasonsStayVisibleAtNarrowAndFullHdSizes()
+        [UnityTest] public IEnumerator DemandCountdownAndManualAssignmentStayVisibleAtNarrowAndFullHdSizes()
         {
             var viewport=new ViewportUiScale(settings);
             foreach(var size in new[]{new Vector2Int(713,718),new Vector2Int(1920,1080)})
@@ -724,18 +763,18 @@ namespace RHK.Tests.G4
                 headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;viewport.SetPreferred(1);
                 source.Publish(Data(GamePage.Service,richFixture:true,activeCount:6,outlook:CampaignScenarios.Outlook(6,150),decisionFixture:true));
                 panel=new GamePanel(Root,source,new Audio(),()=>{},()=>{},applyScale:viewport.SetPreferred,campaignActions:flow);yield return null;yield return null;yield return null;
-                var warning=Root.Q<Label>("shift-condition");Assert.That(warning.text,Does.Contain("Через 25"));Contained(warning.worldBound,Root.worldBound,"public wave warning");
+                var warning=Root.Q<Label>("shift-condition");Assert.That(warning.text,Does.Contain("До наплыва гостей 00:25"));Contained(warning.worldBound,Root.worldBound,"public wave warning");
                 foreach(var ticket in Root.Query(className:"source-order-ticket").ToList())
-                {Assert.That(ticket.Q<Label>("order-stage").text,Does.Contain("Ожидает станцию"));RequireVisibleGeometry(ticket.Q("order-stage"),"reason visible under pressure");Contained(ticket.Q("order-stage").worldBound,Root.worldBound,"visible reason");}
-                var stop=Root.Q<Label>(className:"stop-list-hint");Assert.That(stop.text,Does.Contain("открыт"));Contained(stop.worldBound,Root.worldBound,"admission states");
-                Submit(Root.Q<Button>("priority-1"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.TogglePriority));
+                {Assert.That(Displayed(ticket.Q("order-stage")),Is.False,"An exact guest request has no extra preference line.");Assert.That(ticket.Q<Label>("order-title").text,Is.Not.Empty);}
+                var stop=Root.Q<Label>(className:"stop-list-hint");Assert.That(stop.text,Does.Contain("Отказы: стоп-лист"));Contained(stop.worldBound,Root.worldBound,"admission states");
+                Submit(Root.Q<Button>("priority-1"));yield return null;Submit(Root.Q<Button>("assign-1-timur"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.AssignOrder));
                 var close=Root.Query<Button>().ToList().First(b=>b.name.StartsWith("close-recipe-"));Submit(close);Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.SetRecipeClosed));Assert.That(source.Actions.Last().Flag,Is.True);
                 yield return null;var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;
                 string target="../outputs/SHIFT-DECISIONS-QA/ui/";System.IO.Directory.CreateDirectory(target);System.IO.File.WriteAllBytes(target+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);
             }
         }
         private static DecisionForecast GuidanceForecast(int count)=>new DecisionForecast(600,Enumerable.Range(1,count).Select(i=>new OrderDecisionEstimate(i,100,650+i*10,i==1?-1:i==2?50:200,i==1?DecisionRisk.AtRisk:i==2?DecisionRisk.Tight:DecisionRisk.Comfortable)),new[]{new StationWorkload("kitchen",StationKind.Prep,2,2,6,400),new StationWorkload("kitchen",StationKind.Stove,1,1,3,330),new StationWorkload("kitchen",StationKind.Assembly,1,2,5,220),new StationWorkload("kitchen",StationKind.Fridge,1,2,4,40),new StationWorkload("kitchen",StationKind.Hatch,1,2,9,45)});
-        [UnityTest] public IEnumerator DecisionGuidanceShowsDistinctDeadlineSlackAndLoadWithoutChangingCommands()
+        [UnityTest] public IEnumerator ForecastRiskDoesNotMasqueradeAsActualOverduePayment()
         {
             var viewport=new ViewportUiScale(settings);
             foreach(int count in new[]{3,9})
@@ -744,9 +783,10 @@ namespace RHK.Tests.G4
                 panel?.Dispose();settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;viewport.SetPreferred(1);
                 source.Publish(Data(GamePage.Service,richFixture:true,activeCount:count,decisionFixture:true,decisions:GuidanceForecast(count),outlook:CampaignScenarios.Outlook(6,150)));
                 panel=new GamePanel(Root,source,new Audio(),()=>{},()=>{},applyScale:viewport.SetPreferred,campaignActions:flow);yield return null;yield return null;yield return null;
-                Assert.That(Root.Q<Label>("order-forecast-legend").text,Does.Contain("запас"));Assert.That(Root.Q<Label>("station-workloads").text,Does.Contain("≥33"));Assert.That(Root.Q<Label>("station-workloads").tooltip,Does.Contain("станций"));
-                var slack=Root.Query<Label>("order-slack").ToList();Assert.That(slack.Count,Is.EqualTo(count));Assert.That(slack[0].text,Does.Contain("−1с"));Assert.That(slack[0].ClassListContains("slack-risk"),Is.True);Assert.That(slack[1].ClassListContains("slack-tight"),Is.True);
-                foreach(var e in slack){RequireVisibleGeometry(e,"slack");Contained(e.worldBound,Root.worldBound,"slack");Assert.That(e.tooltip,Does.Contain("заявки"));}
+                Assert.That(Displayed(Root.Q("order-forecast-legend")),Is.False);Assert.That(Displayed(Root.Q("station-workloads")),Is.False,"The approved compact UI does not expose the old forecast panel.");
+                var slack=Root.Query<Label>("order-slack").ToList();Assert.That(slack.Count,Is.EqualTo(count));
+                foreach(var e in slack)Assert.That(Displayed(e),Is.False,"Predicted negative slack must not masquerade as an actual overdue alert.");
+                Assert.That(Displayed(Root.Q("late-orders")),Is.False,"A forecast at risk does not mean an order is already late.");
                 ValidateReferenceScreen(size,1,GamePage.Service);CaptureGuidance(size,"service-"+count);
             }
         }
@@ -764,27 +804,30 @@ namespace RHK.Tests.G4
             }
             finally{UnityEngine.Object.Destroy(image);}
         }
-        [UnityTest] public IEnumerator InShiftLessonHighlightsRealControlsAndKeepsKitchenAccessibleWithoutPopup()
+        [UnityTest] public IEnumerator InShiftLessonsShieldOtherActionsAndKeepTheirRealControlsReachable()
         {
             var viewport=new ViewportUiScale(settings);
             foreach(var size in new[]{new Vector2Int(713,718),new Vector2Int(800,600),new Vector2Int(1920,1080)})
             {
                 panel?.Dispose();panel=null;settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;viewport.SetPreferred(1);
-                foreach(DecisionLessonStep step in System.Enum.GetValues(typeof(DecisionLessonStep)))
+                foreach(var step in new[]{DecisionLessonStep.ManualAssign,DecisionLessonStep.ManualAssigned,DecisionLessonStep.PaymentRisk,DecisionLessonStep.PaymentDelivered,DecisionLessonStep.AdmissionHint,DecisionLessonStep.AdmissionStopped,DecisionLessonStep.ReopenReady})
                 {
-                    var lesson=new DecisionLessonView(step,1,"salad",0,beforeSlack:-10,afterSlack:20);source.Publish(Data(GamePage.Service,richFixture:true,lesson:lesson,pause:step==DecisionLessonStep.WatchingQueue||step==DecisionLessonStep.PriorityInFlight?PauseReason.None:PauseReason.Tutorial,decisions:GuidanceForecast(3),closedRecipes:step==DecisionLessonStep.WatchingQueue||step==DecisionLessonStep.ReopenAdmission?new[]{"salad"}:null));
+                    var lesson=new DecisionLessonView(step,1,"salad");source.Publish(Data(GamePage.Service,richFixture:true,lesson:lesson,pause:PauseReason.Tutorial,decisions:GuidanceForecast(3),closedRecipes:step==DecisionLessonStep.AdmissionStopped||step==DecisionLessonStep.ReopenReady?new[]{"salad"}:null));
                     if(panel==null)panel=new GamePanel(Root,source,new Audio(),()=>{},()=>{},applyScale:viewport.SetPreferred,campaignActions:flow);yield return null;yield return null;yield return null;
-                    Assert.That(Root.Q("shell-content"),Is.Null,"No blocking lesson window.");var popup=Root.Q("decision-coach");Assert.That(popup.parent.name,Is.EqualTo("transients-layer"));Assert.That(popup.ClassListContains("input-blocker"),Is.True,"Input belongs to the popup inside its bounds, not to the camera behind it.");Assert.That(popup.resolvedStyle.position,Is.EqualTo(Position.Absolute));Assert.That(panel.Navigation.IsWorldInputBlocked,Is.False,"Real kitchen controls remain available.");ValidateReferenceScreen(size,1,GamePage.Service);
-                    var targets=Root.Query<Button>(className:"tutorial-target").ToList();bool targetStep=step==DecisionLessonStep.Priority||step==DecisionLessonStep.StopAdmission||step==DecisionLessonStep.ReopenAdmission;Assert.That(targets.Count,Is.EqualTo(targetStep?1:0));Assert.That(Displayed(Root.Q("decision-coach-arrow")),Is.EqualTo(targetStep));Assert.That(Displayed(popup),Is.EqualTo(step!=DecisionLessonStep.PriorityInFlight&&step!=DecisionLessonStep.WatchingQueue));
-                    if(targetStep)
+                    var popup=Root.Q("decision-coach");Assert.That(popup.parent.name,Is.EqualTo("transients-layer"));Assert.That(Displayed(popup),Is.True);Contained(popup.worldBound,Root.worldBound,"lesson "+step);ValidateReferenceScreen(size,settings.scale,GamePage.Service);
+                    Assert.That(Root.Q<Button>("pause-shift").enabledInHierarchy,Is.False);Assert.That(Root.Q<Button>("close-recipe-burger").enabledInHierarchy,Is.False);Assert.That(Root.panel.Pick(Root.Q("world-area").worldBound.center).name,Does.StartWith("tutorial-shade-"),"The dimmed kitchen blocks stray clicks.");
+                    Button action;
+                    if(step==DecisionLessonStep.ManualAssign)
                     {
-                        var b=targets.Single();Assert.That(popup.Contains(b),Is.False);Assert.That(popup.worldBound.Overlaps(b.worldBound),Is.False,"Coach must not cover the action it teaches.");var picked=Root.panel.Pick(b.worldBound.center);Assert.That(picked==b||b.Contains(picked),Is.True);Submit(b);
-                        Assert.That(source.Actions.Last().Kind,Is.EqualTo(step==DecisionLessonStep.Priority?GameActionKind.TogglePriority:GameActionKind.SetRecipeClosed));if(step!=DecisionLessonStep.Priority)Assert.That(source.Actions.Last().Flag,Is.EqualTo(step==DecisionLessonStep.StopAdmission));
+                        action=Root.Q<Button>("priority-1");var picked=Root.panel.Pick(action.worldBound.center);Assert.That(picked==action||action.Contains(picked),Is.True);Submit(action);for(int frame=0;frame<3;frame++)yield return null;action=Root.Q<Button>("assign-1-timur");
                     }
-                    else if(step==DecisionLessonStep.PriorityApplied||step==DecisionLessonStep.Complete){Submit(Root.Q<Button>("decision-coach-next"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.ContinueDecisionLesson));}
+                    else action=Root.Q<Button>(step==DecisionLessonStep.AdmissionHint||step==DecisionLessonStep.ReopenReady?"close-recipe-salad":"decision-coach-next");
+                    Assert.That(action.enabledInHierarchy,Is.True);var hit=Root.panel.Pick(action.worldBound.center);Assert.That(hit==action||action.Contains(hit),Is.True,"Real lesson action reachable: "+step);Submit(action);
+                    Assert.That(source.Actions.Last().Kind,Is.EqualTo(step==DecisionLessonStep.ManualAssign?GameActionKind.AssignOrder:step==DecisionLessonStep.AdmissionHint||step==DecisionLessonStep.ReopenReady?GameActionKind.SetRecipeClosed:GameActionKind.ContinueDecisionLesson));
+                    if(step==DecisionLessonStep.AdmissionHint||step==DecisionLessonStep.ReopenReady)Assert.That(source.Actions.Last().Flag,Is.EqualTo(step==DecisionLessonStep.AdmissionHint));
                     var previous=RenderTexture.active;RenderTexture.active=headerTarget;var image=new Texture2D(size.x,size.y,TextureFormat.RGBA32,false);image.ReadPixels(new Rect(0,0,size.x,size.y),0,0);image.Apply();RenderTexture.active=previous;string target="../outputs/IN-SHIFT-LESSON-QA/ui/";System.IO.Directory.CreateDirectory(target);System.IO.File.WriteAllBytes(target+step+"-"+size.x+"x"+size.y+".png",image.EncodeToPNG());UnityEngine.Object.Destroy(image);
                 }
-                source.Publish(Data(GamePage.Service,richFixture:true,lesson:new DecisionLessonView(DecisionLessonStep.Priority,1,"salad")));yield return null;
+                source.Publish(Data(GamePage.Service,richFixture:true,lesson:new DecisionLessonView(DecisionLessonStep.ManualAssign,1,"salad")));yield return null;
                 Submit(Root.Q<Button>("decision-coach-skip"));Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.DismissDecisionLesson));source.Publish(Data(GamePage.Service,richFixture:true));yield return null;Assert.That(Displayed(Root.Q("decision-coach")),Is.False);Assert.That(Root.Query<Button>(className:"tutorial-target").ToList(),Is.Empty);
             }
             source.Publish(Data(GamePage.MainMenu));yield return null;yield return null;Assert.That(Root.Q("decision-coach"),Is.Null,"Leaving the screen disposes its popup.");Assert.That(Root.Q("decision-coach-arrow"),Is.Null);
@@ -1100,13 +1143,19 @@ namespace RHK.Tests.G4
 
         [UnityTest] public IEnumerator MissingShiftResourcesDoNotMislabelAValidStationPositionAndWarningsStayVisible()
         {
-            EquipmentViewport();var equipment=new EquipmentSnapshot(Array.Empty<EquipmentOffer>(),Array.Empty<EquipmentItem>(),0,true);
-            source.Publish(Data(GamePage.Kitchen,equipment:equipment,preparationIssues:new[]{new PreparationIssue(FailureCode.InsufficientStock,"stock",true),new PreparationIssue(FailureCode.Unreachable,"salad",true)}));Create();yield return null;yield return null;
+            var fit=new ViewportUiScale(settings);var equipment=new EquipmentSnapshot(Array.Empty<EquipmentOffer>(),Array.Empty<EquipmentItem>(),0,true);
+            foreach(var size in new[]{new Vector2Int(713,718),new Vector2Int(800,600),new Vector2Int(844,390),new Vector2Int(1280,720),new Vector2Int(1920,940)})
+            {
+            panel?.Dispose();settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;fit.SetPreferred(1.05f);
+            source.Publish(Data(GamePage.Kitchen,equipment:equipment,preparationIssues:new[]{new PreparationIssue(FailureCode.InsufficientStock,"stock",true),new PreparationIssue(FailureCode.Unreachable,"salad",true)}));panel=new GamePanel(Root,source,new Audio(),()=>{},()=>{},applyScale:fit.SetPreferred,campaignActions:flow);fit.SetPreferred(1.05f);for(int frame=0;frame<4;frame++)yield return null;
             var status=Root.Q<Label>(className:"placement-status");Assert.That(status.ClassListContains("invalid"),Is.False);Assert.That(status.text,Does.Contain("свободны"));
-            var issues=Root.Q<Label>(className:"placement-issues");RequireVisibleGeometry(issues,"shift readiness warnings");Assert.That(issues.text,Does.Contain("До смены:"));Assert.That(issues.text,Does.Contain("продукты"));Contained(issues.worldBound,Root.Q(className:"game-inspector").worldBound,"readiness warnings inside inspector");
+            var issues=Root.Q<Label>(className:"placement-issues");RequireVisibleGeometry(issues,"shift readiness warnings");Assert.That(issues.text,Does.Contain("До смены:"));Assert.That(issues.text,Does.Contain("продукты"));
+            Contained(issues.worldBound,Root.Q(className:"game-inspector").worldBound,"readiness warnings inside inspector");
+            System.IO.Directory.CreateDirectory("../outputs/UI-REGRESSION-QA");CaptureTo("../outputs/UI-REGRESSION-QA/readiness-"+size.x+"x"+size.y+".png",size);
             var original=source.Snapshot.Shift.Stations.First(s=>s.Id=="fridge");panel.SetDragState(true);panel.ShowPlacementPreview(new PlacementPreview(original,false,"Рабочий подход перекрыт"));
             Assert.That(status.ClassListContains("invalid"),Is.True);Assert.That(status.text,Does.Contain("Рабочий подход перекрыт"));Assert.That(flow.Actions,Is.Empty);
             panel.ShowPlacementPreview(new PlacementPreview(original,true));Assert.That(status.ClassListContains("invalid"),Is.False);Assert.That(issues.text,Does.Contain("продукты"));
+            }
         }
 
         private void AssertPlanningInformation(VisualElement screen,GamePage page,string context)
@@ -1158,14 +1207,14 @@ namespace RHK.Tests.G4
         {
             EquipmentViewport();source.Publish(Data(GamePage.Service,richFixture:true));Create();yield return null;yield return null;
             Assert.That(Root.Q("stop-list"),Is.Not.Null);Assert.That(Root.Q<Label>(className:"stop-list-hint").tooltip,Does.Contain("Принятые"));
-            var close=Root.Q<Button>("close-recipe-salad");Assert.That(close.text,Is.EqualTo("Салат\nОстановить приём"));
+            var close=Root.Q<Button>("close-recipe-salad");Assert.That(close.text,Is.EqualTo("Салат\nОстаток уточняется"));Assert.That(close.ClassListContains("selected"),Is.False);
             Submit(close);Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.SetRecipeClosed));Assert.That(source.Actions.Last().Flag,Is.True);
             source.Publish(Data(GamePage.Service,richFixture:true,closedRecipes:new[]{"salad"}));yield return null;
-            close=Root.Q<Button>("close-recipe-salad");Assert.That(close.text,Is.EqualTo("Салат\nВозобновить приём"));
+            close=Root.Q<Button>("close-recipe-salad");Assert.That(close.text,Is.EqualTo("Салат\nОстаток уточняется"));Assert.That(close.ClassListContains("selected"),Is.True);
             Submit(close);Assert.That(source.Actions.Last().Kind,Is.EqualTo(GameActionKind.SetRecipeClosed));Assert.That(source.Actions.Last().Flag,Is.False);
-            var chef=Root.Q<Button>("select-timur");Assert.That(chef.tooltip,Does.Contain("автоматически"));Assert.That(chef.Q<Label>("chef-activity-timur").text,Is.Not.Empty);
-            int before=source.Actions.Count;Assert.That(chef.enabledInHierarchy,Is.False);Assert.That(chef.resolvedStyle.opacity,Is.EqualTo(1));Submit(chef);Assert.That(source.Actions.Count,Is.EqualTo(before));
-            source.Publish(Data(GamePage.Service,richFixture:false));yield return null;Assert.That(Displayed(Root.Q("station-callout")),Is.False,"Idle stations must not obscure the kitchen.");
+            var chef=Root.Q<Button>("select-timur");Assert.That(chef.tooltip,Does.Contain("Выберите заказ"));Assert.That(chef.Q<Label>("chef-activity-timur").text,Does.StartWith("Сейчас:"));
+            int before=source.Actions.Count;Assert.That(chef.resolvedStyle.opacity,Is.EqualTo(1));Submit(chef);Assert.That(source.Actions.Count,Is.EqualTo(before),"Inspecting a chef must not assign an order or change the crew.");
+            source.Publish(Data(GamePage.Service,richFixture:false));yield return null;Assert.That(Root.Query<ProgressBar>(className:"station-callout-progress").ToList(),Is.Empty,"Idle stations must not obscure the kitchen with operation bars.");
         }
         [UnityTest] public IEnumerator NarrowActionIconsReserveSpaceForText()
         {
@@ -1241,10 +1290,10 @@ namespace RHK.Tests.G4
                 recipes=recipes.Select(r=>new RecipeOption(r.Id,r.Name,r.Price,r.Cost,r.Unlocked,r.Steps,forecastCount:r.Id=="salad"?4:r.Id=="burger"?3:r.Id=="soup"?3:0,operations:operations[r.Id])).ToArray();
             }
             var people=new[]{new CrewOption("anya","Аня","Холодный · разделка, сборка","chef-prep",RHK.Staff.Contracts.ChefSkill.Cold),new CrewOption("misha","Миша","Холодный · разделка, сборка","chef-prep",RHK.Staff.Contracts.ChefSkill.Cold),new CrewOption("timur","Тимур","Горячий · плита","chef-cook",RHK.Staff.Contracts.ChefSkill.Stove),new CrewOption("vera","Вера","Горячий · плита","chef-cook",RHK.Staff.Contracts.ChefSkill.Stove),new CrewOption("sonya","Соня","Универсал · работа ×1,2","chef-prep",RHK.Staff.Contracts.ChefSkill.Universal),new CrewOption("lev","Лев","Универсал · работа ×1,2","chef-cook",RHK.Staff.Contracts.ChefSkill.Universal)};
-            var result=includeResult&&activeCount<=3?new CampaignResultView(new ResultSave{ShiftNumber=complete?6:1,Delivered=complete?14:6,AfterHoursDelivered=afterHours?2:0,OnTimeDelivered=afterHours?6:0,GoalDelivered=afterHours?6:0,Missed=afterHours&&!decisionFixture?2:4,HasDemandBreakdown=decisionFixture,StopListDeclined=decisionFixture?3:0,DemandVersion=decisionFixture?CampaignScenarios.Version:null,PotentialDemand=complete?20:10,Money=failedResult?-5:74,Stars=failedResult?0:1,GoalReached=!failedResult,Revenue=84,FixedCosts=50}):null;
+            var result=includeResult&&activeCount<=3?new CampaignResultView(new ResultSave{ShiftNumber=complete?ShiftDefinition.Baseline.Last().Number:1,Delivered=complete?14:6,AfterHoursDelivered=afterHours?2:0,OnTimeDelivered=afterHours?6:0,GoalDelivered=afterHours?6:0,Missed=afterHours&&!decisionFixture?2:4,HasDemandBreakdown=decisionFixture,StopListDeclined=decisionFixture?3:0,DemandVersion=decisionFixture?CampaignScenarios.Version:null,PotentialDemand=complete?20:10,Money=failedResult?-5:74,Stars=failedResult?0:1,GoalReached=!failedResult,Revenue=84,FixedCosts=50}):null;
             var previous=richFixture&&page==GamePage.Results?new CampaignResultView(new ResultSave{ShiftNumber=1,AttemptId=1,Seed=1,Delivered=6,Missed=4,PotentialDemand=10,Revenue=84,PurchaseCost=30,FixedCosts=50,Money=224,Stars=1,GoalReached=true,DeliveredElapsedTicks=3000,ConsumedIngredientCost=30}):null;
             if(campaignShift==1)people=people.Where(p=>p.Id=="anya"||p.Id=="timur").ToArray();
-            var campaign=new CampaignSnapshot(campaignShift>0?campaignShift:complete||activeCount>3?6:1,campaignTitle??(richFixture?"Ограниченная поставка":"QA вечер"),campaignCondition??(richFixture?"Можно купить не более 5 единиц мяса за подготовку. Остатки прошлой смены доступны.":"QA условие"),potential,goal,isComplete:complete,canReplayCompleted:true,canAdvance:allowed,selectedUpgrade:selected,ownedUpgrades:owned,upgradeQuote:new ResourceQuote(14,60,allowed?14:13,Array.Empty<StockItem>()),saveStatus:status,saveMessage:"Тестовый режим сохранения",tutorial:tutorial,tutorialVisible:tutorialVisible,currentResult:result,hasValidBackup:hasBackup,previousAttempt:previous,isVolatile:volatileMode,shifts:ShiftDefinition.Baseline.Select(d=>new CampaignShiftView(d.Number,d.DemandCount,d.Goal)),decisionLesson:lesson);
+            var campaign=new CampaignSnapshot(campaignShift>0?campaignShift:complete?ShiftDefinition.Baseline.Last().Number:activeCount>3?6:1,campaignTitle??(richFixture?"Ограниченная поставка":"QA вечер"),campaignCondition??(richFixture?"Можно купить не более 5 единиц мяса за подготовку. Остатки прошлой смены доступны.":"QA условие"),potential,goal,isComplete:complete,canReplayCompleted:true,canAdvance:allowed,selectedUpgrade:selected,ownedUpgrades:owned,upgradeQuote:new ResourceQuote(14,60,allowed?14:13,Array.Empty<StockItem>()),saveStatus:status,saveMessage:"Тестовый режим сохранения",tutorial:tutorial,tutorialVisible:tutorialVisible,currentResult:result,hasValidBackup:hasBackup,previousAttempt:previous,isVolatile:volatileMode,shifts:ShiftDefinition.Baseline.Select(d=>new CampaignShiftView(d.Number,d.DemandCount,d.Goal)),decisionLesson:lesson);
             return new GameSnapshot(page,shift,layout,recipes,people,richFixture?new[]{new CartLine("vegetables","Овощи",3,4,0),new CartLine("greens","Зелень",2,3,0),new CartLine("bun","Булочка",2,3,0),new CartLine("meat","Мясо",5,3,0),new CartLine("broth","Бульон",4,4,0),new CartLine("cheese","Сыр",4,3,0)}:new[]{new CartLine("vegetables","Овощи",3,0,0)},orderRecipes,new[]{"anya","timur"},issues:preparationIssues,selectedStationId:selectedStation,selectedChefId:"anya",hasCampaign:true,canStart:true,cartPaid:cartPaid,campaign:campaign,equipment:equipment,demandOutlook:outlook,decisions:decisions);
         }
         private sealed class ArtworkSpy : IUiArtwork
