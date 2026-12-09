@@ -1,0 +1,530 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="11" result="Failed(Child)" total="11" passed="0" failed="11" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-09 18:54:59Z" end-time="2026-12-09 18:55:39Z" duration="40.0258276">
+  <test-suite type="TestSuite" id="1197" name="Rush Hour Kitchen" fullname="Rush Hour Kitchen" runstate="Runnable" testcasecount="154" result="Failed" site="Child" start-time="2026-12-09 18:54:59Z" end-time="2026-12-09 18:55:39Z" duration="40.025828" total="11" passed="0" failed="11" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1133" name="RHK.Tests.G4.PlayMode.dll" fullname="E:/Work/rush-hour-kitchen/game/Library/ScriptAssemblies/RHK.Tests.G4.PlayMode.dll" runstate="Runnable" testcasecount="66" result="Failed" site="Child" start-time="2026-12-09 18:54:59Z" end-time="2026-12-09 18:55:39Z" duration="39.998483" total="11" passed="0" failed="11" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="23908" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1134" name="RHK" fullname="RHK" runstate="Runnable" testcasecount="66" result="Failed" site="Child" start-time="2026-12-09 18:54:59Z" end-time="2026-12-09 18:55:39Z" duration="39.997945" total="11" passed="0" failed="11" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1135" name="Tests" fullname="RHK.Tests" runstate="Runnable" testcasecount="66" result="Failed" site="Child" start-time="2026-12-09 18:54:59Z" end-time="2026-12-09 18:55:39Z" duration="39.997547" total="11" passed="0" failed="11" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1136" name="G4" fullname="RHK.Tests.G4" runstate="Runnable" testcasecount="66" result="Failed" site="Child" start-time="2026-12-09 18:54:59Z" end-time="2026-12-09 18:55:39Z" duration="39.997115" total="11" passed="0" failed="11" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1063" name="CampaignPanelTests" fullname="RHK.Tests.G4.CampaignPanelTests" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" testcasecount="54" result="Failed" site="Child" start-time="2026-12-09 18:54:59Z" end-time="2026-12-09 18:55:39Z" duration="39.987892" total="11" passed="0" failed="11" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1087" name="CampaignTerminalAndUnsavedStatesRemainVisibleAtCompactScale" fullname="RHK.Tests.G4.CampaignPanelTests.CampaignTerminalAndUnsavedStatesRemainVisibleAtCompactScale" methodname="CampaignTerminalAndUnsavedStatesRemainVisibleAtCompactScale" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="1813088343" result="Failed" start-time="2026-12-09 18:54:59Z" end-time="2026-12-09 18:54:59Z" duration="0.707545" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  (1280, 720) scale=1.05 page=Campaign artwork campaign-art-7 bottom
+  Expected: less than or equal to 686.214294f
+  But was:  772.380981f
+]]></message>
+                  <stack-trace><![CDATA[at RHK.Tests.G4.CampaignPanelTests.Contained (UnityEngine.Rect item, UnityEngine.Rect container, System.String context) [0x0009d] in E:\Work\rush-hour-kitchen\game\Assets\Tests\G4\PlayMode\CampaignPanelTests.cs:838
+at RHK.Tests.G4.CampaignPanelTests.ValidateReferenceScreen (UnityEngine.Vector2Int size, System.Single uiScale, RHK.Application.Contracts.GamePage page) [0x007f9] in E:\Work\rush-hour-kitchen\game\Assets\Tests\G4\PlayMode\CampaignPanelTests.cs:516
+at RHK.Tests.G4.CampaignPanelTests+<CampaignTerminalAndUnsavedStatesRemainVisibleAtCompactScale>d__37.MoveNext () [0x00288] in E:\Work\rush-hour-kitchen\game\Assets\Tests\G4\PlayMode\CampaignPanelTests.cs:446
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=14 target=Button/home#1349285376 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Campaign
+]]></output>
+              </test-case>
+              <test-case id="1097" name="DecisionGuidanceShowsDistinctDeadlineSlackAndLoadWithoutChangingCommands" fullname="RHK.Tests.G4.CampaignPanelTests.DecisionGuidanceShowsDistinctDeadlineSlackAndLoadWithoutChangingCommands" methodname="DecisionGuidanceShowsDistinctDeadlineSlackAndLoadWithoutChangingCommands" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="1207655437" result="Failed" start-time="2026-12-09 18:54:59Z" end-time="2026-12-09 18:55:00Z" duration="0.298435" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: String containing "−1с"
+  But was:  <string.Empty>
+]]></message>
+                  <stack-trace><![CDATA[at RHK.Tests.G4.CampaignPanelTests+<DecisionGuidanceShowsDistinctDeadlineSlackAndLoadWithoutChangingCommands>d__50.MoveNext () [0x003ce] in E:\Work\rush-hour-kitchen\game\Assets\Tests\G4\PlayMode\CampaignPanelTests.cs:744
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=21 target=Button/home#1731942912 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=21 target=Button/home#1731942912 related=VisualElement/world-area#-387706736 focus=Button/home#1731942912 world=VisualElement/world-area#-387706736 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=21 target=VisualElement/world-area#-387706736 related=Button/home#1731942912 focus=Button/home#1731942912 world=VisualElement/world-area#-387706736 modal=False capture=True keyboardFrame=-1 page=Service
+]]></output>
+              </test-case>
+              <test-case id="1096" name="DecisionWarningsAndWaitingReasonsStayVisibleAtNarrowAndFullHdSizes" fullname="RHK.Tests.G4.CampaignPanelTests.DecisionWarningsAndWaitingReasonsStayVisibleAtNarrowAndFullHdSizes" methodname="DecisionWarningsAndWaitingReasonsStayVisibleAtNarrowAndFullHdSizes" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="252926283" result="Failed" start-time="2026-12-09 18:55:00Z" end-time="2026-12-09 18:55:00Z" duration="0.262816" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: String containing "Через 25"
+  But was:  "До наплыва гостей 00:25 · горячие блюда"
+]]></message>
+                  <stack-trace><![CDATA[at RHK.Tests.G4.CampaignPanelTests+<DecisionWarningsAndWaitingReasonsStayVisibleAtNarrowAndFullHdSizes>d__48.MoveNext () [0x002ba] in E:\Work\rush-hour-kitchen\game\Assets\Tests\G4\PlayMode\CampaignPanelTests.cs:723
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=28 target=Button/home#-996876248 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=28 target=Button/home#-996876248 related=VisualElement/world-area#-1809071032 focus=Button/home#-996876248 world=VisualElement/world-area#-1809071032 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=28 target=VisualElement/world-area#-1809071032 related=Button/home#-996876248 focus=Button/home#-996876248 world=VisualElement/world-area#-1809071032 modal=False capture=True keyboardFrame=-1 page=Service
+]]></output>
+              </test-case>
+              <test-case id="1090" name="FourOrdersUseACompactReadableStackWithoutScrolling" fullname="RHK.Tests.G4.CampaignPanelTests.FourOrdersUseACompactReadableStackWithoutScrolling" methodname="FourOrdersUseACompactReadableStackWithoutScrolling" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="552317891" result="Failed" start-time="2026-12-09 18:55:00Z" end-time="2026-12-09 18:55:00Z" duration="0.304120" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: 1
+  But was:  0
+]]></message>
+                  <stack-trace><![CDATA[at RHK.Tests.G4.CampaignPanelTests+<FourOrdersUseACompactReadableStackWithoutScrolling>d__42.MoveNext () [0x0062f] in E:\Work\rush-hour-kitchen\game\Assets\Tests\G4\PlayMode\CampaignPanelTests.cs:603
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=35 target=Button/home#-193772544 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=35 target=Button/home#-193772544 related=VisualElement/world-area#-1910009856 focus=Button/home#-193772544 world=VisualElement/world-area#-1910009856 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=35 target=VisualElement/world-area#-1910009856 related=Button/home#-193772544 focus=Button/home#-193772544 world=VisualElement/world-area#-1910009856 modal=False capture=True keyboardFrame=-1 page=Service
+]]></output>
+              </test-case>
+              <test-case id="1083" name="G4_UI_006_SixCampaignCardsAndFinalResultUseTheReadModelWithoutInventingASeventhShift" fullname="RHK.Tests.G4.CampaignPanelTests.G4_UI_006_SixCampaignCardsAndFinalResultUseTheReadModelWithoutInventingASeventhShift" methodname="G4_UI_006_SixCampaignCardsAndFinalResultUseTheReadModelWithoutInventingASeventhShift" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="2134209693" result="Failed" start-time="2026-12-09 18:55:00Z" end-time="2026-12-09 18:55:00Z" duration="0.105752" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected is <System.String[6]>, actual is <System.Linq.Enumerable+SelectListIterator`2[UnityEngine.UIElements.Label,System.String]>
+  Values differ at index [6]
+]]></message>
+                  <stack-trace><![CDATA[at RHK.Tests.G4.CampaignPanelTests+<G4_UI_006_SixCampaignCardsAndFinalResultUseTheReadModelWithoutInventingASeventhShift>d__33.MoveNext () [0x000a9] in E:\Work\rush-hour-kitchen\game\Assets\Tests\G4\PlayMode\CampaignPanelTests.cs:350
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=46 target=Button/home#-1406305240 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Campaign
+]]></output>
+              </test-case>
+              <test-case id="1088" name="G4_UI_010_AllEightIllustratedScreensKeepControlsVisibleWithoutScrollingAtApprovedSizesAndScales" fullname="RHK.Tests.G4.CampaignPanelTests.G4_UI_010_AllEightIllustratedScreensKeepControlsVisibleWithoutScrollingAtApprovedSizesAndScales" methodname="G4_UI_010_AllEightIllustratedScreensKeepControlsVisibleWithoutScrollingAtApprovedSizesAndScales" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="1418181482" result="Failed" start-time="2026-12-09 18:55:00Z" end-time="2026-12-09 18:55:36Z" duration="35.368056" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  (1366, 768) scale=0.9 page=Campaign ::   (1366, 768) scale=0.9 page=Campaign text card-title Холодный приём bottom
+  Expected: less than or equal to 853.833374f
+  But was:  873.333374f
+
+
+(1366, 768) scale=1 page=Campaign ::   (1366, 768) scale=1 page=Campaign artwork campaign-art-7 bottom
+  Expected: less than or equal to 768.5f
+  But was:  831.0f
+
+
+(1366, 768) scale=1.05 page=Campaign ::   (1366, 768) scale=1.05 page=Campaign artwork campaign-art-7 bottom
+  Expected: less than or equal to 731.928589f
+  But was:  834.285767f
+
+
+(1920, 1080) scale=1 page=Campaign ::   (1920, 1080) scale=1 page=Campaign text outside owner card-detail [После предыдущей смены] / campaign-scroll bottom
+  Expected: less than or equal to 1044.5f
+  But was:  1055.0f
+
+
+(1920, 1080) scale=1.05 page=Campaign ::   (1920, 1080) scale=1.05 page=Campaign text outside owner card-title [Холодный приём] / campaign-scroll bottom
+  Expected: less than or equal to 992.880981f
+  But was:  1000.0f
+
+
+(1280, 720) scale=0.9 page=Campaign ::   (1280, 720) scale=0.9 page=Campaign artwork campaign-art-7 bottom
+  Expected: less than or equal to 800.5f
+  But was:  834.444458f
+
+
+(1280, 720) scale=1 page=Campaign ::   (1280, 720) scale=1 page=Campaign artwork campaign-art-7 bottom
+  Expected: less than or equal to 720.5f
+  But was:  829.0f
+
+
+(1280, 720) scale=1.05 page=Campaign ::   (1280, 720) scale=1.05 page=Campaign artwork campaign-art-7 bottom
+  Expected: less than or equal to 686.214294f
+  But was:  794.285767f
+
+
+(1058, 844) scale=0.9 page=Campaign ::   (1058, 844) scale=0.9 page=Campaign text outside owner card-detail [После предыдущей смены] / campaign-scroll bottom
+  Expected: less than or equal to 891.611145f
+  But was:  925.555603f
+
+
+(1058, 844) scale=1 page=Campaign ::   (1058, 844) scale=1 page=Campaign text card-title Холодный приём bottom
+  Expected: less than or equal to 844.5f
+  But was:  864.0f
+
+
+(1058, 844) scale=1.05 page=Campaign ::   (1058, 844) scale=1.05 page=Campaign artwork campaign-art-7 bottom
+  Expected: less than or equal to 804.30957f
+  But was:  829.523865f
+
+
+(1024, 768) scale=0.9 page=Campaign ::   (1024, 768) scale=0.9 page=Campaign text card-title Холодный приём bottom
+  Expected: less than or equal to 853.833374f
+  But was:  863.333374f
+
+
+(1024, 768) scale=1 page=Campaign ::   (1024, 768) scale=1 page=Campaign artwork campaign-art-7 bottom
+  Expected: less than or equal to 768.5f
+  But was:  825.0f
+
+
+(1024, 768) scale=1.05 page=Campaign ::   (1024, 768) scale=1.05 page=Campaign artwork campaign-art-7 bottom
+  Expected: less than or equal to 731.928589f
+  But was:  829.523865f
+
+  Expected: <empty>
+  But was:  < "(1366, 768) scale=0.9 page=Campaign ::   (1366, 768) scale=0.9 page=Campaign text card-title Холодный приём bottom
+  Expected: less than or equal to 853.833374f
+  But was:  873.333374f
+", "(1366, 768) scale=1 page=Campaign ::   (1366, 768) scale=1 page=Campaign artwork campaign-art-7 bottom
+  Expected: less than or equal to 768.5f
+  But was:  831.0f
+", "(1366, 768) scale=1.05 page=Campaign ::   (1366, 768) scale=1.05 page=Campaign artwork campaign-art-7 bottom
+  Expected: less than or equal to 731.928589f
+  But was:  834.285767f
+", "(1920, 1080) scale=1 page=Campaign ::   (1920, 1080) scale=1 page=Campaign text outside owner card-detail [После предыдущей смены] / campaign-scroll bottom
+  Expected: less than or equal to 1044.5f
+  But was:  1055.0f
+", "(1920, 1080) scale=1.05 page=Campaign ::   (1920, 1080) scale=1.05 page=Campaign text outside owner card-title [Холодный приём] / campaign-scroll bottom
+  Expected: less than or equal to 992.880981f
+  But was:  1000.0f
+", "(1280, 720) scale=0.9 page=Campaign ::   (1280, 720) scale=0.9 page=Campaign artwork campaign-art-7 bottom
+  Expected: less than or equal to 800.5f
+  But was:  834.444458f
+", "(1280, 720) scale=1 page=Campaign ::   (1280, 720) scale=1 page=Campaign artwork campaign-art-7 bottom
+  Expected: less than or equal to 720.5f
+  But was:  829.0f
+", "(1280, 720) scale=1.05 page=Campaign ::   (1280, 720) scale=1.05 page=Campaign artwork campaign-art-7 bottom
+  Expected: less than or equal to 686.214294f
+  But was:  794.285767f
+", "(1058, 844) scale=0.9 page=Campaign ::   (1058, 844) scale=0.9 page=Campaign text outside owner card-detail [После предыдущей смены] / campaign-scroll bottom
+  Expected: less than or equal to 891.611145f
+  But was:  925.555603f
+", "(1058, 844) scale=1 page=Campaign ::   (1058, 844) scale=1 page=Campaign text card-title Холодный приём bottom
+  Expected: less than or equal to 844.5f
+  But was:  864.0f
+"... >
+]]></message>
+                  <stack-trace><![CDATA[at RHK.Tests.G4.CampaignPanelTests+<G4_UI_010_AllEightIllustratedScreensKeepControlsVisibleWithoutScrollingAtApprovedSizesAndScales>d__38.MoveNext () [0x003f2] in E:\Work\rush-hour-kitchen\game\Assets\Tests\G4\PlayMode\CampaignPanelTests.cs:465
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=51 target=Button/home#-1829667800 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=51 target=Button/home#-1829667800 related=null focus=Button/home#-1829667800 world=VisualElement/world-area#-208339384 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=53 target=Button/home#1349285376 related=null focus=null world=VisualElement/world-area#-208339384 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=55 target=Button/home#160793640 related=null focus=null world=VisualElement/world-area#-492261232 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=57 target=Button/home#1464263680 related=null focus=null world=VisualElement/world-area#-207507824 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=59 target=Button/home#2193920 related=null focus=null world=VisualElement/world-area#-581542620 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=59 target=Button/home#2193920 related=VisualElement/world-area#1935423340 focus=Button/home#2193920 world=VisualElement/world-area#1935423340 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=59 target=VisualElement/world-area#1935423340 related=Button/home#2193920 focus=Button/home#2193920 world=VisualElement/world-area#1935423340 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=61 target=Button/home#476025936 related=null focus=null world=VisualElement/world-area#1935423340 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=63 target=Button/home#1364815440 related=null focus=null world=VisualElement/world-area#-982669020 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=65 target=Button/home#-122125784 related=null focus=null world=VisualElement/world-area#1172596224 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=67 target=Button/home#-1653044656 related=null focus=null world=VisualElement/world-area#2145482020 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=67 target=Button/home#-1653044656 related=null focus=Button/home#-1653044656 world=VisualElement/world-area#1313871360 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=69 target=Button/home#649376808 related=null focus=null world=VisualElement/world-area#1313871360 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=71 target=Button/home#1221455912 related=null focus=null world=VisualElement/world-area#-1981722624 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=73 target=Button/home#1609470464 related=null focus=null world=VisualElement/world-area#-1953077104 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=75 target=Button/home#1145640016 related=null focus=null world=VisualElement/world-area#-1141838556 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=75 target=Button/home#1145640016 related=VisualElement/world-area#-970334940 focus=Button/home#1145640016 world=VisualElement/world-area#-970334940 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=75 target=VisualElement/world-area#-970334940 related=Button/home#1145640016 focus=Button/home#1145640016 world=VisualElement/world-area#-970334940 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=77 target=Button/home#1364815440 related=null focus=null world=VisualElement/world-area#-970334940 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=79 target=Button/home#1380767744 related=null focus=null world=VisualElement/world-area#-1185704448 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=81 target=Button/home#-265485312 related=null focus=null world=VisualElement/world-area#-127225492 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=83 target=Button/home#1492644904 related=null focus=null world=VisualElement/world-area#1381018768 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=83 target=Button/home#1492644904 related=null focus=Button/home#1492644904 world=VisualElement/world-area#709023084 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=85 target=Button/home#1338518608 related=null focus=null world=VisualElement/world-area#709023084 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=87 target=Button/home#798040616 related=null focus=null world=VisualElement/world-area#-907528852 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=89 target=Button/home#-940878296 related=null focus=null world=VisualElement/world-area#-1836443284 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=91 target=Button/home#649376808 related=null focus=null world=VisualElement/world-area#-807810560 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=91 target=Button/home#649376808 related=VisualElement/world-area#91402752 focus=Button/home#649376808 world=VisualElement/world-area#91402752 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=91 target=VisualElement/world-area#91402752 related=Button/home#649376808 focus=Button/home#649376808 world=VisualElement/world-area#91402752 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=93 target=Button/home#-82014128 related=null focus=null world=VisualElement/world-area#91402752 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=95 target=Button/home#-1736777728 related=null focus=null world=VisualElement/world-area#-678351508 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=97 target=Button/home#54510632 related=null focus=null world=VisualElement/world-area#-357003192 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=99 target=Button/home#-422949888 related=null focus=null world=VisualElement/world-area#967479660 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=99 target=Button/home#-422949888 related=null focus=Button/home#-422949888 world=VisualElement/world-area#-1085398456 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=101 target=Button/home#1816388096 related=null focus=null world=VisualElement/world-area#-1085398456 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=103 target=Button/home#1364815440 related=null focus=null world=VisualElement/world-area#851901000 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=105 target=Button/home#1380767744 related=null focus=null world=VisualElement/world-area#-762341888 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=107 target=Button/home#1700513280 related=null focus=null world=VisualElement/world-area#-1148383452 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=107 target=Button/home#1700513280 related=VisualElement/world-area#-901690224 focus=Button/home#1700513280 world=VisualElement/world-area#-901690224 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=107 target=VisualElement/world-area#-901690224 related=Button/home#1700513280 focus=Button/home#1700513280 world=VisualElement/world-area#-901690224 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=109 target=Button/home#353606224 related=null focus=null world=VisualElement/world-area#-901690224 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=111 target=Button/home#-82014128 related=null focus=null world=VisualElement/world-area#1108450596 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=113 target=Button/home#1816388096 related=null focus=null world=VisualElement/world-area#-809519252 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=115 target=Button/home#895720528 related=null focus=null world=VisualElement/world-area#1952846848 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=115 target=Button/home#895720528 related=null focus=Button/home#895720528 world=VisualElement/world-area#-1510562524 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=117 target=Button/home#649376808 related=null focus=null world=VisualElement/world-area#-1510562524 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=119 target=Button/home#-640344064 related=null focus=null world=VisualElement/world-area#1108450596 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=121 target=Button/home#1349285376 related=null focus=null world=VisualElement/world-area#1493331528 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=123 target=Button/home#-940878296 related=null focus=null world=VisualElement/world-area#1952846848 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=123 target=Button/home#-940878296 related=VisualElement/world-area#576601892 focus=Button/home#-940878296 world=VisualElement/world-area#576601892 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=123 target=VisualElement/world-area#576601892 related=Button/home#-940878296 focus=Button/home#-940878296 world=VisualElement/world-area#576601892 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=125 target=Button/home#1379039232 related=null focus=null world=VisualElement/world-area#576601892 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=127 target=Button/home#649376808 related=null focus=null world=VisualElement/world-area#758001516 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=129 target=Button/home#1552099880 related=null focus=null world=VisualElement/world-area#1108450596 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=131 target=Button/home#1989382736 related=null focus=null world=VisualElement/world-area#-947831808 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=131 target=Button/home#1989382736 related=null focus=Button/home#1989382736 world=VisualElement/world-area#-1918757888 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=133 target=Button/home#-82014128 related=null focus=null world=VisualElement/world-area#-1918757888 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=135 target=Button/home#967696976 related=null focus=null world=VisualElement/world-area#655406736 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=137 target=Button/home#-2109433344 related=null focus=null world=VisualElement/world-area#-655564436 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=139 target=Button/home#1454143016 related=null focus=null world=VisualElement/world-area#1000723456 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=139 target=Button/home#1454143016 related=VisualElement/world-area#1108450596 focus=Button/home#1454143016 world=VisualElement/world-area#1108450596 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=139 target=VisualElement/world-area#1108450596 related=Button/home#1454143016 focus=Button/home#1454143016 world=VisualElement/world-area#1108450596 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=141 target=Button/home#1379039232 related=null focus=null world=VisualElement/world-area#1108450596 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=143 target=Button/home#1674572328 related=null focus=null world=VisualElement/world-area#-2010856304 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=145 target=Button/home#-1904956336 related=null focus=null world=VisualElement/world-area#1165649260 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=147 target=Button/home#-1889004032 related=null focus=null world=VisualElement/world-area#222663312 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=147 target=Button/home#-1889004032 related=null focus=Button/home#-1889004032 world=VisualElement/world-area#1952846848 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=149 target=Button/home#943181392 related=null focus=null world=VisualElement/world-area#1952846848 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=151 target=Button/home#1084153384 related=null focus=null world=VisualElement/world-area#-541840020 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=153 target=Button/home#-724456920 related=null focus=null world=VisualElement/world-area#-855535104 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=155 target=Button/home#273145424 related=null focus=null world=VisualElement/world-area#764388204 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=155 target=Button/home#273145424 related=VisualElement/world-area#1499802988 focus=Button/home#273145424 world=VisualElement/world-area#1499802988 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=155 target=VisualElement/world-area#1499802988 related=Button/home#273145424 focus=Button/home#273145424 world=VisualElement/world-area#1499802988 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=157 target=Button/home#792683600 related=null focus=null world=VisualElement/world-area#1499802988 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=159 target=Button/home#-442174464 related=null focus=null world=VisualElement/world-area#-1649099120 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=161 target=Button/home#-83557888 related=null focus=null world=VisualElement/world-area#430867308 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=163 target=Button/home#-1889004032 related=null focus=null world=VisualElement/world-area#167298192 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=163 target=Button/home#-1889004032 related=null focus=Button/home#-1889004032 world=VisualElement/world-area#1952846848 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=165 target=Button/home#1086844416 related=null focus=null world=VisualElement/world-area#1952846848 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=167 target=Button/home#-1681425880 related=null focus=null world=VisualElement/world-area#386474056 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=169 target=Button/home#1674572328 related=null focus=null world=VisualElement/world-area#-377460956 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=171 target=Button/home#1737233920 related=null focus=null world=VisualElement/world-area#1108450596 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=171 target=Button/home#1737233920 related=VisualElement/world-area#-312134876 focus=Button/home#1737233920 world=VisualElement/world-area#-312134876 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=171 target=VisualElement/world-area#-312134876 related=Button/home#1737233920 focus=Button/home#1737233920 world=VisualElement/world-area#-312134876 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=173 target=Button/home#-424889344 related=null focus=null world=VisualElement/world-area#-312134876 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=175 target=Button/home#943181392 related=null focus=null world=VisualElement/world-area#-973244344 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=177 target=Button/home#-1056265216 related=null focus=null world=VisualElement/world-area#1124218148 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=179 target=Button/home#1454261760 related=null focus=null world=VisualElement/world-area#-1604989368 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=179 target=Button/home#1454261760 related=null focus=Button/home#1454261760 world=VisualElement/world-area#-123187932 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=181 target=Button/home#1240799232 related=null focus=null world=VisualElement/world-area#-123187932 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=183 target=Button/home#-2109433344 related=null focus=null world=VisualElement/world-area#-1739739868 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=185 target=Button/home#722752080 related=null focus=null world=VisualElement/world-area#42496876 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=187 target=Button/home#-2064149424 related=null focus=null world=VisualElement/world-area#-1384507760 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=187 target=Button/home#-2064149424 related=VisualElement/world-area#-881547996 focus=Button/home#-2064149424 world=VisualElement/world-area#-881547996 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=187 target=VisualElement/world-area#-881547996 related=Button/home#-2064149424 focus=Button/home#-2064149424 world=VisualElement/world-area#-881547996 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=189 target=Button/home#-1441178624 related=null focus=null world=VisualElement/world-area#-881547996 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=191 target=Button/home#243629056 related=null focus=null world=VisualElement/world-area#-1490084500 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=193 target=Button/home#-2053554136 related=null focus=null world=VisualElement/world-area#-366826204 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=195 target=Button/home#630033488 related=null focus=null world=VisualElement/world-area#1670053156 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=195 target=Button/home#630033488 related=null focus=Button/home#630033488 world=VisualElement/world-area#-596129280 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=197 target=Button/home#-122125784 related=null focus=null world=VisualElement/world-area#-596129280 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=199 target=Button/home#573640192 related=null focus=null world=VisualElement/world-area#1907378176 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=201 target=Button/home#-1905167280 related=null focus=null world=VisualElement/world-area#-1304878080 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=203 target=Button/home#-1042674608 related=null focus=null world=VisualElement/world-area#344515144 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=203 target=Button/home#-1042674608 related=VisualElement/world-area#-1360592532 focus=Button/home#-1042674608 world=VisualElement/world-area#-1360592532 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=203 target=VisualElement/world-area#-1360592532 related=Button/home#-1042674608 focus=Button/home#-1042674608 world=VisualElement/world-area#-1360592532 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=205 target=Button/home#847190528 related=null focus=null world=VisualElement/world-area#-1360592532 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=207 target=Button/home#-1952179712 related=null focus=null world=VisualElement/world-area#774158480 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=209 target=Button/home#-1728029696 related=null focus=null world=VisualElement/world-area#1935054188 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=211 target=Button/home#1032179280 related=null focus=null world=VisualElement/world-area#-36307968 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=211 target=Button/home#1032179280 related=null focus=Button/home#1032179280 world=VisualElement/world-area#892078664 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=213 target=Button/home#-1406674392 related=null focus=null world=VisualElement/world-area#892078664 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=215 target=Button/home#-1911857112 related=null focus=null world=VisualElement/world-area#-528275604 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=217 target=Button/home#1651719248 related=null focus=null world=VisualElement/world-area#1825736484 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=219 target=Button/home#-1829984216 related=null focus=null world=VisualElement/world-area#-1745505940 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=219 target=Button/home#-1829984216 related=VisualElement/world-area#-221197532 focus=Button/home#-1829984216 world=VisualElement/world-area#-221197532 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=219 target=VisualElement/world-area#-221197532 related=Button/home#-1829984216 focus=Button/home#-1829984216 world=VisualElement/world-area#-221197532 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=221 target=Button/home#1989382736 related=null focus=null world=VisualElement/world-area#-221197532 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=223 target=Button/home#1104155728 related=null focus=null world=VisualElement/world-area#-458680760 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=225 target=Button/home#-1560088576 related=null focus=null world=VisualElement/world-area#-600767196 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=227 target=Button/home#1044766760 related=null focus=null world=VisualElement/world-area#417165384 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=227 target=Button/home#1044766760 related=null focus=Button/home#1044766760 world=VisualElement/world-area#-1343043292 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=229 target=Button/home#715548160 related=null focus=null world=VisualElement/world-area#-1343043292 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=231 target=Button/home#1674572328 related=null focus=null world=VisualElement/world-area#-1204961500 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=233 target=Button/home#-1180466176 related=null focus=null world=VisualElement/world-area#42496876 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=235 target=Button/home#85953536 related=null focus=null world=VisualElement/world-area#96641024 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=235 target=Button/home#85953536 related=VisualElement/world-area#2070470436 focus=Button/home#85953536 world=VisualElement/world-area#2070470436 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=235 target=VisualElement/world-area#2070470436 related=Button/home#85953536 focus=Button/home#85953536 world=VisualElement/world-area#2070470436 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=237 target=Button/home#-1728029696 related=null focus=null world=VisualElement/world-area#2070470436 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=239 target=Button/home#818980432 related=null focus=null world=VisualElement/world-area#-1646420920 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=241 target=Button/home#59920384 related=null focus=null world=VisualElement/world-area#-996157148 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=243 target=Button/home#-654449112 related=null focus=null world=VisualElement/world-area#-1702366136 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=243 target=Button/home#-654449112 related=null focus=Button/home#-654449112 world=VisualElement/world-area#935271204 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=245 target=Button/home#-638325680 related=null focus=null world=VisualElement/world-area#935271204 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=247 target=Button/home#726209104 related=null focus=null world=VisualElement/world-area#-2035338972 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=249 target=Button/home#1686619176 related=null focus=null world=VisualElement/world-area#144491300 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=251 target=Button/home#-577023448 related=null focus=null world=VisualElement/world-area#626781036 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=251 target=Button/home#-577023448 related=VisualElement/world-area#-1701165424 focus=Button/home#-577023448 world=VisualElement/world-area#-1701165424 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=251 target=VisualElement/world-area#-1701165424 related=Button/home#-577023448 focus=Button/home#-577023448 world=VisualElement/world-area#-1701165424 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=253 target=Button/home#2057454080 related=null focus=null world=VisualElement/world-area#-1701165424 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=255 target=Button/home#-2050374064 related=null focus=null world=VisualElement/world-area#1792030720 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=257 target=Button/home#1203709440 related=null focus=null world=VisualElement/world-area#-150982512 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=259 target=Button/home#1328200272 related=null focus=null world=VisualElement/world-area#516177408 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=259 target=Button/home#1328200272 related=null focus=Button/home#1328200272 world=VisualElement/world-area#-1593048432 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=261 target=Button/home#57703976 related=null focus=null world=VisualElement/world-area#-1593048432 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=263 target=Button/home#1104155728 related=null focus=null world=VisualElement/world-area#263157392 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=265 target=Button/home#1569240064 related=null focus=null world=VisualElement/world-area#-1000194708 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=267 target=Button/home#291895376 related=null focus=null world=VisualElement/world-area#1575025516 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=267 target=Button/home#291895376 related=VisualElement/world-area#1960486544 focus=Button/home#291895376 world=VisualElement/world-area#1960486544 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=267 target=VisualElement/world-area#1960486544 related=Button/home#291895376 focus=Button/home#291895376 world=VisualElement/world-area#1960486544 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=269 target=Button/home#2073102888 related=null focus=null world=VisualElement/world-area#1960486544 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=271 target=Button/home#-52471216 related=null focus=null world=VisualElement/world-area#-89356436 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=273 target=Button/home#-1854011904 related=null focus=null world=VisualElement/world-area#737965640 modal=False capture=False keyboardFrame=-1 page=Campaign
+RHK_PANEL_FOCUS_IN frame=275 target=Button/home#1426051664 related=null focus=null world=VisualElement/world-area#1737359212 modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=275 target=Button/home#1426051664 related=null focus=Button/home#1426051664 world=VisualElement/world-area#-516196280 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=277 target=Button/home#894321704 related=null focus=null world=VisualElement/world-area#-516196280 modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=279 target=Button/home#420265472 related=null focus=null world=VisualElement/world-area#409261128 modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=281 target=Button/home#122674176 related=null focus=null world=VisualElement/world-area#1194433608 modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=283 target=Button/home#925474384 related=null focus=null world=VisualElement/world-area#-1809967984 modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=283 target=Button/home#925474384 related=VisualElement/world-area#526812160 focus=Button/home#925474384 world=VisualElement/world-area#526812160 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=283 target=VisualElement/world-area#526812160 related=Button/home#925474384 focus=Button/home#925474384 world=VisualElement/world-area#526812160 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=285 target=Button/home#1321141288 related=null focus=null world=VisualElement/world-area#526812160 modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=287 target=Button/home#589750352 related=null focus=null world=VisualElement/world-area#-1496998108 modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=289 target=Button/home#239789608 related=null focus=null world=VisualElement/world-area#1357980672 modal=False capture=False keyboardFrame=-1 page=Campaign
+]]></output>
+              </test-case>
+              <test-case id="1092" name="G4_UI_012_AllCampaignScheduleBoundOrdersRemainVisibleAndTheLastPriorityButtonIsReachable" fullname="RHK.Tests.G4.CampaignPanelTests.G4_UI_012_AllCampaignScheduleBoundOrdersRemainVisibleAndTheLastPriorityButtonIsReachable" methodname="G4_UI_012_AllCampaignScheduleBoundOrdersRemainVisibleAndTheLastPriorityButtonIsReachable" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="1528847911" result="Failed" start-time="2026-12-09 18:55:36Z" end-time="2026-12-09 18:55:36Z" duration="0.032725" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  String lengths are both 10. Strings differ at index 0.
+  Expected: "9 в работе"
+  But was:  "Ожидают: 9"
+  -----------^
+]]></message>
+                  <stack-trace><![CDATA[at RHK.Tests.G4.CampaignPanelTests+<G4_UI_012_AllCampaignScheduleBoundOrdersRemainVisibleAndTheLastPriorityButtonIsReachable>d__44.MoveNext () [0x00098] in E:\Work\rush-hour-kitchen\game\Assets\Tests\G4\PlayMode\CampaignPanelTests.cs:628
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=295 target=Button/home#-747022768 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=295 target=Button/home#-747022768 related=VisualElement/world-area#-1545112504 focus=Button/home#-747022768 world=VisualElement/world-area#-1545112504 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=295 target=VisualElement/world-area#-1545112504 related=Button/home#-747022768 focus=Button/home#-747022768 world=VisualElement/world-area#-1545112504 modal=False capture=True keyboardFrame=-1 page=Service
+]]></output>
+              </test-case>
+              <test-case id="1099" name="InShiftLessonHighlightsRealControlsAndKeepsKitchenAccessibleWithoutPopup" fullname="RHK.Tests.G4.CampaignPanelTests.InShiftLessonHighlightsRealControlsAndKeepsKitchenAccessibleWithoutPopup" methodname="InShiftLessonHighlightsRealControlsAndKeepsKitchenAccessibleWithoutPopup" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="716044001" result="Failed" start-time="2026-12-09 18:55:36Z" end-time="2026-12-09 18:55:36Z" duration="0.278652" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: 1
+  But was:  0
+]]></message>
+                  <stack-trace><![CDATA[at RHK.Tests.G4.CampaignPanelTests+<InShiftLessonHighlightsRealControlsAndKeepsKitchenAccessibleWithoutPopup>d__52.MoveNext () [0x004e6] in E:\Work\rush-hour-kitchen\game\Assets\Tests\G4\PlayMode\CampaignPanelTests.cs:774
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=299 target=Button/home#892263504 related=null focus=null world=null modal=True capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=299 target=Button/home#892263504 related=VisualElement/world-area#-1494953180 focus=Button/home#892263504 world=VisualElement/world-area#-1494953180 modal=True capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=299 target=VisualElement/world-area#-1494953180 related=Button/home#892263504 focus=Button/home#892263504 world=VisualElement/world-area#-1494953180 modal=True capture=True keyboardFrame=-1 page=Service
+]]></output>
+              </test-case>
+              <test-case id="1110" name="MissingShiftResourcesDoNotMislabelAValidStationPositionAndWarningsStayVisible" fullname="RHK.Tests.G4.CampaignPanelTests.MissingShiftResourcesDoNotMislabelAValidStationPositionAndWarningsStayVisible" methodname="MissingShiftResourcesDoNotMislabelAValidStationPositionAndWarningsStayVisible" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="958711489" result="Failed" start-time="2026-12-09 18:55:36Z" end-time="2026-12-09 18:55:36Z" duration="0.240318" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  readiness warnings inside inspector bottom
+  Expected: less than or equal to 494.5f
+  But was:  502.0f
+]]></message>
+                  <stack-trace><![CDATA[at RHK.Tests.G4.CampaignPanelTests.Contained (UnityEngine.Rect item, UnityEngine.Rect container, System.String context) [0x0009d] in E:\Work\rush-hour-kitchen\game\Assets\Tests\G4\PlayMode\CampaignPanelTests.cs:838
+at RHK.Tests.G4.CampaignPanelTests+<MissingShiftResourcesDoNotMislabelAValidStationPositionAndWarningsStayVisible>d__70.MoveNext () [0x001b3] in E:\Work\rush-hour-kitchen\game\Assets\Tests\G4\PlayMode\CampaignPanelTests.cs:1102
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=306 target=Button/home#-141680048 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Kitchen
+]]></output>
+              </test-case>
+              <test-case id="1107" name="NarrowEmbeddedViewportPreservesAllScreensAndRestoresPreferredScaleAfterResize" fullname="RHK.Tests.G4.CampaignPanelTests.NarrowEmbeddedViewportPreservesAllScreensAndRestoresPreferredScaleAfterResize" methodname="NarrowEmbeddedViewportPreservesAllScreensAndRestoresPreferredScaleAfterResize" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="1977451739" result="Failed" start-time="2026-12-09 18:55:36Z" end-time="2026-12-09 18:55:38Z" duration="2.063138" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  (713, 718) scale=0.7311035 page=Campaign must not require vertical scrolling
+  Expected: less than or equal to 840.326416f
+  But was:  852.136597f
+]]></message>
+                  <stack-trace><![CDATA[at RHK.Tests.G4.CampaignPanelTests.ValidateReferenceScreen (UnityEngine.Vector2Int size, System.Single uiScale, RHK.Application.Contracts.GamePage page) [0x0101a] in E:\Work\rush-hour-kitchen\game\Assets\Tests\G4\PlayMode\CampaignPanelTests.cs:565
+at RHK.Tests.G4.CampaignPanelTests+<NarrowEmbeddedViewportPreservesAllScreensAndRestoresPreferredScaleAfterResize>d__67.MoveNext () [0x0030a] in E:\Work\rush-hour-kitchen\game\Assets\Tests\G4\PlayMode\CampaignPanelTests.cs:1059
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=312 target=Button/home#811710504 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_OUT frame=312 target=Button/home#811710504 related=null focus=Button/home#811710504 world=VisualElement/world-area#-27929088 modal=False capture=True keyboardFrame=-1 page=MainMenu
+RHK_PANEL_FOCUS_IN frame=315 target=Button/home#-258703280 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Menu
+RHK_PANEL_FOCUS_IN frame=318 target=Button/home#923930624 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Shopping
+RHK_PANEL_FOCUS_IN frame=321 target=Button/home#1091897936 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Kitchen
+RHK_PANEL_FOCUS_IN frame=324 target=Button/home#-316680152 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=324 target=Button/home#-316680152 related=VisualElement/world-area#1562293100 focus=Button/home#-316680152 world=VisualElement/world-area#1562293100 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=324 target=VisualElement/world-area#1562293100 related=Button/home#-316680152 focus=Button/home#-316680152 world=VisualElement/world-area#1562293100 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=327 target=Button/home#1213856296 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Results
+RHK_PANEL_FOCUS_IN frame=330 target=Button/home#96641024 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Upgrades
+RHK_PANEL_FOCUS_IN frame=333 target=Button/home#-1978331608 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Campaign
+]]></output>
+              </test-case>
+              <test-case id="1112" name="ServiceExplainsObservationAndNewOrderStopListWithoutIdlePopup" fullname="RHK.Tests.G4.CampaignPanelTests.ServiceExplainsObservationAndNewOrderStopListWithoutIdlePopup" methodname="ServiceExplainsObservationAndNewOrderStopListWithoutIdlePopup" classname="RHK.Tests.G4.CampaignPanelTests" runstate="Runnable" seed="1482007035" result="Failed" start-time="2026-12-09 18:55:38Z" end-time="2026-12-09 18:55:39Z" duration="0.255906" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected string length 22 but was 24. Strings differ at index 10.
+  Expected: "Салат\nОстановить приём"
+  But was:  "Салат\nОстаток уточняется"
+  ----------------------^
+]]></message>
+                  <stack-trace><![CDATA[at RHK.Tests.G4.CampaignPanelTests+<ServiceExplainsObservationAndNewOrderStopListWithoutIdlePopup>d__75.MoveNext () [0x0013c] in E:\Work\rush-hour-kitchen\game\Assets\Tests\G4\PlayMode\CampaignPanelTests.cs:1157
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[RHK_PANEL_FOCUS_IN frame=340 target=Button/home#-1319312816 related=null focus=null world=null modal=False capture=False keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_OUT frame=340 target=Button/home#-1319312816 related=VisualElement/world-area#1888701220 focus=Button/home#-1319312816 world=VisualElement/world-area#1888701220 modal=False capture=True keyboardFrame=-1 page=Service
+RHK_PANEL_FOCUS_IN frame=340 target=VisualElement/world-area#1888701220 related=Button/home#-1319312816 focus=Button/home#-1319312816 world=VisualElement/world-area#1888701220 modal=False capture=True keyboardFrame=-1 page=Service
+Saving results to: E:/Work/rush-hour-kitchen/work/playtest-clarity/baseline-failures.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
