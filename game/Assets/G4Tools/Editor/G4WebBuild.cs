@@ -26,6 +26,7 @@ namespace RHK.G4.Editor
         public static void BuildManualLinear()=>BuildTo("../work/manual-linear-web","../experiments/manual-orders/results/build-linear.json",false,true);
         public static void BuildDisplayRelease()=>BuildTo("../work/display-release-web","../outputs/FULLSCREEN-RETINA-QA/web-build-report.json",false,true);
         public static void BuildCampaignExtension()=>BuildTo("../work/campaign-extension-web","../outputs/CAMPAIGN-EXTENSION-QA/web-build-report.json",false,true);
+        public static void BuildResultsViewportRelease()=>BuildTo("../work/results-viewport-web","../outputs/RESULTS-VIEWPORT-QA/web-build-report.json",false,true);
         private static void BuildTo(string destinationPath,string reportPath,bool storageFaultHarness,bool linear=false)
         {
             const string scene = "Assets/RushHourKitchen/Scenes/G4Kitchen.unity";

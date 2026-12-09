@@ -254,7 +254,10 @@ namespace RHK.UI
             // Explicit vertical hero + non-wrapping column row avoids intrinsic
             // flex-wrap placing a report below the full-height hero line.
             var layout=new VisualElement {name="result-reference-layout"};layout.AddToClassList("result-reference-layout");content.Add(layout);layout.Add(hero);
-            var columnRow=new VisualElement {name="result-columns"};columnRow.AddToClassList("result-columns");layout.Add(columnRow);columnRow.Add(finance);columnRow.Add(analysis);
+            layout.style.flexGrow=1;layout.style.flexBasis=0;layout.style.flexShrink=1;layout.style.minHeight=0;hero.style.flexShrink=0;
+            var reportScroll=new ScrollView(ScrollViewMode.Vertical){name="result-report-scroll"};reportScroll.style.flexGrow=1;reportScroll.style.flexBasis=0;reportScroll.style.flexShrink=1;reportScroll.style.minHeight=0;
+            reportScroll.horizontalScrollerVisibility=ScrollerVisibility.Hidden;StyleOrderScroller(reportScroll);layout.Add(reportScroll);
+            var columnRow=new VisualElement {name="result-columns"};columnRow.AddToClassList("result-columns");columnRow.style.flexShrink=0;reportScroll.Add(columnRow);columnRow.Add(finance);columnRow.Add(analysis);
             finance.Clear();analysis.Clear();Text(finance,localization.Text("text.92bec875e11b"),"card-title");
             int delivered=result?.Delivered??state.Shift.Delivered,lost=result?.Lost??state.Shift.Lost,missed=result?.Missed??state.Shift.Missed;
             void MoneyRow(string id,string key,string title,string value,bool total=false)
@@ -269,7 +272,7 @@ namespace RHK.UI
             {Text(analysis,localization.Text("text.11b6f165f349", metric.Item1, metric.Item2/10f),"card-detail");var bar=new ProgressBar {lowValue=0,highValue=100,value=sum>0?100f*metric.Item2/sum:0};bar.AddToClassList("forecast-bar");analysis.Add(bar);}
             Text(analysis,localization.Text("text.7f6c348d02f9"),"card-detail");
             var previous=state.Campaign?.PreviousAttempt;if(previous!=null)Text(analysis,localization.Text("text.77c76462c64b", previous.Delivered, previous.Money),"notice");else if(state.PreviousAttempt!=null)Text(analysis,localization.Text("text.77c76462c64b", state.PreviousAttempt.Delivered, state.PreviousAttempt.Money),"notice");
-            Text(analysis,localization.Text("text.7e2a632d0153"),"notice");LocalFooter(layout);var retry=actions.Q<Button>("retry-shift");if(retry!=null)retry.AddToClassList("footer-back");
+            Text(analysis,localization.Text("text.7e2a632d0153"),"notice");LocalFooter(layout);actions.parent.style.flexShrink=0;var retry=actions.Q<Button>("retry-shift");if(retry!=null)retry.AddToClassList("footer-back");
         }
         private void UpdateReferencePresentation(GameSnapshot state)
         {

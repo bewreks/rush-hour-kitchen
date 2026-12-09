@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-09",
+  "scope": "results viewport and footer; tutorial and queue redesign remain proposals",
+  "baselineReproduced": true,
+  "baselineViewport": [
+    1920,
+    940
+  ],
+  "baselineRetryBottom": 1101,
+  "viewportMatrix": [
+    [
+      1920,
+      940
+    ],
+    [
+      1920,
+      901
+    ],
+    [
+      1920,
+      900
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      800,
+      600
+    ],
+    [
+      844,
+      390
+    ]
+  ],
+  "preferredScales": [
+    1,
+    1.05
+  ],
+  "fullReportWithAfterHoursAndDemandBreakdown": true,
+  "successFooterHitTest": true,
+  "lastMoneyRowReachableByScroll": true,
+  "failedAndFinalRetryHitTestAndDispatch": true,
+  "tests": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0
+  },
+  "gameplayAndProgressionChanged": false,
+  "browserFullPlaythrough": false
+}
