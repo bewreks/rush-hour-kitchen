@@ -53,6 +53,7 @@ namespace RHK.Input
             var point=pointer.ReadValue<Vector2>();bool overUI=gate.IsPointerOverUI(point.x,point.y),modal=gate.IsModalOpen;
             bool dragOwnedThisFrame=dragging;
             bool inside=world.TryGetCell(point.x,point.y,out var cell);
+            bool projected=world.TryProjectFloorCell(point.x,point.y,out var dragCell);
             var snapshot=session.Snapshot;
             bool playfieldPage=snapshot.Page==GamePage.Kitchen||snapshot.Page==GamePage.Service;
             if(modal){CancelGesture();return;}
@@ -66,7 +67,7 @@ namespace RHK.Input
             }
             if(cursorPlacement)
             {
-                HandleCursorPlacement(snapshot,point,inside,cell,overUI);camera.Navigate(0,0,0);return;
+                HandleCursorPlacement(snapshot,point,warehousePlacement?inside:projected,warehousePlacement?cell:dragCell,overUI);camera.Navigate(0,0,0);return;
             }
             string picked=playfieldPage&&left.WasPressedThisFrame()&&!overUI?world.PickStation(point.x,point.y):null;
             if(playfieldPage&&left.WasPressedThisFrame()&&!overUI&&(inside||picked!=null))
@@ -74,9 +75,9 @@ namespace RHK.Input
                 gate.FocusWorld();
                 if(picked!=null)session.Execute(new GameAction(GameActionKind.SelectStation,picked));
                 var selected=snapshot.Shift.Stations.FirstOrDefault(s=>s.Id==(picked??snapshot.SelectedStationId));
-                if(snapshot.Page==GamePage.Kitchen&&selected!=null&&!selected.IsFixed)
+                if(snapshot.Page==GamePage.Kitchen&&selected!=null&&!selected.IsFixed&&projected)
                 {
-                    dragging=true;dragOwnedThisFrame=true;dragStation=selected.Id;pressPoint=point;moved=picked==null;offset=picked==null?new Cell(0,0):new Cell(cell.X-selected.Anchor.X,cell.Y-selected.Anchor.Y);previewRotation=selected.Rotation;previewAnchor=selected.Anchor;gate.SetDragState(true);panning=false;
+                    dragging=true;dragOwnedThisFrame=true;dragStation=selected.Id;pressPoint=point;moved=picked==null;offset=picked==null?new Cell(0,0):new Cell(dragCell.X-selected.Anchor.X,dragCell.Y-selected.Anchor.Y);previewRotation=selected.Rotation;previewAnchor=selected.Anchor;gate.SetDragState(true);panning=false;
                     audio?.Play("station-pick");
                 }
             }
@@ -84,16 +85,16 @@ namespace RHK.Input
             {
                 world.SetPlacementTarget(dragStation,previewRotation);
                 if((point-pressPoint).sqrMagnitude>16)moved=true;
-                if(inside&&!overUI){previewAnchor=new Cell(cell.X-offset.X,cell.Y-offset.Y);ShowPreview(session.PreviewPlacement(dragStation,previewAnchor,previewRotation));}
+                if(projected&&!overUI){previewAnchor=new Cell(dragCell.X-offset.X,dragCell.Y-offset.Y);ShowPreview(session.PreviewPlacement(dragStation,previewAnchor,previewRotation));}
                 else {world.ClearPreview();lastPreview=null;placementUi?.ShowPlacementPreview(new PlacementPreview(null,false,localization.Text("text.65987ecb6d6f")));}
                 if(left.WasReleasedThisFrame())
                 {
-                    if(moved&&inside&&!overUI&&lastPreview?.Allowed==false)
+                    if(moved&&projected&&!overUI&&lastPreview?.Allowed==false)
                     {
                         // Keep the denied ghost and let the player correct it without restarting the drag.
                         cursorPlacement=true;warehousePlacement=false;cursorPoint=point;cursorShift=default;audio?.Play("ui-denied");return;
                     }
-                    if(moved&&inside&&!overUI&&lastPreview?.Allowed==true)Commit(new GameAction(GameActionKind.PlaceStation,dragStation,value:lastPreview.Station.Rotation,anchor:lastPreview.Station.Anchor));
+                    if(moved&&projected&&!overUI&&lastPreview?.Allowed==true)Commit(new GameAction(GameActionKind.PlaceStation,dragStation,value:lastPreview.Station.Rotation,anchor:lastPreview.Station.Anchor));
                     CancelGesture(commitPending);
                 }
                 else if(!left.IsPressed())CancelGesture();

@@ -19,6 +19,9 @@ namespace RHK.UI
         {
             placementStatus.text=placementPreview!=null?(placementPreview.Allowed?localization.Text("text.e68b34b08a0a"): localization.Text("text.f11831f7e816", (placementPreview.Reason??localization.Text("text.e842ab577fdd")))):
                 EquipmentToPlaceId!=null?localization.Text("text.e49c08aefd69"):dragging?localization.Text("text.00de144c292a"):state.Shift.Stations.FirstOrDefault(s=>s.Id==state.SelectedStationId)?.IsFixed==true?localization.Text("text.98e43981f301"):localization.Text("text.86cc613553e9");
+            if(placementPreview?.Allowed==true)placementStatus.text="Место свободно. Проверьте путь повара.";
+            else if(placementPreview==null&&!dragging&&EquipmentToPlaceId==null&&state.Shift.Stations.Any(s=>s.Id==state.SelectedStationId&&!s.IsFixed))
+                placementStatus.text="Место свободно. Проверьте путь.";
             placementStatus.EnableInClassList("invalid",placementPreview!=null&&!placementPreview.Allowed);
             var pending=state.Equipment?.Owned.FirstOrDefault(i=>i.Id==EquipmentToPlaceId&&!i.IsDeployed);
             bool placing=dragging||pending!=null;

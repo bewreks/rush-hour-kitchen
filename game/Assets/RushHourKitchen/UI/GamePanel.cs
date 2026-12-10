@@ -481,7 +481,13 @@ namespace RHK.UI
         {if((reason&PauseReason.Tutorial)!=0)return localization.Text("text.00e9ad0bb1c3");if((reason&PauseReason.Settings)!=0)return localization.Text("text.e66b945a2d41");if((reason&PauseReason.Focus)!=0)return localization.Text("text.d831c030e3c6");return localization.Text("text.49e94329806c");}
         private string IssueText(PreparationIssue issue,GameSnapshot state)
         {
-            var id=(issue.EntityId??"").Split(':')[0];var station=state.Shift.Stations.FirstOrDefault(s=>s.Id==id);var recipe=state.Recipes.FirstOrDefault(r=>r.Id==id);string name=station!=null?StationDisplayName(state,station):recipe?.Name??localization.Text("text.d67b5585e188");
+            var ids=(issue.EntityId??"").Split(':');var station=state.Shift.Stations.FirstOrDefault(s=>ids.Contains(s.Id));var recipe=state.Recipes.FirstOrDefault(r=>ids.Contains(r.Id));string name=station!=null?StationDisplayName(state,station):recipe?.Name??"Рабочая цепочка";
+            if(issue.Failure==FailureCode.Unreachable)
+            {
+                if(station!=null)return "Нет пути: «"+name+"» · подход "+(station.Access.X+1)+", "+(station.Access.Y+1)+".";
+                if(recipe!=null)return "Нет пути: «"+recipe.Name+"» · "+string.Join(" → ",new[]{"Холодильник"}.Concat(recipe.Stations.Select(StationName)).Concat(new[]{"Выдача"}))+".";
+                return "Нет доступной цепочки до выдачи. Проверьте проходы к рабочим сторонам станций.";
+            }
             switch(issue.Failure){case FailureCode.InvalidCrew:return localization.Text("text.b357922e80a8");case FailureCode.InvalidMenu:return localization.Text("text.dfccb65ce5e7");case FailureCode.InsufficientStock:return localization.Text("text.5a72adf8499b");case FailureCode.MissingSkill:return localization.Text("text.46b364435752", name);case FailureCode.Unreachable:return localization.Text("text.9c7dd4f17cbe", name);case FailureCode.InvalidPlacement:return localization.Text("text.77d74be43edd", name);default:return localization.Text("text.bf83b3e8daff");}
         }
         private sealed class AudioProgress:IProgress<float?> {private readonly IProgress<LoadProgress> target;public AudioProgress(IProgress<LoadProgress> target){this.target=target;}public void Report(float? value)=>target.Report(new LoadProgress(value));}

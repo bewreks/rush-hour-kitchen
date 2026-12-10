@@ -114,7 +114,7 @@ namespace RHK.Tests.G4
         {
             public Cell Cell=new Cell(4,4);public bool Preview;
             public void SetPlacementTarget(string stationId,int rotation){}
-            public bool TryGetCell(float x,float y,out Cell cell){cell=Cell;return true;}public string PickStation(float x,float y)=>"prep";
+            public bool TryGetCell(float x,float y,out Cell cell){cell=Cell;return true;}public bool TryProjectFloorCell(float x,float y,out Cell cell){cell=Cell;return true;}public string PickStation(float x,float y)=>"prep";
             public void ShowPreview(PlacementPreview preview){Preview=true;}public void ClearPreview(){Preview=false;}
         }
         private sealed class CameraSpy : ICameraNavigation {public Vector3 Last;public void Navigate(float x,float y,float zoom){Last=new Vector3(x,y,zoom);}}

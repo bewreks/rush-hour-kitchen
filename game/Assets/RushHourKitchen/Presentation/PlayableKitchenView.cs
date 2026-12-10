@@ -157,7 +157,7 @@ namespace RHK.Presentation
             {
                 gridKey=key;var chosen=previewStation??placementTargetShape??snapshot.Shift.Stations.FirstOrDefault(s=>s.Id==snapshot.SelectedStationId);
                 var options=chosen!=null&&!chosen.IsFixed?PlacementHighlight.ValidPlacements(width,height,anchor=>session.PreviewPlacement(chosen.Id,anchor,chosen.Rotation)):Array.Empty<StationPlacement>();
-                var primary=(previewStation==null?options:options.OrderBy(s=>Math.Abs(s.Anchor.X-previewStation.Anchor.X)+Math.Abs(s.Anchor.Y-previewStation.Anchor.Y)).ToArray()).FirstOrDefault();
+                var primary=options.OrderBy(s=>Math.Abs(s.Anchor.X-chosen.Anchor.X)+Math.Abs(s.Anchor.Y-chosen.Anchor.Y)).FirstOrDefault();
                 var allowed=new HashSet<Cell>();foreach(var option in options)allowed.UnionWith(PlacementHighlight.Footprint(option));
                 // Authored tutorial slots are discrete alternatives, not one larger station.
                 // Free-layout rooms retain their continuous coverage without a tangle of overlapping outlines.
@@ -174,7 +174,6 @@ namespace RHK.Presentation
             foreach(var assignment in snapshot.Shift.CrewAssignments)
             {
                 var option=snapshot.Crew.First(c=>c.Id==assignment.ChefId);string modelId=option.ModelId;
-                if(option.Specialization==RHK.Staff.Contracts.ChefSkill.Universal&&assignment.ChefId==snapshot.Shift.CrewAssignments.Last().ChefId)modelId="chef-cook";
                 if(!chefs.TryGetValue(assignment.ChefId,out var instance)||chefModels[assignment.ChefId]!=modelId)
                 {
                     if(instance!=null)UnityEngine.Object.Destroy(instance);
@@ -216,10 +215,12 @@ namespace RHK.Presentation
             if(selectedTask!=null)pathLine.SetPositions(selectedTask.Path.Select(c=>KitchenCoordinateMapper.CellCenter(c)+Vector3.up*.045f).ToArray());
         }
         public bool TryGetCell(float screenX,float screenY,out Cell cell)
+            =>TryProjectFloorCell(screenX,screenY,out cell)&&current.Layout.Inside(cell);
+        public bool TryProjectFloorCell(float screenX,float screenY,out Cell cell)
         {
             cell=default;if(disposed||current==null||current.Page!=GamePage.Kitchen&&current.Page!=GamePage.Service||!camera.pixelRect.Contains(new Vector2(screenX,screenY)))return false;
             var plane=new Plane(Vector3.up,Vector3.zero);var ray=camera.ScreenPointToRay(new Vector3(screenX,screenY));if(!plane.Raycast(ray,out var distance))return false;
-            cell=KitchenCoordinateMapper.WorldToCell(ray.GetPoint(distance));return current.Layout.Inside(cell);
+            cell=KitchenCoordinateMapper.WorldToCell(ray.GetPoint(distance));return true;
         }
         public string PickStation(float screenX,float screenY)
         {

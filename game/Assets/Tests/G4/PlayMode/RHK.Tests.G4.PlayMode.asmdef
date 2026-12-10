@@ -8,6 +8,7 @@
     "RHK.Campaign.Contracts",
     "RHK.Kitchen.Contracts",
     "RHK.Orders.Contracts",
+    "RHK.Orders",
     "RHK.Staff.Contracts",
     "RHK.Economy.Contracts",
     "RHK.Persistence",

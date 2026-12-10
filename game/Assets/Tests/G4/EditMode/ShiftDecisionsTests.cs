@@ -13,7 +13,7 @@ namespace RHK.Tests.G4
 {
  public sealed class ShiftDecisionsTests
  {
-  [TestCase(1,0,true)] [TestCase(1,99,true)] [TestCase(1,100,false)] [TestCase(1,749,false)] [TestCase(1,750,true)] [TestCase(2,149,false)] [TestCase(2,150,true)] [TestCase(2,399,true)] [TestCase(2,400,false)] [TestCase(6,849,false)] [TestCase(6,850,true)]
+  [TestCase(1,0,true)] [TestCase(1,99,true)] [TestCase(1,100,false)] [TestCase(1,649,false)] [TestCase(1,650,true)] [TestCase(2,149,false)] [TestCase(2,150,true)] [TestCase(2,399,true)] [TestCase(2,400,false)] [TestCase(6,849,false)] [TestCase(6,850,true)]
   public void WarningChangesAtExactPublicBoundary(int shift,int tick,bool warning)
   {Assert.That(CampaignScenarios.Outlook(shift,tick).IsWarning,Is.EqualTo(warning));}
   [Test] public void LastPhaseIsACompletionPeriodAndSixthWaveBiasChanges()
@@ -33,23 +33,44 @@ namespace RHK.Tests.G4
    using(var sim=Create(new[]{new DemandRequest(1,1,"salad"),new DemandRequest(2,2,"burger"),new DemandRequest(3,3,"salad"),new DemandRequest(4,4,"salad")}))
    {
     Start(sim);sim.Step();Assert.That(sim.Snapshot.Orders.Count,Is.EqualTo(1));
-    Assert.That(sim.Execute(new ShiftCommand(1,2,ShiftCommandKind.SetRecipeClosed,"salad",true)).Succeeded,Is.True);
+    Assert.That(sim.Execute(new ShiftCommand(1,2,ShiftCommandKind.AssignOrder,"1",chefId:"anya")).Succeeded,Is.True);
+    Assert.That(sim.Execute(new ShiftCommand(1,3,ShiftCommandKind.SetRecipeClosed,"salad",true)).Succeeded,Is.True);
     sim.Step();sim.Step();Assert.That(sim.Snapshot.Orders.Select(o=>o.Id),Is.EquivalentTo(new long[]{1,2}));Assert.That(sim.Snapshot.StopListDeclined,Is.EqualTo(1));
-    sim.Execute(new ShiftCommand(1,3,ShiftCommandKind.SetRecipeClosed,"salad",false));sim.Step();Assert.That(sim.Snapshot.Orders.Select(o=>o.Id),Is.EquivalentTo(new long[]{1,2,4}));
+    sim.Execute(new ShiftCommand(1,4,ShiftCommandKind.SetRecipeClosed,"salad",false));sim.Step();Assert.That(sim.Snapshot.Orders.Select(o=>o.Id),Is.EquivalentTo(new long[]{1,2,4}));
     while(sim.CanAdvance)sim.Step();Assert.That(sim.Snapshot.Orders.Single(o=>o.Id==1).Status,Is.EqualTo(OrderStatus.Delivered));
     Assert.That(sim.Snapshot.Events.Count(e=>e.Kind==SimulationEventKind.StopListDeclined&&e.OrderId==3),Is.EqualTo(1));Assert.That(sim.Snapshot.OtherMissed,Is.Zero);
     Assert.That(sim.Snapshot.Fines,Is.EqualTo(sim.Snapshot.Lost*2));Assert.That(sim.Snapshot.Delivered+sim.Snapshot.Lost+sim.Snapshot.Missed,Is.EqualTo(4));
     using(var retry=sim.Retry(2)){Assert.That(retry.Snapshot.ClosedRecipes,Is.Empty);Assert.That(retry.Snapshot.StopListDeclined,Is.Zero);Assert.That(retry.Snapshot.DemandVersion,Is.EqualTo(CampaignScenarios.Version));}
    }
   }
-  [Test] public void PriorityChangesTheNextAvailableClaimWithoutPreemptingTheOwnedTask()
+  [TestCase(GuestPreference.Exact)][TestCase(GuestPreference.Hot)][TestCase(GuestPreference.Cold)]
+  public void ClosingEntireMenuRejectsNextArrivalWithoutReservationOrPenaltyAndReopeningAcceptsOnlyFuture(GuestPreference preference)
+  {
+   string recipe=preference==GuestPreference.Hot?"burger":"salad";
+   using(var sim=Create(new[]{new DemandRequest(1,1,"salad"),new DemandRequest(2,2,recipe,null,preference),new DemandRequest(3,3,recipe,null,preference)}))
+   {
+    Start(sim);sim.Step();var existing=sim.Snapshot.Orders.Select(o=>o.Id).ToArray();
+    long sequence=2;foreach(var id in new[]{"salad","burger","soup"})Assert.That(sim.Execute(new ShiftCommand(1,sequence++,ShiftCommandKind.SetRecipeClosed,id,true)).Succeeded,Is.True);
+    var before=sim.Snapshot.Stock.Sum(s=>s.Available+s.Reserved);sim.Step();
+    CollectionAssert.AreEqual(existing,sim.Snapshot.Orders.Select(o=>o.Id));Assert.That(sim.Snapshot.StopListDeclined,Is.EqualTo(1));Assert.That(sim.Snapshot.Fines,Is.Zero);
+    Assert.That(sim.Snapshot.Stock.Sum(s=>s.Available+s.Reserved),Is.EqualTo(before),"Rejected guests must not reserve a new portion.");
+    Assert.That(sim.Execute(new ShiftCommand(1,sequence++,ShiftCommandKind.SetRecipeClosed,recipe,false)).Succeeded,Is.True);sim.Step();
+    Assert.That(sim.Snapshot.Orders.Select(o=>o.Id),Is.EquivalentTo(new long[]{1,3}),"Reopening admits only the new arrival, not a previously rejected guest.");
+   }
+  }
+  [Test] public void ReorderingWaitingOrdersDoesNotPreemptTheOwnedTask()
   {
    using(var sim=Create(new[]{new DemandRequest(1,1,"salad"),new DemandRequest(2,1,"burger"),new DemandRequest(3,1,"soup")}))
    {
-    Start(sim);sim.Step();var owned=sim.Snapshot.Tasks.Select(t=>t.Id).ToArray();var unclaimed=sim.Snapshot.Orders.Last(o=>!sim.Snapshot.Tasks.Any(t=>t.OrderId==o.Id));
-    sim.Execute(new ShiftCommand(1,2,ShiftCommandKind.TogglePriority,unclaimed.Id.ToString()));Assert.That(sim.Snapshot.Tasks.Select(t=>t.Id),Is.EquivalentTo(owned));
-    int from=sim.Snapshot.Tick;while(sim.CanAdvance&&!sim.Snapshot.Events.Any(e=>e.Kind==SimulationEventKind.TaskAssigned&&e.Tick>from&&e.OrderId==unclaimed.Id))sim.Step();
-    Assert.That(sim.Snapshot.Events.Any(e=>e.Kind==SimulationEventKind.TaskAssigned&&e.OrderId==unclaimed.Id),Is.True);
+    Start(sim);sim.Step();
+    Assert.That(sim.Execute(new ShiftCommand(1,2,ShiftCommandKind.AssignOrder,"1",chefId:"anya")).Succeeded,Is.True);
+    sim.Step();var owned=sim.Snapshot.Tasks.Select(t=>t.Id).ToArray();Assert.That(owned,Is.Not.Empty);
+    Assert.That(sim.Execute(new ShiftCommand(1,3,ShiftCommandKind.AssignOrder,"2",chefId:"anya")).Succeeded,Is.True);
+    Assert.That(sim.Execute(new ShiftCommand(1,4,ShiftCommandKind.AssignOrder,"3",chefId:"anya")).Succeeded,Is.True);
+    Assert.That(sim.Execute(new ShiftCommand(1,5,ShiftCommandKind.ReorderOrder,"3",queueIndex:0)).Succeeded,Is.True);
+    Assert.That(sim.Snapshot.Tasks.Select(t=>t.Id),Is.EquivalentTo(owned));
+    int from=sim.Snapshot.Tick;while(sim.CanAdvance&&!sim.Snapshot.Events.Any(e=>e.Kind==SimulationEventKind.TaskAssigned&&e.Tick>from&&e.OrderId!=1))sim.Step();
+    Assert.That(sim.Snapshot.Events.First(e=>e.Kind==SimulationEventKind.TaskAssigned&&e.Tick>from&&e.OrderId!=1).OrderId,Is.EqualTo(3));
     Assert.That(sim.Snapshot.Tasks.Select(t=>t.ChefId),Is.Unique);Assert.That(sim.Snapshot.Tasks.Select(t=>t.StationId),Is.Unique);
    }
   }

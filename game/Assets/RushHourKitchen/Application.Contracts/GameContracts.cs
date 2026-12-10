@@ -117,6 +117,9 @@ namespace RHK.Application.Contracts
     public interface IPlayfieldInteraction
     {
         bool TryGetCell(float screenX,float screenY,out Cell cell);
+        // A picked tall model may project beyond the floor. Dragging still needs
+        // that ray's floor projection; placement validation owns room bounds.
+        bool TryProjectFloorCell(float screenX,float screenY,out Cell cell);
         string PickStation(float screenX,float screenY);
         // Selection outlives the cursor ghost: null ends the placement highlight.
         void SetPlacementTarget(string stationId,int rotation);

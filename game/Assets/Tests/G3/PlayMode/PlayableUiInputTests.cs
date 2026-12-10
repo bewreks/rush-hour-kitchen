@@ -91,6 +91,7 @@ namespace RHK.Tests.G3
         {
             public void SetPlacementTarget(string stationId,int rotation){}
             public bool TryGetCell(float x, float y, out Cell cell) { cell = default; return false; }
+            public bool TryProjectFloorCell(float x,float y,out Cell cell){cell=default;return false;}
             public string PickStation(float x, float y) => null; public void ShowPreview(PlacementPreview preview) { } public void ClearPreview() { }
         }
         private sealed class NoCamera : ICameraNavigation { public void Navigate(float x, float y, float zoom) { } }

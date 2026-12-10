@@ -75,6 +75,19 @@ namespace RHK.Tests.G3
             view.ShowPreview(new PlacementPreview(target,true));view.Render(GamePanelTests.Data(GamePage.Service));
             Assert.That(Vector3.Distance(mesh.position,KitchenCoordinateMapper.StationPosition(original)),Is.LessThan(.0001f),"Changing page cancels visual preview.");
         }
+        [UnityTest] public IEnumerator PlacementOutlineStaysOnTheCommittedStationAfterReleaseAtEveryRotation()
+        {
+            for(int rotation=0;rotation<4;rotation++)
+            {
+                var state=State(rotation);source.Current=state;view.Render(state);
+                var station=state.Shift.Stations.Single(s=>s.Id=="fridge");
+                view.SetPlacementTarget(station.Id,station.Rotation);view.ShowPreview(new PlacementPreview(station,true));view.Render(state);
+                var line=view.Root.Find("Allowed placement 0").GetComponent<LineRenderer>();var before=new Vector3[4];line.GetPositions(before);
+                view.SetPlacementTarget(null,0);view.ClearPreview();view.Render(state);yield return null;
+                var after=new Vector3[4];line.GetPositions(after);CollectionAssert.AreEqual(before,after,"Releasing the mouse must not suggest a different placement.");
+                Assert.That(view.Root.Find(station.Id).position,Is.EqualTo(KitchenCoordinateMapper.StationPosition(station)));
+            }
+        }
         [UnityTest] public IEnumerator G3_WORLD_001_ActualMeshesFitWholeTilesAtAllFourRotationsAndHatchStaysInWall()
         {
             for (int rotation = 0; rotation < 4; rotation++)
@@ -196,6 +209,8 @@ namespace RHK.Tests.G3
             Assert.That(camera.pixelRect.Contains(new Vector2(roofPoint.x, roofPoint.y)), Is.True);
             Assert.That(view.TryGetCell(roofPoint.x, roofPoint.y, out _), Is.False,
                 "A tall back-wall object's visible roof can project beyond the floor; object picking still owns that ray.");
+            Assert.That(view.TryProjectFloorCell(roofPoint.x,roofPoint.y,out var roofFloor),Is.True,"Dragging needs the unbounded floor projection of a visible roof.");
+            Assert.That(state.Layout.Inside(roofFloor),Is.False);
             Assert.That(view.PickStation(roofPoint.x, roofPoint.y), Is.EqualTo("fridge"));
         }
         [UnityTest] public IEnumerator G3_WORLD_004_FractionalPathUsesReadModelOnlyAndDisposeDestroysOwnedViews()

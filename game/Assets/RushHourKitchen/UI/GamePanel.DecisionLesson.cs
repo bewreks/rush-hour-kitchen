@@ -34,7 +34,7 @@ namespace RHK.UI
    manualSpotlight.SetTarget(choose||stopStep||reopenStep?target:null,true);manualCoachPopup.SetAnchor(target??hint,true);
    manualCoach.Q<Button>("decision-coach-next").style.display=choose||stopStep||reopenStep?DisplayStyle.None:DisplayStyle.Flex;
    var admission=state.Decisions?.Admissions.FirstOrDefault(a=>a.RecipeId==view.RecipeId);
-   string text=choose?(chefStep?"Кто возьмёт заказ? Нажми на имя повара прямо в карточке.":"Первый заказ. Продукты для него уже отложены. Нажми «Выбрать»."):
+   string text=choose?(chefStep?"Кто возьмёт заказ? Нажми на имя повара прямо в карточке.":"Первый заказ принят. Продукты уже зарезервированы, поэтому свободный остаток уменьшился ещё до назначения повара. Списаны они будут при заборе из холодильника. Нажми «Выбрать»."):
     stopStep?"Началась последняя волна. Оба повара заняты, а ещё два заказа ждут в очереди. Давай временно остановим приём блюда «"+dish+"» и поможем поварам справиться с уже принятыми заказами.":
     view.Step==DecisionLessonStep.ManualAssigned?"Распределяй заказы между обоими поварами: если всё отдавать одному, второй будет простаивать. Под кухней «Сейчас» — заказ в работе, «Далее» — очередь по порядку. Пока повар не начал заказ, его можно переназначить. Повар холодного цеха тоже готовит на плите, но медленнее.":
     view.Step==DecisionLessonStep.PaymentRisk?(SimulationRules.DefaultLateWindowTicks>0?"Заказ может опоздать. Мы его доготовим. Оплата снижается до нуля в середине просрочки, затем начинается штраф. Поздняя выдача не засчитывается в цель.":"Можем не успеть. В этом варианте заказ после срока теряется. Давай проверим очередь."):

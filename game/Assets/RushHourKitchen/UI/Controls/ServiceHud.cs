@@ -26,10 +26,10 @@ namespace RHK.UI.Controls
             var image=new Image{sprite=sprite,scaleMode=ScaleMode.ScaleToFit,pickingMode=PickingMode.Ignore,tintColor=style=="service-hud-counter"?new Color32(73,51,38,255):new Color32(228,189,112,255)};image.AddToClassList("service-hud-icon");row.Add(image);
             var value=new Label{name=id,pickingMode=PickingMode.Ignore};value.AddToClassList("service-hud-text");row.Add(value);return value;
         }
-        public void SetValues(int budget,int seconds,int served,int goal,int failed)
+        public void SetValues(int budget,int seconds,int served,int goal,int failed,int totalServed=0)
         {
             money.text=budget.ToString();time.text=(seconds/60).ToString("00")+":"+(seconds%60).ToString("00");
-            delivered.text=localization.Text("text.ce5f75bb0ac9", served, goal);lost.text=localization.Text("text.e06279aff66f", failed);
+            delivered.text="В срок "+served+" / "+goal;delivered.tooltip="Цель смены: выдачи в срок до закрытия. Всего выдано: "+totalServed+".";lost.text=localization.Text("text.e06279aff66f", failed);
         }
     }
 }

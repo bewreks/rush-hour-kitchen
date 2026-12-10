@@ -9,6 +9,13 @@ namespace RHK.Tests.G3
 {
     public sealed class PlayableSessionTests
     {
+        [TestCase("anya","chef-prep")][TestCase("vera","chef-prep")][TestCase("sonya","chef-prep")]
+        [TestCase("misha","chef-cook")][TestCase("timur","chef-cook")][TestCase("lev","chef-cook")]
+        public void CrewModelsBelongToNamesRatherThanSpecialization(string id,string model)
+        {
+            using(var session=new PlayableSession(GamePage.Menu))
+                Assert.That(session.Snapshot.Crew.Single(c=>c.Id==id).ModelId,Is.EqualTo(model));
+        }
         [Test]
         public void G3_SESSION_001_IncompleteDraftMenuSurvivesRepaintsAndCannotCommitOrSkipPreparation()
         {

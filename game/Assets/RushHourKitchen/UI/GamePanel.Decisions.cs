@@ -10,7 +10,7 @@ namespace RHK.UI
   private string DemandBiasText(DemandBias bias)=>localization.Text(bias==DemandBias.Hot?"text.7905e37165b5":bias==DemandBias.Cold?"text.221907617b5b":"text.2e90a89994e3");
   private string DemandAnnouncement(GameSnapshot state)
   {
-   if(state.Shift.IsFinishingAfterClose)return "Время смены вышло. Доготавливаем заказы без зачёта в «Выдано».";
+   if(state.Shift.IsFinishingAfterClose)return "Время смены вышло. Доготавливаем заказы без зачёта в цель смены.";
    var d=state.DemandOutlook;if(d==null)return state.Campaign?.Condition??"";
    if(state.Shift.Phase==ShiftPhase.Preparation)return (state.Campaign?.Condition??"")+" · "+localization.Text("text.37b656156aca",(d.NextBurstTick??0)/600,(d.NextBurstTick??0)/10%60,d.LastArrivalTick/600,d.LastArrivalTick/10%60);
    if(d.IsFinishing)return "Новых гостей больше не будет. Завершаем заказы.";
@@ -49,7 +49,7 @@ namespace RHK.UI
   }
   static string StockPortionsText(int portions)
   {
-   if(portions<=0)return "Продукты закончились";
+   if(portions<=0)return "Свободных продуктов нет";
    if(portions==1)return "Осталось на 1 блюдо";
    int last=portions%10,lastTwo=portions%100;string noun=last==1&&lastTwo!=11?"блюдо":last>=2&&last<=4&&(lastTwo<12||lastTwo>14)?"блюда":"блюд";
    return "Запаса на "+portions+" "+noun;
@@ -57,9 +57,17 @@ namespace RHK.UI
   void RenderAdmissionData(GameSnapshot state)
   {
    var stop=screen.Q("stop-list");var notice=stop.Q<Label>("admission-assumption");
-   if(notice==null){notice=new Label{name="admission-assumption"};notice.AddToClassList("card-detail");stop.Insert(1,notice);notice.style.fontSize=11;notice.style.marginTop=0;notice.style.marginBottom=0;}
-   int unassigned=state.Shift.Orders.Count(o=>o.Status==OrderStatus.Active&&o.AssignedChefId==null);
-   notice.style.display=DisplayStyle.None;
+   if(notice==null)
+   {
+    var heading=stop.Q<Label>(className:"card-title");var row=new VisualElement{name="stop-list-heading"};row.style.flexDirection=FlexDirection.Row;row.style.justifyContent=Justify.SpaceBetween;row.style.alignItems=Align.Center;row.style.alignSelf=Align.Stretch;row.style.flexShrink=0;stop.Insert(0,row);
+    notice=new Label{name="admission-assumption"};notice.AddToClassList("card-detail");notice.style.fontSize=10.5f;notice.style.marginTop=0;notice.style.marginBottom=0;notice.style.flexShrink=1;row.Add(notice);row.Add(heading);heading.style.fontSize=14;heading.style.marginTop=0;heading.style.marginBottom=0;
+   }
+   bool allClosed=state.DraftMenu.Count>0&&state.DraftMenu.All(id=>state.Shift.ClosedRecipes.Contains(id));
+   int accepted=state.Shift.Orders.Count(o=>o.Status==OrderStatus.Active);
+   notice.text=allClosed?"Приём закрыт · принято: "+accepted:"Остаток без резервов";
+   notice.tooltip=allClosed?"Приём всех блюд закрыт. Новые заказы не принимаются. Ранее принято: "+accepted+".":"Остаток — свободные порции, без резервов принятых заказов.";
+   notice.style.display=DisplayStyle.Flex;
+   notice.EnableInClassList("stock-low",allClosed);
    foreach(var id in state.DraftMenu)
    {
     var button=screen.Q<Button>("close-recipe-"+id);button.parent.style.width=Length.Percent(100);
@@ -67,7 +75,7 @@ namespace RHK.UI
     string dish=state.Recipes.FirstOrDefault(r=>r.Id==id)?.Name??id;
     bool closed=state.Shift.ClosedRecipes.Contains(id);
     string detail=a==null?"Остаток уточняется":StockPortionsText(a.AvailablePortions)+" · в работе "+a.Accepted;
-    button.text=dish+"\n"+detail;button.EnableInClassList("selected",closed);button.style.opacity=closed?.70f:1;
+    button.text=dish+(closed?" · Приём закрыт":"")+"\n"+detail;button.EnableInClassList("selected",closed);button.style.opacity=1;
     button.style.width=Length.Percent(100);button.style.marginLeft=0;button.style.marginBottom=3;button.style.minWidth=0;button.style.flexBasis=StyleKeyword.Auto;button.style.flexGrow=0;button.style.flexShrink=0;button.style.minHeight=48;button.style.paddingTop=4;button.style.paddingBottom=4;button.style.fontSize=12;button.style.whiteSpace=WhiteSpace.Normal;
     button.EnableInClassList("stock-low",a!=null&&a.AvailablePortions==1);button.EnableInClassList("stock-empty",a!=null&&a.AvailablePortions==0);
     button.style.borderLeftWidth=a!=null&&a.AvailablePortions<=1?4:1;button.style.borderLeftColor=a!=null&&a.AvailablePortions==0?(UnityEngine.Color)new UnityEngine.Color32(173,57,38,255):a!=null&&a.AvailablePortions==1?(UnityEngine.Color)new UnityEngine.Color32(190,111,12,255):(UnityEngine.Color)new UnityEngine.Color32(193,163,113,255);

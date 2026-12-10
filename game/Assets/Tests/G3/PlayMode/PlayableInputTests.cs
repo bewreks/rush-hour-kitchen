@@ -63,6 +63,18 @@ namespace RHK.Tests.G3
         }
 
         [Test]
+        public void TallModelDragCanCommitNearWallEvenWhenCursorProjectsOutsideFloor()
+        {
+            world.Inside=false;world.ProjectOutside=true;world.Cell=new Cell(3,-2);world.Picked="prep";
+            MouseFrame(true,false,new Vector2(100,100));
+            Assert.That(world.LastPreview.Station.Anchor,Is.EqualTo(new Cell(3,3)),"Picking a tall model must not move its anchor.");
+            world.Cell=new Cell(4,-2);MouseFrame(true,false,new Vector2(125,100));
+            Assert.That(world.LastPreview.Station.Anchor,Is.EqualTo(new Cell(4,3)));
+            MouseFrame(false,false,new Vector2(125,100));
+            Assert.That(session.Actions.Single(a=>a.Kind==GameActionKind.PlaceStation).Anchor,Is.EqualTo(new Cell(4,3)),"Room validation applies to the model, not to the mouse's floor ray.");
+        }
+
+        [Test]
         public void G3_INPUT_003_DeniedInsideDropReportsExactAttemptWhileUIOrOutsideCancelNeverSendPlacement()
         {
             for (int invalid = 0; invalid < 3; invalid++)
@@ -260,13 +272,14 @@ namespace RHK.Tests.G3
         }
         private sealed class FakeWorld : IPlayfieldInteraction
         {
-            public bool Inside = true, Preview;
+            public bool Inside = true, Preview,ProjectOutside;
             public Cell Cell = new Cell(4, 4);
             public string Picked = "prep";
             public PlacementPreview LastPreview;
             public string HighlightId;public int HighlightRotation;
             public void SetPlacementTarget(string stationId,int rotation){HighlightId=stationId;HighlightRotation=rotation;}
             public bool TryGetCell(float x, float y, out Cell cell) { cell = Cell; return Inside; }
+            public bool TryProjectFloorCell(float x,float y,out Cell cell){cell=Cell;return Inside||ProjectOutside;}
             public string PickStation(float x, float y) => Picked;
             public void ShowPreview(PlacementPreview preview) { Preview = true; LastPreview = preview; }
             public void ClearPreview() { Preview = false; }

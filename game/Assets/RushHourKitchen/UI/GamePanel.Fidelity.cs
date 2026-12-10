@@ -43,7 +43,7 @@ namespace RHK.UI
             var picker=inspector.Q<DropdownField>("station-choice");description.Add(picker);picker.AddToClassList("station-picker");
             stationInfo.style.display=DisplayStyle.None;
             rotationLabel=Text(inspector,"","rotation-label");var rotate=inspector.Q<Button>("rotate-station");inspector.Insert(inspector.IndexOf(rotate),rotationLabel);
-            var rotationRow=new VisualElement{name="station-rotation-row"};rotationRow.style.flexDirection=FlexDirection.Row;rotationRow.style.alignItems=Align.Center;rotationRow.style.minWidth=0;inspector.Insert(inspector.IndexOf(rotationLabel),rotationRow);rotationRow.Add(rotationLabel);rotationRow.Add(rotate);
+            var rotationRow=new VisualElement{name="station-rotation-row"};rotationRow.style.flexDirection=FlexDirection.Row;rotationRow.style.alignItems=Align.Center;rotationRow.style.minWidth=0;rotationRow.style.flexShrink=0;inspector.Insert(inspector.IndexOf(rotationLabel),rotationRow);rotationRow.Add(rotationLabel);rotationRow.Add(rotate);
             rotationLabel.style.marginRight=8;rotationLabel.style.flexShrink=0;rotate.style.flexGrow=1;rotate.style.flexBasis=0;rotate.style.minWidth=0;
             placementStatus=Text(inspector,"","placement-status");inspector.Insert(inspector.IndexOf(rotationRow)+1,placementStatus);
             foreach(var label in inspector.Query<Label>(className:"card-detail").ToList())if(label!=stationInfo&&label!=serviceStatus)label.style.display=DisplayStyle.None;
@@ -111,7 +111,7 @@ namespace RHK.UI
         private void UpdateFidelityPresentation(GameSnapshot state)
         {
             ResizeReferenceShell();
-            if(state.Page==GamePage.Service)serviceHud?.SetValues(state.Shift.Money,Math.Max(0,state.Shift.CloseTick-state.Shift.Tick)/10,state.Shift.Delivered,state.Shift.Goal,state.Shift.Lost);
+            if(state.Page==GamePage.Service)serviceHud?.SetValues(state.Shift.Money,Math.Max(0,state.Shift.CloseTick-state.Shift.Tick)/10,state.Shift.OnTimeDelivered,state.Shift.Goal,state.Shift.Lost,state.Shift.Delivered);
             ApplyReferenceTypography(screen);hud.text=hud.text.Replace(" ◉","");
             if(crewCount!=null)crewCount.text=state.Page==GamePage.Kitchen?localization.Text("text.984c5d57e170", state.DraftCrew.Count):"";
             foreach(var pair in crewButtons)
