@@ -28,6 +28,7 @@ namespace RHK.G4.Editor
         public static void BuildCampaignExtension()=>BuildTo("../work/campaign-extension-web","../outputs/CAMPAIGN-EXTENSION-QA/web-build-report.json",false,true);
         public static void BuildResultsViewportRelease()=>BuildTo("../work/results-viewport-web","../outputs/RESULTS-VIEWPORT-QA/web-build-report.json",false,true);
         public static void BuildCompactService()=>BuildTo("../work/player-review-20261214/compact-service","../outputs/COMPACT-SERVICE-QUEUES-QA/web-build-report.json",false,true);
+        public static void BuildReplayShifts()=>BuildTo("../work/player-review-20261214/replay-shifts","../outputs/REPLAY-SHIFTS-QA/web-build-report.json",false,true);
         private static void BuildTo(string destinationPath,string reportPath,bool storageFaultHarness,bool linear=false)
         {
             const string scene = "Assets/RushHourKitchen/Scenes/G4Kitchen.unity";

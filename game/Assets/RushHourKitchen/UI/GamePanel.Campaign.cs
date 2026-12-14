@@ -12,7 +12,7 @@ namespace RHK.UI
     public sealed partial class GamePanel
     {
         private string LoadingTitle(string title)=>current?.Campaign?.IsVolatile==true?localization.Text("text.57518e7baa6a", title):title;
-        private bool PersistentAction(GameActionKind kind)=>kind==GameActionKind.BuyEquipment||kind==GameActionKind.DeployEquipment||kind==GameActionKind.StoreEquipment||kind==GameActionKind.BuyCart||kind==GameActionKind.ToggleRecipe||kind==GameActionKind.ToggleChef||kind==GameActionKind.SetCartQuantity||kind==GameActionKind.ForecastCart||kind==GameActionKind.Start||kind==GameActionKind.PlaceStation||kind==GameActionKind.RotateStation||kind==GameActionKind.ResetLayout||kind==GameActionKind.ConfirmAdvance||kind==GameActionKind.InitializeCampaign||kind==GameActionKind.NewCampaign||kind==GameActionKind.RetryCampaign||kind==GameActionKind.RestoreBackup||kind==GameActionKind.AcceptNoSave||kind==GameActionKind.DismissTutorial||kind==GameActionKind.SkipTutorial||kind==GameActionKind.RetrySave;
+        private bool PersistentAction(GameActionKind kind)=>kind==GameActionKind.BuyEquipment||kind==GameActionKind.DeployEquipment||kind==GameActionKind.StoreEquipment||kind==GameActionKind.BuyCart||kind==GameActionKind.ToggleRecipe||kind==GameActionKind.ToggleChef||kind==GameActionKind.SetCartQuantity||kind==GameActionKind.ForecastCart||kind==GameActionKind.Start||kind==GameActionKind.PlaceStation||kind==GameActionKind.RotateStation||kind==GameActionKind.ResetLayout||kind==GameActionKind.ConfirmAdvance||kind==GameActionKind.InitializeCampaign||kind==GameActionKind.NewCampaign||kind==GameActionKind.RetryCampaign||kind==GameActionKind.ReplayCampaignShift||kind==GameActionKind.ReturnToCampaign||kind==GameActionKind.RestoreBackup||kind==GameActionKind.AcceptNoSave||kind==GameActionKind.DismissTutorial||kind==GameActionKind.SkipTutorial||kind==GameActionKind.RetrySave;
         private VisualElement CampaignContent()
         {var template=CloneUi("CampaignContent","campaign-content");content.Add(template);return template;}
         private void BuildCampaignPage(GameSnapshot state)
@@ -61,15 +61,18 @@ namespace RHK.UI
             if(state.Campaign.PreviousAttempt!=null)Text(delays,localization.Text("text.77c76462c64b", state.Campaign.PreviousAttempt.Delivered, state.Campaign.PreviousAttempt.Money),"card-detail");
             Text(delays,result.GoalReached?localization.Text("text.b1a673b16c02"):localization.Text("text.41ab56601581"),"card-detail");
             AddButton(actions,"retry-shift",localization.Text("text.00d0f8b49686"),RetryShift);
-            if(result.GoalReached&&!state.Campaign.IsComplete)AddButton(actions,"open-upgrades",localization.Text("text.57819a0d704d"),()=>Send(new GameAction(GameActionKind.Navigate,page:GamePage.Upgrades)));
+            if(state.Campaign.IsReplay){var back=AddButton(actions,"return-campaign","Вернуться в кампанию",()=>Send(new GameAction(GameActionKind.ReturnToCampaign)));back.AddToClassList("primary");}
+            if(result.GoalReached&&!state.Campaign.IsComplete&&!state.Campaign.IsReplay)AddButton(actions,"open-upgrades",localization.Text("text.57819a0d704d"),()=>Send(new GameAction(GameActionKind.Navigate,page:GamePage.Upgrades)),state.Campaign.Wallet==null||state.Campaign.Wallet>=0);
         }
         private void RenderCampaign(GameSnapshot state)
         {
             var campaign=state.Campaign;var condition=screen.Q<Label>("shift-condition");if(condition!=null)condition.text=DemandAnnouncement(state);screen.Q<Button>("continue-game")?.SetEnabled(state.HasCampaign);var progressButton=screen.Q<Button>("campaign-progress");if(progressButton!=null)progressButton.style.display=state.HasCampaign?DisplayStyle.Flex:DisplayStyle.None;var badge=screen.Q<Label>("save-status");
+            screen.Q<Button>("open-upgrades")?.SetEnabled(campaign.Wallet==null||campaign.Wallet>=0);
+            foreach(var button in screen.Query<Button>().ToList().Where(b=>b.name?.StartsWith("campaign-replay-",StringComparison.Ordinal)==true))button.SetEnabled(campaign.CanSelectReplay);
             if(badge!=null)badge.text=campaign.IsVolatile?localization.Text("text.d11f55d19b11"):campaign.SaveStatus==CampaignSaveStatus.WriteBlocked?localization.Text("text.a08cbcbf0e76"):campaign.SaveStatus==CampaignSaveStatus.Busy?localization.Text("text.9c27c381dd8b"):"";
             if(campaign.IsVolatile)feedback.text=localization.Text("text.015c0316e05e", feedback.text);
             if(campaign.SaveStatus==CampaignSaveStatus.WriteBlocked)feedback.text=campaign.SaveMessage;
-            if(campaign.CurrentResult!=null&&(state.Page==GamePage.Results||state.Page==GamePage.Upgrades||state.Page==GamePage.Campaign||state.Page==GamePage.MainMenu))hud.text=campaign.CurrentResult.Money+" ◉";
+            if(campaign.CurrentResult!=null&&(state.Page==GamePage.Results||state.Page==GamePage.Upgrades||state.Page==GamePage.Campaign||state.Page==GamePage.MainMenu))hud.text=(campaign.Wallet??campaign.CurrentResult.Money)+" ◉";
             if(state.Page==GamePage.Upgrades)
             {
                 foreach(var flag in new[]{UpgradeFlags.None,UpgradeFlags.SharpKnife,UpgradeFlags.PowerfulBurner,UpgradeFlags.Assembly,UpgradeFlags.Training})

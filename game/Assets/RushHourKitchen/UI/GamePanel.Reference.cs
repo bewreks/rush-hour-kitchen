@@ -70,6 +70,7 @@ namespace RHK.UI
         private void ApplyReferencePresentation(GameSnapshot state)
         {
             inspectorArt=null;serviceHud=null;servicePauseIcon=null;
+            if(state.Campaign?.IsReplay==true)screen.Q<Button>("home").text="В кампанию";
             if(state.Page==GamePage.MainMenu)ReferenceHome(state);
             else if(state.Page==GamePage.Menu)ReferenceMenu(state);
             else if(state.Page==GamePage.Shopping)ReferenceShopping(state);
@@ -100,7 +101,7 @@ namespace RHK.UI
             Text(copy,localization.Text("text.9e3d0f3ffdd6"),"home-intro");
             var homeActions=new VisualElement();homeActions.AddToClassList("home-actions");copy.Add(homeActions);
             var continuation=buttons.FirstOrDefault(b=>b.name=="continue-game");if(continuation!=null)homeActions.Add(continuation);
-            foreach(var button in buttons.Where(b=>b!=continuation)){if(button.name=="campaign-progress")button.text=localization.Text("text.ed575c68375e");homeActions.Add(button);}
+            foreach(var button in buttons.Where(b=>b!=continuation)){if(button.name=="campaign-progress")button.text=state.Campaign?.IsReplay==true?"Вернуться в кампанию":localization.Text("text.ed575c68375e");if(button.name=="campaign-progress"&&state.Campaign?.IsReplay==true&&state.Shift.Phase==RHK.Application.Contracts.ShiftPhase.Running){button.text="Завершить повтор";button.tooltip="Доход и покупки сохранятся. За начатую смену спишутся обычные расходы.";}homeActions.Add(button);}
             AddButton(homeActions,"home-settings",localization.Text("text.985b5e0f2ccf"),OpenSettings).style.marginBottom=0;var meta=Text(copy,localization.Text("text.d0c68441253c"),"home-meta");IconBackground(meta,"icon.leaf",15,0);meta.style.paddingLeft=22;
             var scene=new VisualElement();scene.AddToClassList("home-scene");old.Add(scene);var image=Art("home","home-diorama",600,480);image.style.width=Length.Percent(100);image.style.height=Length.Percent(100);scene.Add(image);
             LocalFooter(copy);Responsive(old,()=>{bool wide=screen.resolvedStyle.width>=1600;copy.style.width=wide?370:340;var logo=copy.Q<Image>("home-logo");logo.style.width=wide?356:326;logo.style.height=wide?180:165;});
@@ -199,14 +200,14 @@ namespace RHK.UI
         }
         private void ReferenceCampaign(GameSnapshot state)
         {
-            var summary=content.Q("campaign-summary");if(summary!=null)summary.style.display=state.Campaign?.IsComplete==true?DisplayStyle.Flex:DisplayStyle.None;
+            var summary=content.Q<Label>("campaign-summary");if(summary!=null){summary.text=state.Campaign?.IsComplete==true?"Кампания завершена. Все "+state.Campaign.Shifts.Count+" смен позади! Можно повторить любую завершённую смену.":"Завершённые смены можно пройти повторно и улучшить рекорд.";summary.style.display=DisplayStyle.Flex;}
             string[] titles={localization.Text("text.3ef40716c408"),localization.Text("text.eb5bda980973"),localization.Text("text.5697a8c2aac9"),localization.Text("text.46851501c97e"),localization.Text("text.aa12c6fb81d2"),localization.Text("text.cf3c91cee3bf"),localization.Text("text.5ad310f9de02"),localization.Text("text.bf1f9e60b996")};
             string[] descriptions={localization.Text("text.08fe07850dd9"),localization.Text("text.731bfe4e428e"),localization.Text("text.1ae8916dd31c"),localization.Text("text.8362a488dfec"),localization.Text("text.bbec594f0f4a"),localization.Text("text.9460bb6affcb"),localization.Text("text.511f64f5ba5f"),localization.Text("text.efc77fb60991")};
             int number=0;foreach(var card in content.Query<VisualElement>(className:"game-card").ToList())
             {
                 number++;card.AddToClassList("illustrated-campaign");
-                var result=state.Campaign?.Results.FirstOrDefault(x=>x.ShiftNumber==number)??(state.Campaign?.CurrentResult?.ShiftNumber==number?state.Campaign.CurrentResult:null);
-                bool locked=number>(state.Campaign?.ShiftNumber??1),active=!locked&&(result==null||!result.GoalReached);
+                var result=state.Campaign?.BestResults.FirstOrDefault(x=>x.ShiftNumber==number)??state.Campaign?.Results.FirstOrDefault(x=>x.ShiftNumber==number)??(state.Campaign?.CurrentResult?.ShiftNumber==number?state.Campaign.CurrentResult:null);
+                bool locked=number>(state.Campaign?.ProgressShiftNumber??1),active=!locked&&(result==null||!result.GoalReached);
                 card.EnableInClassList("campaign-locked",locked);card.EnableInClassList("campaign-current",active);var cardSurface=new Controls.HtmlRecipeCardSurface(card,true);bindings.Own(cardSurface.Dispose);
                 var body=new VisualElement();body.AddToClassList("campaign-card-body");
                 foreach(var child in card.Children().ToArray())body.Add(child);card.Add(body);
@@ -219,6 +220,12 @@ namespace RHK.UI
                     detail.text=localization.Text("text.a42aee58d60a");
                     var resume=new Button {name="campaign-continue-"+number,tooltip=localization.Text("text.86a8f26ca109")};resume.AddToClassList("recipe-hit");resume.AddToClassList("campaign-hit");
                     bindings.Click(resume,()=>Send(new GameAction(GameActionKind.Navigate,page:current.Campaign?.CurrentResult!=null?GamePage.Results:current.ContinuePage)));card.Add(resume);
+                }
+                if(!locked&&result?.GoalReached==true)
+                {
+                    int replayNumber=number;
+                    var replay=new Button{name="campaign-replay-"+number,text="Повторить",tooltip="Пройти смену снова с текущими деньгами и оборудованием"};replay.style.minHeight=32;replay.style.fontSize=12;replay.style.marginTop=8;replay.style.alignSelf=Align.FlexStart;replay.style.flexShrink=0;body.Add(replay);
+                    replay.SetEnabled(state.Campaign.CanSelectReplay);bindings.Click(replay,()=>Send(new GameAction(GameActionKind.ReplayCampaignShift,value:replayNumber)));
                 }
                 var statusRow=new VisualElement();statusRow.AddToClassList("campaign-status-row");body.Insert(body.IndexOf(detail),statusRow);statusRow.Add(detail);
                 var definition=state.Campaign?.Shifts.FirstOrDefault(d=>d.Number==number);
@@ -281,7 +288,7 @@ namespace RHK.UI
         private void UpdateReferencePresentation(GameSnapshot state)
         {
             var continuation=screen.Q<Button>("continue-game");if(continuation!=null){continuation.SetEnabled(state.HasCampaign);continuation.style.display=state.HasCampaign?DisplayStyle.Flex:DisplayStyle.None;}
-            var phase=screen.Q<Label>("eyebrow");if(phase!=null){if(state.Page==GamePage.Campaign)phase.text=localization.Text("text.a5e565d34592");else if(state.Page==GamePage.Upgrades)phase.text=localization.Text("text.3c14304c475e");else if(state.Page==GamePage.Results)phase.text=localization.Text("text.886970a27c75");else if(state.Page==GamePage.Menu||state.Page==GamePage.Shopping||state.Page==GamePage.Kitchen)phase.text=localization.Text("text.112d08f999c0", (state.Campaign?.ShiftNumber??1));}
+            var phase=screen.Q<Label>("eyebrow");if(phase!=null){if(state.Page==GamePage.Campaign)phase.text=localization.Text("text.a5e565d34592");else if(state.Page==GamePage.Upgrades)phase.text=localization.Text("text.3c14304c475e");else if(state.Page==GamePage.Results)phase.text=localization.Text("text.886970a27c75");else if(state.Page==GamePage.Menu||state.Page==GamePage.Shopping||state.Page==GamePage.Kitchen)phase.text=localization.Text("text.112d08f999c0", (state.Campaign?.ShiftNumber??1));if(state.Campaign?.IsReplay==true)phase.text="Повтор · Смена "+state.Campaign.ShiftNumber;}
             if(state.Page==GamePage.MainMenu&&state.Campaign!=null&&state.Error==null&&(state.Campaign.SaveStatus==CampaignSaveStatus.Ready||state.Campaign.IsVolatile))feedback.text=localization.Text("text.4d4048d003f3", (state.Campaign.IsVolatile?localization.Text("text.0d9534f67dfc"):""));
             var count=screen.Q<Label>("menu-selection-count");if(count!=null){count.text=localization.Text("text.fadec38270d9", state.DraftMenu.Count);count.EnableInClassList("positive",state.DraftMenu.Count==3);}
             var forecastTotal=screen.Q<Label>("forecast-total");if(forecastTotal!=null)forecastTotal.text=localization.Text("text.3504011e3284", state.Shift.PotentialDemand, (state.Campaign?.Goal??state.Shift.Goal));

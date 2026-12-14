@@ -29,6 +29,13 @@ namespace RHK.Campaign.Contracts
         public ResultSave[] BestResults=Array.Empty<ResultSave>();
         public ResultSave[] PreviousAttempts=Array.Empty<ResultSave>();
         public int TutorialCompleted;
+        // Bounded, presence-tagged campaign wire; never a recursively serialized DTO.
+        public string ReplayResumeJson;
+        public int ReplayProgressShift;
+        // Current campaign resources may change after a historical result through a replay.
+        public bool HasPostResultResources;
+        public int PostResultMoney;
+        public StockSave[] PostResultStock=Array.Empty<StockSave>();
     }
     [Serializable] public sealed class EquipmentSave
     {
@@ -44,6 +51,7 @@ namespace RHK.Campaign.Contracts
         public int Upgrades;
         public bool IntershiftChoiceCommitted=true;
         public StockSave[] Stock=Array.Empty<StockSave>();
+        public bool AllowDebt;
     }
     [Serializable] public sealed class PlanSave
     {

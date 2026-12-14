@@ -65,7 +65,7 @@ namespace RHK.Application
             var layout=new KitchenLayout(baseLayout.Width,baseLayout.Height,baseLayout.Zones,placements,baseLayout.Blocked);
             if(!layout.Stations.Any(s=>s.Id==selectedStation))selectedStation=layout.Stations.FirstOrDefault()?.Id;
             var crew=save.Plan.ConfirmedCrew.Select(c=>new Staff.Contracts.ChefAssignment(c.ChefId,c.ZoneId,new Cell(c.X,c.Y)));
-            var checkpoint=new AttemptCheckpoint(save.Checkpoint.Money,save.Checkpoint.Stock.Select(i=>new StockItem(i.ZoneId,i.IngredientId,i.Quantity)),(Economy.Contracts.UpgradeFlags)save.Checkpoint.Upgrades,true);
+            var checkpoint=new AttemptCheckpoint(save.Checkpoint.Money,save.Checkpoint.Stock.Select(i=>new StockItem(i.ZoneId,i.IngredientId,i.Quantity)),(Economy.Contracts.UpgradeFlags)save.Checkpoint.Upgrades,true,allowDebt:save.Checkpoint.AllowDebt);
             simulation=new ShiftSimulation(new ShiftSetup(save.AttemptId,layout,save.Plan.ConfirmedMenu,crew,checkpoint,
                 CampaignScenarios.Generate(save.ShiftNumber,save.Seed,save.Plan.ConfirmedMenu),save.Seed,completedShifts,recipes:PlanningRecipes.All,catalogVersion:PlanningRecipes.Version,goal:definition.Goal,generatedDemandCount:definition.DemandCount,rules:Rules,demandVersion:campaignScenario?CampaignScenarios.Version:null),workPolicy);
             runner=new FixedStepRunner(simulation);

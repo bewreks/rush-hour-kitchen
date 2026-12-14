@@ -55,7 +55,7 @@ namespace RHK.Economy
         public int Fines { get; private set; }
         public WalletLedger(int initialMoney) { Money=initialMoney; }
         public bool Buy(string receipt,int price)
-        { if(string.IsNullOrWhiteSpace(receipt)||price<0||receipts.Contains("purchase:"+receipt)||Money<price)return false;int next=checked(PurchaseCost+price);receipts.Add("purchase:"+receipt);purchases.Add(receipt,price);Money-=price;PurchaseCost=next;return true; }
+        { if(string.IsNullOrWhiteSpace(receipt)||price<0||receipts.Contains("purchase:"+receipt)||price>0&&Money<price)return false;int next=checked(PurchaseCost+price);receipts.Add("purchase:"+receipt);purchases.Add(receipt,price);Money-=price;PurchaseCost=next;return true; }
         public bool Refund(string receipt,int price)
         { if(!purchases.TryGetValue(receipt,out var original)||original!=price)return false;int next=checked(Money+original);purchases.Remove(receipt);Money=next;PurchaseCost-=original;return true; }
         public bool Deliver(long order,int price)

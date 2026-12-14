@@ -116,7 +116,7 @@ namespace RHK.UI
             builtCampaignResult=state.Campaign?.CurrentResult!=null;screen=candidate;bindings=owned;renderedPage=state.Page;orderRows.Clear();orderBindings.Clear();recipeCards.Clear();crewButtons.Clear();quantities.Clear();stationProgressBars.Clear();
             content=screen.Q("content");worldArea=screen.Q("world-area");inspector=screen.Q("inspector");crewBar=screen.Q("crew-bar");actions=screen.Q("actions");tagLayer=screen.Q("station-tags");hud=screen.Q<Label>("hud");feedback=screen.Q<Label>("feedback");
             ConfigureReferenceShell(state);
-            owned.Click(screen.Q<Button>("home"),()=>Send(new GameAction(GameActionKind.Navigate,page:GamePage.MainMenu)));
+            owned.Click(screen.Q<Button>("home"),()=>Send(current.Campaign?.IsReplay==true?new GameAction(GameActionKind.ReturnToCampaign):new GameAction(GameActionKind.Navigate,page:GamePage.MainMenu)));
             owned.Click(screen.Q<Button>("settings"),OpenSettings);
             bool world=state.Page==GamePage.Kitchen||state.Page==GamePage.Service;
             content.style.display=world?DisplayStyle.None:DisplayStyle.Flex;worldArea.style.display=world?DisplayStyle.Flex:DisplayStyle.None;inspector.style.display=world?DisplayStyle.Flex:DisplayStyle.None;
@@ -130,7 +130,7 @@ namespace RHK.UI
                 Text(center,state.Campaign==null?localization.Text("text.25aa90b57cd5", state.Shift.Goal):localization.Text("text.30ff3485420b"),"card-detail");
                 AddButton(center,"new-game",localization.Text("text.6f7120a639d3"),()=>{if(!Background)return;if(current.HasCampaign)ConfirmNewGame();else PrepareAudio(true);});
                 AddButton(center,"continue-game",localization.Text("text.a42aee58d60a"),()=>PrepareAudio(false),state.HasCampaign);
-                if(state.Campaign!=null)AddButton(center,"campaign-progress",localization.Text("text.e6be02acc133"),()=>Send(new GameAction(GameActionKind.Navigate,page:GamePage.Campaign)));
+                if(state.Campaign!=null)AddButton(center,"campaign-progress",state.Campaign.IsReplay?"Вернуться в кампанию":localization.Text("text.e6be02acc133"),()=>Send(current.Campaign.IsReplay?new GameAction(GameActionKind.ReturnToCampaign):new GameAction(GameActionKind.Navigate,page:GamePage.Campaign)));
             }
             else if(state.Page==GamePage.Menu)
             {

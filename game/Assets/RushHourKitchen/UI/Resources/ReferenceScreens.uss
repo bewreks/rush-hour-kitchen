@@ -416,3 +416,11 @@
 
 /* Context coach is a floating popup, never a row in the kitchen layout. */
 .decision-coach.anchored-popup { position: absolute; margin: 0; padding: 10px 12px; border-width: 1px; border-color: #cf9a43; border-radius: 10px; background-color: #fff0c8; }
+
+/* Keep full scenario conditions and checkout controls inside short landscape screens. */
+.tight.page-shopping .reference-side-column .reference-sidebar { padding-top: 12px; padding-bottom: 12px; }
+.tight.page-shopping .shopping-hint { margin-top: 8px; margin-bottom: 8px; }
+.tight.page-shopping #forecast-cart { margin-bottom: 8px; }
+.tight.page-shopping .shopping-money-row { margin-top: 8px; }
+.tight.page-shopping .shopping-money-total { padding-top: 8px; }
+.tight.page-shopping .reference-sidebar .source-condition { margin-top: 8px; padding-top: 8px; }

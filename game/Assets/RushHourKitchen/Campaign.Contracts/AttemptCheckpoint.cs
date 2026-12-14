@@ -12,8 +12,8 @@ namespace RHK.Campaign.Contracts
         public IReadOnlyList<StockItem> Stock { get; }
         public UpgradeFlags Upgrades { get; }
         public bool IntershiftChoiceCommitted { get; }
-        public AttemptCheckpoint(int money = 220,IEnumerable<StockItem> stock = null,UpgradeFlags upgrades = UpgradeFlags.None,bool intershiftChoiceCommitted = true)
-        { if (money < 0 || (upgrades & ~(UpgradeFlags)15) != 0) throw new ArgumentException("Invalid checkpoint."); Money = money; Stock = Array.AsReadOnly((stock ?? Array.Empty<StockItem>()).ToArray()); Upgrades = upgrades; IntershiftChoiceCommitted = intershiftChoiceCommitted; }
+        public AttemptCheckpoint(int money = 220,IEnumerable<StockItem> stock = null,UpgradeFlags upgrades = UpgradeFlags.None,bool intershiftChoiceCommitted = true,bool allowDebt=false)
+        { if ((!allowDebt&&money < 0) || money < -1000000 || (upgrades & ~(UpgradeFlags)15) != 0) throw new ArgumentException("Invalid checkpoint."); Money = money; Stock = Array.AsReadOnly((stock ?? Array.Empty<StockItem>()).ToArray()); Upgrades = upgrades; IntershiftChoiceCommitted = intershiftChoiceCommitted; }
     }
     public sealed class ShiftDefinition
     {

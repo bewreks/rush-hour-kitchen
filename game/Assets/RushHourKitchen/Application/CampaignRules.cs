@@ -37,8 +37,8 @@ namespace RHK.Application
             var next=CampaignSaveCopy.Clone(source);next.ShiftNumber++;next.Seed=CampaignScenarios.Seed(next.ShiftNumber);next.Revision=checked(source.Revision+1);
             next.AttemptId=source.NextAttemptId;next.NextAttemptId=checked(source.NextAttemptId+1);next.Phase=0;next.ResultPending=false;next.CampaignComplete=false;next.CurrentResult=null;next.NextPlan=null;next.PreviousAttempts=Array.Empty<ResultSave>();
             next.CompletedResults=source.CompletedResults.Concat(new[]{source.CurrentResult}).Select(CampaignSaveCopy.Clone).ToArray();
-            next.Checkpoint=new CheckpointSave {Money=source.CurrentResult.Money,Equipment=source.Checkpoint.Equipment.Select(CampaignSaveCopy.Clone).ToArray(),NextEquipmentId=source.Checkpoint.NextEquipmentId,Upgrades=source.Checkpoint.Upgrades,IntershiftChoiceCommitted=true,Stock=source.CurrentResult.AvailableStock.Select(CampaignSaveCopy.Clone).ToArray()};
-            next.Plan=CampaignSaveCopy.Clone(nextPlan);next.Plan.ConfirmedMenu=next.Plan.Menu.ToArray();next.Plan.ConfirmedCrew=next.Plan.Crew.Select(CampaignSaveCopy.Clone).ToArray();next.Plan.CartPaid=false;CampaignKitchenConfigurations.AdaptPlan(next.Plan,next.ShiftNumber);
+            next.Checkpoint=new CheckpointSave {Money=ResultMoney(source),Equipment=source.Checkpoint.Equipment.Select(CampaignSaveCopy.Clone).ToArray(),NextEquipmentId=source.Checkpoint.NextEquipmentId,Upgrades=source.Checkpoint.Upgrades,IntershiftChoiceCommitted=true,Stock=ResultStock(source).Select(CampaignSaveCopy.Clone).ToArray()};
+            ClearResultResources(next);next.Plan=CampaignSaveCopy.Clone(nextPlan);next.Plan.ConfirmedMenu=next.Plan.Menu.ToArray();next.Plan.ConfirmedCrew=next.Plan.Crew.Select(CampaignSaveCopy.Clone).ToArray();next.Plan.CartPaid=false;CampaignKitchenConfigurations.AdaptPlan(next.Plan,next.ShiftNumber);
             if(!CampaignSaveValidator.TryValidate(next,out reason))return Fail(FailureCode.InvalidData,reason);
             try
             {
@@ -59,10 +59,14 @@ namespace RHK.Application
                 AvailableStock=snapshot.Stock.Select(x=>new StockSave {ZoneId=x.ZoneId,IngredientId=x.IngredientId,Quantity=x.Available}).ToArray()};
             var next=CampaignProgression.ReplaceResult(source,result);next.Plan.CartPaid=false;CampaignKitchenConfigurations.AdaptPlan(next.Plan,next.ShiftNumber);
             var best=next.BestResults.FirstOrDefault(x=>x.ShiftNumber==result.ShiftNumber);
-            if(best==null||result.Stars>best.Stars||result.Stars==best.Stars&&(result.Delivered>best.Delivered||result.Delivered==best.Delivered&&result.Money>best.Money))next.BestResults=next.BestResults.Where(x=>x.ShiftNumber!=result.ShiftNumber).Concat(new[]{result}).OrderBy(x=>x.ShiftNumber).Select(CampaignSaveCopy.Clone).ToArray();
+            if(IsBetterResult(result,best))next.BestResults=next.BestResults.Where(x=>x.ShiftNumber!=result.ShiftNumber).Concat(new[]{result}).OrderBy(x=>x.ShiftNumber).Select(CampaignSaveCopy.Clone).ToArray();
             if(!CampaignSaveValidator.TryValidate(next,out var reason))return Fail(FailureCode.InvalidData,reason);
             return new CampaignDecision(new CommandResult(FailureCode.None),next);
         }
+        public static int ResultMoney(CampaignSave s)=>s.HasPostResultResources?s.PostResultMoney:s.CurrentResult.Money;
+        public static StockSave[] ResultStock(CampaignSave s)=>s.HasPostResultResources?s.PostResultStock:s.CurrentResult.AvailableStock;
+        public static void ClearResultResources(CampaignSave s){s.HasPostResultResources=false;s.PostResultMoney=0;s.PostResultStock=Array.Empty<StockSave>();}
+        public static bool IsBetterResult(ResultSave result,ResultSave best)=>best==null||result.GoalReached&&!best.GoalReached||result.GoalReached==best.GoalReached&&(result.Stars>best.Stars||result.Stars==best.Stars&&(result.Delivered>best.Delivered||result.Delivered==best.Delivered&&result.Money>best.Money));
         private static CampaignDecision Fail(FailureCode failure,string detail=null)=>new CampaignDecision(new CommandResult(failure,detail));
     }
 }

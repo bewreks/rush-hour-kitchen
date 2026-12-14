@@ -39,6 +39,7 @@ namespace RHK.Application
         {
             this.owner=owner;this.context=CampaignSaveCopy.Clone(context);nextPlan=CampaignSaveCopy.Clone(context.NextPlan);active=new PlayableSession(context,page==GamePage.MainMenu?GamePage.MainMenu:GamePage.Menu,workPolicy:owner.WorkPolicy);active.Changed+=CoreChanged;
             if(page==GamePage.MainMenu){ownedPage=GamePage.MainMenu;resumeOwnedPage=context.ResultPending?GamePage.Results:GamePage.Menu;}
+            else if(page==GamePage.Campaign)ownedPage=GamePage.Campaign;
             else if(context.ResultPending)ownedPage=GamePage.Results;
             tutorialVisible=TutorialPending;
         }
@@ -118,8 +119,8 @@ namespace RHK.Application
             var next=CampaignSaveCopy.Clone(context);next.ShiftNumber++;next.Seed=CampaignScenarios.Seed(next.ShiftNumber);next.CompletedResults=context.CompletedResults.Concat(new[]{context.CurrentResult}).Select(CampaignSaveCopy.Clone).ToArray();
             next.CurrentResult=null;next.ResultPending=false;next.Phase=0;next.CampaignComplete=false;next.Plan=NextPlan;next.Plan.CartPaid=false;
             if(next.Plan.Menu.Length==3)next.Plan.ConfirmedMenu=next.Plan.Menu.ToArray();if(next.Plan.Crew.Length==2)next.Plan.ConfirmedCrew=next.Plan.Crew.Select(CampaignSaveCopy.Clone).ToArray();
-            next.Checkpoint=new CheckpointSave {Money=context.CurrentResult.Money,Equipment=context.Checkpoint.Equipment.Select(CampaignSaveCopy.Clone).ToArray(),NextEquipmentId=context.Checkpoint.NextEquipmentId,Upgrades=context.Checkpoint.Upgrades,IntershiftChoiceCommitted=true,Stock=context.CurrentResult.AvailableStock.Select(CampaignSaveCopy.Clone).ToArray()};
-            CampaignKitchenConfigurations.AdaptPlan(next.Plan,next.ShiftNumber);return next;
+            next.Checkpoint=new CheckpointSave {Money=CampaignRules.ResultMoney(context),Equipment=context.Checkpoint.Equipment.Select(CampaignSaveCopy.Clone).ToArray(),NextEquipmentId=context.Checkpoint.NextEquipmentId,Upgrades=context.Checkpoint.Upgrades,IntershiftChoiceCommitted=true,Stock=CampaignRules.ResultStock(context).Select(CampaignSaveCopy.Clone).ToArray()};
+            CampaignRules.ClearResultResources(next);CampaignKitchenConfigurations.AdaptPlan(next.Plan,next.ShiftNumber);return next;
         }
         public ResourceQuote QuoteUpgrade()
         {
@@ -173,7 +174,7 @@ namespace RHK.Application
         }
         private void ObserveDecisionLesson()
         {
-            if(context.ShiftNumber!=1||TutorialVisible)return;
+            if(!string.IsNullOrEmpty(context.ReplayResumeJson)||context.ShiftNumber!=1||TutorialVisible)return;
             var source=active.Snapshot;if(ReferenceEquals(decisionObserved,source))return;decisionObserved=source;
             var before=decisionLesson.View;decisionLesson.Observe(source,active.PreviewPriority);var after=decisionLesson.View;
             bool paused=(active.Snapshot.Shift.PauseReasons&PauseReason.Tutorial)!=0;

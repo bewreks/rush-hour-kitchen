@@ -118,10 +118,30 @@ namespace RHK.Application
                     if(!await PersistAsync(candidateSave,ct))return new CommandResult(disposed?FailureCode.Disposed:FailureCode.InvalidData,message);
                     if(disposed)return new CommandResult(FailureCode.Disposed);state=CampaignSaveCopy.Clone(candidateSave);current.UpdateContext(state);return Ok();
                 }
+                if(action.Kind==GameActionKind.ReplayCampaignShift)
+                {
+                    var original=Export();
+                    if(!hasCampaign||current.Core.Snapshot.Shift.Phase==ShiftPhase.Running||!CampaignReplayRules.Available(original,action.Value))return new CommandResult(FailureCode.InvalidPhase);
+                    int money=original.CurrentResult!=null?CampaignRules.ResultMoney(original):current.Core.Snapshot.Shift.Money;
+                    var stock=original.CurrentResult!=null?CampaignRules.ResultStock(original):current.Core.Snapshot.Shift.Stock.Select(i=>new StockSave{ZoneId=i.ZoneId,IngredientId=i.IngredientId,Quantity=i.Available}).ToArray();
+                    return await ReplaceAsync(CampaignReplayRules.Begin(original,action.Value,codec.Encode(original),money,stock),GamePage.Menu,ct);
+                }
+                if(action.Kind==GameActionKind.ReturnToCampaign)
+                {
+                    var replay=Export();if(!TryReplayResume(replay,out var resume))return new CommandResult(FailureCode.InvalidPhase);
+                    var live=current.Core.Snapshot.Shift;int money=replay.CurrentResult?.Money??live.Money;
+                    // Leaving an unfinished service settles the ordinary staff cost once; unpicked reserves return to raw stock.
+                    if(live.Phase==ShiftPhase.Running&&replay.CurrentResult==null){var settlement=new RHK.Economy.WalletLedger(money);settlement.Close();money=settlement.Money;}
+                    var stock=replay.CurrentResult?.AvailableStock??live.Stock.Select(i=>new StockSave{ZoneId=i.ZoneId,IngredientId=i.IngredientId,Quantity=checked(i.Available+i.Reserved)}).ToArray();
+                    return await ReplaceAsync(CampaignReplayRules.Return(replay,resume,money,stock),GamePage.Campaign,ct);
+                }
                 if(action.Kind==GameActionKind.RetryCampaign)
                 {
                     if(!hasCampaign||current.Core.Snapshot.Shift.Phase==ShiftPhase.Running)return new CommandResult(FailureCode.InvalidPhase);
-                    var next=CampaignProgression.Retry(Export());if(!CampaignSaveValidator.TryValidate(next,out var retryReason))return new CommandResult(FailureCode.InvalidData,retryReason);return await ReplaceAsync(next,GamePage.Menu,ct);
+                    var original=Export();
+                    if(string.IsNullOrEmpty(original.ReplayResumeJson)&&original.CurrentResult?.GoalReached==true)
+                        return await ReplaceAsync(CampaignReplayRules.Begin(original,original.ShiftNumber,codec.Encode(original),CampaignRules.ResultMoney(original),CampaignRules.ResultStock(original)),GamePage.Menu,ct);
+                    var next=CampaignProgression.Retry(original);if(!CampaignSaveValidator.TryValidate(next,out var retryReason))return new CommandResult(FailureCode.InvalidData,retryReason);return await ReplaceAsync(next,GamePage.Menu,ct);
                 }
                 if(action.Kind==GameActionKind.ConfirmAdvance)
                 {
@@ -216,11 +236,20 @@ namespace RHK.Application
         private bool TryRead(string wire,out CampaignSave save)
         {
             save=null;if(string.IsNullOrEmpty(wire)||!codec.TryDecode(wire,out var decoded))return false;
-            return CampaignSaveValidator.TryMigrate(decoded,out save,out _);
+            if(!CampaignSaveValidator.TryMigrate(decoded,out save,out _))return false;
+            return string.IsNullOrEmpty(save.ReplayResumeJson)||TryReplayResume(save,out _);
+        }
+        private bool TryReplayResume(CampaignSave replay,out CampaignSave resume)
+        {
+            resume=null;
+            if(string.IsNullOrEmpty(replay.ReplayResumeJson)||!codec.TryDecode(replay.ReplayResumeJson,out var decoded)||!CampaignSaveValidator.TryMigrate(decoded,out var candidate,out _))return false;
+            if(!string.IsNullOrEmpty(candidate.ReplayResumeJson)||candidate.CampaignId!=replay.CampaignId||candidate.ShiftNumber!=replay.ReplayProgressShift||candidate.Phase==1||candidate.NextAttemptId>replay.AttemptId||candidate.Revision>=replay.Revision||!CampaignReplayRules.Available(candidate,replay.ShiftNumber))return false;
+            resume=candidate;return true;
         }
         private async Task<bool> PersistAsync(CampaignSave candidate,CancellationToken ct,bool restoring=false)
         {
             if(!CampaignSaveValidator.TryValidate(candidate,out var reason))throw new InvalidOperationException(reason);
+            if(!string.IsNullOrEmpty(candidate.ReplayResumeJson)&&!TryReplayResume(candidate,out _))throw new InvalidOperationException("Invalid replay return snapshot.");
             if(volatileMode)return true;
             string wire=codec.Encode(CampaignSaveCopy.Clone(candidate));
             var write=await repository.WriteAsync(wire,restoring?null:validatedPrimary,ct);
@@ -297,11 +326,11 @@ namespace RHK.Application
         {
             var context=owner.Context;var quote=owner.QuoteUpgrade();var result=context.CurrentResult;int displayShift=owner.IsEditingNextPlan?context.ShiftNumber+1:context.ShiftNumber;
             return new CampaignSnapshot(displayShift,CampaignScenarios.Title(displayShift),CampaignScenarios.Condition(displayShift),ShiftDefinition.Baseline[displayShift-1].DemandCount,ShiftDefinition.Baseline[displayShift-1].Goal,
-                context.CampaignComplete,CampaignProgression.CanReplay(context),CampaignProgression.CanAdvance(context)&&quote?.Allowed==true,owner.SelectedUpgrade,(UpgradeFlags)context.Checkpoint.Upgrades,quote,
-                busy?CampaignSaveStatus.Busy:status,message,owner.CurrentTutorial,owner.TutorialVisible,context.CompletedResults.Select(r=>new CampaignResultView(r)),result==null?null:new CampaignResultView(result),owner.IsEditingNextPlan,backup!=null,context.PreviousAttempts.Length==0?null:new CampaignResultView(context.PreviousAttempts[0]),volatileMode,ShiftDefinition.Baseline.Select(d=>new CampaignShiftView(d.Number,d.DemandCount,d.Goal,CampaignKitchenConfigurations.Id(d.Number),CampaignKitchenConfigurations.Name(d.Number))),owner.DecisionLesson);
+                context.CampaignComplete&&string.IsNullOrEmpty(context.ReplayResumeJson),CampaignProgression.CanReplay(context),CampaignProgression.CanAdvance(context)&&quote?.Allowed==true,owner.SelectedUpgrade,(UpgradeFlags)context.Checkpoint.Upgrades,quote,
+                busy?CampaignSaveStatus.Busy:status,message,owner.CurrentTutorial,owner.TutorialVisible,context.CompletedResults.Select(r=>new CampaignResultView(r)),result==null?null:new CampaignResultView(result),owner.IsEditingNextPlan,backup!=null,context.PreviousAttempts.Length==0?null:new CampaignResultView(context.PreviousAttempts[0]),volatileMode,ShiftDefinition.Baseline.Select(d=>new CampaignShiftView(d.Number,d.DemandCount,d.Goal,CampaignKitchenConfigurations.Id(d.Number),CampaignKitchenConfigurations.Name(d.Number))),owner.DecisionLesson,context.BestResults.Select(r=>new CampaignResultView(r)),!string.IsNullOrEmpty(context.ReplayResumeJson),context.ReplayProgressShift,busy==false&&owner.Core.Snapshot.Shift.Phase!=ShiftPhase.Running,result!=null?CampaignRules.ResultMoney(context):owner.Core.Snapshot.Shift.Money);
         }
         internal bool HasCampaign=>hasCampaign;
-        internal bool NeedsAsync(GameActionKind kind)=>IsEquipmentAction(kind)||NeedsPersistentPreparation(kind)||kind==GameActionKind.InitializeCampaign||kind==GameActionKind.NewCampaign||kind==GameActionKind.RetryCampaign||kind==GameActionKind.ConfirmAdvance||kind==GameActionKind.RestoreBackup||kind==GameActionKind.AcceptNoSave||kind==GameActionKind.DismissTutorial||kind==GameActionKind.SkipTutorial||kind==GameActionKind.RetrySave;
+        internal bool NeedsAsync(GameActionKind kind)=>IsEquipmentAction(kind)||NeedsPersistentPreparation(kind)||kind==GameActionKind.InitializeCampaign||kind==GameActionKind.NewCampaign||kind==GameActionKind.RetryCampaign||kind==GameActionKind.ReplayCampaignShift||kind==GameActionKind.ReturnToCampaign||kind==GameActionKind.ConfirmAdvance||kind==GameActionKind.RestoreBackup||kind==GameActionKind.AcceptNoSave||kind==GameActionKind.DismissTutorial||kind==GameActionKind.SkipTutorial||kind==GameActionKind.RetrySave;
         private static bool NeedsPersistentPreparation(GameActionKind kind)=>kind==GameActionKind.BuyCart||kind==GameActionKind.ToggleRecipe||kind==GameActionKind.ToggleChef||kind==GameActionKind.SetCartQuantity||kind==GameActionKind.ForecastCart||kind==GameActionKind.Start||kind==GameActionKind.PlaceStation||kind==GameActionKind.RotateStation||kind==GameActionKind.ResetLayout;
         private static CommandResult Ok()=>new CommandResult(FailureCode.None);
         private void Notify(){if(disposed)return;current?.Refresh();Changed?.Invoke();}

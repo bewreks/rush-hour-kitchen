@@ -204,7 +204,7 @@ namespace RHK.Application
                         candidate=new StockLedger(stock.Snapshot().Select(s=>new StockItem(s.ZoneId,s.IngredientId,s.Available)));candidate.Add(desired);
                     }
                     catch(OverflowException){return new CommandResult(FailureCode.InvalidData,"Quantity overflow.");}
-                    if(wallet.Money<price)return new CommandResult(FailureCode.InsufficientMoney);
+                    if(price>0&&wallet.Money<price)return new CommandResult(FailureCode.InsufficientMoney);
                     string receipt="cart-"+(receiptNumber+1);
                     if(!wallet.Buy(receipt,price))return new CommandResult(FailureCode.InvalidData);
                     receiptNumber++;paidReceipt=receipt;paidCart=desired.ToArray();cart=desired.ToArray();stock=candidate;Emit(SimulationEventKind.Purchase,amount:price);return Ok();
