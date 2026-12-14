@@ -56,7 +56,7 @@ namespace RHK.UI
                 bool special=button.ClassListContains("recipe-hit")||button.ClassListContains("step-tab")
                     ||button.ClassListContains("reference-crew-card")||button.ClassListContains("priority-button")
                     ||button.ClassListContains("text-button")||button.parent?.ClassListContains("quantity-stepper")==true
-                    ||name.StartsWith("priority-",StringComparison.Ordinal)||name=="tutorial-skip"||name=="settings";
+                    ||button.ClassListContains("service-icon-action")||name.StartsWith("priority-",StringComparison.Ordinal)||name=="tutorial-skip"||name=="settings";
                 bool sourceButton=!special;
                 if(sourceButton && !button.ClassListContains("html-button-surface"))
                 {
@@ -69,7 +69,7 @@ namespace RHK.UI
         }
         private void ApplyReferencePresentation(GameSnapshot state)
         {
-            inspectorArt=null;serviceHud=null;
+            inspectorArt=null;serviceHud=null;servicePauseIcon=null;
             if(state.Page==GamePage.MainMenu)ReferenceHome(state);
             else if(state.Page==GamePage.Menu)ReferenceMenu(state);
             else if(state.Page==GamePage.Shopping)ReferenceShopping(state);

@@ -14,6 +14,7 @@ namespace RHK.UI
     {
         private Label inspectorRole,inspectorName,inspectorDimensions,rotationLabel,placementStatus,crewCount;
         private Controls.ServiceHud serviceHud;
+        private Controls.ServiceActionIcon servicePauseIcon;
         private void ConfigureReferenceShell(GameSnapshot state)
         {
             screen.AddToClassList("page-"+state.Page.ToString().ToLowerInvariant());
@@ -88,8 +89,14 @@ namespace RHK.UI
             inspector.style.minHeight=0;inspector.style.paddingTop=6;inspector.style.paddingBottom=6;
             var footer=screen.Q(className:"game-footer");footer.style.display=DisplayStyle.None;
             BuildQueuePanel(state);
-            var pause=screen.Q<Button>("pause-shift");screen.Q(className:"game-header").Add(pause);
+            var pause=screen.Q<Button>("pause-shift");var toolbar=screen.Q(className:"game-header");toolbar.Insert(toolbar.IndexOf(screen.Q("settings")),pause);
             var header=screen.Q(className:"game-header");serviceHud=new Controls.ServiceHud(artwork.GetSprite,localization);header.Insert(header.IndexOf(hud),serviceHud);
+            screen.Q("inspector-backdrop").Insert(0,header);worldArea.Add(serviceHud.Timer);
+            var saveBadge=screen.Q<Label>("save-status");if(saveBadge!=null){inspector.Insert(0,saveBadge);saveBadge.style.flexShrink=0;saveBadge.style.whiteSpace=WhiteSpace.Normal;}
+            header.Q(className:"header-titles").style.display=DisplayStyle.None;
+            pause.AddToClassList("service-icon-action");pause.text="";
+            var pauseSurface=new Controls.ServiceActionIcon(pause,Controls.ServiceActionIcon.Glyph.Pause);bindings.Own(pauseSurface.Dispose);
+            servicePauseIcon=pauseSurface;
         }
         private void BuildReferenceCrew(GameSnapshot state,bool service)
         {
@@ -101,7 +108,7 @@ namespace RHK.UI
                 else row.Add(button);button.text="";button.Clear();button.AddToClassList("reference-crew-card");
                 string id=button.name.Substring(button.name.IndexOf('-')+1);var chef=state.Crew.FirstOrDefault(c=>c.Id==id);bool hot=chef?.Specialization==RHK.Staff.Contracts.ChefSkill.Stove,all=chef?.Specialization==RHK.Staff.Contracts.ChefSkill.Universal;
                 var badge=new VisualElement();badge.AddToClassList("skill-badge");badge.AddToClassList(hot?"hot":all?"all":"cold");IconBackground(badge,"icon."+(hot?"pot":all?"chef":"knife"),18,5);badge.style.unityBackgroundImageTintColor=new Color(.27f,.43f,.34f);button.Add(badge);
-                var info=new VisualElement();info.AddToClassList("crew-person");button.Add(info);Text(info,chef?.Name??localization.Text("text.76f7f37026c6"),"crew-person-name");var role=Text(info,hot?"Горячий · 1,1 / 1 / 1,3":all?"Универсал · 1,1 / 1,1 / 1,1":"Холодный · 1 / 1,4 / 1","crew-person-role");role.style.whiteSpace=WhiteSpace.Normal;
+                var info=new VisualElement();info.AddToClassList("crew-person");button.Add(info);Text(info,chef?.Name??localization.Text("text.76f7f37026c6"),"crew-person-name");var role=Text(info,service?(hot?"Повар горячего цеха":all?"Повар-универсал":"Повар холодного цеха"):(hot?"Горячий · 1,1 / 1 / 1,3":all?"Универсал · 1,1 / 1,1 / 1,1":"Холодный · 1 / 1,4 / 1"),"crew-person-role");role.style.whiteSpace=WhiteSpace.Normal;
                 if(service){var activity=Text(info,"","crew-activity");activity.name="chef-activity-"+id;}
                 var check=Text(button,"","crew-check");check.name="crew-check-"+id;
             }
@@ -111,7 +118,12 @@ namespace RHK.UI
         private void UpdateFidelityPresentation(GameSnapshot state)
         {
             ResizeReferenceShell();
-            if(state.Page==GamePage.Service)serviceHud?.SetValues(state.Shift.Money,Math.Max(0,state.Shift.CloseTick-state.Shift.Tick)/10,state.Shift.OnTimeDelivered,state.Shift.Goal,state.Shift.Lost,state.Shift.Delivered);
+            if(state.Page==GamePage.Service)
+            {
+                serviceHud?.SetValues(state.Shift.Money,Math.Max(0,state.Shift.CloseTick-state.Shift.Tick)/10,state.Shift.OnTimeDelivered,state.Shift.Goal,state.Shift.Lost,state.Shift.Delivered);
+                var pause=screen.Q<Button>("pause-shift");pause.tooltip=pause.text;pause.text="";
+                servicePauseIcon?.SetGlyph(state.Shift.PauseReasons==PauseReason.None?Controls.ServiceActionIcon.Glyph.Pause:Controls.ServiceActionIcon.Glyph.Play);
+            }
             ApplyReferenceTypography(screen);hud.text=hud.text.Replace(" ◉","");
             if(crewCount!=null)crewCount.text=state.Page==GamePage.Kitchen?localization.Text("text.984c5d57e170", state.DraftCrew.Count):"";
             foreach(var pair in crewButtons)

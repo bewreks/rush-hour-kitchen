@@ -2,6 +2,7 @@
     <Style src="GameScreen.uss" />
     <Style src="GameFidelity.uss" />
     <Style src="ReferenceScreens.uss" />
+    <Style src="ServiceScreen.uss" />
     <ui:VisualElement name="game-screen" class="game-screen" picking-mode="Ignore">
       <ui:VisualElement name="game-shell" class="game-shell" picking-mode="Ignore">
         <ui:VisualElement class="game-header input-blocker">

@@ -398,9 +398,9 @@ namespace RHK.Tests.G4
                         string context=size+" scale="+uiScale+" page="+page;
                     if(page==GamePage.Service)
                     {
-                        Assert.That(Root.Q<Label>("service-money").text,Is.EqualTo(source.Snapshot.Shift.Money.ToString()),context+" separate live budget");
-                        Assert.That(Root.Q<Label>("service-delivered").text,Is.EqualTo("В срок "+source.Snapshot.Shift.OnTimeDelivered+" / "+source.Snapshot.Shift.Goal),context+" delivered counter retains the real goal");
-                        Assert.That(Root.Q<Label>("service-lost").text,Is.EqualTo("Потеряно "+source.Snapshot.Shift.Lost),context+" separate lost counter");
+                        Assert.That(Root.Q<Label>("service-money"),Is.Null,context+" budget omitted during service");
+                        Assert.That(Root.Q<Label>("service-delivered").text,Is.EqualTo(source.Snapshot.Shift.OnTimeDelivered+"/"+source.Snapshot.Shift.Goal),context+" delivered counter retains the real goal");
+                        Assert.That(Root.Q<Label>("service-lost").text,Is.EqualTo(source.Snapshot.Shift.Lost.ToString()),context+" separate lost counter");
                     }
                         var canvas=Root.panel.visualTree.worldBound;
                         Assert.That(canvas.width,Is.GreaterThan(0),context+" target canvas width");Assert.That(canvas.height,Is.GreaterThan(0),context+" target canvas height");
@@ -421,7 +421,7 @@ namespace RHK.Tests.G4
                         }
                         Assert.That(Displayed(header),Is.True,context+" kitchen/service header");
                         var labels=new[]{Root.Q<Label>("eyebrow"),Root.Q<Label>("page-title")}.Where(Displayed).ToArray();
-                        Assert.That(labels.Length,Is.GreaterThan(0),context+" visible header information");
+                        Assert.That(labels.Length,page==GamePage.Service?Is.EqualTo(0):Is.GreaterThan(0),context+" service uses counters rather than a title");
                         foreach(var label in labels)
                         {
                             Assert.That(label.worldBound.height,Is.GreaterThan(0),context+" "+label.name);
@@ -431,10 +431,11 @@ namespace RHK.Tests.G4
                         var conditions=screen.Query<Label>().ToList().Where(label=>Displayed(label)&&label.text==source.Snapshot.Campaign.Condition).ToArray();
                         Assert.That(conditions.Length,Is.GreaterThan(0),context+" actual scenario condition must remain visibly available, not erased to match a header");
                         foreach(var condition in conditions){Contained(condition.worldBound,screen.worldBound,context+" scenario condition");for(var ancestor=condition.parent;ancestor!=null&&ancestor!=screen;ancestor=ancestor.parent)Contained(condition.worldBound,ancestor.worldBound,context+" condition owner "+ancestor.name);}
-                        Assert.That(header.worldBound.yMax,Is.LessThanOrEqualTo(body.worldBound.yMin+.5f),context+" header/body overlap");
+                        if(page==GamePage.Service)Contained(header.worldBound,Root.Q("inspector-backdrop").worldBound,context+" toolbar/right column");
+                        else Assert.That(header.worldBound.yMax,Is.LessThanOrEqualTo(body.worldBound.yMin+.5f),context+" header/body overlap");
                         var home=Root.Q<Button>("home");var settingsButton=Root.Q<Button>("settings");
-                        if(Displayed(home))Assert.That(labels.Min(label=>label.worldBound.xMin),Is.GreaterThanOrEqualTo(home.worldBound.xMax-.5f),context+" labels/Home overlap");
-                        if(Displayed(settingsButton))Assert.That(labels.Max(label=>label.worldBound.xMax),Is.LessThanOrEqualTo(settingsButton.worldBound.xMin+.5f),context+" labels/Settings overlap");
+                        if(Displayed(home)&&labels.Length>0)Assert.That(labels.Min(label=>label.worldBound.xMin),Is.GreaterThanOrEqualTo(home.worldBound.xMax-.5f),context+" labels/Home overlap");
+                        if(Displayed(settingsButton)&&labels.Length>0)Assert.That(labels.Max(label=>label.worldBound.xMax),Is.LessThanOrEqualTo(settingsButton.worldBound.xMin+.5f),context+" labels/Settings overlap");
                     }
                 }
             }
@@ -499,7 +500,7 @@ namespace RHK.Tests.G4
         private void ValidateReferenceScreen(Vector2Int size,float uiScale,GamePage page)
         {
                     string context=size+" scale="+uiScale+" page="+page;var screen=Root.Q("game-screen");
-                    bool ApprovedScroll(ScrollView scroll)=>scroll.name=="result-report-scroll"||scroll.name=="campaign-scroll"||scroll.name=="order-scroll"||scroll.name=="selection-scroll"||scroll.name.StartsWith("chef-queue-scroll-",StringComparison.Ordinal);
+                    bool ApprovedScroll(ScrollView scroll)=>scroll.name=="result-report-scroll"||scroll.name=="campaign-scroll"||scroll.name=="order-scroll"||scroll.name=="selection-scroll";
                     bool ScrollingReport(VisualElement element)
                     {for(var owner=element.parent;owner!=null&&owner!=screen;owner=owner.parent)if(owner is ScrollView scroll&&ApprovedScroll(scroll))return true;return false;}
                     bool ScrollBoundary(VisualElement owner)=>owner is ScrollView scroll&&ApprovedScroll(scroll)||screen.Query<ScrollView>().ToList().Any(s=>ApprovedScroll(s)&&owner==s.contentViewport);
@@ -609,8 +610,8 @@ namespace RHK.Tests.G4
                     foreach(var scroll in screen.Query<ScrollView>().ToList().Where(Displayed))
                     {
                         Contained(scroll.worldBound,screen.worldBound,context+" scroll viewport "+scroll.name);
-                        if(!ApprovedScroll(scroll)||scroll.name.StartsWith("chef-queue-scroll-",StringComparison.Ordinal))Assert.That(scroll.contentContainer.worldBound.height,Is.LessThanOrEqualTo(scroll.contentViewport.worldBound.height+.5f),context+" must not require vertical scrolling: "+scroll.name);
-                        if(!scroll.name.StartsWith("chef-queue-scroll-",StringComparison.Ordinal))Assert.That(scroll.contentContainer.worldBound.width,Is.LessThanOrEqualTo(scroll.contentViewport.worldBound.width+.5f),context+" must not require horizontal scrolling: "+scroll.name);
+                        if(!ApprovedScroll(scroll))Assert.That(scroll.contentContainer.worldBound.height,Is.LessThanOrEqualTo(scroll.contentViewport.worldBound.height+.5f),context+" must not require vertical scrolling: "+scroll.name);
+                        Assert.That(scroll.contentContainer.worldBound.width,Is.LessThanOrEqualTo(scroll.contentViewport.worldBound.width+.5f),context+" must not require horizontal scrolling: "+scroll.name);
                     }
         }
         private void AssertDeliveredResult(int delivered,int goal)
@@ -1284,6 +1285,44 @@ namespace RHK.Tests.G4
             source.Publish(Data(GamePage.Kitchen,richFixture:true,preparationIssues:new[]{new PreparationIssue(FailureCode.Unreachable,"zone:"+fridge.Id,true),new PreparationIssue(FailureCode.Unreachable,"zone:"+prep.Id,true)}));yield return null;yield return null;
             var message=Root.Q<Label>(className:"placement-issues").text;Assert.That(message,Does.Contain("Холодильник"));Assert.That(message,Does.Contain("Разделка"));Assert.That(message,Does.Contain("подход "+(fridge.Access.X+1)+", "+(fridge.Access.Y+1)));
 
+        }
+        static OrderSnapshot[] CompactQueueOrders(int waiting=8)
+        {
+            var result=new List<OrderSnapshot>{new OrderSnapshot(1,"soup","kitchen",0,650,0,1,OrderStatus.Active,assignedChefId:"timur",queueIndex:0,startedTick:1)};
+            for(int index=0;index<waiting;index++)result.Add(new OrderSnapshot(index+2,"cheese-salad","kitchen",0,650,0,0,OrderStatus.Active,assignedChefId:"timur",queueIndex:index+1));
+            result.Add(new OrderSnapshot(20,"sandwich","kitchen",0,650,0,0,OrderStatus.Active,assignedChefId:"anya",queueIndex:0));return result.ToArray();
+        }
+        [UnityTest] public IEnumerator CompactService_InlineQueuesToolbarAndPopupFitWithoutShrinkingKitchen()
+        {
+            System.IO.Directory.CreateDirectory("../outputs/COMPACT-SERVICE-QUEUES-QA/ui");var fit=new ViewportUiScale(settings);
+            foreach(var size in new[]{new Vector2Int(1920,1080),new Vector2Int(1280,720),new Vector2Int(800,600),new Vector2Int(844,390)})
+            {
+                panel?.Dispose();settings.targetTexture=null;if(headerTarget!=null){headerTarget.Release();UnityEngine.Object.Destroy(headerTarget);}headerTarget=new RenderTexture(size.x,size.y,24);headerTarget.Create();settings.targetTexture=headerTarget;fit.SetPreferred(1);
+                source.Publish(Data(GamePage.Service,richFixture:true,activeCount:9,customOrders:CompactQueueOrders()));panel=new GamePanel(Root,source,new Audio(),()=>{},()=>{},applyScale:fit.SetPreferred,campaignActions:flow,gameDisplay:new DisplayStub());for(int frame=0;frame<6;frame++)yield return null;
+                string context=size.ToString();var kitchen=Root.Q("world-area");var header=Root.Q(className:"game-header");var timer=Root.Q("service-timer");
+                Assert.That(header.parent.name,Is.EqualTo("inspector-backdrop"));Assert.That(header.worldBound.width,Is.EqualTo(header.parent.worldBound.width).Within(1));Assert.That(header.worldBound.xMin,Is.GreaterThanOrEqualTo(kitchen.worldBound.xMax));
+                Assert.That(Root.Q<Label>("service-money"),Is.Null);Assert.That(Displayed(Root.Q("page-title")),Is.False);Contained(timer.worldBound,kitchen.worldBound,context+" timer on kitchen");
+                Assert.That(Root.Q<Label>("service-delivered").text,Is.EqualTo(source.Snapshot.Shift.OnTimeDelivered+"/"+source.Snapshot.Shift.Goal));Assert.That(Root.Q<Button>("pause-shift").text,Is.Empty);Assert.That(Root.Q<Button>("fullscreen").text,Is.Empty);
+                var lane=Root.Q("chef-lane-timur");Assert.That(lane.Query<ScrollView>().ToList(),Is.Empty,"Queue has no native scrollbars");var row=Root.Q("chef-queue-timur");var first=Root.Q<Button>("queue-chip-2");var second=Root.Q<Button>("queue-chip-3");var more=Root.Q<Button>("queue-more-timur");
+                Assert.That(row.Children().Count(e=>e is Button&&Displayed(e)),Is.EqualTo(3));Assert.That(first.worldBound.yMin,Is.EqualTo(second.worldBound.yMin).Within(.5f));Assert.That(second.worldBound.yMin,Is.EqualTo(more.worldBound.yMin).Within(.5f));Assert.That(first.worldBound.xMax,Is.LessThanOrEqualTo(second.worldBound.xMin));Assert.That(second.worldBound.xMax,Is.LessThanOrEqualTo(more.worldBound.xMin));Contained(more.worldBound,lane.worldBound,context+" inline more");
+                float height=kitchen.worldBound.height;Assert.That(height,Is.GreaterThan(Root.worldBound.height*.56f),context+" kitchen remains the main field");var before=kitchen.worldBound;
+                CaptureTo("../outputs/COMPACT-SERVICE-QUEUES-QA/ui/closed-"+size.x+"x"+size.y+".png",size);
+                Submit(more);for(int frame=0;frame<5;frame++)yield return null;var popup=Root.Q("queue-popover");Assert.That(popup,Is.Not.Null);Assert.That(popup.Query<ScrollView>().ToList(),Is.Empty);Contained(popup.worldBound,Root.worldBound,context+" full popup");Assert.That(popup.worldBound.yMax,Is.LessThanOrEqualTo(row.worldBound.yMin));Assert.That(kitchen.worldBound,Is.EqualTo(before),"Opening the queue does not change the kitchen viewport");Assert.That(panel.Navigation.IsWorldInputBlocked,Is.False,"Queue is nonmodal");
+                var hit=Root.panel.Pick(popup.worldBound.center);Assert.That(hit==popup||popup.Contains(hit),Is.True,"Popup owns pointer input over kitchen");
+                CaptureTo("../outputs/COMPACT-SERVICE-QUEUES-QA/ui/open-"+size.x+"x"+size.y+".png",size);
+                if(Root.Q<Button>("queue-popup-next")!=null){Submit(Root.Q<Button>("queue-popup-next"));for(int frame=0;frame<3;frame++)yield return null;}
+                Submit(Root.Q<Button>("queue-popup-order-9"));yield return null;Assert.That(Root.Q("queue-popover"),Is.Null);Assert.That(Root.Q("selected-order-detail").Contains(Root.Q("order-9")),Is.True);Assert.That(source.Actions,Is.Empty,"Inspecting a queue never changes order assignment or priority");
+            }
+        }
+        [UnityTest] public IEnumerator CompactService_PopupUpdatesDismissesAndReleasesScreenOwnership()
+        {
+            EquipmentViewport();source.Publish(Data(GamePage.Service,richFixture:true,customOrders:CompactQueueOrders(),pause:PauseReason.Manual));Create();for(int frame=0;frame<5;frame++)yield return null;
+            var more=Root.Q<Button>("queue-more-timur");Submit(more);for(int frame=0;frame<3;frame++)yield return null;
+            source.Publish(Data(GamePage.Service,richFixture:true,customOrders:CompactQueueOrders(3),pause:PauseReason.Manual));for(int frame=0;frame<3;frame++)yield return null;Assert.That(Root.Q<Label>(className:"queue-popup-title").text,Does.Contain("3 заказа"));Assert.That(Root.Q<Button>("queue-popup-order-9"),Is.Null);
+            using(var escape=KeyDownEvent.GetPooled(new Event{type=EventType.KeyDown,keyCode=KeyCode.Escape})){escape.target=Root;Root.SendEvent(escape);}yield return null;Assert.That(Root.Q("queue-popover"),Is.Null);Assert.That(Root.focusController.focusedElement,Is.SameAs(more));Assert.That(source.Actions,Is.Empty);Assert.That(source.Snapshot.Shift.PauseReasons,Is.EqualTo(PauseReason.Manual));
+            Submit(more);yield return null;using(var click=PointerDownEvent.GetPooled(new Event{type=EventType.MouseDown,button=0})){var world=Root.Q("world-area");click.target=world;world.SendEvent(click);}yield return null;Assert.That(Root.Q("queue-popover"),Is.Null);
+            Submit(more);yield return null;source.Publish(Data(GamePage.Service,richFixture:true,customOrders:CompactQueueOrders(2)));yield return null;Assert.That(Root.Q("queue-popover"),Is.Null);Assert.That(Displayed(more),Is.False);
+            source.Publish(Data(GamePage.Service,richFixture:true,customOrders:CompactQueueOrders()));yield return null;Submit(more);yield return null;source.Publish(Data(GamePage.Results));yield return null;Assert.That(Root.Q("queue-popover"),Is.Null);Assert.That(Root.Query<VisualElement>(className:"anchored-popup").ToList(),Is.Empty);
         }
         private static void Submit(VisualElement element)
         {Assert.That(element,Is.Not.Null);using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=element;element.SendEvent(submit);}}

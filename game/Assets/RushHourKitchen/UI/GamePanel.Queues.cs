@@ -13,6 +13,7 @@ namespace RHK.UI
   string offerKey;IReadOnlyList<OrderAssignmentEstimate> selectedOffers=Array.Empty<OrderAssignmentEstimate>();
   void BuildQueuePanel(GameSnapshot state)
   {
+   CloseQueuePopup(false);bindings.Own(()=>CloseQueuePopup(false));
    foreach(var b in queueChipBindings.Values)b.Dispose();queueChips.Clear();queueChipBindings.Clear();offerKey=null;selectedOrder=0;
    var heading=screen.Q(className:"order-heading");heading.Q<Label>(className:"card-title").text="Не назначены";
    var scroll=screen.Q<ScrollView>("order-scroll");scroll.style.flexGrow=1;scroll.style.flexBasis=0;scroll.style.minHeight=54;scroll.horizontalScrollerVisibility=ScrollerVisibility.Hidden;StyleOrderScroller(scroll);
@@ -23,8 +24,10 @@ namespace RHK.UI
    var error=new Label{name="queue-feedback"};error.AddToClassList("card-detail");error.style.fontSize=11;error.style.whiteSpace=WhiteSpace.Normal;inspector.Insert(inspector.IndexOf(detailScroll),error);
    foreach(var id in state.DraftCrew)
    {
-    var lane=screen.Q("chef-lane-"+id);var queueScroll=new ScrollView(ScrollViewMode.Horizontal){name="chef-queue-scroll-"+id};queueScroll.style.height=41;queueScroll.style.minHeight=41;queueScroll.style.maxHeight=41;lane.Add(queueScroll);
-    var chips=new VisualElement{name="chef-queue-"+id};chips.style.flexDirection=FlexDirection.Row;chips.style.flexWrap=Wrap.NoWrap;queueScroll.Add(chips);
+    var lane=screen.Q("chef-lane-"+id);var next=new Label{name="chef-queue-label-"+id,text="Далее: нет заказов"};next.AddToClassList("queue-preview-label");lane.Add(next);
+    var chips=new VisualElement{name="chef-queue-"+id};chips.AddToClassList("queue-preview-row");lane.Add(chips);
+    var more=new Button{name="queue-more-"+id,text="Ещё 0 ▾"};more.AddToClassList("queue-more");chips.Add(more);
+    string owner=id;bindings.Click(more,()=>ToggleQueuePopup(owner));
 
    }
    crewBar.style.marginTop=6;var crewHeading=crewBar.Q(className:"crew-heading");crewHeading.style.marginBottom=3;
@@ -62,11 +65,16 @@ namespace RHK.UI
   string QueueCurrentText(GameSnapshot state,string chef)
   {
    var order=state.Shift.Orders.FirstOrDefault(o=>o.Status==OrderStatus.Active&&o.AssignedChefId==chef&&o.StartedTick>=0);
-   if(order==null)return "Сейчас: нет заказа";
+   if(order==null)
+   {
+    var waiting=state.Shift.Orders.Where(o=>o.Status==OrderStatus.Active&&o.AssignedChefId==chef).OrderBy(o=>o.QueueIndex).FirstOrDefault();
+    return waiting==null?"Сейчас: нет заказа":"Ожидает: "+(state.Recipes.FirstOrDefault(r=>r.Id==waiting.RecipeId)?.Name??waiting.RecipeId)+" №"+waiting.Id+" · "+ChefActivity(state,chef);
+   }
    return "Сейчас: "+(state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId)+" №"+order.Id+" · "+ChefActivity(state,chef);
   }
   void RenderQueuePanel(GameSnapshot state)
   {
+   if(TutorialInteractionPolicy.Active(state))CloseQueuePopup(false);
    var active=state.Shift.Orders.Where(o=>o.Status==OrderStatus.Active).ToArray();
    foreach(var id in queueChips.Keys.Where(id=>!active.Any(o=>o.Id==id&&o.AssignedChefId!=null&&o.StartedTick<0)).ToArray())
    {queueChipBindings[id].Dispose();queueChipBindings.Remove(id);queueChips[id].RemoveFromHierarchy();queueChips.Remove(id);}
@@ -74,20 +82,27 @@ namespace RHK.UI
    UpdateAssignmentOffers(state);
    foreach(var chef in state.DraftCrew)
    {
-    var holder=screen.Q("chef-queue-"+chef);foreach(var label in holder.Query<Label>().ToList())label.RemoveFromHierarchy();
-    var waiting=active.Where(o=>o.AssignedChefId==chef&&o.StartedTick<0).OrderBy(o=>o.QueueIndex).ToArray();
-    var nextLabel=new Label(waiting.Length==0?"Далее: нет заказов":"Далее:");nextLabel.style.fontSize=11;nextLabel.style.alignSelf=Align.Center;nextLabel.style.marginRight=6;holder.Insert(0,nextLabel);
-    foreach(var order in waiting)
+    var holder=screen.Q("chef-queue-"+chef);var waiting=WaitingOrders(state,chef);
+    screen.Q<Label>("chef-queue-label-"+chef).text=waiting.Length==0?"Далее: нет заказов":"Далее";
+    var more=screen.Q<Button>("queue-more-"+chef);more.style.display=waiting.Length>2?DisplayStyle.Flex:DisplayStyle.None;
+    more.text="Ещё "+Math.Max(0,waiting.Length-2)+(queuePopupChef==chef?" ▴":" ▾");more.tooltip=queuePopupChef==chef?"Свернуть очередь":"Все ожидающие заказы повара";more.EnableInClassList("selected",queuePopupChef==chef);
+    for(int index=0;index<waiting.Length;index++)
     {
+     var order=waiting[index];
      if(!queueChips.TryGetValue(order.Id,out var chip))
      {
-      chip=new Button{name="queue-chip-"+order.Id};chip.AddToClassList("queue-chip");chip.style.minHeight=28;chip.style.minWidth=0;chip.style.paddingTop=3;chip.style.paddingBottom=3;chip.style.marginLeft=0;chip.style.marginRight=4;chip.style.fontSize=11;
+      chip=new Button{name="queue-chip-"+order.Id};chip.AddToClassList("queue-chip");ApplyReferenceTypography(chip);
       var owned=new Bindings();bindings.Own(owned.Dispose);owned.Click(chip,()=>SelectQueueOrder(order.Id));queueChips.Add(order.Id,chip);queueChipBindings.Add(order.Id,owned);
      }
-     if(chip.parent!=holder)holder.Add(chip);chip.BringToFront();chip.text=(Array.IndexOf(waiting,order)+1)+". "+(state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId)+" · №"+order.Id;chip.EnableInClassList("selected",chosen?.Id==order.Id);
+     var target=index<2?holder:screen.Q("order-parking");if(chip.parent!=target)target.Add(chip);
+     if(index<2)holder.Insert(index,chip);
+     chip.style.flexGrow=waiting.Length==1?0:1;chip.style.flexBasis=waiting.Length==1?new StyleLength(Length.Percent(50)):new StyleLength(0f);
+     string dish=state.Recipes.FirstOrDefault(r=>r.Id==order.RecipeId)?.Name??order.RecipeId;
+     chip.text=(index+1)+". "+dish+"\n№"+order.Id;chip.tooltip=(index+1)+". "+dish+" · №"+order.Id;chip.EnableInClassList("selected",chosen?.Id==order.Id);
     }
 
    }
+   RefreshQueuePopup(state);
    screen.Q("selection-scroll").style.display=chosen?.AssignedChefId!=null?DisplayStyle.Flex:DisplayStyle.None;
    screen.Q<Label>("queue-feedback").text=state.Error??"";
    screen.Q<Label>("queue-feedback").style.display=string.IsNullOrEmpty(screen.Q<Label>("queue-feedback").text)?DisplayStyle.None:DisplayStyle.Flex;

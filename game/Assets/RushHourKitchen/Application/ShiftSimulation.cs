@@ -362,6 +362,9 @@ namespace RHK.Application
                 Emit(SimulationEventKind.Accepted,request.Id,entity:selected);
             }
         }
+        // The L40 forecast is advice, not permission to stop an accepted manual order.
+        // Keep completion-bound admission only in the separate hard-deadline control.
+        private bool EnforceCompletionForecast=>setup.DemandVersion!=null&&setup.Rules.LateWindowTicks==0;
         private IEnumerable<Candidate> Candidates()
         {
             foreach(var chef in chefs.Values.Where(c=>c.TaskId==0).OrderBy(c=>c.Definition.Id,StringComparer.Ordinal))
@@ -388,7 +391,7 @@ namespace RHK.Application
                         }
                         if(first.Count==0)continue;
                         var path=first.Concat(second.Skip(1)).ToArray();
-                        if(setup.DemandVersion!=null&&(long)Tick+EstimatedTaskTicks(path.Length-1,order,chef,station)+(order.Stage==order.Recipe.Steps.Count?0:RemainingBound(order.Recipe,order.ZoneId,station,order.Stage+1,order.ServingTargetId,chef.Definition.Id))>Limit(order))continue;
+                        if(EnforceCompletionForecast&&(long)Tick+EstimatedTaskTicks(path.Length-1,order,chef,station)+(order.Stage==order.Recipe.Steps.Count?0:RemainingBound(order.Recipe,order.ZoneId,station,order.Stage+1,order.ServingTargetId,chef.Definition.Id))>Limit(order))continue;
                         yield return new Candidate {Order=order,Chef=chef,Station=station,Kind=order.Stage<0?TaskKind.Pickup:order.Stage==order.Recipe.Steps.Count?TaskKind.Serve:TaskKind.Work,Path=path,SourceIndex=sourceIndex,
                             Key=new TaskPriorityKey(false,order.DeadlineTick,order.ArrivalTick,path.Length-1,order.Id,order.Stage,station.Id,chef.Definition.Id)};
                     }
@@ -496,7 +499,7 @@ namespace RHK.Application
             var compatible=active.Where(o=>o.Stage<0||o.Stage==o.Recipe.Steps.Count||CanWork(chef.Definition,o.Recipe.Steps[o.Stage].RequiredSkill,o.Recipe)).ToArray();
             if(compatible.Length==0)return IdleReason.NoCompatibleSkill;
             if(compatible.All(o=>o.OwnerTaskId!=0))return IdleReason.WaitingForProduct;
-            if(setup.DemandVersion!=null&&compatible.Where(o=>o.OwnerTaskId==0).All(o=>OrderWait(o)==OrderWaitReason.Deadline))return IdleReason.NoFeasibleDeadline;
+            if(EnforceCompletionForecast&&compatible.Where(o=>o.OwnerTaskId==0).All(o=>OrderWait(o)==OrderWaitReason.Deadline))return IdleReason.NoFeasibleDeadline;
             foreach(var order in compatible.Where(o=>o.OwnerTaskId==0))
             {
                 var reachable=ReachableTargets(order,chef).ToArray();
@@ -526,7 +529,7 @@ namespace RHK.Application
             if(order.Status!=OrderStatus.Active)return OrderWaitReason.None;
             if(order.AssignedChefId==null)return OrderWaitReason.Chef;
             if(order.OwnerTaskId!=0&&tasks.TryGetValue(order.OwnerTaskId,out var task))return task.Phase==TaskPhase.Working?OrderWaitReason.Working:OrderWaitReason.Transport;
-            if(setup.DemandVersion!=null)
+            if(EnforceCompletionForecast)
             {
                 int bound;
                 if(order.Stage<0)bound=layout.Stations.Where(s=>s.ZoneId==order.ZoneId&&s.Kind==StationKind.Fridge).Select(s=>setup.Rules.PickupTicks+RemainingBound(order.Recipe,order.ZoneId,s,0,order.ServingTargetId,order.AssignedChefId)).DefaultIfEmpty(int.MaxValue/4).Min();

@@ -322,9 +322,9 @@ namespace RHK.UI
             owned.Click(overlay.Q<Button>("settings-home"),()=>{Navigation.CloseTopWindow();Send(new GameAction(GameActionKind.Navigate,page:GamePage.MainMenu));});
             if(!Navigation.PushWindow("settings",()=>new ToolkitUiView("settings",overlay,host.Windows,()=>{owned.Dispose();if(!disposed)session.Execute(new GameAction(GameActionKind.CloseSettings));}))) {owned.Dispose();session.Execute(new GameAction(GameActionKind.CloseSettings));}
         }
-        private void RefreshBackdrop(){if(!disposed)host.SetBackdropBlur(Navigation.IsWorldInputBlocked);}
+        private void RefreshBackdrop(){if(!disposed){if(Navigation.IsWorldInputBlocked)CloseQueuePopup(false);host.SetBackdropBlur(Navigation.IsWorldInputBlocked);}}
         private void LoadingChanged(){if(!disposed){Navigation.RefreshInputState();RefreshBackdrop();ApplyReferenceTypography(root);loadingView.RestoreFocus();if(!Loading.IsVisible)Render(session.Snapshot);}}
-        private void KeyDown(KeyDownEvent evt){if(!disposed&&evt.keyCode==KeyCode.Escape&&(Loading.HandleEscape()||Navigation.HandleEscape()))evt.StopImmediatePropagation();}
+        private void KeyDown(KeyDownEvent evt){if(disposed||evt.keyCode!=KeyCode.Escape)return;if(queuePopup!=null){CloseQueuePopup();keyboardFrame=Time.frameCount;evt.StopImmediatePropagation();return;}if(Loading.HandleEscape()||Navigation.HandleEscape())evt.StopImmediatePropagation();}
         private void ConfigurePanelInput(bool register)
         {
             if(register)
@@ -445,7 +445,7 @@ namespace RHK.UI
             for(var element=evt.target as VisualElement;element!=null;element=element.parent)
                 if(element.ClassListContains("input-blocker")){keyboardFrame=Time.frameCount;return;}
         }
-        private void PointerDown(PointerDownEvent evt){Record(evt.target as VisualElement);if(evt.button==0)PlayButtonClick(evt.target as VisualElement);}
+        private void PointerDown(PointerDownEvent evt){if(evt.button==0)DismissQueuePopupOutside(evt.target as VisualElement);Record(evt.target as VisualElement);if(evt.button==0)PlayButtonClick(evt.target as VisualElement);}
         private void PlayButtonClick(VisualElement element)
         {for(;element!=null;element=element.parent)if(element is Button button){if(button.enabledInHierarchy)audio.Play("ui-click");return;}}
         private void Wheel(WheelEvent evt)=>Record(evt.target as VisualElement);

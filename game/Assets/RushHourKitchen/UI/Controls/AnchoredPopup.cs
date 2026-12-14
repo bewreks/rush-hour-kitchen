@@ -9,14 +9,14 @@ namespace RHK.UI.Controls
     {
         readonly VisualElement layer;
         readonly VisualElement arrow;
-        bool pointsToTarget,visible=true;readonly bool handDrawn,reduceMotion;readonly float preferredWidth;float nudge;readonly IVisualElementScheduledItem animation;
+        bool pointsToTarget,visible=true;readonly bool handDrawn,reduceMotion,matchAnchorWidth;readonly float preferredWidth;float nudge;readonly IVisualElementScheduledItem animation;
         readonly EventCallback<GeometryChangedEvent> changed;
         VisualElement anchor;
         bool disposed;
         public VisualElement Content { get; }
-        public AnchoredPopup(VisualElement layer,VisualElement content,float preferredWidth=320,bool handDrawn=false,bool reduceMotion=false)
+        public AnchoredPopup(VisualElement layer,VisualElement content,float preferredWidth=320,bool handDrawn=false,bool reduceMotion=false,bool matchAnchorWidth=false)
         {
-            this.layer=layer;this.preferredWidth=preferredWidth;this.handDrawn=handDrawn;this.reduceMotion=reduceMotion;Content=content;content.style.position=Position.Absolute;content.AddToClassList("anchored-popup");content.AddToClassList("input-blocker");
+            this.matchAnchorWidth=matchAnchorWidth;this.layer=layer;this.preferredWidth=preferredWidth;this.handDrawn=handDrawn;this.reduceMotion=reduceMotion;Content=content;content.style.position=Position.Absolute;content.AddToClassList("anchored-popup");content.AddToClassList("input-blocker");
             arrow=new VisualElement{name=content.name+"-arrow",pickingMode=PickingMode.Ignore};arrow.style.position=Position.Absolute;arrow.style.left=arrow.style.right=arrow.style.top=arrow.style.bottom=0;arrow.generateVisualContent+=DrawArrow;layer.Add(arrow);
             changed=_=>Reposition();layer.Add(content);layer.RegisterCallback(changed);content.RegisterCallback(changed);
             if(handDrawn&&!reduceMotion)animation=arrow.schedule.Execute(()=>{if(visible&&pointsToTarget&&handDrawn&&!reduceMotion){nudge=(1+Mathf.Sin(Time.unscaledTime*4.5f))*8f;arrow.MarkDirtyRepaint();}}).Every(33);
@@ -31,7 +31,7 @@ namespace RHK.UI.Controls
         {
             if(disposed||anchor?.panel==null||layer.layout.width<=0)return;
             const float edge=12;float gap=pointsToTarget?(handDrawn?82:34):10;
-            float width=Mathf.Min(preferredWidth,layer.layout.width-edge*2);Content.style.width=width;
+            float width=Mathf.Min(matchAnchorWidth?anchor.worldBound.width:preferredWidth,layer.layout.width-edge*2);Content.style.width=width;
             var point=layer.WorldToLocal(anchor.worldBound.position);float h=Content.layout.height;
             if(float.IsNaN(h))return;
             float x=Mathf.Clamp(point.x+anchor.worldBound.width/2-width/2,edge,Mathf.Max(edge,layer.layout.width-width-edge));

@@ -15,12 +15,15 @@ namespace RHK.UI
                 if(!gameDisplay.TryToggleFullscreen())ShowFullscreenHelp();
                 else if(current.Page==GamePage.Service)FocusWorld();
             });
-            if(state.Page==GamePage.MainMenu){button.style.marginTop=12;button.style.marginBottom=0;}
+            bool compact=state.Page==GamePage.Service;
+            if(compact){button.AddToClassList("service-icon-action");button.text="";parent.Insert(parent.IndexOf(screen.Q("settings")),button);var icon=new Controls.ServiceActionIcon(button,Controls.ServiceActionIcon.Glyph.Fullscreen);bindings.Own(icon.Dispose);}
+            else if(state.Page==GamePage.MainMenu){button.style.marginTop=12;button.style.marginBottom=0;}
             else {parent.Insert(parent.IndexOf(screen.Q("settings")),button);button.style.width=106;button.style.minWidth=106;button.style.fontSize=12;button.style.paddingLeft=8;button.style.paddingRight=8;button.style.flexShrink=0;}
             void Refresh()
             {
                 if(disposed)return;
-                button.text=gameDisplay.IsFullscreen?(state.Page==GamePage.MainMenu?"Выйти из полного экрана":"Оконный режим"):"На весь экран";
+                string label=gameDisplay.IsFullscreen?(state.Page==GamePage.MainMenu?"Выйти из полного экрана":"Оконный режим"):"На весь экран";
+                button.text=compact?"":label;button.tooltip=label;
                 if(gameDisplay.TakeFullscreenFailure()&&Background)ShowFullscreenHelp();
             }
             Refresh();var task=button.schedule.Execute(Refresh).Every(250);bindings.Own(task.Pause);
